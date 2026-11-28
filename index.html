@@ -356,8 +356,8 @@
     }
     .wn-hist-card {
       width: 100%;
-      max-width: 520px;
-      max-height: 85vh;
+      max-width: 620px;
+      max-height: 86vh;
       overflow: auto;
       background: #07131d;
       border: 1.5px solid #38bdf8;
@@ -366,6 +366,43 @@
       color: #f8fafc;
       box-shadow: 0 18px 50px rgba(0, 0, 0, .6);
     }
+    .hist-app-btn {
+      min-height: 48px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid #38bdf8;
+      background: #082f49;
+      color: #e0f2fe;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .wn-jump-btn {
+      padding: 3px 8px;
+      border-radius: 5px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #cbd5e1;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .wn-jump-btn.primary { border-color: #38bdf8; background: #082f49; color: #bae6fd; font-weight: 900; }
+    .wn-jump-btn.brass { border-color: #fbbf24; background: #422808; color: #fde68a; font-weight: 900; }
+    .wn-limit-btn, .wn-target-btn {
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #cbd5e1;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10.5px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .wn-limit-btn.active { border-color: #fbbf24; background: #422808; color: #fde68a; }
+    .wn-target-btn.active { border-color: #38bdf8; background: #082f49; color: #e0f2fe; }
     .wn-hist-head {
       display: flex;
       justify-content: space-between;
@@ -431,7 +468,10 @@
           <h1>LuthierLabs 5-App Suite — Windows PC &amp; Android Beta (v1.1.0)</h1>
           <p class="sub">Unified self-updating Windows 10/11 PC Workstation plus direct 1-tap Android APKs. Works with no GitHub account required.</p>
         </div>
-        <button type="button" class="share-main" id="share-hub-btn">📲 Share Beta Link via Messages</button>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          <button type="button" class="share-app-btn" id="open-all-updates-btn" style="min-height:46px; border-color:#38bdf8; background:#082f49; color:#e0f2fe;">📜 All-Suite Update Log</button>
+          <button type="button" class="share-main" id="share-hub-btn">📲 Share Beta Link via Messages</button>
+        </div>
       </div>
       <div class="badge-row">
         <span class="badge" style="border-color:#0ea5e9; background:rgba(14,165,233,0.14); color:#bae6fd;">Windows 10/11 64-Bit .EXE (All 5 Apps + 2s Auto-Sync)</span>
@@ -476,6 +516,7 @@
         </div>
         <div class="actions">
           <a class="dl-btn" id="desktop-win-dl-btn" href="https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe" style="background:linear-gradient(135deg,#0284c7,#0369a1);">💻 Download Windows Installer (.EXE v1.1.0)</a>
+          <button type="button" class="hist-app-btn" data-hist-target="DESKTOP_WIN">📜 Updates</button>
           <button type="button" class="share-app-btn" id="share-win-btn">Share PC Link</button>
         </div>
       </div>
@@ -505,6 +546,7 @@
           </div>
           <div class="actions">
             <a class="dl-btn" href="https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk">⬇️ Download Android .APK (v1.1.0)</a>
+            <button type="button" class="hist-app-btn" data-hist-target="GUITARFORGE">📜 Updates</button>
             <button type="button" class="share-app-btn" data-app-id="guitarforge" data-app-name="GuitarForge: Tone Studio CAD">Share App</button>
           </div>
         </div>
@@ -533,6 +575,7 @@
           </div>
           <div class="actions">
             <a class="dl-btn" href="https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk">⬇️ Download Android .APK (v1.1.0)</a>
+            <button type="button" class="hist-app-btn" data-hist-target="TONEFORGE">📜 Updates</button>
             <button type="button" class="share-app-btn" data-app-id="toneforge" data-app-name="ToneForge: Neural Studio DAW">Share App</button>
           </div>
         </div>
@@ -561,6 +604,7 @@
           </div>
           <div class="actions">
             <a class="dl-btn" href="https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk">⬇️ Download Android .APK (v1.1.0)</a>
+            <button type="button" class="hist-app-btn" data-hist-target="FRETFORGE">📜 Updates</button>
             <button type="button" class="share-app-btn" data-app-id="fretforge" data-app-name="FretForge: Guitar Coach">Share App</button>
           </div>
         </div>
@@ -589,6 +633,7 @@
           </div>
           <div class="actions">
             <a class="dl-btn" href="https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk">⬇️ Download Android .APK (v1.1.0)</a>
+            <button type="button" class="hist-app-btn" data-hist-target="PRECISION_STROBE">📜 Updates</button>
             <button type="button" class="share-app-btn" data-app-id="strobe" data-app-name="Precision Strobe Tuner">Share App</button>
           </div>
         </div>
@@ -617,6 +662,7 @@
           </div>
           <div class="actions">
             <a class="dl-btn" href="https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/EarForge-GoldenEarGym-v1.1.0.apk">⬇️ Download Android .APK (v1.1.0)</a>
+            <button type="button" class="hist-app-btn" data-hist-target="EARFORGE">📜 Updates</button>
             <button type="button" class="share-app-btn" data-app-id="earforge" data-app-name="EarForge: Golden-Ear Gym">Share App</button>
           </div>
         </div>
@@ -904,6 +950,17 @@
         return st.latest ? '<span class="pill">🆕 Latest: ' + esc(buildLabel(st.latest)) + '</span>' : '';
       }
 
+      var APP_META = {
+        GUITARFORGE: { short: 'GuitarForge', full: '1. GuitarForge: Tone Studio CAD', icon: '🛠️', color: '#38bdf8' },
+        TONEFORGE: { short: 'ToneForge', full: '2. ToneForge: Neural Studio DAW', icon: '🎚️', color: '#f43f5e' },
+        FRETFORGE: { short: 'FretForge', full: '3. FretForge: Guitar Coach', icon: '🎓', color: '#fbbf24' },
+        PRECISION_STROBE: { short: 'Strobe', full: '4. Precision Strobe Tuner', icon: '🎯', color: '#10b981' },
+        EARFORGE: { short: 'EarForge', full: '5. EarForge: Golden-Ear Gym', icon: '👂', color: '#a855f7' },
+        DESKTOP_WIN: { short: 'PC Studio', full: 'LuthierLabs Studio — Windows PC (.EXE)', icon: '💻', color: '#0ea5e9' }
+      };
+      var activeHistoryTarget = 'ALL_SUITE';
+      var activeHistoryLimit = 15;
+
       function whatsNewHtml(st, appId) {
         if (!st.latest) return '';
         var behind = st.state === 'BEHIND';
@@ -915,12 +972,22 @@
         var stamp = [buildLabel(st.latest), shortDate(st.latest.updatedAt)].filter(Boolean).join(' · ');
         var histLen = (appId && manifest && manifest.apps && manifest.apps[appId]) ? historyOf(manifest.apps[appId]).length : 0;
         var clickable = histLen > 0;
-        return '<div class="whatsnew' + (behind ? ' behind' : '') + (clickable ? ' clickable' : '') + '"' + (clickable ? (' data-app="' + esc(appId) + '" role="button" tabindex="0" title="Show the last 5 updates"') : '') + '>' +
+        var jumpBar = clickable
+          ? '<div style="margin-top:6px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:5px;">' +
+              '<span class="wn-hint" style="margin:0;">📜 Update log (' + histLen + ' builds):</span>' +
+              '<div style="display:inline-flex; flex-wrap:wrap; gap:4px;">' +
+                '<button type="button" class="wn-jump-btn" data-hist-target="' + esc(appId) + '" data-hist-limit="5">Last 5</button>' +
+                (histLen > 5 ? '<button type="button" class="wn-jump-btn primary" data-hist-target="' + esc(appId) + '" data-hist-limit="15">Last 15</button>' : '') +
+                (histLen > 5 ? '<button type="button" class="wn-jump-btn brass" data-hist-target="' + esc(appId) + '" data-hist-limit="ALL">All (' + histLen + ') ▸</button>' : '') +
+              '</div>' +
+            '</div>'
+          : '';
+        return '<div class="whatsnew' + (behind ? ' behind' : '') + (clickable ? ' clickable' : '') + '"' + (clickable ? (' data-app="' + esc(appId) + '" role="button" tabindex="0" title="Browse update history"') : '') + '>' +
           '<div class="wn-head"><span>' + esc(title) + '</span><span class="wn-stamp">' + esc(stamp) + '</span></div>' +
           '<ul>' + picked.notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') +
           (picked.more ? '<li class="more">…and ' + picked.more + ' more improvement' + (picked.more === 1 ? '' : 's') + '</li>' : '') +
           '</ul>' +
-          (clickable ? '<div class="wn-hint">📜 Tap for last 5 updates ▸</div>' : '') +
+          jumpBar +
           '</div>';
       }
 
@@ -929,44 +996,147 @@
         if (el && el.parentNode) el.parentNode.removeChild(el);
       }
 
-      function openHistory(appId) {
+      function desktopHistoryOf() {
+        var win = manifest && manifest.desktop && manifest.desktop.win;
+        var h = (win && Array.isArray(win.releaseHistory)) ? win.releaseHistory.slice() : [];
+        h.sort(function (a, b) { return (+a.seq || 0) - (+b.seq || 0); });
+        return h;
+      }
+
+      function combinedHistoryOf() {
+        var merged = [];
+        if (!manifest) return merged;
+        Object.keys(APP_META).forEach(function (id) {
+          var meta = APP_META[id];
+          var h = id === 'DESKTOP_WIN' ? desktopHistoryOf() : historyOf(manifest.apps && manifest.apps[id]);
+          var latest = h.length ? h[h.length - 1] : null;
+          var st = lastStatus[id] || {};
+          var cur = st.current || null;
+          h.forEach(function (e) {
+            var ts = Date.parse((e && e.updatedAt) || '');
+            merged.push({
+              appId: id,
+              appShort: meta.short,
+              appIcon: meta.icon,
+              appColor: meta.color,
+              seq: e.seq,
+              androidVersionCode: e.androidVersionCode,
+              swBuild: e.swBuild,
+              version: e.version,
+              sha256: e.sha256,
+              updatedAt: e.updatedAt,
+              notes: e.notes,
+              _ts: isFinite(ts) ? ts : 0,
+              _isLatest: !!(latest && e.seq === latest.seq),
+              _isInstalled: !!(cur && ((cur.sha256 && e.sha256 === cur.sha256) || (!cur.sha256 && e.seq === cur.seq)))
+            });
+          });
+        });
+        merged.sort(function (a, b) {
+          if (a._ts !== b._ts) return a._ts - b._ts;
+          return (+a.seq || 0) - (+b.seq || 0);
+        });
+        return merged;
+      }
+
+      function openHistory(targetId, limitOpt) {
         closeHistory();
-        var app = manifest && manifest.apps ? manifest.apps[appId] : null;
-        if (!app) return;
-        var allHist = historyOf(app);
+        if (!manifest) return;
+        activeHistoryTarget = targetId || activeHistoryTarget || 'ALL_SUITE';
+        if (limitOpt !== undefined && limitOpt !== null) activeHistoryLimit = limitOpt;
+        var isCombined = activeHistoryTarget === 'ALL_SUITE';
+        var allHist = isCombined
+          ? combinedHistoryOf()
+          : (activeHistoryTarget === 'DESKTOP_WIN' ? desktopHistoryOf() : historyOf(manifest.apps && manifest.apps[activeHistoryTarget]));
         if (!allHist.length) return;
-        var entries = allHist.slice(-5).reverse();
+
+        var total = allHist.length;
+        var isAll = activeHistoryLimit === 'ALL' || activeHistoryLimit === 'all';
+        var cap = isAll ? total : Math.max(1, parseInt(activeHistoryLimit, 10) || 15);
+        var entries = allHist.slice(-cap).reverse();
+        var showingAll = entries.length >= total;
         var latest = allHist[allHist.length - 1];
-        var st = lastStatus[appId] || {};
+        var st = lastStatus[activeHistoryTarget] || {};
         var cur = st.current || null;
-        var card = document.getElementById(APP_TO_CARD[appId] || '');
-        var hEl = card ? card.querySelector('.card-title, h2, h3') : null;
-        var appName = hEl ? String(hEl.textContent || '').trim() : appId;
+        var meta = APP_META[activeHistoryTarget];
+        var appName = isCombined ? 'All 5 Suite Apps + Windows PC' : (meta ? meta.full : activeHistoryTarget);
+
+        var counts = { ALL_SUITE: combinedHistoryOf().length, DESKTOP_WIN: desktopHistoryOf().length };
+        ['GUITARFORGE', 'TONEFORGE', 'FRETFORGE', 'PRECISION_STROBE', 'EARFORGE'].forEach(function (id) {
+          counts[id] = historyOf(manifest.apps && manifest.apps[id]).length;
+        });
+
+        var targetBtns = [
+          { id: 'ALL_SUITE', label: '🗂️ All Suite (' + counts.ALL_SUITE + ')' }
+        ];
+        ['GUITARFORGE', 'TONEFORGE', 'FRETFORGE', 'PRECISION_STROBE', 'EARFORGE', 'DESKTOP_WIN'].forEach(function (id) {
+          if (!counts[id]) return;
+          var m = APP_META[id];
+          targetBtns.push({ id: id, label: m.icon + ' ' + m.short + ' (' + counts[id] + ')' });
+        });
+
+        var activeLimitKey = isAll || (showingAll && cap > 30) ? 'ALL' : String(cap);
+        var limitBtns = [
+          { key: '5', label: 'Last 5' },
+          { key: '15', label: 'Last 15' },
+          { key: '30', label: 'Last 30' },
+          { key: 'ALL', label: 'All (' + total + ')' }
+        ];
 
         var rows = entries.map(function (e) {
           var notes = (Array.isArray(e.notes) ? e.notes : []).map(function (n) { return String(n || '').trim(); }).filter(Boolean);
           if (!notes.length) notes = ['Stability & maintenance update'];
-          var isLatest = latest && e.seq === latest.seq;
-          var isInstalled = !!(cur && ((cur.sha256 && e.sha256 === cur.sha256) || (!cur.sha256 && e.seq === cur.seq)));
+          var isLatest = isCombined ? !!e._isLatest : !!(latest && e.seq === latest.seq);
+          var isInstalled = isCombined ? !!e._isInstalled : !!(cur && ((cur.sha256 && e.sha256 === cur.sha256) || (!cur.sha256 && e.seq === cur.seq)));
           var cls = 'wn-hist-entry' + (isLatest && st.state === 'BEHIND' ? ' latest' : (isInstalled ? ' installed' : ''));
+          var appTag = e.appShort
+            ? '<span style="padding:1px 6px; border-radius:5px; font-family:monospace; font-size:9.5px; font-weight:900; margin-right:5px; background:#090d16; border:1px solid ' + esc(e.appColor || '#38bdf8') + '; color:' + esc(e.appColor || '#bae6fd') + ';">' + esc(e.appIcon + ' ' + e.appShort) + '</span>'
+            : '';
           var chips = (isLatest ? '<span class="wn-chip latest">🆕 Latest</span>' : '') +
             (isInstalled ? '<span class="wn-chip installed">📲 Installed</span>' : '');
           var dt = shortDate(e.updatedAt);
+          var lbl = buildLabel(e) || (e.version ? ('v' + e.version + (e.seq ? ' · Seq #' + e.seq : '')) : 'Build');
           return '<div class="' + cls + '">' +
-            '<div class="wn-head"><span>' + esc(buildLabel(e) || 'Build') + chips + '</span>' +
+            '<div class="wn-head"><span>' + appTag + esc(lbl) + chips + '</span>' +
             (dt ? '<span class="wn-stamp">' + esc(dt) + '</span>' : '') + '</div>' +
             '<ul style="margin:5px 0 0; padding-left:17px; font-size:12px; color:#e2e8f0; line-height:1.45;">' +
               notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') +
             '</ul></div>';
         }).join('');
 
+        var moreFooter = !showingAll
+          ? '<div style="margin-top:10px; padding-top:9px; border-top:1px solid #1e293b; display:flex; flex-wrap:wrap; justify-content:center; gap:8px;">' +
+              '<button type="button" class="wn-limit-btn" data-hist-limit="' + Math.min(total, entries.length + 15) + '" style="border-color:#38bdf8; background:#082f49; color:#e0f2fe;">➕ Show 15 More (' + Math.min(total, entries.length + 15) + ' of ' + total + ')</button>' +
+              '<button type="button" class="wn-limit-btn active" data-hist-limit="ALL">📜 Show All ' + total + ' Updates</button>' +
+            '</div>'
+          : '';
+
+        var subTxt = showingAll
+          ? ('Showing all ' + total + ' published build' + (total === 1 ? '' : 's'))
+          : ('Last ' + entries.length + ' of ' + total + ' published build' + (total === 1 ? '' : 's'));
+
         var panel = document.createElement('div');
         panel.id = 'wn-history';
         panel.innerHTML = '<div class="wn-hist-card" role="dialog" aria-modal="true">' +
           '<div class="wn-hist-head"><div><div class="wn-hist-title">📜 Update History — ' + esc(appName) + '</div>' +
-          '<div class="wn-hist-sub">Last ' + entries.length + ' of ' + allHist.length + ' published build' + (allHist.length === 1 ? '' : 's') + '</div></div>' +
+          '<div class="wn-hist-sub">' + esc(subTxt) + '</div></div>' +
           '<button type="button" class="wn-hist-close" id="wn-hist-close">✕ Close</button></div>' +
-          rows + '</div>';
+          '<div style="display:flex; flex-wrap:wrap; gap:5px; margin-top:8px;">' +
+            targetBtns.map(function (t) {
+              return '<button type="button" class="wn-target-btn' + (activeHistoryTarget === t.id ? ' active' : '') + '" data-hist-switch="' + esc(t.id) + '">' + esc(t.label) + '</button>';
+            }).join('') +
+          '</div>' +
+          '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-top:8px; padding:7px 9px; border-radius:8px; background:#040814; border:1px solid #1e293b;">' +
+            '<span style="font-family:monospace; font-size:10px; font-weight:800; color:#94a3b8;">SHOW UPDATES:</span>' +
+            '<div style="display:flex; flex-wrap:wrap; gap:5px;">' +
+              limitBtns.map(function (b) {
+                return '<button type="button" class="wn-limit-btn' + (activeLimitKey === b.key ? ' active' : '') + '" data-hist-limit="' + esc(b.key) + '">' + esc(b.label) + '</button>';
+              }).join('') +
+            '</div>' +
+          '</div>' +
+          rows +
+          moreFooter +
+          '</div>';
         document.body.appendChild(panel);
       }
 
@@ -1009,15 +1179,24 @@
           if (metaSpans[2] && app.sha256) metaSpans[2].textContent = 'SHA256: ' + app.sha256;
 
           var btn = card.querySelector('.dl-btn');
-          if (btn) {
-            if (app.apkUrl) btn.href = app.apkUrl;
-            btn.classList.remove('is-current', 'is-behind');
-            if (st.state === 'UP_TO_DATE') { btn.textContent = '✓ Up to Date · Re-download .APK'; btn.classList.add('is-current'); }
-            else if (st.state === 'BEHIND') { btn.textContent = '⬆️ Update .APK (' + st.behindCount + ' Behind)'; btn.classList.add('is-behind'); }
-            else if (st.state === 'NOT_INSTALLED') btn.textContent = '⬇️ Install Android .APK (v' + (app.version || '1.1.0') + ')';
-            else btn.textContent = '⬇️ Download Android .APK (v' + (app.version || '1.1.0') + ')';
-          }
-        });
+            if (btn) {
+              if (app.apkUrl) btn.href = app.apkUrl;
+              btn.classList.remove('is-current', 'is-behind');
+              if (st.state === 'UP_TO_DATE') { btn.textContent = '✓ Up to Date · Re-download .APK'; btn.classList.add('is-current'); }
+              else if (st.state === 'BEHIND') { btn.textContent = '⬆️ Update .APK (' + st.behindCount + ' Behind)'; btn.classList.add('is-behind'); }
+              else if (st.state === 'NOT_INSTALLED') btn.textContent = '⬇️ Install Android .APK (v' + (app.version || '1.1.0') + ')';
+              else btn.textContent = '⬇️ Download Android .APK (v' + (app.version || '1.1.0') + ')';
+            }
+            var hBtn = card.querySelector('.hist-app-btn[data-hist-target]');
+            var hCount = historyOf(app).length;
+            if (hBtn && hCount) hBtn.textContent = '📜 Updates (' + hCount + ')';
+          });
+          var winHistBtn = document.querySelector('#desktop-win .hist-app-btn[data-hist-target="DESKTOP_WIN"]');
+          var winCount = desktopHistoryOf().length;
+          if (winHistBtn && winCount) winHistBtn.textContent = '📜 Updates (' + winCount + ')';
+          var allSuiteHeroBtn = document.getElementById('open-all-updates-btn');
+          var totalCount = combinedHistoryOf().length;
+          if (allSuiteHeroBtn && totalCount) allSuiteHeroBtn.textContent = '📜 All-Suite Update Log (' + totalCount + ')';
 
         var summary = document.getElementById('suite-status-summary');
         if (!summary) return;
@@ -1053,10 +1232,32 @@
           closeHistory();
           return;
         }
+        if (t.id === 'open-all-updates-btn' || (t.closest && t.closest('#open-all-updates-btn'))) {
+          openHistory('ALL_SUITE', 15);
+          return;
+        }
+        var limBtn = t.closest ? t.closest('[data-hist-limit]') : null;
+        if (limBtn) {
+          e.stopPropagation();
+          var targetOverride = limBtn.getAttribute('data-hist-target');
+          var rawLim = limBtn.getAttribute('data-hist-limit') || '15';
+          openHistory(targetOverride || activeHistoryTarget, rawLim === 'ALL' ? 'ALL' : (parseInt(rawLim, 10) || 15));
+          return;
+        }
+        var switchBtn = t.closest ? t.closest('[data-hist-switch]') : null;
+        if (switchBtn) {
+          openHistory(switchBtn.getAttribute('data-hist-switch') || 'ALL_SUITE', activeHistoryLimit);
+          return;
+        }
+        var cardHistBtn = t.closest ? t.closest('.hist-app-btn[data-hist-target]') : null;
+        if (cardHistBtn) {
+          openHistory(cardHistBtn.getAttribute('data-hist-target'), 15);
+          return;
+        }
         var box = t.closest ? t.closest('.whatsnew.clickable[data-app]') : null;
         if (box) {
           var appId = box.getAttribute('data-app');
-          if (appId) openHistory(appId);
+          if (appId) openHistory(appId, 15);
         }
       });
       document.addEventListener('keydown', function (e) {
