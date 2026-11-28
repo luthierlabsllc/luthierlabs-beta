@@ -403,6 +403,50 @@
     }
     .wn-limit-btn.active { border-color: #fbbf24; background: #422808; color: #fde68a; }
     .wn-target-btn.active { border-color: #38bdf8; background: #082f49; color: #e0f2fe; }
+    .upcoming-hero-btn {
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1.5px solid #a855f7;
+      background: linear-gradient(135deg, #2e1065 0%, #4c1d95 100%);
+      color: #f3e8ff;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .upcoming-card-strip {
+      background: linear-gradient(135deg, rgba(46, 16, 101, 0.55) 0%, rgba(15, 23, 42, 0.9) 100%);
+      border: 1px solid #9333ea;
+      border-radius: 10px;
+      padding: 8px 11px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: border-color 140ms ease;
+    }
+    .upcoming-card-strip:hover { border-color: #d8b4fe; }
+    .wn-upcoming-entry {
+      background: #060916;
+      border: 1px solid #6b21a8;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 9px;
+    }
+    .wn-tag {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 9.5px;
+      font-weight: 900;
+      background: #2e1065;
+      border: 1px solid #a855f7;
+      color: #e9d5ff;
+      margin-right: 6px;
+    }
     .wn-hist-head {
       display: flex;
       justify-content: space-between;
@@ -469,6 +513,7 @@
           <p class="sub">Unified self-updating Windows 10/11 PC Workstation plus direct 1-tap Android APKs. Works with no GitHub account required.</p>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          <button type="button" class="upcoming-hero-btn" id="open-upcoming-btn">🚀 Future Updates</button>
           <button type="button" class="share-app-btn" id="open-all-updates-btn" style="min-height:46px; border-color:#38bdf8; background:#082f49; color:#e0f2fe;">📜 All-Suite Update Log</button>
           <button type="button" class="share-main" id="share-hub-btn">📲 Share Beta Link via Messages</button>
         </div>
@@ -960,6 +1005,114 @@
       };
       var activeHistoryTarget = 'ALL_SUITE';
       var activeHistoryLimit = 15;
+      var activeHistoryMode = 'PUBLISHED'; // 'PUBLISHED' | 'UPCOMING'
+
+      function upcomingTotalCount() {
+        var up = manifest && manifest.upcomingUpdates && manifest.upcomingUpdates.apps;
+        if (!up) return 0;
+        var sum = 0;
+        Object.keys(up).forEach(function (k) {
+          sum += (up[k] && Array.isArray(up[k].items)) ? up[k].items.length : 0;
+        });
+        return sum;
+      }
+
+      function upcomingStripHtml(appId) {
+        var stg = manifest && manifest.upcomingUpdates && manifest.upcomingUpdates.apps && manifest.upcomingUpdates.apps[appId];
+        if (!stg || !Array.isArray(stg.items) || !stg.items.length) return '';
+        var n = stg.items.length;
+        var previewTitles = stg.items.slice(0, 2).map(function (it) { return it.title || ''; }).filter(Boolean).join(' · ');
+        return '<div class="upcoming-card-strip" data-upcoming-app="' + esc(appId) + '" role="button" tabindex="0" title="View detailed summary of staged updates">' +
+          '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; font-size:11.5px; font-weight:900; color:#e9d5ff;">' +
+            '<span>🚀 Coming in Next Build (' + n + ' staged feature' + (n === 1 ? '' : 's') + ')</span>' +
+            '<span style="font-family:monospace; font-size:10px; color:#c084fc;">' +
+              (stg.targetSwBuild ? 'Target v' + esc(stg.targetSwBuild) + ' · ' : '') + 'Details ▸' +
+            '</span>' +
+          '</div>' +
+          (previewTitles ? '<div style="margin-top:3px; font-size:11px; color:#cbd5e1; line-height:1.35;">' + esc(previewTitles) + (n > 2 ? ' +' + (n - 2) + ' more' : '') + '</div>' : '') +
+        '</div>';
+      }
+
+      function openUpcoming(filterAppId) {
+        closeHistory();
+        if (!manifest || !manifest.upcomingUpdates || !manifest.upcomingUpdates.apps) return;
+        activeHistoryMode = 'UPCOMING';
+        var up = manifest.upcomingUpdates;
+        var appsObj = up.apps || {};
+        var selId = (filterAppId && (filterAppId === 'ALL_SUITE' || appsObj[filterAppId])) ? filterAppId : 'ALL_SUITE';
+        activeHistoryTarget = selId;
+
+        var totalAll = upcomingTotalCount();
+        if (!totalAll) return;
+
+        var filterBtns = [
+          { id: 'ALL_SUITE', label: '🗂️ All Staged (' + totalAll + ')' }
+        ];
+        ['TONEFORGE', 'FRETFORGE', 'GUITARFORGE', 'PRECISION_STROBE', 'EARFORGE'].forEach(function (id) {
+          var a = appsObj[id];
+          if (!a || !Array.isArray(a.items) || !a.items.length) return;
+          var m = APP_META[id];
+          filterBtns.push({ id: id, label: m.icon + ' ' + m.short + ' (' + a.items.length + ')' });
+        });
+
+        var appOrder = selId === 'ALL_SUITE'
+          ? ['TONEFORGE', 'FRETFORGE', 'GUITARFORGE', 'PRECISION_STROBE', 'EARFORGE'].filter(function (id) { return appsObj[id] && Array.isArray(appsObj[id].items) && appsObj[id].items.length; })
+          : [selId];
+
+        var sectionsHtml = appOrder.map(function (id) {
+          var a = appsObj[id];
+          var m = APP_META[id] || { short: id, full: id, icon: '🧩', color: '#a855f7' };
+          var hashes = (Array.isArray(a.commits) ? a.commits : []).map(function (c) { return c.hash; }).filter(Boolean).join(', ');
+          var badgeMeta = [
+            a.targetSwBuild ? ('Target Build v' + a.targetSwBuild) : '',
+            a.commitsAhead ? (a.commitsAhead + ' local commit' + (a.commitsAhead === 1 ? '' : 's')) : '',
+            hashes ? ('[' + hashes + ']') : ''
+          ].filter(Boolean).join(' · ');
+
+          var cards = (a.items || []).map(function (it) {
+            return '<div class="wn-upcoming-entry">' +
+              '<div style="font-size:12.5px; font-weight:900; color:#fef3c7; line-height:1.35;">' +
+                (it.tag ? '<span class="wn-tag">' + esc(it.tag) + '</span>' : '') +
+                esc(it.title || 'Staged Enhancement') +
+              '</div>' +
+              (it.detail ? '<div style="margin-top:5px; font-size:12px; color:#cbd5e1; line-height:1.5;">' + esc(it.detail) + '</div>' : '') +
+            '</div>';
+          }).join('');
+
+          return '<div style="margin-top:12px; padding-top:10px; border-top:1px solid #1e293b;">' +
+            '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">' +
+              '<span style="font-size:13px; font-weight:900; color:' + esc(m.color) + ';">' + esc(m.icon + ' ' + m.full) + '</span>' +
+              (badgeMeta ? '<span class="wn-stamp">' + esc(badgeMeta) + '</span>' : '') +
+            '</div>' +
+            cards +
+          '</div>';
+        }).join('');
+
+        var panel = document.createElement('div');
+        panel.id = 'wn-history';
+        panel.innerHTML = '<div class="wn-hist-card" role="dialog" aria-modal="true" style="border-color:#a855f7; max-width:680px;">' +
+          '<div class="wn-hist-head"><div>' +
+            '<div class="wn-hist-title" style="color:#e9d5ff;">🚀 Future Updates — Staged Locally (Not Yet Built)</div>' +
+            '<div class="wn-hist-sub">' + esc(up.releaseWindow || 'Queued for next APK/PC build wave') + '</div>' +
+          '</div>' +
+          '<button type="button" class="wn-hist-close" id="wn-hist-close">✕ Close</button></div>' +
+          '<div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:9px;">' +
+            '<button type="button" class="wn-limit-btn" data-mode-switch="PUBLISHED">📜 Published Update Log</button>' +
+            '<button type="button" class="wn-limit-btn active" style="border-color:#a855f7; background:#3b0764; color:#f3e8ff;" data-mode-switch="UPCOMING">🚀 Future / Staged Updates (' + totalAll + ')</button>' +
+          '</div>' +
+          '<div style="margin-top:9px; padding:8px 11px; border-radius:8px; background:#1a1033; border:1px solid #7e22ce; font-size:11.5px; color:#e9d5ff; line-height:1.45;">' +
+            '✨ <strong>Status:</strong> ' + esc(up.summary || 'Completed and tested locally — will move into Published Update Log automatically once built and uploaded.') +
+          '</div>' +
+          '<div style="display:flex; flex-wrap:wrap; gap:5px; margin-top:8px;">' +
+            filterBtns.map(function (b) {
+              var isAct = selId === b.id;
+              return '<button type="button" class="wn-target-btn' + (isAct ? ' active' : '') + '" data-upcoming-filter="' + esc(b.id) + '"' + (isAct ? ' style="border-color:#a855f7; background:#3b0764; color:#f3e8ff;"' : '') + '>' + esc(b.label) + '</button>';
+            }).join('') +
+          '</div>' +
+          sectionsHtml +
+        '</div>';
+        document.body.appendChild(panel);
+      }
 
       function whatsNewHtml(st, appId) {
         if (!st.latest) return '';
@@ -1115,12 +1268,21 @@
           ? ('Showing all ' + total + ' published build' + (total === 1 ? '' : 's'))
           : ('Last ' + entries.length + ' of ' + total + ' published build' + (total === 1 ? '' : 's'));
 
+        var upCount = upcomingTotalCount();
+        var modeToggleHtml = upCount > 0
+          ? '<div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:9px;">' +
+              '<button type="button" class="wn-limit-btn active" data-mode-switch="PUBLISHED">📜 Published Update Log (' + counts.ALL_SUITE + ')</button>' +
+              '<button type="button" class="wn-limit-btn" style="border-color:#a855f7; background:#2e1065; color:#f3e8ff;" data-mode-switch="UPCOMING">🚀 Future / Staged Updates (' + upCount + ')</button>' +
+            '</div>'
+          : '';
+
         var panel = document.createElement('div');
         panel.id = 'wn-history';
         panel.innerHTML = '<div class="wn-hist-card" role="dialog" aria-modal="true">' +
           '<div class="wn-hist-head"><div><div class="wn-hist-title">📜 Update History — ' + esc(appName) + '</div>' +
           '<div class="wn-hist-sub">' + esc(subTxt) + '</div></div>' +
           '<button type="button" class="wn-hist-close" id="wn-hist-close">✕ Close</button></div>' +
+          modeToggleHtml +
           '<div style="display:flex; flex-wrap:wrap; gap:5px; margin-top:8px;">' +
             targetBtns.map(function (t) {
               return '<button type="button" class="wn-target-btn' + (activeHistoryTarget === t.id ? ' active' : '') + '" data-hist-switch="' + esc(t.id) + '">' + esc(t.label) + '</button>';
@@ -1172,7 +1334,7 @@
             var meta = card.querySelector('.meta');
             meta.parentNode.insertBefore(host, meta);
           }
-          host.innerHTML = '<div class="status-row">' + pillHtml(st) + (srcTxt ? '<span class="status-src">' + esc(srcTxt) + '</span>' : '') + '</div>' + whatsNewHtml(st, appId);
+          host.innerHTML = '<div class="status-row">' + pillHtml(st) + (srcTxt ? '<span class="status-src">' + esc(srcTxt) + '</span>' : '') + '</div>' + whatsNewHtml(st, appId) + upcomingStripHtml(appId);
 
           var metaSpans = card.querySelectorAll('.meta span');
           if (metaSpans[1] && app.sizeMb) metaSpans[1].textContent = app.sizeMb + ' MB';
@@ -1197,6 +1359,16 @@
           var allSuiteHeroBtn = document.getElementById('open-all-updates-btn');
           var totalCount = combinedHistoryOf().length;
           if (allSuiteHeroBtn && totalCount) allSuiteHeroBtn.textContent = '📜 All-Suite Update Log (' + totalCount + ')';
+          var upcomingHeroBtn = document.getElementById('open-upcoming-btn');
+          var stagedCount = upcomingTotalCount();
+          if (upcomingHeroBtn) {
+            if (stagedCount > 0) {
+              upcomingHeroBtn.style.display = 'inline-flex';
+              upcomingHeroBtn.textContent = '🚀 Future Updates (' + stagedCount + ' Staged)';
+            } else {
+              upcomingHeroBtn.style.display = 'none';
+            }
+          }
 
         var summary = document.getElementById('suite-status-summary');
         if (!summary) return;
@@ -1232,7 +1404,29 @@
           closeHistory();
           return;
         }
+        if (t.id === 'open-upcoming-btn' || (t.closest && t.closest('#open-upcoming-btn'))) {
+          openUpcoming('ALL_SUITE');
+          return;
+        }
+        var modeBtn = t.closest ? t.closest('[data-mode-switch]') : null;
+        if (modeBtn) {
+          var mMode = modeBtn.getAttribute('data-mode-switch');
+          if (mMode === 'UPCOMING') openUpcoming(activeHistoryTarget);
+          else openHistory(activeHistoryTarget, activeHistoryLimit);
+          return;
+        }
+        var upFilterBtn = t.closest ? t.closest('[data-upcoming-filter]') : null;
+        if (upFilterBtn) {
+          openUpcoming(upFilterBtn.getAttribute('data-upcoming-filter') || 'ALL_SUITE');
+          return;
+        }
+        var upCardStrip = t.closest ? t.closest('.upcoming-card-strip[data-upcoming-app]') : null;
+        if (upCardStrip) {
+          openUpcoming(upCardStrip.getAttribute('data-upcoming-app'));
+          return;
+        }
         if (t.id === 'open-all-updates-btn' || (t.closest && t.closest('#open-all-updates-btn'))) {
+          activeHistoryMode = 'PUBLISHED';
           openHistory('ALL_SUITE', 15);
           return;
         }

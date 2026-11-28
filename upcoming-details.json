@@ -1,0 +1,96 @@
+{
+  "releaseWindow": "Queued for Next Build Wave (Dec 1 GitHub Actions Reset)",
+  "summary": "Completed, unit-tested, and browser-verified locally across the 5-App Suite — ready to compile into Android .APK & PC builds.",
+  "apps": {
+    "TONEFORGE": [
+      {
+        "tag": "VISUAL RIG",
+        "title": "Physical Amp-on-Cabinet Stack & Combo Builder",
+        "detail": "Realistic amp head or combo chassis seated directly on top of matched speaker cabinets (1×12, 2×12, 4×12, 8×10) with visible multi-speaker cone arrays behind woven grille cloth, Open-Back / Closed-Back / Semi-Open / Ported enclosure physics, and 9 selectable speaker drivers (Vintage 30, '68 Greenback M25, Creamback M65, Albion Blue Alnico & more)."
+      },
+      {
+        "tag": "PEDALBOARD & FX LOOP",
+        "title": "Custom Visual Tour Pedalboard with Pre / FX Loop / Post Routing",
+        "detail": "Interactive pedalboard builder where you can add/remove pedals across 11 stompboxes and route each pedal in Front of the Amp, through the Amp's Effects Return Loop (Series Loop or Power-Amp Return Only, plus a Retrofit FX Loop mod for vintage non-master amps), or Post-Cab with accurate DSP stage placement."
+      },
+      {
+        "tag": "HARDWARE UI",
+        "title": "12 Skeuomorphic Amp Faceplates, 11-Node Signal Chain & 19\" Studio Rack",
+        "detail": "Bespoke faceplate artwork and 5 rotary knob styles across all 12 neural amp archetypes, interactive 11-node top signal chain strip with Stacked Rig View, and anodized 19-inch rack units (Forge-EQ4, Chrono-2290, Aether-480L)."
+      },
+      {
+        "tag": "STEMFORGE PRO",
+        "title": "6-Stem Track Isolator, 3-Source Stream Clipper & Stem-to-.TAB Studio",
+        "detail": "Separates songs into Vocals, Lead Guitar, Rhythm Guitar, Bass, Drums & Synth/Keys (instant in-browser STFT DSP + optional local htdemucs_6s sidecar), captures live browser-tab/USB loopback audio, loads direct/cloud audio URLs, docks YouTube/Spotify reference players, and bounces isolated stems to .TAB or 4 DAW tracks."
+      },
+      {
+        "tag": "DRUMFORGE",
+        "title": "DrumForge 12-Pad Studio Drum Machine & Guitarist Pedal View",
+        "detail": "6 physical-modeled + custom .WAV drum kits with Open-to-Closed Hi-Hat choke, 16 multi-part genre grooves, Touch MPC / Step Grid / Pedal Stage views, and 1-click stereo drum stem bounce into the DAW."
+      },
+      {
+        "tag": "SUITE TOOLS",
+        "title": "Real-Time TAP Metronome Rescheduling & Multi-Range Update History",
+        "detail": "Tapping tempo or sliding BPM on the Brass Metronome widget now updates click timing immediately while playing without stopping, and Suite Hub adds Last 5 / 15 / 30 / All + All-Suite update history controls."
+      }
+    ],
+    "FRETFORGE": [
+      {
+        "tag": "HUB & NAVIGATION",
+        "title": "Streamlined Sub-Categorized Feature Hub, Guitar Setup & Instant Search",
+        "detail": "Reorganized workspace into 6 clear clickable category drawers, a dedicated Guitar, Mic & Main Tuner Setup flow, de-duplicated top navigation pills, and '/' instant feature/song/tuning search."
+      },
+      {
+        "tag": "PROGRESS & WINDOWS",
+        "title": "Session-Start Live Skill Radar, Quick Tuner & Options Popover Windows",
+        "detail": "Integrated Rank, Level/XP, Placement Tier, Streak, and Skill Radar into a clean session-start Progress window (reopenable anytime from the top Progress pill), and converted Quick Tuner and Options pills into matching floating windows."
+      },
+      {
+        "tag": "THEMES",
+        "title": "High-Contrast Vellum & Theme-Unlocked High-Fret Sharpness Alert",
+        "detail": "Upgraded light-on-light text, Open pills, and badges for crisp readability in Vellum mode, and unlocked the High-Fret Sharpness setup alert from OLED styling so it adapts cleanly across Obsidian, Vellum, and OLED."
+      },
+      {
+        "tag": "STEMFORGE PRO",
+        "title": "6-Stem Track Isolator, Streaming Tab Clipper & Stem-to-3D Highway .TAB",
+        "detail": "Isolate Vocals, Lead Guitar, Rhythm Guitar, Bass, Drums & Synth/Keys from local audio files, live browser-tab / USB loopback capture, or direct cloud URLs (plus YouTube/Spotify reference embed dock), then transcribe Lead, Rhythm, or Bass stems straight onto the 3D Play-Along Highway."
+      },
+      {
+        "tag": "DRUMFORGE",
+        "title": "DrumForge 12-Pad Studio Drum Machine Integration",
+        "detail": "Practice along with 16 multi-part genre drum grooves, Ghost/Flam/Roll step sequencing, custom keyboard mapping, and hands-free guitarist pedal controls."
+      },
+      {
+        "tag": "SUITE TOOLS",
+        "title": "Real-Time TAP Metronome Rescheduling & Multi-Range Update History",
+        "detail": "Live phase-locked TAP tempo and BPM slider updates while the click is running (no Stop/Start required), plus Last 5 / 15 / 30 / All update history buttons in Suite Hub."
+      }
+    ],
+    "GUITARFORGE": [
+      {
+        "tag": "METRONOME & WIDGETS",
+        "title": "Live Phase-Locked TAP Tempo & Vellum Widget Styling",
+        "detail": "Brass Metronome widget immediately updates audible click tempo and delay readouts on every TAP or BPM slider drag while playing, with full Vellum / Obsidian / OLED theme contrast."
+      },
+      {
+        "tag": "SUITE HUB",
+        "title": "Multi-Range Update History (Last 5 / 15 / 30 / All) & Quartet Hub Log",
+        "detail": "Added App Updates, All-Suite Log, Future Updates, and Quartet Hub changelog buttons so you can browse the complete build timeline across all 5 Forge apps and PC Studio."
+      }
+    ],
+    "PRECISION_STROBE": [
+      {
+        "tag": "SUITE & WIDGETS",
+        "title": "Live TAP Metronome Rescheduling, Vellum Parity & Full Update History",
+        "detail": "Immediate live click tempo updates when tapping or dragging BPM while the Brass Metronome is running, synced Studio Brass Vellum theme rules, and Last 5 / 15 / 30 / All Suite Update History."
+      }
+    ],
+    "EARFORGE": [
+      {
+        "tag": "SUITE & WIDGETS",
+        "title": "Live TAP Metronome Rescheduling, Vellum Parity & Full Update History",
+        "detail": "Immediate live click tempo updates when tapping or dragging BPM while the Brass Metronome is running, synced Studio Brass Vellum theme rules, and Last 5 / 15 / 30 / All Suite Update History."
+      }
+    ]
+  }
+}

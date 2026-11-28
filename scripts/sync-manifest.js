@@ -243,6 +243,12 @@ function main() {
     const info = inspectApk(apkPath);
     if (applyApkInfoToApp(app, info, notesForApp(notesMap, appId), stampIso)) {
       changed.push(appId);
+      if (manifest.upcomingUpdates && manifest.upcomingUpdates.apps && manifest.upcomingUpdates.apps[appId]) {
+        const stg = manifest.upcomingUpdates.apps[appId];
+        if (!stg.targetSwBuild || !info.swBuild || info.swBuild >= stg.targetSwBuild) {
+          delete manifest.upcomingUpdates.apps[appId];
+        }
+      }
       console.log(`+ ${appId}: seq ${app.releaseSeq} · versionCode ${info.androidVersionCode} · sw v${info.swBuild} · ${info.sizeMb} MB · ${info.sha256}`);
     } else {
       console.log(`= ${appId}: unchanged (${info.sha256})`);
@@ -271,6 +277,14 @@ function main() {
   }
   manifest.updatedAt = stampIso;
   manifest.historyCap = HISTORY_CAP;
+  if (manifest.upcomingUpdates && manifest.upcomingUpdates.apps) {
+    let rem = 0;
+    for (const v of Object.values(manifest.upcomingUpdates.apps)) {
+      rem += Array.isArray(v && v.items) ? v.items.length : 0;
+    }
+    manifest.upcomingUpdates.totalItems = rem;
+    manifest.upcomingUpdates.updatedAt = stampIso;
+  }
   if (args.dryRun) {
     console.log(JSON.stringify(manifest, null, 2));
     return;
