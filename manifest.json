@@ -1279,14 +1279,19 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-11-29T12:43:16Z",
+    "updatedAt": "2026-11-29T18:47:33Z",
     "releaseWindow": "Queued for Next Build Wave (Dec 1 GitHub Actions Reset)",
     "summary": "Completed, unit-tested, and browser-verified locally across the 5-App Suite — ready to compile into Android .APK & PC builds.",
-    "totalItems": 21,
+    "totalItems": 26,
     "apps": {
       "TONEFORGE": {
-        "commitsAhead": 5,
+        "commitsAhead": 6,
         "commits": [
+          {
+            "hash": "24b7385",
+            "dateIso": "2026-11-29T11:46:44-07:00",
+            "subject": "feat(rig): 18 iconic .NAM amps, Head/Combo switch fix, exact 2D dual-mic & SoloCaster checklist"
+          },
           {
             "hash": "a697ab6",
             "dateIso": "2026-11-29T05:42:30-07:00",
@@ -1314,13 +1319,13 @@
           }
         ],
         "publishedSwBuild": 466,
-        "targetSwBuild": 474,
-        "updatedAt": "2026-11-29T05:42:30-07:00",
+        "targetSwBuild": 479,
+        "updatedAt": "2026-11-29T11:46:44-07:00",
         "items": [
           {
-            "tag": "VISUAL RIG",
-            "title": "Physical Amp-on-Cabinet Stack & Combo Builder",
-            "detail": "Realistic amp head or combo chassis seated directly on top of matched speaker cabinets (1×12, 2×12, 4×12, 8×10) with visible multi-speaker cone arrays behind woven grille cloth, Open-Back / Closed-Back / Semi-Open / Ported enclosure physics, and 9 selectable speaker drivers (Vintage 30, '68 Greenback M25, Creamback M65, Albion Blue Alnico & more)."
+            "tag": "VISUAL RIG & AMPS",
+            "title": "18 Iconic .NAM Amp Archetypes, 16 Stack Loadouts, 15 Legends Rigs & Exact 2D Dual-Mic Placement",
+            "detail": "Expanded the neural amp collection to 18 iconic Spirit-of-the-Legends archetypes (adding '65 Club-22, '84 Dimensional-120, '59 Golden-Weave 4×10, '64 Beano Blues-45, '71 Citrus OR-120 & '85 Pacific Mark-IIC+) with bespoke faceplates and a 4×10\" Tweed Alnico speaker array, fixed Vellum/Obsidian Head vs. Combo segmented switch styling, and added exact 0.0px 2D SVG-matrix Mic A / Mic B click-and-drag placement across every speaker cone."
           },
           {
             "tag": "PEDALBOARD & FX LOOP",
@@ -1356,12 +1361,22 @@
             "tag": "SUITE TOOLS",
             "title": "Real-Time TAP Metronome Rescheduling & Multi-Range Update History",
             "detail": "Tapping tempo or sliding BPM on the Brass Metronome widget now updates click timing immediately while playing without stopping, and Suite Hub adds Last 5 / 15 / 30 / All + All-Suite update history controls."
+          },
+          {
+            "tag": "USB GUITAR INPUT",
+            "title": "OneOdio SoloCaster & USB-C Creator Mixer Auto-Detection + Hardware OFF/ON Checklist",
+            "detail": "Auto-detects USB-C podcast/creator mixers (OneOdio SoloCaster, MaonoCaster, Fifine, RodeCaster) even behind Windows 'Default - Microphone (...)' labels, locks Auto 1/2 channel routing, and displays a tailored hardware switch checklist (TURN OFF Denoise, Reverb/Voice FX, Loopback & +48V; TURN ON 1/4\" Combo ~70% & wired headphones)."
           }
         ]
       },
       "FRETFORGE": {
-        "commitsAhead": 5,
+        "commitsAhead": 6,
         "commits": [
+          {
+            "hash": "5fd2901",
+            "dateIso": "2026-11-29T11:46:44-07:00",
+            "subject": "feat(highway): synced Karplus-Strong band guitar, Listen mode, audio lock & SoloCaster checklist"
+          },
           {
             "hash": "0f745de",
             "dateIso": "2026-11-29T05:42:29-07:00",
@@ -1389,8 +1404,8 @@
           }
         ],
         "publishedSwBuild": 83,
-        "targetSwBuild": 95,
-        "updatedAt": "2026-11-29T05:42:29-07:00",
+        "targetSwBuild": 98,
+        "updatedAt": "2026-11-29T11:46:44-07:00",
         "items": [
           {
             "tag": "HUB & NAVIGATION",
@@ -1436,12 +1451,22 @@
             "tag": "SUITE TOOLS",
             "title": "Real-Time TAP Metronome Rescheduling & Multi-Range Update History",
             "detail": "Live phase-locked TAP tempo and BPM slider updates while the click is running (no Stop/Start required), plus Last 5 / 15 / 30 / All update history buttons in Suite Hub."
+          },
+          {
+            "tag": "HIGHWAY BAND SYNC",
+            "title": "Bar-Aligned Song Highway, Karplus-Strong Guitar Synth, Listen Mode & Audio Lock",
+            "detail": "Synchronized all 38 verified .TAB songs to exact musical bar boundaries with proportional rhythm spacing, added polyphonic Karplus-Strong guitar waveguide + amp overdrive playback (Full Band / Backing Only / Click Only) with root-following bass, added zero-false-MISS Listen & Play-Along mode when the mic is off, enforced single-transport mutual exclusion across all audio engines, and integrated the OneOdio SoloCaster / USB-C mixer setup checklist."
           }
         ]
       },
       "GUITARFORGE": {
-        "commitsAhead": 2,
+        "commitsAhead": 3,
         "commits": [
+          {
+            "hash": "78dcb08",
+            "dateIso": "2026-11-29T11:46:44-07:00",
+            "subject": "feat(input): OneOdio SoloCaster & USB-C mixer auto-detect + hardware OFF/ON checklist"
+          },
           {
             "hash": "d379715",
             "dateIso": "2026-11-28T15:52:12-07:00",
@@ -1454,9 +1479,14 @@
           }
         ],
         "publishedSwBuild": 795,
-        "targetSwBuild": 796,
-        "updatedAt": "2026-11-28T15:52:12-07:00",
+        "targetSwBuild": 797,
+        "updatedAt": "2026-11-29T11:46:44-07:00",
         "items": [
+          {
+            "tag": "USB GUITAR INPUT",
+            "title": "OneOdio SoloCaster & USB-C Creator Mixer Auto-Detect + Hardware Switch Checklist",
+            "detail": "Recognizes USB-C creator mixers and 2-input interfaces automatically (including Windows 'Default - Microphone (...)' device labels) and guides users through turning OFF Denoise, Voice FX, Loopback & +48V for pure Dry-DI tone."
+          },
           {
             "tag": "METRONOME & WIDGETS",
             "title": "Live Phase-Locked TAP Tempo & Vellum Widget Styling",
@@ -1470,8 +1500,13 @@
         ]
       },
       "PRECISION_STROBE": {
-        "commitsAhead": 2,
+        "commitsAhead": 3,
         "commits": [
+          {
+            "hash": "3527e0e",
+            "dateIso": "2026-11-29T11:46:44-07:00",
+            "subject": "feat(input): OneOdio SoloCaster & USB-C mixer auto-detect + hardware OFF/ON checklist"
+          },
           {
             "hash": "c4271af",
             "dateIso": "2026-11-28T15:52:12-07:00",
@@ -1484,9 +1519,14 @@
           }
         ],
         "publishedSwBuild": 68,
-        "targetSwBuild": 69,
-        "updatedAt": "2026-11-28T15:52:12-07:00",
+        "targetSwBuild": 70,
+        "updatedAt": "2026-11-29T11:46:44-07:00",
         "items": [
+          {
+            "tag": "USB GUITAR INPUT",
+            "title": "OneOdio SoloCaster & USB-C Mixer Auto-Detect + Pure Pitch Input Checklist",
+            "detail": "Auto-detects USB-C creator mixers and 2-channel interfaces with an inline hardware OFF/ON checklist (Denoise, Reverb/FX, Loopback & +48V OFF) for rock-solid strobe pitch tracking."
+          },
           {
             "tag": "SUITE & WIDGETS",
             "title": "Live TAP Metronome Rescheduling, Vellum Parity & Full Update History",
@@ -1495,8 +1535,13 @@
         ]
       },
       "EARFORGE": {
-        "commitsAhead": 2,
+        "commitsAhead": 3,
         "commits": [
+          {
+            "hash": "b6b24db",
+            "dateIso": "2026-11-29T11:46:44-07:00",
+            "subject": "feat(input): OneOdio SoloCaster & USB-C mixer auto-detect + hardware OFF/ON checklist"
+          },
           {
             "hash": "34413df",
             "dateIso": "2026-11-28T15:52:13-07:00",
@@ -1509,9 +1554,14 @@
           }
         ],
         "publishedSwBuild": 120,
-        "targetSwBuild": 121,
-        "updatedAt": "2026-11-28T15:52:13-07:00",
+        "targetSwBuild": 122,
+        "updatedAt": "2026-11-29T11:46:44-07:00",
         "items": [
+          {
+            "tag": "USB GUITAR INPUT",
+            "title": "OneOdio SoloCaster & USB-C Mixer Auto-Detect + Hardware OFF/ON Checklist",
+            "detail": "Auto-detects USB-C creator mixers and 2-channel interfaces with step-by-step hardware switch guidance for clean fretboard & ear-training input."
+          },
           {
             "tag": "SUITE & WIDGETS",
             "title": "Live TAP Metronome Rescheduling, Vellum Parity & Full Update History",

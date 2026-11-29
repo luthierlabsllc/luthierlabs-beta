@@ -4,9 +4,9 @@
   "apps": {
     "TONEFORGE": [
       {
-        "tag": "VISUAL RIG",
-        "title": "Physical Amp-on-Cabinet Stack & Combo Builder",
-        "detail": "Realistic amp head or combo chassis seated directly on top of matched speaker cabinets (1×12, 2×12, 4×12, 8×10) with visible multi-speaker cone arrays behind woven grille cloth, Open-Back / Closed-Back / Semi-Open / Ported enclosure physics, and 9 selectable speaker drivers (Vintage 30, '68 Greenback M25, Creamback M65, Albion Blue Alnico & more)."
+        "tag": "VISUAL RIG & AMPS",
+        "title": "18 Iconic .NAM Amp Archetypes, 16 Stack Loadouts, 15 Legends Rigs & Exact 2D Dual-Mic Placement",
+        "detail": "Expanded the neural amp collection to 18 iconic Spirit-of-the-Legends archetypes (adding '65 Club-22, '84 Dimensional-120, '59 Golden-Weave 4×10, '64 Beano Blues-45, '71 Citrus OR-120 & '85 Pacific Mark-IIC+) with bespoke faceplates and a 4×10\" Tweed Alnico speaker array, fixed Vellum/Obsidian Head vs. Combo segmented switch styling, and added exact 0.0px 2D SVG-matrix Mic A / Mic B click-and-drag placement across every speaker cone."
       },
       {
         "tag": "PEDALBOARD & FX LOOP",
@@ -42,6 +42,11 @@
         "tag": "SUITE TOOLS",
         "title": "Real-Time TAP Metronome Rescheduling & Multi-Range Update History",
         "detail": "Tapping tempo or sliding BPM on the Brass Metronome widget now updates click timing immediately while playing without stopping, and Suite Hub adds Last 5 / 15 / 30 / All + All-Suite update history controls."
+      },
+      {
+        "tag": "USB GUITAR INPUT",
+        "title": "OneOdio SoloCaster & USB-C Creator Mixer Auto-Detection + Hardware OFF/ON Checklist",
+        "detail": "Auto-detects USB-C podcast/creator mixers (OneOdio SoloCaster, MaonoCaster, Fifine, RodeCaster) even behind Windows 'Default - Microphone (...)' labels, locks Auto 1/2 channel routing, and displays a tailored hardware switch checklist (TURN OFF Denoise, Reverb/Voice FX, Loopback & +48V; TURN ON 1/4\" Combo ~70% & wired headphones)."
       }
     ],
     "FRETFORGE": [
@@ -89,9 +94,19 @@
         "tag": "SUITE TOOLS",
         "title": "Real-Time TAP Metronome Rescheduling & Multi-Range Update History",
         "detail": "Live phase-locked TAP tempo and BPM slider updates while the click is running (no Stop/Start required), plus Last 5 / 15 / 30 / All update history buttons in Suite Hub."
+      },
+      {
+        "tag": "HIGHWAY BAND SYNC",
+        "title": "Bar-Aligned Song Highway, Karplus-Strong Guitar Synth, Listen Mode & Audio Lock",
+        "detail": "Synchronized all 38 verified .TAB songs to exact musical bar boundaries with proportional rhythm spacing, added polyphonic Karplus-Strong guitar waveguide + amp overdrive playback (Full Band / Backing Only / Click Only) with root-following bass, added zero-false-MISS Listen & Play-Along mode when the mic is off, enforced single-transport mutual exclusion across all audio engines, and integrated the OneOdio SoloCaster / USB-C mixer setup checklist."
       }
     ],
     "GUITARFORGE": [
+      {
+        "tag": "USB GUITAR INPUT",
+        "title": "OneOdio SoloCaster & USB-C Creator Mixer Auto-Detect + Hardware Switch Checklist",
+        "detail": "Recognizes USB-C creator mixers and 2-input interfaces automatically (including Windows 'Default - Microphone (...)' device labels) and guides users through turning OFF Denoise, Voice FX, Loopback & +48V for pure Dry-DI tone."
+      },
       {
         "tag": "METRONOME & WIDGETS",
         "title": "Live Phase-Locked TAP Tempo & Vellum Widget Styling",
@@ -105,12 +120,22 @@
     ],
     "PRECISION_STROBE": [
       {
+        "tag": "USB GUITAR INPUT",
+        "title": "OneOdio SoloCaster & USB-C Mixer Auto-Detect + Pure Pitch Input Checklist",
+        "detail": "Auto-detects USB-C creator mixers and 2-channel interfaces with an inline hardware OFF/ON checklist (Denoise, Reverb/FX, Loopback & +48V OFF) for rock-solid strobe pitch tracking."
+      },
+      {
         "tag": "SUITE & WIDGETS",
         "title": "Live TAP Metronome Rescheduling, Vellum Parity & Full Update History",
         "detail": "Immediate live click tempo updates when tapping or dragging BPM while the Brass Metronome is running, synced Studio Brass Vellum theme rules, and Last 5 / 15 / 30 / All Suite Update History."
       }
     ],
     "EARFORGE": [
+      {
+        "tag": "USB GUITAR INPUT",
+        "title": "OneOdio SoloCaster & USB-C Mixer Auto-Detect + Hardware OFF/ON Checklist",
+        "detail": "Auto-detects USB-C creator mixers and 2-channel interfaces with step-by-step hardware switch guidance for clean fretboard & ear-training input."
+      },
       {
         "tag": "SUITE & WIDGETS",
         "title": "Live TAP Metronome Rescheduling, Vellum Parity & Full Update History",
