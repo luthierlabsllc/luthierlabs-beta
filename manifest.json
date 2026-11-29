@@ -1279,14 +1279,19 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-11-29T11:25:38Z",
+    "updatedAt": "2026-11-29T12:43:16Z",
     "releaseWindow": "Queued for Next Build Wave (Dec 1 GitHub Actions Reset)",
     "summary": "Completed, unit-tested, and browser-verified locally across the 5-App Suite — ready to compile into Android .APK & PC builds.",
-    "totalItems": 19,
+    "totalItems": 21,
     "apps": {
       "TONEFORGE": {
-        "commitsAhead": 4,
+        "commitsAhead": 5,
         "commits": [
+          {
+            "hash": "a697ab6",
+            "dateIso": "2026-11-29T05:42:30-07:00",
+            "subject": "feat(ux): 4 Studio Rack tool drawers, Spacebar transport & DrumForge Vellum/playhead/mixer polish"
+          },
           {
             "hash": "a2d1a12",
             "dateIso": "2026-11-29T04:25:04-07:00",
@@ -1309,8 +1314,8 @@
           }
         ],
         "publishedSwBuild": 466,
-        "targetSwBuild": 473,
-        "updatedAt": "2026-11-29T04:25:04-07:00",
+        "targetSwBuild": 474,
+        "updatedAt": "2026-11-29T05:42:30-07:00",
         "items": [
           {
             "tag": "VISUAL RIG",
@@ -1343,6 +1348,11 @@
             "detail": "Upgraded DrumForge 12-pad synthesis (decorrelated stereo 20-strand snare wires, 8-mode FM B20 bronze cymbals, round-robin humanization, velocity-to-timbre filtering, and live Birch Room IR + 2× Tape Shaper + Punch Bus), fixed phase-integrated kick sweeps across DAW stems, and upgraded HexaForge Guitar-to-Synth with band-limited PolyBLEP oscillators, a 4-pole resonant Moog/Juno Ladder filter, and stereo dual-LFO BBD Chorus."
           },
           {
+            "tag": "CONSOLE & MIXER UX",
+            "title": "Categorized Studio Rack Drawers, Spacebar Transport & DrumForge Vellum/Mixer Polish",
+            "detail": "Streamlined the 27-button top bar into a single-line Scenes + Primary Actions console with 4 categorized Studio Tool Drawers (Band & Jam, Import & Charts, MIDI/Stage/Vocal, Project & System), added Spacebar Play/Stop, and upgraded DrumForge with full Vellum/OLED contrast, a moving step-header playhead LED, per-voice Pan, and live Tape/Vol faders."
+          },
+          {
             "tag": "SUITE TOOLS",
             "title": "Real-Time TAP Metronome Rescheduling & Multi-Range Update History",
             "detail": "Tapping tempo or sliding BPM on the Brass Metronome widget now updates click timing immediately while playing without stopping, and Suite Hub adds Last 5 / 15 / 30 / All + All-Suite update history controls."
@@ -1350,8 +1360,13 @@
         ]
       },
       "FRETFORGE": {
-        "commitsAhead": 4,
+        "commitsAhead": 5,
         "commits": [
+          {
+            "hash": "0f745de",
+            "dateIso": "2026-11-29T05:42:29-07:00",
+            "subject": "feat(ux): playing-first transport deck, collapsible catalogs, Music-Stand Focus mode & DrumForge Vellum/mixer polish"
+          },
           {
             "hash": "4934aaf",
             "dateIso": "2026-11-29T04:25:02-07:00",
@@ -1374,8 +1389,8 @@
           }
         ],
         "publishedSwBuild": 83,
-        "targetSwBuild": 94,
-        "updatedAt": "2026-11-29T04:25:02-07:00",
+        "targetSwBuild": 95,
+        "updatedAt": "2026-11-29T05:42:29-07:00",
         "items": [
           {
             "tag": "HUB & NAVIGATION",
@@ -1411,6 +1426,11 @@
             "tag": "HIGHWAY & THEMES",
             "title": "7 Custom Shop Fretboard/Inlay Themes + 1–4 Bar Sight-Read Horizon",
             "detail": "Choose Rosewood + Pearloid Blocks, Ebony + Sharktooth, Maple + Black Dots, Roasted Flame + Abalone, '61 Trapezoids, Private Birds, or Studio Obsidian (matching both the Highway, zoomed fingerboard & FretForge app layout), plus 1 / 2 / 3 / 4 Bar lookahead controls to read much farther up the highway."
+          },
+          {
+            "tag": "PLAYING-FIRST UX",
+            "title": "Above-the-Fold Transport Deck, Collapsible 52-Drill/38-Song Browser & Music-Stand Focus",
+            "detail": "Added a primary Practice Transport Deck (Play/Stop with Spacebar, inline -5/-1/+1/+5 & Tap BPM, Hear, DrumForge & Focus), collapsible Prev/Next drill & song browsers with Pin Open so the 60fps Highway sits above the fold, Music-Stand Focus Mode (Esc to exit), DrumForge Vellum/Pan/Tape polish, and debug-only Sim gating."
           },
           {
             "tag": "SUITE TOOLS",
