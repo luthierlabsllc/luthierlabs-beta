@@ -1279,10 +1279,10 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-11-28T22:52:13Z",
+    "updatedAt": "2026-11-29T07:47:42Z",
     "releaseWindow": "Queued for Next Build Wave (Dec 1 GitHub Actions Reset)",
     "summary": "Completed, unit-tested, and browser-verified locally across the 5-App Suite — ready to compile into Android .APK & PC builds.",
-    "totalItems": 16,
+    "totalItems": 17,
     "apps": {
       "TONEFORGE": {
         "commitsAhead": 3,
@@ -1340,8 +1340,13 @@
         ]
       },
       "FRETFORGE": {
-        "commitsAhead": 2,
+        "commitsAhead": 3,
         "commits": [
+          {
+            "hash": "b0e873e",
+            "dateIso": "2026-11-29T00:47:42-07:00",
+            "subject": "feat(highway): 7 Custom Shop fretboard/inlay themes, matching layout palettes & 1-4 bar sight-read horizon"
+          },
           {
             "hash": "38a822a",
             "dateIso": "2026-11-28T15:52:12-07:00",
@@ -1354,8 +1359,8 @@
           }
         ],
         "publishedSwBuild": 83,
-        "targetSwBuild": 92,
-        "updatedAt": "2026-11-28T15:52:12-07:00",
+        "targetSwBuild": 93,
+        "updatedAt": "2026-11-29T00:47:42-07:00",
         "items": [
           {
             "tag": "HUB & NAVIGATION",
@@ -1381,6 +1386,11 @@
             "tag": "DRUMFORGE",
             "title": "DrumForge 12-Pad Studio Drum Machine Integration",
             "detail": "Practice along with 16 multi-part genre drum grooves, Ghost/Flam/Roll step sequencing, custom keyboard mapping, and hands-free guitarist pedal controls."
+          },
+          {
+            "tag": "HIGHWAY & THEMES",
+            "title": "7 Custom Shop Fretboard/Inlay Themes + 1–4 Bar Sight-Read Horizon",
+            "detail": "Choose Rosewood + Pearloid Blocks, Ebony + Sharktooth, Maple + Black Dots, Roasted Flame + Abalone, '61 Trapezoids, Private Birds, or Studio Obsidian (matching both the Highway, zoomed fingerboard & FretForge app layout), plus 1 / 2 / 3 / 4 Bar lookahead controls to read much farther up the highway."
           },
           {
             "tag": "SUITE TOOLS",
