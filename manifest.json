@@ -1279,14 +1279,19 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-11-29T07:47:42Z",
+    "updatedAt": "2026-11-29T11:25:38Z",
     "releaseWindow": "Queued for Next Build Wave (Dec 1 GitHub Actions Reset)",
     "summary": "Completed, unit-tested, and browser-verified locally across the 5-App Suite — ready to compile into Android .APK & PC builds.",
-    "totalItems": 17,
+    "totalItems": 19,
     "apps": {
       "TONEFORGE": {
-        "commitsAhead": 3,
+        "commitsAhead": 4,
         "commits": [
+          {
+            "hash": "a2d1a12",
+            "dateIso": "2026-11-29T04:25:04-07:00",
+            "subject": "feat(dsp): PolyBLEP ladder/BBD-chorus synths, FM bronze cymbals, stereo snare wires & live DrumForge room bus"
+          },
           {
             "hash": "9821813",
             "dateIso": "2026-11-28T15:52:12-07:00",
@@ -1304,8 +1309,8 @@
           }
         ],
         "publishedSwBuild": 466,
-        "targetSwBuild": 472,
-        "updatedAt": "2026-11-28T15:52:12-07:00",
+        "targetSwBuild": 473,
+        "updatedAt": "2026-11-29T04:25:04-07:00",
         "items": [
           {
             "tag": "VISUAL RIG",
@@ -1333,6 +1338,11 @@
             "detail": "6 physical-modeled + custom .WAV drum kits with Open-to-Closed Hi-Hat choke, 16 multi-part genre grooves, Touch MPC / Step Grid / Pedal Stage views, and 1-click stereo drum stem bounce into the DAW."
           },
           {
+            "tag": "DRUM & SYNTH DSP",
+            "title": "Authentic Acoustic Drum Modeling, Live Room Bus & PolyBLEP Analog Synths",
+            "detail": "Upgraded DrumForge 12-pad synthesis (decorrelated stereo 20-strand snare wires, 8-mode FM B20 bronze cymbals, round-robin humanization, velocity-to-timbre filtering, and live Birch Room IR + 2× Tape Shaper + Punch Bus), fixed phase-integrated kick sweeps across DAW stems, and upgraded HexaForge Guitar-to-Synth with band-limited PolyBLEP oscillators, a 4-pole resonant Moog/Juno Ladder filter, and stereo dual-LFO BBD Chorus."
+          },
+          {
             "tag": "SUITE TOOLS",
             "title": "Real-Time TAP Metronome Rescheduling & Multi-Range Update History",
             "detail": "Tapping tempo or sliding BPM on the Brass Metronome widget now updates click timing immediately while playing without stopping, and Suite Hub adds Last 5 / 15 / 30 / All + All-Suite update history controls."
@@ -1340,8 +1350,13 @@
         ]
       },
       "FRETFORGE": {
-        "commitsAhead": 3,
+        "commitsAhead": 4,
         "commits": [
+          {
+            "hash": "4934aaf",
+            "dateIso": "2026-11-29T04:25:02-07:00",
+            "subject": "feat(audio): authentic physical-modeled drums, 44.1kHz trio, stereo room bus & analog chorus synths"
+          },
           {
             "hash": "b0e873e",
             "dateIso": "2026-11-29T00:47:42-07:00",
@@ -1359,8 +1374,8 @@
           }
         ],
         "publishedSwBuild": 83,
-        "targetSwBuild": 93,
-        "updatedAt": "2026-11-29T00:47:42-07:00",
+        "targetSwBuild": 94,
+        "updatedAt": "2026-11-29T04:25:02-07:00",
         "items": [
           {
             "tag": "HUB & NAVIGATION",
@@ -1386,6 +1401,11 @@
             "tag": "DRUMFORGE",
             "title": "DrumForge 12-Pad Studio Drum Machine Integration",
             "detail": "Practice along with 16 multi-part genre drum grooves, Ghost/Flam/Roll step sequencing, custom keyboard mapping, and hands-free guitarist pedal controls."
+          },
+          {
+            "tag": "DRUM & SYNTH DSP",
+            "title": "Studio Birch Room Drums, 44.1 kHz Real Feel Trio & Warm Rhodes/Chorus Pads",
+            "detail": "Raised Real Feel Trio from 22.05 kHz to full 44.1 kHz studio audio with finger-rolled Fender Rhodes MkI comping, upgraded Highway/Jam grooves with a stereo Birch Tracking Room IR + 3-mode SVF wire snares + 6-ratio FM bronze hi-hats + stereo analog-chorused chord pads, and wired DrumForge live playback through its Room, Tape & Punch master bus with round-robin velocity timbre."
           },
           {
             "tag": "HIGHWAY & THEMES",
