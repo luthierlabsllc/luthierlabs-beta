@@ -133,9 +133,9 @@
         "detail": "Brass Metronome widget immediately updates audible click tempo and delay readouts on every TAP or BPM slider drag while playing, with full Vellum / Obsidian / OLED theme contrast."
       },
       {
-        "tag": "SUITE HUB",
-        "title": "Multi-Range Update History (Last 5 / 15 / 30 / All) & Quartet Hub Log",
-        "detail": "Added App Updates, All-Suite Log, Future Updates, and Quartet Hub changelog buttons so you can browse the complete build timeline across all 5 Forge apps and PC Studio."
+        "tag": "SUITE HUB & OMNIBOX",
+        "title": "Unified 5-App Omnibox Slash Registry & Multi-Range Update History (Last 5 / 15 / 30 / All)",
+        "detail": "Synced the Studio Brass 2.0 '/' Omnibox with 17 new cross-app commands (/sustain, /railsback, /pegturn, /sleeptmr, /nsdr, /synesthesia, /tritone, /songslicer, /tonecracker, /soundcheck, /luthierxray, /bendear, /pocket, /soundstage, /earduel, /dailygauntlet, /earpassport) and added App Updates, All-Suite Log, Future Updates & Quartet Hub changelog buttons."
       }
     ],
     "PRECISION_STROBE": [
