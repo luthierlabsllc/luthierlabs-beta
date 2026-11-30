@@ -142,6 +142,26 @@
     ],
     "EARFORGE": [
       {
+        "tag": "TONE CRACKER & SOUNDCHECK",
+        "title": "4-Knob Blind Rig Tone Cracker Safe, Live Soundcheck Defuser & Luthier X-Ray",
+        "detail": "Dial Pickup Coil, Drive/Clipping, Mid Voicing & Cab/Ambience in real time to crack mystery guitar rigs (with 1-tap LLTF1_ rig beam to ToneForge), sweep a live WebAudio surgical notch/HPF/180° phase strip to defuse stage feedback & ground hum before the 15s console fuse blows, and diagnose Series/Parallel/OOP wiring, Stratitis wolf pull, high-fret sitar buzz & spruce tap-tones."
+      },
+      {
+        "tag": "TOUCH NECK, POCKET & 3D",
+        "title": "Playable 12-Fret Bend-By-Ear Touch Neck (+ Live Mic), Pocket Microscope & 3D Soundstage",
+        "detail": "Tap expressive blues/soul riffs directly on a playable 6-string SVG fingerboard (or hum/play via McLeod/YIN live mic pitch tracking) and pull blind +50¢ to +300¢ string bends by ear, lock rushed/laid-back grooves with a -45..+45 ms Feel Jog-Wheel or 1-bar silent Blackout Beat-1 Drop, and drag instrument pucks across a 180° binaural 3D Stereo Soundstage Radar."
+      },
+      {
+        "tag": "DAILY SEED, DUEL & PASSPORT",
+        "title": "EarForge Daily #Day Global Gauntlet, 2-Player Buzzer Duel & 8-Band Golden-Ear Passport",
+        "detail": "Play a deterministic calendar-seeded 5-round daily gauntlet with Wordle-style text copy & downloadable Studio Brass .SVG scorecard, battle head-to-head on one device in 2-Player Split-Screen Buzzer Duel with lockout & steal rules, and export your personal 8-band 125 Hz – 8 kHz Psychoacoustic Audiogram & Golden-Ear Certificate .SVG."
+      },
+      {
+        "tag": "NEUROFORGE SLEEP & NSDR",
+        "title": "3-Step Sleep TMR (-24 dBFS OLED Drift), NSDR Harmonic Bath, 20× Replay & Synesthesia Lab",
+        "detail": "Evidence-based Neuro & Sleep wing featuring a Bedside & Charger Prep Checklist (live battery sensor, 1-tap Whisper Volume Calibrator, optional Soft Whisper Voice toggle, Stereo 5.5 Hz Binaural vs. Bedside Speaker mode & 15–30 min auto-silence), 3-Step Sleep TMR with Morning Primed-vs-Control Lift check, 4s/6s Eyes-Closed NSDR Harmonic Bath, NIH 10-second 20× Micro-Replay pauses, 12-color Chromesthesia Halos & Diana Deutsch's Shepard-Tone Tritone Paradox."
+      },
+      {
         "tag": "USB GUITAR INPUT",
         "title": "OneOdio SoloCaster & USB-C Mixer Auto-Detect + Hardware OFF/ON Checklist",
         "detail": "Auto-detects USB-C creator mixers and 2-channel interfaces with step-by-step hardware switch guidance for clean fretboard & ear-training input."
