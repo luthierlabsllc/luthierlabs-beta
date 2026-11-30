@@ -1279,14 +1279,41 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-11-30T13:46:20Z",
+    "updatedAt": "2026-11-30T22:08:14Z",
     "releaseWindow": "Queued for Next Build Wave (Dec 1 GitHub Actions Reset)",
     "summary": "Completed, unit-tested, and browser-verified locally across the 5-App Suite — ready to compile into Android .APK & PC builds.",
-    "totalItems": 39,
+    "latestHighlights": [
+      {
+        "appId": "GUITARFORGE",
+        "badge": "🛠️ GuitarForge UI",
+        "text": "Decluttered desktop console (removed duplicate Cockpit mode pills & cryptic #6F/7C tags) + scrollable, searchable 2-column sub-categorized Cockpit drawers across all 54 tools."
+      },
+      {
+        "appId": "PRECISION_STROBE",
+        "badge": "🎯 Strobe Tuner UI",
+        "text": "Replaced the 26-button header wall with a 5-control primary tuning console, Favorite Tunings bar, 3-card Setup panel, and 4 plain-English Studio Brass bench drawers."
+      },
+      {
+        "appId": "EARFORGE",
+        "badge": "👂 EarForge 5-Pillar UI",
+        "text": "Consolidated 8 wrapping tabs & 6 loose header buttons into 5 clear pillars (Play & Duel, Fretboard & Pocket, Tone/Mix & Songs, Neuro & Sleep, Passport & Rx) + collapsible Gear/Suite drawer."
+      },
+      {
+        "appId": "ALL_SUITE",
+        "badge": "🧰 All-5 Suite Toolbox",
+        "text": "Grouped mobile Toolbox sheets into clear workflow sections (Audio & Practice, Song/Score, Stage & Sync, Diagnostics) and synced 65 '/' Omnibox slash commands across all 5 apps."
+      }
+    ],
+    "totalItems": 41,
     "apps": {
       "TONEFORGE": {
-        "commitsAhead": 8,
+        "commitsAhead": 9,
         "commits": [
+          {
+            "hash": "fd43ef8",
+            "dateIso": "2026-11-30T15:08:09-07:00",
+            "subject": "ui(suite): surface Latest Staged Wave highlights, newest-first order & cache-busted manifest in Future Updates (v482)"
+          },
           {
             "hash": "baa6b5c",
             "dateIso": "2026-11-30T06:45:54-07:00",
@@ -1329,9 +1356,14 @@
           }
         ],
         "publishedSwBuild": 466,
-        "targetSwBuild": 481,
-        "updatedAt": "2026-11-30T06:45:54-07:00",
+        "targetSwBuild": 482,
+        "updatedAt": "2026-11-30T15:08:09-07:00",
         "items": [
+          {
+            "tag": "SUITE UI & MOBILE TOOLBOX",
+            "title": "Categorized Mobile Toolbox Sheet & Unified 65-Command '/' Omnibox Sync",
+            "detail": "Organized the mobile Toolbox sheet into clear workflow categories (Audio & Practice, Song & Score, Stage & Sync, Suite & Diagnostics) and synced 17 new EarForge & Strobe slash commands across the shared Studio Brass 2.0 bezel."
+          },
           {
             "tag": "EARFORGE RIG & EQ RX",
             "title": "Live LLTF1_ Tone Cracker Mystery-Rig Hydration & LLEAR1_ Blind-Spot EQ Rx",
@@ -1385,8 +1417,13 @@
         ]
       },
       "FRETFORGE": {
-        "commitsAhead": 8,
+        "commitsAhead": 9,
         "commits": [
+          {
+            "hash": "a74c37f",
+            "dateIso": "2026-11-30T15:08:11-07:00",
+            "subject": "ui(suite): surface Latest Staged Wave highlights, newest-first order & cache-busted manifest in Future Updates (v101)"
+          },
           {
             "hash": "cd5743e",
             "dateIso": "2026-11-30T06:45:55-07:00",
@@ -1429,9 +1466,14 @@
           }
         ],
         "publishedSwBuild": 83,
-        "targetSwBuild": 100,
-        "updatedAt": "2026-11-30T06:45:55-07:00",
+        "targetSwBuild": 101,
+        "updatedAt": "2026-11-30T15:08:11-07:00",
         "items": [
+          {
+            "tag": "SUITE UI & MOBILE TOOLBOX",
+            "title": "Categorized Mobile Toolbox Sheet & Unified 65-Command '/' Omnibox Sync",
+            "detail": "Organized the mobile Toolbox sheet into clear workflow categories (Audio & Practice, Song & Score, Stage & Sync, Suite & Diagnostics) along with the streamlined 6-drawer Feature Hub and synced 65-command '/' Omnibox."
+          },
           {
             "tag": "EARFORGE RX SYNC",
             "title": "Live LLEAR1_ Weak-Degree Call & Response 3D Highway .TAB Generator",
@@ -1490,8 +1532,13 @@
         ]
       },
       "GUITARFORGE": {
-        "commitsAhead": 6,
+        "commitsAhead": 7,
         "commits": [
+          {
+            "hash": "2119a89",
+            "dateIso": "2026-11-30T15:08:14-07:00",
+            "subject": "ui(suite): surface Latest Staged Wave highlights, newest-first order & cache-busted manifest in Future Updates (v801)"
+          },
           {
             "hash": "28dea84",
             "dateIso": "2026-11-30T06:45:54-07:00",
@@ -1524,8 +1571,8 @@
           }
         ],
         "publishedSwBuild": 795,
-        "targetSwBuild": 800,
-        "updatedAt": "2026-11-30T06:45:54-07:00",
+        "targetSwBuild": 801,
+        "updatedAt": "2026-11-30T15:08:14-07:00",
         "items": [
           {
             "tag": "STREAMLINED UI & DRAWERS",
@@ -1560,8 +1607,13 @@
         ]
       },
       "PRECISION_STROBE": {
-        "commitsAhead": 5,
+        "commitsAhead": 6,
         "commits": [
+          {
+            "hash": "41d9415",
+            "dateIso": "2026-11-30T15:08:12-07:00",
+            "subject": "ui(suite): surface Latest Staged Wave highlights, newest-first order & cache-busted manifest in Future Updates (v77)"
+          },
           {
             "hash": "75691aa",
             "dateIso": "2026-11-30T06:45:54-07:00",
@@ -1589,8 +1641,8 @@
           }
         ],
         "publishedSwBuild": 68,
-        "targetSwBuild": 76,
-        "updatedAt": "2026-11-30T06:45:54-07:00",
+        "targetSwBuild": 77,
+        "updatedAt": "2026-11-30T15:08:12-07:00",
         "items": [
           {
             "tag": "STREAMLINED TUNER CONSOLE",
@@ -1615,8 +1667,13 @@
         ]
       },
       "EARFORGE": {
-        "commitsAhead": 7,
+        "commitsAhead": 8,
         "commits": [
+          {
+            "hash": "b1a029d",
+            "dateIso": "2026-11-30T15:08:13-07:00",
+            "subject": "ui(suite): surface Latest Staged Wave highlights, newest-first order & cache-busted manifest in Future Updates (v223)"
+          },
           {
             "hash": "b65e828",
             "dateIso": "2026-11-30T06:45:54-07:00",
@@ -1654,8 +1711,8 @@
           }
         ],
         "publishedSwBuild": 120,
-        "targetSwBuild": 222,
-        "updatedAt": "2026-11-30T06:45:54-07:00",
+        "targetSwBuild": 223,
+        "updatedAt": "2026-11-30T15:08:13-07:00",
         "items": [
           {
             "tag": "STREAMLINED 5-PILLAR GYM",

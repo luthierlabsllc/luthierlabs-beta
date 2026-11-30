@@ -1097,6 +1097,19 @@
         '</div>';
       }
 
+      function sortedUpcomingAppIds(appsObj) {
+        var base = ['GUITARFORGE', 'EARFORGE', 'PRECISION_STROBE', 'TONEFORGE', 'FRETFORGE'].filter(function (id) {
+          return appsObj && appsObj[id] && Array.isArray(appsObj[id].items) && appsObj[id].items.length;
+        });
+        base.sort(function (aId, bId) {
+          var ta = Date.parse((appsObj[aId] && appsObj[aId].updatedAt) || '');
+          var tb = Date.parse((appsObj[bId] && appsObj[bId].updatedAt) || '');
+          if (isFinite(ta) && isFinite(tb) && tb !== ta) return tb - ta;
+          return 0;
+        });
+        return base;
+      }
+
       function openUpcoming(filterAppId) {
         closeHistory();
         if (!manifest || !manifest.upcomingUpdates || !manifest.upcomingUpdates.apps) return;
@@ -1109,19 +1122,35 @@
         var totalAll = upcomingTotalCount();
         if (!totalAll) return;
 
+        var orderedIds = sortedUpcomingAppIds(appsObj);
         var filterBtns = [
           { id: 'ALL_SUITE', label: '🗂️ All Staged (' + totalAll + ')' }
         ];
-        ['TONEFORGE', 'FRETFORGE', 'GUITARFORGE', 'PRECISION_STROBE', 'EARFORGE'].forEach(function (id) {
+        orderedIds.forEach(function (id) {
           var a = appsObj[id];
-          if (!a || !Array.isArray(a.items) || !a.items.length) return;
           var m = APP_META[id];
           filterBtns.push({ id: id, label: m.icon + ' ' + m.short + ' (' + a.items.length + ')' });
         });
 
-        var appOrder = selId === 'ALL_SUITE'
-          ? ['TONEFORGE', 'FRETFORGE', 'GUITARFORGE', 'PRECISION_STROBE', 'EARFORGE'].filter(function (id) { return appsObj[id] && Array.isArray(appsObj[id].items) && appsObj[id].items.length; })
-          : [selId];
+        var appOrder = selId === 'ALL_SUITE' ? orderedIds : [selId];
+
+        var highlightsHtml = (selId === 'ALL_SUITE' && Array.isArray(up.latestHighlights) && up.latestHighlights.length)
+          ? '<div style="margin-top:9px; padding:10px 12px; border-radius:10px; background:linear-gradient(135deg,#071a14 0%,#0b1120 100%); border:1.5px solid #10b981;">' +
+              '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">' +
+                '<span style="font-size:12px; font-weight:900; color:#6ee7b7; font-family:monospace;">🆕 LATEST STAGED WAVE — 5-APP UI STREAMLINING &amp; RECATEGORIZATION</span>' +
+                (up.updatedAt ? '<span class="wn-stamp">Updated ' + esc(relativeTime(up.updatedAt) || shortDate(up.updatedAt)) + '</span>' : '') +
+              '</div>' +
+              '<div style="display:flex; flex-direction:column; gap:6px;">' +
+                up.latestHighlights.map(function (hl) {
+                  var targetAttr = (hl.appId && hl.appId !== 'ALL_SUITE' && appsObj[hl.appId]) ? (' data-upcoming-filter="' + esc(hl.appId) + '" style="cursor:pointer; display:inline-block; padding:2px 7px; border-radius:5px; font-family:monospace; font-size:10px; font-weight:900; background:#064e3b; border:1px solid #34d399; color:#ecfdf5; margin-right:6px;" title="Filter to this app"') : ' style="display:inline-block; padding:2px 7px; border-radius:5px; font-family:monospace; font-size:10px; font-weight:900; background:#1c1204; border:1px solid #fbbf24; color:#fde68a; margin-right:6px;"';
+                  return '<div style="font-size:11.5px; color:#e2e8f0; line-height:1.45;">' +
+                    '<span' + targetAttr + '>' + esc(hl.badge || '🆕 Update') + '</span>' +
+                    esc(hl.text || '') +
+                  '</div>';
+                }).join('') +
+              '</div>' +
+            '</div>'
+          : '';
 
         var sectionsHtml = appOrder.map(function (id) {
           var a = appsObj[id];
@@ -1159,7 +1188,10 @@
             '<div class="wn-hist-title" style="color:#e9d5ff;">🚀 Future Updates — Staged Locally (Not Yet Built)</div>' +
             '<div class="wn-hist-sub">' + esc(up.releaseWindow || 'Queued for next APK/PC build wave') + '</div>' +
           '</div>' +
-          '<button type="button" class="wn-hist-close" id="wn-hist-close">✕ Close</button></div>' +
+          '<div style="display:flex; align-items:center; gap:6px;">' +
+            '<button type="button" class="wn-limit-btn" id="wn-upcoming-refresh" style="border-color:#34d399; background:#064e3b; color:#ecfdf5;" title="Fetch latest manifest.json">🔄 Refresh</button>' +
+            '<button type="button" class="wn-hist-close" id="wn-hist-close">✕ Close</button>' +
+          '</div></div>' +
           '<div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:9px;">' +
             '<button type="button" class="wn-limit-btn" data-mode-switch="PUBLISHED">📜 Published Update Log</button>' +
             '<button type="button" class="wn-limit-btn active" style="border-color:#a855f7; background:#3b0764; color:#f3e8ff;" data-mode-switch="UPCOMING">🚀 Future / Staged Updates (' + totalAll + ')</button>' +
@@ -1173,6 +1205,7 @@
               return '<button type="button" class="wn-target-btn' + (isAct ? ' active' : '') + '" data-upcoming-filter="' + esc(b.id) + '"' + (isAct ? ' style="border-color:#a855f7; background:#3b0764; color:#f3e8ff;"' : '') + '>' + esc(b.label) + '</button>';
             }).join('') +
           '</div>' +
+          highlightsHtml +
           sectionsHtml +
         '</div>';
         document.body.appendChild(panel);
@@ -1468,6 +1501,10 @@
           closeHistory();
           return;
         }
+        if (t.id === 'wn-upcoming-refresh' || (t.closest && t.closest('#wn-upcoming-refresh'))) {
+          loadManifestNow(true);
+          return;
+        }
         if (t.id === 'open-upcoming-btn' || (t.closest && t.closest('#open-upcoming-btn'))) {
           openUpcoming('ALL_SUITE');
           return;
@@ -1475,7 +1512,7 @@
         var modeBtn = t.closest ? t.closest('[data-mode-switch]') : null;
         if (modeBtn) {
           var mMode = modeBtn.getAttribute('data-mode-switch');
-          if (mMode === 'UPCOMING') openUpcoming(activeHistoryTarget);
+          if (mMode === 'UPCOMING') openUpcoming(activeHistoryTarget === 'DESKTOP_WIN' ? 'ALL_SUITE' : activeHistoryTarget);
           else openHistory(activeHistoryTarget, activeHistoryLimit);
           return;
         }
@@ -1551,10 +1588,24 @@
         }
       })();
 
-      fetch('./manifest.json', { cache: 'no-store' })
-        .then(function (res) { return res.ok ? res.json() : null; })
-        .then(function (json) { if (json && json.apps) { manifest = json; render(); } })
-        .catch(function () {});
+      function loadManifestNow(reopenUpcomingAfter) {
+        return fetch('./manifest.json?t=' + Date.now(), { cache: 'no-store' })
+          .then(function (res) { return res.ok ? res.json() : null; })
+          .then(function (json) {
+            if (json && json.apps) {
+              manifest = json;
+              render();
+              if (reopenUpcomingAfter) {
+                openUpcoming(activeHistoryTarget || 'ALL_SUITE');
+              } else if (window.location.hash === '#upcoming') {
+                openUpcoming('ALL_SUITE');
+              }
+            }
+          })
+          .catch(function () {});
+      }
+
+      loadManifestNow(false);
     })();
   </script>
 </body>
