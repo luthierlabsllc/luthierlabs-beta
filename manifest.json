@@ -1279,14 +1279,19 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-11-30T12:12:43Z",
+    "updatedAt": "2026-11-30T13:46:20Z",
     "releaseWindow": "Queued for Next Build Wave (Dec 1 GitHub Actions Reset)",
     "summary": "Completed, unit-tested, and browser-verified locally across the 5-App Suite — ready to compile into Android .APK & PC builds.",
-    "totalItems": 36,
+    "totalItems": 39,
     "apps": {
       "TONEFORGE": {
-        "commitsAhead": 7,
+        "commitsAhead": 8,
         "commits": [
+          {
+            "hash": "baa6b5c",
+            "dateIso": "2026-11-30T06:45:54-07:00",
+            "subject": "chore(ui): sync categorized mobile Toolbox & Suite design system"
+          },
           {
             "hash": "9c65c71",
             "dateIso": "2026-11-30T05:03:26-07:00",
@@ -1324,8 +1329,8 @@
           }
         ],
         "publishedSwBuild": 466,
-        "targetSwBuild": 480,
-        "updatedAt": "2026-11-30T05:03:26-07:00",
+        "targetSwBuild": 481,
+        "updatedAt": "2026-11-30T06:45:54-07:00",
         "items": [
           {
             "tag": "EARFORGE RIG & EQ RX",
@@ -1380,8 +1385,13 @@
         ]
       },
       "FRETFORGE": {
-        "commitsAhead": 7,
+        "commitsAhead": 8,
         "commits": [
+          {
+            "hash": "cd5743e",
+            "dateIso": "2026-11-30T06:45:55-07:00",
+            "subject": "chore(ui): sync categorized mobile Toolbox & Suite design system"
+          },
           {
             "hash": "d237062",
             "dateIso": "2026-11-30T05:03:26-07:00",
@@ -1419,8 +1429,8 @@
           }
         ],
         "publishedSwBuild": 83,
-        "targetSwBuild": 99,
-        "updatedAt": "2026-11-30T05:03:26-07:00",
+        "targetSwBuild": 100,
+        "updatedAt": "2026-11-30T06:45:55-07:00",
         "items": [
           {
             "tag": "EARFORGE RX SYNC",
@@ -1480,8 +1490,13 @@
         ]
       },
       "GUITARFORGE": {
-        "commitsAhead": 5,
+        "commitsAhead": 6,
         "commits": [
+          {
+            "hash": "28dea84",
+            "dateIso": "2026-11-30T06:45:54-07:00",
+            "subject": "feat(ui): declutter Cockpit toolbar & add searchable 2-column sub-categorized drawers"
+          },
           {
             "hash": "baf7e3e",
             "dateIso": "2026-11-30T05:03:26-07:00",
@@ -1509,9 +1524,14 @@
           }
         ],
         "publishedSwBuild": 795,
-        "targetSwBuild": 799,
-        "updatedAt": "2026-11-30T05:03:26-07:00",
+        "targetSwBuild": 800,
+        "updatedAt": "2026-11-30T06:45:54-07:00",
         "items": [
+          {
+            "tag": "STREAMLINED UI & DRAWERS",
+            "title": "Decluttered Desktop Console & Searchable 2-Column Sub-Categorized Cockpit Drawers",
+            "detail": "Removed duplicate mode-filter clutter in Cockpit View, removed cryptic phase suffixes across all 54 tools, grouped mobile Toolbox items by workflow, and upgraded the 4-Pillar Cockpit popovers into scrollable 2-column Studio Brass menus with section headers and live instant filtering."
+          },
           {
             "tag": "CAD SPLINES & LOCAL LOCK",
             "title": "Curvature-Adaptive Spline Density, Zero-Drift Local Curve Lock & Bézier Cusp Arms",
@@ -1540,8 +1560,13 @@
         ]
       },
       "PRECISION_STROBE": {
-        "commitsAhead": 4,
+        "commitsAhead": 5,
         "commits": [
+          {
+            "hash": "75691aa",
+            "dateIso": "2026-11-30T06:45:54-07:00",
+            "subject": "feat(ui): streamline Strobe console into 4 plain-English drawers & 3-group Setup"
+          },
           {
             "hash": "831d819",
             "dateIso": "2026-11-30T05:03:26-07:00",
@@ -1564,9 +1589,14 @@
           }
         ],
         "publishedSwBuild": 68,
-        "targetSwBuild": 75,
-        "updatedAt": "2026-11-30T05:03:26-07:00",
+        "targetSwBuild": 76,
+        "updatedAt": "2026-11-30T06:45:54-07:00",
         "items": [
+          {
+            "tag": "STREAMLINED TUNER CONSOLE",
+            "title": "Single-Line Primary Tuning Console, 3-Group Setup & 4 Plain-English Bench Drawers",
+            "detail": "Replaced the 26-button header wall with 5 core tuning controls, a quick-switch Favorite Tunings bar, a 3-card Setup panel, and 4 plain-English Studio Brass drawers (Strum & Sweeteners, Setup/Nut & Frets, Sustain/Tap & FFT, and Rig/Stage & Suite) keeping the Strobe Wheel above the fold."
+          },
           {
             "tag": "PHASE 11 SUSTAIN & RAILSBACK",
             "title": "Before/After Sustain T60 Ring-Out Scanner, Railsback Stretch Solver & Peg-Turn Coach",
@@ -1585,8 +1615,13 @@
         ]
       },
       "EARFORGE": {
-        "commitsAhead": 6,
+        "commitsAhead": 7,
         "commits": [
+          {
+            "hash": "b65e828",
+            "dateIso": "2026-11-30T06:45:54-07:00",
+            "subject": "feat(ui): recategorize EarForge into 5 clean pillars, unified drill strip & Gear drawer"
+          },
           {
             "hash": "16c5b2b",
             "dateIso": "2026-11-30T05:03:25-07:00",
@@ -1619,9 +1654,14 @@
           }
         ],
         "publishedSwBuild": 120,
-        "targetSwBuild": 221,
-        "updatedAt": "2026-11-30T05:03:25-07:00",
+        "targetSwBuild": 222,
+        "updatedAt": "2026-11-30T06:45:54-07:00",
         "items": [
+          {
+            "tag": "STREAMLINED 5-PILLAR GYM",
+            "title": "Recategorized 5-Pillar Architecture, Unified Drill Strip & Collapsible Gear/Suite Drawer",
+            "detail": "Consolidated 8 wrapping tabs and 6 loose header buttons into 5 clear category pillars (Play & Duel, Fretboard & Pocket, Tone/Mix & Songs, Neuro & Sleep, and Passport & Rx) with a single unified drill selector and collapsible Gear & Suite drawer."
+          },
           {
             "tag": "TONE CRACKER & SOUNDCHECK",
             "title": "4-Knob Blind Rig Tone Cracker Safe, Live Soundcheck Defuser & Luthier X-Ray",

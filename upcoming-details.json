@@ -113,6 +113,11 @@
     ],
     "GUITARFORGE": [
       {
+        "tag": "STREAMLINED UI & DRAWERS",
+        "title": "Decluttered Desktop Console & Searchable 2-Column Sub-Categorized Cockpit Drawers",
+        "detail": "Removed duplicate mode-filter clutter in Cockpit View, removed cryptic phase suffixes across all 54 tools, grouped mobile Toolbox items by workflow, and upgraded the 4-Pillar Cockpit popovers into scrollable 2-column Studio Brass menus with section headers and live instant filtering."
+      },
+      {
         "tag": "CAD SPLINES & LOCAL LOCK",
         "title": "Curvature-Adaptive Spline Density, Zero-Drift Local Curve Lock & Bézier Cusp Arms",
         "detail": "Places high-density spline points around sharp corners, neck pockets, horn tips & cutaways while using 2D Fritsch-Carlson Centripetal evaluation and Local Curve Lock (0.000 mm drift on non-adjacent curves) plus Smooth / Cusp / Sharp 90° / Pinned handles and Ctrl+Z Undo/Redo across Wide-Format Body CAD, Photo Tracer & Freeform Pickguard Crafter."
@@ -140,6 +145,11 @@
     ],
     "PRECISION_STROBE": [
       {
+        "tag": "STREAMLINED TUNER CONSOLE",
+        "title": "Single-Line Primary Tuning Console, 3-Group Setup & 4 Plain-English Bench Drawers",
+        "detail": "Replaced the 26-button header wall with 5 core tuning controls, a quick-switch Favorite Tunings bar, a 3-card Setup panel, and 4 plain-English Studio Brass drawers (Strum & Sweeteners, Setup/Nut & Frets, Sustain/Tap & FFT, and Rig/Stage & Suite) keeping the Strobe Wheel above the fold."
+      },
+      {
         "tag": "PHASE 11 SUSTAIN & RAILSBACK",
         "title": "Before/After Sustain T60 Ring-Out Scanner, Railsback Stretch Solver & Peg-Turn Coach",
         "detail": "Adds a 3-tab luthier physics workbench (#ps-btn-sustain11, /sustain, /railsback, /pegturn): compare Before vs. After nut/saddle/block hardware mods in seconds of T60 ring-out with wolf dead-spot detection, solve Fletcher string stiffness B from partials 1–5 to generate custom Railsback stretch curves, and translate cent error into exact tuning-button rotation degrees (14:1–40:1) alongside a live 30s pitch-drift strip chart."
@@ -156,6 +166,11 @@
       }
     ],
     "EARFORGE": [
+      {
+        "tag": "STREAMLINED 5-PILLAR GYM",
+        "title": "Recategorized 5-Pillar Architecture, Unified Drill Strip & Collapsible Gear/Suite Drawer",
+        "detail": "Consolidated 8 wrapping tabs and 6 loose header buttons into 5 clear category pillars (Play & Duel, Fretboard & Pocket, Tone/Mix & Songs, Neuro & Sleep, and Passport & Rx) with a single unified drill selector and collapsible Gear & Suite drawer."
+      },
       {
         "tag": "TONE CRACKER & SOUNDCHECK",
         "title": "4-Knob Blind Rig Tone Cracker Safe, Live Soundcheck Defuser & Luthier X-Ray",
