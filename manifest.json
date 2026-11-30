@@ -1279,10 +1279,10 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-11-29T18:47:33Z",
+    "updatedAt": "2026-11-30T08:12:32Z",
     "releaseWindow": "Queued for Next Build Wave (Dec 1 GitHub Actions Reset)",
     "summary": "Completed, unit-tested, and browser-verified locally across the 5-App Suite — ready to compile into Android .APK & PC builds.",
-    "totalItems": 26,
+    "totalItems": 28,
     "apps": {
       "TONEFORGE": {
         "commitsAhead": 6,
@@ -1460,8 +1460,13 @@
         ]
       },
       "GUITARFORGE": {
-        "commitsAhead": 3,
+        "commitsAhead": 4,
         "commits": [
+          {
+            "hash": "27edf01",
+            "dateIso": "2026-11-30T01:05:02-07:00",
+            "subject": "feat(cad): add adaptive splines, local curve lock, freehand body/cavities & Z-axis bevels/3D STL"
+          },
           {
             "hash": "78dcb08",
             "dateIso": "2026-11-29T11:46:44-07:00",
@@ -1479,9 +1484,19 @@
           }
         ],
         "publishedSwBuild": 795,
-        "targetSwBuild": 797,
-        "updatedAt": "2026-11-29T11:46:44-07:00",
+        "targetSwBuild": 798,
+        "updatedAt": "2026-11-30T01:05:02-07:00",
         "items": [
+          {
+            "tag": "CAD SPLINES & LOCAL LOCK",
+            "title": "Curvature-Adaptive Spline Density, Zero-Drift Local Curve Lock & Bézier Cusp Arms",
+            "detail": "Places high-density spline points around sharp corners, neck pockets, horn tips & cutaways while using 2D Fritsch-Carlson Centripetal evaluation and Local Curve Lock (0.000 mm drift on non-adjacent curves) plus Smooth / Cusp / Sharp 90° / Pinned handles and Ctrl+Z Undo/Redo across Wide-Format Body CAD, Photo Tracer & Freeform Pickguard Crafter."
+          },
+          {
+            "tag": "FREEHAND & 3D Z-BEVEL CAD",
+            "title": "Freehand Body & Custom Cavity Studio + Z-Axis Bevels, Slopes & 2-Manifold 3D .STL",
+            "detail": "Sketch original 1:1 guitar bodies from scratch (with Mirror X=0 symmetrical half-draw, Pen tool & single-stroke arc splice), draw custom Front/Rear/Through cavities with stepped cover-plate lips, and sculpt Z-axis forearm slopes, belly cuts, perimeter chamfers & Z-elevation pins with 1:1 iso-Z terrace contours, <3.0 mm thin-wall preflight, live 3D Shaded Orbit preview, watertight Binary .STL, 3D .DXF & GRBL .GCODE exports."
+          },
           {
             "tag": "USB GUITAR INPUT",
             "title": "OneOdio SoloCaster & USB-C Creator Mixer Auto-Detect + Hardware Switch Checklist",
