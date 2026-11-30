@@ -1279,14 +1279,19 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-11-30T11:33:40Z",
+    "updatedAt": "2026-11-30T12:06:10Z",
     "releaseWindow": "Queued for Next Build Wave (Dec 1 GitHub Actions Reset)",
     "summary": "Completed, unit-tested, and browser-verified locally across the 5-App Suite — ready to compile into Android .APK & PC builds.",
-    "totalItems": 32,
+    "totalItems": 36,
     "apps": {
       "TONEFORGE": {
-        "commitsAhead": 6,
+        "commitsAhead": 7,
         "commits": [
+          {
+            "hash": "9c65c71",
+            "dateIso": "2026-11-30T05:03:26-07:00",
+            "subject": "feat(earforge): hydrate Tone Cracker LLTF1_ rigs & LLEAR1_ Blind-Spot EQ Rx"
+          },
           {
             "hash": "24b7385",
             "dateIso": "2026-11-29T11:46:44-07:00",
@@ -1319,9 +1324,14 @@
           }
         ],
         "publishedSwBuild": 466,
-        "targetSwBuild": 479,
-        "updatedAt": "2026-11-29T11:46:44-07:00",
+        "targetSwBuild": 480,
+        "updatedAt": "2026-11-30T05:03:26-07:00",
         "items": [
+          {
+            "tag": "EARFORGE RIG & EQ RX",
+            "title": "Live LLTF1_ Tone Cracker Mystery-Rig Hydration & LLEAR1_ Blind-Spot EQ Rx",
+            "detail": "Receives solved 4-knob mystery rigs beamed from EarForge Tone Cracker Safe (LLTF1_ CRC-16 token & dual-bus BroadcastChannel sync) directly into ToneForge's amp/pedal/cab stack, and ingests LLEAR1_ psychoacoustic audiogram tokens to spotlight personal EQ blind-spot bands."
+          },
           {
             "tag": "VISUAL RIG & AMPS",
             "title": "18 Iconic .NAM Amp Archetypes, 16 Stack Loadouts, 15 Legends Rigs & Exact 2D Dual-Mic Placement",
@@ -1370,8 +1380,13 @@
         ]
       },
       "FRETFORGE": {
-        "commitsAhead": 6,
+        "commitsAhead": 7,
         "commits": [
+          {
+            "hash": "d237062",
+            "dateIso": "2026-11-30T05:03:26-07:00",
+            "subject": "feat(earforge): ingest LLEAR1_ Weak-Degree Rx into playable 3D Highway TAB"
+          },
           {
             "hash": "5fd2901",
             "dateIso": "2026-11-29T11:46:44-07:00",
@@ -1404,9 +1419,14 @@
           }
         ],
         "publishedSwBuild": 83,
-        "targetSwBuild": 98,
-        "updatedAt": "2026-11-29T11:46:44-07:00",
+        "targetSwBuild": 99,
+        "updatedAt": "2026-11-30T05:03:26-07:00",
         "items": [
+          {
+            "tag": "EARFORGE RX SYNC",
+            "title": "Live LLEAR1_ Weak-Degree Call & Response 3D Highway .TAB Generator",
+            "detail": "Receives personal weak functional scale degrees from EarForge (#LLEAR1_ URL hash or live BroadcastChannel sync) and synthesizes a playable 6-string Call & Response ASCII .TAB workout straight onto the 60fps 3D Play-Along Highway."
+          },
           {
             "tag": "HUB & NAVIGATION",
             "title": "Streamlined Sub-Categorized Feature Hub, Guitar Setup & Instant Search",
@@ -1460,32 +1480,37 @@
         ]
       },
       "GUITARFORGE": {
-        "commitsAhead": 4,
+        "commitsAhead": 5,
         "commits": [
           {
-            "hash": "27edf01",
-            "dateIso": "2026-11-30T01:05:02-07:00",
+            "hash": "baf7e3e",
+            "dateIso": "2026-11-30T05:03:26-07:00",
+            "subject": "chore(suite): sync Studio Brass 2.0 Omnibox slash commands across 5-App Suite"
+          },
+          {
+            "hash": "89da542",
+            "dateIso": "2026-11-30T04:58:05-07:00",
             "subject": "feat(cad): add adaptive splines, local curve lock, freehand body/cavities & Z-axis bevels/3D STL"
           },
           {
-            "hash": "78dcb08",
-            "dateIso": "2026-11-29T11:46:44-07:00",
+            "hash": "f8a2c10",
+            "dateIso": "2026-11-30T04:58:05-07:00",
             "subject": "feat(input): OneOdio SoloCaster & USB-C mixer auto-detect + hardware OFF/ON checklist"
           },
           {
-            "hash": "d379715",
-            "dateIso": "2026-11-28T15:52:12-07:00",
+            "hash": "547a2da",
+            "dateIso": "2026-11-30T04:58:05-07:00",
             "subject": "feat(suite): add Future / Staged Updates preview modal to Companion Suite"
           },
           {
-            "hash": "a25de78",
-            "dateIso": "2026-11-28T15:37:38-07:00",
+            "hash": "59cdbf2",
+            "dateIso": "2026-11-30T04:58:05-07:00",
             "subject": "feat(suite): live TAP metronome rescheduling & multi-range Suite Update History buttons"
           }
         ],
         "publishedSwBuild": 795,
-        "targetSwBuild": 798,
-        "updatedAt": "2026-11-30T01:05:02-07:00",
+        "targetSwBuild": 799,
+        "updatedAt": "2026-11-30T05:03:26-07:00",
         "items": [
           {
             "tag": "CAD SPLINES & LOCAL LOCK",
@@ -1515,8 +1540,13 @@
         ]
       },
       "PRECISION_STROBE": {
-        "commitsAhead": 3,
+        "commitsAhead": 4,
         "commits": [
+          {
+            "hash": "831d819",
+            "dateIso": "2026-11-30T05:03:26-07:00",
+            "subject": "feat(strobe): Phase 11 Before/After Sustain T60, Inharmonicity Railsback & Peg-Turn Lab"
+          },
           {
             "hash": "3527e0e",
             "dateIso": "2026-11-29T11:46:44-07:00",
@@ -1534,9 +1564,14 @@
           }
         ],
         "publishedSwBuild": 68,
-        "targetSwBuild": 70,
-        "updatedAt": "2026-11-29T11:46:44-07:00",
+        "targetSwBuild": 75,
+        "updatedAt": "2026-11-30T05:03:26-07:00",
         "items": [
+          {
+            "tag": "PHASE 11 SUSTAIN & RAILSBACK",
+            "title": "Before/After Sustain T60 Ring-Out Scanner, Railsback Stretch Solver & Peg-Turn Coach",
+            "detail": "Adds a 3-tab luthier physics workbench (#ps-btn-sustain11, /sustain, /railsback, /pegturn): compare Before vs. After nut/saddle/block hardware mods in seconds of T60 ring-out with wolf dead-spot detection, solve Fletcher string stiffness B from partials 1–5 to generate custom Railsback stretch curves, and translate cent error into exact tuning-button rotation degrees (14:1–40:1) alongside a live 30s pitch-drift strip chart."
+          },
           {
             "tag": "USB GUITAR INPUT",
             "title": "OneOdio SoloCaster & USB-C Mixer Auto-Detect + Pure Pitch Input Checklist",
@@ -1550,8 +1585,18 @@
         ]
       },
       "EARFORGE": {
-        "commitsAhead": 4,
+        "commitsAhead": 6,
         "commits": [
+          {
+            "hash": "16c5b2b",
+            "dateIso": "2026-11-30T05:03:25-07:00",
+            "subject": "feat(sync): sign Tone Cracker LLTF1_ CRC-16 & dual-bus Quartet/Trilogy broadcast"
+          },
+          {
+            "hash": "1124dc9",
+            "dateIso": "2026-11-30T04:50:38-07:00",
+            "subject": "feat(slicer): add Drop-Your-Own-Song (.MP3/.WAV) Mystery Loop Slicer"
+          },
           {
             "hash": "9025dd8",
             "dateIso": "2026-11-30T04:32:54-07:00",
@@ -1574,8 +1619,8 @@
           }
         ],
         "publishedSwBuild": 120,
-        "targetSwBuild": 210,
-        "updatedAt": "2026-11-30T04:32:54-07:00",
+        "targetSwBuild": 221,
+        "updatedAt": "2026-11-30T05:03:25-07:00",
         "items": [
           {
             "tag": "TONE CRACKER & SOUNDCHECK",
@@ -1596,6 +1641,11 @@
             "tag": "NEUROFORGE SLEEP & NSDR",
             "title": "3-Step Sleep TMR (-24 dBFS OLED Drift), NSDR Harmonic Bath, 20× Replay & Synesthesia Lab",
             "detail": "Evidence-based Neuro & Sleep wing featuring a Bedside & Charger Prep Checklist (live battery sensor, 1-tap Whisper Volume Calibrator, optional Soft Whisper Voice toggle, Stereo 5.5 Hz Binaural vs. Bedside Speaker mode & 15–30 min auto-silence), 3-Step Sleep TMR with Morning Primed-vs-Control Lift check, 4s/6s Eyes-Closed NSDR Harmonic Bath, NIH 10-second 20× Micro-Replay pauses, 12-color Chromesthesia Halos & Diana Deutsch's Shepard-Tone Tritone Paradox."
+          },
+          {
+            "tag": "MY-SONG LOOP SLICER",
+            "title": "Drop-Your-Own-Song (.MP3/.WAV) Mystery Loop Slicer (/songslicer)",
+            "detail": "Load any personal .MP3/.WAV song (or 4 built-in studio stems) to auto-detect energetic 3-second musical phrases and turn your favorite records into loudness-trimmed 8-band EQ Sniper, Krumhansl-Schmuckler Key/Tonality, and Stereo Width & 180° Phase challenges."
           },
           {
             "tag": "USB GUITAR INPUT",

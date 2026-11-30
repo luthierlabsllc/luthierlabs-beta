@@ -4,6 +4,11 @@
   "apps": {
     "TONEFORGE": [
       {
+        "tag": "EARFORGE RIG & EQ RX",
+        "title": "Live LLTF1_ Tone Cracker Mystery-Rig Hydration & LLEAR1_ Blind-Spot EQ Rx",
+        "detail": "Receives solved 4-knob mystery rigs beamed from EarForge Tone Cracker Safe (LLTF1_ CRC-16 token & dual-bus BroadcastChannel sync) directly into ToneForge's amp/pedal/cab stack, and ingests LLEAR1_ psychoacoustic audiogram tokens to spotlight personal EQ blind-spot bands."
+      },
+      {
         "tag": "VISUAL RIG & AMPS",
         "title": "18 Iconic .NAM Amp Archetypes, 16 Stack Loadouts, 15 Legends Rigs & Exact 2D Dual-Mic Placement",
         "detail": "Expanded the neural amp collection to 18 iconic Spirit-of-the-Legends archetypes (adding '65 Club-22, '84 Dimensional-120, '59 Golden-Weave 4×10, '64 Beano Blues-45, '71 Citrus OR-120 & '85 Pacific Mark-IIC+) with bespoke faceplates and a 4×10\" Tweed Alnico speaker array, fixed Vellum/Obsidian Head vs. Combo segmented switch styling, and added exact 0.0px 2D SVG-matrix Mic A / Mic B click-and-drag placement across every speaker cone."
@@ -50,6 +55,11 @@
       }
     ],
     "FRETFORGE": [
+      {
+        "tag": "EARFORGE RX SYNC",
+        "title": "Live LLEAR1_ Weak-Degree Call & Response 3D Highway .TAB Generator",
+        "detail": "Receives personal weak functional scale degrees from EarForge (#LLEAR1_ URL hash or live BroadcastChannel sync) and synthesizes a playable 6-string Call & Response ASCII .TAB workout straight onto the 60fps 3D Play-Along Highway."
+      },
       {
         "tag": "HUB & NAVIGATION",
         "title": "Streamlined Sub-Categorized Feature Hub, Guitar Setup & Instant Search",
@@ -130,6 +140,11 @@
     ],
     "PRECISION_STROBE": [
       {
+        "tag": "PHASE 11 SUSTAIN & RAILSBACK",
+        "title": "Before/After Sustain T60 Ring-Out Scanner, Railsback Stretch Solver & Peg-Turn Coach",
+        "detail": "Adds a 3-tab luthier physics workbench (#ps-btn-sustain11, /sustain, /railsback, /pegturn): compare Before vs. After nut/saddle/block hardware mods in seconds of T60 ring-out with wolf dead-spot detection, solve Fletcher string stiffness B from partials 1–5 to generate custom Railsback stretch curves, and translate cent error into exact tuning-button rotation degrees (14:1–40:1) alongside a live 30s pitch-drift strip chart."
+      },
+      {
         "tag": "USB GUITAR INPUT",
         "title": "OneOdio SoloCaster & USB-C Mixer Auto-Detect + Pure Pitch Input Checklist",
         "detail": "Auto-detects USB-C creator mixers and 2-channel interfaces with an inline hardware OFF/ON checklist (Denoise, Reverb/FX, Loopback & +48V OFF) for rock-solid strobe pitch tracking."
@@ -160,6 +175,11 @@
         "tag": "NEUROFORGE SLEEP & NSDR",
         "title": "3-Step Sleep TMR (-24 dBFS OLED Drift), NSDR Harmonic Bath, 20× Replay & Synesthesia Lab",
         "detail": "Evidence-based Neuro & Sleep wing featuring a Bedside & Charger Prep Checklist (live battery sensor, 1-tap Whisper Volume Calibrator, optional Soft Whisper Voice toggle, Stereo 5.5 Hz Binaural vs. Bedside Speaker mode & 15–30 min auto-silence), 3-Step Sleep TMR with Morning Primed-vs-Control Lift check, 4s/6s Eyes-Closed NSDR Harmonic Bath, NIH 10-second 20× Micro-Replay pauses, 12-color Chromesthesia Halos & Diana Deutsch's Shepard-Tone Tritone Paradox."
+      },
+      {
+        "tag": "MY-SONG LOOP SLICER",
+        "title": "Drop-Your-Own-Song (.MP3/.WAV) Mystery Loop Slicer (/songslicer)",
+        "detail": "Load any personal .MP3/.WAV song (or 4 built-in studio stems) to auto-detect energetic 3-second musical phrases and turn your favorite records into loudness-trimmed 8-band EQ Sniper, Krumhansl-Schmuckler Key/Tonality, and Stereo Width & 180° Phase challenges."
       },
       {
         "tag": "USB GUITAR INPUT",
