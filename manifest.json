@@ -1,14 +1,14 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-11-27T17:53:49Z",
+  "updatedAt": "2026-12-01T01:22:59Z",
   "hubUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/#guitarforge",
-      "sha256": "bf7f188eecfa",
-      "sizeMb": "9.73",
+      "sha256": "9e1b2e74d642",
+      "sizeMb": "9.81",
       "releaseHistory": [
         {
           "seq": 1,
@@ -408,25 +408,39 @@
             "Dense body/cavity splines (up to 180+ pts) with 90° sharp corner snap, Lock-In & Sync to Schematic",
             "Interactive Weight Relief customizer: drag/resize boxes & combine wings into safe larger chambers"
           ]
+        },
+        {
+          "seq": 34,
+          "androidVersionCode": 2139,
+          "swBuild": 801,
+          "sha256": "9e1b2e74d642",
+          "sizeMb": "9.81",
+          "updatedAt": "2026-12-01T01:22:59Z",
+          "notes": [
+            "Decluttered Desktop Console & Searchable 2-Column Sub-Categorized Cockpit Drawers",
+            "Curvature-Adaptive Spline Density, Zero-Drift Local Curve Lock & Bézier Cusp Arms",
+            "Freehand Body & Custom Cavity Studio + Z-Axis Bevels, Slopes & 2-Manifold 3D .STL",
+            "OneOdio SoloCaster & USB-C Creator Mixer Auto-Detect + Hardware Switch Checklist"
+          ]
         }
       ],
-      "releaseSeq": 33,
-      "androidVersionCode": 2138,
-      "swBuild": 795,
-      "updatedAt": "2026-11-27T17:53:49Z",
+      "releaseSeq": 34,
+      "androidVersionCode": 2139,
+      "swBuild": 801,
+      "updatedAt": "2026-12-01T01:22:59Z",
       "whatsNew": [
-        "CAD-verified Strat front angled control cavity, cavity rotation stem & Delete key removal",
-        "Auto-align pickups & bridge with Neck Plate + natural harmonics (H4–H8) & 35 drop-in templates",
-        "Dense body/cavity splines (up to 180+ pts) with 90° sharp corner snap, Lock-In & Sync to Schematic",
-        "Interactive Weight Relief customizer: drag/resize boxes & combine wings into safe larger chambers"
+        "Decluttered Desktop Console & Searchable 2-Column Sub-Categorized Cockpit Drawers",
+        "Curvature-Adaptive Spline Density, Zero-Drift Local Curve Lock & Bézier Cusp Arms",
+        "Freehand Body & Custom Cavity Studio + Z-Axis Bevels, Slopes & 2-Manifold 3D .STL",
+        "OneOdio SoloCaster & USB-C Creator Mixer Auto-Detect + Hardware Switch Checklist"
       ]
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/#toneforge",
-      "sha256": "f61cf6bf6910",
-      "sizeMb": "8.37",
+      "sha256": "e41c1375f470",
+      "sizeMb": "8.53",
       "releaseHistory": [
         {
           "seq": 1,
@@ -597,22 +611,39 @@
           "notes": [
             "Synced shared Quartet DesignSystem EarForge Lab Drawer, Vellum daylight rules & BT footswitch guards"
           ]
+        },
+        {
+          "seq": 16,
+          "androidVersionCode": 2058,
+          "swBuild": 482,
+          "sha256": "e41c1375f470",
+          "sizeMb": "8.53",
+          "updatedAt": "2026-12-01T01:22:59Z",
+          "notes": [
+            "Categorized Mobile Toolbox Sheet & Unified 65-Command '/' Omnibox Sync",
+            "Live LLTF1_ Tone Cracker Mystery-Rig Hydration & LLEAR1_ Blind-Spot EQ Rx",
+            "18 Iconic .NAM Amp Archetypes, 16 Stack Loadouts, 15 Legends Rigs & Exact 2D Dual-Mic Placement",
+            "Custom Visual Tour Pedalboard with Pre / FX Loop / Post Routing"
+          ]
         }
       ],
-      "releaseSeq": 15,
-      "androidVersionCode": 2057,
-      "swBuild": 466,
-      "updatedAt": "2026-11-26T21:37:38Z",
+      "releaseSeq": 16,
+      "androidVersionCode": 2058,
+      "swBuild": 482,
+      "updatedAt": "2026-12-01T01:22:59Z",
       "whatsNew": [
-        "Synced shared Quartet DesignSystem EarForge Lab Drawer, Vellum daylight rules & BT footswitch guards"
+        "Categorized Mobile Toolbox Sheet & Unified 65-Command '/' Omnibox Sync",
+        "Live LLTF1_ Tone Cracker Mystery-Rig Hydration & LLEAR1_ Blind-Spot EQ Rx",
+        "18 Iconic .NAM Amp Archetypes, 16 Stack Loadouts, 15 Legends Rigs & Exact 2D Dual-Mic Placement",
+        "Custom Visual Tour Pedalboard with Pre / FX Loop / Post Routing"
       ]
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/#fretforge",
-      "sha256": "8c9cd64221b9",
-      "sizeMb": "8.16",
+      "sha256": "eb8674caafbf",
+      "sizeMb": "8.33",
       "releaseHistory": [
         {
           "seq": 1,
@@ -808,22 +839,39 @@
           "notes": [
             "Synced shared Quartet DesignSystem EarForge Lab Drawer, Vellum daylight rules & BT footswitch guards"
           ]
+        },
+        {
+          "seq": 18,
+          "androidVersionCode": 2084,
+          "swBuild": 101,
+          "sha256": "eb8674caafbf",
+          "sizeMb": "8.33",
+          "updatedAt": "2026-12-01T01:22:59Z",
+          "notes": [
+            "Categorized Mobile Toolbox Sheet & Unified 65-Command '/' Omnibox Sync",
+            "Live LLEAR1_ Weak-Degree Call & Response 3D Highway .TAB Generator",
+            "Streamlined Sub-Categorized Feature Hub, Guitar Setup & Instant Search",
+            "Session-Start Live Skill Radar, Quick Tuner & Options Popover Windows"
+          ]
         }
       ],
-      "releaseSeq": 17,
-      "androidVersionCode": 2083,
-      "swBuild": 83,
-      "updatedAt": "2026-11-26T21:37:38Z",
+      "releaseSeq": 18,
+      "androidVersionCode": 2084,
+      "swBuild": 101,
+      "updatedAt": "2026-12-01T01:22:59Z",
       "whatsNew": [
-        "Synced shared Quartet DesignSystem EarForge Lab Drawer, Vellum daylight rules & BT footswitch guards"
+        "Categorized Mobile Toolbox Sheet & Unified 65-Command '/' Omnibox Sync",
+        "Live LLEAR1_ Weak-Degree Call & Response 3D Highway .TAB Generator",
+        "Streamlined Sub-Categorized Feature Hub, Guitar Setup & Instant Search",
+        "Session-Start Live Skill Radar, Quick Tuner & Options Popover Windows"
       ]
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/#strobe",
-      "sha256": "a22159a1d35c",
-      "sizeMb": "8.86",
+      "sha256": "525969ca7eac",
+      "sizeMb": "8.89",
       "releaseHistory": [
         {
           "seq": 1,
@@ -1019,22 +1067,39 @@
           "notes": [
             "Synced shared Quartet DesignSystem EarForge Lab Drawer, Vellum daylight rules & BT footswitch guards"
           ]
+        },
+        {
+          "seq": 18,
+          "androidVersionCode": 2069,
+          "swBuild": 77,
+          "sha256": "525969ca7eac",
+          "sizeMb": "8.89",
+          "updatedAt": "2026-12-01T01:22:59Z",
+          "notes": [
+            "Single-Line Primary Tuning Console, 3-Group Setup & 4 Plain-English Bench Drawers",
+            "Before/After Sustain T60 Ring-Out Scanner, Railsback Stretch Solver & Peg-Turn Coach",
+            "OneOdio SoloCaster & USB-C Mixer Auto-Detect + Pure Pitch Input Checklist",
+            "Live TAP Metronome Rescheduling, Vellum Parity & Full Update History"
+          ]
         }
       ],
-      "releaseSeq": 17,
-      "androidVersionCode": 2068,
-      "swBuild": 68,
-      "updatedAt": "2026-11-26T21:37:38Z",
+      "releaseSeq": 18,
+      "androidVersionCode": 2069,
+      "swBuild": 77,
+      "updatedAt": "2026-12-01T01:22:59Z",
       "whatsNew": [
-        "Synced shared Quartet DesignSystem EarForge Lab Drawer, Vellum daylight rules & BT footswitch guards"
+        "Single-Line Primary Tuning Console, 3-Group Setup & 4 Plain-English Bench Drawers",
+        "Before/After Sustain T60 Ring-Out Scanner, Railsback Stretch Solver & Peg-Turn Coach",
+        "OneOdio SoloCaster & USB-C Mixer Auto-Detect + Pure Pitch Input Checklist",
+        "Live TAP Metronome Rescheduling, Vellum Parity & Full Update History"
       ]
     },
     "EARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/EarForge-GoldenEarGym-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/#earforge",
-      "sha256": "9f34856614d7",
-      "sizeMb": "7.87",
+      "sha256": "6d6db93619f6",
+      "sizeMb": "7.97",
       "releaseHistory": [
         {
           "seq": 1,
@@ -1194,30 +1259,46 @@
             "Added clean non-overlapping A/B audio switching, adaptive Elo/weak-spot difficulty, double-submit guard & live .llbundle",
             "Added hands-free BT Footswitch ear-training actions, Alt+L Psychoacoustics Lab Drawer, Setlist sync & Daylight Vellum th"
           ]
+        },
+        {
+          "seq": 15,
+          "androidVersionCode": 2026,
+          "swBuild": 223,
+          "sha256": "6d6db93619f6",
+          "sizeMb": "7.97",
+          "updatedAt": "2026-12-01T01:22:59Z",
+          "notes": [
+            "Recategorized 5-Pillar Architecture, Unified Drill Strip & Collapsible Gear/Suite Drawer",
+            "4-Knob Blind Rig Tone Cracker Safe, Live Soundcheck Defuser & Luthier X-Ray",
+            "Playable 12-Fret Bend-By-Ear Touch Neck (+ Live Mic), Pocket Microscope & 3D Soundstage",
+            "EarForge Daily #Day Global Gauntlet, 2-Player Buzzer Duel & 8-Band Golden-Ear Passport"
+          ]
         }
       ],
-      "releaseSeq": 14,
-      "androidVersionCode": 2025,
-      "swBuild": 120,
-      "updatedAt": "2026-11-26T21:37:38Z",
+      "releaseSeq": 15,
+      "androidVersionCode": 2026,
+      "swBuild": 223,
+      "updatedAt": "2026-12-01T01:22:59Z",
       "whatsNew": [
-        "Fixed Scale Degree full-tier option coverage & true guitar G->B string interval warp + 12-fret SVG in Blind Fretboard",
-        "Added clean non-overlapping A/B audio switching, adaptive Elo/weak-spot difficulty, double-submit guard & live .llbundle",
-        "Added hands-free BT Footswitch ear-training actions, Alt+L Psychoacoustics Lab Drawer, Setlist sync & Daylight Vellum th"
+        "Recategorized 5-Pillar Architecture, Unified Drill Strip & Collapsible Gear/Suite Drawer",
+        "4-Knob Blind Rig Tone Cracker Safe, Live Soundcheck Defuser & Luthier X-Ray",
+        "Playable 12-Fret Bend-By-Ear Touch Neck (+ Live Mic), Pocket Microscope & 3D Soundstage",
+        "EarForge Daily #Day Global Gauntlet, 2-Player Buzzer Duel & 8-Band Golden-Ear Passport"
       ]
     }
   },
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 5,
+      "seq": 6,
       "version": "1.1.0",
       "exeUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "c3d5917aead3",
-      "sizeMb": "88.23",
-      "updatedAt": "2026-11-27T17:53:49Z",
+      "sha256": "4217ad53fc09",
+      "sizeMb": "88.28",
+      "updatedAt": "2026-12-01T01:22:59Z",
       "notes": [
-        "Bundled GuitarForge Build 795: Strat control route, cavity rotation, Neck-Plate harmonic align, 90° splines & Weight Rel"
+        "Updated 5-App Quartet Desktop Workstation with latest Suite web bundles & low-latency bridge",
+        "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
       ],
       "releaseHistory": [
         {
@@ -1274,488 +1355,27 @@
           "notes": [
             "Bundled GuitarForge Build 795: Strat control route, cavity rotation, Neck-Plate harmonic align, 90° splines & Weight Rel"
           ]
+        },
+        {
+          "seq": 6,
+          "version": "1.1.0",
+          "sha256": "4217ad53fc09",
+          "sizeMb": "88.28",
+          "updatedAt": "2026-12-01T01:22:59Z",
+          "notes": [
+            "Updated 5-App Quartet Desktop Workstation with latest Suite web bundles & low-latency bridge",
+            "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
+          ]
         }
       ]
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-11-30T22:08:14Z",
-    "releaseWindow": "Queued for Next Build Wave (Dec 1 GitHub Actions Reset)",
+    "updatedAt": "2026-12-01T01:22:59Z",
+    "releaseWindow": "Queued for Next Build Wave",
     "summary": "Completed, unit-tested, and browser-verified locally across the 5-App Suite — ready to compile into Android .APK & PC builds.",
-    "latestHighlights": [
-      {
-        "appId": "GUITARFORGE",
-        "badge": "🛠️ GuitarForge UI",
-        "text": "Decluttered desktop console (removed duplicate Cockpit mode pills & cryptic #6F/7C tags) + scrollable, searchable 2-column sub-categorized Cockpit drawers across all 54 tools."
-      },
-      {
-        "appId": "PRECISION_STROBE",
-        "badge": "🎯 Strobe Tuner UI",
-        "text": "Replaced the 26-button header wall with a 5-control primary tuning console, Favorite Tunings bar, 3-card Setup panel, and 4 plain-English Studio Brass bench drawers."
-      },
-      {
-        "appId": "EARFORGE",
-        "badge": "👂 EarForge 5-Pillar UI",
-        "text": "Consolidated 8 wrapping tabs & 6 loose header buttons into 5 clear pillars (Play & Duel, Fretboard & Pocket, Tone/Mix & Songs, Neuro & Sleep, Passport & Rx) + collapsible Gear/Suite drawer."
-      },
-      {
-        "appId": "ALL_SUITE",
-        "badge": "🧰 All-5 Suite Toolbox",
-        "text": "Grouped mobile Toolbox sheets into clear workflow sections (Audio & Practice, Song/Score, Stage & Sync, Diagnostics) and synced 65 '/' Omnibox slash commands across all 5 apps."
-      }
-    ],
-    "totalItems": 41,
-    "apps": {
-      "TONEFORGE": {
-        "commitsAhead": 9,
-        "commits": [
-          {
-            "hash": "fd43ef8",
-            "dateIso": "2026-11-30T15:08:09-07:00",
-            "subject": "ui(suite): surface Latest Staged Wave highlights, newest-first order & cache-busted manifest in Future Updates (v482)"
-          },
-          {
-            "hash": "baa6b5c",
-            "dateIso": "2026-11-30T06:45:54-07:00",
-            "subject": "chore(ui): sync categorized mobile Toolbox & Suite design system"
-          },
-          {
-            "hash": "9c65c71",
-            "dateIso": "2026-11-30T05:03:26-07:00",
-            "subject": "feat(earforge): hydrate Tone Cracker LLTF1_ rigs & LLEAR1_ Blind-Spot EQ Rx"
-          },
-          {
-            "hash": "24b7385",
-            "dateIso": "2026-11-29T11:46:44-07:00",
-            "subject": "feat(rig): 18 iconic .NAM amps, Head/Combo switch fix, exact 2D dual-mic & SoloCaster checklist"
-          },
-          {
-            "hash": "a697ab6",
-            "dateIso": "2026-11-29T05:42:30-07:00",
-            "subject": "feat(ux): 4 Studio Rack tool drawers, Spacebar transport & DrumForge Vellum/playhead/mixer polish"
-          },
-          {
-            "hash": "a2d1a12",
-            "dateIso": "2026-11-29T04:25:04-07:00",
-            "subject": "feat(dsp): PolyBLEP ladder/BBD-chorus synths, FM bronze cymbals, stereo snare wires & live DrumForge room bus"
-          },
-          {
-            "hash": "9821813",
-            "dateIso": "2026-11-28T15:52:12-07:00",
-            "subject": "feat(suite): add Future / Staged Updates preview modal to Companion Suite"
-          },
-          {
-            "hash": "12f8eee",
-            "dateIso": "2026-11-28T15:37:39-07:00",
-            "subject": "feat(rig): physical amp-cab stack/pedalboard FX-loop, StemForge Pro 6-stem isolator, live TAP & Suite history"
-          },
-          {
-            "hash": "d5d5706",
-            "dateIso": "2026-11-28T01:22:05-07:00",
-            "subject": "feat(ui): skeuomorphic Spirit-of-Legends amp faceplates, 11-node signal chain & 19-inch rack units"
-          }
-        ],
-        "publishedSwBuild": 466,
-        "targetSwBuild": 482,
-        "updatedAt": "2026-11-30T15:08:09-07:00",
-        "items": [
-          {
-            "tag": "SUITE UI & MOBILE TOOLBOX",
-            "title": "Categorized Mobile Toolbox Sheet & Unified 65-Command '/' Omnibox Sync",
-            "detail": "Organized the mobile Toolbox sheet into clear workflow categories (Audio & Practice, Song & Score, Stage & Sync, Suite & Diagnostics) and synced 17 new EarForge & Strobe slash commands across the shared Studio Brass 2.0 bezel."
-          },
-          {
-            "tag": "EARFORGE RIG & EQ RX",
-            "title": "Live LLTF1_ Tone Cracker Mystery-Rig Hydration & LLEAR1_ Blind-Spot EQ Rx",
-            "detail": "Receives solved 4-knob mystery rigs beamed from EarForge Tone Cracker Safe (LLTF1_ CRC-16 token & dual-bus BroadcastChannel sync) directly into ToneForge's amp/pedal/cab stack, and ingests LLEAR1_ psychoacoustic audiogram tokens to spotlight personal EQ blind-spot bands."
-          },
-          {
-            "tag": "VISUAL RIG & AMPS",
-            "title": "18 Iconic .NAM Amp Archetypes, 16 Stack Loadouts, 15 Legends Rigs & Exact 2D Dual-Mic Placement",
-            "detail": "Expanded the neural amp collection to 18 iconic Spirit-of-the-Legends archetypes (adding '65 Club-22, '84 Dimensional-120, '59 Golden-Weave 4×10, '64 Beano Blues-45, '71 Citrus OR-120 & '85 Pacific Mark-IIC+) with bespoke faceplates and a 4×10\" Tweed Alnico speaker array, fixed Vellum/Obsidian Head vs. Combo segmented switch styling, and added exact 0.0px 2D SVG-matrix Mic A / Mic B click-and-drag placement across every speaker cone."
-          },
-          {
-            "tag": "PEDALBOARD & FX LOOP",
-            "title": "Custom Visual Tour Pedalboard with Pre / FX Loop / Post Routing",
-            "detail": "Interactive pedalboard builder where you can add/remove pedals across 11 stompboxes and route each pedal in Front of the Amp, through the Amp's Effects Return Loop (Series Loop or Power-Amp Return Only, plus a Retrofit FX Loop mod for vintage non-master amps), or Post-Cab with accurate DSP stage placement."
-          },
-          {
-            "tag": "HARDWARE UI",
-            "title": "12 Skeuomorphic Amp Faceplates, 11-Node Signal Chain & 19\" Studio Rack",
-            "detail": "Bespoke faceplate artwork and 5 rotary knob styles across all 12 neural amp archetypes, interactive 11-node top signal chain strip with Stacked Rig View, and anodized 19-inch rack units (Forge-EQ4, Chrono-2290, Aether-480L)."
-          },
-          {
-            "tag": "STEMFORGE PRO",
-            "title": "6-Stem Track Isolator, 3-Source Stream Clipper & Stem-to-.TAB Studio",
-            "detail": "Separates songs into Vocals, Lead Guitar, Rhythm Guitar, Bass, Drums & Synth/Keys (instant in-browser STFT DSP + optional local htdemucs_6s sidecar), captures live browser-tab/USB loopback audio, loads direct/cloud audio URLs, docks YouTube/Spotify reference players, and bounces isolated stems to .TAB or 4 DAW tracks."
-          },
-          {
-            "tag": "DRUMFORGE",
-            "title": "DrumForge 12-Pad Studio Drum Machine & Guitarist Pedal View",
-            "detail": "6 physical-modeled + custom .WAV drum kits with Open-to-Closed Hi-Hat choke, 16 multi-part genre grooves, Touch MPC / Step Grid / Pedal Stage views, and 1-click stereo drum stem bounce into the DAW."
-          },
-          {
-            "tag": "DRUM & SYNTH DSP",
-            "title": "Authentic Acoustic Drum Modeling, Live Room Bus & PolyBLEP Analog Synths",
-            "detail": "Upgraded DrumForge 12-pad synthesis (decorrelated stereo 20-strand snare wires, 8-mode FM B20 bronze cymbals, round-robin humanization, velocity-to-timbre filtering, and live Birch Room IR + 2× Tape Shaper + Punch Bus), fixed phase-integrated kick sweeps across DAW stems, and upgraded HexaForge Guitar-to-Synth with band-limited PolyBLEP oscillators, a 4-pole resonant Moog/Juno Ladder filter, and stereo dual-LFO BBD Chorus."
-          },
-          {
-            "tag": "CONSOLE & MIXER UX",
-            "title": "Categorized Studio Rack Drawers, Spacebar Transport & DrumForge Vellum/Mixer Polish",
-            "detail": "Streamlined the 27-button top bar into a single-line Scenes + Primary Actions console with 4 categorized Studio Tool Drawers (Band & Jam, Import & Charts, MIDI/Stage/Vocal, Project & System), added Spacebar Play/Stop, and upgraded DrumForge with full Vellum/OLED contrast, a moving step-header playhead LED, per-voice Pan, and live Tape/Vol faders."
-          },
-          {
-            "tag": "SUITE TOOLS",
-            "title": "Real-Time TAP Metronome Rescheduling & Multi-Range Update History",
-            "detail": "Tapping tempo or sliding BPM on the Brass Metronome widget now updates click timing immediately while playing without stopping, and Suite Hub adds Last 5 / 15 / 30 / All + All-Suite update history controls."
-          },
-          {
-            "tag": "USB GUITAR INPUT",
-            "title": "OneOdio SoloCaster & USB-C Creator Mixer Auto-Detection + Hardware OFF/ON Checklist",
-            "detail": "Auto-detects USB-C podcast/creator mixers (OneOdio SoloCaster, MaonoCaster, Fifine, RodeCaster) even behind Windows 'Default - Microphone (...)' labels, locks Auto 1/2 channel routing, and displays a tailored hardware switch checklist (TURN OFF Denoise, Reverb/Voice FX, Loopback & +48V; TURN ON 1/4\" Combo ~70% & wired headphones)."
-          }
-        ]
-      },
-      "FRETFORGE": {
-        "commitsAhead": 9,
-        "commits": [
-          {
-            "hash": "a74c37f",
-            "dateIso": "2026-11-30T15:08:11-07:00",
-            "subject": "ui(suite): surface Latest Staged Wave highlights, newest-first order & cache-busted manifest in Future Updates (v101)"
-          },
-          {
-            "hash": "cd5743e",
-            "dateIso": "2026-11-30T06:45:55-07:00",
-            "subject": "chore(ui): sync categorized mobile Toolbox & Suite design system"
-          },
-          {
-            "hash": "d237062",
-            "dateIso": "2026-11-30T05:03:26-07:00",
-            "subject": "feat(earforge): ingest LLEAR1_ Weak-Degree Rx into playable 3D Highway TAB"
-          },
-          {
-            "hash": "5fd2901",
-            "dateIso": "2026-11-29T11:46:44-07:00",
-            "subject": "feat(highway): synced Karplus-Strong band guitar, Listen mode, audio lock & SoloCaster checklist"
-          },
-          {
-            "hash": "0f745de",
-            "dateIso": "2026-11-29T05:42:29-07:00",
-            "subject": "feat(ux): playing-first transport deck, collapsible catalogs, Music-Stand Focus mode & DrumForge Vellum/mixer polish"
-          },
-          {
-            "hash": "4934aaf",
-            "dateIso": "2026-11-29T04:25:02-07:00",
-            "subject": "feat(audio): authentic physical-modeled drums, 44.1kHz trio, stereo room bus & analog chorus synths"
-          },
-          {
-            "hash": "b0e873e",
-            "dateIso": "2026-11-29T00:47:42-07:00",
-            "subject": "feat(highway): 7 Custom Shop fretboard/inlay themes, matching layout palettes & 1-4 bar sight-read horizon"
-          },
-          {
-            "hash": "38a822a",
-            "dateIso": "2026-11-28T15:52:12-07:00",
-            "subject": "feat(suite): add Future / Staged Updates preview modal to Companion Suite"
-          },
-          {
-            "hash": "f7a850d",
-            "dateIso": "2026-11-28T15:37:38-07:00",
-            "subject": "feat(coach): UX hub/radar windows, Vellum contrast, StemForge Pro 6-stem isolator, live TAP & Suite history"
-          }
-        ],
-        "publishedSwBuild": 83,
-        "targetSwBuild": 101,
-        "updatedAt": "2026-11-30T15:08:11-07:00",
-        "items": [
-          {
-            "tag": "SUITE UI & MOBILE TOOLBOX",
-            "title": "Categorized Mobile Toolbox Sheet & Unified 65-Command '/' Omnibox Sync",
-            "detail": "Organized the mobile Toolbox sheet into clear workflow categories (Audio & Practice, Song & Score, Stage & Sync, Suite & Diagnostics) along with the streamlined 6-drawer Feature Hub and synced 65-command '/' Omnibox."
-          },
-          {
-            "tag": "EARFORGE RX SYNC",
-            "title": "Live LLEAR1_ Weak-Degree Call & Response 3D Highway .TAB Generator",
-            "detail": "Receives personal weak functional scale degrees from EarForge (#LLEAR1_ URL hash or live BroadcastChannel sync) and synthesizes a playable 6-string Call & Response ASCII .TAB workout straight onto the 60fps 3D Play-Along Highway."
-          },
-          {
-            "tag": "HUB & NAVIGATION",
-            "title": "Streamlined Sub-Categorized Feature Hub, Guitar Setup & Instant Search",
-            "detail": "Reorganized workspace into 6 clear clickable category drawers, a dedicated Guitar, Mic & Main Tuner Setup flow, de-duplicated top navigation pills, and '/' instant feature/song/tuning search."
-          },
-          {
-            "tag": "PROGRESS & WINDOWS",
-            "title": "Session-Start Live Skill Radar, Quick Tuner & Options Popover Windows",
-            "detail": "Integrated Rank, Level/XP, Placement Tier, Streak, and Skill Radar into a clean session-start Progress window (reopenable anytime from the top Progress pill), and converted Quick Tuner and Options pills into matching floating windows."
-          },
-          {
-            "tag": "THEMES",
-            "title": "High-Contrast Vellum & Theme-Unlocked High-Fret Sharpness Alert",
-            "detail": "Upgraded light-on-light text, Open pills, and badges for crisp readability in Vellum mode, and unlocked the High-Fret Sharpness setup alert from OLED styling so it adapts cleanly across Obsidian, Vellum, and OLED."
-          },
-          {
-            "tag": "STEMFORGE PRO",
-            "title": "6-Stem Track Isolator, Streaming Tab Clipper & Stem-to-3D Highway .TAB",
-            "detail": "Isolate Vocals, Lead Guitar, Rhythm Guitar, Bass, Drums & Synth/Keys from local audio files, live browser-tab / USB loopback capture, or direct cloud URLs (plus YouTube/Spotify reference embed dock), then transcribe Lead, Rhythm, or Bass stems straight onto the 3D Play-Along Highway."
-          },
-          {
-            "tag": "DRUMFORGE",
-            "title": "DrumForge 12-Pad Studio Drum Machine Integration",
-            "detail": "Practice along with 16 multi-part genre drum grooves, Ghost/Flam/Roll step sequencing, custom keyboard mapping, and hands-free guitarist pedal controls."
-          },
-          {
-            "tag": "DRUM & SYNTH DSP",
-            "title": "Studio Birch Room Drums, 44.1 kHz Real Feel Trio & Warm Rhodes/Chorus Pads",
-            "detail": "Raised Real Feel Trio from 22.05 kHz to full 44.1 kHz studio audio with finger-rolled Fender Rhodes MkI comping, upgraded Highway/Jam grooves with a stereo Birch Tracking Room IR + 3-mode SVF wire snares + 6-ratio FM bronze hi-hats + stereo analog-chorused chord pads, and wired DrumForge live playback through its Room, Tape & Punch master bus with round-robin velocity timbre."
-          },
-          {
-            "tag": "HIGHWAY & THEMES",
-            "title": "7 Custom Shop Fretboard/Inlay Themes + 1–4 Bar Sight-Read Horizon",
-            "detail": "Choose Rosewood + Pearloid Blocks, Ebony + Sharktooth, Maple + Black Dots, Roasted Flame + Abalone, '61 Trapezoids, Private Birds, or Studio Obsidian (matching both the Highway, zoomed fingerboard & FretForge app layout), plus 1 / 2 / 3 / 4 Bar lookahead controls to read much farther up the highway."
-          },
-          {
-            "tag": "PLAYING-FIRST UX",
-            "title": "Above-the-Fold Transport Deck, Collapsible 52-Drill/38-Song Browser & Music-Stand Focus",
-            "detail": "Added a primary Practice Transport Deck (Play/Stop with Spacebar, inline -5/-1/+1/+5 & Tap BPM, Hear, DrumForge & Focus), collapsible Prev/Next drill & song browsers with Pin Open so the 60fps Highway sits above the fold, Music-Stand Focus Mode (Esc to exit), DrumForge Vellum/Pan/Tape polish, and debug-only Sim gating."
-          },
-          {
-            "tag": "SUITE TOOLS",
-            "title": "Real-Time TAP Metronome Rescheduling & Multi-Range Update History",
-            "detail": "Live phase-locked TAP tempo and BPM slider updates while the click is running (no Stop/Start required), plus Last 5 / 15 / 30 / All update history buttons in Suite Hub."
-          },
-          {
-            "tag": "HIGHWAY BAND SYNC",
-            "title": "Bar-Aligned Song Highway, Karplus-Strong Guitar Synth, Listen Mode & Audio Lock",
-            "detail": "Synchronized all 38 verified .TAB songs to exact musical bar boundaries with proportional rhythm spacing, added polyphonic Karplus-Strong guitar waveguide + amp overdrive playback (Full Band / Backing Only / Click Only) with root-following bass, added zero-false-MISS Listen & Play-Along mode when the mic is off, enforced single-transport mutual exclusion across all audio engines, and integrated the OneOdio SoloCaster / USB-C mixer setup checklist."
-          }
-        ]
-      },
-      "GUITARFORGE": {
-        "commitsAhead": 7,
-        "commits": [
-          {
-            "hash": "2119a89",
-            "dateIso": "2026-11-30T15:08:14-07:00",
-            "subject": "ui(suite): surface Latest Staged Wave highlights, newest-first order & cache-busted manifest in Future Updates (v801)"
-          },
-          {
-            "hash": "28dea84",
-            "dateIso": "2026-11-30T06:45:54-07:00",
-            "subject": "feat(ui): declutter Cockpit toolbar & add searchable 2-column sub-categorized drawers"
-          },
-          {
-            "hash": "baf7e3e",
-            "dateIso": "2026-11-30T05:03:26-07:00",
-            "subject": "chore(suite): sync Studio Brass 2.0 Omnibox slash commands across 5-App Suite"
-          },
-          {
-            "hash": "89da542",
-            "dateIso": "2026-11-30T04:58:05-07:00",
-            "subject": "feat(cad): add adaptive splines, local curve lock, freehand body/cavities & Z-axis bevels/3D STL"
-          },
-          {
-            "hash": "f8a2c10",
-            "dateIso": "2026-11-30T04:58:05-07:00",
-            "subject": "feat(input): OneOdio SoloCaster & USB-C mixer auto-detect + hardware OFF/ON checklist"
-          },
-          {
-            "hash": "547a2da",
-            "dateIso": "2026-11-30T04:58:05-07:00",
-            "subject": "feat(suite): add Future / Staged Updates preview modal to Companion Suite"
-          },
-          {
-            "hash": "59cdbf2",
-            "dateIso": "2026-11-30T04:58:05-07:00",
-            "subject": "feat(suite): live TAP metronome rescheduling & multi-range Suite Update History buttons"
-          }
-        ],
-        "publishedSwBuild": 795,
-        "targetSwBuild": 801,
-        "updatedAt": "2026-11-30T15:08:14-07:00",
-        "items": [
-          {
-            "tag": "STREAMLINED UI & DRAWERS",
-            "title": "Decluttered Desktop Console & Searchable 2-Column Sub-Categorized Cockpit Drawers",
-            "detail": "Removed duplicate mode-filter clutter in Cockpit View, removed cryptic phase suffixes across all 54 tools, grouped mobile Toolbox items by workflow, and upgraded the 4-Pillar Cockpit popovers into scrollable 2-column Studio Brass menus with section headers and live instant filtering."
-          },
-          {
-            "tag": "CAD SPLINES & LOCAL LOCK",
-            "title": "Curvature-Adaptive Spline Density, Zero-Drift Local Curve Lock & Bézier Cusp Arms",
-            "detail": "Places high-density spline points around sharp corners, neck pockets, horn tips & cutaways while using 2D Fritsch-Carlson Centripetal evaluation and Local Curve Lock (0.000 mm drift on non-adjacent curves) plus Smooth / Cusp / Sharp 90° / Pinned handles and Ctrl+Z Undo/Redo across Wide-Format Body CAD, Photo Tracer & Freeform Pickguard Crafter."
-          },
-          {
-            "tag": "FREEHAND & 3D Z-BEVEL CAD",
-            "title": "Freehand Body & Custom Cavity Studio + Z-Axis Bevels, Slopes & 2-Manifold 3D .STL",
-            "detail": "Sketch original 1:1 guitar bodies from scratch (with Mirror X=0 symmetrical half-draw, Pen tool & single-stroke arc splice), draw custom Front/Rear/Through cavities with stepped cover-plate lips, and sculpt Z-axis forearm slopes, belly cuts, perimeter chamfers & Z-elevation pins with 1:1 iso-Z terrace contours, <3.0 mm thin-wall preflight, live 3D Shaded Orbit preview, watertight Binary .STL, 3D .DXF & GRBL .GCODE exports."
-          },
-          {
-            "tag": "USB GUITAR INPUT",
-            "title": "OneOdio SoloCaster & USB-C Creator Mixer Auto-Detect + Hardware Switch Checklist",
-            "detail": "Recognizes USB-C creator mixers and 2-input interfaces automatically (including Windows 'Default - Microphone (...)' device labels) and guides users through turning OFF Denoise, Voice FX, Loopback & +48V for pure Dry-DI tone."
-          },
-          {
-            "tag": "METRONOME & WIDGETS",
-            "title": "Live Phase-Locked TAP Tempo & Vellum Widget Styling",
-            "detail": "Brass Metronome widget immediately updates audible click tempo and delay readouts on every TAP or BPM slider drag while playing, with full Vellum / Obsidian / OLED theme contrast."
-          },
-          {
-            "tag": "SUITE HUB & OMNIBOX",
-            "title": "Unified 5-App Omnibox Slash Registry & Multi-Range Update History (Last 5 / 15 / 30 / All)",
-            "detail": "Synced the Studio Brass 2.0 '/' Omnibox with 17 new cross-app commands (/sustain, /railsback, /pegturn, /sleeptmr, /nsdr, /synesthesia, /tritone, /songslicer, /tonecracker, /soundcheck, /luthierxray, /bendear, /pocket, /soundstage, /earduel, /dailygauntlet, /earpassport) and added App Updates, All-Suite Log, Future Updates & Quartet Hub changelog buttons."
-          }
-        ]
-      },
-      "PRECISION_STROBE": {
-        "commitsAhead": 6,
-        "commits": [
-          {
-            "hash": "41d9415",
-            "dateIso": "2026-11-30T15:08:12-07:00",
-            "subject": "ui(suite): surface Latest Staged Wave highlights, newest-first order & cache-busted manifest in Future Updates (v77)"
-          },
-          {
-            "hash": "75691aa",
-            "dateIso": "2026-11-30T06:45:54-07:00",
-            "subject": "feat(ui): streamline Strobe console into 4 plain-English drawers & 3-group Setup"
-          },
-          {
-            "hash": "831d819",
-            "dateIso": "2026-11-30T05:03:26-07:00",
-            "subject": "feat(strobe): Phase 11 Before/After Sustain T60, Inharmonicity Railsback & Peg-Turn Lab"
-          },
-          {
-            "hash": "3527e0e",
-            "dateIso": "2026-11-29T11:46:44-07:00",
-            "subject": "feat(input): OneOdio SoloCaster & USB-C mixer auto-detect + hardware OFF/ON checklist"
-          },
-          {
-            "hash": "c4271af",
-            "dateIso": "2026-11-28T15:52:12-07:00",
-            "subject": "feat(suite): add Future / Staged Updates preview modal to Companion Suite"
-          },
-          {
-            "hash": "05a086f",
-            "dateIso": "2026-11-28T15:37:39-07:00",
-            "subject": "feat(suite): live TAP metronome rescheduling, Vellum parity & multi-range Suite Update History"
-          }
-        ],
-        "publishedSwBuild": 68,
-        "targetSwBuild": 77,
-        "updatedAt": "2026-11-30T15:08:12-07:00",
-        "items": [
-          {
-            "tag": "STREAMLINED TUNER CONSOLE",
-            "title": "Single-Line Primary Tuning Console, 3-Group Setup & 4 Plain-English Bench Drawers",
-            "detail": "Replaced the 26-button header wall with 5 core tuning controls, a quick-switch Favorite Tunings bar, a 3-card Setup panel, and 4 plain-English Studio Brass drawers (Strum & Sweeteners, Setup/Nut & Frets, Sustain/Tap & FFT, and Rig/Stage & Suite) keeping the Strobe Wheel above the fold."
-          },
-          {
-            "tag": "PHASE 11 SUSTAIN & RAILSBACK",
-            "title": "Before/After Sustain T60 Ring-Out Scanner, Railsback Stretch Solver & Peg-Turn Coach",
-            "detail": "Adds a 3-tab luthier physics workbench (#ps-btn-sustain11, /sustain, /railsback, /pegturn): compare Before vs. After nut/saddle/block hardware mods in seconds of T60 ring-out with wolf dead-spot detection, solve Fletcher string stiffness B from partials 1–5 to generate custom Railsback stretch curves, and translate cent error into exact tuning-button rotation degrees (14:1–40:1) alongside a live 30s pitch-drift strip chart."
-          },
-          {
-            "tag": "USB GUITAR INPUT",
-            "title": "OneOdio SoloCaster & USB-C Mixer Auto-Detect + Pure Pitch Input Checklist",
-            "detail": "Auto-detects USB-C creator mixers and 2-channel interfaces with an inline hardware OFF/ON checklist (Denoise, Reverb/FX, Loopback & +48V OFF) for rock-solid strobe pitch tracking."
-          },
-          {
-            "tag": "SUITE & WIDGETS",
-            "title": "Live TAP Metronome Rescheduling, Vellum Parity & Full Update History",
-            "detail": "Immediate live click tempo updates when tapping or dragging BPM while the Brass Metronome is running, synced Studio Brass Vellum theme rules, and Last 5 / 15 / 30 / All Suite Update History."
-          }
-        ]
-      },
-      "EARFORGE": {
-        "commitsAhead": 8,
-        "commits": [
-          {
-            "hash": "b1a029d",
-            "dateIso": "2026-11-30T15:08:13-07:00",
-            "subject": "ui(suite): surface Latest Staged Wave highlights, newest-first order & cache-busted manifest in Future Updates (v223)"
-          },
-          {
-            "hash": "b65e828",
-            "dateIso": "2026-11-30T06:45:54-07:00",
-            "subject": "feat(ui): recategorize EarForge into 5 clean pillars, unified drill strip & Gear drawer"
-          },
-          {
-            "hash": "16c5b2b",
-            "dateIso": "2026-11-30T05:03:25-07:00",
-            "subject": "feat(sync): sign Tone Cracker LLTF1_ CRC-16 & dual-bus Quartet/Trilogy broadcast"
-          },
-          {
-            "hash": "1124dc9",
-            "dateIso": "2026-11-30T04:50:38-07:00",
-            "subject": "feat(slicer): add Drop-Your-Own-Song (.MP3/.WAV) Mystery Loop Slicer"
-          },
-          {
-            "hash": "9025dd8",
-            "dateIso": "2026-11-30T04:32:54-07:00",
-            "subject": "feat(earforge): Sonic Arcade 2.0, Tone Cracker, Pocket/3D Stage & NeuroForge Sleep TMR"
-          },
-          {
-            "hash": "b6b24db",
-            "dateIso": "2026-11-29T11:46:44-07:00",
-            "subject": "feat(input): OneOdio SoloCaster & USB-C mixer auto-detect + hardware OFF/ON checklist"
-          },
-          {
-            "hash": "34413df",
-            "dateIso": "2026-11-28T15:52:13-07:00",
-            "subject": "feat(suite): add Future / Staged Updates preview modal to Companion Suite"
-          },
-          {
-            "hash": "11f9b32",
-            "dateIso": "2026-11-28T15:37:39-07:00",
-            "subject": "feat(suite): live TAP metronome rescheduling, Vellum parity & multi-range Suite Update History"
-          }
-        ],
-        "publishedSwBuild": 120,
-        "targetSwBuild": 223,
-        "updatedAt": "2026-11-30T15:08:13-07:00",
-        "items": [
-          {
-            "tag": "STREAMLINED 5-PILLAR GYM",
-            "title": "Recategorized 5-Pillar Architecture, Unified Drill Strip & Collapsible Gear/Suite Drawer",
-            "detail": "Consolidated 8 wrapping tabs and 6 loose header buttons into 5 clear category pillars (Play & Duel, Fretboard & Pocket, Tone/Mix & Songs, Neuro & Sleep, and Passport & Rx) with a single unified drill selector and collapsible Gear & Suite drawer."
-          },
-          {
-            "tag": "TONE CRACKER & SOUNDCHECK",
-            "title": "4-Knob Blind Rig Tone Cracker Safe, Live Soundcheck Defuser & Luthier X-Ray",
-            "detail": "Dial Pickup Coil, Drive/Clipping, Mid Voicing & Cab/Ambience in real time to crack mystery guitar rigs (with 1-tap LLTF1_ rig beam to ToneForge), sweep a live WebAudio surgical notch/HPF/180° phase strip to defuse stage feedback & ground hum before the 15s console fuse blows, and diagnose Series/Parallel/OOP wiring, Stratitis wolf pull, high-fret sitar buzz & spruce tap-tones."
-          },
-          {
-            "tag": "TOUCH NECK, POCKET & 3D",
-            "title": "Playable 12-Fret Bend-By-Ear Touch Neck (+ Live Mic), Pocket Microscope & 3D Soundstage",
-            "detail": "Tap expressive blues/soul riffs directly on a playable 6-string SVG fingerboard (or hum/play via McLeod/YIN live mic pitch tracking) and pull blind +50¢ to +300¢ string bends by ear, lock rushed/laid-back grooves with a -45..+45 ms Feel Jog-Wheel or 1-bar silent Blackout Beat-1 Drop, and drag instrument pucks across a 180° binaural 3D Stereo Soundstage Radar."
-          },
-          {
-            "tag": "DAILY SEED, DUEL & PASSPORT",
-            "title": "EarForge Daily #Day Global Gauntlet, 2-Player Buzzer Duel & 8-Band Golden-Ear Passport",
-            "detail": "Play a deterministic calendar-seeded 5-round daily gauntlet with Wordle-style text copy & downloadable Studio Brass .SVG scorecard, battle head-to-head on one device in 2-Player Split-Screen Buzzer Duel with lockout & steal rules, and export your personal 8-band 125 Hz – 8 kHz Psychoacoustic Audiogram & Golden-Ear Certificate .SVG."
-          },
-          {
-            "tag": "NEUROFORGE SLEEP & NSDR",
-            "title": "3-Step Sleep TMR (-24 dBFS OLED Drift), NSDR Harmonic Bath, 20× Replay & Synesthesia Lab",
-            "detail": "Evidence-based Neuro & Sleep wing featuring a Bedside & Charger Prep Checklist (live battery sensor, 1-tap Whisper Volume Calibrator, optional Soft Whisper Voice toggle, Stereo 5.5 Hz Binaural vs. Bedside Speaker mode & 15–30 min auto-silence), 3-Step Sleep TMR with Morning Primed-vs-Control Lift check, 4s/6s Eyes-Closed NSDR Harmonic Bath, NIH 10-second 20× Micro-Replay pauses, 12-color Chromesthesia Halos & Diana Deutsch's Shepard-Tone Tritone Paradox."
-          },
-          {
-            "tag": "MY-SONG LOOP SLICER",
-            "title": "Drop-Your-Own-Song (.MP3/.WAV) Mystery Loop Slicer (/songslicer)",
-            "detail": "Load any personal .MP3/.WAV song (or 4 built-in studio stems) to auto-detect energetic 3-second musical phrases and turn your favorite records into loudness-trimmed 8-band EQ Sniper, Krumhansl-Schmuckler Key/Tonality, and Stereo Width & 180° Phase challenges."
-          },
-          {
-            "tag": "USB GUITAR INPUT",
-            "title": "OneOdio SoloCaster & USB-C Mixer Auto-Detect + Hardware OFF/ON Checklist",
-            "detail": "Auto-detects USB-C creator mixers and 2-channel interfaces with step-by-step hardware switch guidance for clean fretboard & ear-training input."
-          },
-          {
-            "tag": "SUITE & WIDGETS",
-            "title": "Live TAP Metronome Rescheduling, Vellum Parity & Full Update History",
-            "detail": "Immediate live click tempo updates when tapping or dragging BPM while the Brass Metronome is running, synced Studio Brass Vellum theme rules, and Last 5 / 15 / 30 / All Suite Update History."
-          }
-        ]
-      }
-    }
+    "latestHighlights": [],
+    "totalItems": 0,
+    "apps": {}
   }
 }
