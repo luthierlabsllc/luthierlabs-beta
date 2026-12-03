@@ -1496,20 +1496,25 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-03T21:46:00Z",
+    "updatedAt": "2026-12-03T22:13:19Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "summary": "Completed and unit-tested locally across all 5 Suite apps (holding private CI pushes to save GitHub Actions minutes).",
+    "summary": "Amp Engine 3.0, Play View Scene/Wah/Whammy/Chord HUD, Tablet UX Streamline & LAN HTTPS Wi-Fi Test Server tested locally across the Suite (holding private CI pushes to save GitHub Actions minutes).",
     "latestHighlights": [
-      "Exact block-vectorized WaveNet/LSTM .NAM engine with automatic 72% quantum CPU watchdog (ToneForge & FretForge)",
-      "Android USB-C native sample-rate hints (AudioManager) + 1-tap hotplug interface banner across all 5 apps",
-      "ToneForge Play View Backing Song Deck ([A/B] loops, WSOLA speed, ±6 st pitch) + 7-Band GEQ faders & tablet knob polish",
-      "Streamlined collapsible headers, Stage XL strobe toggle, and 2-column EarForge Play Deck for arm's-length play"
+      "Overdrive & High-Gain 3.0: ADAA anti-aliased clipping, clean .NAM power-amp bypass, 4.8 kHz fizz-cut & 1-Tap Tone3000 Bank Upgrade",
+      "ToneForge Play View: 4-Scene Footswitch Strip, Envelope Auto-Wah, Poly Whammy Touch Ribbon, Live Chord Strip & Target Scale Neck HUD",
+      "Zero-CI Android Tablet HTTPS Wi-Fi Server (npm run serve:tablet) with self-signed SAN cert & terminal QR launch",
+      "FretForge Tablet UX: 44–48px touch controls, collapsible Highway/Jam Quick Tools tray & clickable Exact/Eco .NAM pill"
     ],
     "totalItems": 8,
     "apps": {
       "TONEFORGE": {
-        "commitsAhead": 1,
+        "commitsAhead": 2,
         "commits": [
+          {
+            "hash": "aa3efaf",
+            "dateIso": "2026-12-03T15:13:00-07:00",
+            "subject": "feat(amp3-ux): ADAA drive/NAM worklet, 1-tap Tone3000 bank upgrade, 4-scene strip, wah/whammy ribbon & live song chord HUD"
+          },
           {
             "hash": "7bcffc1",
             "dateIso": "2026-12-03T14:45:32-07:00",
@@ -1517,29 +1522,34 @@
           }
         ],
         "publishedSwBuild": 502,
-        "targetSwBuild": 503,
-        "updatedAt": "2026-12-03T14:45:32-07:00",
+        "targetSwBuild": 504,
+        "updatedAt": "2026-12-03T15:13:00-07:00",
         "items": [
           {
-            "tag": "NEURAL DSP",
-            "title": "Exact Block WaveNet/LSTM .NAM + 72% CPU Watchdog",
-            "detail": "Vectorized runBlock neural evaluation with postHead layers, automatic Eco Tube protection on 6+ quantum overruns, and clickable Exact/Eco pill."
+            "tag": "AMP ENGINE 3.0",
+            "title": "ADAA Overdrive/Fuzz, Clean .NAM Power-Amp & 1-Tap Bank Upgrade",
+            "detail": "First-order ADAA anti-aliased Tube/Fuzz/RAT stages with 4.8 kHz fizz-cut, real .NAM captures bypass redundant double-clipping, plus 1-Tap Tone3000 Bank Auto-Upgrade."
           },
           {
-            "tag": "ANDROID USB-C",
-            "title": "Native Audio Hints & Auto-Plug Hotplug Banner",
-            "detail": "Reads Android AudioManager sample rate/buffer hints and surfaces a 1-tap 'Use USB Interface' banner via native AudioDeviceCallback + devicechange."
+            "tag": "PLAY VIEW FX & HUD",
+            "title": "4-Scene Strip, Envelope Auto-Wah, Poly Whammy Ribbon & Live Chords",
+            "detail": "Direct S1-S4 footswitch strip above chain, Cry Wah / Whammy -12..+24st touch slide ribbon with spring-return, plus real-time Backing Song chord strip and fretboard scale HUD."
           },
           {
-            "tag": "PLAY & STUDIO UX",
-            "title": "Backing Song Deck, 7-Band GEQ Faders & Tablet Knobs",
-            "detail": "In-console Backing Song player (MP3/WAV, Key/BPM, [A/B] loop, WSOLA speed & pitch), vertical 7-Band GEQ faders, PRO_DAW loop bounce, and collapsible extras."
+            "tag": "ANDROID & USB-C",
+            "title": "Native Audio Hints, Auto-Plug Hotplug & LAN HTTPS Tablet Launch",
+            "detail": "Reads Android AudioManager sample rate/buffer hints, auto-detects USB guitar adapters, and supports instant Wi-Fi AudioWorklet testing via npm run serve:tablet."
           }
         ]
       },
       "FRETFORGE": {
-        "commitsAhead": 1,
+        "commitsAhead": 2,
         "commits": [
+          {
+            "hash": "ac3cac4",
+            "dateIso": "2026-12-03T15:13:00-07:00",
+            "subject": "feat(ux-amp3): ADAA drive smoothing, clickable Exact/Eco NAM pill, 44-48px tablet targets & collapsible tools tray"
+          },
           {
             "hash": "b4f2a4c",
             "dateIso": "2026-12-03T14:45:32-07:00",
@@ -1547,24 +1557,29 @@
           }
         ],
         "publishedSwBuild": 112,
-        "targetSwBuild": 113,
-        "updatedAt": "2026-12-03T14:45:32-07:00",
+        "targetSwBuild": 114,
+        "updatedAt": "2026-12-03T15:13:00-07:00",
         "items": [
           {
-            "tag": "NEURAL AMP",
-            "title": "Exact Block WaveNet/LSTM .NAM + 72% CPU Watchdog",
-            "detail": "Upgraded compileNamWorkletSpec + FretForgeLiveAmpWorklet with block-vectorized neural inference and automatic CPU budget fallback."
+            "tag": "NEURAL AMP 3.0",
+            "title": "ADAA Drive Smoothing & Clickable Exact/Eco .NAM Engine Pill",
+            "detail": "Adds ADAA anti-aliased drive stages, 72% CPU watchdog, and a 1-tap Exact/Eco .NAM header toggle right inside the Simple Amp bar."
           },
           {
-            "tag": "ANDROID USB-C",
-            "title": "Native Audio Hints & Hotplug USB Switcher",
-            "detail": "Native AudioDeviceCallback USB detection and 1-tap device auto-arming for Android tablets and USB-C guitar cables."
+            "tag": "TABLET UX",
+            "title": "44-48px Touch Targets & Collapsible Highway/Jam Tools Tray",
+            "detail": "Larger finger-friendly buttons plus a clean Tools drawer putting 6-Stem Isolator, .TAB/.GP Upload, Tone3000 & DrumForge one tap away."
           }
         ]
       },
       "GUITARFORGE": {
-        "commitsAhead": 1,
+        "commitsAhead": 2,
         "commits": [
+          {
+            "hash": "c775d05",
+            "dateIso": "2026-12-03T15:13:00-07:00",
+            "subject": "feat(lan-https): add zero-CI SAN HTTPS Wi-Fi tablet server with QR launcher"
+          },
           {
             "hash": "163271d",
             "dateIso": "2026-12-03T14:45:33-07:00",
@@ -1572,13 +1587,13 @@
           }
         ],
         "publishedSwBuild": 806,
-        "targetSwBuild": 807,
-        "updatedAt": "2026-12-03T14:45:33-07:00",
+        "targetSwBuild": 808,
+        "updatedAt": "2026-12-03T15:13:00-07:00",
         "items": [
           {
-            "tag": "WORKBENCH UX",
-            "title": "Collapsible More Bench Labs Header & USB Hotplug",
-            "detail": "Keeps Undo/Redo, Zoom, CAD Viewer, Wiring Doctor & Print front-and-center while tucking specialty launchers cleanly behind More Labs."
+            "tag": "WORKBENCH & LAN",
+            "title": "Collapsible More Bench Labs & Suite LAN HTTPS Server",
+            "detail": "Clean top bench bar plus new scripts/serve-lan-https.js (npm run serve:tablet) serving all 5 apps securely over Wi-Fi with terminal QR."
           }
         ]
       },
