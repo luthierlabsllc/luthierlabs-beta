@@ -1,6 +1,62 @@
 {
   "releaseWindow": "Queued for Next Build Wave",
-  "summary": "Completed, unit-tested, and browser-verified locally across the 5-App Suite — ready to compile into Android .APK & PC builds.",
-  "latestHighlights": [],
-  "apps": {}
+  "summary": "Completed and unit-tested locally across all 5 Suite apps (holding private CI pushes to save GitHub Actions minutes).",
+  "latestHighlights": [
+    "Exact block-vectorized WaveNet/LSTM .NAM engine with automatic 72% quantum CPU watchdog (ToneForge & FretForge)",
+    "Android USB-C native sample-rate hints (AudioManager) + 1-tap hotplug interface banner across all 5 apps",
+    "ToneForge Play View Backing Song Deck ([A/B] loops, WSOLA speed, ±6 st pitch) + 7-Band GEQ faders & tablet knob polish",
+    "Streamlined collapsible headers, Stage XL strobe toggle, and 2-column EarForge Play Deck for arm's-length play"
+  ],
+  "apps": {
+    "TONEFORGE": [
+      {
+        "tag": "NEURAL DSP",
+        "title": "Exact Block WaveNet/LSTM .NAM + 72% CPU Watchdog",
+        "detail": "Vectorized runBlock neural evaluation with postHead layers, automatic Eco Tube protection on 6+ quantum overruns, and clickable Exact/Eco pill."
+      },
+      {
+        "tag": "ANDROID USB-C",
+        "title": "Native Audio Hints & Auto-Plug Hotplug Banner",
+        "detail": "Reads Android AudioManager sample rate/buffer hints and surfaces a 1-tap 'Use USB Interface' banner via native AudioDeviceCallback + devicechange."
+      },
+      {
+        "tag": "PLAY & STUDIO UX",
+        "title": "Backing Song Deck, 7-Band GEQ Faders & Tablet Knobs",
+        "detail": "In-console Backing Song player (MP3/WAV, Key/BPM, [A/B] loop, WSOLA speed & pitch), vertical 7-Band GEQ faders, PRO_DAW loop bounce, and collapsible extras."
+      }
+    ],
+    "FRETFORGE": [
+      {
+        "tag": "NEURAL AMP",
+        "title": "Exact Block WaveNet/LSTM .NAM + 72% CPU Watchdog",
+        "detail": "Upgraded compileNamWorkletSpec + FretForgeLiveAmpWorklet with block-vectorized neural inference and automatic CPU budget fallback."
+      },
+      {
+        "tag": "ANDROID USB-C",
+        "title": "Native Audio Hints & Hotplug USB Switcher",
+        "detail": "Native AudioDeviceCallback USB detection and 1-tap device auto-arming for Android tablets and USB-C guitar cables."
+      }
+    ],
+    "GUITARFORGE": [
+      {
+        "tag": "WORKBENCH UX",
+        "title": "Collapsible More Bench Labs Header & USB Hotplug",
+        "detail": "Keeps Undo/Redo, Zoom, CAD Viewer, Wiring Doctor & Print front-and-center while tucking specialty launchers cleanly behind More Labs."
+      }
+    ],
+    "PRECISION_STROBE": [
+      {
+        "tag": "STAGE UX",
+        "title": "Stage XL Readout Toggle & 44–48px Tablet Targets",
+        "detail": "Added enlarged Stage XL strobe wheel/readout toggle, tablet-sized buttons, and synced USB hotplug detector."
+      }
+    ],
+    "EARFORGE": [
+      {
+        "tag": "TABLET UX",
+        "title": "2-Column Play Drill Split-Deck (52px Pads)",
+        "detail": "Pairs Challenge Prompt and sticky 52px Answer Pads side-by-side at >=900px plus synced USB hotplug support."
+      }
+    ]
+  }
 }
