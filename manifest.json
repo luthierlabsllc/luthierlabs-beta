@@ -1,13 +1,13 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-03T06:19:37Z",
+  "updatedAt": "2026-12-03T20:04:01Z",
   "hubUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/#guitarforge",
-      "sha256": "a6fe008250a7",
+      "sha256": "9f3305cf4970",
       "sizeMb": "9.86",
       "releaseHistory": [
         {
@@ -436,16 +436,26 @@
             "LAN /rig-bank 66-slot preset sync endpoint & WASAPI loopback StemAI CUDA sidecar",
             "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
           ]
+        },
+        {
+          "seq": 36,
+          "androidVersionCode": 2142,
+          "swBuild": 806,
+          "sha256": "9f3305cf4970",
+          "sizeMb": "9.86",
+          "updatedAt": "2026-12-03T20:04:01Z",
+          "notes": [
+            "Sync shared low-latency lock & guitar input modules + bump sw v806",
+            "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
+          ]
         }
       ],
-      "releaseSeq": 35,
-      "androidVersionCode": 2141,
-      "swBuild": 805,
-      "updatedAt": "2026-12-03T06:19:37Z",
+      "releaseSeq": 36,
+      "androidVersionCode": 2142,
+      "swBuild": 806,
+      "updatedAt": "2026-12-03T20:04:01Z",
       "whatsNew": [
-        "Guided Live Plug-In Wiring Doctor with 30s Center-Screen Bench Teleprompter & 8-Point DSP Fault Matrix",
-        "Custom Uploaded Schematic Pin-Mapper (.PNG/.JPG/.SVG/.PDF/.JSON) with live fault glow & .PDF Health Report",
-        "LAN /rig-bank 66-slot preset sync endpoint & WASAPI loopback StemAI CUDA sidecar",
+        "Sync shared low-latency lock & guitar input modules + bump sw v806",
         "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
       ]
     },
@@ -453,8 +463,8 @@
       "version": "1.1.0",
       "apkUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/#toneforge",
-      "sha256": "9d047b977d63",
-      "sizeMb": "8.64",
+      "sha256": "ae480ce13f90",
+      "sizeMb": "8.71",
       "releaseHistory": [
         {
           "seq": 1,
@@ -653,16 +663,26 @@
             "66-Slot Rig Bank (24 Famous Groups, 21 Guitar Legends & 5 User Presets) with editable artist names",
             "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
           ]
+        },
+        {
+          "seq": 18,
+          "androidVersionCode": 2060,
+          "swBuild": 502,
+          "sha256": "ae480ce13f90",
+          "sizeMb": "8.71",
+          "updatedAt": "2026-12-03T20:04:01Z",
+          "notes": [
+            "Streamlined 2-col Split-Deck UX, In-Worklet 40s Looper, 5 Backing Beats, 4 New Pedals (RAT/Blues/SD-1/7-Band EQ) & Cat",
+            "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
+          ]
         }
       ],
-      "releaseSeq": 17,
-      "androidVersionCode": 2059,
-      "swBuild": 498,
-      "updatedAt": "2026-12-03T06:19:37Z",
+      "releaseSeq": 18,
+      "androidVersionCode": 2060,
+      "swBuild": 502,
+      "updatedAt": "2026-12-03T20:04:01Z",
       "whatsNew": [
-        "Zero-backlog native-rate live monitor, SoloCaster -14 dB DI auto-pad, 15A .NAM gain taper & 370 Hz FMV stack",
-        "Quick Guitar Wiring Check modal with 30s center teleprompter & 1-click LLWDOC1_ GuitarForge handoff",
-        "66-Slot Rig Bank (24 Famous Groups, 21 Guitar Legends & 5 User Presets) with editable artist names",
+        "Streamlined 2-col Split-Deck UX, In-Worklet 40s Looper, 5 Backing Beats, 4 New Pedals (RAT/Blues/SD-1/7-Band EQ) & Cat",
         "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
       ]
     },
@@ -670,8 +690,8 @@
       "version": "1.1.0",
       "apkUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/#fretforge",
-      "sha256": "8cb74aa55f27",
-      "sizeMb": "8.38",
+      "sha256": "6db3c06d7511",
+      "sizeMb": "8.41",
       "releaseHistory": [
         {
           "seq": 1,
@@ -893,14 +913,26 @@
             "Studio Brass Live-Play Consoles, 66-Slot Famous Group/Legend/User Rig Bank & /wiringdoctor Omnibox sync",
             "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
           ]
+        },
+        {
+          "seq": 20,
+          "androidVersionCode": 2086,
+          "swBuild": 112,
+          "sha256": "6db3c06d7511",
+          "sizeMb": "8.41",
+          "updatedAt": "2026-12-03T20:04:01Z",
+          "notes": [
+            "FretForge Amp Engine 2.0 (<3ms AudioWorklet, 2048-tap IRs), Tone3000 Vault, 2-col Split-Deck UX & 1-tap box toggle",
+            "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
+          ]
         }
       ],
-      "releaseSeq": 19,
-      "androidVersionCode": 2085,
-      "swBuild": 111,
-      "updatedAt": "2026-12-03T06:19:37Z",
+      "releaseSeq": 20,
+      "androidVersionCode": 2086,
+      "swBuild": 112,
+      "updatedAt": "2026-12-03T20:04:01Z",
       "whatsNew": [
-        "Studio Brass Live-Play Consoles, 66-Slot Famous Group/Legend/User Rig Bank & /wiringdoctor Omnibox sync",
+        "FretForge Amp Engine 2.0 (<3ms AudioWorklet, 2048-tap IRs), Tone3000 Vault, 2-col Split-Deck UX & 1-tap box toggle",
         "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
       ]
     },
@@ -908,7 +940,7 @@
       "version": "1.1.0",
       "apkUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/#strobe",
-      "sha256": "1d67ee34ac3f",
+      "sha256": "530ae6ed1e1e",
       "sizeMb": "8.90",
       "releaseHistory": [
         {
@@ -1131,14 +1163,26 @@
             "Auto-arm Sidecar Strobe mic, native AudioContext sample-rate lock & Studio Brass Stage Tune console",
             "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
           ]
+        },
+        {
+          "seq": 20,
+          "androidVersionCode": 2071,
+          "swBuild": 82,
+          "sha256": "530ae6ed1e1e",
+          "sizeMb": "8.90",
+          "updatedAt": "2026-12-03T20:04:01Z",
+          "notes": [
+            "Sync shared low-latency AudioContext lock & guitar input helpers + bump sw v82",
+            "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
+          ]
         }
       ],
-      "releaseSeq": 19,
-      "androidVersionCode": 2070,
-      "swBuild": 81,
-      "updatedAt": "2026-12-03T06:19:37Z",
+      "releaseSeq": 20,
+      "androidVersionCode": 2071,
+      "swBuild": 82,
+      "updatedAt": "2026-12-03T20:04:01Z",
       "whatsNew": [
-        "Auto-arm Sidecar Strobe mic, native AudioContext sample-rate lock & Studio Brass Stage Tune console",
+        "Sync shared low-latency AudioContext lock & guitar input helpers + bump sw v82",
         "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
       ]
     },
@@ -1146,7 +1190,7 @@
       "version": "1.1.0",
       "apkUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/EarForge-GoldenEarGym-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/#earforge",
-      "sha256": "f4d9cd072e50",
+      "sha256": "9e7545eb17d6",
       "sizeMb": "7.99",
       "releaseHistory": [
         {
@@ -1333,14 +1377,26 @@
             "NeuroForge v2 OLED Blackout/Ocean/Theory picker, Studio Brass Play Drill console & SoloCaster Hi-Z guards",
             "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
           ]
+        },
+        {
+          "seq": 17,
+          "androidVersionCode": 2028,
+          "swBuild": 227,
+          "sha256": "9e7545eb17d6",
+          "sizeMb": "7.99",
+          "updatedAt": "2026-12-03T20:04:01Z",
+          "notes": [
+            "Sync shared low-latency AudioContext lock & guitar input helpers + bump sw v227",
+            "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
+          ]
         }
       ],
-      "releaseSeq": 16,
-      "androidVersionCode": 2027,
-      "swBuild": 226,
-      "updatedAt": "2026-12-03T06:19:37Z",
+      "releaseSeq": 17,
+      "androidVersionCode": 2028,
+      "swBuild": 227,
+      "updatedAt": "2026-12-03T20:04:01Z",
       "whatsNew": [
-        "NeuroForge v2 OLED Blackout/Ocean/Theory picker, Studio Brass Play Drill console & SoloCaster Hi-Z guards",
+        "Sync shared low-latency AudioContext lock & guitar input helpers + bump sw v227",
         "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
       ]
     }
@@ -1348,12 +1404,12 @@
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 6,
+      "seq": 7,
       "version": "1.1.0",
       "exeUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "4217ad53fc09",
-      "sizeMb": "88.28",
-      "updatedAt": "2026-12-01T01:22:59Z",
+      "sha256": "3f319c09d4ee",
+      "sizeMb": "88.77",
+      "updatedAt": "2026-12-03T20:04:01Z",
       "notes": [
         "Updated 5-App Quartet Desktop Workstation with latest Suite web bundles & low-latency bridge",
         "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
@@ -1424,12 +1480,23 @@
             "Updated 5-App Quartet Desktop Workstation with latest Suite web bundles & low-latency bridge",
             "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
           ]
+        },
+        {
+          "seq": 7,
+          "version": "1.1.0",
+          "sha256": "3f319c09d4ee",
+          "sizeMb": "88.77",
+          "updatedAt": "2026-12-03T20:04:01Z",
+          "notes": [
+            "Updated 5-App Quartet Desktop Workstation with latest Suite web bundles & low-latency bridge",
+            "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
+          ]
         }
       ]
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-03T06:19:37Z",
+    "updatedAt": "2026-12-03T20:04:02Z",
     "releaseWindow": "Queued for Next Build Wave",
     "summary": "Completed, unit-tested, and browser-verified locally across the 5-App Suite — ready to compile into Android .APK & PC builds.",
     "latestHighlights": [],
