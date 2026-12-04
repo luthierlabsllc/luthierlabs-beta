@@ -99,6 +99,7 @@ function syncUpcoming() {
   manifest.upcomingUpdates = {
     updatedAt: new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'),
     releaseWindow: curated.releaseWindow || 'Queued for Next Build Wave',
+    highlightsTitle: curated.highlightsTitle || '🆕 LATEST STAGED WAVE — NEXT-LEVEL UX, LIVE AUDIO & SUITE HIGHLIGHTS',
     summary: curated.summary || 'Completed and verified locally — awaiting next CI build & release upload.',
     latestHighlights: Array.isArray(curated.latestHighlights) ? curated.latestHighlights : [],
     totalItems,

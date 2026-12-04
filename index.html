@@ -820,6 +820,9 @@
         <li>On first open, tap <strong>Add Icon</strong> if you want a 1-tap shortcut added to your phone’s Home Screen. All 5 apps line up consecutively under <strong>LL</strong> in your App Drawer.</li>
         <li><strong>Upgrading from an older test build?</strong> Export your <code>.llbundle</code> backup inside the app first, uninstall the earlier build once if Android asks, and install this <code>.apk</code>. <strong>Starting with this build,</strong> all 5 apps share one signing key so future updates can be installed directly in-place right from inside <strong>Suite Hub → Update This App (.APK)</strong>!</li>
       </ol>
+      <p style="margin:10px 0 0; font-size:12px; color:#94a3b8; line-height:1.45;">
+        <strong>Web Preview availability:</strong> <code>🌐 Web Preview</code> buttons open synchronously in a new browser tab when a repository’s GitHub Pages site is enabled (private repos without Pages active return 404 until enabled — use the Android <code>.APK</code>, Windows <code>.EXE</code>, or local <code>npm run serve:tablet</code> LAN HTTPS meanwhile).
+      </p>
     </details>
   </div>
 
@@ -874,24 +877,7 @@
         });
       });
 
-      if (typeof location !== 'undefined' && /\.github\.io$/i.test(location.hostname || '') && typeof fetch === 'function') {
-        Array.prototype.forEach.call(document.querySelectorAll('.web-preview-btn'), function (link) {
-          link.addEventListener('click', function (e) {
-            var url = link.getAttribute('href') || '';
-            if (!url || !/^https:\/\/luthierlabsllc\.github\.io\//i.test(url)) return;
-            e.preventDefault();
-            fetch(url, { method: 'HEAD', cache: 'no-store' }).then(function (res) {
-              if (res && res.ok) {
-                window.open(url, '_blank', 'noopener,noreferrer');
-              } else {
-                showToast('Web Preview activates once this private repo’s GitHub Pages site is enabled — use the .APK, Windows .EXE, or local npm run serve:tablet.');
-              }
-            }).catch(function () {
-              showToast('Web Preview unavailable right now — use the Android .APK, Windows .EXE, or local npm run serve:tablet.');
-            });
-          });
-        });
-      }
+      // Keep .web-preview-btn native synchronous <a target="_blank"> navigation (avoids async popup blockers).
     })();
   </script>
   <script>
