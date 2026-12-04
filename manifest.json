@@ -1,14 +1,14 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-03T20:04:01Z",
+  "updatedAt": "2026-12-04T01:27:22Z",
   "hubUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/#guitarforge",
-      "sha256": "9f3305cf4970",
-      "sizeMb": "9.86",
+      "sha256": "ef4cb67081da",
+      "sizeMb": "9.88",
       "releaseHistory": [
         {
           "seq": 1,
@@ -448,23 +448,39 @@
             "Sync shared low-latency lock & guitar input modules + bump sw v806",
             "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
           ]
+        },
+        {
+          "seq": 37,
+          "androidVersionCode": 2143,
+          "swBuild": 809,
+          "sha256": "ef4cb67081da",
+          "sizeMb": "9.88",
+          "updatedAt": "2026-12-04T01:27:22Z",
+          "notes": [
+            "Deduplicated Top Chrome, Unified / Omnibox & Calm 4-Step Bench Flow",
+            "AudioWorklet Live Audition, Wiring Doctor & 1-Tap Bode Audition",
+            "720–1023px Rig Config Drawer, 44px Controls & LAN HTTPS Wi-Fi QR Hub",
+            "Persisted Desktop Audio Buffer (64–512), Standalone Strobe Mic & Shortcuts"
+          ]
         }
       ],
-      "releaseSeq": 36,
-      "androidVersionCode": 2142,
-      "swBuild": 806,
-      "updatedAt": "2026-12-03T20:04:01Z",
+      "releaseSeq": 37,
+      "androidVersionCode": 2143,
+      "swBuild": 809,
+      "updatedAt": "2026-12-04T01:27:22Z",
       "whatsNew": [
-        "Sync shared low-latency lock & guitar input modules + bump sw v806",
-        "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
+        "Deduplicated Top Chrome, Unified / Omnibox & Calm 4-Step Bench Flow",
+        "AudioWorklet Live Audition, Wiring Doctor & 1-Tap Bode Audition",
+        "720–1023px Rig Config Drawer, 44px Controls & LAN HTTPS Wi-Fi QR Hub",
+        "Persisted Desktop Audio Buffer (64–512), Standalone Strobe Mic & Shortcuts"
       ]
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/#toneforge",
-      "sha256": "ae480ce13f90",
-      "sizeMb": "8.71",
+      "sha256": "2fb51fbb329a",
+      "sizeMb": "8.76",
       "releaseHistory": [
         {
           "seq": 1,
@@ -675,23 +691,39 @@
             "Streamlined 2-col Split-Deck UX, In-Worklet 40s Looper, 5 Backing Beats, 4 New Pedals (RAT/Blues/SD-1/7-Band EQ) & Cat",
             "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
           ]
+        },
+        {
+          "seq": 19,
+          "androidVersionCode": 2061,
+          "swBuild": 507,
+          "sha256": "2fb51fbb329a",
+          "sizeMb": "8.76",
+          "updatedAt": "2026-12-04T01:27:22Z",
+          "notes": [
+            "ADAA Overdrive/Fuzz, Clean .NAM Power-Amp & 1-Tap Bank Upgrade",
+            "4-Scene Strip, Envelope Auto-Wah, Poly Whammy Ribbon & Live Chords",
+            "AudioWorklet DI/Wiring/Vocal Capture & Shared LLCAL1 Calibration",
+            "Tablet Play Console Default, 44px Targets, Ctrl+Z/Y & LLTAB1_/LLRIG1_ Ingest"
+          ]
         }
       ],
-      "releaseSeq": 18,
-      "androidVersionCode": 2060,
-      "swBuild": 502,
-      "updatedAt": "2026-12-03T20:04:01Z",
+      "releaseSeq": 19,
+      "androidVersionCode": 2061,
+      "swBuild": 507,
+      "updatedAt": "2026-12-04T01:27:22Z",
       "whatsNew": [
-        "Streamlined 2-col Split-Deck UX, In-Worklet 40s Looper, 5 Backing Beats, 4 New Pedals (RAT/Blues/SD-1/7-Band EQ) & Cat",
-        "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
+        "ADAA Overdrive/Fuzz, Clean .NAM Power-Amp & 1-Tap Bank Upgrade",
+        "4-Scene Strip, Envelope Auto-Wah, Poly Whammy Ribbon & Live Chords",
+        "AudioWorklet DI/Wiring/Vocal Capture & Shared LLCAL1 Calibration",
+        "Tablet Play Console Default, 44px Targets, Ctrl+Z/Y & LLTAB1_/LLRIG1_ Ingest"
       ]
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/#fretforge",
-      "sha256": "6db3c06d7511",
-      "sizeMb": "8.41",
+      "sha256": "7e2cc2417085",
+      "sizeMb": "8.45",
       "releaseHistory": [
         {
           "seq": 1,
@@ -925,23 +957,39 @@
             "FretForge Amp Engine 2.0 (<3ms AudioWorklet, 2048-tap IRs), Tone3000 Vault, 2-col Split-Deck UX & 1-tap box toggle",
             "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
           ]
+        },
+        {
+          "seq": 21,
+          "androidVersionCode": 2087,
+          "swBuild": 117,
+          "sha256": "7e2cc2417085",
+          "sizeMb": "8.45",
+          "updatedAt": "2026-12-04T01:27:22Z",
+          "notes": [
+            "Zero-Modal Boot, Safe E_STD 4–8str Tuner & Unified Search Omnibox",
+            "256-Sample AudioWorklet DSP, CH2 Input Stage & LLCAL1 Highway Timing",
+            "ADAA Drives, 2048-Tap FFT Cab IR & Clickable Exact/Eco .NAM Pill",
+            "Universal 44–48px Touch Floor, 680–819px Dock Fix & LLTWIN1_/LLPLEK1_ Coach"
+          ]
         }
       ],
-      "releaseSeq": 20,
-      "androidVersionCode": 2086,
-      "swBuild": 112,
-      "updatedAt": "2026-12-03T20:04:01Z",
+      "releaseSeq": 21,
+      "androidVersionCode": 2087,
+      "swBuild": 117,
+      "updatedAt": "2026-12-04T01:27:22Z",
       "whatsNew": [
-        "FretForge Amp Engine 2.0 (<3ms AudioWorklet, 2048-tap IRs), Tone3000 Vault, 2-col Split-Deck UX & 1-tap box toggle",
-        "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
+        "Zero-Modal Boot, Safe E_STD 4–8str Tuner & Unified Search Omnibox",
+        "256-Sample AudioWorklet DSP, CH2 Input Stage & LLCAL1 Highway Timing",
+        "ADAA Drives, 2048-Tap FFT Cab IR & Clickable Exact/Eco .NAM Pill",
+        "Universal 44–48px Touch Floor, 680–819px Dock Fix & LLTWIN1_/LLPLEK1_ Coach"
       ]
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/#strobe",
-      "sha256": "530ae6ed1e1e",
-      "sizeMb": "8.90",
+      "sha256": "83d1fb7b0cf4",
+      "sizeMb": "8.92",
       "releaseHistory": [
         {
           "seq": 1,
@@ -1175,23 +1223,39 @@
             "Sync shared low-latency AudioContext lock & guitar input helpers + bump sw v82",
             "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
           ]
+        },
+        {
+          "seq": 21,
+          "androidVersionCode": 2072,
+          "swBuild": 85,
+          "sha256": "83d1fb7b0cf4",
+          "sizeMb": "8.92",
+          "updatedAt": "2026-12-04T01:27:22Z",
+          "notes": [
+            "Stage XL Toggle & Off-Thread Blob Worker YIN (96 kHz A0 Support)",
+            "Native AudioDeviceCallback Hints & Live USB-C Interface Re-Arm",
+            "Fixed 44px Tablet Bottom Clip, 44px Targets & Plek Vellum/OLED Parity",
+            "Desktop Shortcuts (Space/Arrows/[/]/X), LLTWIN1_ Badge & 1-Tap Rx Strip"
+          ]
         }
       ],
-      "releaseSeq": 20,
-      "androidVersionCode": 2071,
-      "swBuild": 82,
-      "updatedAt": "2026-12-03T20:04:01Z",
+      "releaseSeq": 21,
+      "androidVersionCode": 2072,
+      "swBuild": 85,
+      "updatedAt": "2026-12-04T01:27:22Z",
       "whatsNew": [
-        "Sync shared low-latency AudioContext lock & guitar input helpers + bump sw v82",
-        "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
+        "Stage XL Toggle & Off-Thread Blob Worker YIN (96 kHz A0 Support)",
+        "Native AudioDeviceCallback Hints & Live USB-C Interface Re-Arm",
+        "Fixed 44px Tablet Bottom Clip, 44px Targets & Plek Vellum/OLED Parity",
+        "Desktop Shortcuts (Space/Arrows/[/]/X), LLTWIN1_ Badge & 1-Tap Rx Strip"
       ]
     },
     "EARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/EarForge-GoldenEarGym-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/#earforge",
-      "sha256": "9e7545eb17d6",
-      "sizeMb": "7.99",
+      "sha256": "48694df97f40",
+      "sizeMb": "8.02",
       "releaseHistory": [
         {
           "seq": 1,
@@ -1389,27 +1453,43 @@
             "Sync shared low-latency AudioContext lock & guitar input helpers + bump sw v227",
             "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
           ]
+        },
+        {
+          "seq": 18,
+          "androidVersionCode": 2029,
+          "swBuild": 229,
+          "sha256": "48694df97f40",
+          "sizeMb": "8.02",
+          "updatedAt": "2026-12-04T01:27:22Z",
+          "notes": [
+            "900px+ 2-Column Play Drill Deck (52px Pads) & 1-Click Soundcheck Strip",
+            "Native Android USB-C Bridge, CH2 Support & Instant Onset Worklet",
+            "Offline sw.js Query Fix, 44px Sub-Strips & 0–12 Re-Entrant Fretboard",
+            "Universal Drill Shortcuts & LLTF1_/LLVC1/LLTWIN1_/Stem Slicer Ingest"
+          ]
         }
       ],
-      "releaseSeq": 17,
-      "androidVersionCode": 2028,
-      "swBuild": 227,
-      "updatedAt": "2026-12-03T20:04:01Z",
+      "releaseSeq": 18,
+      "androidVersionCode": 2029,
+      "swBuild": 229,
+      "updatedAt": "2026-12-04T01:27:22Z",
       "whatsNew": [
-        "Sync shared low-latency AudioContext lock & guitar input helpers + bump sw v227",
-        "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
+        "900px+ 2-Column Play Drill Deck (52px Pads) & 1-Click Soundcheck Strip",
+        "Native Android USB-C Bridge, CH2 Support & Instant Onset Worklet",
+        "Offline sw.js Query Fix, 44px Sub-Strips & 0–12 Re-Entrant Fretboard",
+        "Universal Drill Shortcuts & LLTF1_/LLVC1/LLTWIN1_/Stem Slicer Ingest"
       ]
     }
   },
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 7,
+      "seq": 8,
       "version": "1.1.0",
       "exeUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "3f319c09d4ee",
-      "sizeMb": "88.77",
-      "updatedAt": "2026-12-03T20:04:01Z",
+      "sha256": "481edfc03fba",
+      "sizeMb": "88.86",
+      "updatedAt": "2026-12-04T01:27:22Z",
       "notes": [
         "Updated 5-App Quartet Desktop Workstation with latest Suite web bundles & low-latency bridge",
         "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
@@ -1491,288 +1571,27 @@
             "Updated 5-App Quartet Desktop Workstation with latest Suite web bundles & low-latency bridge",
             "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
           ]
+        },
+        {
+          "seq": 8,
+          "version": "1.1.0",
+          "sha256": "481edfc03fba",
+          "sizeMb": "88.86",
+          "updatedAt": "2026-12-04T01:27:22Z",
+          "notes": [
+            "Updated 5-App Quartet Desktop Workstation with latest Suite web bundles & low-latency bridge",
+            "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
+          ]
         }
       ]
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-04T00:56:55Z",
-    "releaseWindow": "Next-Level Wave — Verified Locally Across All 5 Suite Apps",
+    "updatedAt": "2026-12-04T01:27:23Z",
+    "releaseWindow": "Queued for Next Build Wave",
     "summary": "M1–M6 Next-Level Wave + Amp Engine 3.0 + LAN HTTPS Tablet Coaching verified locally across all 5 Suite apps (holding private CI pushes to conserve GitHub Actions minutes).",
-    "latestHighlights": [
-      {
-        "appId": "TONEFORGE",
-        "badge": "🎚️ ToneForge",
-        "text": "Amp Engine 3.0 ADAA drives, AudioWorklet DI/Vocal capture, tablet Play Console default, Ctrl+Z/Y rig undo & LLCAL1/LLTAB1_ ingest"
-      },
-      {
-        "appId": "FRETFORGE",
-        "badge": "🎓 FretForge",
-        "text": "Zero-modal boot, safe E_STD 4–8str Quick Tuner, 2048-tap FFT Cab IR, CH2 input stage, LLCAL1 Highway sync & universal 44–48px tablet floor"
-      },
-      {
-        "appId": "GUITARFORGE",
-        "badge": "🛠️ GuitarForge",
-        "text": "Deduplicated single-row workbench, AudioWorklet Live Audition + Wiring Doctor, 720–1023px tablet drawer & LAN HTTPS Wi-Fi Tablet QR (npm run serve:tablet)"
-      },
-      {
-        "appId": "PRECISION_STROBE",
-        "badge": "🎯 Strobe",
-        "text": "Stage XL readout, off-thread Worker YIN (60–120fps wheel), Android USB-C AudioDeviceCallback hotplug, 44px tablet bottom-clip fix & Plek Vellum parity"
-      },
-      {
-        "appId": "EARFORGE",
-        "badge": "👂 EarForge",
-        "text": "2-column Play Drill split-deck, CH2 Live Mic Mimic worklet, offline sw.js fix, 1-click Soundcheck & incoming LLTF1_/LLVC1/LLTWIN1_/Stem Slicer ingest"
-      }
-    ],
-    "totalItems": 20,
-    "apps": {
-      "TONEFORGE": {
-        "commitsAhead": 5,
-        "commits": [
-          {
-            "hash": "67d6b54",
-            "dateIso": "2026-12-03T17:33:45-07:00",
-            "subject": "M2 Iter 3: Fix 390x844 mobile tile-LED overlap, widen tablet split-deck tiles, remove micStopCheckTimer preemption, bump sw v507"
-          },
-          {
-            "hash": "1ecdf2f",
-            "dateIso": "2026-12-03T17:23:48-07:00",
-            "subject": "M2 Iter2: fix DI capture flush/finalize race, shortcut modal guards, and >=44px Play Console touch targets"
-          },
-          {
-            "hash": "6c4e338",
-            "dateIso": "2026-12-03T16:33:36-07:00",
-            "subject": "M2 Next-Level Wave: tablet smart default, header declutter, AudioWorklet migrations, 44px touch targets, rig undo/redo, LLCAL1/LLFIX1 & Play Console ingest"
-          },
-          {
-            "hash": "aa3efaf",
-            "dateIso": "2026-12-03T15:13:00-07:00",
-            "subject": "feat(amp3-ux): ADAA drive/NAM worklet, 1-tap Tone3000 bank upgrade, 4-scene strip, wah/whammy ribbon & live song chord HUD"
-          },
-          {
-            "hash": "7bcffc1",
-            "dateIso": "2026-12-03T14:45:32-07:00",
-            "subject": "feat: WaveNet block CPU watchdog, USB hotplug, 7-band GEQ faders, tablet knobs & Play Song Deck"
-          }
-        ],
-        "publishedSwBuild": 502,
-        "targetSwBuild": 507,
-        "updatedAt": "2026-12-03T17:33:45-07:00",
-        "items": [
-          {
-            "tag": "AMP ENGINE 3.0",
-            "title": "ADAA Overdrive/Fuzz, Clean .NAM Power-Amp & 1-Tap Bank Upgrade",
-            "detail": "First-order ADAA anti-aliased Tube/Fuzz/RAT stages with 4.8 kHz fizz-cut, real .NAM captures bypass redundant double-clipping, plus 1-Tap Tone3000 Bank Auto-Upgrade."
-          },
-          {
-            "tag": "PLAY VIEW FX & HUD",
-            "title": "4-Scene Strip, Envelope Auto-Wah, Poly Whammy Ribbon & Live Chords",
-            "detail": "Direct S1–S4 footswitch strip above chain, Cry Wah / Whammy -12..+24st touch slide ribbon with spring-return, plus real-time Backing Song chord strip and fretboard scale HUD."
-          },
-          {
-            "tag": "LOW-LATENCY AUDIO",
-            "title": "AudioWorklet DI/Wiring/Vocal Capture & Shared LLCAL1 Calibration",
-            "detail": "Replaces legacy ScriptProcessorNode paths in Dry-DI recording, Quick Wiring Check, and Vocal Harmony with glitch-free AudioWorklet ring buffers and shared LLCAL1 DI trim."
-          },
-          {
-            "tag": "TABLET & DESKTOP",
-            "title": "Tablet Play Console Default, 44px Targets, Ctrl+Z/Y & LLTAB1_/LLRIG1_ Ingest",
-            "detail": "Coarse-pointer tablets (<=1280px) land in touch-first Play Console with >=44px targets, persisted Electron 64–512 frame buffer, 40-step Ctrl+Z/Y rig history & 1-tap FretForge/GuitarForge ingest."
-          }
-        ]
-      },
-      "FRETFORGE": {
-        "commitsAhead": 5,
-        "commits": [
-          {
-            "hash": "4f2feed",
-            "dateIso": "2026-12-03T17:40:54-07:00",
-            "subject": "fix(tablet-ux): universal 44px/48px touch floor, wrap/clipping polish, sw v117 & 90-view CDP verification"
-          },
-          {
-            "hash": "ee9392e",
-            "dateIso": "2026-12-03T17:25:26-07:00",
-            "subject": "fix(tablet-ux): enforce 44px/48px touch-target floor, sync Setup Coach on track step & mirror www"
-          },
-          {
-            "hash": "74ad253",
-            "dateIso": "2026-12-03T16:37:36-07:00",
-            "subject": "Next-level wave: zero-modal boot, E_STD 4-8str tuner, low-latency worklet DSP, 2048-tap IR, CH2 routing, tablet 44px UX & closed-loop setup coach"
-          },
-          {
-            "hash": "ac3cac4",
-            "dateIso": "2026-12-03T15:13:00-07:00",
-            "subject": "feat(ux-amp3): ADAA drive smoothing, clickable Exact/Eco NAM pill, 44-48px tablet targets & collapsible tools tray"
-          },
-          {
-            "hash": "b4f2a4c",
-            "dateIso": "2026-12-03T14:45:32-07:00",
-            "subject": "feat: block WaveNet/LSTM .NAM worklet w/ 72% CPU watchdog & Android USB-C hotplug hints"
-          }
-        ],
-        "publishedSwBuild": 112,
-        "targetSwBuild": 117,
-        "updatedAt": "2026-12-03T17:40:54-07:00",
-        "items": [
-          {
-            "tag": "ZERO-FRICTION BOOT",
-            "title": "Zero-Modal Boot, Safe E_STD 4–8str Tuner & Unified Search Omnibox",
-            "detail": "Launches straight into the playable workbench (Skill Radar stays 1 tap away), defaults Quick Tuner safely to E_STD across 4–8 strings, and routes / search to Studio Brass Omnibox."
-          },
-          {
-            "tag": "LIVE GUITAR DSP",
-            "title": "256-Sample AudioWorklet DSP, CH2 Input Stage & LLCAL1 Highway Timing",
-            "detail": "Routes Amp Monitor through LL_GuitarInput CH1/CH2/AUTO stage, upgrades practice/assessment DSP to 256-sample AudioWorklet, and compensates 3D Highway grading with onsetAgeSec + LLCAL1 latency."
-          },
-          {
-            "tag": "NEURAL AMP 3.0",
-            "title": "ADAA Drives, 2048-Tap FFT Cab IR & Clickable Exact/Eco .NAM Pill",
-            "detail": "Partitioned overlap-save 2048-tap FFT cabinet IR convolution, ADAA drive smoothing, 72% CPU watchdog, and 1-tap Exact/Eco .NAM toggle right inside the Simple Amp bar."
-          },
-          {
-            "tag": "TABLET & SETUP",
-            "title": "Universal 44–48px Touch Floor, 680–819px Dock Fix & LLTWIN1_/LLPLEK1_ Coach",
-            "detail": "Eliminates mobile/tablet dock overlap, enforces 44–48px targets across all modals/trays, adds Space/[/]/A/B/Esc shortcuts, and reads LLTWIN1_/LLPLEK1_ tension & buzz diagnostics."
-          }
-        ]
-      },
-      "GUITARFORGE": {
-        "commitsAhead": 3,
-        "commits": [
-          {
-            "hash": "6dc15e5",
-            "dateIso": "2026-12-03T16:37:59-07:00",
-            "subject": "feat(ux,audio): M4 Next-Level Wave (chrome dedup, AudioWorklet, tablet 44px, Bode live audition, hub QR)"
-          },
-          {
-            "hash": "c775d05",
-            "dateIso": "2026-12-03T15:13:00-07:00",
-            "subject": "feat(lan-https): add zero-CI SAN HTTPS Wi-Fi tablet server with QR launcher"
-          },
-          {
-            "hash": "163271d",
-            "dateIso": "2026-12-03T14:45:33-07:00",
-            "subject": "feat(ux): collapsible More Labs header tray, 38px+ touch targets & synced USB hotplug"
-          }
-        ],
-        "publishedSwBuild": 806,
-        "targetSwBuild": 809,
-        "updatedAt": "2026-12-03T16:37:59-07:00",
-        "items": [
-          {
-            "tag": "WORKBENCH STREAMLINE",
-            "title": "Deduplicated Top Chrome, Unified / Omnibox & Calm 4-Step Bench Flow",
-            "detail": "Removes duplicate header/dock buttons, merges all 56 commands into the unified / / Ctrl+K Studio Brass Omnibox, and adds a clean 4-step progress strip in Calm mode."
-          },
-          {
-            "tag": "HEAR YOUR HARNESS",
-            "title": "AudioWorklet Live Audition, Wiring Doctor & 1-Tap Bode Audition",
-            "detail": "Upgrades Hear Before You Solder, Wiring Doctor, and bench analyzers to LL_GuitarInput + AudioWorklet with 60fps Pitch Jewel and a 1-tap Audition This Harness Live button in Bode EQ."
-          },
-          {
-            "tag": "TABLET & LAN HTTPS",
-            "title": "720–1023px Rig Config Drawer, 44px Controls & LAN HTTPS Wi-Fi QR Hub",
-            "detail": "Fixes the 720–1023px tablet sidebar dead zone with a collapsible Rig Config drawer, raises tablet controls to 44px, and adds 1-tap Wi-Fi Tablet QR inside Quartet Hub (npm run serve:tablet)."
-          },
-          {
-            "tag": "DESKTOP & CAD",
-            "title": "Persisted Desktop Audio Buffer (64–512), Standalone Strobe Mic & Shortcuts",
-            "detail": "Persists Electron Chromium audio-buffer-size with 1-click Relaunch, remembers child window bounds, adds ? Desktop Shortcut Cheatsheet, and arms floating strobe bar mic standalone."
-          }
-        ]
-      },
-      "PRECISION_STROBE": {
-        "commitsAhead": 3,
-        "commits": [
-          {
-            "hash": "178133e",
-            "dateIso": "2026-12-03T16:39:33-07:00",
-            "subject": "fix(m5): align modal shortcut guard IDs, remove #ps-btn-mic 36px override & add YIN worker seq guard"
-          },
-          {
-            "hash": "8f38577",
-            "dateIso": "2026-12-03T16:31:21-07:00",
-            "subject": "feat(m5): wire USB hotplug re-arm, off-thread YIN + 96kHz A0, tablet clip/44px, Plek theme parity & shortcuts"
-          },
-          {
-            "hash": "6917369",
-            "dateIso": "2026-12-03T14:45:32-07:00",
-            "subject": "feat(ux): Stage XL readout toggle, 44-48px tablet touch targets & synced USB hotplug"
-          }
-        ],
-        "publishedSwBuild": 82,
-        "targetSwBuild": 85,
-        "updatedAt": "2026-12-03T16:39:33-07:00",
-        "items": [
-          {
-            "tag": "STAGE XL & WORKER YIN",
-            "title": "Stage XL Toggle & Off-Thread Blob Worker YIN (96 kHz A0 Support)",
-            "detail": "Enlarged Stage XL readout toggle paired with off-thread ~29 Hz Blob Worker YIN (fftSize=8192 for 96 kHz A0 = 27.5 Hz) so strobe wheel stays locked at 60–120fps."
-          },
-          {
-            "tag": "ANDROID USB-C HOTPLUG",
-            "title": "Native AudioDeviceCallback Hints & Live USB-C Interface Re-Arm",
-            "detail": "Ports Android AudioDeviceCallback + getNativeAudioHintsJson() into MainActivity.java and wires startUsbAudioHotplugWatcher() for automatic USB-C sample-rate re-arm."
-          },
-          {
-            "tag": "TABLET & THEME PARITY",
-            "title": "Fixed 44px Tablet Bottom Clip, 44px Targets & Plek Vellum/OLED Parity",
-            "detail": "Subtracts --ll-bezel-h from #ps-shell height to eliminate the 44px tablet bottom clip, raises secondary controls to >=44px, and unifies Vellum/OLED contrast in Plek & Trilogy modals."
-          },
-          {
-            "tag": "KEYS & CROSS-APP RX",
-            "title": "Desktop Shortcuts (Space/Arrows/[/]/X), LLTWIN1_ Badge & 1-Tap Rx Strip",
-            "detail": "Full desktop keyboard control plus Garage Twin badge in Stage Tune and 1-tap LLFIX1_/LLBUZZ1_/LLPLEK1_ companion Rx launchers in Luthier Lab."
-          }
-        ]
-      },
-      "EARFORGE": {
-        "commitsAhead": 3,
-        "commits": [
-          {
-            "hash": "4a36266",
-            "dateIso": "2026-12-03T17:22:04-07:00",
-            "subject": "fix(earforge): constrain Blind Fretboard 0-12 on re-entrant tunings, immediate onset pitch, fallback CH2 & 44px buttons"
-          },
-          {
-            "hash": "1b974d4",
-            "dateIso": "2026-12-03T16:36:06-07:00",
-            "subject": "feat(earforge): Next-Level Wave (M1+M6) low-latency mic worklet, 44px UX, shortcuts & Quartet ingest"
-          },
-          {
-            "hash": "8f84b5e",
-            "dateIso": "2026-12-03T14:45:32-07:00",
-            "subject": "feat(ux): 900px+ 2-column Play Drill split-deck w/ 52px pads & synced USB hotplug"
-          }
-        ],
-        "publishedSwBuild": 227,
-        "targetSwBuild": 229,
-        "updatedAt": "2026-12-03T17:22:04-07:00",
-        "items": [
-          {
-            "tag": "SPLIT-DECK & SOUNDCHECK",
-            "title": "900px+ 2-Column Play Drill Deck (52px Pads) & 1-Click Soundcheck Strip",
-            "detail": "Pairs Challenge Prompt and sticky 52px Answer Pads side-by-side at >=900px alongside a dismissible 1-Click Soundcheck & Connect Guitar quick-start card."
-          },
-          {
-            "tag": "LIVE MIC WORKLET",
-            "title": "Native Android USB-C Bridge, CH2 Support & Instant Onset Worklet",
-            "detail": "Adds Android AudioDeviceCallback USB hints, { latencyHint: 0 } LL_GuitarInput CH1/CH2/AUTO routing, and immediate AudioWorklet onset detection in Live Mic Mimic."
-          },
-          {
-            "tag": "OFFLINE & TOUCH UX",
-            "title": "Offline sw.js Query Fix, 44px Sub-Strips & 0–12 Re-Entrant Fretboard",
-            "detail": "Matches ?v= query URLs offline in sw.js with localhost SW opt-out, enforces 44px tablet chips/tabs, and constrains Blind Fretboard to 0–12 frets on re-entrant Banjo/Uke tunings."
-          },
-          {
-            "tag": "QUARTET INGEST",
-            "title": "Universal Drill Shortcuts & LLTF1_/LLVC1/LLTWIN1_/Stem Slicer Ingest",
-            "detail": "Adds Space/R/1–4/Enter/Esc drill shortcuts and ingests ToneForge rigs (LLTF1_), GuitarForge harnesses (LLVC1), Garage Twins (LLTWIN1_), and Stem Isolator loops into Song Loop Slicer."
-          }
-        ]
-      }
-    }
+    "latestHighlights": [],
+    "totalItems": 0,
+    "apps": {}
   }
 }
