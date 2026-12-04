@@ -1,11 +1,33 @@
 {
-  "releaseWindow": "Queued for Next Build Wave",
-  "summary": "Amp Engine 3.0, Play View Scene/Wah/Whammy/Chord HUD, Tablet UX Streamline & LAN HTTPS Wi-Fi Test Server tested locally across the Suite (holding private CI pushes to save GitHub Actions minutes).",
+  "releaseWindow": "Next-Level Wave — Verified Locally Across All 5 Suite Apps",
+  "highlightsTitle": "🆕 LATEST STAGED WAVE — NEXT-LEVEL UX, LIVE AUDIO & SUITE HIGHLIGHTS",
+  "summary": "M1–M6 Next-Level Wave + Amp Engine 3.0 + LAN HTTPS Tablet Coaching verified locally across all 5 Suite apps (holding private CI pushes to conserve GitHub Actions minutes).",
   "latestHighlights": [
-    "Overdrive & High-Gain 3.0: ADAA anti-aliased clipping, clean .NAM power-amp bypass, 4.8 kHz fizz-cut & 1-Tap Tone3000 Bank Upgrade",
-    "ToneForge Play View: 4-Scene Footswitch Strip, Envelope Auto-Wah, Poly Whammy Touch Ribbon, Live Chord Strip & Target Scale Neck HUD",
-    "Zero-CI Android Tablet HTTPS Wi-Fi Server (npm run serve:tablet) with self-signed SAN cert & terminal QR launch",
-    "FretForge Tablet UX: 44–48px touch controls, collapsible Highway/Jam Quick Tools tray & clickable Exact/Eco .NAM pill"
+    {
+      "appId": "TONEFORGE",
+      "badge": "🎚️ ToneForge",
+      "text": "Amp Engine 3.0 ADAA drives, AudioWorklet DI/Vocal capture, tablet Play Console default, Ctrl+Z/Y rig undo & LLCAL1/LLTAB1_ ingest"
+    },
+    {
+      "appId": "FRETFORGE",
+      "badge": "🎓 FretForge",
+      "text": "Zero-modal boot, safe E_STD 4–8str Quick Tuner, 2048-tap FFT Cab IR, CH2 input stage, LLCAL1 Highway sync & universal 44–48px tablet floor"
+    },
+    {
+      "appId": "GUITARFORGE",
+      "badge": "🛠️ GuitarForge",
+      "text": "Deduplicated single-row workbench, AudioWorklet Live Audition + Wiring Doctor, 720–1023px tablet drawer & LAN HTTPS Wi-Fi Tablet QR (npm run serve:tablet)"
+    },
+    {
+      "appId": "PRECISION_STROBE",
+      "badge": "🎯 Strobe",
+      "text": "Stage XL readout, off-thread Worker YIN (60–120fps wheel), Android USB-C AudioDeviceCallback hotplug, 44px tablet bottom-clip fix & Plek Vellum parity"
+    },
+    {
+      "appId": "EARFORGE",
+      "badge": "👂 EarForge",
+      "text": "2-column Play Drill split-deck, CH2 Live Mic Mimic worklet, offline sw.js fix, 1-click Soundcheck & incoming LLTF1_/LLVC1/LLTWIN1_/Stem Slicer ingest"
+    }
   ],
   "apps": {
     "TONEFORGE": [
@@ -17,45 +39,105 @@
       {
         "tag": "PLAY VIEW FX & HUD",
         "title": "4-Scene Strip, Envelope Auto-Wah, Poly Whammy Ribbon & Live Chords",
-        "detail": "Direct S1-S4 footswitch strip above chain, Cry Wah / Whammy -12..+24st touch slide ribbon with spring-return, plus real-time Backing Song chord strip and fretboard scale HUD."
+        "detail": "Direct S1–S4 footswitch strip above chain, Cry Wah / Whammy -12..+24st touch slide ribbon with spring-return, plus real-time Backing Song chord strip and fretboard scale HUD."
       },
       {
-        "tag": "ANDROID & USB-C",
-        "title": "Native Audio Hints, Auto-Plug Hotplug & LAN HTTPS Tablet Launch",
-        "detail": "Reads Android AudioManager sample rate/buffer hints, auto-detects USB guitar adapters, and supports instant Wi-Fi AudioWorklet testing via npm run serve:tablet."
+        "tag": "LOW-LATENCY AUDIO",
+        "title": "AudioWorklet DI/Wiring/Vocal Capture & Shared LLCAL1 Calibration",
+        "detail": "Replaces legacy ScriptProcessorNode paths in Dry-DI recording, Quick Wiring Check, and Vocal Harmony with glitch-free AudioWorklet ring buffers and shared LLCAL1 DI trim."
+      },
+      {
+        "tag": "TABLET & DESKTOP",
+        "title": "Tablet Play Console Default, 44px Targets, Ctrl+Z/Y & LLTAB1_/LLRIG1_ Ingest",
+        "detail": "Coarse-pointer tablets (<=1280px) land in touch-first Play Console with >=44px targets, persisted Electron 64–512 frame buffer, 40-step Ctrl+Z/Y rig history & 1-tap FretForge/GuitarForge ingest."
       }
     ],
     "FRETFORGE": [
       {
-        "tag": "NEURAL AMP 3.0",
-        "title": "ADAA Drive Smoothing & Clickable Exact/Eco .NAM Engine Pill",
-        "detail": "Adds ADAA anti-aliased drive stages, 72% CPU watchdog, and a 1-tap Exact/Eco .NAM header toggle right inside the Simple Amp bar."
+        "tag": "ZERO-FRICTION BOOT",
+        "title": "Zero-Modal Boot, Safe E_STD 4–8str Tuner & Unified Search Omnibox",
+        "detail": "Launches straight into the playable workbench (Skill Radar stays 1 tap away), defaults Quick Tuner safely to E_STD across 4–8 strings, and routes / search to Studio Brass Omnibox."
       },
       {
-        "tag": "TABLET UX",
-        "title": "44-48px Touch Targets & Collapsible Highway/Jam Tools Tray",
-        "detail": "Larger finger-friendly buttons plus a clean Tools drawer putting 6-Stem Isolator, .TAB/.GP Upload, Tone3000 & DrumForge one tap away."
+        "tag": "LIVE GUITAR DSP",
+        "title": "256-Sample AudioWorklet DSP, CH2 Input Stage & LLCAL1 Highway Timing",
+        "detail": "Routes Amp Monitor through LL_GuitarInput CH1/CH2/AUTO stage, upgrades practice/assessment DSP to 256-sample AudioWorklet, and compensates 3D Highway grading with onsetAgeSec + LLCAL1 latency."
+      },
+      {
+        "tag": "NEURAL AMP 3.0",
+        "title": "ADAA Drives, 2048-Tap FFT Cab IR & Clickable Exact/Eco .NAM Pill",
+        "detail": "Partitioned overlap-save 2048-tap FFT cabinet IR convolution, ADAA drive smoothing, 72% CPU watchdog, and 1-tap Exact/Eco .NAM toggle right inside the Simple Amp bar."
+      },
+      {
+        "tag": "TABLET & SETUP",
+        "title": "Universal 44–48px Touch Floor, 680–819px Dock Fix & LLTWIN1_/LLPLEK1_ Coach",
+        "detail": "Eliminates mobile/tablet dock overlap, enforces 44–48px targets across all modals/trays, adds Space/[/]/A/B/Esc shortcuts, and reads LLTWIN1_/LLPLEK1_ tension & buzz diagnostics."
       }
     ],
     "GUITARFORGE": [
       {
-        "tag": "WORKBENCH & LAN",
-        "title": "Collapsible More Bench Labs & Suite LAN HTTPS Server",
-        "detail": "Clean top bench bar plus new scripts/serve-lan-https.js (npm run serve:tablet) serving all 5 apps securely over Wi-Fi with terminal QR."
+        "tag": "WORKBENCH STREAMLINE",
+        "title": "Deduplicated Top Chrome, Unified / Omnibox & Calm 4-Step Bench Flow",
+        "detail": "Removes duplicate header/dock buttons, merges all 56 commands into the unified / / Ctrl+K Studio Brass Omnibox, and adds a clean 4-step progress strip in Calm mode."
+      },
+      {
+        "tag": "HEAR YOUR HARNESS",
+        "title": "AudioWorklet Live Audition, Wiring Doctor & 1-Tap Bode Audition",
+        "detail": "Upgrades Hear Before You Solder, Wiring Doctor, and bench analyzers to LL_GuitarInput + AudioWorklet with 60fps Pitch Jewel and a 1-tap Audition This Harness Live button in Bode EQ."
+      },
+      {
+        "tag": "TABLET & LAN HTTPS",
+        "title": "720–1023px Rig Config Drawer, 44px Controls & LAN HTTPS Wi-Fi QR Hub",
+        "detail": "Fixes the 720–1023px tablet sidebar dead zone with a collapsible Rig Config drawer, raises tablet controls to 44px, and adds 1-tap Wi-Fi Tablet QR inside Quartet Hub (npm run serve:tablet)."
+      },
+      {
+        "tag": "DESKTOP & CAD",
+        "title": "Persisted Desktop Audio Buffer (64–512), Standalone Strobe Mic & Shortcuts",
+        "detail": "Persists Electron Chromium audio-buffer-size with 1-click Relaunch, remembers child window bounds, adds ? Desktop Shortcut Cheatsheet, and arms floating strobe bar mic standalone."
       }
     ],
     "PRECISION_STROBE": [
       {
-        "tag": "STAGE UX",
-        "title": "Stage XL Readout Toggle & 44–48px Tablet Targets",
-        "detail": "Added enlarged Stage XL strobe wheel/readout toggle, tablet-sized buttons, and synced USB hotplug detector."
+        "tag": "STAGE XL & WORKER YIN",
+        "title": "Stage XL Toggle & Off-Thread Blob Worker YIN (96 kHz A0 Support)",
+        "detail": "Enlarged Stage XL readout toggle paired with off-thread ~29 Hz Blob Worker YIN (fftSize=8192 for 96 kHz A0 = 27.5 Hz) so strobe wheel stays locked at 60–120fps."
+      },
+      {
+        "tag": "ANDROID USB-C HOTPLUG",
+        "title": "Native AudioDeviceCallback Hints & Live USB-C Interface Re-Arm",
+        "detail": "Ports Android AudioDeviceCallback + getNativeAudioHintsJson() into MainActivity.java and wires startUsbAudioHotplugWatcher() for automatic USB-C sample-rate re-arm."
+      },
+      {
+        "tag": "TABLET & THEME PARITY",
+        "title": "Fixed 44px Tablet Bottom Clip, 44px Targets & Plek Vellum/OLED Parity",
+        "detail": "Subtracts --ll-bezel-h from #ps-shell height to eliminate the 44px tablet bottom clip, raises secondary controls to >=44px, and unifies Vellum/OLED contrast in Plek & Trilogy modals."
+      },
+      {
+        "tag": "KEYS & CROSS-APP RX",
+        "title": "Desktop Shortcuts (Space/Arrows/[/]/X), LLTWIN1_ Badge & 1-Tap Rx Strip",
+        "detail": "Full desktop keyboard control plus Garage Twin badge in Stage Tune and 1-tap LLFIX1_/LLBUZZ1_/LLPLEK1_ companion Rx launchers in Luthier Lab."
       }
     ],
     "EARFORGE": [
       {
-        "tag": "TABLET UX",
-        "title": "2-Column Play Drill Split-Deck (52px Pads)",
-        "detail": "Pairs Challenge Prompt and sticky 52px Answer Pads side-by-side at >=900px plus synced USB hotplug support."
+        "tag": "SPLIT-DECK & SOUNDCHECK",
+        "title": "900px+ 2-Column Play Drill Deck (52px Pads) & 1-Click Soundcheck Strip",
+        "detail": "Pairs Challenge Prompt and sticky 52px Answer Pads side-by-side at >=900px alongside a dismissible 1-Click Soundcheck & Connect Guitar quick-start card."
+      },
+      {
+        "tag": "LIVE MIC WORKLET",
+        "title": "Native Android USB-C Bridge, CH2 Support & Instant Onset Worklet",
+        "detail": "Adds Android AudioDeviceCallback USB hints, { latencyHint: 0 } LL_GuitarInput CH1/CH2/AUTO routing, and immediate AudioWorklet onset detection in Live Mic Mimic."
+      },
+      {
+        "tag": "OFFLINE & TOUCH UX",
+        "title": "Offline sw.js Query Fix, 44px Sub-Strips & 0–12 Re-Entrant Fretboard",
+        "detail": "Matches ?v= query URLs offline in sw.js with localhost SW opt-out, enforces 44px tablet chips/tabs, and constrains Blind Fretboard to 0–12 frets on re-entrant Banjo/Uke tunings."
+      },
+      {
+        "tag": "QUARTET INGEST",
+        "title": "Universal Drill Shortcuts & LLTF1_/LLVC1/LLTWIN1_/Stem Slicer Ingest",
+        "detail": "Adds Space/R/1–4/Enter/Esc drill shortcuts and ingests ToneForge rigs (LLTF1_), GuitarForge harnesses (LLVC1), Garage Twins (LLTWIN1_), and Stem Isolator loops into Song Loop Slicer."
       }
     ]
   }
