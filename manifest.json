@@ -1,6 +1,6 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-04T12:45:27Z",
+  "updatedAt": "2026-12-04T12:47:58Z",
   "hubUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/",
   "apps": {
     "GUITARFORGE": {
@@ -1568,14 +1568,16 @@
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 9,
+      "seq": 10,
       "version": "1.1.0",
       "exeUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "d0916e003d63",
-      "sizeMb": "88.96",
-      "updatedAt": "2026-12-04T07:10:46Z",
+      "sha256": "0abb7668e806",
+      "sizeMb": "89.00",
+      "updatedAt": "2026-12-04T12:47:58Z",
       "notes": [
-        "Updated 5-App Quartet Desktop Workstation with latest Suite web bundles & low-latency bridge",
+        "Updated 5-App Quartet Desktop Workstation with GuitarForge build 812",
+        "Always-on-top CAD zoom & pan dock (wheel, box zoom, Fit, 1:1 real size)",
+        "Wire Channel Router: connect cavities on X / Y / L / Direct + 1-click auto-route harness",
         "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
       ],
       "releaseHistory": [
@@ -1677,12 +1679,25 @@
             "Updated 5-App Quartet Desktop Workstation with latest Suite web bundles & low-latency bridge",
             "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
           ]
+        },
+        {
+          "seq": 10,
+          "version": "1.1.0",
+          "sha256": "0abb7668e806",
+          "sizeMb": "89.00",
+          "updatedAt": "2026-12-04T12:47:58Z",
+          "notes": [
+            "Updated 5-App Quartet Desktop Workstation with GuitarForge build 812",
+            "Always-on-top CAD zoom & pan dock (wheel, box zoom, Fit, 1:1 real size)",
+            "Wire Channel Router: connect cavities on X / Y / L / Direct + 1-click auto-route harness",
+            "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
+          ]
         }
       ]
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-04T12:45:27Z",
+    "updatedAt": "2026-12-04T12:47:58Z",
     "releaseWindow": "Queued for Next Build Wave",
     "highlightsTitle": "🆕 LATEST STAGED WAVE — TONE ENGINE 4.0, STAGE MODE & WORKLET DSP",
     "summary": "AudioWorklet DSP & real loopback latency meter, Tone Engine 4.0 (2x/4x polyphase oversampling, CPU watchdog & ±6 dB Match EQ), ToneForge Stage Mode, Tablet/Play UX & Google Play audit:store readiness verified locally across all 5 Suite apps.",
