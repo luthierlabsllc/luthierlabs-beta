@@ -1,14 +1,14 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-04T01:27:22Z",
+  "updatedAt": "2026-12-04T07:10:46Z",
   "hubUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/#guitarforge",
-      "sha256": "ef4cb67081da",
-      "sizeMb": "9.88",
+      "sha256": "b0d66093f1c3",
+      "sizeMb": "9.89",
       "releaseHistory": [
         {
           "seq": 1,
@@ -462,25 +462,39 @@
             "720–1023px Rig Config Drawer, 44px Controls & LAN HTTPS Wi-Fi QR Hub",
             "Persisted Desktop Audio Buffer (64–512), Standalone Strobe Mic & Shortcuts"
           ]
+        },
+        {
+          "seq": 38,
+          "androidVersionCode": 2144,
+          "swBuild": 811,
+          "sha256": "b0d66093f1c3",
+          "sizeMb": "9.89",
+          "updatedAt": "2026-12-04T07:10:46Z",
+          "notes": [
+            "AudioWorklet Audition, Fixed Gain & Real Loopback Meter",
+            "LAN HTTPS Tablet Wi-Fi QR & 720-1023px Rig Drawer",
+            "Unified / Omnibox, /stage Route & 18-Module Sync",
+            "Google Play Readiness Preflight (npm run audit:store)"
+          ]
         }
       ],
-      "releaseSeq": 37,
-      "androidVersionCode": 2143,
-      "swBuild": 809,
-      "updatedAt": "2026-12-04T01:27:22Z",
+      "releaseSeq": 38,
+      "androidVersionCode": 2144,
+      "swBuild": 811,
+      "updatedAt": "2026-12-04T07:10:46Z",
       "whatsNew": [
-        "Deduplicated Top Chrome, Unified / Omnibox & Calm 4-Step Bench Flow",
-        "AudioWorklet Live Audition, Wiring Doctor & 1-Tap Bode Audition",
-        "720–1023px Rig Config Drawer, 44px Controls & LAN HTTPS Wi-Fi QR Hub",
-        "Persisted Desktop Audio Buffer (64–512), Standalone Strobe Mic & Shortcuts"
+        "AudioWorklet Audition, Fixed Gain & Real Loopback Meter",
+        "LAN HTTPS Tablet Wi-Fi QR & 720-1023px Rig Drawer",
+        "Unified / Omnibox, /stage Route & 18-Module Sync",
+        "Google Play Readiness Preflight (npm run audit:store)"
       ]
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/#toneforge",
-      "sha256": "2fb51fbb329a",
-      "sizeMb": "8.76",
+      "sha256": "6a6f2092d8ca",
+      "sizeMb": "8.78",
       "releaseHistory": [
         {
           "seq": 1,
@@ -705,25 +719,39 @@
             "AudioWorklet DI/Wiring/Vocal Capture & Shared LLCAL1 Calibration",
             "Tablet Play Console Default, 44px Targets, Ctrl+Z/Y & LLTAB1_/LLRIG1_ Ingest"
           ]
+        },
+        {
+          "seq": 20,
+          "androidVersionCode": 2062,
+          "swBuild": 510,
+          "sha256": "6a6f2092d8ca",
+          "sizeMb": "8.78",
+          "updatedAt": "2026-12-04T07:10:46Z",
+          "notes": [
+            "Polyphase 2x/4x FIR Oversampling & CPU Watchdog",
+            "Reference A/B Audition & 7-Band ±6 dB Match EQ",
+            "Distraction-Free Fullscreen Gig Overlay (/stage)",
+            "Worklet Live Capture, Real Loopback Latency & Play UX"
+          ]
         }
       ],
-      "releaseSeq": 19,
-      "androidVersionCode": 2061,
-      "swBuild": 507,
-      "updatedAt": "2026-12-04T01:27:22Z",
+      "releaseSeq": 20,
+      "androidVersionCode": 2062,
+      "swBuild": 510,
+      "updatedAt": "2026-12-04T07:10:46Z",
       "whatsNew": [
-        "ADAA Overdrive/Fuzz, Clean .NAM Power-Amp & 1-Tap Bank Upgrade",
-        "4-Scene Strip, Envelope Auto-Wah, Poly Whammy Ribbon & Live Chords",
-        "AudioWorklet DI/Wiring/Vocal Capture & Shared LLCAL1 Calibration",
-        "Tablet Play Console Default, 44px Targets, Ctrl+Z/Y & LLTAB1_/LLRIG1_ Ingest"
+        "Polyphase 2x/4x FIR Oversampling & CPU Watchdog",
+        "Reference A/B Audition & 7-Band ±6 dB Match EQ",
+        "Distraction-Free Fullscreen Gig Overlay (/stage)",
+        "Worklet Live Capture, Real Loopback Latency & Play UX"
       ]
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/#fretforge",
-      "sha256": "7e2cc2417085",
-      "sizeMb": "8.45",
+      "sha256": "0606b708601c",
+      "sizeMb": "8.46",
       "releaseHistory": [
         {
           "seq": 1,
@@ -971,25 +999,39 @@
             "ADAA Drives, 2048-Tap FFT Cab IR & Clickable Exact/Eco .NAM Pill",
             "Universal 44–48px Touch Floor, 680–819px Dock Fix & LLTWIN1_/LLPLEK1_ Coach"
           ]
+        },
+        {
+          "seq": 22,
+          "androidVersionCode": 2088,
+          "swBuild": 120,
+          "sha256": "0606b708601c",
+          "sizeMb": "8.46",
+          "updatedAt": "2026-12-04T07:10:46Z",
+          "notes": [
+            "2048-Tap FFT Cab IR + Polyphase 2x/4x Oversampling",
+            "AudioWorklet Capture, Real Loopback & Highway Comp",
+            "Zero-Modal Boot, Safe E_STD Tuner & Keyboard Controls",
+            "44-48px Tablet Touch Targets & LLTWIN1_ Setup Coach"
+          ]
         }
       ],
-      "releaseSeq": 21,
-      "androidVersionCode": 2087,
-      "swBuild": 117,
-      "updatedAt": "2026-12-04T01:27:22Z",
+      "releaseSeq": 22,
+      "androidVersionCode": 2088,
+      "swBuild": 120,
+      "updatedAt": "2026-12-04T07:10:46Z",
       "whatsNew": [
-        "Zero-Modal Boot, Safe E_STD 4–8str Tuner & Unified Search Omnibox",
-        "256-Sample AudioWorklet DSP, CH2 Input Stage & LLCAL1 Highway Timing",
-        "ADAA Drives, 2048-Tap FFT Cab IR & Clickable Exact/Eco .NAM Pill",
-        "Universal 44–48px Touch Floor, 680–819px Dock Fix & LLTWIN1_/LLPLEK1_ Coach"
+        "2048-Tap FFT Cab IR + Polyphase 2x/4x Oversampling",
+        "AudioWorklet Capture, Real Loopback & Highway Comp",
+        "Zero-Modal Boot, Safe E_STD Tuner & Keyboard Controls",
+        "44-48px Tablet Touch Targets & LLTWIN1_ Setup Coach"
       ]
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/#strobe",
-      "sha256": "83d1fb7b0cf4",
-      "sizeMb": "8.92",
+      "sha256": "4c4953650322",
+      "sizeMb": "8.93",
       "releaseHistory": [
         {
           "seq": 1,
@@ -1237,25 +1279,39 @@
             "Fixed 44px Tablet Bottom Clip, 44px Targets & Plek Vellum/OLED Parity",
             "Desktop Shortcuts (Space/Arrows/[/]/X), LLTWIN1_ Badge & 1-Tap Rx Strip"
           ]
+        },
+        {
+          "seq": 22,
+          "androidVersionCode": 2073,
+          "swBuild": 87,
+          "sha256": "4c4953650322",
+          "sizeMb": "8.93",
+          "updatedAt": "2026-12-04T07:10:46Z",
+          "notes": [
+            "Off-Thread Blob Web Worker YIN & A0 27.5 Hz Range",
+            "Android/Web USB-C Hotplug & Real Loopback Calibration",
+            "Bezel-Safe 100dvh Shell, >=44px Controls & Theme Parity",
+            "Keyboard Stepping, Twin Badge & Companion Rx Bridge"
+          ]
         }
       ],
-      "releaseSeq": 21,
-      "androidVersionCode": 2072,
-      "swBuild": 85,
-      "updatedAt": "2026-12-04T01:27:22Z",
+      "releaseSeq": 22,
+      "androidVersionCode": 2073,
+      "swBuild": 87,
+      "updatedAt": "2026-12-04T07:10:46Z",
       "whatsNew": [
-        "Stage XL Toggle & Off-Thread Blob Worker YIN (96 kHz A0 Support)",
-        "Native AudioDeviceCallback Hints & Live USB-C Interface Re-Arm",
-        "Fixed 44px Tablet Bottom Clip, 44px Targets & Plek Vellum/OLED Parity",
-        "Desktop Shortcuts (Space/Arrows/[/]/X), LLTWIN1_ Badge & 1-Tap Rx Strip"
+        "Off-Thread Blob Web Worker YIN & A0 27.5 Hz Range",
+        "Android/Web USB-C Hotplug & Real Loopback Calibration",
+        "Bezel-Safe 100dvh Shell, >=44px Controls & Theme Parity",
+        "Keyboard Stepping, Twin Badge & Companion Rx Bridge"
       ]
     },
     "EARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/EarForge-GoldenEarGym-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/#earforge",
-      "sha256": "48694df97f40",
-      "sizeMb": "8.02",
+      "sha256": "f57470052736",
+      "sizeMb": "8.03",
       "releaseHistory": [
         {
           "seq": 1,
@@ -1467,29 +1523,43 @@
             "Offline sw.js Query Fix, 44px Sub-Strips & 0–12 Re-Entrant Fretboard",
             "Universal Drill Shortcuts & LLTF1_/LLVC1/LLTWIN1_/Stem Slicer Ingest"
           ]
+        },
+        {
+          "seq": 19,
+          "androidVersionCode": 2030,
+          "swBuild": 231,
+          "sha256": "f57470052736",
+          "sizeMb": "8.03",
+          "updatedAt": "2026-12-04T07:10:46Z",
+          "notes": [
+            "Dedicated Worklet Live Mic & Leading-Silence Trimmer",
+            "Query-Safe sw.js Fallback & Localhost SW Opt-Out",
+            "0-12 Blind Fretboard Bounds & Universal Drill Shortcuts",
+            "Quick Soundcheck Strip & Quartet Rig/Stem Ingest"
+          ]
         }
       ],
-      "releaseSeq": 18,
-      "androidVersionCode": 2029,
-      "swBuild": 229,
-      "updatedAt": "2026-12-04T01:27:22Z",
+      "releaseSeq": 19,
+      "androidVersionCode": 2030,
+      "swBuild": 231,
+      "updatedAt": "2026-12-04T07:10:46Z",
       "whatsNew": [
-        "900px+ 2-Column Play Drill Deck (52px Pads) & 1-Click Soundcheck Strip",
-        "Native Android USB-C Bridge, CH2 Support & Instant Onset Worklet",
-        "Offline sw.js Query Fix, 44px Sub-Strips & 0–12 Re-Entrant Fretboard",
-        "Universal Drill Shortcuts & LLTF1_/LLVC1/LLTWIN1_/Stem Slicer Ingest"
+        "Dedicated Worklet Live Mic & Leading-Silence Trimmer",
+        "Query-Safe sw.js Fallback & Localhost SW Opt-Out",
+        "0-12 Blind Fretboard Bounds & Universal Drill Shortcuts",
+        "Quick Soundcheck Strip & Quartet Rig/Stem Ingest"
       ]
     }
   },
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 8,
+      "seq": 9,
       "version": "1.1.0",
       "exeUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "481edfc03fba",
-      "sizeMb": "88.86",
-      "updatedAt": "2026-12-04T01:27:22Z",
+      "sha256": "d0916e003d63",
+      "sizeMb": "88.96",
+      "updatedAt": "2026-12-04T07:10:46Z",
       "notes": [
         "Updated 5-App Quartet Desktop Workstation with latest Suite web bundles & low-latency bridge",
         "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
@@ -1582,254 +1652,28 @@
             "Updated 5-App Quartet Desktop Workstation with latest Suite web bundles & low-latency bridge",
             "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
           ]
+        },
+        {
+          "seq": 9,
+          "version": "1.1.0",
+          "sha256": "d0916e003d63",
+          "sizeMb": "88.96",
+          "updatedAt": "2026-12-04T07:10:46Z",
+          "notes": [
+            "Updated 5-App Quartet Desktop Workstation with latest Suite web bundles & low-latency bridge",
+            "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
+          ]
         }
       ]
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-04T06:44:47Z",
-    "releaseWindow": "Queued for Next CI Build Wave",
+    "updatedAt": "2026-12-04T07:10:46Z",
+    "releaseWindow": "Queued for Next Build Wave",
     "highlightsTitle": "🆕 LATEST STAGED WAVE — TONE ENGINE 4.0, STAGE MODE & WORKLET DSP",
     "summary": "AudioWorklet DSP & real loopback latency meter, Tone Engine 4.0 (2x/4x polyphase oversampling, CPU watchdog & ±6 dB Match EQ), ToneForge Stage Mode, Tablet/Play UX & Google Play audit:store readiness verified locally across all 5 Suite apps.",
-    "latestHighlights": [
-      {
-        "appId": "TONEFORGE",
-        "badge": "🎚️ ToneForge",
-        "text": "Tone Engine 4.0 (31-tap 2x/4x polyphase OS, CPU watchdog, Reference A/B & ±6 dB Match EQ) + Distraction-Free Stage Mode (/stage)"
-      },
-      {
-        "appId": "FRETFORGE",
-        "badge": "🎓 FretForge",
-        "text": "2048-tap Overlap-Save Cab IR + 2x/4x oversampling watchdog, AudioWorklet CH1/CH2 input & Zero-Modal Tablet UX"
-      },
-      {
-        "appId": "GUITARFORGE",
-        "badge": "🛠️ GuitarForge",
-        "text": "AudioWorklet Audition & Wiring Doctor, Real Barker-13 Loopback Latency, LAN HTTPS Tablet QR & Play Store audit:store"
-      },
-      {
-        "appId": "PRECISION_STROBE",
-        "badge": "🎯 Strobe",
-        "text": "Off-thread Worker YIN (A0 27.5 Hz), Android/Web USB-C Hotplug, Real Loopback Calibration & 100dvh Tablet Shell"
-      },
-      {
-        "appId": "EARFORGE",
-        "badge": "👂 EarForge",
-        "text": "Low-latency AudioWorklet Live Mic, Offline sw.js Repair, 0–12 Fretboard Bounds & Full Quartet Rig/Stem Ingest"
-      }
-    ],
-    "totalItems": 20,
-    "apps": {
-      "TONEFORGE": {
-        "commitsAhead": 3,
-        "commits": [
-          {
-            "hash": "cbd3ffb",
-            "dateIso": "2026-12-03T23:39:47-07:00",
-            "subject": "feat(stage): ToneForge distraction-free Stage Mode, >=96px scenes, setlist cues & WakeLock"
-          },
-          {
-            "hash": "34cad8c",
-            "dateIso": "2026-12-03T23:36:54-07:00",
-            "subject": "feat(tone): Tone Engine 4.0 polyphase 2x/4x oversampling, OS watchdog, tone audit & reference Match EQ"
-          },
-          {
-            "hash": "e09106c",
-            "dateIso": "2026-12-03T22:57:51-07:00",
-            "subject": "feat(engine): shared AudioWorklet capture tap, ScriptProcessor fallback guard, real loopback latency meter & audio health"
-          }
-        ],
-        "publishedSwBuild": 507,
-        "targetSwBuild": 510,
-        "updatedAt": "2026-12-03T23:39:47-07:00",
-        "items": [
-          {
-            "tag": "Tone 4.0",
-            "title": "Polyphase 2x/4x FIR Oversampling & CPU Watchdog",
-            "detail": "31-tap Kaiser half-band oversampling keeps high-gain waveshapers anti-aliased while automatically stepping 4x -> 2x -> 1x before Eco .NAM fallback."
-          },
-          {
-            "tag": "Match EQ",
-            "title": "Reference A/B Audition & 7-Band ±6 dB Match EQ",
-            "detail": "Load a reference tone clip, level-match A/B against your live ToneForge rig, and auto-fit a 7-band Match EQ curve with 1-tap Undo."
-          },
-          {
-            "tag": "Stage Mode",
-            "title": "Distraction-Free Fullscreen Gig Overlay (/stage)",
-            "detail": "Four >=96px scene tiles, live Fast-YIN strobe tuner + mute, LLSET1_ setlist Next Song cueing, BT footswitch control & WakeLock."
-          },
-          {
-            "tag": "AudioWorklet",
-            "title": "Worklet Live Capture, Real Loopback Latency & Play UX",
-            "detail": "All live DI/mic capture runs via AudioWorkletNode with real Barker-13 round-trip measurement, Audio Health telemetry & tablet-default Play Console."
-          }
-        ]
-      },
-      "FRETFORGE": {
-        "commitsAhead": 3,
-        "commits": [
-          {
-            "hash": "7dba71c",
-            "dateIso": "2026-12-03T23:43:40-07:00",
-            "subject": "chore(store): add Play Store readiness audit (audit:store), /stage command mirror & sw cache bumps"
-          },
-          {
-            "hash": "92da48c",
-            "dateIso": "2026-12-03T23:36:54-07:00",
-            "subject": "feat(tone): Tone Engine 4.0 polyphase 2x/4x oversampling, OS watchdog, tone audit & reference Match EQ"
-          },
-          {
-            "hash": "39eaa33",
-            "dateIso": "2026-12-03T22:57:51-07:00",
-            "subject": "feat(engine): shared AudioWorklet capture tap, ScriptProcessor fallback guard, real loopback latency meter & audio health"
-          }
-        ],
-        "publishedSwBuild": 117,
-        "targetSwBuild": 120,
-        "updatedAt": "2026-12-03T23:43:40-07:00",
-        "items": [
-          {
-            "tag": "Tone 4.0",
-            "title": "2048-Tap FFT Cab IR + Polyphase 2x/4x Oversampling",
-            "detail": "Zero-allocation Overlap-Save cab IRs paired with 31-tap Kaiser 2x/4x oversampling and 4x -> 2x -> 1x CPU watchdog in FretForgeLiveAmpWorklet."
-          },
-          {
-            "tag": "Low Latency",
-            "title": "AudioWorklet Capture, Real Loopback & Highway Comp",
-            "detail": "256-sample worklet capture stage (fixing CH2 routing), Barker-13 latency measurement & LLCAL1/onsetAgeSec-compensated 3D Highway grading."
-          },
-          {
-            "tag": "Playability",
-            "title": "Zero-Modal Boot, Safe E_STD Tuner & Keyboard Controls",
-            "detail": "Drops startup modal friction, defaults Quick Tuner to E_STD, unifies / Omnibox search & adds guarded Space/[/]/A/B/Esc shortcuts."
-          },
-          {
-            "tag": "Tablet UX",
-            "title": "44-48px Tablet Touch Targets & LLTWIN1_ Setup Coach",
-            "detail": "Fixes 680-819px dock collisions across 120 views and surfaces safe-tension/buzz setup alerts from Precision Strobe & GuitarForge."
-          }
-        ]
-      },
-      "GUITARFORGE": {
-        "commitsAhead": 2,
-        "commits": [
-          {
-            "hash": "ba23598",
-            "dateIso": "2026-12-03T23:43:40-07:00",
-            "subject": "chore(store): add Play Store readiness audit (audit:store), /stage command mirror & sw cache bumps"
-          },
-          {
-            "hash": "acbdf25",
-            "dateIso": "2026-12-03T22:57:51-07:00",
-            "subject": "feat(engine): shared AudioWorklet capture tap, ScriptProcessor fallback guard, real loopback latency meter & audio health"
-          }
-        ],
-        "publishedSwBuild": 809,
-        "targetSwBuild": 811,
-        "updatedAt": "2026-12-03T23:43:40-07:00",
-        "items": [
-          {
-            "tag": "Bench DSP",
-            "title": "AudioWorklet Audition, Fixed Gain & Real Loopback Meter",
-            "detail": "Migrated Audition, Wiring Doctor, Bench Lab & Bode Shop to AudioWorkletNode with Barker-13 latency calibration & Audio Health diagnostics."
-          },
-          {
-            "tag": "Tablet & CAD",
-            "title": "LAN HTTPS Tablet Wi-Fi QR & 720-1023px Rig Drawer",
-            "detail": "serve:tablet QR pairing in Quartet Hub, 44px Rig Config drawer on tablets, CALM 4-step bench guide & direct Bode Audition Live."
-          },
-          {
-            "tag": "Suite Parity",
-            "title": "Unified / Omnibox, /stage Route & 18-Module Sync",
-            "detail": "Consolidated 58 commands into Studio Brass Omnibox alongside synchronized 18-module Quartet OS parity across all 5 apps."
-          },
-          {
-            "tag": "Play Prep",
-            "title": "Google Play Readiness Preflight (npm run audit:store)",
-            "detail": "Automated cross-repo Play Console preflight verifying targetSdk, adaptive icons, privacy policy & signing workflow."
-          }
-        ]
-      },
-      "PRECISION_STROBE": {
-        "commitsAhead": 2,
-        "commits": [
-          {
-            "hash": "e5665bd",
-            "dateIso": "2026-12-03T23:43:41-07:00",
-            "subject": "chore(store): add Play Store readiness audit (audit:store), /stage command mirror & sw cache bumps"
-          },
-          {
-            "hash": "c95c353",
-            "dateIso": "2026-12-03T22:57:52-07:00",
-            "subject": "feat(engine): shared AudioWorklet capture tap, ScriptProcessor fallback guard, real loopback latency meter & audio health"
-          }
-        ],
-        "publishedSwBuild": 85,
-        "targetSwBuild": 87,
-        "updatedAt": "2026-12-03T23:43:41-07:00",
-        "items": [
-          {
-            "tag": "Worker YIN",
-            "title": "Off-Thread Blob Web Worker YIN & A0 27.5 Hz Range",
-            "detail": "Runs 4096-pt YIN off the UI thread (8192-pt ring above 52 kHz) keeping strobe rotation locked smoothly at 60-120 fps."
-          },
-          {
-            "tag": "USB & Latency",
-            "title": "Android/Web USB-C Hotplug & Real Loopback Calibration",
-            "detail": "Native AudioDeviceCallback + WebAudio hotplug re-arm paired with Phase 7D live Barker-13 round-trip latency measurement."
-          },
-          {
-            "tag": "Tablet UI",
-            "title": "Bezel-Safe 100dvh Shell, >=44px Controls & Theme Parity",
-            "detail": "Prevents 44px bottom clip on tablets, enlarges secondary/Mic touch targets & updates Plek/Diagnostics to semantic Vellum/OLED variables."
-          },
-          {
-            "tag": "Stage Suite",
-            "title": "Keyboard Stepping, Twin Badge & Companion Rx Bridge",
-            "detail": "Modal-guarded Space/Arrow/[/]/X shortcuts plus LLTWIN1_ Garage Twin badge & 1-tap LLFIX1_/LLBUZZ1_/LLPLEK1_ launchers."
-          }
-        ]
-      },
-      "EARFORGE": {
-        "commitsAhead": 2,
-        "commits": [
-          {
-            "hash": "75de598",
-            "dateIso": "2026-12-03T23:43:41-07:00",
-            "subject": "chore(store): add Play Store readiness audit (audit:store), /stage command mirror & sw cache bumps"
-          },
-          {
-            "hash": "cdf02f9",
-            "dateIso": "2026-12-03T22:57:52-07:00",
-            "subject": "feat(engine): shared AudioWorklet capture tap, ScriptProcessor fallback guard, real loopback latency meter & audio health"
-          }
-        ],
-        "publishedSwBuild": 229,
-        "targetSwBuild": 231,
-        "updatedAt": "2026-12-03T23:43:41-07:00",
-        "items": [
-          {
-            "tag": "Low Latency",
-            "title": "Dedicated Worklet Live Mic & Leading-Silence Trimmer",
-            "detail": "Dedicated latencyHint: 0 AudioWorklet pitch stage with CH1/CH2/AUTO routing and onset-trimmed Pitch Mimic scoring."
-          },
-          {
-            "tag": "Offline PWA",
-            "title": "Query-Safe sw.js Fallback & Localhost SW Opt-Out",
-            "detail": "Fixes ignoreSearch offline caching and skips service worker registration on localhost during LAN/USB testing."
-          },
-          {
-            "tag": "Drills & Keys",
-            "title": "0-12 Blind Fretboard Bounds & Universal Drill Shortcuts",
-            "detail": "Keeps blind fretboard targets cleanly within 0-12 frets across all 19 instruments plus Space/R/1-4/Enter/Esc shortcuts."
-          },
-          {
-            "tag": "Cross-App",
-            "title": "Quick Soundcheck Strip & Quartet Rig/Stem Ingest",
-            "detail": "Dismissible Soundcheck strip on PLAY_DRILL plus LLTF1_/LLVC1/LLTWIN1_/LLSTEM rig & isolated stem shootout ingest."
-          }
-        ]
-      }
-    }
+    "latestHighlights": [],
+    "totalItems": 0,
+    "apps": {}
   }
 }
