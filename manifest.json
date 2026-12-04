@@ -1,14 +1,14 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-04T07:10:46Z",
+  "updatedAt": "2026-12-04T12:45:27Z",
   "hubUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/#guitarforge",
-      "sha256": "b0d66093f1c3",
-      "sizeMb": "9.89",
+      "sha256": "7bb676f60d1f",
+      "sizeMb": "9.91",
       "releaseHistory": [
         {
           "seq": 1,
@@ -476,17 +476,31 @@
             "Unified / Omnibox, /stage Route & 18-Module Sync",
             "Google Play Readiness Preflight (npm run audit:store)"
           ]
+        },
+        {
+          "seq": 39,
+          "androidVersionCode": 2145,
+          "swBuild": 812,
+          "sha256": "7bb676f60d1f",
+          "sizeMb": "9.91",
+          "updatedAt": "2026-12-04T12:45:27Z",
+          "notes": [
+            "Always-On-Top CAD Zoom & Pan Dock (Wheel, Box, Fit, 1:1)",
+            "Wire Channel Router: Connect Cavities on X / Y / L / Direct",
+            "1-Click Auto-Route Harness + Wire Channel DXF Layers",
+            "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
+          ]
         }
       ],
-      "releaseSeq": 38,
-      "androidVersionCode": 2144,
-      "swBuild": 811,
-      "updatedAt": "2026-12-04T07:10:46Z",
+      "releaseSeq": 39,
+      "androidVersionCode": 2145,
+      "swBuild": 812,
+      "updatedAt": "2026-12-04T12:45:27Z",
       "whatsNew": [
-        "AudioWorklet Audition, Fixed Gain & Real Loopback Meter",
-        "LAN HTTPS Tablet Wi-Fi QR & 720-1023px Rig Drawer",
-        "Unified / Omnibox, /stage Route & 18-Module Sync",
-        "Google Play Readiness Preflight (npm run audit:store)"
+        "Always-On-Top CAD Zoom & Pan Dock (Wheel, Box, Fit, 1:1)",
+        "Wire Channel Router: Connect Cavities on X / Y / L / Direct",
+        "1-Click Auto-Route Harness + Wire Channel DXF Layers",
+        "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
       ]
     },
     "TONEFORGE": {
@@ -1668,7 +1682,7 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-04T07:10:46Z",
+    "updatedAt": "2026-12-04T12:45:27Z",
     "releaseWindow": "Queued for Next Build Wave",
     "highlightsTitle": "🆕 LATEST STAGED WAVE — TONE ENGINE 4.0, STAGE MODE & WORKLET DSP",
     "summary": "AudioWorklet DSP & real loopback latency meter, Tone Engine 4.0 (2x/4x polyphase oversampling, CPU watchdog & ±6 dB Match EQ), ToneForge Stage Mode, Tablet/Play UX & Google Play audit:store readiness verified locally across all 5 Suite apps.",
