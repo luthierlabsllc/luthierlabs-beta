@@ -4,6 +4,11 @@
   "summary": "Adds the Publish to Tone3000 & Lava Studio exporter (default 'LLabs -' title prefix + @LuthierLabs creator tag, sample-exact 24-bit / 48 kHz NAM A2 digital re-amp trainer, 24-bit Cab IR .WAV, stamped .NAM, and .ZIP publish bundles), plus prominent Tablet Guitar Setup & Keep Awake controls, 3-way Speakers / Headphones / Both output routing for JOYO MOMIX, and prior Strobe Sonar Pulse, Auto Sidecar & OS Native <10ms features.",
   "latestHighlights": [
     {
+      "tag": "NECK CNC + GUIDE",
+      "title": "Neck, Headstock, Fretboard, 5-Pc/Skunk, Fitment CAM & 9-Ch Masterclass",
+      "detail": "Adds /neckmasterclass & /neckcnc in LL_CncWoodCam plus a #ll-cad-cnc-program-strip on GuitarForge's CAD/CNC workspace: 12 neck/fretboard tonewoods, 8 standard/ERG/Bass size presets, 1-Pc Skunk-Stripe & 5-Pc Prestige lamination w/ dual carbon rods, scarf/volute joints, 4-bolt/AANJ screw poke safety solver, multi-op .GCODE, and a printable 9-chapter Neck Masterclass."
+    },
+    {
       "tag": "CNC MASTERCLASS",
       "title": "Body Creation, Tonewoods, Laminating, Caps, Veneers & Flip-Pin CAM",
       "detail": "Adds an 8-chapter CNC Body Creation Masterclass (/cncmasterclass) & interactive Blank/Laminate/Cap/Veneer Planner (/bodyblank) in LL_CncWoodCam with 13 body core/cap woods, ring-alternation & zero-creep adhesive prescriptions, cap breakthrough & 0.6mm veneer vacuum-bag rules, billet surfacing + X=0 2-sided flip-pin .GCODE, and printable 8.5×11\" shop guides."
@@ -66,6 +71,11 @@
   ],
   "apps": {
     "GUITARFORGE": [
+      {
+        "tag": "NECK CNC + GUIDE",
+        "title": "Neck/Headstock/Fretboard Multi-Op CAM, 5-Pc/Skunk, Fitment & 9-Ch Guide",
+        "detail": "Upgrades LL_CncWoodCam (#ll-neck-cam-modal) & CAD/CNC workspace with 12 neck/fretboard tonewoods, 8 size presets, 1-Pc Skunk-Stripe vs 5-Pc Stringer + Carbon lamination, scarf/volute joints, AANJ/4-Bolt/M5-Insert/Set-Neck fitment & screw poke safety, buildCompleteNeckCncProgramGcode, and a 9-chapter Neck Masterclass (/neckmasterclass, /neckcnc)."
+      },
       {
         "tag": "CNC MASTERCLASS",
         "title": "Body Tonewoods, Laminating, Caps, Veneers, Flip-Pins & 8-Ch CNC Guide",
