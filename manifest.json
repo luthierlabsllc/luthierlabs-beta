@@ -1697,11 +1697,26 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-05T07:01:37Z",
+    "updatedAt": "2026-12-05T07:24:13Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "🆕 LATEST STAGED WAVE — PULSING STROBE TARGET WHEEL, AUTO SIDECAR INPUT & TRUE <10ms OS AMP ENGINE",
-    "summary": "Highlights the Strobe Tuner outer approach wheel and 12 o'clock green target gate with glowing, proximity-accelerated circular sonar pulses around the frequency indicator, auto-syncs cross-origin Sidecar guitar input preferences & host PCM streams, keeps 5-app Quartet 4.0 cards + Beta-style Future/Current updates in view with fixed 1-decimal tabular readouts, and adds True <10ms OS-level Android AAudio + Windows WASAPI Exclusive monitoring.",
+    "highlightsTitle": "🆕 LATEST STAGED WAVE — TABLET KEEP-AWAKE, 3-WAY SPEAKER/PHONES/BOTH & PROMINENT GUITAR SETUP",
+    "summary": "Makes Guitar Input Setup & Keep Awake always visible in the Top Bezel and Play Consoles, adds a 3-way Built-in Speakers / Headphones / Both output router (including dual AAudio streams on Android and a JOYO MOMIX setup guide), fixes Samsung Tab S9 Keep Awake across Android APK (FLAG_KEEP_SCREEN_ON) and WebUI (WakeLock + silent video fallback + post-sleep AudioContext/watchdog recovery), plus prior staged Strobe Sonar Pulse, Auto Sidecar, Quartet 4.0 Hub & OS Native <10ms features.",
     "latestHighlights": [
+      {
+        "tag": "OUTPUT ROUTE",
+        "title": "3-Way Built-in Speakers / Headphones / Both + JOYO MOMIX Guide",
+        "detail": "Adds a 1-tap Built-in Speakers / Headphones / Both selector in Connect Guitar, ToneForge (#tf-prc-io-bar), and FretForge (#gt-spa-io-bar), plus dual AAudio output streaming (startEngineDual) on Android APKs and Android Output Panel + Samsung Media Output tips for JOYO MOMIX USB interfaces."
+      },
+      {
+        "tag": "KEEP AWAKE FIX",
+        "title": "3-Layer Screen Keep-Awake & Samsung S9 Sleep/Audio Recovery",
+        "detail": "Combines Android FLAG_KEEP_SCREEN_ON (NativeDiagBridge.setKeepScreenOn), auto-reacquiring W3C Screen WakeLock, and a hidden canvas video loop fallback for mobile WebUI browsers, plus visibilitychange AudioContext.resume() & DSP watchdog reset so tone never degrades to dry bleed after screen dim."
+      },
+      {
+        "tag": "TABLET CONTROLS",
+        "title": "Always-Visible Guitar Setup & Keep-Awake Bezel Pills",
+        "detail": "Keeps prominent 'Guitar Setup' (#ll-bezel-guitar-in-btn) and 'Keep Awake' (#ll-bezel-keep-awake-btn) controls visible across tablet & phone widths alongside ToneForge Play Console and FretForge Simple Play Amp quick-bars."
+      },
       {
         "tag": "STROBE TARGET",
         "title": "Glowing Outer Approach Wheel + Proximity-Accelerated Circular Pulses",
@@ -1733,11 +1748,16 @@
         "detail": "Eliminates audio thread static pops and delay zipper noise via cached biquad coefficients, 65k ring delay smoothing, IR fade-in, tighter >60% CPU guard, and direct CPU/GPU performance switchers (#tf-hw-perf-btn / #gt-hw-perf-btn)."
       }
     ],
-    "totalItems": 18,
+    "totalItems": 23,
     "apps": {
       "TONEFORGE": {
-        "commitsAhead": 6,
+        "commitsAhead": 7,
         "commits": [
+          {
+            "hash": "a34497d",
+            "dateIso": "2026-12-05T00:24:00-07:00",
+            "subject": "Add prominent tablet guitar controls, 3-way speaker/headphones/both routing, and 3-layer Keep-Awake recovery"
+          },
           {
             "hash": "1b27712",
             "dateIso": "2026-12-05T00:01:11-07:00",
@@ -1770,9 +1790,14 @@
           }
         ],
         "publishedSwBuild": 510,
-        "targetSwBuild": 513,
-        "updatedAt": "2026-12-05T00:01:11-07:00",
+        "targetSwBuild": 514,
+        "updatedAt": "2026-12-05T00:24:00-07:00",
         "items": [
+          {
+            "tag": "TABLET + MOMIX",
+            "title": "3-Way Speakers / Headphones / Both, Dual AAudio & Wake Recovery",
+            "detail": "Adds always-visible Guitar Setup, 3-way Output Route & Keep Awake controls in Play Console (#tf-prc-io-bar) and Studio header, dual-stream Android AAudio output (nativeStartEngineDual) for Speakers + Headphones together, and post-sleep AudioContext/watchdog recovery."
+          },
           {
             "tag": "AUTO SIDECAR",
             "title": "Trimmed DRY_PCM Relay, Native Exclusive State & Cross-Port Sync",
@@ -1801,8 +1826,13 @@
         ]
       },
       "FRETFORGE": {
-        "commitsAhead": 6,
+        "commitsAhead": 7,
         "commits": [
+          {
+            "hash": "b365595",
+            "dateIso": "2026-12-05T00:24:01-07:00",
+            "subject": "Add prominent tablet guitar controls, 3-way speaker/headphones/both routing, and 3-layer Keep-Awake recovery"
+          },
           {
             "hash": "a7a6358",
             "dateIso": "2026-12-05T00:01:11-07:00",
@@ -1835,9 +1865,14 @@
           }
         ],
         "publishedSwBuild": 120,
-        "targetSwBuild": 123,
-        "updatedAt": "2026-12-05T00:01:11-07:00",
+        "targetSwBuild": 124,
+        "updatedAt": "2026-12-05T00:24:01-07:00",
         "items": [
+          {
+            "tag": "TABLET + MOMIX",
+            "title": "Simple Amp I/O Bar, Dual AAudio Speaker Route & Wake Recovery",
+            "detail": "Adds Guitar Input Setup, 3-way Speakers / Headphones / Both buttons, and Keep Awake to Simple Play Amp (#gt-spa-io-bar), syncs dual AAudio speaker/headphone routing, and restores WebAudio + DSP watchdog automatically on screen wake."
+          },
           {
             "tag": "AUTO SIDECAR",
             "title": "Cross-Port Sidecar Guitar Input & Lazy Stage DI Relay Sync",
@@ -1866,8 +1901,13 @@
         ]
       },
       "GUITARFORGE": {
-        "commitsAhead": 3,
+        "commitsAhead": 4,
         "commits": [
+          {
+            "hash": "5b29cc0",
+            "dateIso": "2026-12-05T00:24:00-07:00",
+            "subject": "Add prominent tablet guitar controls, 3-way speaker/headphones/both routing, and 3-layer Keep-Awake recovery"
+          },
           {
             "hash": "20dfdb9",
             "dateIso": "2026-12-05T00:01:11-07:00",
@@ -1885,9 +1925,14 @@
           }
         ],
         "publishedSwBuild": 812,
-        "targetSwBuild": 814,
-        "updatedAt": "2026-12-05T00:01:11-07:00",
+        "targetSwBuild": 815,
+        "updatedAt": "2026-12-05T00:24:00-07:00",
         "items": [
+          {
+            "tag": "TABLET + OUTPUT",
+            "title": "Prominent Guitar Setup / Keep Awake & 3-Way Output Router",
+            "detail": "Adds NativeDiagBridge.setKeepScreenOn + 3-layer WebUI Keep Awake, keeps 'Guitar Setup' & 'Keep Awake' visible in the Top Bezel on all screen sizes, and adds Built-in Speakers / Headphones / Both routing + JOYO MOMIX hardware guide in LL_GuitarInput."
+          },
           {
             "tag": "STROBE + SIDECAR",
             "title": "Pulsing Strobe Outer Target Track & Auto Sidecar Input Sync",
@@ -1906,8 +1951,13 @@
         ]
       },
       "PRECISION_STROBE": {
-        "commitsAhead": 3,
+        "commitsAhead": 4,
         "commits": [
+          {
+            "hash": "1f43fc3",
+            "dateIso": "2026-12-05T00:24:01-07:00",
+            "subject": "Add prominent tablet guitar controls, 3-way speaker/headphones/both routing, and 3-layer Keep-Awake recovery"
+          },
           {
             "hash": "ae51d13",
             "dateIso": "2026-12-05T00:01:11-07:00",
@@ -1925,9 +1975,14 @@
           }
         ],
         "publishedSwBuild": 87,
-        "targetSwBuild": 89,
-        "updatedAt": "2026-12-05T00:01:11-07:00",
+        "targetSwBuild": 90,
+        "updatedAt": "2026-12-05T00:24:01-07:00",
         "items": [
+          {
+            "tag": "TABLET KEEP-AWAKE",
+            "title": "Synced 3-Layer Keep-Awake, Bezel Guitar Setup & 3-Way Output Router",
+            "detail": "Adds Android FLAG_KEEP_SCREEN_ON bridge + W3C/WebUI Keep-Awake controller, prominent bezel Guitar Setup & Keep Awake buttons, and 3-way Speakers / Headphones / Both Connect Guitar routing."
+          },
           {
             "tag": "STROBE TARGET",
             "title": "Highlighted Outer Approach Wheel, Green Gate & Accelerating Pulses",
@@ -1951,8 +2006,13 @@
         ]
       },
       "EARFORGE": {
-        "commitsAhead": 3,
+        "commitsAhead": 4,
         "commits": [
+          {
+            "hash": "6a3c287",
+            "dateIso": "2026-12-05T00:24:01-07:00",
+            "subject": "Add prominent tablet guitar controls, 3-way speaker/headphones/both routing, and 3-layer Keep-Awake recovery"
+          },
           {
             "hash": "8802f0e",
             "dateIso": "2026-12-05T00:01:11-07:00",
@@ -1970,9 +2030,14 @@
           }
         ],
         "publishedSwBuild": 231,
-        "targetSwBuild": 233,
-        "updatedAt": "2026-12-05T00:01:11-07:00",
+        "targetSwBuild": 234,
+        "updatedAt": "2026-12-05T00:24:01-07:00",
         "items": [
+          {
+            "tag": "TABLET KEEP-AWAKE",
+            "title": "Synced 3-Layer Keep-Awake, Bezel Guitar Setup & 3-Way Output Router",
+            "detail": "Adds Android FLAG_KEEP_SCREEN_ON bridge, prominent bezel Guitar Setup & Keep Awake toggles, and synced 3-way Speakers / Headphones / Both Connect Guitar routing."
+          },
           {
             "tag": "AUTO SIDECAR & ZERO-JITTER",
             "title": "Synced 5-App Updates Hub, Auto Sidecar Input & Pitch Jewel Lock",
