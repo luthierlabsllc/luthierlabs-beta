@@ -1697,11 +1697,26 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-05T12:40:06Z",
+    "updatedAt": "2026-12-05T14:28:24Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "🆕 LATEST STAGED WAVE — FULL CNC SUITE (BODY/NECK/SETUP), <10ms C++ WAVENET/LSTM .NAM, LLNUT1_ & EARFORGE .NAM A/B/X",
-    "summary": "Brings GuitarForge's complete Sculpted Archtop/Binding + Body/Neck/Setup CNC Suite (Y=0 safe-Z multi-scale CAM, 4 holding tabs, Master .ZIP G-code, Portrait .PDF print & LLNUT1_ Strobe Rx), ToneForge/FretForge lock-free C++17 WaveNet/LSTM .NAM + Dry-DI mic scoring + Tone3000 LLabs Publisher + 44px 3-way Speakers/Headphones/Both routing + Keep-Awake, PrecisionStrobe pulsing wheel + LLNUT1_ Nut Rx handoff, and EarForge's RMS-matched Live .NAM Blind A/B/X Shootout.",
+    "highlightsTitle": "🆕 LATEST STAGED WAVE — AUTHENTIC INSTRUMENT SILHOUETTES, ZERO-LAG OPTIMIZATION, LIVE SLIDERS & REAL WAVENET/LSTM .NAM",
+    "summary": "Rebuilds all 8 GuitarForge guitar, headstock, sculpted-archtop & acoustic body template systems to match real 1:1 instruments (eliminating flat crops, webbed cutaways & polygons), removes background polling & DOM rebuild lag across all 5 apps (isolating React hover/pan, Keep-Awake canvas timers, & ToneForge parallel re-amp drag freezes), fixes live sliders & 3-way output routing, and upgrades EarForge Blind A/B/X to true WaveNet/LSTM .NAM + 2048-tap IR inference.",
     "latestHighlights": [
+      {
+        "tag": "REAL SILHOUETTES",
+        "title": "Authentic 1:1 Guitar, Headstock & Acoustic Silhouettes Across All 8 Systems",
+        "detail": "Rebuilds WideBody CAD, Sculpted Archtop presets, Finish Spray Studio, Custom Shop Builder, Spatial Bench, Quick-Start Cockpit6A, CarveTop .STL/.GCODE, Acoustic Bracing (C² bout curves), Acoustic Mold + Venetian Archtop, and 9 smooth Headstock profiles (concave PRS V-tip, round Strat/P-Bass scrolls, open-book LP) anchored to 1:1 blueprints."
+      },
+      {
+        "tag": "ZERO-LAG SUITE",
+        "title": "Eliminates DOM/React Rebuild Lag, Idle Polling, Keep-Awake Timer & Re-Amp Freezes",
+        "detail": "Scopes capture-phase wiring listeners away from modals/Omnibox, isolates hoveredWire & schematic pan/zoom out of root React re-renders, replaces drop-shadow animations & idle timers, fixes Keep-Awake canvas/pointerdown overhead, eliminates ToneForge's #tf-parallel-rig-blend synchronous re-amp drag freeze, and closes leaked AudioContexts."
+      },
+      {
+        "tag": "WAVENET A/B/X + I/O",
+        "title": "True WaveNet/LSTM .NAM + 2048-Tap IR in EarForge, Live Sliders & 3-Way Output",
+        "detail": "Upgrades EarForge NAM_BLIND_ABX with pure-JS WaveNet (A1/A2) & LSTM neural inference + 2048-tap overlap-add FFT IRs, fixes 19 oninput slider rebuilds + 39 live range previews across the Suite, wires 3-way Speakers/Headphones/Both routing + primary headset ID, and adds live Tone3000/Lava Studio progress & keystroke preview."
+      },
       {
         "tag": "SETUP + CNC ZIP",
         "title": "CNC Part 3: Safe-Z/Y=0 Multi-Scale Neck CAM, Setup Masterclass & Master .ZIP",
@@ -1783,11 +1798,16 @@
         "detail": "Eliminates audio thread static pops and delay zipper noise via cached biquad coefficients, 65k ring delay smoothing, IR fade-in, tighter >60% CPU guard, and direct CPU/GPU performance switchers (#tf-hw-perf-btn / #gt-hw-perf-btn)."
       }
     ],
-    "totalItems": 33,
+    "totalItems": 38,
     "apps": {
       "TONEFORGE": {
-        "commitsAhead": 9,
+        "commitsAhead": 10,
         "commits": [
+          {
+            "hash": "162bf90",
+            "dateIso": "2026-12-05T07:27:54-07:00",
+            "subject": "Diagnostic wave: zero-freeze parallel blend oninput, Caret/pointercancel/AudioContext/inputStage fixes, Tone3000 live preview & WASAPI BOTH routing (v517)"
+          },
           {
             "hash": "0b2a102",
             "dateIso": "2026-12-05T05:40:04-07:00",
@@ -1835,9 +1855,14 @@
           }
         ],
         "publishedSwBuild": 510,
-        "targetSwBuild": 516,
-        "updatedAt": "2026-12-05T05:40:04-07:00",
+        "targetSwBuild": 517,
+        "updatedAt": "2026-12-05T07:27:54-07:00",
         "items": [
+          {
+            "tag": "ZERO-LAG + POLISH",
+            "title": "60fps Parallel Blend, Caret/PointerCancel/Leak Fixes & Tone3000 Live Preview",
+            "detail": "Defers offline re-amp to onchange for lag-free #tf-parallel-rig-blend dragging, preserves Ctrl+K focus/caret, adds multi-touch pointercancel & Quick-Rig inputStage.disconnect() cleanup, adds live % progress & search preview in Tone3000 Publisher, and syncs 3-way Output + Keep-Awake fixes (v517)."
+          },
           {
             "tag": "C++ WAVENET .NAM",
             "title": "<10ms C++17 WaveNet/LSTM .NAM Inference, 68% Watchdog & 44px I/O Pills",
@@ -1881,8 +1906,13 @@
         ]
       },
       "FRETFORGE": {
-        "commitsAhead": 9,
+        "commitsAhead": 10,
         "commits": [
+          {
+            "hash": "61875f4",
+            "dateIso": "2026-12-05T07:27:54-07:00",
+            "subject": "Diagnostic wave: FretForge live sliders, Tone3000 live progress/preview, Keep-Awake/GuitarInput parity & WASAPI BOTH routing (v127)"
+          },
           {
             "hash": "0353194",
             "dateIso": "2026-12-05T05:40:04-07:00",
@@ -1930,9 +1960,14 @@
           }
         ],
         "publishedSwBuild": 120,
-        "targetSwBuild": 126,
-        "updatedAt": "2026-12-05T05:40:04-07:00",
+        "targetSwBuild": 127,
+        "updatedAt": "2026-12-05T07:27:54-07:00",
         "items": [
+          {
+            "tag": "SLIDERS + T3K + I/O",
+            "title": "Smooth P-i-m-a / Bandmate Sliders, Tone3000 Live Preview & Synced Output Route",
+            "detail": "Fixes #gt-pima-bpm and #gt7b-sync-speed in-place oninput dragging, gates idle header pill polling, syncs live % progress & Lava Studio search preview in Tone3000 Publisher, and inherits 3-way Output + Keep-Awake optimizations (v127)."
+          },
           {
             "tag": "C++ WAVENET + DI",
             "title": "Native C++17 WaveNet/LSTM .NAM, Simultaneous Dry-DI Tap & 44px Route Pills",
@@ -1976,8 +2011,13 @@
         ]
       },
       "GUITARFORGE": {
-        "commitsAhead": 8,
+        "commitsAhead": 9,
         "commits": [
+          {
+            "hash": "d599f5c",
+            "dateIso": "2026-12-05T07:27:53-07:00",
+            "subject": "Diagnostic wave: authentic 1:1 guitar/acoustic/headstock silhouettes, zero-lag DOM/React/Keep-Awake, live sliders & dead orphan removal (v820)"
+          },
           {
             "hash": "127eed0",
             "dateIso": "2026-12-05T05:40:04-07:00",
@@ -2020,9 +2060,14 @@
           }
         ],
         "publishedSwBuild": 812,
-        "targetSwBuild": 819,
-        "updatedAt": "2026-12-05T05:40:04-07:00",
+        "targetSwBuild": 820,
+        "updatedAt": "2026-12-05T07:27:53-07:00",
         "items": [
+          {
+            "tag": "REAL BODIES + ZERO LAG",
+            "title": "Authentic 1:1 Body/Headstock Silhouettes, Zero-Lag DOM/React & Live Sliders",
+            "detail": "Replaces cropped/webbed/polygonal silhouettes across WideBody CAD, Sculpted Archtop, Finish Studio, Custom Shop, Spatial Bench, Cockpit6A, CarveTop, Acoustic Bracing/Mold, Headstock CAD, & NeckMaster CAD with true PDF-anchored contours; removes idle pollers, Omnibox capture rebuilds, React pan/hover lag, Keep-Awake overhead, & dead orphans (v820)."
+          },
           {
             "tag": "CNC PART 3 + PDF",
             "title": "Safe-Z/Y=0 Multi-Scale Neck CAM, 8-Ch Setup Masterclass, LLNUT1_ & Master .ZIP",
@@ -2066,8 +2111,13 @@
         ]
       },
       "PRECISION_STROBE": {
-        "commitsAhead": 5,
+        "commitsAhead": 6,
         "commits": [
+          {
+            "hash": "394f57a",
+            "dateIso": "2026-12-05T07:27:54-07:00",
+            "subject": "Diagnostic wave: live sweetener/peg/Plek sliders, 3-way output routing, idle poller gating & Quartet parity (v92)"
+          },
           {
             "hash": "ef5cab1",
             "dateIso": "2026-12-05T05:40:05-07:00",
@@ -2095,9 +2145,14 @@
           }
         ],
         "publishedSwBuild": 87,
-        "targetSwBuild": 91,
-        "updatedAt": "2026-12-05T05:40:05-07:00",
+        "targetSwBuild": 92,
+        "updatedAt": "2026-12-05T07:27:54-07:00",
         "items": [
+          {
+            "tag": "SLIDERS + OUTPUT ROUTE",
+            "title": "Smooth Sweetener/Peg/Plek Sliders, 3-Way Output Routing & Zero Idle Pollers",
+            "detail": "Fixes in-place oninput dragging on Sweetener offsets, Peg-Turn error & Plek relief/fallaway sliders, wires 3-way Speakers/Headphones/Both output routing, stops idle mount pollers via MutationObserver, and syncs Keep-Awake fixes (v92)."
+          },
           {
             "tag": "NUT RX + PDF",
             "title": "LLNUT1_ Strobe-to-GuitarForge Nut Handoff & Scoped Certificate Print",
@@ -2131,8 +2186,13 @@
         ]
       },
       "EARFORGE": {
-        "commitsAhead": 5,
+        "commitsAhead": 6,
         "commits": [
+          {
+            "hash": "2311df6",
+            "dateIso": "2026-12-05T07:27:54-07:00",
+            "subject": "Diagnostic wave: real WaveNet/LSTM .NAM inference + 2048-tap FFT Cab IR in NAM_BLIND_ABX, 3-way output routing & Quartet parity (v236)"
+          },
           {
             "hash": "c4dd166",
             "dateIso": "2026-12-05T05:40:05-07:00",
@@ -2160,9 +2220,14 @@
           }
         ],
         "publishedSwBuild": 231,
-        "targetSwBuild": 235,
-        "updatedAt": "2026-12-05T05:40:05-07:00",
+        "targetSwBuild": 236,
+        "updatedAt": "2026-12-05T07:27:54-07:00",
         "items": [
+          {
+            "tag": "WAVENET .NAM + I/O",
+            "title": "Real WaveNet (A1/A2) & LSTM .NAM Inference + 2048-Tap FFT IR & Output Route",
+            "detail": "Upgrades NAM_BLIND_ABX to execute true WaveNet/LSTM .NAM weights + 2048-tap overlap-add FFT Cab IR convolution (removing Math.tanh fallback on .nam captures while keeping +-0.15 dB RMS matching) and wires 3-way Speakers/Headphones/Both output routing + Keep-Awake fixes (v236)."
+          },
           {
             "tag": "LIVE .NAM A/B/X",
             "title": "Tone3000 / .NAM & Cab IR Blind A/B/X Shootout (+-0.15 dB RMS Matched)",
