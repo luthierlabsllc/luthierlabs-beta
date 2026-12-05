@@ -1697,11 +1697,16 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-05T07:24:13Z",
+    "updatedAt": "2026-12-05T10:39:04Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "🆕 LATEST STAGED WAVE — TABLET KEEP-AWAKE, 3-WAY SPEAKER/PHONES/BOTH & PROMINENT GUITAR SETUP",
-    "summary": "Makes Guitar Input Setup & Keep Awake always visible in the Top Bezel and Play Consoles, adds a 3-way Built-in Speakers / Headphones / Both output router (including dual AAudio streams on Android and a JOYO MOMIX setup guide), fixes Samsung Tab S9 Keep Awake across Android APK (FLAG_KEEP_SCREEN_ON) and WebUI (WakeLock + silent video fallback + post-sleep AudioContext/watchdog recovery), plus prior staged Strobe Sonar Pulse, Auto Sidecar, Quartet 4.0 Hub & OS Native <10ms features.",
+    "highlightsTitle": "🆕 LATEST STAGED WAVE — TONE3000 & LAVA STUDIO PUBLISHER (LLABS -), TABLET KEEP-AWAKE & 3-WAY ROUTING",
+    "summary": "Adds the Publish to Tone3000 & Lava Studio exporter (default 'LLabs -' title prefix + @LuthierLabs creator tag, sample-exact 24-bit / 48 kHz NAM A2 digital re-amp trainer, 24-bit Cab IR .WAV, stamped .NAM, and .ZIP publish bundles), plus prominent Tablet Guitar Setup & Keep Awake controls, 3-way Speakers / Headphones / Both output routing for JOYO MOMIX, and prior Strobe Sonar Pulse, Auto Sidecar & OS Native <10ms features.",
     "latestHighlights": [
+      {
+        "tag": "TONE3000 + LAVA",
+        "title": "Publish Rigs for Tone3000 & Lava Studio ('LLabs -' / @LuthierLabs)",
+        "detail": "Adds a 4th 'Publish to Tone3000 & Lava Studio' tab (#tf-prc-publish-t3k-top / #gt-simple-publish-t3k-btn) that renders sample-exact 24-bit/48 kHz output.wav training tracks for Tone3000 NAM A2 cloud training, exports 24-bit Cab IR .WAVs + stamped .NAM + .ZIP packs under 'LLabs - <Name>', auto-bypasses Gate/Delay/Reverb/Chorus for pure capture, and adds a 'My LLabs Tones' live Tone3000 filter."
+      },
       {
         "tag": "OUTPUT ROUTE",
         "title": "3-Way Built-in Speakers / Headphones / Both + JOYO MOMIX Guide",
@@ -1748,11 +1753,16 @@
         "detail": "Eliminates audio thread static pops and delay zipper noise via cached biquad coefficients, 65k ring delay smoothing, IR fade-in, tighter >60% CPU guard, and direct CPU/GPU performance switchers (#tf-hw-perf-btn / #gt-hw-perf-btn)."
       }
     ],
-    "totalItems": 23,
+    "totalItems": 25,
     "apps": {
       "TONEFORGE": {
-        "commitsAhead": 7,
+        "commitsAhead": 8,
         "commits": [
+          {
+            "hash": "c8df024",
+            "dateIso": "2026-12-05T03:38:48-07:00",
+            "subject": "Add Tone3000 & Lava Studio rig publisher with LLabs - prefix and 24-bit WAV/NAM/ZIP export"
+          },
           {
             "hash": "a34497d",
             "dateIso": "2026-12-05T00:24:00-07:00",
@@ -1790,9 +1800,14 @@
           }
         ],
         "publishedSwBuild": 510,
-        "targetSwBuild": 514,
-        "updatedAt": "2026-12-05T00:24:00-07:00",
+        "targetSwBuild": 515,
+        "updatedAt": "2026-12-05T03:38:48-07:00",
         "items": [
+          {
+            "tag": "TONE3000 + LAVA",
+            "title": "Tone3000 & Lava Studio Publisher ('LLabs -' / NAM A2 Trainer)",
+            "detail": "Adds 1-click Publish T3K buttons (#tf-prc-publish-t3k-top, #tf-studio-publish-t3k-btn) with sample-exact 24-bit/48 kHz chunked re-amp rendering (input.wav -> output.wav), clean Gate/Delay/Chorus bypass, 24-bit 2048-tap Cab IR .WAV export, stamped .NAM + .ZIP bundles, and 'My LLabs Tones' search."
+          },
           {
             "tag": "TABLET + MOMIX",
             "title": "3-Way Speakers / Headphones / Both, Dual AAudio & Wake Recovery",
@@ -1826,8 +1841,13 @@
         ]
       },
       "FRETFORGE": {
-        "commitsAhead": 7,
+        "commitsAhead": 8,
         "commits": [
+          {
+            "hash": "0ad2721",
+            "dateIso": "2026-12-05T03:38:48-07:00",
+            "subject": "Add Tone3000 & Lava Studio rig publisher with LLabs - prefix and 24-bit WAV/NAM/ZIP export"
+          },
           {
             "hash": "b365595",
             "dateIso": "2026-12-05T00:24:01-07:00",
@@ -1865,9 +1885,14 @@
           }
         ],
         "publishedSwBuild": 120,
-        "targetSwBuild": 124,
-        "updatedAt": "2026-12-05T00:24:01-07:00",
+        "targetSwBuild": 125,
+        "updatedAt": "2026-12-05T03:38:48-07:00",
         "items": [
+          {
+            "tag": "TONE3000 + LAVA",
+            "title": "Simple Play Amp Tone3000 & Lava Studio Publisher ('LLabs -')",
+            "detail": "Unifies TF_Tone3000Browser with ToneForge, adds #gt-simple-publish-t3k-btn beside Tone3000 in Simple Play Amp, fixes Cab IR install callbacks, and exports stamped .NAM, 24-bit Cab IR .WAV, 24-bit re-amp training files, and .ZIP publish packs."
+          },
           {
             "tag": "TABLET + MOMIX",
             "title": "Simple Amp I/O Bar, Dual AAudio Speaker Route & Wake Recovery",
