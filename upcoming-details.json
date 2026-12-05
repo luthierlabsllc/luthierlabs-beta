@@ -1,7 +1,48 @@
 {
   "releaseWindow": "Queued for Next Build Wave",
-  "highlightsTitle": "🆕 LATEST STAGED WAVE — TONE ENGINE 4.0, STAGE MODE & WORKLET DSP",
-  "summary": "AudioWorklet DSP & real loopback latency meter, Tone Engine 4.0 (2x/4x polyphase oversampling, CPU watchdog & ±6 dB Match EQ), ToneForge Stage Mode, Tablet/Play UX & Google Play audit:store readiness verified locally across all 5 Suite apps.",
-  "latestHighlights": [],
-  "apps": {}
+  "highlightsTitle": "🆕 LATEST STAGED WAVE — TRUE <10ms OS-LEVEL AMP ENGINE, POP-FREE DELAY & CPU/GPU CONTROL",
+  "summary": "True <10ms OS-level C++17 wet amp monitoring across ToneForge & FretForge (Android AAudio NDK + Windows WASAPI Exclusive / IAudioClient3 w/ automatic Web AudioWorklet fallback), click-free smoothed stereo delay, tighter >60% CPU watchdog, and physical CPU/GPU performance buttons.",
+  "latestHighlights": [
+    {
+      "tag": "OS NATIVE <10ms",
+      "title": "Android AAudio & Windows WASAPI Exclusive Wet Amp Engine",
+      "detail": "Lock-free C++17 DSP core (RealtimeAmpDsp + FullDuplexRingBuffer) bypasses browser audio FIFOs on Android 8.0+ (AAudio LOW_LATENCY) and Windows Desktop (WASAPI Exclusive / IAudioClient3), with seamless Web AudioWorklet fallback."
+    },
+    {
+      "tag": "CLICK-FREE DSP",
+      "title": "Smoothed Delay/IR Transitions, Cached EQ & >60% Watchdog",
+      "detail": "Eliminates audio thread static pops and delay zipper noise via cached biquad coefficients, 65k ring delay smoothing, IR fade-in, and tighter >60% CPU render-budget guard."
+    },
+    {
+      "tag": "CPU / GPU BUTTON",
+      "title": "Physical CPU/GPU & OS-Native Engine Switchers",
+      "detail": "Direct one-tap #tf-hw-perf-btn / #gt-hw-perf-btn hardware tier controls (1x Eco, 2x Balanced, 4x Ultra GPU) plus #tf-native-engine-tog / #gt-native-engine-tog OS-Native vs Web Worklet toggles."
+    }
+  ],
+  "apps": {
+    "TONEFORGE": [
+      {
+        "tag": "OS NATIVE <10ms",
+        "title": "Android AAudio JNI + Windows WASAPI Exclusive Amp Host",
+        "detail": "Shared C++17 RealtimeAmpDsp core wired to Capacitor Android (libll_native_amp.so via dlopen AAudio) and Electron Windows WASAPI host (ll_wasapi_amp_host.exe) via LL_NativeAmp with automatic Web AudioWorklet fallback."
+      },
+      {
+        "tag": "CLICK-FREE DSP",
+        "title": "Smoothed Stereo Delay & >60% Render-Budget Watchdog",
+        "detail": "Adds per-sample parameter smoothing on delay mix/feedback/time to eliminate static popping, tighter >60% CPU watchdog step-down, and #tf-hw-perf-btn + #tf-native-engine-tog controls in Studio & Play Console."
+      }
+    ],
+    "FRETFORGE": [
+      {
+        "tag": "OS NATIVE <10ms",
+        "title": "FretForge AAudio / WASAPI Native Amp Bridge & Fallback",
+        "detail": "Integrates LL_NativeAmp into GT_AmpStudio and Simple Play Amp (#gt-native-engine-tog) for <10ms OS-level monitoring on Android & Desktop, automatically falling back to FretForgeLiveAmpWorklet when browser mic scoring is active."
+      },
+      {
+        "tag": "CLICK-FREE DSP",
+        "title": "Cached Biquad Tone Stack, Pop-Free Delay & CPU/GPU Button",
+        "detail": "Caches 3-band EQ coefficients out of the per-sample loop, smooths delay/reverb/IR transitions to prevent static clicks, and adds the physical #gt-hw-perf-btn CPU/GPU Performance button."
+      }
+    ]
+  }
 }
