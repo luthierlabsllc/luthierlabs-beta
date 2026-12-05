@@ -1697,7 +1697,7 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-05T04:26:07Z",
+    "updatedAt": "2026-12-05T04:35:16Z",
     "releaseWindow": "Queued for Next Build Wave",
     "highlightsTitle": "🆕 LATEST STAGED WAVE — TRUE <10ms OS-LEVEL AMP ENGINE, POP-FREE DELAY & CPU/GPU CONTROL",
     "summary": "True <10ms OS-level C++17 wet amp monitoring across ToneForge & FretForge (Android AAudio NDK + Windows WASAPI Exclusive / IAudioClient3 w/ automatic Web AudioWorklet fallback), click-free smoothed stereo delay, tighter >60% CPU watchdog, and physical CPU/GPU performance buttons.",
@@ -1721,8 +1721,13 @@
     "totalItems": 4,
     "apps": {
       "TONEFORGE": {
-        "commitsAhead": 1,
+        "commitsAhead": 2,
         "commits": [
+          {
+            "hash": "b529b94",
+            "dateIso": "2026-12-04T21:35:16-07:00",
+            "subject": "fix(audio): add in-memory pref fallback, native osFactor/resampler, DAW handoff & desktop host build"
+          },
           {
             "hash": "a3c3bfe",
             "dateIso": "2026-12-04T21:25:48-07:00",
@@ -1731,7 +1736,7 @@
         ],
         "publishedSwBuild": 510,
         "targetSwBuild": 511,
-        "updatedAt": "2026-12-04T21:25:48-07:00",
+        "updatedAt": "2026-12-04T21:35:16-07:00",
         "items": [
           {
             "tag": "OS NATIVE <10ms",
@@ -1746,8 +1751,13 @@
         ]
       },
       "FRETFORGE": {
-        "commitsAhead": 1,
+        "commitsAhead": 2,
         "commits": [
+          {
+            "hash": "5656a63",
+            "dateIso": "2026-12-04T21:35:16-07:00",
+            "subject": "fix(audio): add in-memory pref fallback, native resampler, mic yield & hw-tier hook"
+          },
           {
             "hash": "8ee958f",
             "dateIso": "2026-12-04T21:25:47-07:00",
@@ -1756,7 +1766,7 @@
         ],
         "publishedSwBuild": 120,
         "targetSwBuild": 121,
-        "updatedAt": "2026-12-04T21:25:47-07:00",
+        "updatedAt": "2026-12-04T21:35:16-07:00",
         "items": [
           {
             "tag": "OS NATIVE <10ms",
