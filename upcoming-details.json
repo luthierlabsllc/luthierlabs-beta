@@ -4,6 +4,11 @@
   "summary": "Adds the Publish to Tone3000 & Lava Studio exporter (default 'LLabs -' title prefix + @LuthierLabs creator tag, sample-exact 24-bit / 48 kHz NAM A2 digital re-amp trainer, 24-bit Cab IR .WAV, stamped .NAM, and .ZIP publish bundles), plus prominent Tablet Guitar Setup & Keep Awake controls, 3-way Speakers / Headphones / Both output routing for JOYO MOMIX, and prior Strobe Sonar Pulse, Auto Sidecar & OS Native <10ms features.",
   "latestHighlights": [
     {
+      "tag": "CNC MASTERCLASS",
+      "title": "Body Creation, Tonewoods, Laminating, Caps, Veneers & Flip-Pin CAM",
+      "detail": "Adds an 8-chapter CNC Body Creation Masterclass (/cncmasterclass) & interactive Blank/Laminate/Cap/Veneer Planner (/bodyblank) in LL_CncWoodCam with 13 body core/cap woods, ring-alternation & zero-creep adhesive prescriptions, cap breakthrough & 0.6mm veneer vacuum-bag rules, billet surfacing + X=0 2-sided flip-pin .GCODE, and printable 8.5×11\" shop guides."
+    },
+    {
       "tag": "SCULPTED CAD",
       "title": "3D Center-Thick / Thin-Edge Archtop CAD, Auto-Smooth & Binding Masterclass",
       "detail": "Adds GuitarForge /sculpt & /binding workflows featuring Ibanez Prestige S6570SK Saber (43mm→13.5mm) and PRS Tekton Slim (38.5mm→21.0mm) distance-field 3D sculpting with consistent perimeter thickness, Auto-Smooth Outside Edge fairing, adjustable Binding Groove rabbet (.STL/.DXF/Pass-3 .GCODE), and a 6-chapter Binding & Finishing Masterclass."
@@ -61,6 +66,11 @@
   ],
   "apps": {
     "GUITARFORGE": [
+      {
+        "tag": "CNC MASTERCLASS",
+        "title": "Body Tonewoods, Laminating, Caps, Veneers, Flip-Pins & 8-Ch CNC Guide",
+        "detail": "Upgrades LL_CncWoodCam (#ll-wood-cnc-modal) with a 13-wood BODY_TONEWOOD_LIBRARY, interactive 1–5pc Laminate / Carved Cap / Bent Drop-Top / 0.6mm Vacuum-Bag Veneer stackup planner, billet surfacing & symmetric X=0 flip-pin .GCODE (buildBodyBlankPrepGcode), and printable 8-chapter CNC Body Creation Masterclass (/cncmasterclass, /bodyblank)."
+      },
       {
         "tag": "SCULPTED CAD",
         "title": "S6570SK / PRS Tekton 3D Sculpting, Auto-Smooth Edge & Binding Groove + Masterclass",

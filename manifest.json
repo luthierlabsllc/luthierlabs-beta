@@ -1697,11 +1697,16 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-05T11:00:35Z",
+    "updatedAt": "2026-12-05T11:22:03Z",
     "releaseWindow": "Queued for Next Build Wave",
     "highlightsTitle": "🆕 LATEST STAGED WAVE — TONE3000 & LAVA STUDIO PUBLISHER (LLABS -), TABLET KEEP-AWAKE & 3-WAY ROUTING",
     "summary": "Adds the Publish to Tone3000 & Lava Studio exporter (default 'LLabs -' title prefix + @LuthierLabs creator tag, sample-exact 24-bit / 48 kHz NAM A2 digital re-amp trainer, 24-bit Cab IR .WAV, stamped .NAM, and .ZIP publish bundles), plus prominent Tablet Guitar Setup & Keep Awake controls, 3-way Speakers / Headphones / Both output routing for JOYO MOMIX, and prior Strobe Sonar Pulse, Auto Sidecar & OS Native <10ms features.",
     "latestHighlights": [
+      {
+        "tag": "CNC MASTERCLASS",
+        "title": "Body Creation, Tonewoods, Laminating, Caps, Veneers & Flip-Pin CAM",
+        "detail": "Adds an 8-chapter CNC Body Creation Masterclass (/cncmasterclass) & interactive Blank/Laminate/Cap/Veneer Planner (/bodyblank) in LL_CncWoodCam with 13 body core/cap woods, ring-alternation & zero-creep adhesive prescriptions, cap breakthrough & 0.6mm veneer vacuum-bag rules, billet surfacing + X=0 2-sided flip-pin .GCODE, and printable 8.5×11\" shop guides."
+      },
       {
         "tag": "SCULPTED CAD",
         "title": "3D Center-Thick / Thin-Edge Archtop CAD, Auto-Smooth & Binding Masterclass",
@@ -1758,7 +1763,7 @@
         "detail": "Eliminates audio thread static pops and delay zipper noise via cached biquad coefficients, 65k ring delay smoothing, IR fade-in, tighter >60% CPU guard, and direct CPU/GPU performance switchers (#tf-hw-perf-btn / #gt-hw-perf-btn)."
       }
     ],
-    "totalItems": 26,
+    "totalItems": 27,
     "apps": {
       "TONEFORGE": {
         "commitsAhead": 8,
@@ -1931,8 +1936,13 @@
         ]
       },
       "GUITARFORGE": {
-        "commitsAhead": 5,
+        "commitsAhead": 6,
         "commits": [
+          {
+            "hash": "276be42",
+            "dateIso": "2026-12-05T04:22:03-07:00",
+            "subject": "Add CNC Body Creation Masterclass (8 chapters), 13-wood library & blank/cap/veneer/flip-pin CAM planner"
+          },
           {
             "hash": "b47519d",
             "dateIso": "2026-12-05T04:00:35-07:00",
@@ -1960,9 +1970,14 @@
           }
         ],
         "publishedSwBuild": 812,
-        "targetSwBuild": 816,
-        "updatedAt": "2026-12-05T04:00:35-07:00",
+        "targetSwBuild": 817,
+        "updatedAt": "2026-12-05T04:22:03-07:00",
         "items": [
+          {
+            "tag": "CNC MASTERCLASS",
+            "title": "Body Tonewoods, Laminating, Caps, Veneers, Flip-Pins & 8-Ch CNC Guide",
+            "detail": "Upgrades LL_CncWoodCam (#ll-wood-cnc-modal) with a 13-wood BODY_TONEWOOD_LIBRARY, interactive 1–5pc Laminate / Carved Cap / Bent Drop-Top / 0.6mm Vacuum-Bag Veneer stackup planner, billet surfacing & symmetric X=0 flip-pin .GCODE (buildBodyBlankPrepGcode), and printable 8-chapter CNC Body Creation Masterclass (/cncmasterclass, /bodyblank)."
+          },
           {
             "tag": "SCULPTED CAD",
             "title": "S6570SK / PRS Tekton 3D Sculpting, Auto-Smooth Edge & Binding Groove + Masterclass",
