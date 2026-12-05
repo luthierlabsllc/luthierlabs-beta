@@ -1,7 +1,84 @@
 {
   "releaseWindow": "Queued for Next Build Wave",
-  "highlightsTitle": "🆕 LATEST STAGED WAVE — AUTHENTIC INSTRUMENT SILHOUETTES, ZERO-LAG OPTIMIZATION, LIVE SLIDERS & REAL WAVENET/LSTM .NAM",
-  "summary": "Rebuilds all 8 GuitarForge guitar, headstock, sculpted-archtop & acoustic body template systems to match real 1:1 instruments (eliminating flat crops, webbed cutaways & polygons), removes background polling & DOM rebuild lag across all 5 apps (isolating React hover/pan, Keep-Awake canvas timers, & ToneForge parallel re-amp drag freezes), fixes live sliders & 3-way output routing, and upgrades EarForge Blind A/B/X to true WaveNet/LSTM .NAM + 2048-tap IR inference.",
-  "latestHighlights": [],
-  "apps": {}
+  "highlightsTitle": "🆕 LATEST STAGED WAVE — 3D ASSEMBLY & ACTION CAD, ACOUSTIC CNC PART 4, 1-BUTTON SONG-SKETCHER & STORE LAUNCH PREP",
+  "summary": "Adds an Interactive 3D Full-Guitar Assembly & String-Action Clearance CAD, Acoustic CNC Masterclass Part 4 (unrolled side ribs, thermal bending & mortise/dovetail neck joints), 1-Button Song-Sketcher syncing ToneForge & FretForge, and complete Google Play .AAB & App Store launch readiness across all 5 apps.",
+  "latestHighlights": [
+    {
+      "appId": "GUITARFORGE",
+      "badge": "🎸 GuitarForge",
+      "text": "Interactive 3D Full-Guitar Assembly & String-Action Clearance CAD linking Body, Neck, Headstock, Bridge & Pickups with 6 quantitative preflight gates, Auto-Solve Neck Angle/Saddle Height, 3D orbit canvas & 1:1 .DXF/PDF blueprints."
+    },
+    {
+      "appId": "GUITARFORGE",
+      "badge": "🛠️ Acoustic CNC",
+      "text": "CNC Masterclass Part 4: true arc-length unrolled 1:1 tapered acoustic side-rib templates (.SVG/.DXF/.GCODE), 6-tonewood thermal bending schedules, Bolt-On Mortise vs. Sliding Dovetail neck-joint CAM & 8-chapter shop guide."
+    },
+    {
+      "appId": "TONEFORGE",
+      "badge": "🎛️ ToneForge → 🎯 FretForge",
+      "text": "1-Button Song-Sketcher (LLSKETCH1_): capture ideas with DrumForge sync + live/synth Rhythm & Lead takes, auto-generate ergonomic 6-string ASCII .TAB + chord charts, export 24-bit .WAV/ZIP packs, and practice inside FretForge JamRoom & 3D Highway."
+    },
+    {
+      "appId": "ALL_SUITE",
+      "badge": "🚀 Store Launch Lock",
+      "text": "Ad-free Play/iOS production lock across all 5 Suite apps with Apple PrivacyInfo.xcprivacy manifests, Fastlane 1.1.0 release notes, Gradle ANDROID_KEY_ALIAS fix & 5-app verify:store-launch preflight."
+    }
+  ],
+  "apps": {
+    "GUITARFORGE": [
+      {
+        "tag": "3D ASSEMBLY CAD",
+        "title": "Full-Guitar Assembly & String-Action Clearance Solver",
+        "detail": "Links active Body/SplineZ, Neck/Relief, Headstock, Bridge & Pickups to audit Fret 12 action, upper-fret bend choke, pickup pole clearance, pocket screws, nut/saddle break angles & intonation with 1-click Auto-Solve, 3D orbit, .DXF & 8.5×11 PDF."
+      },
+      {
+        "tag": "ACOUSTIC CNC PART 4",
+        "title": "Unrolled Side-Ribs, Thermal Bending & Neck-Joint CAM",
+        "detail": "Adds arc-length unrolled 1:1 tapered acoustic side-rib templates (.SVG/.DXF/.GCODE), 6-tonewood thermal bending logs, Bolt-On Mortise & Tenon vs. Sliding Dovetail 14th-fret CAM, and an 8-chapter Printable Masterclass."
+      },
+      {
+        "tag": "STORE PREP",
+        "title": "Ad-Free Play/iOS Launch Lock & Suite Preflight",
+        "detail": "Enforces ad-free launch mode, adds Apple PrivacyInfo.xcprivacy & verify:store-launch preflight across all 5 repos, aligns Gradle ANDROID_KEY_ALIAS signing, and tracks ll_quartet_song_sketches_v1 in .llbundle backups."
+      }
+    ],
+    "TONEFORGE": [
+      {
+        "tag": "SONG-SKETCHER",
+        "title": "1-Button Song-Sketcher (LLSKETCH1_) & Practice Pack Export",
+        "detail": "Combines DrumForge clock sync, live .NAM/synth Rhythm & Lead takes, ergonomic 6-string ASCII .TAB + chord auto-charting, 24-bit stereo .WAV/ZIP Practice Pack export, and direct LLSKETCH1_ handoff to FretForge."
+      },
+      {
+        "tag": "STORE PREP",
+        "title": "Ad-Free Launch Lock, PrivacyInfo.xcprivacy & Fastlane 1.1.0",
+        "detail": "Locks sample AdMob IDs disabled for release, adds Apple PrivacyInfo.xcprivacy, updates Fastlane 1.1.0 notes, and fixes Gradle ANDROID_KEY_ALIAS signing alongside synced Quartet bundle & design system modules."
+      }
+    ],
+    "FRETFORGE": [
+      {
+        "tag": "SONG-SKETCHER",
+        "title": "LLSKETCH1_ JamRoom & 3D Highway Practice Ingest",
+        "detail": "Includes paired 1-Button Song-Sketcher studio and automatic #gt_sketch=LLSKETCH1_ / BroadcastChannel ingest hydrating GT_JamRoom loops and 3D Highway ASCII .TAB slots for instant slow-down practice."
+      },
+      {
+        "tag": "STORE PREP",
+        "title": "Ad-Free Launch Lock, PrivacyInfo.xcprivacy & Fastlane 1.1.0",
+        "detail": "Locks ad-free Play/iOS release defaults, adds Apple PrivacyInfo.xcprivacy, updates Fastlane 1.1.0 notes, and aligns Gradle ANDROID_KEY_ALIAS signing with synced Quartet bundle & design system modules."
+      }
+    ],
+    "PRECISION_STROBE": [
+      {
+        "tag": "STORE & QUARTET SYNC",
+        "title": "Ad-Free Store Lock, PrivacyInfo.xcprivacy & Bundle Sync",
+        "detail": "Locks ad-free launch config, adds Apple PrivacyInfo.xcprivacy, updates Fastlane 1.1.0 notes, fixes Gradle ANDROID_KEY_ALIAS signing, and syncs Quartet Bundle + Companion Suite + Design System modules."
+      }
+    ],
+    "EARFORGE": [
+      {
+        "tag": "STORE & QUARTET SYNC",
+        "title": "Ad-Free Store Lock, PrivacyInfo.xcprivacy & Bundle Sync",
+        "detail": "Locks ad-free launch config, adds Apple PrivacyInfo.xcprivacy, updates Fastlane 1.1.0 notes, fixes Gradle ANDROID_KEY_ALIAS signing, and syncs Quartet Bundle + Companion Suite + Design System modules."
+      }
+    ]
+  }
 }
