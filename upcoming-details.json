@@ -1,8 +1,18 @@
 {
   "releaseWindow": "Queued for Next Build Wave",
-  "highlightsTitle": "🆕 LATEST STAGED WAVE — TRUE <10ms OS-LEVEL AMP ENGINE, POP-FREE DELAY & CPU/GPU CONTROL",
-  "summary": "True <10ms OS-level C++17 wet amp monitoring across ToneForge & FretForge (Android AAudio NDK + Windows WASAPI Exclusive / IAudioClient3 w/ automatic Web AudioWorklet fallback), click-free smoothed stereo delay, tighter >60% CPU watchdog, and physical CPU/GPU performance buttons.",
+  "highlightsTitle": "🆕 LATEST STAGED WAVE — QUARTET 5-APP HUB, ANTI-JITTER READOUTS & TRUE <10ms OS AMP ENGINE",
+  "summary": "Fits all 5 Quartet 4.0 app cards cleanly across the hub window with an embedded Future & Current Published Updates log, locks live guitar input readouts across all 5 apps to fixed 1-decimal tabular-nums containers to prevent rapid window/box shifting, and includes True <10ms OS-level Android AAudio + Windows WASAPI Exclusive monitoring.",
   "latestHighlights": [
+    {
+      "tag": "QUARTET 4.0 HUB",
+      "title": "5-Column App Fit + Embedded Future & Current Updates Hub",
+      "detail": "Quartet 4.0 Hub (quartet-hub.html) and the All-5 Suite modal now fit all 5 app cards cleanly inside desktop/tablet viewports with zero horizontal overflow, plus live per-card staged counts and a full Beta-Hub-style Future vs. Current Published Updates switcher."
+    },
+    {
+      "tag": "ZERO-JITTER UI",
+      "title": "Fixed 1-Decimal Tabular Readouts on All Live Guitar Inputs",
+      "detail": "Locks dBFS, Hz, cents, ms, and Pitch Jewel readouts across Connect Guitar, Top Bezel, Strobe Tuners, Wiring Doctor, ToneForge, and FretForge to fixed decimals with tabular-nums, fixed widths, and gated telemetry re-renders so boxes stay rock-steady."
+    },
     {
       "tag": "OS NATIVE <10ms",
       "title": "Android AAudio & Windows WASAPI Exclusive Wet Amp Engine",
@@ -11,16 +21,33 @@
     {
       "tag": "CLICK-FREE DSP",
       "title": "Smoothed Delay/IR Transitions, Cached EQ & >60% Watchdog",
-      "detail": "Eliminates audio thread static pops and delay zipper noise via cached biquad coefficients, 65k ring delay smoothing, IR fade-in, and tighter >60% CPU render-budget guard."
-    },
-    {
-      "tag": "CPU / GPU BUTTON",
-      "title": "Physical CPU/GPU & OS-Native Engine Switchers",
-      "detail": "Direct one-tap #tf-hw-perf-btn / #gt-hw-perf-btn hardware tier controls (1x Eco, 2x Balanced, 4x Ultra GPU) plus #tf-native-engine-tog / #gt-native-engine-tog OS-Native vs Web Worklet toggles."
+      "detail": "Eliminates audio thread static pops and delay zipper noise via cached biquad coefficients, 65k ring delay smoothing, IR fade-in, tighter >60% CPU guard, and direct CPU/GPU performance switchers (#tf-hw-perf-btn / #gt-hw-perf-btn)."
     }
   ],
   "apps": {
+    "GUITARFORGE": [
+      {
+        "tag": "QUARTET 4.0 HUB",
+        "title": "5-Across App Hub Layout & Inline Beta-Style Updates Browser",
+        "detail": "Refines quartet-hub.html (#qh-updates-hub) and LL_CompanionSuite (UPDATES_HUB tab + buildInlineUpdatesHubHtml) so all 5 app cards fit inside the window and show both staged Future Updates and Published Update Logs."
+      },
+      {
+        "tag": "ZERO-JITTER UI",
+        "title": "Fixed 1-Decimal dBFS/Hz Readouts & Locked Meter Boxes",
+        "detail": "Adds LL_GuitarInput.formatDbfsFixed (-96.0 dBFS floor, 1 decimal), locks #ll-gi-db-ch1/#ll-gi-db-ch2/#ll-gi-auto-lock/#ll-gi-health-msg, Bezel Pitch Jewel (98px tabular-nums), Strobe Tuner (0.1 Hz), and Wiring Doctor peak capture readouts."
+      }
+    ],
     "TONEFORGE": [
+      {
+        "tag": "ZERO-JITTER UI",
+        "title": "Locked dBFS Meter Pill, 1-Decimal Telemetry & Latency Render Gate",
+        "detail": "Locks #tf-live-in-db-lbl (82px fixed width, tabular-nums, 1-decimal dBFS) across Studio and Play Console, rounds tuner/latency badges & native telemetry load percentages, and gates redundant onLatencyUpdate re-renders."
+      },
+      {
+        "tag": "QUARTET 4.0 HUB",
+        "title": "Synced 5-App Suite Modal & Inline Future/Published Updates Log",
+        "detail": "Syncs shared CompanionSuite, Connect Guitar, Top Bezel Pitch Jewel, and Quartet OS modules so the Suite modal fits 5 cards cleanly with live Future Updates + Published logs."
+      },
       {
         "tag": "OS NATIVE <10ms",
         "title": "Android AAudio JNI + Windows WASAPI Exclusive Amp Host",
@@ -34,6 +61,16 @@
     ],
     "FRETFORGE": [
       {
+        "tag": "ZERO-JITTER UI",
+        "title": "Locked Live Pitch Badges & 1-Decimal Quick Tuner Readouts",
+        "detail": "Formats onAudioFrame rmsDb/Hz/cents and Quick Tuner Hz/cents to 1 decimal place, locks #gt-setup-live-pitch and #gt-qt-cents with fixed min/max widths and tabular-nums, and stabilizes Amp Studio CPU/OS pills."
+      },
+      {
+        "tag": "QUARTET 4.0 HUB",
+        "title": "Synced 5-App Suite Modal & Inline Future/Published Updates Log",
+        "detail": "Syncs shared CompanionSuite, Connect Guitar, Top Bezel Pitch Jewel, and Quartet OS modules for zero-overflow 5-app display and Beta-Hub-style Future & Published updates."
+      },
+      {
         "tag": "OS NATIVE <10ms",
         "title": "FretForge AAudio / WASAPI Native Amp Bridge & Fallback",
         "detail": "Integrates LL_NativeAmp into GT_AmpStudio and Simple Play Amp (#gt-native-engine-tog) for <10ms OS-level monitoring on Android & Desktop, automatically falling back to FretForgeLiveAmpWorklet when browser mic scoring is active."
@@ -42,6 +79,25 @@
         "tag": "CLICK-FREE DSP",
         "title": "Cached Biquad Tone Stack, Pop-Free Delay & CPU/GPU Button",
         "detail": "Caches 3-band EQ coefficients out of the per-sample loop, smooths delay/reverb/IR transitions to prevent static clicks, and adds the physical #gt-hw-perf-btn CPU/GPU Performance button."
+      }
+    ],
+    "PRECISION_STROBE": [
+      {
+        "tag": "ZERO-JITTER UI",
+        "title": "1-Decimal Hz Readout & Locked Strobe Clock/Deviation Cards",
+        "detail": "Locks #ps-live-hz, #ps-live-target, #ps-live-cents, #ps-attack-pill, and #ps-live-iq with 1-decimal Hz formatting, tabular-nums, and overflow containment alongside locked Connect Guitar & Pitch Jewel readouts."
+      },
+      {
+        "tag": "QUARTET 4.0 HUB",
+        "title": "Synced 5-App Suite Modal & Inline Future/Published Updates Log",
+        "detail": "Receives synced Quartet 4.0 CompanionSuite updates browser, 5-column Suite modal containment, and shared Top Bezel & Connect Guitar stability updates."
+      }
+    ],
+    "EARFORGE": [
+      {
+        "tag": "ZERO-JITTER & QUARTET 4.0",
+        "title": "Synced 5-App Suite Updates Hub, Connect Guitar & Pitch Jewel Lock",
+        "detail": "Syncs shared CompanionSuite (5-column cards + Future/Published Updates tab), LL_GuitarInput fixed 1-decimal dBFS meters, locked Top Bezel Pitch Jewel, and Quartet OS Garage width containment."
       }
     ]
   }

@@ -1697,11 +1697,21 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-05T05:53:36Z",
+    "updatedAt": "2026-12-05T06:40:44Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "🆕 LATEST STAGED WAVE — TRUE <10ms OS-LEVEL AMP ENGINE, POP-FREE DELAY & CPU/GPU CONTROL",
-    "summary": "True <10ms OS-level C++17 wet amp monitoring across ToneForge & FretForge (Android AAudio NDK + Windows WASAPI Exclusive / IAudioClient3 w/ automatic Web AudioWorklet fallback), click-free smoothed stereo delay, tighter >60% CPU watchdog, and physical CPU/GPU performance buttons.",
+    "highlightsTitle": "🆕 LATEST STAGED WAVE — QUARTET 5-APP HUB, ANTI-JITTER READOUTS & TRUE <10ms OS AMP ENGINE",
+    "summary": "Fits all 5 Quartet 4.0 app cards cleanly across the hub window with an embedded Future & Current Published Updates log, locks live guitar input readouts across all 5 apps to fixed 1-decimal tabular-nums containers to prevent rapid window/box shifting, and includes True <10ms OS-level Android AAudio + Windows WASAPI Exclusive monitoring.",
     "latestHighlights": [
+      {
+        "tag": "QUARTET 4.0 HUB",
+        "title": "5-Column App Fit + Embedded Future & Current Updates Hub",
+        "detail": "Quartet 4.0 Hub (quartet-hub.html) and the All-5 Suite modal now fit all 5 app cards cleanly inside desktop/tablet viewports with zero horizontal overflow, plus live per-card staged counts and a full Beta-Hub-style Future vs. Current Published Updates switcher."
+      },
+      {
+        "tag": "ZERO-JITTER UI",
+        "title": "Fixed 1-Decimal Tabular Readouts on All Live Guitar Inputs",
+        "detail": "Locks dBFS, Hz, cents, ms, and Pitch Jewel readouts across Connect Guitar, Top Bezel, Strobe Tuners, Wiring Doctor, ToneForge, and FretForge to fixed decimals with tabular-nums, fixed widths, and gated telemetry re-renders so boxes stay rock-steady."
+      },
       {
         "tag": "OS NATIVE <10ms",
         "title": "Android AAudio & Windows WASAPI Exclusive Wet Amp Engine",
@@ -1710,19 +1720,19 @@
       {
         "tag": "CLICK-FREE DSP",
         "title": "Smoothed Delay/IR Transitions, Cached EQ & >60% Watchdog",
-        "detail": "Eliminates audio thread static pops and delay zipper noise via cached biquad coefficients, 65k ring delay smoothing, IR fade-in, and tighter >60% CPU render-budget guard."
-      },
-      {
-        "tag": "CPU / GPU BUTTON",
-        "title": "Physical CPU/GPU & OS-Native Engine Switchers",
-        "detail": "Direct one-tap #tf-hw-perf-btn / #gt-hw-perf-btn hardware tier controls (1x Eco, 2x Balanced, 4x Ultra GPU) plus #tf-native-engine-tog / #gt-native-engine-tog OS-Native vs Web Worklet toggles."
+        "detail": "Eliminates audio thread static pops and delay zipper noise via cached biquad coefficients, 65k ring delay smoothing, IR fade-in, tighter >60% CPU guard, and direct CPU/GPU performance switchers (#tf-hw-perf-btn / #gt-hw-perf-btn)."
       }
     ],
-    "totalItems": 7,
+    "totalItems": 13,
     "apps": {
       "TONEFORGE": {
-        "commitsAhead": 4,
+        "commitsAhead": 5,
         "commits": [
+          {
+            "hash": "e5ac0c8",
+            "dateIso": "2026-12-04T23:40:35-07:00",
+            "subject": "feat(quartet): sync 5-app updates hub & lock 1-decimal tabular guitar input readouts"
+          },
           {
             "hash": "96ef661",
             "dateIso": "2026-12-04T22:53:35-07:00",
@@ -1745,9 +1755,19 @@
           }
         ],
         "publishedSwBuild": 510,
-        "targetSwBuild": 511,
-        "updatedAt": "2026-12-04T22:53:35-07:00",
+        "targetSwBuild": 512,
+        "updatedAt": "2026-12-04T23:40:35-07:00",
         "items": [
+          {
+            "tag": "ZERO-JITTER UI",
+            "title": "Locked dBFS Meter Pill, 1-Decimal Telemetry & Latency Render Gate",
+            "detail": "Locks #tf-live-in-db-lbl (82px fixed width, tabular-nums, 1-decimal dBFS) across Studio and Play Console, rounds tuner/latency badges & native telemetry load percentages, and gates redundant onLatencyUpdate re-renders."
+          },
+          {
+            "tag": "QUARTET 4.0 HUB",
+            "title": "Synced 5-App Suite Modal & Inline Future/Published Updates Log",
+            "detail": "Syncs shared CompanionSuite, Connect Guitar, Top Bezel Pitch Jewel, and Quartet OS modules so the Suite modal fits 5 cards cleanly with live Future Updates + Published logs."
+          },
           {
             "tag": "OS NATIVE <10ms",
             "title": "Android AAudio JNI + Windows WASAPI Exclusive Amp Host",
@@ -1761,8 +1781,13 @@
         ]
       },
       "FRETFORGE": {
-        "commitsAhead": 4,
+        "commitsAhead": 5,
         "commits": [
+          {
+            "hash": "3b339a9",
+            "dateIso": "2026-12-04T23:40:35-07:00",
+            "subject": "feat(quartet): sync 5-app updates hub & lock 1-decimal tabular guitar input readouts"
+          },
           {
             "hash": "e540f31",
             "dateIso": "2026-12-04T22:53:35-07:00",
@@ -1785,9 +1810,19 @@
           }
         ],
         "publishedSwBuild": 120,
-        "targetSwBuild": 121,
-        "updatedAt": "2026-12-04T22:53:35-07:00",
+        "targetSwBuild": 122,
+        "updatedAt": "2026-12-04T23:40:35-07:00",
         "items": [
+          {
+            "tag": "ZERO-JITTER UI",
+            "title": "Locked Live Pitch Badges & 1-Decimal Quick Tuner Readouts",
+            "detail": "Formats onAudioFrame rmsDb/Hz/cents and Quick Tuner Hz/cents to 1 decimal place, locks #gt-setup-live-pitch and #gt-qt-cents with fixed min/max widths and tabular-nums, and stabilizes Amp Studio CPU/OS pills."
+          },
+          {
+            "tag": "QUARTET 4.0 HUB",
+            "title": "Synced 5-App Suite Modal & Inline Future/Published Updates Log",
+            "detail": "Syncs shared CompanionSuite, Connect Guitar, Top Bezel Pitch Jewel, and Quartet OS modules for zero-overflow 5-app display and Beta-Hub-style Future & Published updates."
+          },
           {
             "tag": "OS NATIVE <10ms",
             "title": "FretForge AAudio / WASAPI Native Amp Bridge & Fallback",
@@ -1801,8 +1836,13 @@
         ]
       },
       "GUITARFORGE": {
-        "commitsAhead": 1,
+        "commitsAhead": 2,
         "commits": [
+          {
+            "hash": "5c165e3",
+            "dateIso": "2026-12-04T23:40:35-07:00",
+            "subject": "feat(quartet): 5-app hub & updates log + lock 1-decimal tabular guitar input readouts"
+          },
           {
             "hash": "436b4fd",
             "dateIso": "2026-12-04T21:44:24-07:00",
@@ -1810,19 +1850,29 @@
           }
         ],
         "publishedSwBuild": 812,
-        "targetSwBuild": 812,
-        "updatedAt": "2026-12-04T21:44:24-07:00",
+        "targetSwBuild": 813,
+        "updatedAt": "2026-12-04T23:40:35-07:00",
         "items": [
           {
-            "tag": "STAGED COMMIT",
-            "title": "sync ll-hw-accel.js live latency tip banner for SHA-256 parity",
-            "detail": "Committed locally (436b4fd) and queued for the next APK build."
+            "tag": "QUARTET 4.0 HUB",
+            "title": "5-Across App Hub Layout & Inline Beta-Style Updates Browser",
+            "detail": "Refines quartet-hub.html (#qh-updates-hub) and LL_CompanionSuite (UPDATES_HUB tab + buildInlineUpdatesHubHtml) so all 5 app cards fit inside the window and show both staged Future Updates and Published Update Logs."
+          },
+          {
+            "tag": "ZERO-JITTER UI",
+            "title": "Fixed 1-Decimal dBFS/Hz Readouts & Locked Meter Boxes",
+            "detail": "Adds LL_GuitarInput.formatDbfsFixed (-96.0 dBFS floor, 1 decimal), locks #ll-gi-db-ch1/#ll-gi-db-ch2/#ll-gi-auto-lock/#ll-gi-health-msg, Bezel Pitch Jewel (98px tabular-nums), Strobe Tuner (0.1 Hz), and Wiring Doctor peak capture readouts."
           }
         ]
       },
       "PRECISION_STROBE": {
-        "commitsAhead": 1,
+        "commitsAhead": 2,
         "commits": [
+          {
+            "hash": "cfa5dfa",
+            "dateIso": "2026-12-04T23:40:36-07:00",
+            "subject": "feat(quartet): sync 5-app updates hub & lock 1-decimal tabular guitar input readouts"
+          },
           {
             "hash": "8cadc3e",
             "dateIso": "2026-12-04T21:44:24-07:00",
@@ -1830,19 +1880,29 @@
           }
         ],
         "publishedSwBuild": 87,
-        "targetSwBuild": 87,
-        "updatedAt": "2026-12-04T21:44:24-07:00",
+        "targetSwBuild": 88,
+        "updatedAt": "2026-12-04T23:40:36-07:00",
         "items": [
           {
-            "tag": "STAGED COMMIT",
-            "title": "sync quartet-hw-accel.js live latency tip banner for SHA-256 parity",
-            "detail": "Committed locally (8cadc3e) and queued for the next APK build."
+            "tag": "ZERO-JITTER UI",
+            "title": "1-Decimal Hz Readout & Locked Strobe Clock/Deviation Cards",
+            "detail": "Locks #ps-live-hz, #ps-live-target, #ps-live-cents, #ps-attack-pill, and #ps-live-iq with 1-decimal Hz formatting, tabular-nums, and overflow containment alongside locked Connect Guitar & Pitch Jewel readouts."
+          },
+          {
+            "tag": "QUARTET 4.0 HUB",
+            "title": "Synced 5-App Suite Modal & Inline Future/Published Updates Log",
+            "detail": "Receives synced Quartet 4.0 CompanionSuite updates browser, 5-column Suite modal containment, and shared Top Bezel & Connect Guitar stability updates."
           }
         ]
       },
       "EARFORGE": {
-        "commitsAhead": 1,
+        "commitsAhead": 2,
         "commits": [
+          {
+            "hash": "86f76eb",
+            "dateIso": "2026-12-04T23:40:36-07:00",
+            "subject": "feat(quartet): sync 5-app updates hub & lock 1-decimal tabular guitar input readouts"
+          },
           {
             "hash": "a1e76ae",
             "dateIso": "2026-12-04T21:44:24-07:00",
@@ -1850,13 +1910,13 @@
           }
         ],
         "publishedSwBuild": 231,
-        "targetSwBuild": 231,
-        "updatedAt": "2026-12-04T21:44:24-07:00",
+        "targetSwBuild": 232,
+        "updatedAt": "2026-12-04T23:40:36-07:00",
         "items": [
           {
-            "tag": "STAGED COMMIT",
-            "title": "sync quartet-hw-accel.js live latency tip banner for SHA-256 parity",
-            "detail": "Committed locally (a1e76ae) and queued for the next APK build."
+            "tag": "ZERO-JITTER & QUARTET 4.0",
+            "title": "Synced 5-App Suite Updates Hub, Connect Guitar & Pitch Jewel Lock",
+            "detail": "Syncs shared CompanionSuite (5-column cards + Future/Published Updates tab), LL_GuitarInput fixed 1-decimal dBFS meters, locked Top Bezel Pitch Jewel, and Quartet OS Garage width containment."
           }
         ]
       }
