@@ -4,6 +4,11 @@
   "summary": "Adds the Publish to Tone3000 & Lava Studio exporter (default 'LLabs -' title prefix + @LuthierLabs creator tag, sample-exact 24-bit / 48 kHz NAM A2 digital re-amp trainer, 24-bit Cab IR .WAV, stamped .NAM, and .ZIP publish bundles), plus prominent Tablet Guitar Setup & Keep Awake controls, 3-way Speakers / Headphones / Both output routing for JOYO MOMIX, and prior Strobe Sonar Pulse, Auto Sidecar & OS Native <10ms features.",
   "latestHighlights": [
     {
+      "tag": "SCULPTED CAD",
+      "title": "3D Center-Thick / Thin-Edge Archtop CAD, Auto-Smooth & Binding Masterclass",
+      "detail": "Adds GuitarForge /sculpt & /binding workflows featuring Ibanez Prestige S6570SK Saber (43mm→13.5mm) and PRS Tekton Slim (38.5mm→21.0mm) distance-field 3D sculpting with consistent perimeter thickness, Auto-Smooth Outside Edge fairing, adjustable Binding Groove rabbet (.STL/.DXF/Pass-3 .GCODE), and a 6-chapter Binding & Finishing Masterclass."
+    },
+    {
       "tag": "TONE3000 + LAVA",
       "title": "Publish Rigs for Tone3000 & Lava Studio ('LLabs -' / @LuthierLabs)",
       "detail": "Adds a 4th 'Publish to Tone3000 & Lava Studio' tab (#tf-prc-publish-t3k-top / #gt-simple-publish-t3k-btn) that renders sample-exact 24-bit/48 kHz output.wav training tracks for Tone3000 NAM A2 cloud training, exports 24-bit Cab IR .WAVs + stamped .NAM + .ZIP packs under 'LLabs - <Name>', auto-bypasses Gate/Delay/Reverb/Chorus for pure capture, and adds a 'My LLabs Tones' live Tone3000 filter."
@@ -56,6 +61,11 @@
   ],
   "apps": {
     "GUITARFORGE": [
+      {
+        "tag": "SCULPTED CAD",
+        "title": "S6570SK / PRS Tekton 3D Sculpting, Auto-Smooth Edge & Binding Groove + Masterclass",
+        "detail": "Adds SCULPTED_ARCH_PRESETS (IBANEZ_S6570SK_SABER, PRS_TEKTON_SLIM), autoSmoothBodyPerimeter, adjustable Perimeter Binding Groove (Width/Depth/Mode) with 2-manifold .STL, Pass-3 CNC rabbet .GCODE & BINDING_RABBET_INNER .DXF, 1:1 cross-section printouts, Silky Oak/Sunset Burst in Finish Studio, and a 6-chapter Binding & Finishing Masterclass."
+      },
       {
         "tag": "TABLET + OUTPUT",
         "title": "Prominent Guitar Setup / Keep Awake & 3-Way Output Router",

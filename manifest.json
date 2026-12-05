@@ -1697,11 +1697,16 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-05T10:39:04Z",
+    "updatedAt": "2026-12-05T11:00:35Z",
     "releaseWindow": "Queued for Next Build Wave",
     "highlightsTitle": "🆕 LATEST STAGED WAVE — TONE3000 & LAVA STUDIO PUBLISHER (LLABS -), TABLET KEEP-AWAKE & 3-WAY ROUTING",
     "summary": "Adds the Publish to Tone3000 & Lava Studio exporter (default 'LLabs -' title prefix + @LuthierLabs creator tag, sample-exact 24-bit / 48 kHz NAM A2 digital re-amp trainer, 24-bit Cab IR .WAV, stamped .NAM, and .ZIP publish bundles), plus prominent Tablet Guitar Setup & Keep Awake controls, 3-way Speakers / Headphones / Both output routing for JOYO MOMIX, and prior Strobe Sonar Pulse, Auto Sidecar & OS Native <10ms features.",
     "latestHighlights": [
+      {
+        "tag": "SCULPTED CAD",
+        "title": "3D Center-Thick / Thin-Edge Archtop CAD, Auto-Smooth & Binding Masterclass",
+        "detail": "Adds GuitarForge /sculpt & /binding workflows featuring Ibanez Prestige S6570SK Saber (43mm→13.5mm) and PRS Tekton Slim (38.5mm→21.0mm) distance-field 3D sculpting with consistent perimeter thickness, Auto-Smooth Outside Edge fairing, adjustable Binding Groove rabbet (.STL/.DXF/Pass-3 .GCODE), and a 6-chapter Binding & Finishing Masterclass."
+      },
       {
         "tag": "TONE3000 + LAVA",
         "title": "Publish Rigs for Tone3000 & Lava Studio ('LLabs -' / @LuthierLabs)",
@@ -1753,7 +1758,7 @@
         "detail": "Eliminates audio thread static pops and delay zipper noise via cached biquad coefficients, 65k ring delay smoothing, IR fade-in, tighter >60% CPU guard, and direct CPU/GPU performance switchers (#tf-hw-perf-btn / #gt-hw-perf-btn)."
       }
     ],
-    "totalItems": 25,
+    "totalItems": 26,
     "apps": {
       "TONEFORGE": {
         "commitsAhead": 8,
@@ -1926,8 +1931,13 @@
         ]
       },
       "GUITARFORGE": {
-        "commitsAhead": 4,
+        "commitsAhead": 5,
         "commits": [
+          {
+            "hash": "b47519d",
+            "dateIso": "2026-12-05T04:00:35-07:00",
+            "subject": "Add S6570SK/PRS Tekton 3D sculpted archtop CAD, auto-smooth perimeter, binding rabbet & masterclass"
+          },
           {
             "hash": "5b29cc0",
             "dateIso": "2026-12-05T00:24:00-07:00",
@@ -1950,9 +1960,14 @@
           }
         ],
         "publishedSwBuild": 812,
-        "targetSwBuild": 815,
-        "updatedAt": "2026-12-05T00:24:00-07:00",
+        "targetSwBuild": 816,
+        "updatedAt": "2026-12-05T04:00:35-07:00",
         "items": [
+          {
+            "tag": "SCULPTED CAD",
+            "title": "S6570SK / PRS Tekton 3D Sculpting, Auto-Smooth Edge & Binding Groove + Masterclass",
+            "detail": "Adds SCULPTED_ARCH_PRESETS (IBANEZ_S6570SK_SABER, PRS_TEKTON_SLIM), autoSmoothBodyPerimeter, adjustable Perimeter Binding Groove (Width/Depth/Mode) with 2-manifold .STL, Pass-3 CNC rabbet .GCODE & BINDING_RABBET_INNER .DXF, 1:1 cross-section printouts, Silky Oak/Sunset Burst in Finish Studio, and a 6-chapter Binding & Finishing Masterclass."
+          },
           {
             "tag": "TABLET + OUTPUT",
             "title": "Prominent Guitar Setup / Keep Awake & 3-Way Output Router",
