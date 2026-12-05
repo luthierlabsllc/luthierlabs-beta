@@ -1697,7 +1697,7 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-05T04:44:28Z",
+    "updatedAt": "2026-12-05T05:53:36Z",
     "releaseWindow": "Queued for Next Build Wave",
     "highlightsTitle": "🆕 LATEST STAGED WAVE — TRUE <10ms OS-LEVEL AMP ENGINE, POP-FREE DELAY & CPU/GPU CONTROL",
     "summary": "True <10ms OS-level C++17 wet amp monitoring across ToneForge & FretForge (Android AAudio NDK + Windows WASAPI Exclusive / IAudioClient3 w/ automatic Web AudioWorklet fallback), click-free smoothed stereo delay, tighter >60% CPU watchdog, and physical CPU/GPU performance buttons.",
@@ -1721,8 +1721,13 @@
     "totalItems": 7,
     "apps": {
       "TONEFORGE": {
-        "commitsAhead": 3,
+        "commitsAhead": 4,
         "commits": [
+          {
+            "hash": "96ef661",
+            "dateIso": "2026-12-04T22:53:35-07:00",
+            "subject": "fix(audio): serialize native teardown for Song Deck & fix test timer cleanup"
+          },
           {
             "hash": "a39a45e",
             "dateIso": "2026-12-04T21:44:24-07:00",
@@ -1741,7 +1746,7 @@
         ],
         "publishedSwBuild": 510,
         "targetSwBuild": 511,
-        "updatedAt": "2026-12-04T21:44:24-07:00",
+        "updatedAt": "2026-12-04T22:53:35-07:00",
         "items": [
           {
             "tag": "OS NATIVE <10ms",
@@ -1756,8 +1761,13 @@
         ]
       },
       "FRETFORGE": {
-        "commitsAhead": 3,
+        "commitsAhead": 4,
         "commits": [
+          {
+            "hash": "e540f31",
+            "dateIso": "2026-12-04T22:53:35-07:00",
+            "subject": "fix(audio): serialize native OS amp start/stop lifecycle & add regression"
+          },
           {
             "hash": "423803b",
             "dateIso": "2026-12-04T21:44:24-07:00",
@@ -1776,7 +1786,7 @@
         ],
         "publishedSwBuild": 120,
         "targetSwBuild": 121,
-        "updatedAt": "2026-12-04T21:44:24-07:00",
+        "updatedAt": "2026-12-04T22:53:35-07:00",
         "items": [
           {
             "tag": "OS NATIVE <10ms",
