@@ -1697,11 +1697,26 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-05T11:37:03Z",
+    "updatedAt": "2026-12-05T12:40:06Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "🆕 LATEST STAGED WAVE — TONE3000 & LAVA STUDIO PUBLISHER (LLABS -), TABLET KEEP-AWAKE & 3-WAY ROUTING",
-    "summary": "Adds the Publish to Tone3000 & Lava Studio exporter (default 'LLabs -' title prefix + @LuthierLabs creator tag, sample-exact 24-bit / 48 kHz NAM A2 digital re-amp trainer, 24-bit Cab IR .WAV, stamped .NAM, and .ZIP publish bundles), plus prominent Tablet Guitar Setup & Keep Awake controls, 3-way Speakers / Headphones / Both output routing for JOYO MOMIX, and prior Strobe Sonar Pulse, Auto Sidecar & OS Native <10ms features.",
+    "highlightsTitle": "🆕 LATEST STAGED WAVE — FULL CNC SUITE (BODY/NECK/SETUP), <10ms C++ WAVENET/LSTM .NAM, LLNUT1_ & EARFORGE .NAM A/B/X",
+    "summary": "Brings GuitarForge's complete Sculpted Archtop/Binding + Body/Neck/Setup CNC Suite (Y=0 safe-Z multi-scale CAM, 4 holding tabs, Master .ZIP G-code, Portrait .PDF print & LLNUT1_ Strobe Rx), ToneForge/FretForge lock-free C++17 WaveNet/LSTM .NAM + Dry-DI mic scoring + Tone3000 LLabs Publisher + 44px 3-way Speakers/Headphones/Both routing + Keep-Awake, PrecisionStrobe pulsing wheel + LLNUT1_ Nut Rx handoff, and EarForge's RMS-matched Live .NAM Blind A/B/X Shootout.",
     "latestHighlights": [
+      {
+        "tag": "SETUP + CNC ZIP",
+        "title": "CNC Part 3: Safe-Z/Y=0 Multi-Scale Neck CAM, Setup Masterclass & Master .ZIP",
+        "detail": "Fixes safeZ >= 32mm + Y=0 centerline + OP 2C CCW offset & 4 holding tabs in LL_CncWoodCam, adds multi-scale fanned fret slotting + full 2D drop-cutter raster + AANJ/bolt/M5 bores, adds the 8-chapter Fretting/Nut/Bridge/Setup Masterclass (/setupmasterclass), bundles Body+Neck .GCODE into Custom Shop's Master .ZIP, and fixes #ll-wood-cnc-print-overlay PORTRAIT .PDF export."
+      },
+      {
+        "tag": "C++ WAVENET .NAM",
+        "title": "<10ms Native C++17 WaveNet/LSTM .NAM Inference & Simultaneous Dry-DI Scoring",
+        "detail": "Upgrades ToneForge & FretForge's C++17 RealtimeAmpDsp with zero-alloc dilated WaveNet (A1/A2) and LSTM inference + 68% DSP watchdog, plus a native Dry-DI ring tap so FretForge feeds pitch/chord scoring directly without tearing down <10ms native OS amp monitoring."
+      },
+      {
+        "tag": "LLNUT1_ + .NAM A/B/X",
+        "title": "Strobe-to-CNC LLNUT1_ Nut Rx Bridge & EarForge Live .NAM Blind A/B/X Shootout",
+        "detail": "PrecisionStrobe (#ps-btn-beam-nut-rx) beams measured nut-slot depths & shelf compensation (LLNUT1_) into GuitarForge's Proportional Nut Rule, while EarForge adds NAM_BLIND_ABX (+-0.15 dB RMS-matched Tone3000 .NAM & Cab IR blind tests)."
+      },
       {
         "tag": "NECK CNC + GUIDE",
         "title": "Neck, Headstock, Fretboard, 5-Pc/Skunk, Fitment CAM & 9-Ch Masterclass",
@@ -1768,11 +1783,16 @@
         "detail": "Eliminates audio thread static pops and delay zipper noise via cached biquad coefficients, 65k ring delay smoothing, IR fade-in, tighter >60% CPU guard, and direct CPU/GPU performance switchers (#tf-hw-perf-btn / #gt-hw-perf-btn)."
       }
     ],
-    "totalItems": 28,
+    "totalItems": 33,
     "apps": {
       "TONEFORGE": {
-        "commitsAhead": 8,
+        "commitsAhead": 9,
         "commits": [
+          {
+            "hash": "0b2a102",
+            "dateIso": "2026-12-05T05:40:04-07:00",
+            "subject": "Add C++17 WaveNet/LSTM .NAM + 68% CPU watchdog, 44px I/O route pills & clean Capacitor drift (v516)"
+          },
           {
             "hash": "c8df024",
             "dateIso": "2026-12-05T03:38:48-07:00",
@@ -1815,9 +1835,14 @@
           }
         ],
         "publishedSwBuild": 510,
-        "targetSwBuild": 515,
-        "updatedAt": "2026-12-05T03:38:48-07:00",
+        "targetSwBuild": 516,
+        "updatedAt": "2026-12-05T05:40:04-07:00",
         "items": [
+          {
+            "tag": "C++ WAVENET .NAM",
+            "title": "<10ms C++17 WaveNet/LSTM .NAM Inference, 68% Watchdog & 44px I/O Pills",
+            "detail": "Upgrades native-audio ll_realtime_amp_dsp.hpp with zero-alloc WaveNet (A1/A2) + LSTM .NAM inference, cross-stage dimension validation, 68% block-time watchdog, transposed reInW serialization, synced 44px 3-way Speakers/Headphones/Both buttons, and clean repo hygiene."
+          },
           {
             "tag": "TONE3000 + LAVA",
             "title": "Tone3000 & Lava Studio Publisher ('LLabs -' / NAM A2 Trainer)",
@@ -1856,8 +1881,13 @@
         ]
       },
       "FRETFORGE": {
-        "commitsAhead": 8,
+        "commitsAhead": 9,
         "commits": [
+          {
+            "hash": "0353194",
+            "dateIso": "2026-12-05T05:40:04-07:00",
+            "subject": "Sync C++17 WaveNet/LSTM .NAM, add native Dry-DI tap for live mic scoring, 44px I/O route pills & clean drift (v126)"
+          },
           {
             "hash": "0ad2721",
             "dateIso": "2026-12-05T03:38:48-07:00",
@@ -1900,9 +1930,14 @@
           }
         ],
         "publishedSwBuild": 120,
-        "targetSwBuild": 125,
-        "updatedAt": "2026-12-05T03:38:48-07:00",
+        "targetSwBuild": 126,
+        "updatedAt": "2026-12-05T05:40:04-07:00",
         "items": [
+          {
+            "tag": "C++ WAVENET + DI",
+            "title": "Native C++17 WaveNet/LSTM .NAM, Simultaneous Dry-DI Tap & 44px Route Pills",
+            "detail": "Syncs C++17 WaveNet/LSTM .NAM inference + resolveNativeNamSpec() raw A2 weight preference, streams native Dry-DI pitch/chord frames to GT_AudioDsp so <10ms native OS amp stays live during scoring, raises 3-way Output & Keep-Awake pills to 44px, and cleans Capacitor drift."
+          },
           {
             "tag": "TONE3000 + LAVA",
             "title": "Simple Play Amp Tone3000 & Lava Studio Publisher ('LLabs -')",
@@ -1941,8 +1976,13 @@
         ]
       },
       "GUITARFORGE": {
-        "commitsAhead": 7,
+        "commitsAhead": 8,
         "commits": [
+          {
+            "hash": "127eed0",
+            "dateIso": "2026-12-05T05:40:04-07:00",
+            "subject": "Fix neck CNC safeZ/Y=0/tabs, add Setup Masterclass, LLNUT1_ Rx, Master ZIP CNC G-code & PDF/Omnibox parity (v819)"
+          },
           {
             "hash": "0e6401f",
             "dateIso": "2026-12-05T04:37:03-07:00",
@@ -1980,9 +2020,14 @@
           }
         ],
         "publishedSwBuild": 812,
-        "targetSwBuild": 818,
-        "updatedAt": "2026-12-05T04:37:03-07:00",
+        "targetSwBuild": 819,
+        "updatedAt": "2026-12-05T05:40:04-07:00",
         "items": [
+          {
+            "tag": "CNC PART 3 + PDF",
+            "title": "Safe-Z/Y=0 Multi-Scale Neck CAM, 8-Ch Setup Masterclass, LLNUT1_ & Master .ZIP",
+            "detail": "Fixes OP 2C CCW contour offset, 4 holding tabs, 8-str tuner bounds & safeZ >= 32mm/Y=0 datum in LL_CncWoodCam; upgrades buildCompleteNeckCncProgramGcode with fanned frets & full 2D drop-cutter raster; adds the 8-chapter Setup Masterclass (/setupmasterclass), Custom Shop Master .ZIP Body+Neck .GCODE, LLNUT1_ Nut Rx intake in LL_BenchGaugeFoundry, and Portrait .PDF + Phone Tools/Omnibox fixes."
+          },
           {
             "tag": "NECK CNC + GUIDE",
             "title": "Neck/Headstock/Fretboard Multi-Op CAM, 5-Pc/Skunk, Fitment & 9-Ch Guide",
@@ -2021,8 +2066,13 @@
         ]
       },
       "PRECISION_STROBE": {
-        "commitsAhead": 4,
+        "commitsAhead": 5,
         "commits": [
+          {
+            "hash": "ef5cab1",
+            "dateIso": "2026-12-05T05:40:05-07:00",
+            "subject": "Scope Setup Cert PDF print class, add LLNUT1_ GuitarForge Nut Rx handoff & sync Suite modules (v91)"
+          },
           {
             "hash": "1f43fc3",
             "dateIso": "2026-12-05T00:24:01-07:00",
@@ -2045,9 +2095,14 @@
           }
         ],
         "publishedSwBuild": 87,
-        "targetSwBuild": 90,
-        "updatedAt": "2026-12-05T00:24:01-07:00",
+        "targetSwBuild": 91,
+        "updatedAt": "2026-12-05T05:40:05-07:00",
         "items": [
+          {
+            "tag": "NUT RX + PDF",
+            "title": "LLNUT1_ Strobe-to-GuitarForge Nut Handoff & Scoped Certificate Print",
+            "detail": "Adds encodeNutRxToken/decodeNutRxToken and #ps-btn-beam-nut-rx in phase7a-bench-physics.js to broadcast measured nut-slot depths to GuitarForge (#ll_nut=), and scopes #ps-cert-print-css under body.ll-printing-ps-cert for clean 1:1 Setup Certificate PDF export."
+          },
           {
             "tag": "TABLET KEEP-AWAKE",
             "title": "Synced 3-Layer Keep-Awake, Bezel Guitar Setup & 3-Way Output Router",
@@ -2076,8 +2131,13 @@
         ]
       },
       "EARFORGE": {
-        "commitsAhead": 4,
+        "commitsAhead": 5,
         "commits": [
+          {
+            "hash": "c4dd166",
+            "dateIso": "2026-12-05T05:40:05-07:00",
+            "subject": "Add RMS-matched Tone3000/.NAM Blind A/B/X Shootout & sync Suite modules (v235)"
+          },
           {
             "hash": "6a3c287",
             "dateIso": "2026-12-05T00:24:01-07:00",
@@ -2100,9 +2160,14 @@
           }
         ],
         "publishedSwBuild": 231,
-        "targetSwBuild": 234,
-        "updatedAt": "2026-12-05T00:24:01-07:00",
+        "targetSwBuild": 235,
+        "updatedAt": "2026-12-05T05:40:05-07:00",
         "items": [
+          {
+            "tag": "LIVE .NAM A/B/X",
+            "title": "Tone3000 / .NAM & Cab IR Blind A/B/X Shootout (+-0.15 dB RMS Matched)",
+            "detail": "Adds NAM_BLIND_ABX in ef-tone-soundcheck-lab.js reading IndexedDB Tone3000 vaults + local .nam/.wav drops alongside 6 built-in rig models, loudness-matching A/B/X within +-0.15 dB RMS with 48 kHz IR resampling, anti-spoiler guard, and winning-rig ToneForge beam."
+          },
           {
             "tag": "TABLET KEEP-AWAKE",
             "title": "Synced 3-Layer Keep-Awake, Bezel Guitar Setup & 3-Way Output Router",
