@@ -1,14 +1,14 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-04T12:47:58Z",
+  "updatedAt": "2026-12-05T21:07:54Z",
   "hubUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/#guitarforge",
-      "sha256": "7bb676f60d1f",
-      "sizeMb": "9.91",
+      "sha256": "9a857fa3d143",
+      "sizeMb": "9.99",
       "releaseHistory": [
         {
           "seq": 1,
@@ -490,25 +490,39 @@
             "1-Click Auto-Route Harness + Wire Channel DXF Layers",
             "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
           ]
+        },
+        {
+          "seq": 40,
+          "androidVersionCode": 2146,
+          "swBuild": 820,
+          "sha256": "9a857fa3d143",
+          "sizeMb": "9.99",
+          "updatedAt": "2026-12-05T21:07:54Z",
+          "notes": [
+            "Authentic 1:1 Body/Headstock Silhouettes, Zero-Lag DOM/React & Live Sliders",
+            "Safe-Z/Y=0 Multi-Scale Neck CAM, 8-Ch Setup Masterclass, LLNUT1_ & Master .ZIP",
+            "Neck/Headstock/Fretboard Multi-Op CAM, 5-Pc/Skunk, Fitment & 9-Ch Guide",
+            "Body Tonewoods, Laminating, Caps, Veneers, Flip-Pins & 8-Ch CNC Guide"
+          ]
         }
       ],
-      "releaseSeq": 39,
-      "androidVersionCode": 2145,
-      "swBuild": 812,
-      "updatedAt": "2026-12-04T12:45:27Z",
+      "releaseSeq": 40,
+      "androidVersionCode": 2146,
+      "swBuild": 820,
+      "updatedAt": "2026-12-05T21:07:54Z",
       "whatsNew": [
-        "Always-On-Top CAD Zoom & Pan Dock (Wheel, Box, Fit, 1:1)",
-        "Wire Channel Router: Connect Cavities on X / Y / L / Direct",
-        "1-Click Auto-Route Harness + Wire Channel DXF Layers",
-        "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
+        "Authentic 1:1 Body/Headstock Silhouettes, Zero-Lag DOM/React & Live Sliders",
+        "Safe-Z/Y=0 Multi-Scale Neck CAM, 8-Ch Setup Masterclass, LLNUT1_ & Master .ZIP",
+        "Neck/Headstock/Fretboard Multi-Op CAM, 5-Pc/Skunk, Fitment & 9-Ch Guide",
+        "Body Tonewoods, Laminating, Caps, Veneers, Flip-Pins & 8-Ch CNC Guide"
       ]
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/#toneforge",
-      "sha256": "6a6f2092d8ca",
-      "sizeMb": "8.78",
+      "sha256": "958da46d9be9",
+      "sizeMb": "12.58",
       "releaseHistory": [
         {
           "seq": 1,
@@ -747,25 +761,39 @@
             "Distraction-Free Fullscreen Gig Overlay (/stage)",
             "Worklet Live Capture, Real Loopback Latency & Play UX"
           ]
+        },
+        {
+          "seq": 21,
+          "androidVersionCode": 2064,
+          "swBuild": 517,
+          "sha256": "958da46d9be9",
+          "sizeMb": "12.58",
+          "updatedAt": "2026-12-05T21:07:54Z",
+          "notes": [
+            "60fps Parallel Blend, Caret/PointerCancel/Leak Fixes & Tone3000 Live Preview",
+            "<10ms C++17 WaveNet/LSTM .NAM Inference, 68% Watchdog & 44px I/O Pills",
+            "Tone3000 & Lava Studio Publisher ('LLabs -' / NAM A2 Trainer)",
+            "3-Way Speakers / Headphones / Both, Dual AAudio & Wake Recovery"
+          ]
         }
       ],
-      "releaseSeq": 20,
-      "androidVersionCode": 2062,
-      "swBuild": 510,
-      "updatedAt": "2026-12-04T07:10:46Z",
+      "releaseSeq": 21,
+      "androidVersionCode": 2064,
+      "swBuild": 517,
+      "updatedAt": "2026-12-05T21:07:54Z",
       "whatsNew": [
-        "Polyphase 2x/4x FIR Oversampling & CPU Watchdog",
-        "Reference A/B Audition & 7-Band ±6 dB Match EQ",
-        "Distraction-Free Fullscreen Gig Overlay (/stage)",
-        "Worklet Live Capture, Real Loopback Latency & Play UX"
+        "60fps Parallel Blend, Caret/PointerCancel/Leak Fixes & Tone3000 Live Preview",
+        "<10ms C++17 WaveNet/LSTM .NAM Inference, 68% Watchdog & 44px I/O Pills",
+        "Tone3000 & Lava Studio Publisher ('LLabs -' / NAM A2 Trainer)",
+        "3-Way Speakers / Headphones / Both, Dual AAudio & Wake Recovery"
       ]
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/#fretforge",
-      "sha256": "0606b708601c",
-      "sizeMb": "8.46",
+      "sha256": "3f2b5ac2d7ca",
+      "sizeMb": "12.26",
       "releaseHistory": [
         {
           "seq": 1,
@@ -1027,25 +1055,39 @@
             "Zero-Modal Boot, Safe E_STD Tuner & Keyboard Controls",
             "44-48px Tablet Touch Targets & LLTWIN1_ Setup Coach"
           ]
+        },
+        {
+          "seq": 23,
+          "androidVersionCode": 2089,
+          "swBuild": 127,
+          "sha256": "3f2b5ac2d7ca",
+          "sizeMb": "12.26",
+          "updatedAt": "2026-12-05T21:07:54Z",
+          "notes": [
+            "Smooth P-i-m-a / Bandmate Sliders, Tone3000 Live Preview & Synced Output Route",
+            "Native C++17 WaveNet/LSTM .NAM, Simultaneous Dry-DI Tap & 44px Route Pills",
+            "Simple Play Amp Tone3000 & Lava Studio Publisher ('LLabs -')",
+            "Simple Amp I/O Bar, Dual AAudio Speaker Route & Wake Recovery"
+          ]
         }
       ],
-      "releaseSeq": 22,
-      "androidVersionCode": 2088,
-      "swBuild": 120,
-      "updatedAt": "2026-12-04T07:10:46Z",
+      "releaseSeq": 23,
+      "androidVersionCode": 2089,
+      "swBuild": 127,
+      "updatedAt": "2026-12-05T21:07:54Z",
       "whatsNew": [
-        "2048-Tap FFT Cab IR + Polyphase 2x/4x Oversampling",
-        "AudioWorklet Capture, Real Loopback & Highway Comp",
-        "Zero-Modal Boot, Safe E_STD Tuner & Keyboard Controls",
-        "44-48px Tablet Touch Targets & LLTWIN1_ Setup Coach"
+        "Smooth P-i-m-a / Bandmate Sliders, Tone3000 Live Preview & Synced Output Route",
+        "Native C++17 WaveNet/LSTM .NAM, Simultaneous Dry-DI Tap & 44px Route Pills",
+        "Simple Play Amp Tone3000 & Lava Studio Publisher ('LLabs -')",
+        "Simple Amp I/O Bar, Dual AAudio Speaker Route & Wake Recovery"
       ]
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/#strobe",
-      "sha256": "4c4953650322",
-      "sizeMb": "8.93",
+      "sha256": "c53e7ac4a2f4",
+      "sizeMb": "8.95",
       "releaseHistory": [
         {
           "seq": 1,
@@ -1307,25 +1349,39 @@
             "Bezel-Safe 100dvh Shell, >=44px Controls & Theme Parity",
             "Keyboard Stepping, Twin Badge & Companion Rx Bridge"
           ]
+        },
+        {
+          "seq": 23,
+          "androidVersionCode": 2074,
+          "swBuild": 92,
+          "sha256": "c53e7ac4a2f4",
+          "sizeMb": "8.95",
+          "updatedAt": "2026-12-05T21:07:54Z",
+          "notes": [
+            "Smooth Sweetener/Peg/Plek Sliders, 3-Way Output Routing & Zero Idle Pollers",
+            "LLNUT1_ Strobe-to-GuitarForge Nut Handoff & Scoped Certificate Print",
+            "Synced 3-Layer Keep-Awake, Bezel Guitar Setup & 3-Way Output Router",
+            "Highlighted Outer Approach Wheel, Green Gate & Accelerating Pulses"
+          ]
         }
       ],
-      "releaseSeq": 22,
-      "androidVersionCode": 2073,
-      "swBuild": 87,
-      "updatedAt": "2026-12-04T07:10:46Z",
+      "releaseSeq": 23,
+      "androidVersionCode": 2074,
+      "swBuild": 92,
+      "updatedAt": "2026-12-05T21:07:54Z",
       "whatsNew": [
-        "Off-Thread Blob Web Worker YIN & A0 27.5 Hz Range",
-        "Android/Web USB-C Hotplug & Real Loopback Calibration",
-        "Bezel-Safe 100dvh Shell, >=44px Controls & Theme Parity",
-        "Keyboard Stepping, Twin Badge & Companion Rx Bridge"
+        "Smooth Sweetener/Peg/Plek Sliders, 3-Way Output Routing & Zero Idle Pollers",
+        "LLNUT1_ Strobe-to-GuitarForge Nut Handoff & Scoped Certificate Print",
+        "Synced 3-Layer Keep-Awake, Bezel Guitar Setup & 3-Way Output Router",
+        "Highlighted Outer Approach Wheel, Green Gate & Accelerating Pulses"
       ]
     },
     "EARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/EarForge-GoldenEarGym-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/#earforge",
-      "sha256": "f57470052736",
-      "sizeMb": "8.03",
+      "sha256": "c501bc9a9163",
+      "sizeMb": "8.08",
       "releaseHistory": [
         {
           "seq": 1,
@@ -1551,33 +1607,45 @@
             "0-12 Blind Fretboard Bounds & Universal Drill Shortcuts",
             "Quick Soundcheck Strip & Quartet Rig/Stem Ingest"
           ]
+        },
+        {
+          "seq": 20,
+          "androidVersionCode": 2031,
+          "swBuild": 236,
+          "sha256": "c501bc9a9163",
+          "sizeMb": "8.08",
+          "updatedAt": "2026-12-05T21:07:54Z",
+          "notes": [
+            "Real WaveNet (A1/A2) & LSTM .NAM Inference + 2048-Tap FFT IR & Output Route",
+            "Tone3000 / .NAM & Cab IR Blind A/B/X Shootout (+-0.15 dB RMS Matched)",
+            "Synced 3-Layer Keep-Awake, Bezel Guitar Setup & 3-Way Output Router",
+            "Synced 5-App Updates Hub, Auto Sidecar Input & Pitch Jewel Lock"
+          ]
         }
       ],
-      "releaseSeq": 19,
-      "androidVersionCode": 2030,
-      "swBuild": 231,
-      "updatedAt": "2026-12-04T07:10:46Z",
+      "releaseSeq": 20,
+      "androidVersionCode": 2031,
+      "swBuild": 236,
+      "updatedAt": "2026-12-05T21:07:54Z",
       "whatsNew": [
-        "Dedicated Worklet Live Mic & Leading-Silence Trimmer",
-        "Query-Safe sw.js Fallback & Localhost SW Opt-Out",
-        "0-12 Blind Fretboard Bounds & Universal Drill Shortcuts",
-        "Quick Soundcheck Strip & Quartet Rig/Stem Ingest"
+        "Real WaveNet (A1/A2) & LSTM .NAM Inference + 2048-Tap FFT IR & Output Route",
+        "Tone3000 / .NAM & Cab IR Blind A/B/X Shootout (+-0.15 dB RMS Matched)",
+        "Synced 3-Layer Keep-Awake, Bezel Guitar Setup & 3-Way Output Router",
+        "Synced 5-App Updates Hub, Auto Sidecar Input & Pitch Jewel Lock"
       ]
     }
   },
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 10,
+      "seq": 11,
       "version": "1.1.0",
       "exeUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "0abb7668e806",
-      "sizeMb": "89.00",
-      "updatedAt": "2026-12-04T12:47:58Z",
+      "sha256": "2ad3e130e136",
+      "sizeMb": "89.05",
+      "updatedAt": "2026-12-05T21:07:54Z",
       "notes": [
-        "Updated 5-App Quartet Desktop Workstation with GuitarForge build 812",
-        "Always-on-top CAD zoom & pan dock (wheel, box zoom, Fit, 1:1 real size)",
-        "Wire Channel Router: connect cavities on X / Y / L / Direct + 1-click auto-route harness",
+        "Updated 5-App Quartet Desktop Workstation with latest Suite web bundles & low-latency bridge",
         "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
       ],
       "releaseHistory": [
@@ -1692,559 +1760,28 @@
             "Wire Channel Router: connect cavities on X / Y / L / Direct + 1-click auto-route harness",
             "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
           ]
+        },
+        {
+          "seq": 11,
+          "version": "1.1.0",
+          "sha256": "2ad3e130e136",
+          "sizeMb": "89.05",
+          "updatedAt": "2026-12-05T21:07:54Z",
+          "notes": [
+            "Updated 5-App Quartet Desktop Workstation with latest Suite web bundles & low-latency bridge",
+            "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
+          ]
         }
       ]
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-05T14:28:24Z",
+    "updatedAt": "2026-12-05T21:07:54Z",
     "releaseWindow": "Queued for Next Build Wave",
     "highlightsTitle": "🆕 LATEST STAGED WAVE — AUTHENTIC INSTRUMENT SILHOUETTES, ZERO-LAG OPTIMIZATION, LIVE SLIDERS & REAL WAVENET/LSTM .NAM",
     "summary": "Rebuilds all 8 GuitarForge guitar, headstock, sculpted-archtop & acoustic body template systems to match real 1:1 instruments (eliminating flat crops, webbed cutaways & polygons), removes background polling & DOM rebuild lag across all 5 apps (isolating React hover/pan, Keep-Awake canvas timers, & ToneForge parallel re-amp drag freezes), fixes live sliders & 3-way output routing, and upgrades EarForge Blind A/B/X to true WaveNet/LSTM .NAM + 2048-tap IR inference.",
-    "latestHighlights": [
-      {
-        "tag": "REAL SILHOUETTES",
-        "title": "Authentic 1:1 Guitar, Headstock & Acoustic Silhouettes Across All 8 Systems",
-        "detail": "Rebuilds WideBody CAD, Sculpted Archtop presets, Finish Spray Studio, Custom Shop Builder, Spatial Bench, Quick-Start Cockpit6A, CarveTop .STL/.GCODE, Acoustic Bracing (C² bout curves), Acoustic Mold + Venetian Archtop, and 9 smooth Headstock profiles (concave PRS V-tip, round Strat/P-Bass scrolls, open-book LP) anchored to 1:1 blueprints."
-      },
-      {
-        "tag": "ZERO-LAG SUITE",
-        "title": "Eliminates DOM/React Rebuild Lag, Idle Polling, Keep-Awake Timer & Re-Amp Freezes",
-        "detail": "Scopes capture-phase wiring listeners away from modals/Omnibox, isolates hoveredWire & schematic pan/zoom out of root React re-renders, replaces drop-shadow animations & idle timers, fixes Keep-Awake canvas/pointerdown overhead, eliminates ToneForge's #tf-parallel-rig-blend synchronous re-amp drag freeze, and closes leaked AudioContexts."
-      },
-      {
-        "tag": "WAVENET A/B/X + I/O",
-        "title": "True WaveNet/LSTM .NAM + 2048-Tap IR in EarForge, Live Sliders & 3-Way Output",
-        "detail": "Upgrades EarForge NAM_BLIND_ABX with pure-JS WaveNet (A1/A2) & LSTM neural inference + 2048-tap overlap-add FFT IRs, fixes 19 oninput slider rebuilds + 39 live range previews across the Suite, wires 3-way Speakers/Headphones/Both routing + primary headset ID, and adds live Tone3000/Lava Studio progress & keystroke preview."
-      },
-      {
-        "tag": "SETUP + CNC ZIP",
-        "title": "CNC Part 3: Safe-Z/Y=0 Multi-Scale Neck CAM, Setup Masterclass & Master .ZIP",
-        "detail": "Fixes safeZ >= 32mm + Y=0 centerline + OP 2C CCW offset & 4 holding tabs in LL_CncWoodCam, adds multi-scale fanned fret slotting + full 2D drop-cutter raster + AANJ/bolt/M5 bores, adds the 8-chapter Fretting/Nut/Bridge/Setup Masterclass (/setupmasterclass), bundles Body+Neck .GCODE into Custom Shop's Master .ZIP, and fixes #ll-wood-cnc-print-overlay PORTRAIT .PDF export."
-      },
-      {
-        "tag": "C++ WAVENET .NAM",
-        "title": "<10ms Native C++17 WaveNet/LSTM .NAM Inference & Simultaneous Dry-DI Scoring",
-        "detail": "Upgrades ToneForge & FretForge's C++17 RealtimeAmpDsp with zero-alloc dilated WaveNet (A1/A2) and LSTM inference + 68% DSP watchdog, plus a native Dry-DI ring tap so FretForge feeds pitch/chord scoring directly without tearing down <10ms native OS amp monitoring."
-      },
-      {
-        "tag": "LLNUT1_ + .NAM A/B/X",
-        "title": "Strobe-to-CNC LLNUT1_ Nut Rx Bridge & EarForge Live .NAM Blind A/B/X Shootout",
-        "detail": "PrecisionStrobe (#ps-btn-beam-nut-rx) beams measured nut-slot depths & shelf compensation (LLNUT1_) into GuitarForge's Proportional Nut Rule, while EarForge adds NAM_BLIND_ABX (+-0.15 dB RMS-matched Tone3000 .NAM & Cab IR blind tests)."
-      },
-      {
-        "tag": "NECK CNC + GUIDE",
-        "title": "Neck, Headstock, Fretboard, 5-Pc/Skunk, Fitment CAM & 9-Ch Masterclass",
-        "detail": "Adds /neckmasterclass & /neckcnc in LL_CncWoodCam plus a #ll-cad-cnc-program-strip on GuitarForge's CAD/CNC workspace: 12 neck/fretboard tonewoods, 8 standard/ERG/Bass size presets, 1-Pc Skunk-Stripe & 5-Pc Prestige lamination w/ dual carbon rods, scarf/volute joints, 4-bolt/AANJ screw poke safety solver, multi-op .GCODE, and a printable 9-chapter Neck Masterclass."
-      },
-      {
-        "tag": "CNC MASTERCLASS",
-        "title": "Body Creation, Tonewoods, Laminating, Caps, Veneers & Flip-Pin CAM",
-        "detail": "Adds an 8-chapter CNC Body Creation Masterclass (/cncmasterclass) & interactive Blank/Laminate/Cap/Veneer Planner (/bodyblank) in LL_CncWoodCam with 13 body core/cap woods, ring-alternation & zero-creep adhesive prescriptions, cap breakthrough & 0.6mm veneer vacuum-bag rules, billet surfacing + X=0 2-sided flip-pin .GCODE, and printable 8.5×11\" shop guides."
-      },
-      {
-        "tag": "SCULPTED CAD",
-        "title": "3D Center-Thick / Thin-Edge Archtop CAD, Auto-Smooth & Binding Masterclass",
-        "detail": "Adds GuitarForge /sculpt & /binding workflows featuring Ibanez Prestige S6570SK Saber (43mm→13.5mm) and PRS Tekton Slim (38.5mm→21.0mm) distance-field 3D sculpting with consistent perimeter thickness, Auto-Smooth Outside Edge fairing, adjustable Binding Groove rabbet (.STL/.DXF/Pass-3 .GCODE), and a 6-chapter Binding & Finishing Masterclass."
-      },
-      {
-        "tag": "TONE3000 + LAVA",
-        "title": "Publish Rigs for Tone3000 & Lava Studio ('LLabs -' / @LuthierLabs)",
-        "detail": "Adds a 4th 'Publish to Tone3000 & Lava Studio' tab (#tf-prc-publish-t3k-top / #gt-simple-publish-t3k-btn) that renders sample-exact 24-bit/48 kHz output.wav training tracks for Tone3000 NAM A2 cloud training, exports 24-bit Cab IR .WAVs + stamped .NAM + .ZIP packs under 'LLabs - <Name>', auto-bypasses Gate/Delay/Reverb/Chorus for pure capture, and adds a 'My LLabs Tones' live Tone3000 filter."
-      },
-      {
-        "tag": "OUTPUT ROUTE",
-        "title": "3-Way Built-in Speakers / Headphones / Both + JOYO MOMIX Guide",
-        "detail": "Adds a 1-tap Built-in Speakers / Headphones / Both selector in Connect Guitar, ToneForge (#tf-prc-io-bar), and FretForge (#gt-spa-io-bar), plus dual AAudio output streaming (startEngineDual) on Android APKs and Android Output Panel + Samsung Media Output tips for JOYO MOMIX USB interfaces."
-      },
-      {
-        "tag": "KEEP AWAKE FIX",
-        "title": "3-Layer Screen Keep-Awake & Samsung S9 Sleep/Audio Recovery",
-        "detail": "Combines Android FLAG_KEEP_SCREEN_ON (NativeDiagBridge.setKeepScreenOn), auto-reacquiring W3C Screen WakeLock, and a hidden canvas video loop fallback for mobile WebUI browsers, plus visibilitychange AudioContext.resume() & DSP watchdog reset so tone never degrades to dry bleed after screen dim."
-      },
-      {
-        "tag": "TABLET CONTROLS",
-        "title": "Always-Visible Guitar Setup & Keep-Awake Bezel Pills",
-        "detail": "Keeps prominent 'Guitar Setup' (#ll-bezel-guitar-in-btn) and 'Keep Awake' (#ll-bezel-keep-awake-btn) controls visible across tablet & phone widths alongside ToneForge Play Console and FretForge Simple Play Amp quick-bars."
-      },
-      {
-        "tag": "STROBE TARGET",
-        "title": "Glowing Outer Approach Wheel + Proximity-Accelerated Circular Pulses",
-        "detail": "Illuminates the outer ±50¢ approach track and 12 o'clock emerald target gate on both Precision Strobe and GuitarForge Strobe dial views, adding a luminous indicator jewel surrounded by twin circular sonar pulses that speed up smoothly as pitch locks in."
-      },
-      {
-        "tag": "AUTO SIDECAR",
-        "title": "Automatic Cross-Port Sidecar Guitar Input & Dry-DI Sync",
-        "detail": "Adds bidirectional cross-origin input preference sync (LL_SIDECAR_REQUEST_INPUT_SYNC <-> LL_GUITAR_INPUT_PREFS_SYNC) + device-label matching (matchDeviceByLabel), trimmed ToneForge DRY_PCM relay, lazy host-stage Sidecar PCM forwarding, and auto-arming in embedded Sidecar mode."
-      },
-      {
-        "tag": "QUARTET 4.0 HUB",
-        "title": "5-Column App Fit + Embedded Future & Current Updates Hub",
-        "detail": "Quartet 4.0 Hub (quartet-hub.html) and the All-5 Suite modal now fit all 5 app cards cleanly inside desktop/tablet viewports with zero horizontal overflow, plus live per-card staged counts and a full Beta-Hub-style Future vs. Current Published Updates switcher."
-      },
-      {
-        "tag": "ZERO-JITTER UI",
-        "title": "Fixed 1-Decimal Tabular Readouts on All Live Guitar Inputs",
-        "detail": "Locks dBFS, Hz, cents, ms, and Pitch Jewel readouts across Connect Guitar, Top Bezel, Strobe Tuners, Wiring Doctor, ToneForge, and FretForge to fixed decimals with tabular-nums, fixed widths, and gated telemetry re-renders so boxes stay rock-steady."
-      },
-      {
-        "tag": "OS NATIVE <10ms",
-        "title": "Android AAudio & Windows WASAPI Exclusive Wet Amp Engine",
-        "detail": "Lock-free C++17 DSP core (RealtimeAmpDsp + FullDuplexRingBuffer) bypasses browser audio FIFOs on Android 8.0+ (AAudio LOW_LATENCY) and Windows Desktop (WASAPI Exclusive / IAudioClient3), with seamless Web AudioWorklet fallback."
-      },
-      {
-        "tag": "CLICK-FREE DSP",
-        "title": "Smoothed Delay/IR Transitions, Cached EQ & >60% Watchdog",
-        "detail": "Eliminates audio thread static pops and delay zipper noise via cached biquad coefficients, 65k ring delay smoothing, IR fade-in, tighter >60% CPU guard, and direct CPU/GPU performance switchers (#tf-hw-perf-btn / #gt-hw-perf-btn)."
-      }
-    ],
-    "totalItems": 38,
-    "apps": {
-      "TONEFORGE": {
-        "commitsAhead": 10,
-        "commits": [
-          {
-            "hash": "162bf90",
-            "dateIso": "2026-12-05T07:27:54-07:00",
-            "subject": "Diagnostic wave: zero-freeze parallel blend oninput, Caret/pointercancel/AudioContext/inputStage fixes, Tone3000 live preview & WASAPI BOTH routing (v517)"
-          },
-          {
-            "hash": "0b2a102",
-            "dateIso": "2026-12-05T05:40:04-07:00",
-            "subject": "Add C++17 WaveNet/LSTM .NAM + 68% CPU watchdog, 44px I/O route pills & clean Capacitor drift (v516)"
-          },
-          {
-            "hash": "c8df024",
-            "dateIso": "2026-12-05T03:38:48-07:00",
-            "subject": "Add Tone3000 & Lava Studio rig publisher with LLabs - prefix and 24-bit WAV/NAM/ZIP export"
-          },
-          {
-            "hash": "a34497d",
-            "dateIso": "2026-12-05T00:24:00-07:00",
-            "subject": "Add prominent tablet guitar controls, 3-way speaker/headphones/both routing, and 3-layer Keep-Awake recovery"
-          },
-          {
-            "hash": "1b27712",
-            "dateIso": "2026-12-05T00:01:11-07:00",
-            "subject": "feat(strobe+sidecar): highlight outer approach wheel w/ accelerating pulses & auto-sync cross-origin sidecar guitar input"
-          },
-          {
-            "hash": "e5ac0c8",
-            "dateIso": "2026-12-04T23:40:35-07:00",
-            "subject": "feat(quartet): sync 5-app updates hub & lock 1-decimal tabular guitar input readouts"
-          },
-          {
-            "hash": "96ef661",
-            "dateIso": "2026-12-04T22:53:35-07:00",
-            "subject": "fix(audio): serialize native teardown for Song Deck & fix test timer cleanup"
-          },
-          {
-            "hash": "a39a45e",
-            "dateIso": "2026-12-04T21:44:24-07:00",
-            "subject": "fix(audio): fix Android CMake include/16KB flags and await native teardown in playBufferStereo"
-          },
-          {
-            "hash": "b529b94",
-            "dateIso": "2026-12-04T21:35:16-07:00",
-            "subject": "fix(audio): add in-memory pref fallback, native osFactor/resampler, DAW handoff & desktop host build"
-          },
-          {
-            "hash": "a3c3bfe",
-            "dateIso": "2026-12-04T21:25:48-07:00",
-            "subject": "feat(audio): add <10ms OS-level AAudio/WASAPI amp path, pop-free delay & CPU/GPU button"
-          }
-        ],
-        "publishedSwBuild": 510,
-        "targetSwBuild": 517,
-        "updatedAt": "2026-12-05T07:27:54-07:00",
-        "items": [
-          {
-            "tag": "ZERO-LAG + POLISH",
-            "title": "60fps Parallel Blend, Caret/PointerCancel/Leak Fixes & Tone3000 Live Preview",
-            "detail": "Defers offline re-amp to onchange for lag-free #tf-parallel-rig-blend dragging, preserves Ctrl+K focus/caret, adds multi-touch pointercancel & Quick-Rig inputStage.disconnect() cleanup, adds live % progress & search preview in Tone3000 Publisher, and syncs 3-way Output + Keep-Awake fixes (v517)."
-          },
-          {
-            "tag": "C++ WAVENET .NAM",
-            "title": "<10ms C++17 WaveNet/LSTM .NAM Inference, 68% Watchdog & 44px I/O Pills",
-            "detail": "Upgrades native-audio ll_realtime_amp_dsp.hpp with zero-alloc WaveNet (A1/A2) + LSTM .NAM inference, cross-stage dimension validation, 68% block-time watchdog, transposed reInW serialization, synced 44px 3-way Speakers/Headphones/Both buttons, and clean repo hygiene."
-          },
-          {
-            "tag": "TONE3000 + LAVA",
-            "title": "Tone3000 & Lava Studio Publisher ('LLabs -' / NAM A2 Trainer)",
-            "detail": "Adds 1-click Publish T3K buttons (#tf-prc-publish-t3k-top, #tf-studio-publish-t3k-btn) with sample-exact 24-bit/48 kHz chunked re-amp rendering (input.wav -> output.wav), clean Gate/Delay/Chorus bypass, 24-bit 2048-tap Cab IR .WAV export, stamped .NAM + .ZIP bundles, and 'My LLabs Tones' search."
-          },
-          {
-            "tag": "TABLET + MOMIX",
-            "title": "3-Way Speakers / Headphones / Both, Dual AAudio & Wake Recovery",
-            "detail": "Adds always-visible Guitar Setup, 3-way Output Route & Keep Awake controls in Play Console (#tf-prc-io-bar) and Studio header, dual-stream Android AAudio output (nativeStartEngineDual) for Speakers + Headphones together, and post-sleep AudioContext/watchdog recovery."
-          },
-          {
-            "tag": "AUTO SIDECAR",
-            "title": "Trimmed DRY_PCM Relay, Native Exclusive State & Cross-Port Sync",
-            "detail": "Streams post-trim guitar DI to the Sidecar tuner, notifies when OS Exclusive Audio locks the USB interface, and resolves local deviceIds across ports so Sidecar matches ToneForge input automatically."
-          },
-          {
-            "tag": "ZERO-JITTER UI",
-            "title": "Locked dBFS Meter Pill, 1-Decimal Telemetry & Latency Render Gate",
-            "detail": "Locks #tf-live-in-db-lbl (82px fixed width, tabular-nums, 1-decimal dBFS) across Studio and Play Console, rounds tuner/latency badges & native telemetry load percentages, and gates redundant onLatencyUpdate re-renders."
-          },
-          {
-            "tag": "QUARTET 4.0 HUB",
-            "title": "Synced 5-App Suite Modal & Inline Future/Published Updates Log",
-            "detail": "Syncs shared CompanionSuite, Connect Guitar, Top Bezel Pitch Jewel, and Quartet OS modules so the Suite modal fits 5 cards cleanly with live Future Updates + Published logs."
-          },
-          {
-            "tag": "OS NATIVE <10ms",
-            "title": "Android AAudio JNI + Windows WASAPI Exclusive Amp Host",
-            "detail": "Shared C++17 RealtimeAmpDsp core wired to Capacitor Android (libll_native_amp.so via dlopen AAudio) and Electron Windows WASAPI host (ll_wasapi_amp_host.exe) via LL_NativeAmp with automatic Web AudioWorklet fallback."
-          },
-          {
-            "tag": "CLICK-FREE DSP",
-            "title": "Smoothed Stereo Delay & >60% Render-Budget Watchdog",
-            "detail": "Adds per-sample parameter smoothing on delay mix/feedback/time to eliminate static popping, tighter >60% CPU watchdog step-down, and #tf-hw-perf-btn + #tf-native-engine-tog controls in Studio & Play Console."
-          }
-        ]
-      },
-      "FRETFORGE": {
-        "commitsAhead": 10,
-        "commits": [
-          {
-            "hash": "61875f4",
-            "dateIso": "2026-12-05T07:27:54-07:00",
-            "subject": "Diagnostic wave: FretForge live sliders, Tone3000 live progress/preview, Keep-Awake/GuitarInput parity & WASAPI BOTH routing (v127)"
-          },
-          {
-            "hash": "0353194",
-            "dateIso": "2026-12-05T05:40:04-07:00",
-            "subject": "Sync C++17 WaveNet/LSTM .NAM, add native Dry-DI tap for live mic scoring, 44px I/O route pills & clean drift (v126)"
-          },
-          {
-            "hash": "0ad2721",
-            "dateIso": "2026-12-05T03:38:48-07:00",
-            "subject": "Add Tone3000 & Lava Studio rig publisher with LLabs - prefix and 24-bit WAV/NAM/ZIP export"
-          },
-          {
-            "hash": "b365595",
-            "dateIso": "2026-12-05T00:24:01-07:00",
-            "subject": "Add prominent tablet guitar controls, 3-way speaker/headphones/both routing, and 3-layer Keep-Awake recovery"
-          },
-          {
-            "hash": "a7a6358",
-            "dateIso": "2026-12-05T00:01:11-07:00",
-            "subject": "feat(strobe+sidecar): highlight outer approach wheel w/ accelerating pulses & auto-sync cross-origin sidecar guitar input"
-          },
-          {
-            "hash": "3b339a9",
-            "dateIso": "2026-12-04T23:40:35-07:00",
-            "subject": "feat(quartet): sync 5-app updates hub & lock 1-decimal tabular guitar input readouts"
-          },
-          {
-            "hash": "e540f31",
-            "dateIso": "2026-12-04T22:53:35-07:00",
-            "subject": "fix(audio): serialize native OS amp start/stop lifecycle & add regression"
-          },
-          {
-            "hash": "423803b",
-            "dateIso": "2026-12-04T21:44:24-07:00",
-            "subject": "fix(android): fix CMake native-audio include path and add 16KB page-size linker flag"
-          },
-          {
-            "hash": "5656a63",
-            "dateIso": "2026-12-04T21:35:16-07:00",
-            "subject": "fix(audio): add in-memory pref fallback, native resampler, mic yield & hw-tier hook"
-          },
-          {
-            "hash": "8ee958f",
-            "dateIso": "2026-12-04T21:25:47-07:00",
-            "subject": "feat(audio): add <10ms OS-level AAudio/WASAPI amp path, pop-free delay & CPU/GPU button"
-          }
-        ],
-        "publishedSwBuild": 120,
-        "targetSwBuild": 127,
-        "updatedAt": "2026-12-05T07:27:54-07:00",
-        "items": [
-          {
-            "tag": "SLIDERS + T3K + I/O",
-            "title": "Smooth P-i-m-a / Bandmate Sliders, Tone3000 Live Preview & Synced Output Route",
-            "detail": "Fixes #gt-pima-bpm and #gt7b-sync-speed in-place oninput dragging, gates idle header pill polling, syncs live % progress & Lava Studio search preview in Tone3000 Publisher, and inherits 3-way Output + Keep-Awake optimizations (v127)."
-          },
-          {
-            "tag": "C++ WAVENET + DI",
-            "title": "Native C++17 WaveNet/LSTM .NAM, Simultaneous Dry-DI Tap & 44px Route Pills",
-            "detail": "Syncs C++17 WaveNet/LSTM .NAM inference + resolveNativeNamSpec() raw A2 weight preference, streams native Dry-DI pitch/chord frames to GT_AudioDsp so <10ms native OS amp stays live during scoring, raises 3-way Output & Keep-Awake pills to 44px, and cleans Capacitor drift."
-          },
-          {
-            "tag": "TONE3000 + LAVA",
-            "title": "Simple Play Amp Tone3000 & Lava Studio Publisher ('LLabs -')",
-            "detail": "Unifies TF_Tone3000Browser with ToneForge, adds #gt-simple-publish-t3k-btn beside Tone3000 in Simple Play Amp, fixes Cab IR install callbacks, and exports stamped .NAM, 24-bit Cab IR .WAV, 24-bit re-amp training files, and .ZIP publish packs."
-          },
-          {
-            "tag": "TABLET + MOMIX",
-            "title": "Simple Amp I/O Bar, Dual AAudio Speaker Route & Wake Recovery",
-            "detail": "Adds Guitar Input Setup, 3-way Speakers / Headphones / Both buttons, and Keep Awake to Simple Play Amp (#gt-spa-io-bar), syncs dual AAudio speaker/headphone routing, and restores WebAudio + DSP watchdog automatically on screen wake."
-          },
-          {
-            "tag": "AUTO SIDECAR",
-            "title": "Cross-Port Sidecar Guitar Input & Lazy Stage DI Relay Sync",
-            "detail": "Syncs shared Connect Guitar device-label matching and lazy host PCM relay so opening Precision Strobe in the Sidecar inherits FretForge input routing automatically."
-          },
-          {
-            "tag": "ZERO-JITTER UI",
-            "title": "Locked Live Pitch Badges & 1-Decimal Quick Tuner Readouts",
-            "detail": "Formats onAudioFrame rmsDb/Hz/cents and Quick Tuner Hz/cents to 1 decimal place, locks #gt-setup-live-pitch and #gt-qt-cents with fixed min/max widths and tabular-nums, and stabilizes Amp Studio CPU/OS pills."
-          },
-          {
-            "tag": "QUARTET 4.0 HUB",
-            "title": "Synced 5-App Suite Modal & Inline Future/Published Updates Log",
-            "detail": "Syncs shared CompanionSuite, Connect Guitar, Top Bezel Pitch Jewel, and Quartet OS modules for zero-overflow 5-app display and Beta-Hub-style Future & Published updates."
-          },
-          {
-            "tag": "OS NATIVE <10ms",
-            "title": "FretForge AAudio / WASAPI Native Amp Bridge & Fallback",
-            "detail": "Integrates LL_NativeAmp into GT_AmpStudio and Simple Play Amp (#gt-native-engine-tog) for <10ms OS-level monitoring on Android & Desktop, automatically falling back to FretForgeLiveAmpWorklet when browser mic scoring is active."
-          },
-          {
-            "tag": "CLICK-FREE DSP",
-            "title": "Cached Biquad Tone Stack, Pop-Free Delay & CPU/GPU Button",
-            "detail": "Caches 3-band EQ coefficients out of the per-sample loop, smooths delay/reverb/IR transitions to prevent static clicks, and adds the physical #gt-hw-perf-btn CPU/GPU Performance button."
-          }
-        ]
-      },
-      "GUITARFORGE": {
-        "commitsAhead": 9,
-        "commits": [
-          {
-            "hash": "d599f5c",
-            "dateIso": "2026-12-05T07:27:53-07:00",
-            "subject": "Diagnostic wave: authentic 1:1 guitar/acoustic/headstock silhouettes, zero-lag DOM/React/Keep-Awake, live sliders & dead orphan removal (v820)"
-          },
-          {
-            "hash": "127eed0",
-            "dateIso": "2026-12-05T05:40:04-07:00",
-            "subject": "Fix neck CNC safeZ/Y=0/tabs, add Setup Masterclass, LLNUT1_ Rx, Master ZIP CNC G-code & PDF/Omnibox parity (v819)"
-          },
-          {
-            "hash": "0e6401f",
-            "dateIso": "2026-12-05T04:37:03-07:00",
-            "subject": "Add CNC Neck, Headstock, Fretboard, 5-Pc/Skunk & Fitment Program + 9-Chapter Masterclass"
-          },
-          {
-            "hash": "276be42",
-            "dateIso": "2026-12-05T04:22:03-07:00",
-            "subject": "Add CNC Body Creation Masterclass (8 chapters), 13-wood library & blank/cap/veneer/flip-pin CAM planner"
-          },
-          {
-            "hash": "b47519d",
-            "dateIso": "2026-12-05T04:00:35-07:00",
-            "subject": "Add S6570SK/PRS Tekton 3D sculpted archtop CAD, auto-smooth perimeter, binding rabbet & masterclass"
-          },
-          {
-            "hash": "5b29cc0",
-            "dateIso": "2026-12-05T00:24:00-07:00",
-            "subject": "Add prominent tablet guitar controls, 3-way speaker/headphones/both routing, and 3-layer Keep-Awake recovery"
-          },
-          {
-            "hash": "20dfdb9",
-            "dateIso": "2026-12-05T00:01:11-07:00",
-            "subject": "feat(strobe+sidecar): highlight outer approach wheel w/ accelerating pulses & auto-sync cross-origin sidecar guitar input"
-          },
-          {
-            "hash": "5c165e3",
-            "dateIso": "2026-12-04T23:40:35-07:00",
-            "subject": "feat(quartet): 5-app hub & updates log + lock 1-decimal tabular guitar input readouts"
-          },
-          {
-            "hash": "436b4fd",
-            "dateIso": "2026-12-04T21:44:24-07:00",
-            "subject": "chore(quartet): sync ll-hw-accel.js live latency tip banner for SHA-256 parity"
-          }
-        ],
-        "publishedSwBuild": 812,
-        "targetSwBuild": 820,
-        "updatedAt": "2026-12-05T07:27:53-07:00",
-        "items": [
-          {
-            "tag": "REAL BODIES + ZERO LAG",
-            "title": "Authentic 1:1 Body/Headstock Silhouettes, Zero-Lag DOM/React & Live Sliders",
-            "detail": "Replaces cropped/webbed/polygonal silhouettes across WideBody CAD, Sculpted Archtop, Finish Studio, Custom Shop, Spatial Bench, Cockpit6A, CarveTop, Acoustic Bracing/Mold, Headstock CAD, & NeckMaster CAD with true PDF-anchored contours; removes idle pollers, Omnibox capture rebuilds, React pan/hover lag, Keep-Awake overhead, & dead orphans (v820)."
-          },
-          {
-            "tag": "CNC PART 3 + PDF",
-            "title": "Safe-Z/Y=0 Multi-Scale Neck CAM, 8-Ch Setup Masterclass, LLNUT1_ & Master .ZIP",
-            "detail": "Fixes OP 2C CCW contour offset, 4 holding tabs, 8-str tuner bounds & safeZ >= 32mm/Y=0 datum in LL_CncWoodCam; upgrades buildCompleteNeckCncProgramGcode with fanned frets & full 2D drop-cutter raster; adds the 8-chapter Setup Masterclass (/setupmasterclass), Custom Shop Master .ZIP Body+Neck .GCODE, LLNUT1_ Nut Rx intake in LL_BenchGaugeFoundry, and Portrait .PDF + Phone Tools/Omnibox fixes."
-          },
-          {
-            "tag": "NECK CNC + GUIDE",
-            "title": "Neck/Headstock/Fretboard Multi-Op CAM, 5-Pc/Skunk, Fitment & 9-Ch Guide",
-            "detail": "Upgrades LL_CncWoodCam (#ll-neck-cam-modal) & CAD/CNC workspace with 12 neck/fretboard tonewoods, 8 size presets, 1-Pc Skunk-Stripe vs 5-Pc Stringer + Carbon lamination, scarf/volute joints, AANJ/4-Bolt/M5-Insert/Set-Neck fitment & screw poke safety, buildCompleteNeckCncProgramGcode, and a 9-chapter Neck Masterclass (/neckmasterclass, /neckcnc)."
-          },
-          {
-            "tag": "CNC MASTERCLASS",
-            "title": "Body Tonewoods, Laminating, Caps, Veneers, Flip-Pins & 8-Ch CNC Guide",
-            "detail": "Upgrades LL_CncWoodCam (#ll-wood-cnc-modal) with a 13-wood BODY_TONEWOOD_LIBRARY, interactive 1–5pc Laminate / Carved Cap / Bent Drop-Top / 0.6mm Vacuum-Bag Veneer stackup planner, billet surfacing & symmetric X=0 flip-pin .GCODE (buildBodyBlankPrepGcode), and printable 8-chapter CNC Body Creation Masterclass (/cncmasterclass, /bodyblank)."
-          },
-          {
-            "tag": "SCULPTED CAD",
-            "title": "S6570SK / PRS Tekton 3D Sculpting, Auto-Smooth Edge & Binding Groove + Masterclass",
-            "detail": "Adds SCULPTED_ARCH_PRESETS (IBANEZ_S6570SK_SABER, PRS_TEKTON_SLIM), autoSmoothBodyPerimeter, adjustable Perimeter Binding Groove (Width/Depth/Mode) with 2-manifold .STL, Pass-3 CNC rabbet .GCODE & BINDING_RABBET_INNER .DXF, 1:1 cross-section printouts, Silky Oak/Sunset Burst in Finish Studio, and a 6-chapter Binding & Finishing Masterclass."
-          },
-          {
-            "tag": "TABLET + OUTPUT",
-            "title": "Prominent Guitar Setup / Keep Awake & 3-Way Output Router",
-            "detail": "Adds NativeDiagBridge.setKeepScreenOn + 3-layer WebUI Keep Awake, keeps 'Guitar Setup' & 'Keep Awake' visible in the Top Bezel on all screen sizes, and adds Built-in Speakers / Headphones / Both routing + JOYO MOMIX hardware guide in LL_GuitarInput."
-          },
-          {
-            "tag": "STROBE + SIDECAR",
-            "title": "Pulsing Strobe Outer Target Track & Auto Sidecar Input Sync",
-            "detail": "Upgrades drawLlWheel with a high-contrast outer ±50¢ track, 12 o'clock green target gate glow, and twin accelerating circular pulses around the frequency indicator, while matching cross-origin USB device labels and pushing LL_GuitarInput preferences to opened Sidecars."
-          },
-          {
-            "tag": "QUARTET 4.0 HUB",
-            "title": "5-Across App Hub Layout & Inline Beta-Style Updates Browser",
-            "detail": "Refines quartet-hub.html (#qh-updates-hub) and LL_CompanionSuite (UPDATES_HUB tab + buildInlineUpdatesHubHtml) so all 5 app cards fit inside the window and show both staged Future Updates and Published Update Logs."
-          },
-          {
-            "tag": "ZERO-JITTER UI",
-            "title": "Fixed 1-Decimal dBFS/Hz Readouts & Locked Meter Boxes",
-            "detail": "Adds LL_GuitarInput.formatDbfsFixed (-96.0 dBFS floor, 1 decimal), locks #ll-gi-db-ch1/#ll-gi-db-ch2/#ll-gi-auto-lock/#ll-gi-health-msg, Bezel Pitch Jewel (98px tabular-nums), Strobe Tuner (0.1 Hz), and Wiring Doctor peak capture readouts."
-          }
-        ]
-      },
-      "PRECISION_STROBE": {
-        "commitsAhead": 6,
-        "commits": [
-          {
-            "hash": "394f57a",
-            "dateIso": "2026-12-05T07:27:54-07:00",
-            "subject": "Diagnostic wave: live sweetener/peg/Plek sliders, 3-way output routing, idle poller gating & Quartet parity (v92)"
-          },
-          {
-            "hash": "ef5cab1",
-            "dateIso": "2026-12-05T05:40:05-07:00",
-            "subject": "Scope Setup Cert PDF print class, add LLNUT1_ GuitarForge Nut Rx handoff & sync Suite modules (v91)"
-          },
-          {
-            "hash": "1f43fc3",
-            "dateIso": "2026-12-05T00:24:01-07:00",
-            "subject": "Add prominent tablet guitar controls, 3-way speaker/headphones/both routing, and 3-layer Keep-Awake recovery"
-          },
-          {
-            "hash": "ae51d13",
-            "dateIso": "2026-12-05T00:01:11-07:00",
-            "subject": "feat(strobe+sidecar): highlight outer approach wheel w/ accelerating pulses & auto-sync cross-origin sidecar guitar input"
-          },
-          {
-            "hash": "cfa5dfa",
-            "dateIso": "2026-12-04T23:40:36-07:00",
-            "subject": "feat(quartet): sync 5-app updates hub & lock 1-decimal tabular guitar input readouts"
-          },
-          {
-            "hash": "8cadc3e",
-            "dateIso": "2026-12-04T21:44:24-07:00",
-            "subject": "chore(quartet): sync quartet-hw-accel.js live latency tip banner for SHA-256 parity"
-          }
-        ],
-        "publishedSwBuild": 87,
-        "targetSwBuild": 92,
-        "updatedAt": "2026-12-05T07:27:54-07:00",
-        "items": [
-          {
-            "tag": "SLIDERS + OUTPUT ROUTE",
-            "title": "Smooth Sweetener/Peg/Plek Sliders, 3-Way Output Routing & Zero Idle Pollers",
-            "detail": "Fixes in-place oninput dragging on Sweetener offsets, Peg-Turn error & Plek relief/fallaway sliders, wires 3-way Speakers/Headphones/Both output routing, stops idle mount pollers via MutationObserver, and syncs Keep-Awake fixes (v92)."
-          },
-          {
-            "tag": "NUT RX + PDF",
-            "title": "LLNUT1_ Strobe-to-GuitarForge Nut Handoff & Scoped Certificate Print",
-            "detail": "Adds encodeNutRxToken/decodeNutRxToken and #ps-btn-beam-nut-rx in phase7a-bench-physics.js to broadcast measured nut-slot depths to GuitarForge (#ll_nut=), and scopes #ps-cert-print-css under body.ll-printing-ps-cert for clean 1:1 Setup Certificate PDF export."
-          },
-          {
-            "tag": "TABLET KEEP-AWAKE",
-            "title": "Synced 3-Layer Keep-Awake, Bezel Guitar Setup & 3-Way Output Router",
-            "detail": "Adds Android FLAG_KEEP_SCREEN_ON bridge + W3C/WebUI Keep-Awake controller, prominent bezel Guitar Setup & Keep Awake buttons, and 3-way Speakers / Headphones / Both Connect Guitar routing."
-          },
-          {
-            "tag": "STROBE TARGET",
-            "title": "Highlighted Outer Approach Wheel, Green Gate & Accelerating Pulses",
-            "detail": "Upgrades the outer ±50¢ approach arc and 12 o'clock emerald target line with a glowing progress arc and twin circular sonar pulses around the frequency jewel whose pulse rate speeds up smoothly toward 0.0¢."
-          },
-          {
-            "tag": "AUTO SIDECAR",
-            "title": "Automatic Cross-Port Host Input Sync & Auto-Arming in Sidecar",
-            "detail": "Automatically inherits host guitar input preferences across ports via label matching + postMessage handshake, accepts host DRY_PCM seamlessly, and auto-arms on first ready state without re-configuring input."
-          },
-          {
-            "tag": "ZERO-JITTER UI",
-            "title": "1-Decimal Hz Readout & Locked Strobe Clock/Deviation Cards",
-            "detail": "Locks #ps-live-hz, #ps-live-target, #ps-live-cents, #ps-attack-pill, and #ps-live-iq with 1-decimal Hz formatting, tabular-nums, and overflow containment alongside locked Connect Guitar & Pitch Jewel readouts."
-          },
-          {
-            "tag": "QUARTET 4.0 HUB",
-            "title": "Synced 5-App Suite Modal & Inline Future/Published Updates Log",
-            "detail": "Receives synced Quartet 4.0 CompanionSuite updates browser, 5-column Suite modal containment, and shared Top Bezel & Connect Guitar stability updates."
-          }
-        ]
-      },
-      "EARFORGE": {
-        "commitsAhead": 6,
-        "commits": [
-          {
-            "hash": "2311df6",
-            "dateIso": "2026-12-05T07:27:54-07:00",
-            "subject": "Diagnostic wave: real WaveNet/LSTM .NAM inference + 2048-tap FFT Cab IR in NAM_BLIND_ABX, 3-way output routing & Quartet parity (v236)"
-          },
-          {
-            "hash": "c4dd166",
-            "dateIso": "2026-12-05T05:40:05-07:00",
-            "subject": "Add RMS-matched Tone3000/.NAM Blind A/B/X Shootout & sync Suite modules (v235)"
-          },
-          {
-            "hash": "6a3c287",
-            "dateIso": "2026-12-05T00:24:01-07:00",
-            "subject": "Add prominent tablet guitar controls, 3-way speaker/headphones/both routing, and 3-layer Keep-Awake recovery"
-          },
-          {
-            "hash": "8802f0e",
-            "dateIso": "2026-12-05T00:01:11-07:00",
-            "subject": "feat(strobe+sidecar): highlight outer approach wheel w/ accelerating pulses & auto-sync cross-origin sidecar guitar input"
-          },
-          {
-            "hash": "86f76eb",
-            "dateIso": "2026-12-04T23:40:36-07:00",
-            "subject": "feat(quartet): sync 5-app updates hub & lock 1-decimal tabular guitar input readouts"
-          },
-          {
-            "hash": "a1e76ae",
-            "dateIso": "2026-12-04T21:44:24-07:00",
-            "subject": "chore(quartet): sync quartet-hw-accel.js live latency tip banner for SHA-256 parity"
-          }
-        ],
-        "publishedSwBuild": 231,
-        "targetSwBuild": 236,
-        "updatedAt": "2026-12-05T07:27:54-07:00",
-        "items": [
-          {
-            "tag": "WAVENET .NAM + I/O",
-            "title": "Real WaveNet (A1/A2) & LSTM .NAM Inference + 2048-Tap FFT IR & Output Route",
-            "detail": "Upgrades NAM_BLIND_ABX to execute true WaveNet/LSTM .NAM weights + 2048-tap overlap-add FFT Cab IR convolution (removing Math.tanh fallback on .nam captures while keeping +-0.15 dB RMS matching) and wires 3-way Speakers/Headphones/Both output routing + Keep-Awake fixes (v236)."
-          },
-          {
-            "tag": "LIVE .NAM A/B/X",
-            "title": "Tone3000 / .NAM & Cab IR Blind A/B/X Shootout (+-0.15 dB RMS Matched)",
-            "detail": "Adds NAM_BLIND_ABX in ef-tone-soundcheck-lab.js reading IndexedDB Tone3000 vaults + local .nam/.wav drops alongside 6 built-in rig models, loudness-matching A/B/X within +-0.15 dB RMS with 48 kHz IR resampling, anti-spoiler guard, and winning-rig ToneForge beam."
-          },
-          {
-            "tag": "TABLET KEEP-AWAKE",
-            "title": "Synced 3-Layer Keep-Awake, Bezel Guitar Setup & 3-Way Output Router",
-            "detail": "Adds Android FLAG_KEEP_SCREEN_ON bridge, prominent bezel Guitar Setup & Keep Awake toggles, and synced 3-way Speakers / Headphones / Both Connect Guitar routing."
-          },
-          {
-            "tag": "AUTO SIDECAR & ZERO-JITTER",
-            "title": "Synced 5-App Updates Hub, Auto Sidecar Input & Pitch Jewel Lock",
-            "detail": "Syncs shared CompanionSuite, LL_GuitarInput cross-origin label matching & Sidecar sync, locked Top Bezel Pitch Jewel, and Quartet OS Sidecar event notifications."
-          }
-        ]
-      }
-    }
+    "latestHighlights": [],
+    "totalItems": 0,
+    "apps": {}
   }
 }
