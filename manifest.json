@@ -1697,7 +1697,7 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-05T04:35:16Z",
+    "updatedAt": "2026-12-05T04:44:28Z",
     "releaseWindow": "Queued for Next Build Wave",
     "highlightsTitle": "🆕 LATEST STAGED WAVE — TRUE <10ms OS-LEVEL AMP ENGINE, POP-FREE DELAY & CPU/GPU CONTROL",
     "summary": "True <10ms OS-level C++17 wet amp monitoring across ToneForge & FretForge (Android AAudio NDK + Windows WASAPI Exclusive / IAudioClient3 w/ automatic Web AudioWorklet fallback), click-free smoothed stereo delay, tighter >60% CPU watchdog, and physical CPU/GPU performance buttons.",
@@ -1718,11 +1718,16 @@
         "detail": "Direct one-tap #tf-hw-perf-btn / #gt-hw-perf-btn hardware tier controls (1x Eco, 2x Balanced, 4x Ultra GPU) plus #tf-native-engine-tog / #gt-native-engine-tog OS-Native vs Web Worklet toggles."
       }
     ],
-    "totalItems": 4,
+    "totalItems": 7,
     "apps": {
       "TONEFORGE": {
-        "commitsAhead": 2,
+        "commitsAhead": 3,
         "commits": [
+          {
+            "hash": "a39a45e",
+            "dateIso": "2026-12-04T21:44:24-07:00",
+            "subject": "fix(audio): fix Android CMake include/16KB flags and await native teardown in playBufferStereo"
+          },
           {
             "hash": "b529b94",
             "dateIso": "2026-12-04T21:35:16-07:00",
@@ -1736,7 +1741,7 @@
         ],
         "publishedSwBuild": 510,
         "targetSwBuild": 511,
-        "updatedAt": "2026-12-04T21:35:16-07:00",
+        "updatedAt": "2026-12-04T21:44:24-07:00",
         "items": [
           {
             "tag": "OS NATIVE <10ms",
@@ -1751,8 +1756,13 @@
         ]
       },
       "FRETFORGE": {
-        "commitsAhead": 2,
+        "commitsAhead": 3,
         "commits": [
+          {
+            "hash": "423803b",
+            "dateIso": "2026-12-04T21:44:24-07:00",
+            "subject": "fix(android): fix CMake native-audio include path and add 16KB page-size linker flag"
+          },
           {
             "hash": "5656a63",
             "dateIso": "2026-12-04T21:35:16-07:00",
@@ -1766,7 +1776,7 @@
         ],
         "publishedSwBuild": 120,
         "targetSwBuild": 121,
-        "updatedAt": "2026-12-04T21:35:16-07:00",
+        "updatedAt": "2026-12-04T21:44:24-07:00",
         "items": [
           {
             "tag": "OS NATIVE <10ms",
@@ -1777,6 +1787,66 @@
             "tag": "CLICK-FREE DSP",
             "title": "Cached Biquad Tone Stack, Pop-Free Delay & CPU/GPU Button",
             "detail": "Caches 3-band EQ coefficients out of the per-sample loop, smooths delay/reverb/IR transitions to prevent static clicks, and adds the physical #gt-hw-perf-btn CPU/GPU Performance button."
+          }
+        ]
+      },
+      "GUITARFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "436b4fd",
+            "dateIso": "2026-12-04T21:44:24-07:00",
+            "subject": "chore(quartet): sync ll-hw-accel.js live latency tip banner for SHA-256 parity"
+          }
+        ],
+        "publishedSwBuild": 812,
+        "targetSwBuild": 812,
+        "updatedAt": "2026-12-04T21:44:24-07:00",
+        "items": [
+          {
+            "tag": "STAGED COMMIT",
+            "title": "sync ll-hw-accel.js live latency tip banner for SHA-256 parity",
+            "detail": "Committed locally (436b4fd) and queued for the next APK build."
+          }
+        ]
+      },
+      "PRECISION_STROBE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "8cadc3e",
+            "dateIso": "2026-12-04T21:44:24-07:00",
+            "subject": "chore(quartet): sync quartet-hw-accel.js live latency tip banner for SHA-256 parity"
+          }
+        ],
+        "publishedSwBuild": 87,
+        "targetSwBuild": 87,
+        "updatedAt": "2026-12-04T21:44:24-07:00",
+        "items": [
+          {
+            "tag": "STAGED COMMIT",
+            "title": "sync quartet-hw-accel.js live latency tip banner for SHA-256 parity",
+            "detail": "Committed locally (8cadc3e) and queued for the next APK build."
+          }
+        ]
+      },
+      "EARFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "a1e76ae",
+            "dateIso": "2026-12-04T21:44:24-07:00",
+            "subject": "chore(quartet): sync quartet-hw-accel.js live latency tip banner for SHA-256 parity"
+          }
+        ],
+        "publishedSwBuild": 231,
+        "targetSwBuild": 231,
+        "updatedAt": "2026-12-04T21:44:24-07:00",
+        "items": [
+          {
+            "tag": "STAGED COMMIT",
+            "title": "sync quartet-hw-accel.js live latency tip banner for SHA-256 parity",
+            "detail": "Committed locally (a1e76ae) and queued for the next APK build."
           }
         ]
       }
