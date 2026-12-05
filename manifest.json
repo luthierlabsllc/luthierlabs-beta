@@ -1697,11 +1697,21 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-05T06:40:44Z",
+    "updatedAt": "2026-12-05T07:01:37Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "🆕 LATEST STAGED WAVE — QUARTET 5-APP HUB, ANTI-JITTER READOUTS & TRUE <10ms OS AMP ENGINE",
-    "summary": "Fits all 5 Quartet 4.0 app cards cleanly across the hub window with an embedded Future & Current Published Updates log, locks live guitar input readouts across all 5 apps to fixed 1-decimal tabular-nums containers to prevent rapid window/box shifting, and includes True <10ms OS-level Android AAudio + Windows WASAPI Exclusive monitoring.",
+    "highlightsTitle": "🆕 LATEST STAGED WAVE — PULSING STROBE TARGET WHEEL, AUTO SIDECAR INPUT & TRUE <10ms OS AMP ENGINE",
+    "summary": "Highlights the Strobe Tuner outer approach wheel and 12 o'clock green target gate with glowing, proximity-accelerated circular sonar pulses around the frequency indicator, auto-syncs cross-origin Sidecar guitar input preferences & host PCM streams, keeps 5-app Quartet 4.0 cards + Beta-style Future/Current updates in view with fixed 1-decimal tabular readouts, and adds True <10ms OS-level Android AAudio + Windows WASAPI Exclusive monitoring.",
     "latestHighlights": [
+      {
+        "tag": "STROBE TARGET",
+        "title": "Glowing Outer Approach Wheel + Proximity-Accelerated Circular Pulses",
+        "detail": "Illuminates the outer ±50¢ approach track and 12 o'clock emerald target gate on both Precision Strobe and GuitarForge Strobe dial views, adding a luminous indicator jewel surrounded by twin circular sonar pulses that speed up smoothly as pitch locks in."
+      },
+      {
+        "tag": "AUTO SIDECAR",
+        "title": "Automatic Cross-Port Sidecar Guitar Input & Dry-DI Sync",
+        "detail": "Adds bidirectional cross-origin input preference sync (LL_SIDECAR_REQUEST_INPUT_SYNC <-> LL_GUITAR_INPUT_PREFS_SYNC) + device-label matching (matchDeviceByLabel), trimmed ToneForge DRY_PCM relay, lazy host-stage Sidecar PCM forwarding, and auto-arming in embedded Sidecar mode."
+      },
       {
         "tag": "QUARTET 4.0 HUB",
         "title": "5-Column App Fit + Embedded Future & Current Updates Hub",
@@ -1723,11 +1733,16 @@
         "detail": "Eliminates audio thread static pops and delay zipper noise via cached biquad coefficients, 65k ring delay smoothing, IR fade-in, tighter >60% CPU guard, and direct CPU/GPU performance switchers (#tf-hw-perf-btn / #gt-hw-perf-btn)."
       }
     ],
-    "totalItems": 13,
+    "totalItems": 18,
     "apps": {
       "TONEFORGE": {
-        "commitsAhead": 5,
+        "commitsAhead": 6,
         "commits": [
+          {
+            "hash": "1b27712",
+            "dateIso": "2026-12-05T00:01:11-07:00",
+            "subject": "feat(strobe+sidecar): highlight outer approach wheel w/ accelerating pulses & auto-sync cross-origin sidecar guitar input"
+          },
           {
             "hash": "e5ac0c8",
             "dateIso": "2026-12-04T23:40:35-07:00",
@@ -1755,9 +1770,14 @@
           }
         ],
         "publishedSwBuild": 510,
-        "targetSwBuild": 512,
-        "updatedAt": "2026-12-04T23:40:35-07:00",
+        "targetSwBuild": 513,
+        "updatedAt": "2026-12-05T00:01:11-07:00",
         "items": [
+          {
+            "tag": "AUTO SIDECAR",
+            "title": "Trimmed DRY_PCM Relay, Native Exclusive State & Cross-Port Sync",
+            "detail": "Streams post-trim guitar DI to the Sidecar tuner, notifies when OS Exclusive Audio locks the USB interface, and resolves local deviceIds across ports so Sidecar matches ToneForge input automatically."
+          },
           {
             "tag": "ZERO-JITTER UI",
             "title": "Locked dBFS Meter Pill, 1-Decimal Telemetry & Latency Render Gate",
@@ -1781,8 +1801,13 @@
         ]
       },
       "FRETFORGE": {
-        "commitsAhead": 5,
+        "commitsAhead": 6,
         "commits": [
+          {
+            "hash": "a7a6358",
+            "dateIso": "2026-12-05T00:01:11-07:00",
+            "subject": "feat(strobe+sidecar): highlight outer approach wheel w/ accelerating pulses & auto-sync cross-origin sidecar guitar input"
+          },
           {
             "hash": "3b339a9",
             "dateIso": "2026-12-04T23:40:35-07:00",
@@ -1810,9 +1835,14 @@
           }
         ],
         "publishedSwBuild": 120,
-        "targetSwBuild": 122,
-        "updatedAt": "2026-12-04T23:40:35-07:00",
+        "targetSwBuild": 123,
+        "updatedAt": "2026-12-05T00:01:11-07:00",
         "items": [
+          {
+            "tag": "AUTO SIDECAR",
+            "title": "Cross-Port Sidecar Guitar Input & Lazy Stage DI Relay Sync",
+            "detail": "Syncs shared Connect Guitar device-label matching and lazy host PCM relay so opening Precision Strobe in the Sidecar inherits FretForge input routing automatically."
+          },
           {
             "tag": "ZERO-JITTER UI",
             "title": "Locked Live Pitch Badges & 1-Decimal Quick Tuner Readouts",
@@ -1836,8 +1866,13 @@
         ]
       },
       "GUITARFORGE": {
-        "commitsAhead": 2,
+        "commitsAhead": 3,
         "commits": [
+          {
+            "hash": "20dfdb9",
+            "dateIso": "2026-12-05T00:01:11-07:00",
+            "subject": "feat(strobe+sidecar): highlight outer approach wheel w/ accelerating pulses & auto-sync cross-origin sidecar guitar input"
+          },
           {
             "hash": "5c165e3",
             "dateIso": "2026-12-04T23:40:35-07:00",
@@ -1850,9 +1885,14 @@
           }
         ],
         "publishedSwBuild": 812,
-        "targetSwBuild": 813,
-        "updatedAt": "2026-12-04T23:40:35-07:00",
+        "targetSwBuild": 814,
+        "updatedAt": "2026-12-05T00:01:11-07:00",
         "items": [
+          {
+            "tag": "STROBE + SIDECAR",
+            "title": "Pulsing Strobe Outer Target Track & Auto Sidecar Input Sync",
+            "detail": "Upgrades drawLlWheel with a high-contrast outer ±50¢ track, 12 o'clock green target gate glow, and twin accelerating circular pulses around the frequency indicator, while matching cross-origin USB device labels and pushing LL_GuitarInput preferences to opened Sidecars."
+          },
           {
             "tag": "QUARTET 4.0 HUB",
             "title": "5-Across App Hub Layout & Inline Beta-Style Updates Browser",
@@ -1866,8 +1906,13 @@
         ]
       },
       "PRECISION_STROBE": {
-        "commitsAhead": 2,
+        "commitsAhead": 3,
         "commits": [
+          {
+            "hash": "ae51d13",
+            "dateIso": "2026-12-05T00:01:11-07:00",
+            "subject": "feat(strobe+sidecar): highlight outer approach wheel w/ accelerating pulses & auto-sync cross-origin sidecar guitar input"
+          },
           {
             "hash": "cfa5dfa",
             "dateIso": "2026-12-04T23:40:36-07:00",
@@ -1880,9 +1925,19 @@
           }
         ],
         "publishedSwBuild": 87,
-        "targetSwBuild": 88,
-        "updatedAt": "2026-12-04T23:40:36-07:00",
+        "targetSwBuild": 89,
+        "updatedAt": "2026-12-05T00:01:11-07:00",
         "items": [
+          {
+            "tag": "STROBE TARGET",
+            "title": "Highlighted Outer Approach Wheel, Green Gate & Accelerating Pulses",
+            "detail": "Upgrades the outer ±50¢ approach arc and 12 o'clock emerald target line with a glowing progress arc and twin circular sonar pulses around the frequency jewel whose pulse rate speeds up smoothly toward 0.0¢."
+          },
+          {
+            "tag": "AUTO SIDECAR",
+            "title": "Automatic Cross-Port Host Input Sync & Auto-Arming in Sidecar",
+            "detail": "Automatically inherits host guitar input preferences across ports via label matching + postMessage handshake, accepts host DRY_PCM seamlessly, and auto-arms on first ready state without re-configuring input."
+          },
           {
             "tag": "ZERO-JITTER UI",
             "title": "1-Decimal Hz Readout & Locked Strobe Clock/Deviation Cards",
@@ -1896,8 +1951,13 @@
         ]
       },
       "EARFORGE": {
-        "commitsAhead": 2,
+        "commitsAhead": 3,
         "commits": [
+          {
+            "hash": "8802f0e",
+            "dateIso": "2026-12-05T00:01:11-07:00",
+            "subject": "feat(strobe+sidecar): highlight outer approach wheel w/ accelerating pulses & auto-sync cross-origin sidecar guitar input"
+          },
           {
             "hash": "86f76eb",
             "dateIso": "2026-12-04T23:40:36-07:00",
@@ -1910,13 +1970,13 @@
           }
         ],
         "publishedSwBuild": 231,
-        "targetSwBuild": 232,
-        "updatedAt": "2026-12-04T23:40:36-07:00",
+        "targetSwBuild": 233,
+        "updatedAt": "2026-12-05T00:01:11-07:00",
         "items": [
           {
-            "tag": "ZERO-JITTER & QUARTET 4.0",
-            "title": "Synced 5-App Suite Updates Hub, Connect Guitar & Pitch Jewel Lock",
-            "detail": "Syncs shared CompanionSuite (5-column cards + Future/Published Updates tab), LL_GuitarInput fixed 1-decimal dBFS meters, locked Top Bezel Pitch Jewel, and Quartet OS Garage width containment."
+            "tag": "AUTO SIDECAR & ZERO-JITTER",
+            "title": "Synced 5-App Updates Hub, Auto Sidecar Input & Pitch Jewel Lock",
+            "detail": "Syncs shared CompanionSuite, LL_GuitarInput cross-origin label matching & Sidecar sync, locked Top Bezel Pitch Jewel, and Quartet OS Sidecar event notifications."
           }
         ]
       }
