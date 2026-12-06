@@ -493,10 +493,29 @@ async function main() {
     const phaseBTasks = [harvestTargetApk(gfTarget)];
     if (!opts.skipDesktop && gfTarget.desktopWorkflow) {
       phaseBTasks.push((async () => {
-        const deskRuns = await findTriggeredRunsWithRetry(gfTarget.ghRepo, gfTarget.desktopWorkflow, gfTarget.headSha, 3);
+        let deskRuns = await findTriggeredRunsWithRetry(gfTarget.ghRepo, gfTarget.desktopWorkflow, gfTarget.headSha, 2);
+        let deskSha = gfTarget.headSha;
+        if (!deskRuns.length) {
+          const recentRaw = runCmd('gh', [
+            'run', 'list',
+            '--repo', gfTarget.ghRepo,
+            '--workflow', gfTarget.desktopWorkflow,
+            '--branch', 'main',
+            '--limit', '1',
+            '--json', 'databaseId,status,conclusion,headSha,createdAt'
+          ], BETA_ROOT, true);
+          const recentList = recentRaw ? JSON.parse(recentRaw) : [];
+          if (recentList.length > 0 && recentList[0].createdAt) {
+            const ageMs = Date.now() - Date.parse(recentList[0].createdAt);
+            if (Number.isFinite(ageMs) && ageMs <= 60 * 60 * 1000 && recentList[0].headSha) {
+              deskRuns = recentList;
+              deskSha = recentList[0].headSha;
+            }
+          }
+        }
         if (!deskRuns.length) return;
-        console.log(`  [DESKTOP_WIN] Watching ${gfTarget.desktopWorkflow} (${gfTarget.desktopExeName})...`);
-        const deskRun = await waitForWorkflowSuccess(gfTarget.ghRepo, gfTarget.desktopWorkflow, gfTarget.headSha, opts);
+        console.log(`  [DESKTOP_WIN] Watching ${gfTarget.desktopWorkflow} (${gfTarget.desktopExeName}) @ ${deskSha.slice(0, 7)}...`);
+        const deskRun = await waitForWorkflowSuccess(gfTarget.ghRepo, gfTarget.desktopWorkflow, deskSha, opts);
         const deskDlDir = path.join(tmpRoot, 'dl-desktop-win');
         fs.mkdirSync(deskDlDir, { recursive: true });
         runCmd('gh', ['run', 'download', String(deskRun.databaseId), '--repo', gfTarget.ghRepo, '-n', gfTarget.desktopArtifact, '-D', deskDlDir], BETA_ROOT);
@@ -525,6 +544,15 @@ async function main() {
   console.log('\n=== Final Sync: manifest.json, Upcoming Graduation & Pushing LuthierLabs-Beta ===');
   const syncOut = runCmd('node', ['scripts/sync-manifest.js', '--apk-dir', stagingDir, '--notes', notesPath], BETA_ROOT);
   console.log(syncOut);
+  const syncedManifest = JSON.parse(fs.readFileSync(MANIFEST_PATH, 'utf8'));
+  const refreshedTargets = SUITE_WAVE_ORDER
+    .filter((s) => !opts.only || opts.only.has(s.appId))
+    .map((s) => inspectRepoGitState(s, syncedManifest));
+  for (const rt of refreshedTargets) {
+    if (rt.commitsAhead === 0 && rt.pubSwBuild != null && rt.localSwBuild != null && rt.pubSwBuild >= rt.localSwBuild) {
+      publishedIds.add(rt.appId);
+    }
+  }
   graduatePublishedUpcomingDetails(publishedIds);
   const upOut = runCmd('node', ['scripts/sync-upcoming.js'], BETA_ROOT);
   console.log(upOut);
