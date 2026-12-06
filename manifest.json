@@ -1,6 +1,6 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-05T21:07:54Z",
+  "updatedAt": "2026-12-06T12:21:21Z",
   "hubUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/",
   "apps": {
     "GUITARFORGE": {
@@ -521,8 +521,8 @@
       "version": "1.1.0",
       "apkUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/#toneforge",
-      "sha256": "958da46d9be9",
-      "sizeMb": "12.58",
+      "sha256": "b8ad438ba2c9",
+      "sizeMb": "12.71",
       "releaseHistory": [
         {
           "seq": 1,
@@ -775,25 +775,39 @@
             "Tone3000 & Lava Studio Publisher ('LLabs -' / NAM A2 Trainer)",
             "3-Way Speakers / Headphones / Both, Dual AAudio & Wake Recovery"
           ]
+        },
+        {
+          "seq": 22,
+          "androidVersionCode": 2066,
+          "swBuild": 523,
+          "sha256": "b8ad438ba2c9",
+          "sizeMb": "12.71",
+          "updatedAt": "2026-12-06T12:21:21Z",
+          "notes": [
+            "Native .CLAP/.VST3/.AU v2.1 Studio Brass GUI, WSOLA Warp Markers & Track Freeze",
+            "In-App .NAM Capture Station & DAW-Loadable .CLAP / .VST3 / .AU v2.0",
+            "Non-Linear Multi-Clip Timeline, Auto-Punch & MIDI Piano Roll",
+            "1-Button Song-Sketcher (LLSKETCH1_) & Practice Pack Export"
+          ]
         }
       ],
-      "releaseSeq": 21,
-      "androidVersionCode": 2064,
-      "swBuild": 517,
-      "updatedAt": "2026-12-05T21:07:54Z",
+      "releaseSeq": 22,
+      "androidVersionCode": 2066,
+      "swBuild": 523,
+      "updatedAt": "2026-12-06T12:21:21Z",
       "whatsNew": [
-        "60fps Parallel Blend, Caret/PointerCancel/Leak Fixes & Tone3000 Live Preview",
-        "<10ms C++17 WaveNet/LSTM .NAM Inference, 68% Watchdog & 44px I/O Pills",
-        "Tone3000 & Lava Studio Publisher ('LLabs -' / NAM A2 Trainer)",
-        "3-Way Speakers / Headphones / Both, Dual AAudio & Wake Recovery"
+        "Native .CLAP/.VST3/.AU v2.1 Studio Brass GUI, WSOLA Warp Markers & Track Freeze",
+        "In-App .NAM Capture Station & DAW-Loadable .CLAP / .VST3 / .AU v2.0",
+        "Non-Linear Multi-Clip Timeline, Auto-Punch & MIDI Piano Roll",
+        "1-Button Song-Sketcher (LLSKETCH1_) & Practice Pack Export"
       ]
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/#fretforge",
-      "sha256": "3f2b5ac2d7ca",
-      "sizeMb": "12.26",
+      "sha256": "b1e6b9e28ec2",
+      "sizeMb": "12.36",
       "releaseHistory": [
         {
           "seq": 1,
@@ -1069,25 +1083,39 @@
             "Simple Play Amp Tone3000 & Lava Studio Publisher ('LLabs -')",
             "Simple Amp I/O Bar, Dual AAudio Speaker Route & Wake Recovery"
           ]
+        },
+        {
+          "seq": 24,
+          "androidVersionCode": 2090,
+          "swBuild": 133,
+          "sha256": "b1e6b9e28ec2",
+          "sizeMb": "12.36",
+          "updatedAt": "2026-12-06T12:21:21Z",
+          "notes": [
+            "Live StudioMesh Stage Controls, Native DSP Dry-Tap Sync & Store Billing LLPRO",
+            "3D Expressive Articulation Highway & Trading-4s AI Soloist",
+            "LLSKETCH1_ JamRoom & 3D Highway Practice Ingest",
+            "Ad-Free Launch Lock, PrivacyInfo.xcprivacy & Fastlane 1.1.0"
+          ]
         }
       ],
-      "releaseSeq": 23,
-      "androidVersionCode": 2089,
-      "swBuild": 127,
-      "updatedAt": "2026-12-05T21:07:54Z",
+      "releaseSeq": 24,
+      "androidVersionCode": 2090,
+      "swBuild": 133,
+      "updatedAt": "2026-12-06T12:21:21Z",
       "whatsNew": [
-        "Smooth P-i-m-a / Bandmate Sliders, Tone3000 Live Preview & Synced Output Route",
-        "Native C++17 WaveNet/LSTM .NAM, Simultaneous Dry-DI Tap & 44px Route Pills",
-        "Simple Play Amp Tone3000 & Lava Studio Publisher ('LLabs -')",
-        "Simple Amp I/O Bar, Dual AAudio Speaker Route & Wake Recovery"
+        "Live StudioMesh Stage Controls, Native DSP Dry-Tap Sync & Store Billing LLPRO",
+        "3D Expressive Articulation Highway & Trading-4s AI Soloist",
+        "LLSKETCH1_ JamRoom & 3D Highway Practice Ingest",
+        "Ad-Free Launch Lock, PrivacyInfo.xcprivacy & Fastlane 1.1.0"
       ]
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/#strobe",
-      "sha256": "c53e7ac4a2f4",
-      "sizeMb": "8.95",
+      "sha256": "bbb62634f0d1",
+      "sizeMb": "12.77",
       "releaseHistory": [
         {
           "seq": 1,
@@ -1363,25 +1391,39 @@
             "Synced 3-Layer Keep-Awake, Bezel Guitar Setup & 3-Way Output Router",
             "Highlighted Outer Approach Wheel, Green Gate & Accelerating Pulses"
           ]
+        },
+        {
+          "seq": 24,
+          "androidVersionCode": 2075,
+          "swBuild": 98,
+          "sha256": "bbb62634f0d1",
+          "sizeMb": "12.77",
+          "updatedAt": "2026-12-06T12:21:21Z",
+          "notes": [
+            "Native C++17 AAudio/WASAPI Pitch Pipeline, Live StudioMesh & Store Billing",
+            "Live 60 fps Polyphonic 6-String Harmonic-Cancelled I/Q Matrix",
+            "Ad-Free Store Lock, PrivacyInfo.xcprivacy & Bundle Sync",
+            "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
+          ]
         }
       ],
-      "releaseSeq": 23,
-      "androidVersionCode": 2074,
-      "swBuild": 92,
-      "updatedAt": "2026-12-05T21:07:54Z",
+      "releaseSeq": 24,
+      "androidVersionCode": 2075,
+      "swBuild": 98,
+      "updatedAt": "2026-12-06T12:21:21Z",
       "whatsNew": [
-        "Smooth Sweetener/Peg/Plek Sliders, 3-Way Output Routing & Zero Idle Pollers",
-        "LLNUT1_ Strobe-to-GuitarForge Nut Handoff & Scoped Certificate Print",
-        "Synced 3-Layer Keep-Awake, Bezel Guitar Setup & 3-Way Output Router",
-        "Highlighted Outer Approach Wheel, Green Gate & Accelerating Pulses"
+        "Native C++17 AAudio/WASAPI Pitch Pipeline, Live StudioMesh & Store Billing",
+        "Live 60 fps Polyphonic 6-String Harmonic-Cancelled I/Q Matrix",
+        "Ad-Free Store Lock, PrivacyInfo.xcprivacy & Bundle Sync",
+        "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
       ]
     },
     "EARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/EarForge-GoldenEarGym-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/#earforge",
-      "sha256": "c501bc9a9163",
-      "sizeMb": "8.08",
+      "sha256": "6d1440b0d2df",
+      "sizeMb": "11.88",
       "releaseHistory": [
         {
           "seq": 1,
@@ -1621,17 +1663,31 @@
             "Synced 3-Layer Keep-Awake, Bezel Guitar Setup & 3-Way Output Router",
             "Synced 5-App Updates Hub, Auto Sidecar Input & Pitch Jewel Lock"
           ]
+        },
+        {
+          "seq": 21,
+          "androidVersionCode": 2032,
+          "swBuild": 242,
+          "sha256": "6d1440b0d2df",
+          "sizeMb": "11.88",
+          "updatedAt": "2026-12-06T12:21:21Z",
+          "notes": [
+            "Native C++17 AAudio/WASAPI Pitch Capture & StoreKit 2 / Play Billing LLPRO",
+            "Drone Scale-Degree Sight-Singing & Melodic 8vb Staff/TAB Dictation",
+            "Ad-Free Store Lock, PrivacyInfo.xcprivacy & Bundle Sync",
+            "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
+          ]
         }
       ],
-      "releaseSeq": 20,
-      "androidVersionCode": 2031,
-      "swBuild": 236,
-      "updatedAt": "2026-12-05T21:07:54Z",
+      "releaseSeq": 21,
+      "androidVersionCode": 2032,
+      "swBuild": 242,
+      "updatedAt": "2026-12-06T12:21:21Z",
       "whatsNew": [
-        "Real WaveNet (A1/A2) & LSTM .NAM Inference + 2048-Tap FFT IR & Output Route",
-        "Tone3000 / .NAM & Cab IR Blind A/B/X Shootout (+-0.15 dB RMS Matched)",
-        "Synced 3-Layer Keep-Awake, Bezel Guitar Setup & 3-Way Output Router",
-        "Synced 5-App Updates Hub, Auto Sidecar Input & Pitch Jewel Lock"
+        "Native C++17 AAudio/WASAPI Pitch Capture & StoreKit 2 / Play Billing LLPRO",
+        "Drone Scale-Degree Sight-Singing & Melodic 8vb Staff/TAB Dictation",
+        "Ad-Free Store Lock, PrivacyInfo.xcprivacy & Bundle Sync",
+        "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
       ]
     }
   },
@@ -1776,7 +1832,7 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-06T12:11:56Z",
+    "updatedAt": "2026-12-06T12:21:21Z",
     "releaseWindow": "Queued for Next Build Wave",
     "highlightsTitle": "🆕 LATEST STAGED WAVE — NATIVE PLUGIN v2.1 GUI + DAW 3.0 WARP/FREEZE, WASAPI+PYTORCH DESKTOP, BLUEPRINT CAD CAM, NATIVE PITCH & STORE BILLING",
     "summary": "Adds ToneForge Native .CLAP/.VST3/.AU Plugin v2.1 Studio Brass GUI + .ZIP downloads + DAW 3.0 WSOLA Elastic Warp Markers & .NAM Track Freeze, GuitarForge Desktop <10ms WASAPI + :9482 .NAM Trainer + Scanned-PDF PhotoTrace & Pickguard/Pre-CAM CAD, Native C++17 AAudio/WASAPI pitch capture in Precision Strobe & EarForge, live StudioMesh DSP/transport controls across the Suite, and StoreKit 2 / Play Billing LLPRO Pro bridge.",
@@ -1837,133 +1893,8 @@
         "text": "Real-time Drone Scale-Degree Sight-Singing over tonic pads and interactive 8vb Staff + 1-position Guitar TAB Melodic Dictation with LLEAR1_ FretForge Rx sync."
       }
     ],
-    "totalItems": 21,
+    "totalItems": 6,
     "apps": {
-      "TONEFORGE": {
-        "commitsAhead": 6,
-        "commits": [
-          {
-            "hash": "bc8e5bd",
-            "dateIso": "2026-12-06T05:10:45-07:00",
-            "subject": "feat(toneforge): Plugin v2.1 Studio Brass GUI, DAW 3.0 WSOLA warp & track freeze, StudioMesh & Store billing (v523)"
-          },
-          {
-            "hash": "5d19b28",
-            "dateIso": "2026-12-05T23:18:30-07:00",
-            "subject": "Add In-App .NAM Capture Station, DAW-Loadable .CLAP/.VST3/.AU v2, Multi-Clip DAW 3.0 & StudioMesh Sync (v522)"
-          },
-          {
-            "hash": "d2f53bc",
-            "dateIso": "2026-12-05T21:10:39-07:00",
-            "subject": "Fix Menu drawer occlusion behind active Sidecar & lock live note/dB box widths"
-          },
-          {
-            "hash": "c775937",
-            "dateIso": "2026-12-05T20:48:29-07:00",
-            "subject": "feat(audio-io): auto-select current device output default & inline top-bezel input trim slider"
-          },
-          {
-            "hash": "8fe5c59",
-            "dateIso": "2026-12-05T19:51:03-07:00",
-            "subject": "feat(ux,audio): cross-app Audio I/O sync, Android SuiteSharedPrefsProvider & Tab S9 Simple Play Console (v519)"
-          },
-          {
-            "hash": "0e8f7ed",
-            "dateIso": "2026-12-05T15:35:58-07:00",
-            "subject": "feat: 1-Button Song-Sketcher (LLSKETCH1_) & Play/iOS Store Launch Prep (v518)"
-          }
-        ],
-        "publishedSwBuild": 517,
-        "targetSwBuild": 523,
-        "updatedAt": "2026-12-06T05:10:45-07:00",
-        "items": [
-          {
-            "tag": "PLUGIN v2.1 & WARP/FREEZE",
-            "title": "Native .CLAP/.VST3/.AU v2.1 Studio Brass GUI, WSOLA Warp Markers & Track Freeze",
-            "detail": "Ships Studio Brass Win32 GUI, .NAM/.WAV loaders & v2.1 state restore inside downloadable Windows/macOS/Linux .ZIP plugins, adds WSOLA Elastic Audio Warp Markers & 1-click .NAM Track Freeze in DAW 3.0, live StudioMesh DSP listeners, and StoreKit2/Play Billing LLPRO."
-          },
-          {
-            "tag": "NEURAL CAPTURE & VST3",
-            "title": "In-App .NAM Capture Station & DAW-Loadable .CLAP / .VST3 / .AU v2.0",
-            "detail": "Adds SoloCaster Split-LR Re-Amp Wizard, JS/WebGPU Linear/LSTM/WaveNet .NAM v0.5.4 training + PyTorch GPU Sidecar, and compliant COM/CLAP/AUv2 native DAW plugins with .NAM + LLVC1 pickup voicing."
-          },
-          {
-            "tag": "DAW 3.0 TIMELINE",
-            "title": "Non-Linear Multi-Clip Timeline, Auto-Punch & MIDI Piano Roll",
-            "detail": "Upgrades tracks to movable/splittable/trimmable clips with cosine crossfades, bar-range Auto-Punch loop recording, tempo/meter maps, and an interactive Drum/Bass/Synth MIDI Piano Roll."
-          },
-          {
-            "tag": "SONG-SKETCHER",
-            "title": "1-Button Song-Sketcher (LLSKETCH1_) & Practice Pack Export",
-            "detail": "Combines DrumForge clock sync, live .NAM/synth Rhythm & Lead takes, ergonomic 6-string ASCII .TAB + chord auto-charting, 24-bit stereo .WAV/ZIP Practice Pack export, and direct LLSKETCH1_ handoff to FretForge."
-          },
-          {
-            "tag": "STORE PREP",
-            "title": "Ad-Free Launch Lock, PrivacyInfo.xcprivacy & Fastlane 1.1.0",
-            "detail": "Locks sample AdMob IDs disabled for release, adds Apple PrivacyInfo.xcprivacy, updates Fastlane 1.1.0 notes, and fixes Gradle ANDROID_KEY_ALIAS signing alongside synced Quartet bundle & design system modules."
-          }
-        ]
-      },
-      "FRETFORGE": {
-        "commitsAhead": 6,
-        "commits": [
-          {
-            "hash": "fae3391",
-            "dateIso": "2026-12-06T05:10:45-07:00",
-            "subject": "feat(fretforge): live StudioMesh stage controls, StoreKit2/Play Billing LLPRO bridge & v133 sync"
-          },
-          {
-            "hash": "84a6598",
-            "dateIso": "2026-12-05T23:17:57-07:00",
-            "subject": "Add 3D Expressive Articulation Highway, Trading-4s AI Soloist & StudioMesh Sync (v132)"
-          },
-          {
-            "hash": "be5e1d5",
-            "dateIso": "2026-12-05T21:10:39-07:00",
-            "subject": "Fix Menu drawer occlusion behind active Sidecar & lock live note/dB box widths"
-          },
-          {
-            "hash": "a6218d6",
-            "dateIso": "2026-12-05T20:48:29-07:00",
-            "subject": "feat(audio-io): auto-select current device output default & inline top-bezel input trim slider"
-          },
-          {
-            "hash": "8c506cc",
-            "dateIso": "2026-12-05T19:51:03-07:00",
-            "subject": "feat(ux,audio): cross-app Audio I/O sync, boot anti-clobber, Android SuiteSharedPrefsProvider & unified Groove output (v129)"
-          },
-          {
-            "hash": "743eaf7",
-            "dateIso": "2026-12-05T15:35:59-07:00",
-            "subject": "feat: 1-Button Song-Sketcher (LLSKETCH1_ JamRoom/Highway ingest) & Store Launch Prep (v128)"
-          }
-        ],
-        "publishedSwBuild": 127,
-        "targetSwBuild": 133,
-        "updatedAt": "2026-12-06T05:10:45-07:00",
-        "items": [
-          {
-            "tag": "STUDIOMESH & STORE BILLING",
-            "title": "Live StudioMesh Stage Controls, Native DSP Dry-Tap Sync & Store Billing LLPRO",
-            "detail": "Wires live StudioMesh transport, tempo & Quick Tuner commands, syncs silent native dry-tap capture in ll_realtime_amp_dsp.hpp, and adds StoreKit 2 / Play Billing LLPRO Pro bridge (v133)."
-          },
-          {
-            "tag": "HIGHWAY & TRADING 4S",
-            "title": "3D Expressive Articulation Highway & Trading-4s AI Soloist",
-            "detail": "Adds curved pitch-bend ramps, diagonal slide rails, legato arcs, harmonic diamonds, palm-mute/vibrato trajectory grading, plus a chord-following Trading-4s AI Soloist scoring motif & Beat-1 guide-tone resolutions alongside StudioMesh Stage sync."
-          },
-          {
-            "tag": "SONG-SKETCHER",
-            "title": "LLSKETCH1_ JamRoom & 3D Highway Practice Ingest",
-            "detail": "Includes paired 1-Button Song-Sketcher studio and automatic #gt_sketch=LLSKETCH1_ / BroadcastChannel ingest hydrating GT_JamRoom loops and 3D Highway ASCII .TAB slots for instant slow-down practice."
-          },
-          {
-            "tag": "STORE PREP",
-            "title": "Ad-Free Launch Lock, PrivacyInfo.xcprivacy & Fastlane 1.1.0",
-            "detail": "Locks ad-free Play/iOS release defaults, adds Apple PrivacyInfo.xcprivacy, updates Fastlane 1.1.0 notes, and aligns Gradle ANDROID_KEY_ALIAS signing with synced Quartet bundle & design system modules."
-          }
-        ]
-      },
       "GUITARFORGE": {
         "commitsAhead": 8,
         "commits": [
@@ -2043,117 +1974,33 @@
             "detail": "Enforces ad-free launch mode, adds Apple PrivacyInfo.xcprivacy & verify:store-launch preflight across all 5 repos, aligns Gradle ANDROID_KEY_ALIAS signing, and tracks ll_quartet_song_sketches_v1 in .llbundle backups."
           }
         ]
-      },
-      "PRECISION_STROBE": {
-        "commitsAhead": 6,
-        "commits": [
-          {
-            "hash": "cdbb347",
-            "dateIso": "2026-12-06T05:10:45-07:00",
-            "subject": "feat(strobe): native C++17 AAudio/WASAPI pitch pipeline, live StudioMesh controls, Store billing bridge & v98"
-          },
-          {
-            "hash": "1bfbf2d",
-            "dateIso": "2026-12-05T23:17:58-07:00",
-            "subject": "Add 60fps Continuous Polyphonic 6-String Harmonic-Cancelled I/Q Matrix & StudioMesh Sync (v97)"
-          },
-          {
-            "hash": "93ba9e7",
-            "dateIso": "2026-12-05T21:10:39-07:00",
-            "subject": "Fix Menu drawer occlusion behind active Sidecar & lock live note/dB box widths"
-          },
-          {
-            "hash": "3b362f6",
-            "dateIso": "2026-12-05T20:48:28-07:00",
-            "subject": "feat(audio-io): auto-select current device output default & inline top-bezel input trim slider"
-          },
-          {
-            "hash": "9d379bd",
-            "dateIso": "2026-12-05T19:51:03-07:00",
-            "subject": "feat(ux,audio): cross-app Audio I/O sync, Android SuiteSharedPrefsProvider & streamlined Top Bezel (v94)"
-          },
-          {
-            "hash": "18a91fd",
-            "dateIso": "2026-12-05T15:35:59-07:00",
-            "subject": "chore(store): ad-free launch lock, PrivacyInfo.xcprivacy, Fastlane 1.1.0 & Quartet sync (v93)"
-          }
-        ],
-        "publishedSwBuild": 92,
-        "targetSwBuild": 98,
-        "updatedAt": "2026-12-06T05:10:45-07:00",
-        "items": [
-          {
-            "tag": "NATIVE PITCH & STUDIOMESH",
-            "title": "Native C++17 AAudio/WASAPI Pitch Pipeline, Live StudioMesh & Store Billing",
-            "detail": "Adds lock-free C++17 AAudio/WASAPI silent pitch capture (LL_NativePitchInput) feeding YIN & Poly 6-Strobe, wires live StudioMesh tuning/calibrate control, and adds StoreKit 2 / Play Billing LLPRO bridge (v98)."
-          },
-          {
-            "tag": "POLY 6-STROBE",
-            "title": "Live 60 fps Polyphonic 6-String Harmonic-Cancelled I/Q Matrix",
-            "detail": "Adds continuous 60 fps simultaneous multi-string I/Q strobe lanes with stiff-string harmonic cancellation across open tunings and 9 chord voicings, peg-turn guidance & StudioMesh Giant Stage Strobe support."
-          },
-          {
-            "tag": "STORE & QUARTET SYNC",
-            "title": "Ad-Free Store Lock, PrivacyInfo.xcprivacy & Bundle Sync",
-            "detail": "Locks ad-free launch config, adds Apple PrivacyInfo.xcprivacy, updates Fastlane 1.1.0 notes, fixes Gradle ANDROID_KEY_ALIAS signing, and syncs Quartet Bundle + Companion Suite + Design System modules."
-          }
-        ]
-      },
-      "EARFORGE": {
-        "commitsAhead": 6,
-        "commits": [
-          {
-            "hash": "d09d677",
-            "dateIso": "2026-12-06T05:10:45-07:00",
-            "subject": "feat(earforge): native C++17 AAudio/WASAPI pitch pipeline, StoreKit2/Play Billing LLPRO bridge & v242 sync"
-          },
-          {
-            "hash": "033427b",
-            "dateIso": "2026-12-05T23:17:58-07:00",
-            "subject": "Add Drone Scale-Degree Sing-Back, 8vb Staff/TAB Melodic Dictation & StudioMesh Sync (v241)"
-          },
-          {
-            "hash": "7ec7ebe",
-            "dateIso": "2026-12-05T21:10:39-07:00",
-            "subject": "Fix Menu drawer occlusion behind active Sidecar & lock live note/dB box widths"
-          },
-          {
-            "hash": "a676b04",
-            "dateIso": "2026-12-05T20:48:28-07:00",
-            "subject": "feat(audio-io): auto-select current device output default & inline top-bezel input trim slider"
-          },
-          {
-            "hash": "02c6ca1",
-            "dateIso": "2026-12-05T19:51:03-07:00",
-            "subject": "feat(ux,audio): cross-app Audio I/O sync, Android SuiteSharedPrefsProvider & streamlined Top Bezel (v238)"
-          },
-          {
-            "hash": "6ab9ad1",
-            "dateIso": "2026-12-05T15:35:59-07:00",
-            "subject": "chore(store): ad-free launch lock, PrivacyInfo.xcprivacy, Fastlane 1.1.0 & Quartet sync (v237)"
-          }
-        ],
-        "publishedSwBuild": 236,
-        "targetSwBuild": 242,
-        "updatedAt": "2026-12-06T05:10:45-07:00",
-        "items": [
-          {
-            "tag": "NATIVE PITCH & STORE BILLING",
-            "title": "Native C++17 AAudio/WASAPI Pitch Capture & StoreKit 2 / Play Billing LLPRO",
-            "detail": "Adds lock-free C++17 AAudio/WASAPI low-latency pitch capture (LL_NativePitchInput) bypassing OS resamplers with CH1/CH2 trim parity, plus StoreKit 2 / Play Billing LLPRO bridge (v242)."
-          },
-          {
-            "tag": "SING-BACK & DICTATION",
-            "title": "Drone Scale-Degree Sight-Singing & Melodic 8vb Staff/TAB Dictation",
-            "detail": "Adds continuous cent-accurate Drone Scale-Degree Sing-Back drills and interactive 8vb Staff + 1-position Guitar TAB Melodic Dictation integrated into Adaptive Elo & LLEAR1_ FretForge Rx export, plus StudioMesh support."
-          },
-          {
-            "tag": "STORE & QUARTET SYNC",
-            "title": "Ad-Free Store Lock, PrivacyInfo.xcprivacy & Bundle Sync",
-            "detail": "Locks ad-free launch config, adds Apple PrivacyInfo.xcprivacy, updates Fastlane 1.1.0 notes, fixes Gradle ANDROID_KEY_ALIAS signing, and syncs Quartet Bundle + Companion Suite + Design System modules."
-          }
-        ]
       }
+    }
+  },
+  "plugins": {
+    "win": {
+      "version": "2.1.0",
+      "label": "Windows (.VST3 + .CLAP)",
+      "zipUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
+      "sha256": "dee0e2d24254",
+      "sizeMb": "0.16",
+      "updatedAt": "2026-12-06T12:21:21Z"
+    },
+    "mac": {
+      "version": "2.1.0",
+      "label": "macOS (.VST3 + .CLAP + .AU)",
+      "zipUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/ToneForgeStudio-Plugins-macOS.zip",
+      "sha256": "7e803eb519b5",
+      "sizeMb": "0.17",
+      "updatedAt": "2026-12-06T12:21:21Z"
+    },
+    "linux": {
+      "version": "2.1.0",
+      "label": "Linux (.VST3 + .CLAP)",
+      "zipUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/ToneForgeStudio-Plugins-Linux.zip",
+      "sha256": "48b8ef636f4f",
+      "sizeMb": "0.18",
+      "updatedAt": "2026-12-06T12:21:21Z"
     }
   }
 }
