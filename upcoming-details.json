@@ -2,67 +2,6 @@
   "releaseWindow": "Queued for Next Build Wave",
   "highlightsTitle": "🆕 LATEST WAVE — NURBS .STEP + 2-SIDED NECK CNC, NATIVE VST3/CLAP v3.0, POLYPHONIC HIGHWAY X-RAY, 45s SETUP SCAN, FOCUS LENS + TOUR & DESKTOP 2.0",
   "summary": "Ships GuitarForge Sculpted NURBS B-Spline .STEP AP214 Exporter (<= 0.03 mm fit) + 2-Sided & 4th-Axis Neck CNC Suite across 5 controllers, ToneForge Native .VST3/.CLAP v3.0 (24 params, <11 ms Virtual Capo + Drop D/C, 5-mode Stompbox, 7-Band GEQ, 2D Speaker-Cone Pad, Shared Rig Bank & 4-Tab GUI), FretForge String-by-String Polyphonic 3D Highway Chord X-Ray, Precision Strobe 45-Second Guided 6-String Setup & Health Scan, Suite-wide Focus Lens + 3-Step Spotlight Tour, Desktop 2.0 asar + 1-Click DAW Plugin Installer, and Android -O2 Beta Private-Cache Updater + Local Google Play .AAB bundles.",
-  "latestHighlights": [
-    "GuitarForge: Sculpted NURBS B-Spline .STEP AP214 Exporter ('59 LP archtop, Saber, compound neck) + 2-Sided & A180.000 4th-Axis Neck CNC",
-    "ToneForge: Native .VST3 & .CLAP v3.0 (24 params, <11ms Virtual Capo + Drop D/C, 5-mode Stompbox, 7-Band GEQ, 2D Cone Pad, Shared Rig Bank)",
-    "FretForge & Precision Strobe: String-by-String Polyphonic 3D Highway Chord X-Ray + 45-Second Guided 6-String Setup & Health Scan",
-    "Suite UX & Packaging: Top-Bezel Focus Lens + 3-Step Spotlight Tour, Desktop 2.0 asar + 1-Click DAW Plugin Installer, and Android -O2 Beta Updater"
-  ],
-  "apps": {
-    "GUITARFORGE": [
-      {
-        "tag": "3D NURBS CAD & NECK CNC",
-        "title": "Sculpted NURBS .STEP AP214 Exporter & 2-Sided / 4th-Axis Neck CNC Suite",
-        "detail": "Exports cubic B_SPLINE_SURFACE_WITH_KNOTS archtops and 9-station compound necks within <= 0.03 mm tolerance, plus Op 0/1/2 2-Sided & A180.000 4th-Axis Neck CNC across 5 controllers with 3D voxel skunk-stripe breakthrough checks."
-      },
-      {
-        "tag": "DESKTOP 2.0 & FOCUS LENS",
-        "title": "Top-Bezel Focus Lens, 3-Step Spotlight Tour, asar Fast-Boot & 1-Click DAW Plugin Installer",
-        "detail": "Adds FocusLens + SpotlightTour (/goal, /tour), Desktop ASIO/WASAPI live hot-restart bar with 1-click .VST3/.CLAP installation, compacted JS assets, and -O2 Android Beta private-cache APK updater."
-      }
-    ],
-    "TONEFORGE": [
-      {
-        "tag": "NATIVE DAW PLUGIN v3.0",
-        "title": "ToneForgeStudio .VST3 & .CLAP v3.0 (24 Params, <11ms Virtual Capo & 4-Tab GUI)",
-        "detail": "Expands the C++17 DAW plugin to 24 host-automatable parameters with <11 ms Virtual Capo + Drop D/C LR4 split, Gate, Optical Comp, 5-mode Stompbox, 7-Band GEQ, 2D Speaker-Cone Pad, Shared Rig Bank, and 860x520 4-Tab Studio Brass GUI."
-      },
-      {
-        "tag": "FOCUS LENS & BETA UPDATER",
-        "title": "Suite Focus Lens, 3-Step Spotlight Tour & -O2 Android Beta Updater",
-        "detail": "Syncs Top-Bezel Focus Lens + zero-overlap mobile/desktop Spotlight Tour and restores 1-tap private-cache Android APK updates alongside Play-safe .AAB bundles."
-      }
-    ],
-    "FRETFORGE": [
-      {
-        "tag": "POLYPHONIC HIGHWAY X-RAY",
-        "title": "String-by-String Polyphonic 3D Highway Chord Grader & Clarity Jewels",
-        "detail": "Adds stiff-string harmonic-cancelled per-string chord grading (MUTED_STRING, WRONG_FRET, INTONATION_OFF, BLEED_MUTED_X across 4-8 strings) with 75 ms strum-settle, live hit-line X-Ray jewels, and chronic habit tips."
-      },
-      {
-        "tag": "FOCUS LENS & BETA UPDATER",
-        "title": "Suite Focus Lens, 3-Step Spotlight Tour & -O2 Android Beta Updater",
-        "detail": "Syncs Top-Bezel Focus Lens + Spotlight Tour and restores 1-tap private-cache Android APK updates at full -O2 native DSP speed."
-      }
-    ],
-    "PRECISION_STROBE": [
-      {
-        "tag": "45-SECOND SETUP SCAN",
-        "title": "Guided 4-Stage 6-String Setup & Health Scan + Printable 8.5\"x11\" Rx Sheet",
-        "detail": "Guides Open -> Fret 2 Nut -> Fret 8 Relief/Buzz -> Fret 12 Intonation & Sustain T60 wolf-spot capture with hardware-specific screw turns, printable 8.5\"x11\" prescription, and 1-tap LLFIX1_ GuitarForge handoff."
-      },
-      {
-        "tag": "FOCUS LENS & BETA UPDATER",
-        "title": "Suite Focus Lens, 3-Step Spotlight Tour & -O2 Android Beta Updater",
-        "detail": "Syncs Top-Bezel Focus Lens + Spotlight Tour and restores 1-tap private-cache Android APK updates alongside Play-safe .AAB bundles."
-      }
-    ],
-    "EARFORGE": [
-      {
-        "tag": "FOCUS LENS & BETA UPDATER",
-        "title": "Top-Bezel Focus Lens, 3-Step Spotlight Tour & -O2 Android Beta Updater",
-        "detail": "Adds cross-suite Focus Lens + zero-overlap mobile/desktop Spotlight Tour (/goal, /tour), 22.7% compacted APK JS assets, and 1-tap private-cache Android APK updates at full -O2 AAudio Release speed."
-      }
-    ]
-  }
+  "latestHighlights": [],
+  "apps": {}
 }

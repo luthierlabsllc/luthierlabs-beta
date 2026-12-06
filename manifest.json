@@ -1,14 +1,14 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-06T17:26:36Z",
+  "updatedAt": "2026-12-06T22:07:29Z",
   "hubUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/#guitarforge",
-      "sha256": "a9a7f2f61ae6",
-      "sizeMb": "8.41",
+      "sha256": "c044128a4fbb",
+      "sizeMb": "8.16",
       "releaseHistory": [
         {
           "seq": 1,
@@ -531,15 +531,28 @@
             "RANSAC Bore/Pocket Fitter, Side-Arch Extractor, .STEP AP214 & 3D CNC Crash Sim",
             "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
           ]
+        },
+        {
+          "seq": 43,
+          "androidVersionCode": 2151,
+          "swBuild": 830,
+          "sha256": "c044128a4fbb",
+          "sizeMb": "8.16",
+          "updatedAt": "2026-12-06T22:07:29Z",
+          "notes": [
+            "Sculpted NURBS .STEP AP214 Exporter & 2-Sided / 4th-Axis Neck CNC Suite",
+            "Top-Bezel Focus Lens, 3-Step Spotlight Tour, asar Fast-Boot & 1-Click DAW Plugin Installer",
+            "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
+          ]
         }
       ],
-      "releaseSeq": 42,
-      "androidVersionCode": 2150,
-      "swBuild": 829,
-      "updatedAt": "2026-12-06T17:26:36Z",
+      "releaseSeq": 43,
+      "androidVersionCode": 2151,
+      "swBuild": 830,
+      "updatedAt": "2026-12-06T22:07:29Z",
       "whatsNew": [
-        "3-Zone Studio Bar (1:1 Body CAD | Wiring | Bench) & Live Pickup-Comb Audition",
-        "RANSAC Bore/Pocket Fitter, Side-Arch Extractor, .STEP AP214 & 3D CNC Crash Sim",
+        "Sculpted NURBS .STEP AP214 Exporter & 2-Sided / 4th-Axis Neck CNC Suite",
+        "Top-Bezel Focus Lens, 3-Step Spotlight Tour, asar Fast-Boot & 1-Click DAW Plugin Installer",
         "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
       ]
     },
@@ -547,8 +560,8 @@
       "version": "1.1.0",
       "apkUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/#toneforge",
-      "sha256": "16f4409fa6bb",
-      "sizeMb": "10.70",
+      "sha256": "a9987c352ad2",
+      "sizeMb": "10.55",
       "releaseHistory": [
         {
           "seq": 1,
@@ -828,15 +841,28 @@
             "10.3ms Polyphonic Virtual Capo / Drop D-C, Windows ASIO & Live VST3 Link",
             "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
           ]
+        },
+        {
+          "seq": 24,
+          "androidVersionCode": 2068,
+          "swBuild": 525,
+          "sha256": "a9987c352ad2",
+          "sizeMb": "10.55",
+          "updatedAt": "2026-12-06T22:07:29Z",
+          "notes": [
+            "ToneForgeStudio .VST3 & .CLAP v3.0 (24 Params, <11ms Virtual Capo & 4-Tab GUI)",
+            "Suite Focus Lens, 3-Step Spotlight Tour & -O2 Android Beta Updater",
+            "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
+          ]
         }
       ],
-      "releaseSeq": 23,
-      "androidVersionCode": 2067,
-      "swBuild": 524,
-      "updatedAt": "2026-12-06T17:26:36Z",
+      "releaseSeq": 24,
+      "androidVersionCode": 2068,
+      "swBuild": 525,
+      "updatedAt": "2026-12-06T22:07:29Z",
       "whatsNew": [
-        "<17ms Instant Play Console Boot & 9x C++17 WASM SIMD128 .NAM Engine",
-        "10.3ms Polyphonic Virtual Capo / Drop D-C, Windows ASIO & Live VST3 Link",
+        "ToneForgeStudio .VST3 & .CLAP v3.0 (24 Params, <11ms Virtual Capo & 4-Tab GUI)",
+        "Suite Focus Lens, 3-Step Spotlight Tour & -O2 Android Beta Updater",
         "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
       ]
     },
@@ -844,8 +870,8 @@
       "version": "1.1.0",
       "apkUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/#fretforge",
-      "sha256": "8b66872a3ab3",
-      "sizeMb": "10.50",
+      "sha256": "261362ebbd82",
+      "sizeMb": "10.36",
       "releaseHistory": [
         {
           "seq": 1,
@@ -1148,15 +1174,28 @@
             "2-Way Live Audio & 20 Hz Peer Fretboard JamLink Lesson Room",
             "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
           ]
+        },
+        {
+          "seq": 26,
+          "androidVersionCode": 2092,
+          "swBuild": 135,
+          "sha256": "261362ebbd82",
+          "sizeMb": "10.36",
+          "updatedAt": "2026-12-06T22:07:29Z",
+          "notes": [
+            "String-by-String Polyphonic 3D Highway Chord Grader & Clarity Jewels",
+            "Suite Focus Lens, 3-Step Spotlight Tour & -O2 Android Beta Updater",
+            "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
+          ]
         }
       ],
-      "releaseSeq": 25,
-      "androidVersionCode": 2091,
-      "swBuild": 134,
-      "updatedAt": "2026-12-06T17:26:36Z",
+      "releaseSeq": 26,
+      "androidVersionCode": 2092,
+      "swBuild": 135,
+      "updatedAt": "2026-12-06T22:07:29Z",
       "whatsNew": [
-        "Unified 1-Drop .MP3/.WAV -> Guitar-Muted Backing & Beat-Locked 3D Highway",
-        "2-Way Live Audio & 20 Hz Peer Fretboard JamLink Lesson Room",
+        "String-by-String Polyphonic 3D Highway Chord Grader & Clarity Jewels",
+        "Suite Focus Lens, 3-Step Spotlight Tour & -O2 Android Beta Updater",
         "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
       ]
     },
@@ -1164,8 +1203,8 @@
       "version": "1.1.0",
       "apkUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/#strobe",
-      "sha256": "4ad20bb3ddcd",
-      "sizeMb": "10.88",
+      "sha256": "a081519e22de",
+      "sizeMb": "10.81",
       "releaseHistory": [
         {
           "seq": 1,
@@ -1467,14 +1506,28 @@
             "8-Profile Bridge Intonation Screw & Truss-Rod Setup Copilot",
             "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
           ]
+        },
+        {
+          "seq": 26,
+          "androidVersionCode": 2077,
+          "swBuild": 100,
+          "sha256": "a081519e22de",
+          "sizeMb": "10.81",
+          "updatedAt": "2026-12-06T22:07:29Z",
+          "notes": [
+            "Guided 4-Stage 6-String Setup & Health Scan + Printable 8.5\"x11\" Rx Sheet",
+            "Suite Focus Lens, 3-Step Spotlight Tour & -O2 Android Beta Updater",
+            "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
+          ]
         }
       ],
-      "releaseSeq": 25,
-      "androidVersionCode": 2076,
-      "swBuild": 99,
-      "updatedAt": "2026-12-06T17:26:36Z",
+      "releaseSeq": 26,
+      "androidVersionCode": 2077,
+      "swBuild": 100,
+      "updatedAt": "2026-12-06T22:07:29Z",
       "whatsNew": [
-        "8-Profile Bridge Intonation Screw & Truss-Rod Setup Copilot",
+        "Guided 4-Stage 6-String Setup & Health Scan + Printable 8.5\"x11\" Rx Sheet",
+        "Suite Focus Lens, 3-Step Spotlight Tour & -O2 Android Beta Updater",
         "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
       ]
     },
@@ -1482,8 +1535,8 @@
       "version": "1.1.0",
       "apkUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/EarForge-GoldenEarGym-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/#earforge",
-      "sha256": "6e3f90ab274c",
-      "sizeMb": "9.99",
+      "sha256": "3f7510b55f7e",
+      "sizeMb": "9.93",
       "releaseHistory": [
         {
           "seq": 1,
@@ -1749,14 +1802,26 @@
             "Real-Song Loop Hook-to-Guitar Live Mic Transcriber & Zero-Teardown HUD",
             "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
           ]
+        },
+        {
+          "seq": 23,
+          "androidVersionCode": 2034,
+          "swBuild": 244,
+          "sha256": "3f7510b55f7e",
+          "sizeMb": "9.93",
+          "updatedAt": "2026-12-06T22:07:29Z",
+          "notes": [
+            "Top-Bezel Focus Lens, 3-Step Spotlight Tour & -O2 Android Beta Updater",
+            "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
+          ]
         }
       ],
-      "releaseSeq": 22,
-      "androidVersionCode": 2033,
-      "swBuild": 243,
-      "updatedAt": "2026-12-06T17:26:36Z",
+      "releaseSeq": 23,
+      "androidVersionCode": 2034,
+      "swBuild": 244,
+      "updatedAt": "2026-12-06T22:07:29Z",
       "whatsNew": [
-        "Real-Song Loop Hook-to-Guitar Live Mic Transcriber & Zero-Teardown HUD",
+        "Top-Bezel Focus Lens, 3-Step Spotlight Tour & -O2 Android Beta Updater",
         "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
       ]
     }
@@ -1764,12 +1829,12 @@
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 13,
+      "seq": 14,
       "version": "1.1.0",
       "exeUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "f9cf49c091b1",
-      "sizeMb": "90.49",
-      "updatedAt": "2026-12-06T17:26:36Z",
+      "sha256": "c5b1bc3f5673",
+      "sizeMb": "89.23",
+      "updatedAt": "2026-12-06T22:07:29Z",
       "notes": [
         "Updated 5-App Quartet Desktop Workstation with latest Suite web bundles & low-latency bridge",
         "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
@@ -1919,153 +1984,38 @@
             "Updated 5-App Quartet Desktop Workstation with latest Suite web bundles & low-latency bridge",
             "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
           ]
+        },
+        {
+          "seq": 14,
+          "version": "1.1.0",
+          "sha256": "c5b1bc3f5673",
+          "sizeMb": "89.23",
+          "updatedAt": "2026-12-06T22:07:29Z",
+          "notes": [
+            "Updated 5-App Quartet Desktop Workstation with latest Suite web bundles & low-latency bridge",
+            "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
+          ]
         }
       ]
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-06T21:59:18Z",
+    "updatedAt": "2026-12-06T22:07:30Z",
     "releaseWindow": "Queued for Next Build Wave",
     "highlightsTitle": "🆕 LATEST WAVE — NURBS .STEP + 2-SIDED NECK CNC, NATIVE VST3/CLAP v3.0, POLYPHONIC HIGHWAY X-RAY, 45s SETUP SCAN, FOCUS LENS + TOUR & DESKTOP 2.0",
     "summary": "Ships GuitarForge Sculpted NURBS B-Spline .STEP AP214 Exporter (<= 0.03 mm fit) + 2-Sided & 4th-Axis Neck CNC Suite across 5 controllers, ToneForge Native .VST3/.CLAP v3.0 (24 params, <11 ms Virtual Capo + Drop D/C, 5-mode Stompbox, 7-Band GEQ, 2D Speaker-Cone Pad, Shared Rig Bank & 4-Tab GUI), FretForge String-by-String Polyphonic 3D Highway Chord X-Ray, Precision Strobe 45-Second Guided 6-String Setup & Health Scan, Suite-wide Focus Lens + 3-Step Spotlight Tour, Desktop 2.0 asar + 1-Click DAW Plugin Installer, and Android -O2 Beta Private-Cache Updater + Local Google Play .AAB bundles.",
-    "latestHighlights": [
-      "GuitarForge: Sculpted NURBS B-Spline .STEP AP214 Exporter ('59 LP archtop, Saber, compound neck) + 2-Sided & A180.000 4th-Axis Neck CNC",
-      "ToneForge: Native .VST3 & .CLAP v3.0 (24 params, <11ms Virtual Capo + Drop D/C, 5-mode Stompbox, 7-Band GEQ, 2D Cone Pad, Shared Rig Bank)",
-      "FretForge & Precision Strobe: String-by-String Polyphonic 3D Highway Chord X-Ray + 45-Second Guided 6-String Setup & Health Scan",
-      "Suite UX & Packaging: Top-Bezel Focus Lens + 3-Step Spotlight Tour, Desktop 2.0 asar + 1-Click DAW Plugin Installer, and Android -O2 Beta Updater"
-    ],
-    "totalItems": 9,
-    "apps": {
-      "TONEFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "c45751f",
-            "dateIso": "2026-12-06T14:59:17-07:00",
-            "subject": "feat(plugin): Native VST3/CLAP v3.0 (24 params, <11ms Virtual Capo, 4-Tab GUI), Focus Lens & beta updater"
-          }
-        ],
-        "publishedSwBuild": 524,
-        "targetSwBuild": 525,
-        "updatedAt": "2026-12-06T14:59:17-07:00",
-        "items": [
-          {
-            "tag": "NATIVE DAW PLUGIN v3.0",
-            "title": "ToneForgeStudio .VST3 & .CLAP v3.0 (24 Params, <11ms Virtual Capo & 4-Tab GUI)",
-            "detail": "Expands the C++17 DAW plugin to 24 host-automatable parameters with <11 ms Virtual Capo + Drop D/C LR4 split, Gate, Optical Comp, 5-mode Stompbox, 7-Band GEQ, 2D Speaker-Cone Pad, Shared Rig Bank, and 860x520 4-Tab Studio Brass GUI."
-          },
-          {
-            "tag": "FOCUS LENS & BETA UPDATER",
-            "title": "Suite Focus Lens, 3-Step Spotlight Tour & -O2 Android Beta Updater",
-            "detail": "Syncs Top-Bezel Focus Lens + zero-overlap mobile/desktop Spotlight Tour and restores 1-tap private-cache Android APK updates alongside Play-safe .AAB bundles."
-          }
-        ]
-      },
-      "FRETFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "0075f4a",
-            "dateIso": "2026-12-06T14:59:17-07:00",
-            "subject": "feat(highway): Polyphonic 3D Highway Chord X-Ray, Focus Lens, Spotlight Tour & Android beta updater"
-          }
-        ],
-        "publishedSwBuild": 134,
-        "targetSwBuild": 135,
-        "updatedAt": "2026-12-06T14:59:17-07:00",
-        "items": [
-          {
-            "tag": "POLYPHONIC HIGHWAY X-RAY",
-            "title": "String-by-String Polyphonic 3D Highway Chord Grader & Clarity Jewels",
-            "detail": "Adds stiff-string harmonic-cancelled per-string chord grading (MUTED_STRING, WRONG_FRET, INTONATION_OFF, BLEED_MUTED_X across 4-8 strings) with 75 ms strum-settle, live hit-line X-Ray jewels, and chronic habit tips."
-          },
-          {
-            "tag": "FOCUS LENS & BETA UPDATER",
-            "title": "Suite Focus Lens, 3-Step Spotlight Tour & -O2 Android Beta Updater",
-            "detail": "Syncs Top-Bezel Focus Lens + Spotlight Tour and restores 1-tap private-cache Android APK updates at full -O2 native DSP speed."
-          }
-        ]
-      },
-      "GUITARFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "90fe862",
-            "dateIso": "2026-12-06T14:59:17-07:00",
-            "subject": "feat(cad,desktop): Sculpted NURBS .STEP + 2-Sided Neck CNC, Focus Lens/Tour, Desktop 2.0 asar & Play AAB builder"
-          }
-        ],
-        "publishedSwBuild": 829,
-        "targetSwBuild": 830,
-        "updatedAt": "2026-12-06T14:59:17-07:00",
-        "items": [
-          {
-            "tag": "3D NURBS CAD & NECK CNC",
-            "title": "Sculpted NURBS .STEP AP214 Exporter & 2-Sided / 4th-Axis Neck CNC Suite",
-            "detail": "Exports cubic B_SPLINE_SURFACE_WITH_KNOTS archtops and 9-station compound necks within <= 0.03 mm tolerance, plus Op 0/1/2 2-Sided & A180.000 4th-Axis Neck CNC across 5 controllers with 3D voxel skunk-stripe breakthrough checks."
-          },
-          {
-            "tag": "DESKTOP 2.0 & FOCUS LENS",
-            "title": "Top-Bezel Focus Lens, 3-Step Spotlight Tour, asar Fast-Boot & 1-Click DAW Plugin Installer",
-            "detail": "Adds FocusLens + SpotlightTour (/goal, /tour), Desktop ASIO/WASAPI live hot-restart bar with 1-click .VST3/.CLAP installation, compacted JS assets, and -O2 Android Beta private-cache APK updater."
-          }
-        ]
-      },
-      "PRECISION_STROBE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "a120322",
-            "dateIso": "2026-12-06T14:59:17-07:00",
-            "subject": "feat(strobe): 45s Guided 6-String Setup Scan, Focus Lens, Spotlight Tour & Android beta updater"
-          }
-        ],
-        "publishedSwBuild": 99,
-        "targetSwBuild": 100,
-        "updatedAt": "2026-12-06T14:59:17-07:00",
-        "items": [
-          {
-            "tag": "45-SECOND SETUP SCAN",
-            "title": "Guided 4-Stage 6-String Setup & Health Scan + Printable 8.5\"x11\" Rx Sheet",
-            "detail": "Guides Open -> Fret 2 Nut -> Fret 8 Relief/Buzz -> Fret 12 Intonation & Sustain T60 wolf-spot capture with hardware-specific screw turns, printable 8.5\"x11\" prescription, and 1-tap LLFIX1_ GuitarForge handoff."
-          },
-          {
-            "tag": "FOCUS LENS & BETA UPDATER",
-            "title": "Suite Focus Lens, 3-Step Spotlight Tour & -O2 Android Beta Updater",
-            "detail": "Syncs Top-Bezel Focus Lens + Spotlight Tour and restores 1-tap private-cache Android APK updates alongside Play-safe .AAB bundles."
-          }
-        ]
-      },
-      "EARFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "83868a9",
-            "dateIso": "2026-12-06T14:59:16-07:00",
-            "subject": "feat(suite): Focus Lens, Spotlight Tour, Android beta private-cache updater & Play AAB"
-          }
-        ],
-        "publishedSwBuild": 243,
-        "targetSwBuild": 244,
-        "updatedAt": "2026-12-06T14:59:16-07:00",
-        "items": [
-          {
-            "tag": "FOCUS LENS & BETA UPDATER",
-            "title": "Top-Bezel Focus Lens, 3-Step Spotlight Tour & -O2 Android Beta Updater",
-            "detail": "Adds cross-suite Focus Lens + zero-overlap mobile/desktop Spotlight Tour (/goal, /tour), 22.7% compacted APK JS assets, and 1-tap private-cache Android APK updates at full -O2 AAudio Release speed."
-          }
-        ]
-      }
-    }
+    "latestHighlights": [],
+    "totalItems": 0,
+    "apps": {}
   },
   "plugins": {
     "win": {
-      "version": "2.1.0",
+      "version": "3.0.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "4278f0814936",
-      "sizeMb": "0.19",
-      "updatedAt": "2026-12-06T17:26:36Z"
+      "sha256": "40b3adcceb93",
+      "sizeMb": "0.29",
+      "updatedAt": "2026-12-06T22:07:29Z"
     },
     "mac": {
       "version": "2.1.0",
