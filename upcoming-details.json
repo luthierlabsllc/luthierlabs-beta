@@ -1,55 +1,55 @@
 {
   "releaseWindow": "Queued for Next Build Wave",
-  "highlightsTitle": "🆕 LATEST STAGED WAVE — CROSS-APP AUDIO I/O SYNC, TAB S9 SIMPLE/PRO UI, 3D ASSEMBLY CAD, ACOUSTIC CNC PART 4 & SONG-SKETCHER",
-  "summary": "Automatically defaults audio Output to whatever active device your PC, Mac, tablet, or phone is using (with 1-click Current Device / Speakers / Headphones / Both overrides), adds an instant Top-Bezel Input Trim slider (-24 to +18 dB) right at the top of every app to tame hot/distorted pickups without opening menus, syncs Audio Input & Output across all 5 Suite apps, overhauls Tablet/CAD ergonomics into a Canvas-First Simple/Pro workspace, and includes 3D Assembly & Action CAD, Acoustic CNC Part 4, 1-Button Song-Sketcher & Store Launch Lock.",
+  "highlightsTitle": "🆕 LATEST STAGED WAVE — 2-SIDED BODY CNC 2.0, .NAM CAPTURE + NATIVE PLUGIN V2, DAW 3.0 CLIPS/PIANO ROLL, EXPRESSIVE HIGHWAY, POLY 6-STROBE & STUDIOMESH",
+  "summary": "Adds GuitarForge Blueprint Multi-View Crop + Bass/Semi-Hollow/ERG Templates + 2-Sided Body CNC + Acoustic Graduation CAD, ToneForge In-App .NAM Capture Station (w/ SoloCaster L/R Split & PyTorch Sidecar) + Real .CLAP/.VST3/.AU Plugin v2.0 + Non-Linear Multi-Clip DAW 3.0 & MIDI Piano Roll, FretForge 3D Expressive Highway + Trading-4s AI Bandmate, EarForge Sing-Back & Staff/TAB Dictation, Precision Strobe 60 fps Poly 6-String I/Q Matrix, and 1-Tap LAN StudioMesh Second-Screen Hub.",
   "latestHighlights": [
     {
-      "appId": "ALL_SUITE",
-      "badge": "🎛️ Active Output Default + Top Trim",
-      "text": "Auto-selects your device's active audio output by default, adds an inline Top-Bezel Input Trim slider (-24 to +18 dB + clip indicator & 0 dB reset) to turn down hot pickups anytime without opening menus, and syncs all Input & Output settings across all 5 Suite APKs, Desktop & web tabs."
-    },
-    {
       "appId": "GUITARFORGE",
-      "badge": "📱 Tablet Canvas-First Simple/Pro UI",
-      "text": "Galaxy Tab S9 / tablet CAD overhaul: collapses twin sidebars & 15-button headers into Simple vs. Pro mode, restores the full 1:1 Guitar Body canvas, groups menus with 44px touch targets, adds a dismissible CAD notice banner, and removes internal dev codes."
+      "badge": "🎸 1:1 Body CAD + 2-Sided CNC 2.0",
+      "text": "Streamlined 1:1 Guitar Body CAD (side pill-box menus + popups), Multi-View PDF/PSD Crop & Body/Cavity Extractor, 5 new Bass/Semi-Hollow/Neck-Thru/ERG bodies + 6 hardware templates, true 3-Op 2-Sided Wood CNC (.ZIP across 5 controllers), and 2D Acoustic Top/Back Graduation Maps + 4 Bridge styles."
     },
     {
       "appId": "TONEFORGE",
-      "badge": "🎛️ Play Rig & Output Sync",
-      "text": "Touch tablets default to clean Simple Play Console + 4-stage amp/cab signal chain, syncing live USB Input & Speakers/Headphones output switches cleanly across ToneForge, FretForge, Precision Strobe & EarForge."
-    },
-    {
-      "appId": "GUITARFORGE",
-      "badge": "🎸 GuitarForge",
-      "text": "Interactive 3D Full-Guitar Assembly & String-Action Clearance CAD linking Body, Neck, Headstock, Bridge & Pickups with 6 quantitative preflight gates, Auto-Solve Neck Angle/Saddle Height, 3D orbit canvas & 1:1 .DXF/PDF blueprints."
-    },
-    {
-      "appId": "GUITARFORGE",
-      "badge": "🛠️ Acoustic CNC",
-      "text": "CNC Masterclass Part 4: true arc-length unrolled 1:1 tapered acoustic side-rib templates (.SVG/.DXF/.GCODE), 6-tonewood thermal bending schedules, Bolt-On Mortise vs. Sliding Dovetail neck-joint CAM & 8-chapter shop guide."
+      "badge": "🎙️ .NAM Capture + Native Plugin v2",
+      "text": "In-app .NAM Amp/Pedal Capture Station (SoloCaster Split L/R Safe Re-Amp Wizard, Linear/LSTM/WaveNet JS trainer & GPU Sidecar) paired with real DAW-loadable .CLAP 1.2 / .VST3 COM / .AUv2 plugins."
     },
     {
       "appId": "TONEFORGE",
-      "badge": "🎛️ ToneForge → 🎯 FretForge",
-      "text": "1-Button Song-Sketcher (LLSKETCH1_): capture ideas with DrumForge sync + live/synth Rhythm & Lead takes, auto-generate ergonomic 6-string ASCII .TAB + chord charts, export 24-bit .WAV/ZIP packs, and practice inside FretForge JamRoom & 3D Highway."
+      "badge": "🎚️ DAW 3.0 Multi-Clip + Piano Roll",
+      "text": "Upgrades ToneForge DAW to non-linear track clips (drag, split, trim, loop, equal-power crossfades), Bar-Range Auto-Punch recording, tempo/meter maps, and an interactive Drum/Bass/Synth MIDI Piano Roll."
+    },
+    {
+      "appId": "FRETFORGE",
+      "badge": "🎯 Expressive Highway + Trading 4s",
+      "text": "Rocksmith-grade 3D bend ramps, slide rails, legato arcs, vibrato & octave-aware grading, plus Trading-4s AI Soloist Bandmate with motif/Beat-1 resolution scoring."
+    },
+    {
+      "appId": "PRECISION_STROBE",
+      "badge": "🎛️ 60fps Poly 6-Strobe Matrix",
+      "text": "Continuous 60 fps simultaneous 6-string harmonic-cancelled quadrature I/Q Strobe Matrix across open tunings and 9 chord voicings with live LED locks & peg-turn coaching."
     },
     {
       "appId": "ALL_SUITE",
-      "badge": "🚀 Store Launch Lock",
-      "text": "Ad-free Play/iOS production lock across all 5 Suite apps with Apple PrivacyInfo.xcprivacy manifests, Fastlane 1.1.0 release notes, Gradle ANDROID_KEY_ALIAS fix & 5-app verify:store-launch preflight."
+      "badge": "📡 StudioMesh LAN Second-Screen",
+      "text": "1-tap RFC 6455 LAN WebSocket & BroadcastChannel StudioMesh turning tablets into full-screen Stage Floorboards, 1:1 Solder Teleprompters, Giant Stage Strobes & DAW Transports."
+    },
+    {
+      "appId": "EARFORGE",
+      "badge": "🎤 Sing-Back & Staff/TAB Dictation",
+      "text": "Real-time Drone Scale-Degree Sight-Singing over tonic pads and interactive 8vb Staff + 1-position Guitar TAB Melodic Dictation with LLEAR1_ FretForge Rx sync."
     }
   ],
   "apps": {
     "GUITARFORGE": [
       {
-        "tag": "AUDIO I/O SYNC",
-        "title": "Active-Device Output Default, Top-Bezel Trim & 5-App Sync",
-        "detail": "Auto-selects your device's active audio output by default, puts a -24..+18 dB Input Trim slider directly in the top bar (with 0-ms gain update, clip flash & 1-tap 0 dB reset), and syncs your USB interface, CH1/CH2/Auto channel & output route across Android SuiteSharedPrefsProvider, Electron IPC & LLIO1_ app links."
+        "tag": "CAD & CNC 2.0",
+        "title": "Streamlined 1:1 Body CAD, Multi-View Lasso, 11 Bodies & 2-Sided CNC",
+        "detail": "Opens CAD directly onto a full-width 1:1 Body canvas with categorized side pill menus & docked popups, chains & crops multi-view PDF/PSD plans, adds Bass/Semi-Hollow/Neck-Thru/ERG bodies, emits 3-Op 2-Sided CNC .ZIP jobs across 5 controllers, and adds 2D Top/Back Acoustic Graduation maps & 4 Bridge styles."
       },
       {
-        "tag": "TAB S9 CANVAS UI",
-        "title": "Simple / Pro Mode & Full-Width Tablet CAD Canvas",
-        "detail": "Streams the top bezel to 5 essential controls, gives Simple mode a 4-step workflow & grouped Menu drawer, expands the WideBody 1:1 CAD canvas on <= 1180px tablets, adds a one-tap dismissible CAD notice banner, and removes internal code tags."
+        "tag": "STUDIOMESH LAN",
+        "title": "1-Tap StudioMesh Second-Screen Cockpit & Audio I/O Sync",
+        "detail": "Adds zero-config RFC 6455 LAN WebSocket + BroadcastChannel pairing for Tablet Floorboard, 1:1 Solder Teleprompter, Stage Strobe & DAW Remote views alongside active-device audio output defaults & top-bezel Input Trim."
       },
       {
         "tag": "3D ASSEMBLY CAD",
@@ -69,9 +69,14 @@
     ],
     "TONEFORGE": [
       {
-        "tag": "AUDIO I/O & SIMPLE UI",
-        "title": "Cross-App Audio I/O Sync & Simple Modeler Play Console",
-        "detail": "Syncs selected USB input & Speakers/Headphones output across all 5 APKs (SuiteSharedPrefsProvider + LLIO1_), switches output routes cleanly without WebAudio leaks, and defaults touch tablets to a hardware-style 4-stage Simple signal strip."
+        "tag": "NEURAL CAPTURE & VST3",
+        "title": "In-App .NAM Capture Station & DAW-Loadable .CLAP / .VST3 / .AU v2.0",
+        "detail": "Adds SoloCaster Split-LR Re-Amp Wizard, JS/WebGPU Linear/LSTM/WaveNet .NAM v0.5.4 training + PyTorch GPU Sidecar, and compliant COM/CLAP/AUv2 native DAW plugins with .NAM + LLVC1 pickup voicing."
+      },
+      {
+        "tag": "DAW 3.0 TIMELINE",
+        "title": "Non-Linear Multi-Clip Timeline, Auto-Punch & MIDI Piano Roll",
+        "detail": "Upgrades tracks to movable/splittable/trimmable clips with cosine crossfades, bar-range Auto-Punch loop recording, tempo/meter maps, and an interactive Drum/Bass/Synth MIDI Piano Roll."
       },
       {
         "tag": "SONG-SKETCHER",
@@ -86,9 +91,9 @@
     ],
     "FRETFORGE": [
       {
-        "tag": "AUDIO I/O & SIMPLE UI",
-        "title": "Synced Guitar Input, 3-Way Output Routing & Clean Top Bezel",
-        "detail": "Preserves your chosen Guitar Input across boot/Setup, routes Groove, DI Monitor, Mirror Take & Slow-Downer through Speakers/Headphones/Both with Android SuiteSharedPrefsProvider sync, and adopts the streamlined Simple/Pro bezel."
+        "tag": "HIGHWAY & TRADING 4S",
+        "title": "3D Expressive Articulation Highway & Trading-4s AI Soloist",
+        "detail": "Adds curved pitch-bend ramps, diagonal slide rails, legato arcs, harmonic diamonds, palm-mute/vibrato trajectory grading, plus a chord-following Trading-4s AI Soloist scoring motif & Beat-1 guide-tone resolutions alongside StudioMesh Stage sync."
       },
       {
         "tag": "SONG-SKETCHER",
@@ -103,9 +108,9 @@
     ],
     "PRECISION_STROBE": [
       {
-        "tag": "AUDIO I/O & UI SYNC",
-        "title": "Synced USB Guitar Input, Output Routing & Streamlined Bezel",
-        "detail": "Syncs selected Audio Input & Output route across all 5 Suite apps via SuiteSharedPrefsProvider & LLIO1_, aligns Simple/Pro bezel toggles, and cleans up internal dev badges."
+        "tag": "POLY 6-STROBE",
+        "title": "Live 60 fps Polyphonic 6-String Harmonic-Cancelled I/Q Matrix",
+        "detail": "Adds continuous 60 fps simultaneous multi-string I/Q strobe lanes with stiff-string harmonic cancellation across open tunings and 9 chord voicings, peg-turn guidance & StudioMesh Giant Stage Strobe support."
       },
       {
         "tag": "STORE & QUARTET SYNC",
@@ -115,9 +120,9 @@
     ],
     "EARFORGE": [
       {
-        "tag": "AUDIO I/O & UI SYNC",
-        "title": "Synced USB Guitar Input, Output Routing & Streamlined Bezel",
-        "detail": "Syncs selected Audio Input & Output route across all 5 Suite apps via SuiteSharedPrefsProvider & LLIO1_, routes training playback consistently, and aligns Simple/Pro bezel controls."
+        "tag": "SING-BACK & DICTATION",
+        "title": "Drone Scale-Degree Sight-Singing & Melodic 8vb Staff/TAB Dictation",
+        "detail": "Adds continuous cent-accurate Drone Scale-Degree Sing-Back drills and interactive 8vb Staff + 1-position Guitar TAB Melodic Dictation integrated into Adaptive Elo & LLEAR1_ FretForge Rx export, plus StudioMesh support."
       },
       {
         "tag": "STORE & QUARTET SYNC",
