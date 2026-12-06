@@ -1776,11 +1776,26 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-05T22:36:15Z",
+    "updatedAt": "2026-12-06T02:51:49Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "🆕 LATEST STAGED WAVE — 3D ASSEMBLY & ACTION CAD, ACOUSTIC CNC PART 4, 1-BUTTON SONG-SKETCHER & STORE LAUNCH PREP",
-    "summary": "Adds an Interactive 3D Full-Guitar Assembly & String-Action Clearance CAD, Acoustic CNC Masterclass Part 4 (unrolled side ribs, thermal bending & mortise/dovetail neck joints), 1-Button Song-Sketcher syncing ToneForge & FretForge, and complete Google Play .AAB & App Store launch readiness across all 5 apps.",
+    "highlightsTitle": "🆕 LATEST STAGED WAVE — CROSS-APP AUDIO I/O SYNC, TAB S9 SIMPLE/PRO UI, 3D ASSEMBLY CAD, ACOUSTIC CNC PART 4 & SONG-SKETCHER",
+    "summary": "Synchronizes selected audio Input (interface, channel & trim) and Output (Speakers / Headphones / Both) across all 5 Suite apps (Android ContentProvider, Electron IPC & LLIO1_ URL handoff), overhauls Tablet/CAD ergonomics into a Canvas-First Simple/Pro workspace built for Line 6/modeler players, and includes 3D Assembly & Action CAD, Acoustic CNC Part 4, 1-Button Song-Sketcher & Store Launch Lock.",
     "latestHighlights": [
+      {
+        "appId": "ALL_SUITE",
+        "badge": "🎛️ Cross-App Audio I/O Sync",
+        "text": "Pick your audio interface, input channel (1/2/Sum/Auto), DI trim, and Output route (Speakers / Headphones / Both) once and keep it synced across all 5 Suite APKs (SuiteSharedPrefsProvider), Desktop Electron, and cross-app links."
+      },
+      {
+        "appId": "GUITARFORGE",
+        "badge": "📱 Tablet Canvas-First Simple/Pro UI",
+        "text": "Galaxy Tab S9 / tablet CAD overhaul: collapses twin sidebars & 15-button headers into Simple vs. Pro mode, restores the full 1:1 Guitar Body canvas, groups menus with 44px touch targets, adds a dismissible CAD notice banner, and removes internal dev codes."
+      },
+      {
+        "appId": "TONEFORGE",
+        "badge": "🎛️ Play Rig & Output Sync",
+        "text": "Touch tablets default to clean Simple Play Console + 4-stage amp/cab signal chain, syncing live USB Input & Speakers/Headphones output switches cleanly across ToneForge, FretForge, Precision Strobe & EarForge."
+      },
       {
         "appId": "GUITARFORGE",
         "badge": "🎸 GuitarForge",
@@ -1802,11 +1817,16 @@
         "text": "Ad-free Play/iOS production lock across all 5 Suite apps with Apple PrivacyInfo.xcprivacy manifests, Fastlane 1.1.0 release notes, Gradle ANDROID_KEY_ALIAS fix & 5-app verify:store-launch preflight."
       }
     ],
-    "totalItems": 9,
+    "totalItems": 15,
     "apps": {
       "TONEFORGE": {
-        "commitsAhead": 1,
+        "commitsAhead": 2,
         "commits": [
+          {
+            "hash": "8fe5c59",
+            "dateIso": "2026-12-05T19:51:03-07:00",
+            "subject": "feat(ux,audio): cross-app Audio I/O sync, Android SuiteSharedPrefsProvider & Tab S9 Simple Play Console (v519)"
+          },
           {
             "hash": "0e8f7ed",
             "dateIso": "2026-12-05T15:35:58-07:00",
@@ -1814,9 +1834,14 @@
           }
         ],
         "publishedSwBuild": 517,
-        "targetSwBuild": 518,
-        "updatedAt": "2026-12-05T15:35:58-07:00",
+        "targetSwBuild": 519,
+        "updatedAt": "2026-12-05T19:51:03-07:00",
         "items": [
+          {
+            "tag": "AUDIO I/O & SIMPLE UI",
+            "title": "Cross-App Audio I/O Sync & Simple Modeler Play Console",
+            "detail": "Syncs selected USB input & Speakers/Headphones output across all 5 APKs (SuiteSharedPrefsProvider + LLIO1_), switches output routes cleanly without WebAudio leaks, and defaults touch tablets to a hardware-style 4-stage Simple signal strip."
+          },
           {
             "tag": "SONG-SKETCHER",
             "title": "1-Button Song-Sketcher (LLSKETCH1_) & Practice Pack Export",
@@ -1830,8 +1855,13 @@
         ]
       },
       "FRETFORGE": {
-        "commitsAhead": 1,
+        "commitsAhead": 2,
         "commits": [
+          {
+            "hash": "8c506cc",
+            "dateIso": "2026-12-05T19:51:03-07:00",
+            "subject": "feat(ux,audio): cross-app Audio I/O sync, boot anti-clobber, Android SuiteSharedPrefsProvider & unified Groove output (v129)"
+          },
           {
             "hash": "743eaf7",
             "dateIso": "2026-12-05T15:35:59-07:00",
@@ -1839,9 +1869,14 @@
           }
         ],
         "publishedSwBuild": 127,
-        "targetSwBuild": 128,
-        "updatedAt": "2026-12-05T15:35:59-07:00",
+        "targetSwBuild": 129,
+        "updatedAt": "2026-12-05T19:51:03-07:00",
         "items": [
+          {
+            "tag": "AUDIO I/O & SIMPLE UI",
+            "title": "Synced Guitar Input, 3-Way Output Routing & Clean Top Bezel",
+            "detail": "Preserves your chosen Guitar Input across boot/Setup, routes Groove, DI Monitor, Mirror Take & Slow-Downer through Speakers/Headphones/Both with Android SuiteSharedPrefsProvider sync, and adopts the streamlined Simple/Pro bezel."
+          },
           {
             "tag": "SONG-SKETCHER",
             "title": "LLSKETCH1_ JamRoom & 3D Highway Practice Ingest",
@@ -1855,8 +1890,13 @@
         ]
       },
       "GUITARFORGE": {
-        "commitsAhead": 1,
+        "commitsAhead": 2,
         "commits": [
+          {
+            "hash": "a8794ca",
+            "dateIso": "2026-12-05T19:51:02-07:00",
+            "subject": "feat(ux,audio): universal cross-app Audio I/O sync, Tab S9 Canvas-First CAD UI & Simple/Pro mode (v822)"
+          },
           {
             "hash": "4aed5f6",
             "dateIso": "2026-12-05T15:35:58-07:00",
@@ -1864,9 +1904,19 @@
           }
         ],
         "publishedSwBuild": 820,
-        "targetSwBuild": 821,
-        "updatedAt": "2026-12-05T15:35:58-07:00",
+        "targetSwBuild": 822,
+        "updatedAt": "2026-12-05T19:51:02-07:00",
         "items": [
+          {
+            "tag": "AUDIO I/O SYNC",
+            "title": "Universal Input & Output Route Memory Across All 5 Apps",
+            "detail": "Remembers your USB interface/mic, CH1/CH2/Auto channel, DI trim, monitor mute & Speakers/Headphones/Both route across Android SuiteSharedPrefsProvider, Electron IPC, .llbundle backups & LLIO1_ app links with live top-bezel I/O status."
+          },
+          {
+            "tag": "TAB S9 CANVAS UI",
+            "title": "Simple / Pro Mode & Full-Width Tablet CAD Canvas",
+            "detail": "Streams the top bezel to 5 essential controls, gives Simple mode a 4-step workflow & grouped Menu drawer, expands the WideBody 1:1 CAD canvas on <= 1180px tablets, adds a one-tap dismissible CAD notice banner, and removes internal code tags."
+          },
           {
             "tag": "3D ASSEMBLY CAD",
             "title": "Full-Guitar Assembly & String-Action Clearance Solver",
@@ -1885,8 +1935,13 @@
         ]
       },
       "PRECISION_STROBE": {
-        "commitsAhead": 1,
+        "commitsAhead": 2,
         "commits": [
+          {
+            "hash": "9d379bd",
+            "dateIso": "2026-12-05T19:51:03-07:00",
+            "subject": "feat(ux,audio): cross-app Audio I/O sync, Android SuiteSharedPrefsProvider & streamlined Top Bezel (v94)"
+          },
           {
             "hash": "18a91fd",
             "dateIso": "2026-12-05T15:35:59-07:00",
@@ -1894,9 +1949,14 @@
           }
         ],
         "publishedSwBuild": 92,
-        "targetSwBuild": 93,
-        "updatedAt": "2026-12-05T15:35:59-07:00",
+        "targetSwBuild": 94,
+        "updatedAt": "2026-12-05T19:51:03-07:00",
         "items": [
+          {
+            "tag": "AUDIO I/O & UI SYNC",
+            "title": "Synced USB Guitar Input, Output Routing & Streamlined Bezel",
+            "detail": "Syncs selected Audio Input & Output route across all 5 Suite apps via SuiteSharedPrefsProvider & LLIO1_, aligns Simple/Pro bezel toggles, and cleans up internal dev badges."
+          },
           {
             "tag": "STORE & QUARTET SYNC",
             "title": "Ad-Free Store Lock, PrivacyInfo.xcprivacy & Bundle Sync",
@@ -1905,8 +1965,13 @@
         ]
       },
       "EARFORGE": {
-        "commitsAhead": 1,
+        "commitsAhead": 2,
         "commits": [
+          {
+            "hash": "02c6ca1",
+            "dateIso": "2026-12-05T19:51:03-07:00",
+            "subject": "feat(ux,audio): cross-app Audio I/O sync, Android SuiteSharedPrefsProvider & streamlined Top Bezel (v238)"
+          },
           {
             "hash": "6ab9ad1",
             "dateIso": "2026-12-05T15:35:59-07:00",
@@ -1914,9 +1979,14 @@
           }
         ],
         "publishedSwBuild": 236,
-        "targetSwBuild": 237,
-        "updatedAt": "2026-12-05T15:35:59-07:00",
+        "targetSwBuild": 238,
+        "updatedAt": "2026-12-05T19:51:03-07:00",
         "items": [
+          {
+            "tag": "AUDIO I/O & UI SYNC",
+            "title": "Synced USB Guitar Input, Output Routing & Streamlined Bezel",
+            "detail": "Syncs selected Audio Input & Output route across all 5 Suite apps via SuiteSharedPrefsProvider & LLIO1_, routes training playback consistently, and aligns Simple/Pro bezel controls."
+          },
           {
             "tag": "STORE & QUARTET SYNC",
             "title": "Ad-Free Store Lock, PrivacyInfo.xcprivacy & Bundle Sync",

@@ -1,8 +1,23 @@
 {
   "releaseWindow": "Queued for Next Build Wave",
-  "highlightsTitle": "🆕 LATEST STAGED WAVE — 3D ASSEMBLY & ACTION CAD, ACOUSTIC CNC PART 4, 1-BUTTON SONG-SKETCHER & STORE LAUNCH PREP",
-  "summary": "Adds an Interactive 3D Full-Guitar Assembly & String-Action Clearance CAD, Acoustic CNC Masterclass Part 4 (unrolled side ribs, thermal bending & mortise/dovetail neck joints), 1-Button Song-Sketcher syncing ToneForge & FretForge, and complete Google Play .AAB & App Store launch readiness across all 5 apps.",
+  "highlightsTitle": "🆕 LATEST STAGED WAVE — CROSS-APP AUDIO I/O SYNC, TAB S9 SIMPLE/PRO UI, 3D ASSEMBLY CAD, ACOUSTIC CNC PART 4 & SONG-SKETCHER",
+  "summary": "Synchronizes selected audio Input (interface, channel & trim) and Output (Speakers / Headphones / Both) across all 5 Suite apps (Android ContentProvider, Electron IPC & LLIO1_ URL handoff), overhauls Tablet/CAD ergonomics into a Canvas-First Simple/Pro workspace built for Line 6/modeler players, and includes 3D Assembly & Action CAD, Acoustic CNC Part 4, 1-Button Song-Sketcher & Store Launch Lock.",
   "latestHighlights": [
+    {
+      "appId": "ALL_SUITE",
+      "badge": "🎛️ Cross-App Audio I/O Sync",
+      "text": "Pick your audio interface, input channel (1/2/Sum/Auto), DI trim, and Output route (Speakers / Headphones / Both) once and keep it synced across all 5 Suite APKs (SuiteSharedPrefsProvider), Desktop Electron, and cross-app links."
+    },
+    {
+      "appId": "GUITARFORGE",
+      "badge": "📱 Tablet Canvas-First Simple/Pro UI",
+      "text": "Galaxy Tab S9 / tablet CAD overhaul: collapses twin sidebars & 15-button headers into Simple vs. Pro mode, restores the full 1:1 Guitar Body canvas, groups menus with 44px touch targets, adds a dismissible CAD notice banner, and removes internal dev codes."
+    },
+    {
+      "appId": "TONEFORGE",
+      "badge": "🎛️ Play Rig & Output Sync",
+      "text": "Touch tablets default to clean Simple Play Console + 4-stage amp/cab signal chain, syncing live USB Input & Speakers/Headphones output switches cleanly across ToneForge, FretForge, Precision Strobe & EarForge."
+    },
     {
       "appId": "GUITARFORGE",
       "badge": "🎸 GuitarForge",
@@ -27,6 +42,16 @@
   "apps": {
     "GUITARFORGE": [
       {
+        "tag": "AUDIO I/O SYNC",
+        "title": "Universal Input & Output Route Memory Across All 5 Apps",
+        "detail": "Remembers your USB interface/mic, CH1/CH2/Auto channel, DI trim, monitor mute & Speakers/Headphones/Both route across Android SuiteSharedPrefsProvider, Electron IPC, .llbundle backups & LLIO1_ app links with live top-bezel I/O status."
+      },
+      {
+        "tag": "TAB S9 CANVAS UI",
+        "title": "Simple / Pro Mode & Full-Width Tablet CAD Canvas",
+        "detail": "Streams the top bezel to 5 essential controls, gives Simple mode a 4-step workflow & grouped Menu drawer, expands the WideBody 1:1 CAD canvas on <= 1180px tablets, adds a one-tap dismissible CAD notice banner, and removes internal code tags."
+      },
+      {
         "tag": "3D ASSEMBLY CAD",
         "title": "Full-Guitar Assembly & String-Action Clearance Solver",
         "detail": "Links active Body/SplineZ, Neck/Relief, Headstock, Bridge & Pickups to audit Fret 12 action, upper-fret bend choke, pickup pole clearance, pocket screws, nut/saddle break angles & intonation with 1-click Auto-Solve, 3D orbit, .DXF & 8.5×11 PDF."
@@ -44,6 +69,11 @@
     ],
     "TONEFORGE": [
       {
+        "tag": "AUDIO I/O & SIMPLE UI",
+        "title": "Cross-App Audio I/O Sync & Simple Modeler Play Console",
+        "detail": "Syncs selected USB input & Speakers/Headphones output across all 5 APKs (SuiteSharedPrefsProvider + LLIO1_), switches output routes cleanly without WebAudio leaks, and defaults touch tablets to a hardware-style 4-stage Simple signal strip."
+      },
+      {
         "tag": "SONG-SKETCHER",
         "title": "1-Button Song-Sketcher (LLSKETCH1_) & Practice Pack Export",
         "detail": "Combines DrumForge clock sync, live .NAM/synth Rhythm & Lead takes, ergonomic 6-string ASCII .TAB + chord auto-charting, 24-bit stereo .WAV/ZIP Practice Pack export, and direct LLSKETCH1_ handoff to FretForge."
@@ -55,6 +85,11 @@
       }
     ],
     "FRETFORGE": [
+      {
+        "tag": "AUDIO I/O & SIMPLE UI",
+        "title": "Synced Guitar Input, 3-Way Output Routing & Clean Top Bezel",
+        "detail": "Preserves your chosen Guitar Input across boot/Setup, routes Groove, DI Monitor, Mirror Take & Slow-Downer through Speakers/Headphones/Both with Android SuiteSharedPrefsProvider sync, and adopts the streamlined Simple/Pro bezel."
+      },
       {
         "tag": "SONG-SKETCHER",
         "title": "LLSKETCH1_ JamRoom & 3D Highway Practice Ingest",
@@ -68,12 +103,22 @@
     ],
     "PRECISION_STROBE": [
       {
+        "tag": "AUDIO I/O & UI SYNC",
+        "title": "Synced USB Guitar Input, Output Routing & Streamlined Bezel",
+        "detail": "Syncs selected Audio Input & Output route across all 5 Suite apps via SuiteSharedPrefsProvider & LLIO1_, aligns Simple/Pro bezel toggles, and cleans up internal dev badges."
+      },
+      {
         "tag": "STORE & QUARTET SYNC",
         "title": "Ad-Free Store Lock, PrivacyInfo.xcprivacy & Bundle Sync",
         "detail": "Locks ad-free launch config, adds Apple PrivacyInfo.xcprivacy, updates Fastlane 1.1.0 notes, fixes Gradle ANDROID_KEY_ALIAS signing, and syncs Quartet Bundle + Companion Suite + Design System modules."
       }
     ],
     "EARFORGE": [
+      {
+        "tag": "AUDIO I/O & UI SYNC",
+        "title": "Synced USB Guitar Input, Output Routing & Streamlined Bezel",
+        "detail": "Syncs selected Audio Input & Output route across all 5 Suite apps via SuiteSharedPrefsProvider & LLIO1_, routes training playback consistently, and aligns Simple/Pro bezel controls."
+      },
       {
         "tag": "STORE & QUARTET SYNC",
         "title": "Ad-Free Store Lock, PrivacyInfo.xcprivacy & Bundle Sync",
