@@ -2,62 +2,6 @@
   "releaseWindow": "Queued for Next Build Wave",
   "highlightsTitle": "🆕 LATEST WAVE — 5-PART ASSEMBLY .STEP (PCURVEs) + CUTAWAY RIBS + GORE TAP SOLVER, POLY GUITAR-TO-MIDI/MPE + DUAL-IR PHASE LOCK + VST3 v3.5, VIDEO/.TAB MIRROR COACH, 7-FRET SKI-JUMP + SADDLE JIG, CAGED VOICE-LEAD & LAZY BOOT 3.0",
   "summary": "Ships Suite Performance 3.0 (-55% GuitarForge blocking boot JS via transparent lazy proxies + IndexedDB DraftVault), GuitarForge 5-Solid AP214 Assembly .STEP w/ dual PCURVEs + Unrolled Cutaway/Wedge Rib Jigs + Trevor Gore Free-Plate Tap-to-Thickness Solver, ToneForge Zero-Hardware Polyphonic Guitar-to-MIDI/MPE + Sub-Sample Dual-IR Phase Aligner + Native .VST3/.CLAP v3.5 (30 params, Strobe Tuner, Dual-Amp Bi-Amping & MIDI CC Learn), FretForge Frame-Locked Video/.TAB Mirror Coach + Percussive Slap/PM Grader + Chord-Tone Heatmap, Precision Strobe 7-Fret Twist/Ski-Jump Curve Profiler + Live Acoustic Saddle Filing Jig (LLSADDLE1_), and EarForge Position-Locked CAGED Voice-Leading Sprint + 2-Voice Harmony Duet Coach.",
-  "latestHighlights": [
-    "Suite Performance 3.0: -55% eager boot JS via transparent lazy script proxies + idle prewarm & IndexedDB DraftVault (/drafts)",
-    "GuitarForge: 5-Solid 3D Assembly .STEP (AP214 + PCURVEs), Unrolled Cutaway/Wedge Rib Bending Jigs & Gore Free-Plate Tap -> 0.01mm Solver",
-    "ToneForge & Plugin v3.5: Polyphonic Guitar-to-MIDI/MPE, Sub-Sample Dual-IR Phase Aligner, Dual-Amp Bi-Amping, Strobe Tuner & MIDI CC Learn",
-    "FretForge, Strobe & EarForge: Video/.TAB Mirror Coach + Percussive Grader + Heatmap, 7-Fret Curve + Saddle Jig, & CAGED Voice-Lead + Duet Coach"
-  ],
-  "apps": {
-    "GUITARFORGE": [
-      {
-        "tag": "3D ASSEMBLY .STEP & GORE ACOUSTICS",
-        "title": "5-Solid AP214 Assembly .STEP (PCURVEs), Unrolled Cutaway Ribs & Gore Free-Plate Solver",
-        "detail": "Exports full positioned Body+Neck+Bridge+Pickups .STEP assemblies with <= 0.006 mm 2D PCURVEs, unrolled Venetian/Florentine/Manzer rib jigs, and empirical free-plate tap -> 0.01 mm caliper targets."
-      },
-      {
-        "tag": "LAZY BOOT 3.0 & DRAFT VAULT",
-        "title": "55% Faster Cold Boot Lazy Proxies & Crash-Safe DraftVault (/drafts)",
-        "detail": "Defers 4.84 MiB across 44 modal labs via synchronous-safe proxies + idle pre-warming and adds CRC-16 IndexedDB session/CAD snapshot recovery."
-      }
-    ],
-    "TONEFORGE": [
-      {
-        "tag": "POLY-MIDI MPE & DUAL-IR PHASE LOCK",
-        "title": "Zero-Hardware Polyphonic Guitar-to-MIDI (MPE) & Sub-Sample Dual-Cab Phase Aligner",
-        "detail": "Tracks 6-string chords and independent per-string MPE bends over standard 1/4\" guitar input into WebMIDI/DAW Piano Roll, plus 1-click cubic-Lagrange sub-sample Cab IR phase alignment."
-      },
-      {
-        "tag": "NATIVE PLUGIN v3.5 & LAZY BOOT",
-        "title": "ToneForgeStudio .VST3/.CLAP v3.5 (30 Params, Strobe Tuner, Dual-Amp & MIDI CC Learn)",
-        "detail": "Adds header Quadrature Strobe Tuner + Mute, Parallel Stereo Dual-Amp Bi-Amping, Auto-Phase Cab IR lock, 1-click MIDI CC Learn, and -1.51 MiB deferred modal JS boot."
-      }
-    ],
-    "FRETFORGE": [
-      {
-        "tag": "VIDEO MIRROR COACH & GROOVE DSP",
-        "title": "Frame-Locked Local Video + .TAB Mirror/Zoom Coach & Percussive ×/PM Grader",
-        "detail": "Syncs .MP4/.WEBM lesson clips (<1 ms PLL) with 50-125% pitch-locked speed, Lefty/POV mirror flip + hand zoom, and grades percussive thumb-slaps (×) vs tight PM chugs."
-      },
-      {
-        "tag": "CHORD-TONE HEATMAP & LAZY BOOT",
-        "title": "Post-Jam Chord-Tone Landing Neck Heatmap & -1.59 MiB Fast Boot",
-        "detail": "Maps Beat-1 3rd/7th guide-tone landings across the neck, generates custom 4-bar weak-change .TAB drills for 3D Highway, and defers 21 modal labs."
-      }
-    ],
-    "PRECISION_STROBE": [
-      {
-        "tag": "7-FRET NECK CURVE & SADDLE JIG",
-        "title": "7-Station Neck Twist/Ski-Jump Profiler & Live Acoustic Saddle Filing Jig (LLSADDLE1_)",
-        "detail": "Diagnoses upper-fret ski-jumps, bass/treble twist, and S-curves across Frets 1-17, and solves 0.01 mm per-string acoustic saddle crown setbacks (plain vs wound 3G) with 1:1 SVG jig + GuitarForge handoff."
-      }
-    ],
-    "EARFORGE": [
-      {
-        "tag": "CAGED VOICE-LEAD & HARMONY DUET",
-        "title": "Position-Locked CAGED Triad Voice-Leading Sprint & Real-Time 2-Voice Harmony Duet Coach",
-        "detail": "Grades <= 2-fret silky voice-leading inside locked 4-fret boxes (touch or live guitar mic) and coaches diatonic 3rd/5th/6th vocal/guitar harmonies while catching parallel-interval traps."
-      }
-    ]
-  }
+  "latestHighlights": [],
+  "apps": {}
 }

@@ -1,14 +1,14 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-06T22:07:29Z",
+  "updatedAt": "2026-12-06T23:50:27Z",
   "hubUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/#guitarforge",
-      "sha256": "c044128a4fbb",
-      "sizeMb": "8.16",
+      "sha256": "abce7323b4e1",
+      "sizeMb": "8.20",
       "releaseHistory": [
         {
           "seq": 1,
@@ -544,15 +544,28 @@
             "Top-Bezel Focus Lens, 3-Step Spotlight Tour, asar Fast-Boot & 1-Click DAW Plugin Installer",
             "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
           ]
+        },
+        {
+          "seq": 44,
+          "androidVersionCode": 2152,
+          "swBuild": 831,
+          "sha256": "abce7323b4e1",
+          "sizeMb": "8.20",
+          "updatedAt": "2026-12-06T23:50:27Z",
+          "notes": [
+            "5-Solid AP214 Assembly .STEP (PCURVEs), Unrolled Cutaway Ribs & Gore Free-Plate Solver",
+            "55% Faster Cold Boot Lazy Proxies & Crash-Safe DraftVault (/drafts)",
+            "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
+          ]
         }
       ],
-      "releaseSeq": 43,
-      "androidVersionCode": 2151,
-      "swBuild": 830,
-      "updatedAt": "2026-12-06T22:07:29Z",
+      "releaseSeq": 44,
+      "androidVersionCode": 2152,
+      "swBuild": 831,
+      "updatedAt": "2026-12-06T23:50:27Z",
       "whatsNew": [
-        "Sculpted NURBS .STEP AP214 Exporter & 2-Sided / 4th-Axis Neck CNC Suite",
-        "Top-Bezel Focus Lens, 3-Step Spotlight Tour, asar Fast-Boot & 1-Click DAW Plugin Installer",
+        "5-Solid AP214 Assembly .STEP (PCURVEs), Unrolled Cutaway Ribs & Gore Free-Plate Solver",
+        "55% Faster Cold Boot Lazy Proxies & Crash-Safe DraftVault (/drafts)",
         "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
       ]
     },
@@ -560,8 +573,8 @@
       "version": "1.1.0",
       "apkUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/#toneforge",
-      "sha256": "a9987c352ad2",
-      "sizeMb": "10.55",
+      "sha256": "2b5ff63e278b",
+      "sizeMb": "10.58",
       "releaseHistory": [
         {
           "seq": 1,
@@ -854,15 +867,28 @@
             "Suite Focus Lens, 3-Step Spotlight Tour & -O2 Android Beta Updater",
             "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
           ]
+        },
+        {
+          "seq": 25,
+          "androidVersionCode": 2069,
+          "swBuild": 526,
+          "sha256": "2b5ff63e278b",
+          "sizeMb": "10.58",
+          "updatedAt": "2026-12-06T23:50:27Z",
+          "notes": [
+            "Zero-Hardware Polyphonic Guitar-to-MIDI (MPE) & Sub-Sample Dual-Cab Phase Aligner",
+            "ToneForgeStudio .VST3/.CLAP v3.5 (30 Params, Strobe Tuner, Dual-Amp & MIDI CC Learn)",
+            "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
+          ]
         }
       ],
-      "releaseSeq": 24,
-      "androidVersionCode": 2068,
-      "swBuild": 525,
-      "updatedAt": "2026-12-06T22:07:29Z",
+      "releaseSeq": 25,
+      "androidVersionCode": 2069,
+      "swBuild": 526,
+      "updatedAt": "2026-12-06T23:50:27Z",
       "whatsNew": [
-        "ToneForgeStudio .VST3 & .CLAP v3.0 (24 Params, <11ms Virtual Capo & 4-Tab GUI)",
-        "Suite Focus Lens, 3-Step Spotlight Tour & -O2 Android Beta Updater",
+        "Zero-Hardware Polyphonic Guitar-to-MIDI (MPE) & Sub-Sample Dual-Cab Phase Aligner",
+        "ToneForgeStudio .VST3/.CLAP v3.5 (30 Params, Strobe Tuner, Dual-Amp & MIDI CC Learn)",
         "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
       ]
     },
@@ -870,8 +896,8 @@
       "version": "1.1.0",
       "apkUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/#fretforge",
-      "sha256": "261362ebbd82",
-      "sizeMb": "10.36",
+      "sha256": "8e323bed4a46",
+      "sizeMb": "10.39",
       "releaseHistory": [
         {
           "seq": 1,
@@ -1187,15 +1213,28 @@
             "Suite Focus Lens, 3-Step Spotlight Tour & -O2 Android Beta Updater",
             "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
           ]
+        },
+        {
+          "seq": 27,
+          "androidVersionCode": 2093,
+          "swBuild": 136,
+          "sha256": "8e323bed4a46",
+          "sizeMb": "10.39",
+          "updatedAt": "2026-12-06T23:50:27Z",
+          "notes": [
+            "Frame-Locked Local Video + .TAB Mirror/Zoom Coach & Percussive ×/PM Grader",
+            "Post-Jam Chord-Tone Landing Neck Heatmap & -1.59 MiB Fast Boot",
+            "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
+          ]
         }
       ],
-      "releaseSeq": 26,
-      "androidVersionCode": 2092,
-      "swBuild": 135,
-      "updatedAt": "2026-12-06T22:07:29Z",
+      "releaseSeq": 27,
+      "androidVersionCode": 2093,
+      "swBuild": 136,
+      "updatedAt": "2026-12-06T23:50:27Z",
       "whatsNew": [
-        "String-by-String Polyphonic 3D Highway Chord Grader & Clarity Jewels",
-        "Suite Focus Lens, 3-Step Spotlight Tour & -O2 Android Beta Updater",
+        "Frame-Locked Local Video + .TAB Mirror/Zoom Coach & Percussive ×/PM Grader",
+        "Post-Jam Chord-Tone Landing Neck Heatmap & -1.59 MiB Fast Boot",
         "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
       ]
     },
@@ -1203,8 +1242,8 @@
       "version": "1.1.0",
       "apkUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/#strobe",
-      "sha256": "a081519e22de",
-      "sizeMb": "10.81",
+      "sha256": "0616f4d17f30",
+      "sizeMb": "10.83",
       "releaseHistory": [
         {
           "seq": 1,
@@ -1519,15 +1558,26 @@
             "Suite Focus Lens, 3-Step Spotlight Tour & -O2 Android Beta Updater",
             "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
           ]
+        },
+        {
+          "seq": 27,
+          "androidVersionCode": 2078,
+          "swBuild": 101,
+          "sha256": "0616f4d17f30",
+          "sizeMb": "10.83",
+          "updatedAt": "2026-12-06T23:50:27Z",
+          "notes": [
+            "7-Station Neck Twist/Ski-Jump Profiler & Live Acoustic Saddle Filing Jig (LLSADDLE1_)",
+            "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
+          ]
         }
       ],
-      "releaseSeq": 26,
-      "androidVersionCode": 2077,
-      "swBuild": 100,
-      "updatedAt": "2026-12-06T22:07:29Z",
+      "releaseSeq": 27,
+      "androidVersionCode": 2078,
+      "swBuild": 101,
+      "updatedAt": "2026-12-06T23:50:27Z",
       "whatsNew": [
-        "Guided 4-Stage 6-String Setup & Health Scan + Printable 8.5\"x11\" Rx Sheet",
-        "Suite Focus Lens, 3-Step Spotlight Tour & -O2 Android Beta Updater",
+        "7-Station Neck Twist/Ski-Jump Profiler & Live Acoustic Saddle Filing Jig (LLSADDLE1_)",
         "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
       ]
     },
@@ -1535,8 +1585,8 @@
       "version": "1.1.0",
       "apkUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/EarForge-GoldenEarGym-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/#earforge",
-      "sha256": "3f7510b55f7e",
-      "sizeMb": "9.93",
+      "sha256": "d0406eb70015",
+      "sizeMb": "9.96",
       "releaseHistory": [
         {
           "seq": 1,
@@ -1814,14 +1864,26 @@
             "Top-Bezel Focus Lens, 3-Step Spotlight Tour & -O2 Android Beta Updater",
             "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
           ]
+        },
+        {
+          "seq": 24,
+          "androidVersionCode": 2035,
+          "swBuild": 245,
+          "sha256": "d0406eb70015",
+          "sizeMb": "9.96",
+          "updatedAt": "2026-12-06T23:50:27Z",
+          "notes": [
+            "Position-Locked CAGED Triad Voice-Leading Sprint & Real-Time 2-Voice Harmony Duet Coach",
+            "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
+          ]
         }
       ],
-      "releaseSeq": 23,
-      "androidVersionCode": 2034,
-      "swBuild": 244,
-      "updatedAt": "2026-12-06T22:07:29Z",
+      "releaseSeq": 24,
+      "androidVersionCode": 2035,
+      "swBuild": 245,
+      "updatedAt": "2026-12-06T23:50:27Z",
       "whatsNew": [
-        "Top-Bezel Focus Lens, 3-Step Spotlight Tour & -O2 Android Beta Updater",
+        "Position-Locked CAGED Triad Voice-Leading Sprint & Real-Time 2-Voice Harmony Duet Coach",
         "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
       ]
     }
@@ -1829,12 +1891,12 @@
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 14,
+      "seq": 15,
       "version": "1.1.0",
       "exeUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "c5b1bc3f5673",
-      "sizeMb": "89.23",
-      "updatedAt": "2026-12-06T22:07:29Z",
+      "sha256": "d15070eeca28",
+      "sizeMb": "89.37",
+      "updatedAt": "2026-12-06T23:50:27Z",
       "notes": [
         "Updated 5-App Quartet Desktop Workstation with latest Suite web bundles & low-latency bridge",
         "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
@@ -1995,148 +2057,38 @@
             "Updated 5-App Quartet Desktop Workstation with latest Suite web bundles & low-latency bridge",
             "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
           ]
+        },
+        {
+          "seq": 15,
+          "version": "1.1.0",
+          "sha256": "d15070eeca28",
+          "sizeMb": "89.37",
+          "updatedAt": "2026-12-06T23:50:27Z",
+          "notes": [
+            "Updated 5-App Quartet Desktop Workstation with latest Suite web bundles & low-latency bridge",
+            "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
+          ]
         }
       ]
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-06T23:43:25Z",
+    "updatedAt": "2026-12-06T23:50:28Z",
     "releaseWindow": "Queued for Next Build Wave",
     "highlightsTitle": "🆕 LATEST WAVE — 5-PART ASSEMBLY .STEP (PCURVEs) + CUTAWAY RIBS + GORE TAP SOLVER, POLY GUITAR-TO-MIDI/MPE + DUAL-IR PHASE LOCK + VST3 v3.5, VIDEO/.TAB MIRROR COACH, 7-FRET SKI-JUMP + SADDLE JIG, CAGED VOICE-LEAD & LAZY BOOT 3.0",
     "summary": "Ships Suite Performance 3.0 (-55% GuitarForge blocking boot JS via transparent lazy proxies + IndexedDB DraftVault), GuitarForge 5-Solid AP214 Assembly .STEP w/ dual PCURVEs + Unrolled Cutaway/Wedge Rib Jigs + Trevor Gore Free-Plate Tap-to-Thickness Solver, ToneForge Zero-Hardware Polyphonic Guitar-to-MIDI/MPE + Sub-Sample Dual-IR Phase Aligner + Native .VST3/.CLAP v3.5 (30 params, Strobe Tuner, Dual-Amp Bi-Amping & MIDI CC Learn), FretForge Frame-Locked Video/.TAB Mirror Coach + Percussive Slap/PM Grader + Chord-Tone Heatmap, Precision Strobe 7-Fret Twist/Ski-Jump Curve Profiler + Live Acoustic Saddle Filing Jig (LLSADDLE1_), and EarForge Position-Locked CAGED Voice-Leading Sprint + 2-Voice Harmony Duet Coach.",
-    "latestHighlights": [
-      "Suite Performance 3.0: -55% eager boot JS via transparent lazy script proxies + idle prewarm & IndexedDB DraftVault (/drafts)",
-      "GuitarForge: 5-Solid 3D Assembly .STEP (AP214 + PCURVEs), Unrolled Cutaway/Wedge Rib Bending Jigs & Gore Free-Plate Tap -> 0.01mm Solver",
-      "ToneForge & Plugin v3.5: Polyphonic Guitar-to-MIDI/MPE, Sub-Sample Dual-IR Phase Aligner, Dual-Amp Bi-Amping, Strobe Tuner & MIDI CC Learn",
-      "FretForge, Strobe & EarForge: Video/.TAB Mirror Coach + Percussive Grader + Heatmap, 7-Fret Curve + Saddle Jig, & CAGED Voice-Lead + Duet Coach"
-    ],
-    "totalItems": 8,
-    "apps": {
-      "TONEFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "93dd331",
-            "dateIso": "2026-12-06T16:43:20-07:00",
-            "subject": "feat(toneforge): Polyphonic Guitar-to-MIDI (MPE), Sub-Sample Dual-IR Phase Aligner, VST3/CLAP v3.5 & Lazy Boot 3.0"
-          }
-        ],
-        "publishedSwBuild": 525,
-        "targetSwBuild": 526,
-        "updatedAt": "2026-12-06T16:43:20-07:00",
-        "items": [
-          {
-            "tag": "POLY-MIDI MPE & DUAL-IR PHASE LOCK",
-            "title": "Zero-Hardware Polyphonic Guitar-to-MIDI (MPE) & Sub-Sample Dual-Cab Phase Aligner",
-            "detail": "Tracks 6-string chords and independent per-string MPE bends over standard 1/4\" guitar input into WebMIDI/DAW Piano Roll, plus 1-click cubic-Lagrange sub-sample Cab IR phase alignment."
-          },
-          {
-            "tag": "NATIVE PLUGIN v3.5 & LAZY BOOT",
-            "title": "ToneForgeStudio .VST3/.CLAP v3.5 (30 Params, Strobe Tuner, Dual-Amp & MIDI CC Learn)",
-            "detail": "Adds header Quadrature Strobe Tuner + Mute, Parallel Stereo Dual-Amp Bi-Amping, Auto-Phase Cab IR lock, 1-click MIDI CC Learn, and -1.51 MiB deferred modal JS boot."
-          }
-        ]
-      },
-      "FRETFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "3c4c0ed",
-            "dateIso": "2026-12-06T16:43:20-07:00",
-            "subject": "feat(fretforge): Frame-Locked Video/.TAB Mirror Coach, Percussive Slap/PM Grader, Chord-Tone Heatmap & Lazy Boot 3.0"
-          }
-        ],
-        "publishedSwBuild": 135,
-        "targetSwBuild": 136,
-        "updatedAt": "2026-12-06T16:43:20-07:00",
-        "items": [
-          {
-            "tag": "VIDEO MIRROR COACH & GROOVE DSP",
-            "title": "Frame-Locked Local Video + .TAB Mirror/Zoom Coach & Percussive ×/PM Grader",
-            "detail": "Syncs .MP4/.WEBM lesson clips (<1 ms PLL) with 50-125% pitch-locked speed, Lefty/POV mirror flip + hand zoom, and grades percussive thumb-slaps (×) vs tight PM chugs."
-          },
-          {
-            "tag": "CHORD-TONE HEATMAP & LAZY BOOT",
-            "title": "Post-Jam Chord-Tone Landing Neck Heatmap & -1.59 MiB Fast Boot",
-            "detail": "Maps Beat-1 3rd/7th guide-tone landings across the neck, generates custom 4-bar weak-change .TAB drills for 3D Highway, and defers 21 modal labs."
-          }
-        ]
-      },
-      "GUITARFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "f980868",
-            "dateIso": "2026-12-06T16:43:25-07:00",
-            "subject": "feat(cad,suite): 5-Solid Assembly .STEP (PCURVEs), Unrolled Cutaway Ribs, Gore Tap Solver, Lazy Boot 3.0 & DraftVault"
-          }
-        ],
-        "publishedSwBuild": 830,
-        "targetSwBuild": 831,
-        "updatedAt": "2026-12-06T16:43:25-07:00",
-        "items": [
-          {
-            "tag": "3D ASSEMBLY .STEP & GORE ACOUSTICS",
-            "title": "5-Solid AP214 Assembly .STEP (PCURVEs), Unrolled Cutaway Ribs & Gore Free-Plate Solver",
-            "detail": "Exports full positioned Body+Neck+Bridge+Pickups .STEP assemblies with <= 0.006 mm 2D PCURVEs, unrolled Venetian/Florentine/Manzer rib jigs, and empirical free-plate tap -> 0.01 mm caliper targets."
-          },
-          {
-            "tag": "LAZY BOOT 3.0 & DRAFT VAULT",
-            "title": "55% Faster Cold Boot Lazy Proxies & Crash-Safe DraftVault (/drafts)",
-            "detail": "Defers 4.84 MiB across 44 modal labs via synchronous-safe proxies + idle pre-warming and adds CRC-16 IndexedDB session/CAD snapshot recovery."
-          }
-        ]
-      },
-      "PRECISION_STROBE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "f2454aa",
-            "dateIso": "2026-12-06T16:43:21-07:00",
-            "subject": "feat(strobe): 7-Station Neck Curve/Ski-Jump Profiler, Live Acoustic Saddle Jig (LLSADDLE1_) & Lazy Boot 3.0"
-          }
-        ],
-        "publishedSwBuild": 100,
-        "targetSwBuild": 101,
-        "updatedAt": "2026-12-06T16:43:21-07:00",
-        "items": [
-          {
-            "tag": "7-FRET NECK CURVE & SADDLE JIG",
-            "title": "7-Station Neck Twist/Ski-Jump Profiler & Live Acoustic Saddle Filing Jig (LLSADDLE1_)",
-            "detail": "Diagnoses upper-fret ski-jumps, bass/treble twist, and S-curves across Frets 1-17, and solves 0.01 mm per-string acoustic saddle crown setbacks (plain vs wound 3G) with 1:1 SVG jig + GuitarForge handoff."
-          }
-        ]
-      },
-      "EARFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "7ca1418",
-            "dateIso": "2026-12-06T16:43:21-07:00",
-            "subject": "feat(earforge): Position-Locked CAGED Voice-Leading Sprint, 2-Voice Harmony Duet Coach & Lazy Boot 3.0"
-          }
-        ],
-        "publishedSwBuild": 244,
-        "targetSwBuild": 245,
-        "updatedAt": "2026-12-06T16:43:21-07:00",
-        "items": [
-          {
-            "tag": "CAGED VOICE-LEAD & HARMONY DUET",
-            "title": "Position-Locked CAGED Triad Voice-Leading Sprint & Real-Time 2-Voice Harmony Duet Coach",
-            "detail": "Grades <= 2-fret silky voice-leading inside locked 4-fret boxes (touch or live guitar mic) and coaches diatonic 3rd/5th/6th vocal/guitar harmonies while catching parallel-interval traps."
-          }
-        ]
-      }
-    }
+    "latestHighlights": [],
+    "totalItems": 0,
+    "apps": {}
   },
   "plugins": {
     "win": {
-      "version": "3.0.0",
+      "version": "3.5.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "40b3adcceb93",
-      "sizeMb": "0.29",
-      "updatedAt": "2026-12-06T22:07:29Z"
+      "sha256": "7ff2fe8e231e",
+      "sizeMb": "0.31",
+      "updatedAt": "2026-12-06T23:50:27Z"
     },
     "mac": {
       "version": "2.1.0",
