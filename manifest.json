@@ -1776,7 +1776,7 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-06T03:49:45Z",
+    "updatedAt": "2026-12-06T04:10:40Z",
     "releaseWindow": "Queued for Next Build Wave",
     "highlightsTitle": "🆕 LATEST STAGED WAVE — CROSS-APP AUDIO I/O SYNC, TAB S9 SIMPLE/PRO UI, 3D ASSEMBLY CAD, ACOUSTIC CNC PART 4 & SONG-SKETCHER",
     "summary": "Automatically defaults audio Output to whatever active device your PC, Mac, tablet, or phone is using (with 1-click Current Device / Speakers / Headphones / Both overrides), adds an instant Top-Bezel Input Trim slider (-24 to +18 dB) right at the top of every app to tame hot/distorted pickups without opening menus, syncs Audio Input & Output across all 5 Suite apps, overhauls Tablet/CAD ergonomics into a Canvas-First Simple/Pro workspace, and includes 3D Assembly & Action CAD, Acoustic CNC Part 4, 1-Button Song-Sketcher & Store Launch Lock.",
@@ -1820,8 +1820,13 @@
     "totalItems": 15,
     "apps": {
       "TONEFORGE": {
-        "commitsAhead": 3,
+        "commitsAhead": 4,
         "commits": [
+          {
+            "hash": "d2f53bc",
+            "dateIso": "2026-12-05T21:10:39-07:00",
+            "subject": "Fix Menu drawer occlusion behind active Sidecar & lock live note/dB box widths"
+          },
           {
             "hash": "c775937",
             "dateIso": "2026-12-05T20:48:29-07:00",
@@ -1839,8 +1844,8 @@
           }
         ],
         "publishedSwBuild": 517,
-        "targetSwBuild": 520,
-        "updatedAt": "2026-12-05T20:48:29-07:00",
+        "targetSwBuild": 521,
+        "updatedAt": "2026-12-05T21:10:39-07:00",
         "items": [
           {
             "tag": "AUDIO I/O & SIMPLE UI",
@@ -1860,8 +1865,13 @@
         ]
       },
       "FRETFORGE": {
-        "commitsAhead": 3,
+        "commitsAhead": 4,
         "commits": [
+          {
+            "hash": "be5e1d5",
+            "dateIso": "2026-12-05T21:10:39-07:00",
+            "subject": "Fix Menu drawer occlusion behind active Sidecar & lock live note/dB box widths"
+          },
           {
             "hash": "a6218d6",
             "dateIso": "2026-12-05T20:48:29-07:00",
@@ -1879,8 +1889,8 @@
           }
         ],
         "publishedSwBuild": 127,
-        "targetSwBuild": 130,
-        "updatedAt": "2026-12-05T20:48:29-07:00",
+        "targetSwBuild": 131,
+        "updatedAt": "2026-12-05T21:10:39-07:00",
         "items": [
           {
             "tag": "AUDIO I/O & SIMPLE UI",
@@ -1900,8 +1910,13 @@
         ]
       },
       "GUITARFORGE": {
-        "commitsAhead": 3,
+        "commitsAhead": 4,
         "commits": [
+          {
+            "hash": "ae0e01d",
+            "dateIso": "2026-12-05T21:10:39-07:00",
+            "subject": "Fix Menu drawer occlusion behind active Sidecar & lock live note/dB box widths"
+          },
           {
             "hash": "d8721bb",
             "dateIso": "2026-12-05T20:48:29-07:00",
@@ -1919,8 +1934,8 @@
           }
         ],
         "publishedSwBuild": 820,
-        "targetSwBuild": 823,
-        "updatedAt": "2026-12-05T20:48:29-07:00",
+        "targetSwBuild": 824,
+        "updatedAt": "2026-12-05T21:10:39-07:00",
         "items": [
           {
             "tag": "AUDIO I/O SYNC",
@@ -1950,8 +1965,13 @@
         ]
       },
       "PRECISION_STROBE": {
-        "commitsAhead": 3,
+        "commitsAhead": 4,
         "commits": [
+          {
+            "hash": "93ba9e7",
+            "dateIso": "2026-12-05T21:10:39-07:00",
+            "subject": "Fix Menu drawer occlusion behind active Sidecar & lock live note/dB box widths"
+          },
           {
             "hash": "3b362f6",
             "dateIso": "2026-12-05T20:48:28-07:00",
@@ -1969,8 +1989,8 @@
           }
         ],
         "publishedSwBuild": 92,
-        "targetSwBuild": 95,
-        "updatedAt": "2026-12-05T20:48:28-07:00",
+        "targetSwBuild": 96,
+        "updatedAt": "2026-12-05T21:10:39-07:00",
         "items": [
           {
             "tag": "AUDIO I/O & UI SYNC",
@@ -1985,8 +2005,13 @@
         ]
       },
       "EARFORGE": {
-        "commitsAhead": 3,
+        "commitsAhead": 4,
         "commits": [
+          {
+            "hash": "7ec7ebe",
+            "dateIso": "2026-12-05T21:10:39-07:00",
+            "subject": "Fix Menu drawer occlusion behind active Sidecar & lock live note/dB box widths"
+          },
           {
             "hash": "a676b04",
             "dateIso": "2026-12-05T20:48:28-07:00",
@@ -2004,8 +2029,8 @@
           }
         ],
         "publishedSwBuild": 236,
-        "targetSwBuild": 239,
-        "updatedAt": "2026-12-05T20:48:28-07:00",
+        "targetSwBuild": 240,
+        "updatedAt": "2026-12-05T21:10:39-07:00",
         "items": [
           {
             "tag": "AUDIO I/O & UI SYNC",
