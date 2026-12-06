@@ -1,14 +1,14 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-06T12:21:21Z",
+  "updatedAt": "2026-12-06T12:34:00Z",
   "hubUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/#guitarforge",
-      "sha256": "9a857fa3d143",
-      "sizeMb": "9.99",
+      "sha256": "fa4ad2b75c70",
+      "sizeMb": "10.15",
       "releaseHistory": [
         {
           "seq": 1,
@@ -504,17 +504,31 @@
             "Neck/Headstock/Fretboard Multi-Op CAM, 5-Pc/Skunk, Fitment & 9-Ch Guide",
             "Body Tonewoods, Laminating, Caps, Veneers, Flip-Pins & 8-Ch CNC Guide"
           ]
+        },
+        {
+          "seq": 41,
+          "androidVersionCode": 2149,
+          "swBuild": 828,
+          "sha256": "fa4ad2b75c70",
+          "sizeMb": "10.15",
+          "updatedAt": "2026-12-06T12:34:00Z",
+          "notes": [
+            "Scanned-PDF PhotoTrace, Pickguard/Knob CAM Filter, Pre-CAM Checklist & WASAPI Desktop",
+            "Streamlined 1:1 Body CAD, Multi-View Lasso, 11 Bodies & 2-Sided CNC",
+            "1-Tap StudioMesh Second-Screen Cockpit & Audio I/O Sync",
+            "Full-Guitar Assembly & String-Action Clearance Solver"
+          ]
         }
       ],
-      "releaseSeq": 40,
-      "androidVersionCode": 2146,
-      "swBuild": 820,
-      "updatedAt": "2026-12-05T21:07:54Z",
+      "releaseSeq": 41,
+      "androidVersionCode": 2149,
+      "swBuild": 828,
+      "updatedAt": "2026-12-06T12:34:00Z",
       "whatsNew": [
-        "Authentic 1:1 Body/Headstock Silhouettes, Zero-Lag DOM/React & Live Sliders",
-        "Safe-Z/Y=0 Multi-Scale Neck CAM, 8-Ch Setup Masterclass, LLNUT1_ & Master .ZIP",
-        "Neck/Headstock/Fretboard Multi-Op CAM, 5-Pc/Skunk, Fitment & 9-Ch Guide",
-        "Body Tonewoods, Laminating, Caps, Veneers, Flip-Pins & 8-Ch CNC Guide"
+        "Scanned-PDF PhotoTrace, Pickguard/Knob CAM Filter, Pre-CAM Checklist & WASAPI Desktop",
+        "Streamlined 1:1 Body CAD, Multi-View Lasso, 11 Bodies & 2-Sided CNC",
+        "1-Tap StudioMesh Second-Screen Cockpit & Audio I/O Sync",
+        "Full-Guitar Assembly & String-Action Clearance Solver"
       ]
     },
     "TONEFORGE": {
@@ -1694,12 +1708,12 @@
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 11,
+      "seq": 12,
       "version": "1.1.0",
       "exeUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "2ad3e130e136",
-      "sizeMb": "89.05",
-      "updatedAt": "2026-12-05T21:07:54Z",
+      "sha256": "d5ae5bd0ce51",
+      "sizeMb": "89.60",
+      "updatedAt": "2026-12-06T12:34:00Z",
       "notes": [
         "Updated 5-App Quartet Desktop Workstation with latest Suite web bundles & low-latency bridge",
         "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
@@ -1827,155 +1841,29 @@
             "Updated 5-App Quartet Desktop Workstation with latest Suite web bundles & low-latency bridge",
             "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
           ]
+        },
+        {
+          "seq": 12,
+          "version": "1.1.0",
+          "sha256": "d5ae5bd0ce51",
+          "sizeMb": "89.60",
+          "updatedAt": "2026-12-06T12:34:00Z",
+          "notes": [
+            "Updated 5-App Quartet Desktop Workstation with latest Suite web bundles & low-latency bridge",
+            "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
+          ]
         }
       ]
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-06T12:21:21Z",
+    "updatedAt": "2026-12-06T12:34:01Z",
     "releaseWindow": "Queued for Next Build Wave",
     "highlightsTitle": "🆕 LATEST STAGED WAVE — NATIVE PLUGIN v2.1 GUI + DAW 3.0 WARP/FREEZE, WASAPI+PYTORCH DESKTOP, BLUEPRINT CAD CAM, NATIVE PITCH & STORE BILLING",
     "summary": "Adds ToneForge Native .CLAP/.VST3/.AU Plugin v2.1 Studio Brass GUI + .ZIP downloads + DAW 3.0 WSOLA Elastic Warp Markers & .NAM Track Freeze, GuitarForge Desktop <10ms WASAPI + :9482 .NAM Trainer + Scanned-PDF PhotoTrace & Pickguard/Pre-CAM CAD, Native C++17 AAudio/WASAPI pitch capture in Precision Strobe & EarForge, live StudioMesh DSP/transport controls across the Suite, and StoreKit 2 / Play Billing LLPRO Pro bridge.",
-    "latestHighlights": [
-      {
-        "appId": "TONEFORGE",
-        "badge": "🎛️ Native Plugin v2.1 + DAW 3.0 Warp/Freeze",
-        "text": "Embeds Studio Brass Win32 GUI + .NAM/.WAV loaders in ToneForgeStudio .CLAP/.VST3/.AU plugins (cross-platform .ZIP downloads) alongside DAW 3.0 WSOLA Elastic Audio Warp Markers & 1-click .NAM Track Freeze."
-      },
-      {
-        "appId": "GUITARFORGE",
-        "badge": "📐 Blueprint Intelligence & Desktop WASAPI+",
-        "text": "Routes scanned PDFs to PhotoTrace, filters PICKGUARD_OVERLAY & speed-knob circles out of CAM, adds interactive Pre-CAM Checklist + outward contour offset fix, and ships Desktop <10 ms WASAPI host + :9482 .NAM trainer."
-      },
-      {
-        "appId": "PRECISION_STROBE",
-        "badge": "⚡ Native C++17 AAudio/WASAPI Pitch + StudioMesh",
-        "text": "Adds lock-free C++17 AAudio/WASAPI silent pitch capture (LL_NativePitchInput) plus live StudioMesh tuning, strobe mode & calibration control alongside EarForge Native Pitch."
-      },
-      {
-        "appId": "ALL_SUITE",
-        "badge": "💳 Shared Android Signing & StoreKit2 / Play Billing",
-        "text": "Configures all 5 GitHub Actions Store signing secrets and wires StoreKit 2 (iOS) + Play Digital Goods (Android) verified receipt -> deterministic LLPRO Pro key redemption across all 5 apps."
-      },
-      {
-        "appId": "GUITARFORGE",
-        "badge": "🎸 1:1 Body CAD + 2-Sided CNC 2.0",
-        "text": "Streamlined 1:1 Guitar Body CAD (side pill-box menus + popups), Multi-View PDF/PSD Crop & Body/Cavity Extractor, 5 new Bass/Semi-Hollow/Neck-Thru/ERG bodies + 6 hardware templates, true 3-Op 2-Sided Wood CNC (.ZIP across 5 controllers), and 2D Acoustic Top/Back Graduation Maps + 4 Bridge styles."
-      },
-      {
-        "appId": "TONEFORGE",
-        "badge": "🎙️ .NAM Capture + Native Plugin v2",
-        "text": "In-app .NAM Amp/Pedal Capture Station (SoloCaster Split L/R Safe Re-Amp Wizard, Linear/LSTM/WaveNet JS trainer & GPU Sidecar) paired with real DAW-loadable .CLAP 1.2 / .VST3 COM / .AUv2 plugins."
-      },
-      {
-        "appId": "TONEFORGE",
-        "badge": "🎚️ DAW 3.0 Multi-Clip + Piano Roll",
-        "text": "Upgrades ToneForge DAW to non-linear track clips (drag, split, trim, loop, equal-power crossfades), Bar-Range Auto-Punch recording, tempo/meter maps, and an interactive Drum/Bass/Synth MIDI Piano Roll."
-      },
-      {
-        "appId": "FRETFORGE",
-        "badge": "🎯 Expressive Highway + Trading 4s",
-        "text": "Rocksmith-grade 3D bend ramps, slide rails, legato arcs, vibrato & octave-aware grading, plus Trading-4s AI Soloist Bandmate with motif/Beat-1 resolution scoring."
-      },
-      {
-        "appId": "PRECISION_STROBE",
-        "badge": "🎛️ 60fps Poly 6-Strobe Matrix",
-        "text": "Continuous 60 fps simultaneous 6-string harmonic-cancelled quadrature I/Q Strobe Matrix across open tunings and 9 chord voicings with live LED locks & peg-turn coaching."
-      },
-      {
-        "appId": "ALL_SUITE",
-        "badge": "📡 StudioMesh LAN Second-Screen",
-        "text": "1-tap RFC 6455 LAN WebSocket & BroadcastChannel StudioMesh turning tablets into full-screen Stage Floorboards, 1:1 Solder Teleprompters, Giant Stage Strobes & DAW Transports."
-      },
-      {
-        "appId": "EARFORGE",
-        "badge": "🎤 Sing-Back & Staff/TAB Dictation",
-        "text": "Real-time Drone Scale-Degree Sight-Singing over tonic pads and interactive 8vb Staff + 1-position Guitar TAB Melodic Dictation with LLEAR1_ FretForge Rx sync."
-      }
-    ],
-    "totalItems": 6,
-    "apps": {
-      "GUITARFORGE": {
-        "commitsAhead": 8,
-        "commits": [
-          {
-            "hash": "80f7358",
-            "dateIso": "2026-12-06T05:10:46-07:00",
-            "subject": "feat(guitarforge): Blueprint Pickguard/Scan/Pre-CAM CAD, WASAPI+PyTorch Desktop .EXE, StudioMesh LAN & Store signing (v828)"
-          },
-          {
-            "hash": "cc2318e",
-            "dateIso": "2026-12-05T23:17:57-07:00",
-            "subject": "Add Blueprint Multi-View Crop/Chaining, Bass/335/ERG Bodies, 2-Sided CNC, Acoustic Graduation & StudioMesh LAN Hub (v827)"
-          },
-          {
-            "hash": "b63d409",
-            "dateIso": "2026-12-05T21:36:07-07:00",
-            "subject": "Fix CAD modal z-order, CadViewer height, popup docking, spline canvas bar & PhotoTrace auto-close (v826)"
-          },
-          {
-            "hash": "2277808",
-            "dateIso": "2026-12-05T21:27:27-07:00",
-            "subject": "Streamline 1:1 Guitar Body CAD UI with side pill menus and popups"
-          },
-          {
-            "hash": "ae0e01d",
-            "dateIso": "2026-12-05T21:10:39-07:00",
-            "subject": "Fix Menu drawer occlusion behind active Sidecar & lock live note/dB box widths"
-          },
-          {
-            "hash": "d8721bb",
-            "dateIso": "2026-12-05T20:48:29-07:00",
-            "subject": "feat(audio-io): auto-select current device output default & inline top-bezel input trim slider"
-          },
-          {
-            "hash": "a8794ca",
-            "dateIso": "2026-12-05T19:51:02-07:00",
-            "subject": "feat(ux,audio): universal cross-app Audio I/O sync, Tab S9 Canvas-First CAD UI & Simple/Pro mode (v822)"
-          },
-          {
-            "hash": "4aed5f6",
-            "dateIso": "2026-12-05T15:35:58-07:00",
-            "subject": "feat: 3D Assembly & Action CAD, Acoustic Sides/Joint CNC Part 4 & Play/iOS Store Launch Lock (v821)"
-          }
-        ],
-        "publishedSwBuild": 820,
-        "targetSwBuild": 828,
-        "updatedAt": "2026-12-06T05:10:46-07:00",
-        "items": [
-          {
-            "tag": "BLUEPRINT & DESKTOP .EXE",
-            "title": "Scanned-PDF PhotoTrace, Pickguard/Knob CAM Filter, Pre-CAM Checklist & WASAPI Desktop",
-            "detail": "Auto-routes framed-JPEG PDFs to PhotoTrace, keeps PICKGUARD_OVERLAY & cosmetic knob callouts out of CAM cuts, adds Pre-CAM Checklist + outward contour fix, packages <10 ms WASAPI + :9482 .NAM trainer + LAN StudioMesh in the Windows .EXE, and wires StoreKit2/Play Billing LLPRO."
-          },
-          {
-            "tag": "CAD & CNC 2.0",
-            "title": "Streamlined 1:1 Body CAD, Multi-View Lasso, 11 Bodies & 2-Sided CNC",
-            "detail": "Opens CAD directly onto a full-width 1:1 Body canvas with categorized side pill menus & docked popups, chains & crops multi-view PDF/PSD plans, adds Bass/Semi-Hollow/Neck-Thru/ERG bodies, emits 3-Op 2-Sided CNC .ZIP jobs across 5 controllers, and adds 2D Top/Back Acoustic Graduation maps & 4 Bridge styles."
-          },
-          {
-            "tag": "STUDIOMESH LAN",
-            "title": "1-Tap StudioMesh Second-Screen Cockpit & Audio I/O Sync",
-            "detail": "Adds zero-config RFC 6455 LAN WebSocket + BroadcastChannel pairing for Tablet Floorboard, 1:1 Solder Teleprompter, Stage Strobe & DAW Remote views alongside active-device audio output defaults & top-bezel Input Trim."
-          },
-          {
-            "tag": "3D ASSEMBLY CAD",
-            "title": "Full-Guitar Assembly & String-Action Clearance Solver",
-            "detail": "Links active Body/SplineZ, Neck/Relief, Headstock, Bridge & Pickups to audit Fret 12 action, upper-fret bend choke, pickup pole clearance, pocket screws, nut/saddle break angles & intonation with 1-click Auto-Solve, 3D orbit, .DXF & 8.5×11 PDF."
-          },
-          {
-            "tag": "ACOUSTIC CNC PART 4",
-            "title": "Unrolled Side-Ribs, Thermal Bending & Neck-Joint CAM",
-            "detail": "Adds arc-length unrolled 1:1 tapered acoustic side-rib templates (.SVG/.DXF/.GCODE), 6-tonewood thermal bending logs, Bolt-On Mortise & Tenon vs. Sliding Dovetail 14th-fret CAM, and an 8-chapter Printable Masterclass."
-          },
-          {
-            "tag": "STORE PREP",
-            "title": "Ad-Free Play/iOS Launch Lock & Suite Preflight",
-            "detail": "Enforces ad-free launch mode, adds Apple PrivacyInfo.xcprivacy & verify:store-launch preflight across all 5 repos, aligns Gradle ANDROID_KEY_ALIAS signing, and tracks ll_quartet_song_sketches_v1 in .llbundle backups."
-          }
-        ]
-      }
-    }
+    "latestHighlights": [],
+    "totalItems": 0,
+    "apps": {}
   },
   "plugins": {
     "win": {
