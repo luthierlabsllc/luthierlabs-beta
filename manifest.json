@@ -1776,15 +1776,15 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-06T02:51:49Z",
+    "updatedAt": "2026-12-06T03:49:45Z",
     "releaseWindow": "Queued for Next Build Wave",
     "highlightsTitle": "🆕 LATEST STAGED WAVE — CROSS-APP AUDIO I/O SYNC, TAB S9 SIMPLE/PRO UI, 3D ASSEMBLY CAD, ACOUSTIC CNC PART 4 & SONG-SKETCHER",
-    "summary": "Synchronizes selected audio Input (interface, channel & trim) and Output (Speakers / Headphones / Both) across all 5 Suite apps (Android ContentProvider, Electron IPC & LLIO1_ URL handoff), overhauls Tablet/CAD ergonomics into a Canvas-First Simple/Pro workspace built for Line 6/modeler players, and includes 3D Assembly & Action CAD, Acoustic CNC Part 4, 1-Button Song-Sketcher & Store Launch Lock.",
+    "summary": "Automatically defaults audio Output to whatever active device your PC, Mac, tablet, or phone is using (with 1-click Current Device / Speakers / Headphones / Both overrides), adds an instant Top-Bezel Input Trim slider (-24 to +18 dB) right at the top of every app to tame hot/distorted pickups without opening menus, syncs Audio Input & Output across all 5 Suite apps, overhauls Tablet/CAD ergonomics into a Canvas-First Simple/Pro workspace, and includes 3D Assembly & Action CAD, Acoustic CNC Part 4, 1-Button Song-Sketcher & Store Launch Lock.",
     "latestHighlights": [
       {
         "appId": "ALL_SUITE",
-        "badge": "🎛️ Cross-App Audio I/O Sync",
-        "text": "Pick your audio interface, input channel (1/2/Sum/Auto), DI trim, and Output route (Speakers / Headphones / Both) once and keep it synced across all 5 Suite APKs (SuiteSharedPrefsProvider), Desktop Electron, and cross-app links."
+        "badge": "🎛️ Active Output Default + Top Trim",
+        "text": "Auto-selects your device's active audio output by default, adds an inline Top-Bezel Input Trim slider (-24 to +18 dB + clip indicator & 0 dB reset) to turn down hot pickups anytime without opening menus, and syncs all Input & Output settings across all 5 Suite APKs, Desktop & web tabs."
       },
       {
         "appId": "GUITARFORGE",
@@ -1820,8 +1820,13 @@
     "totalItems": 15,
     "apps": {
       "TONEFORGE": {
-        "commitsAhead": 2,
+        "commitsAhead": 3,
         "commits": [
+          {
+            "hash": "c775937",
+            "dateIso": "2026-12-05T20:48:29-07:00",
+            "subject": "feat(audio-io): auto-select current device output default & inline top-bezel input trim slider"
+          },
           {
             "hash": "8fe5c59",
             "dateIso": "2026-12-05T19:51:03-07:00",
@@ -1834,8 +1839,8 @@
           }
         ],
         "publishedSwBuild": 517,
-        "targetSwBuild": 519,
-        "updatedAt": "2026-12-05T19:51:03-07:00",
+        "targetSwBuild": 520,
+        "updatedAt": "2026-12-05T20:48:29-07:00",
         "items": [
           {
             "tag": "AUDIO I/O & SIMPLE UI",
@@ -1855,8 +1860,13 @@
         ]
       },
       "FRETFORGE": {
-        "commitsAhead": 2,
+        "commitsAhead": 3,
         "commits": [
+          {
+            "hash": "a6218d6",
+            "dateIso": "2026-12-05T20:48:29-07:00",
+            "subject": "feat(audio-io): auto-select current device output default & inline top-bezel input trim slider"
+          },
           {
             "hash": "8c506cc",
             "dateIso": "2026-12-05T19:51:03-07:00",
@@ -1869,8 +1879,8 @@
           }
         ],
         "publishedSwBuild": 127,
-        "targetSwBuild": 129,
-        "updatedAt": "2026-12-05T19:51:03-07:00",
+        "targetSwBuild": 130,
+        "updatedAt": "2026-12-05T20:48:29-07:00",
         "items": [
           {
             "tag": "AUDIO I/O & SIMPLE UI",
@@ -1890,8 +1900,13 @@
         ]
       },
       "GUITARFORGE": {
-        "commitsAhead": 2,
+        "commitsAhead": 3,
         "commits": [
+          {
+            "hash": "d8721bb",
+            "dateIso": "2026-12-05T20:48:29-07:00",
+            "subject": "feat(audio-io): auto-select current device output default & inline top-bezel input trim slider"
+          },
           {
             "hash": "a8794ca",
             "dateIso": "2026-12-05T19:51:02-07:00",
@@ -1904,13 +1919,13 @@
           }
         ],
         "publishedSwBuild": 820,
-        "targetSwBuild": 822,
-        "updatedAt": "2026-12-05T19:51:02-07:00",
+        "targetSwBuild": 823,
+        "updatedAt": "2026-12-05T20:48:29-07:00",
         "items": [
           {
             "tag": "AUDIO I/O SYNC",
-            "title": "Universal Input & Output Route Memory Across All 5 Apps",
-            "detail": "Remembers your USB interface/mic, CH1/CH2/Auto channel, DI trim, monitor mute & Speakers/Headphones/Both route across Android SuiteSharedPrefsProvider, Electron IPC, .llbundle backups & LLIO1_ app links with live top-bezel I/O status."
+            "title": "Active-Device Output Default, Top-Bezel Trim & 5-App Sync",
+            "detail": "Auto-selects your device's active audio output by default, puts a -24..+18 dB Input Trim slider directly in the top bar (with 0-ms gain update, clip flash & 1-tap 0 dB reset), and syncs your USB interface, CH1/CH2/Auto channel & output route across Android SuiteSharedPrefsProvider, Electron IPC & LLIO1_ app links."
           },
           {
             "tag": "TAB S9 CANVAS UI",
@@ -1935,8 +1950,13 @@
         ]
       },
       "PRECISION_STROBE": {
-        "commitsAhead": 2,
+        "commitsAhead": 3,
         "commits": [
+          {
+            "hash": "3b362f6",
+            "dateIso": "2026-12-05T20:48:28-07:00",
+            "subject": "feat(audio-io): auto-select current device output default & inline top-bezel input trim slider"
+          },
           {
             "hash": "9d379bd",
             "dateIso": "2026-12-05T19:51:03-07:00",
@@ -1949,8 +1969,8 @@
           }
         ],
         "publishedSwBuild": 92,
-        "targetSwBuild": 94,
-        "updatedAt": "2026-12-05T19:51:03-07:00",
+        "targetSwBuild": 95,
+        "updatedAt": "2026-12-05T20:48:28-07:00",
         "items": [
           {
             "tag": "AUDIO I/O & UI SYNC",
@@ -1965,8 +1985,13 @@
         ]
       },
       "EARFORGE": {
-        "commitsAhead": 2,
+        "commitsAhead": 3,
         "commits": [
+          {
+            "hash": "a676b04",
+            "dateIso": "2026-12-05T20:48:28-07:00",
+            "subject": "feat(audio-io): auto-select current device output default & inline top-bezel input trim slider"
+          },
           {
             "hash": "02c6ca1",
             "dateIso": "2026-12-05T19:51:03-07:00",
@@ -1979,8 +2004,8 @@
           }
         ],
         "publishedSwBuild": 236,
-        "targetSwBuild": 238,
-        "updatedAt": "2026-12-05T19:51:03-07:00",
+        "targetSwBuild": 239,
+        "updatedAt": "2026-12-05T20:48:28-07:00",
         "items": [
           {
             "tag": "AUDIO I/O & UI SYNC",
