@@ -2000,13 +2000,134 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-06T22:07:30Z",
+    "updatedAt": "2026-12-06T23:43:25Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "🆕 LATEST WAVE — NURBS .STEP + 2-SIDED NECK CNC, NATIVE VST3/CLAP v3.0, POLYPHONIC HIGHWAY X-RAY, 45s SETUP SCAN, FOCUS LENS + TOUR & DESKTOP 2.0",
-    "summary": "Ships GuitarForge Sculpted NURBS B-Spline .STEP AP214 Exporter (<= 0.03 mm fit) + 2-Sided & 4th-Axis Neck CNC Suite across 5 controllers, ToneForge Native .VST3/.CLAP v3.0 (24 params, <11 ms Virtual Capo + Drop D/C, 5-mode Stompbox, 7-Band GEQ, 2D Speaker-Cone Pad, Shared Rig Bank & 4-Tab GUI), FretForge String-by-String Polyphonic 3D Highway Chord X-Ray, Precision Strobe 45-Second Guided 6-String Setup & Health Scan, Suite-wide Focus Lens + 3-Step Spotlight Tour, Desktop 2.0 asar + 1-Click DAW Plugin Installer, and Android -O2 Beta Private-Cache Updater + Local Google Play .AAB bundles.",
-    "latestHighlights": [],
-    "totalItems": 0,
-    "apps": {}
+    "highlightsTitle": "🆕 LATEST WAVE — 5-PART ASSEMBLY .STEP (PCURVEs) + CUTAWAY RIBS + GORE TAP SOLVER, POLY GUITAR-TO-MIDI/MPE + DUAL-IR PHASE LOCK + VST3 v3.5, VIDEO/.TAB MIRROR COACH, 7-FRET SKI-JUMP + SADDLE JIG, CAGED VOICE-LEAD & LAZY BOOT 3.0",
+    "summary": "Ships Suite Performance 3.0 (-55% GuitarForge blocking boot JS via transparent lazy proxies + IndexedDB DraftVault), GuitarForge 5-Solid AP214 Assembly .STEP w/ dual PCURVEs + Unrolled Cutaway/Wedge Rib Jigs + Trevor Gore Free-Plate Tap-to-Thickness Solver, ToneForge Zero-Hardware Polyphonic Guitar-to-MIDI/MPE + Sub-Sample Dual-IR Phase Aligner + Native .VST3/.CLAP v3.5 (30 params, Strobe Tuner, Dual-Amp Bi-Amping & MIDI CC Learn), FretForge Frame-Locked Video/.TAB Mirror Coach + Percussive Slap/PM Grader + Chord-Tone Heatmap, Precision Strobe 7-Fret Twist/Ski-Jump Curve Profiler + Live Acoustic Saddle Filing Jig (LLSADDLE1_), and EarForge Position-Locked CAGED Voice-Leading Sprint + 2-Voice Harmony Duet Coach.",
+    "latestHighlights": [
+      "Suite Performance 3.0: -55% eager boot JS via transparent lazy script proxies + idle prewarm & IndexedDB DraftVault (/drafts)",
+      "GuitarForge: 5-Solid 3D Assembly .STEP (AP214 + PCURVEs), Unrolled Cutaway/Wedge Rib Bending Jigs & Gore Free-Plate Tap -> 0.01mm Solver",
+      "ToneForge & Plugin v3.5: Polyphonic Guitar-to-MIDI/MPE, Sub-Sample Dual-IR Phase Aligner, Dual-Amp Bi-Amping, Strobe Tuner & MIDI CC Learn",
+      "FretForge, Strobe & EarForge: Video/.TAB Mirror Coach + Percussive Grader + Heatmap, 7-Fret Curve + Saddle Jig, & CAGED Voice-Lead + Duet Coach"
+    ],
+    "totalItems": 8,
+    "apps": {
+      "TONEFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "93dd331",
+            "dateIso": "2026-12-06T16:43:20-07:00",
+            "subject": "feat(toneforge): Polyphonic Guitar-to-MIDI (MPE), Sub-Sample Dual-IR Phase Aligner, VST3/CLAP v3.5 & Lazy Boot 3.0"
+          }
+        ],
+        "publishedSwBuild": 525,
+        "targetSwBuild": 526,
+        "updatedAt": "2026-12-06T16:43:20-07:00",
+        "items": [
+          {
+            "tag": "POLY-MIDI MPE & DUAL-IR PHASE LOCK",
+            "title": "Zero-Hardware Polyphonic Guitar-to-MIDI (MPE) & Sub-Sample Dual-Cab Phase Aligner",
+            "detail": "Tracks 6-string chords and independent per-string MPE bends over standard 1/4\" guitar input into WebMIDI/DAW Piano Roll, plus 1-click cubic-Lagrange sub-sample Cab IR phase alignment."
+          },
+          {
+            "tag": "NATIVE PLUGIN v3.5 & LAZY BOOT",
+            "title": "ToneForgeStudio .VST3/.CLAP v3.5 (30 Params, Strobe Tuner, Dual-Amp & MIDI CC Learn)",
+            "detail": "Adds header Quadrature Strobe Tuner + Mute, Parallel Stereo Dual-Amp Bi-Amping, Auto-Phase Cab IR lock, 1-click MIDI CC Learn, and -1.51 MiB deferred modal JS boot."
+          }
+        ]
+      },
+      "FRETFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "3c4c0ed",
+            "dateIso": "2026-12-06T16:43:20-07:00",
+            "subject": "feat(fretforge): Frame-Locked Video/.TAB Mirror Coach, Percussive Slap/PM Grader, Chord-Tone Heatmap & Lazy Boot 3.0"
+          }
+        ],
+        "publishedSwBuild": 135,
+        "targetSwBuild": 136,
+        "updatedAt": "2026-12-06T16:43:20-07:00",
+        "items": [
+          {
+            "tag": "VIDEO MIRROR COACH & GROOVE DSP",
+            "title": "Frame-Locked Local Video + .TAB Mirror/Zoom Coach & Percussive ×/PM Grader",
+            "detail": "Syncs .MP4/.WEBM lesson clips (<1 ms PLL) with 50-125% pitch-locked speed, Lefty/POV mirror flip + hand zoom, and grades percussive thumb-slaps (×) vs tight PM chugs."
+          },
+          {
+            "tag": "CHORD-TONE HEATMAP & LAZY BOOT",
+            "title": "Post-Jam Chord-Tone Landing Neck Heatmap & -1.59 MiB Fast Boot",
+            "detail": "Maps Beat-1 3rd/7th guide-tone landings across the neck, generates custom 4-bar weak-change .TAB drills for 3D Highway, and defers 21 modal labs."
+          }
+        ]
+      },
+      "GUITARFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "f980868",
+            "dateIso": "2026-12-06T16:43:25-07:00",
+            "subject": "feat(cad,suite): 5-Solid Assembly .STEP (PCURVEs), Unrolled Cutaway Ribs, Gore Tap Solver, Lazy Boot 3.0 & DraftVault"
+          }
+        ],
+        "publishedSwBuild": 830,
+        "targetSwBuild": 831,
+        "updatedAt": "2026-12-06T16:43:25-07:00",
+        "items": [
+          {
+            "tag": "3D ASSEMBLY .STEP & GORE ACOUSTICS",
+            "title": "5-Solid AP214 Assembly .STEP (PCURVEs), Unrolled Cutaway Ribs & Gore Free-Plate Solver",
+            "detail": "Exports full positioned Body+Neck+Bridge+Pickups .STEP assemblies with <= 0.006 mm 2D PCURVEs, unrolled Venetian/Florentine/Manzer rib jigs, and empirical free-plate tap -> 0.01 mm caliper targets."
+          },
+          {
+            "tag": "LAZY BOOT 3.0 & DRAFT VAULT",
+            "title": "55% Faster Cold Boot Lazy Proxies & Crash-Safe DraftVault (/drafts)",
+            "detail": "Defers 4.84 MiB across 44 modal labs via synchronous-safe proxies + idle pre-warming and adds CRC-16 IndexedDB session/CAD snapshot recovery."
+          }
+        ]
+      },
+      "PRECISION_STROBE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "f2454aa",
+            "dateIso": "2026-12-06T16:43:21-07:00",
+            "subject": "feat(strobe): 7-Station Neck Curve/Ski-Jump Profiler, Live Acoustic Saddle Jig (LLSADDLE1_) & Lazy Boot 3.0"
+          }
+        ],
+        "publishedSwBuild": 100,
+        "targetSwBuild": 101,
+        "updatedAt": "2026-12-06T16:43:21-07:00",
+        "items": [
+          {
+            "tag": "7-FRET NECK CURVE & SADDLE JIG",
+            "title": "7-Station Neck Twist/Ski-Jump Profiler & Live Acoustic Saddle Filing Jig (LLSADDLE1_)",
+            "detail": "Diagnoses upper-fret ski-jumps, bass/treble twist, and S-curves across Frets 1-17, and solves 0.01 mm per-string acoustic saddle crown setbacks (plain vs wound 3G) with 1:1 SVG jig + GuitarForge handoff."
+          }
+        ]
+      },
+      "EARFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "7ca1418",
+            "dateIso": "2026-12-06T16:43:21-07:00",
+            "subject": "feat(earforge): Position-Locked CAGED Voice-Leading Sprint, 2-Voice Harmony Duet Coach & Lazy Boot 3.0"
+          }
+        ],
+        "publishedSwBuild": 244,
+        "targetSwBuild": 245,
+        "updatedAt": "2026-12-06T16:43:21-07:00",
+        "items": [
+          {
+            "tag": "CAGED VOICE-LEAD & HARMONY DUET",
+            "title": "Position-Locked CAGED Triad Voice-Leading Sprint & Real-Time 2-Voice Harmony Duet Coach",
+            "detail": "Grades <= 2-fret silky voice-leading inside locked 4-fret boxes (touch or live guitar mic) and coaches diatonic 3rd/5th/6th vocal/guitar harmonies while catching parallel-interval traps."
+          }
+        ]
+      }
+    }
   },
   "plugins": {
     "win": {
