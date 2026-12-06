@@ -620,11 +620,12 @@
       <div class="status-summary" id="suite-status-summary" hidden aria-live="polite"></div>
     </header>
 
-    <details class="upgrade-note" aria-label="Upgrade and cleanup notice">
-      <summary><span>⚠️ Upgrading From an Older Beta Build or Seeing “App not installed”? (Tap for 20s Fix)</span><span style="font-family:monospace; font-size:11px; color:#fbbf24;">▾ Expand</span></summary>
+    <details class="upgrade-note" open aria-label="Upgrade and cleanup notice">
+      <summary><span>🔑 One-Time Unified Production Key Cutover — Seeing “App not installed”? (30s Steps)</span><span style="font-family:monospace; font-size:11px; color:#fbbf24;">▾ Open</span></summary>
       <ul style="margin-top:8px;">
-        <li><strong>Fixing “App not installed”:</strong> Earlier test builds used temporary per-build keys. Export a <code>.llbundle</code> backup if needed, <strong>uninstall the old app once</strong> (check <em>Settings → Apps → All apps</em> under both <strong>GuitarForge</strong> and <strong>LL GuitarForge</strong>, plus Work Profile / Secure Folder), then install the <code>.apk</code> below. <strong>Every update from now on shares one key and installs directly in-place.</strong></li>
-        <li><strong>Cleaning old <code>.apk</code> files in <code>Downloads/</code>:</strong> You can safely delete any old <code>.apk</code> installers sitting in your phone’s <code>Downloads/</code> folder (installed apps live in Android system storage). Going forward, tapping <strong>Suite Hub → Update This App (.APK)</strong> inside any app downloads into an <strong>auto-cleaning private cache</strong> instead of piling up <code>.apk</code> files in <code>Downloads/</code>.</li>
+        <li><strong>1. Export your backup first:</strong> Open any currently installed LuthierLabs app and tap <strong>Top Bezel → 📦 Bundle → Export <code>.llbundle</code></strong> to save all presets, vaults, and rigs.</li>
+        <li><strong>2. Uninstall all 5 earlier Beta apps together once:</strong> Because all 5 apps share Android’s signature-protected <code>SUITE_PREFS_SYNC</code> cross-app permission, Android requires removing <strong>all 5</strong> earlier beta builds together before installing the production-signed APKs (check <em>Settings → Apps → All apps</em> under <strong>LL GuitarForge</strong>, <strong>LL ToneForge</strong>, <strong>LL FretForge</strong>, <strong>LL Strobe Tuner</strong>, and <strong>LL EarForge</strong>, plus Work Profile / Secure Folder).</li>
+        <li><strong>3. Install the new v1.1.0 APKs &amp; import your <code>.llbundle</code>:</strong> All v1.1.0 APKs below are signed with the permanent LuthierLabs Store key (<code>0D:CB:20:41…</code>). Once installed, import your <code>.llbundle</code> backup via <strong>Top Bezel → 📦 Bundle → Import <code>.llbundle</code></strong> — <strong>every future Beta &amp; Store update installs seamlessly in place</strong> without ever needing to uninstall again.</li>
       </ul>
     </details>
 
