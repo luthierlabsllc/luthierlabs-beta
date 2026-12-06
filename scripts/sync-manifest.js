@@ -135,12 +135,23 @@ const PLUGIN_ARCHIVES = {
   linux: { fileName: 'ToneForgeStudio-Plugins-Linux.zip', label: 'Linux (.VST3 + .CLAP)' }
 };
 
+function detectPluginVersion() {
+  const cmakePath = path.resolve(ROOT, '..', 'ToneForge-Studio', 'vst3-plugin', 'CMakeLists.txt');
+  try {
+    if (fs.existsSync(cmakePath)) {
+      const m = fs.readFileSync(cmakePath, 'utf8').match(/project\s*\([^)]*?\bVERSION\s+(\d+\.\d+\.\d+)/i);
+      if (m) return m[1];
+    }
+  } catch (_) {}
+  return '3.0.0';
+}
+
 function inspectPluginZip(zipPath) {
   const buf = fs.readFileSync(zipPath);
   return {
     sha256: crypto.createHash('sha256').update(buf).digest('hex').slice(0, 12),
     sizeMb: (buf.length / 1048576).toFixed(2),
-    version: '2.1.0'
+    version: detectPluginVersion()
   };
 }
 
