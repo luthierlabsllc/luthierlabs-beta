@@ -128,6 +128,36 @@ function notesForApp(notesMap, appId) {
 
 const DEFAULT_WIN_EXE_NAME = 'LuthierLabs-Studio-Setup-v1.1.0-x64.exe';
 const DEFAULT_WIN_EXE_URL = 'https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/' + DEFAULT_WIN_EXE_NAME;
+const DEFAULT_PLUGIN_BASE_URL = 'https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/';
+const PLUGIN_ARCHIVES = {
+  win: { fileName: 'ToneForgeStudio-Plugins-Windows.zip', label: 'Windows (.VST3 + .CLAP)' },
+  mac: { fileName: 'ToneForgeStudio-Plugins-macOS.zip', label: 'macOS (.VST3 + .CLAP + .AU)' },
+  linux: { fileName: 'ToneForgeStudio-Plugins-Linux.zip', label: 'Linux (.VST3 + .CLAP)' }
+};
+
+function inspectPluginZip(zipPath) {
+  const buf = fs.readFileSync(zipPath);
+  return {
+    sha256: crypto.createHash('sha256').update(buf).digest('hex').slice(0, 12),
+    sizeMb: (buf.length / 1048576).toFixed(2),
+    version: '2.1.0'
+  };
+}
+
+function applyPluginZipInfo(manifest, osKey, meta, info, stampIso) {
+  if (!manifest.plugins || typeof manifest.plugins !== 'object') manifest.plugins = {};
+  const existing = (manifest.plugins[osKey] && typeof manifest.plugins[osKey] === 'object') ? manifest.plugins[osKey] : {};
+  if (existing.sha256 === info.sha256) return false;
+  manifest.plugins[osKey] = {
+    version: info.version,
+    label: meta.label,
+    zipUrl: existing.zipUrl || (DEFAULT_PLUGIN_BASE_URL + meta.fileName),
+    sha256: info.sha256,
+    sizeMb: info.sizeMb,
+    updatedAt: stampIso
+  };
+  return true;
+}
 
 function inspectDesktopExe(exePath) {
   const buf = fs.readFileSync(exePath);
@@ -271,6 +301,21 @@ function main() {
     console.log(`- DESKTOP_WIN: ${winFileName} not found, skipped`);
   }
 
+  for (const [osKey, meta] of Object.entries(PLUGIN_ARCHIVES)) {
+    const zipPath = path.join(args.apkDir, meta.fileName);
+    if (!fs.existsSync(zipPath)) {
+      console.log(`- PLUGINS_${osKey.toUpperCase()}: ${meta.fileName} not found, skipped`);
+      continue;
+    }
+    const pInfo = inspectPluginZip(zipPath);
+    if (applyPluginZipInfo(manifest, osKey, meta, pInfo, stampIso)) {
+      changed.push('PLUGINS_' + osKey.toUpperCase());
+      console.log(`+ PLUGINS_${osKey.toUpperCase()}: v${pInfo.version} · ${pInfo.sizeMb} MB · ${pInfo.sha256}`);
+    } else {
+      console.log(`= PLUGINS_${osKey.toUpperCase()}: unchanged (${pInfo.sha256})`);
+    }
+  }
+
   if (!changed.length) {
     console.log('No APK or Desktop installer changes detected — manifest.json left untouched.');
     return;
@@ -304,6 +349,9 @@ module.exports = {
   inspectApk,
   inspectDesktopExe,
   applyDesktopExeInfo,
+  PLUGIN_ARCHIVES,
+  inspectPluginZip,
+  applyPluginZipInfo,
   cleanNotes,
   notesForApp,
   applyApkInfoToApp,

@@ -70,7 +70,13 @@ const SUITE_WAVE_ORDER = [
     ghRepo: 'luthierlabsllc/toneforge-studio',
     apkWorkflow: 'build-apk.yml',
     apkArtifact: 'ToneForge-Neural-Studio-APK',
-    apkFileName: 'ToneForge-NeuralStudio-v1.1.0.apk'
+    apkFileName: 'ToneForge-NeuralStudio-v1.1.0.apk',
+    pluginWorkflow: 'build-vst-clap.yml',
+    pluginArtifacts: [
+      { artifact: 'ToneForgeStudio-Plugins-Windows', zipName: 'ToneForgeStudio-Plugins-Windows.zip' },
+      { artifact: 'ToneForgeStudio-Plugins-macOS', zipName: 'ToneForgeStudio-Plugins-macOS.zip' },
+      { artifact: 'ToneForgeStudio-Plugins-Linux', zipName: 'ToneForgeStudio-Plugins-Linux.zip' }
+    ]
   },
   {
     appId: 'GUITARFORGE',
@@ -351,31 +357,46 @@ async function main() {
   // Verify GitHub CLI auth before pushing anything
   runCmd('gh', ['auth', 'status'], BETA_ROOT);
 
-  // Step 1: Push origin/main in dependency order (siblings first, LuthierLab-Architect last; NEVER v* tags)
-  if (!opts.skipPush) {
-    console.log('\n=== Step 1: Pushing main branches (zero v* tags) ===');
-    for (const t of toBuild) {
-      if (t.commitsAhead > 0) {
-        console.log(`→ Pushing ${t.dir} (${t.commitsAhead} commits ahead) -> ${t.ghRepo} main...`);
-        runCmd('git', ['push', 'origin', 'main'], t.repoPath);
-      } else {
-        console.log(`= ${t.dir} already pushed to origin/main (${t.shortSha}).`);
-      }
-    }
-  }
-
-  // Give GitHub Actions 8s to register push webhook runs
-  await sleep(8000);
-
-  // Step 2: Poll all APK workflows in parallel and stage artifacts
   const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'll-release-wave-'));
   const stagingDir = path.join(tmpRoot, 'staged-apks');
   fs.mkdirSync(stagingDir, { recursive: true });
   const notesPath = path.join(tmpRoot, 'release-notes.json');
   fs.writeFileSync(notesPath, JSON.stringify(notesMap, null, 2) + '\n');
 
-  console.log(`\n=== Step 2: Waiting for GitHub Actions APK Builds (staging in ${stagingDir}) ===`);
-  await Promise.all(toBuild.map(async (t) => {
+  const siblingTargets = toBuild.filter((t) => t.appId !== 'GUITARFORGE');
+  const gfTarget = toBuild.find((t) => t.appId === 'GUITARFORGE');
+  const publishedIds = new Set();
+
+  async function findTriggeredRunsWithRetry(ghRepo, workflowFile, headSha, retries) {
+    const tries = Math.max(1, retries || 1);
+    for (let i = 0; i < tries; i++) {
+      const raw = runCmd('gh', [
+        'run', 'list',
+        '--repo', ghRepo,
+        '--workflow', workflowFile,
+        '--commit', headSha,
+        '--limit', '2',
+        '--json', 'databaseId,status'
+      ], BETA_ROOT, true);
+      const runs = raw ? JSON.parse(raw) : [];
+      if (runs.length > 0) return runs;
+      if (i + 1 < tries) await sleep(5000);
+    }
+    return [];
+  }
+
+  function uploadTargetApk(t) {
+    const stagedApk = path.join(stagingDir, t.apkFileName);
+    if (!fs.existsSync(stagedApk)) return;
+    ensurePrivateBetaReleaseExists(t.ghRepo, t.appId);
+    console.log(`→ Uploading ${t.apkFileName} -> ${t.ghRepo} (${PRIVATE_BETA_TAG})...`);
+    runCmd('gh', ['release', 'upload', PRIVATE_BETA_TAG, stagedApk, '--repo', t.ghRepo, '--clobber'], BETA_ROOT);
+    console.log(`→ Uploading ${t.apkFileName} -> ${PUBLIC_BETA_REPO} (${PUBLIC_BETA_TAG})...`);
+    runCmd('gh', ['release', 'upload', PUBLIC_BETA_TAG, stagedApk, '--repo', PUBLIC_BETA_REPO, '--clobber'], BETA_ROOT);
+    publishedIds.add(t.appId);
+  }
+
+  async function harvestTargetApk(t) {
     const run = await waitForWorkflowSuccess(t.ghRepo, t.apkWorkflow, t.headSha, opts);
     const dlDir = path.join(tmpRoot, `dl-${t.appId.toLowerCase()}`);
     fs.mkdirSync(dlDir, { recursive: true });
@@ -387,59 +408,121 @@ async function main() {
     const destApk = path.join(stagingDir, t.apkFileName);
     fs.copyFileSync(builtApk, destApk);
     console.log(`  [${t.appId}] Staged ${t.apkFileName} (${(fs.statSync(destApk).size / 1048576).toFixed(2)} MB)`);
-  }));
+  }
 
-  // Optional Desktop Windows .EXE harvest if triggered on LuthierLab-Architect
-  const gfTarget = toBuild.find((t) => t.appId === 'GUITARFORGE' && t.desktopWorkflow);
-  if (gfTarget && !opts.skipDesktop) {
-    const deskCheckRaw = runCmd('gh', [
-      'run', 'list',
-      '--repo', gfTarget.ghRepo,
-      '--workflow', gfTarget.desktopWorkflow,
-      '--commit', gfTarget.headSha,
-      '--limit', '2',
-      '--json', 'databaseId,status'
-    ], BETA_ROOT, true);
-    const deskRuns = deskCheckRaw ? JSON.parse(deskCheckRaw) : [];
-    if (deskRuns.length > 0) {
-      console.log(`\n=== Step 2b: Waiting for Windows Desktop Installer (${gfTarget.desktopExeName}) ===`);
-      const deskRun = await waitForWorkflowSuccess(gfTarget.ghRepo, gfTarget.desktopWorkflow, gfTarget.headSha, opts);
-      const deskDlDir = path.join(tmpRoot, 'dl-desktop-win');
-      fs.mkdirSync(deskDlDir, { recursive: true });
-      runCmd('gh', ['run', 'download', String(deskRun.databaseId), '--repo', gfTarget.ghRepo, '-n', gfTarget.desktopArtifact, '-D', deskDlDir], BETA_ROOT);
-      const builtExe = findFileRecursive(deskDlDir, gfTarget.desktopExeName);
-      if (builtExe) {
-        const destExe = path.join(stagingDir, gfTarget.desktopExeName);
-        fs.copyFileSync(builtExe, destExe);
-        console.log(`  [DESKTOP_WIN] Staged ${gfTarget.desktopExeName} (${(fs.statSync(destExe).size / 1048576).toFixed(2)} MB)`);
+  // PHASE A: Push & harvest 4 sibling repos + Native Plugin .ZIPs FIRST so build-desktop.yml on LuthierLab-Architect fetches fresh sibling APKs
+  if (siblingTargets.length > 0) {
+    if (!opts.skipPush) {
+      console.log('\n=== Phase A1: Pushing Sibling Pillars (zero v* tags) ===');
+      for (const t of siblingTargets) {
+        if (t.commitsAhead > 0) {
+          console.log(`→ Pushing ${t.dir} (${t.commitsAhead} commits ahead) -> ${t.ghRepo} main...`);
+          runCmd('git', ['push', 'origin', 'main'], t.repoPath);
+        } else {
+          console.log(`= ${t.dir} already pushed to origin/main (${t.shortSha}).`);
+        }
+      }
+      await sleep(8000);
+    }
+
+    console.log(`\n=== Phase A2: Waiting for Sibling APK & Native Plugin Builds (staging in ${stagingDir}) ===`);
+    const phaseATasks = siblingTargets.map((t) => harvestTargetApk(t));
+    const tfTarget = siblingTargets.find((t) => t.appId === 'TONEFORGE' && t.pluginWorkflow && Array.isArray(t.pluginArtifacts));
+    let stagedPluginZips = [];
+    if (tfTarget) {
+      phaseATasks.push((async () => {
+        const pluginRuns = await findTriggeredRunsWithRetry(tfTarget.ghRepo, tfTarget.pluginWorkflow, tfTarget.headSha, 2);
+        if (!pluginRuns.length) return;
+        console.log(`  [PLUGINS] Watching ${tfTarget.pluginWorkflow} on ${tfTarget.ghRepo} (${tfTarget.shortSha})...`);
+        const pRun = await waitForWorkflowSuccess(tfTarget.ghRepo, tfTarget.pluginWorkflow, tfTarget.headSha, opts);
+        for (const pSpec of tfTarget.pluginArtifacts) {
+          const pDlDir = path.join(tmpRoot, `dl-plugin-${pSpec.artifact.toLowerCase()}`);
+          fs.mkdirSync(pDlDir, { recursive: true });
+          const dlOk = runCmd('gh', ['run', 'download', String(pRun.databaseId), '--repo', tfTarget.ghRepo, '-n', pSpec.artifact, '-D', pDlDir], BETA_ROOT, true);
+          if (dlOk === null) {
+            console.warn(`  [PLUGINS] Warning: artifact ${pSpec.artifact} not downloadable, skipped.`);
+            continue;
+          }
+          const builtZip = findFileRecursive(pDlDir, pSpec.zipName);
+          if (builtZip) {
+            const destZip = path.join(stagingDir, pSpec.zipName);
+            fs.copyFileSync(builtZip, destZip);
+            stagedPluginZips.push(destZip);
+            console.log(`  [PLUGINS] Staged ${pSpec.zipName} (${(fs.statSync(destZip).size / 1048576).toFixed(2)} MB)`);
+          }
+        }
+      })());
+    }
+    await Promise.all(phaseATasks);
+
+    console.log('\n=== Phase A3: Publishing Sibling APKs & Native Plugin .ZIPs ===');
+    for (const t of siblingTargets) uploadTargetApk(t);
+    for (const zPath of stagedPluginZips) {
+      console.log(`→ Uploading ${path.basename(zPath)} -> ${PUBLIC_BETA_REPO} (${PUBLIC_BETA_TAG})...`);
+      runCmd('gh', ['release', 'upload', PUBLIC_BETA_TAG, zPath, '--repo', PUBLIC_BETA_REPO, '--clobber'], BETA_ROOT);
+    }
+
+    if (gfTarget) {
+      console.log('\n=== Phase A4: Syncing Intermediate Beta Hub manifest.json Before GuitarForge Desktop Build ===');
+      const midSync = runCmd('node', ['scripts/sync-manifest.js', '--apk-dir', stagingDir, '--notes', notesPath], BETA_ROOT);
+      console.log(midSync);
+      const midDirty = runCmd('git', ['status', '--porcelain'], BETA_ROOT);
+      if (midDirty) {
+        runCmd('git', ['add', 'manifest.json', 'index.html'], BETA_ROOT);
+        runCmd('git', ['commit', '-m', `chore(beta): sync sibling APKs prior to Desktop build (${Array.from(publishedIds).join(', ')})`], BETA_ROOT);
+        runCmd('git', ['push', 'origin', 'main'], BETA_ROOT);
+        await sleep(5000);
       }
     }
   }
 
-  // Step 3: Upload (--clobber) to private beta-1.1.0 + public luthierlabs-beta v1.1.0
-  console.log('\n=== Step 3: Uploading APKs to Private beta-1.1.0 & Public luthierlabs-beta v1.1.0 ===');
-  const publishedIds = new Set();
-  for (const t of toBuild) {
-    const stagedApk = path.join(stagingDir, t.apkFileName);
-    if (!fs.existsSync(stagedApk)) continue;
-    ensurePrivateBetaReleaseExists(t.ghRepo, t.appId);
-    console.log(`→ Uploading ${t.apkFileName} -> ${t.ghRepo} (${PRIVATE_BETA_TAG})...`);
-    runCmd('gh', ['release', 'upload', PRIVATE_BETA_TAG, stagedApk, '--repo', t.ghRepo, '--clobber'], BETA_ROOT);
-    console.log(`→ Uploading ${t.apkFileName} -> ${PUBLIC_BETA_REPO} (${PUBLIC_BETA_TAG})...`);
-    runCmd('gh', ['release', 'upload', PUBLIC_BETA_TAG, stagedApk, '--repo', PUBLIC_BETA_REPO, '--clobber'], BETA_ROOT);
-    publishedIds.add(t.appId);
-  }
+  // PHASE B: Push & harvest LuthierLab-Architect APK + Windows Desktop .EXE
+  if (gfTarget) {
+    if (!opts.skipPush) {
+      console.log('\n=== Phase B1: Pushing LuthierLab-Architect (GuitarForge) main ===');
+      if (gfTarget.commitsAhead > 0) {
+        console.log(`→ Pushing ${gfTarget.dir} (${gfTarget.commitsAhead} commits ahead) -> ${gfTarget.ghRepo} main...`);
+        runCmd('git', ['push', 'origin', 'main'], gfTarget.repoPath);
+      } else {
+        console.log(`= ${gfTarget.dir} already pushed to origin/main (${gfTarget.shortSha}).`);
+      }
+      await sleep(10000);
+    }
 
-  if (gfTarget && gfTarget.desktopExeName) {
-    const stagedExe = path.join(stagingDir, gfTarget.desktopExeName);
-    if (fs.existsSync(stagedExe)) {
-      console.log(`→ Uploading ${gfTarget.desktopExeName} -> ${PUBLIC_BETA_REPO} (${PUBLIC_BETA_TAG})...`);
-      runCmd('gh', ['release', 'upload', PUBLIC_BETA_TAG, stagedExe, '--repo', PUBLIC_BETA_REPO, '--clobber'], BETA_ROOT);
+    console.log(`\n=== Phase B2: Waiting for GuitarForge APK & Desktop Builds ===`);
+    const phaseBTasks = [harvestTargetApk(gfTarget)];
+    if (!opts.skipDesktop && gfTarget.desktopWorkflow) {
+      phaseBTasks.push((async () => {
+        const deskRuns = await findTriggeredRunsWithRetry(gfTarget.ghRepo, gfTarget.desktopWorkflow, gfTarget.headSha, 3);
+        if (!deskRuns.length) return;
+        console.log(`  [DESKTOP_WIN] Watching ${gfTarget.desktopWorkflow} (${gfTarget.desktopExeName})...`);
+        const deskRun = await waitForWorkflowSuccess(gfTarget.ghRepo, gfTarget.desktopWorkflow, gfTarget.headSha, opts);
+        const deskDlDir = path.join(tmpRoot, 'dl-desktop-win');
+        fs.mkdirSync(deskDlDir, { recursive: true });
+        runCmd('gh', ['run', 'download', String(deskRun.databaseId), '--repo', gfTarget.ghRepo, '-n', gfTarget.desktopArtifact, '-D', deskDlDir], BETA_ROOT);
+        const builtExe = findFileRecursive(deskDlDir, gfTarget.desktopExeName);
+        if (builtExe) {
+          const destExe = path.join(stagingDir, gfTarget.desktopExeName);
+          fs.copyFileSync(builtExe, destExe);
+          console.log(`  [DESKTOP_WIN] Staged ${gfTarget.desktopExeName} (${(fs.statSync(destExe).size / 1048576).toFixed(2)} MB)`);
+        }
+      })());
+    }
+    await Promise.all(phaseBTasks);
+
+    console.log('\n=== Phase B3: Publishing GuitarForge APK & Windows Desktop .EXE ===');
+    uploadTargetApk(gfTarget);
+    if (gfTarget.desktopExeName) {
+      const stagedExe = path.join(stagingDir, gfTarget.desktopExeName);
+      if (fs.existsSync(stagedExe)) {
+        console.log(`→ Uploading ${gfTarget.desktopExeName} -> ${PUBLIC_BETA_REPO} (${PUBLIC_BETA_TAG})...`);
+        runCmd('gh', ['release', 'upload', PUBLIC_BETA_TAG, stagedExe, '--repo', PUBLIC_BETA_REPO, '--clobber'], BETA_ROOT);
+      }
     }
   }
 
-  // Step 4: Sync manifest.json, graduate published apps out of upcoming-details.json, sync upcoming, commit & push
-  console.log('\n=== Step 4: Syncing manifest.json & Pushing LuthierLabs-Beta ===');
+  // Final Beta Hub Sync: Sync manifest.json, graduate published apps out of upcoming-details.json, sync upcoming, commit & push
+  console.log('\n=== Final Sync: manifest.json, Upcoming Graduation & Pushing LuthierLabs-Beta ===');
   const syncOut = runCmd('node', ['scripts/sync-manifest.js', '--apk-dir', stagingDir, '--notes', notesPath], BETA_ROOT);
   console.log(syncOut);
   graduatePublishedUpcomingDetails(publishedIds);

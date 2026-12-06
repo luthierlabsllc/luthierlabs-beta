@@ -1,8 +1,28 @@
 {
   "releaseWindow": "Queued for Next Build Wave",
-  "highlightsTitle": "🆕 LATEST STAGED WAVE — 2-SIDED BODY CNC 2.0, .NAM CAPTURE + NATIVE PLUGIN V2, DAW 3.0 CLIPS/PIANO ROLL, EXPRESSIVE HIGHWAY, POLY 6-STROBE & STUDIOMESH",
-  "summary": "Adds GuitarForge Blueprint Multi-View Crop + Bass/Semi-Hollow/ERG Templates + 2-Sided Body CNC + Acoustic Graduation CAD, ToneForge In-App .NAM Capture Station (w/ SoloCaster L/R Split & PyTorch Sidecar) + Real .CLAP/.VST3/.AU Plugin v2.0 + Non-Linear Multi-Clip DAW 3.0 & MIDI Piano Roll, FretForge 3D Expressive Highway + Trading-4s AI Bandmate, EarForge Sing-Back & Staff/TAB Dictation, Precision Strobe 60 fps Poly 6-String I/Q Matrix, and 1-Tap LAN StudioMesh Second-Screen Hub.",
+  "highlightsTitle": "🆕 LATEST STAGED WAVE — NATIVE PLUGIN v2.1 GUI + DAW 3.0 WARP/FREEZE, WASAPI+PYTORCH DESKTOP, BLUEPRINT CAD CAM, NATIVE PITCH & STORE BILLING",
+  "summary": "Adds ToneForge Native .CLAP/.VST3/.AU Plugin v2.1 Studio Brass GUI + .ZIP downloads + DAW 3.0 WSOLA Elastic Warp Markers & .NAM Track Freeze, GuitarForge Desktop <10ms WASAPI + :9482 .NAM Trainer + Scanned-PDF PhotoTrace & Pickguard/Pre-CAM CAD, Native C++17 AAudio/WASAPI pitch capture in Precision Strobe & EarForge, live StudioMesh DSP/transport controls across the Suite, and StoreKit 2 / Play Billing LLPRO Pro bridge.",
   "latestHighlights": [
+    {
+      "appId": "TONEFORGE",
+      "badge": "🎛️ Native Plugin v2.1 + DAW 3.0 Warp/Freeze",
+      "text": "Embeds Studio Brass Win32 GUI + .NAM/.WAV loaders in ToneForgeStudio .CLAP/.VST3/.AU plugins (cross-platform .ZIP downloads) alongside DAW 3.0 WSOLA Elastic Audio Warp Markers & 1-click .NAM Track Freeze."
+    },
+    {
+      "appId": "GUITARFORGE",
+      "badge": "📐 Blueprint Intelligence & Desktop WASAPI+",
+      "text": "Routes scanned PDFs to PhotoTrace, filters PICKGUARD_OVERLAY & speed-knob circles out of CAM, adds interactive Pre-CAM Checklist + outward contour offset fix, and ships Desktop <10 ms WASAPI host + :9482 .NAM trainer."
+    },
+    {
+      "appId": "PRECISION_STROBE",
+      "badge": "⚡ Native C++17 AAudio/WASAPI Pitch + StudioMesh",
+      "text": "Adds lock-free C++17 AAudio/WASAPI silent pitch capture (LL_NativePitchInput) plus live StudioMesh tuning, strobe mode & calibration control alongside EarForge Native Pitch."
+    },
+    {
+      "appId": "ALL_SUITE",
+      "badge": "💳 Shared Android Signing & StoreKit2 / Play Billing",
+      "text": "Configures all 5 GitHub Actions Store signing secrets and wires StoreKit 2 (iOS) + Play Digital Goods (Android) verified receipt -> deterministic LLPRO Pro key redemption across all 5 apps."
+    },
     {
       "appId": "GUITARFORGE",
       "badge": "🎸 1:1 Body CAD + 2-Sided CNC 2.0",
@@ -42,6 +62,11 @@
   "apps": {
     "GUITARFORGE": [
       {
+        "tag": "BLUEPRINT & DESKTOP .EXE",
+        "title": "Scanned-PDF PhotoTrace, Pickguard/Knob CAM Filter, Pre-CAM Checklist & WASAPI Desktop",
+        "detail": "Auto-routes framed-JPEG PDFs to PhotoTrace, keeps PICKGUARD_OVERLAY & cosmetic knob callouts out of CAM cuts, adds Pre-CAM Checklist + outward contour fix, packages <10 ms WASAPI + :9482 .NAM trainer + LAN StudioMesh in the Windows .EXE, and wires StoreKit2/Play Billing LLPRO."
+      },
+      {
         "tag": "CAD & CNC 2.0",
         "title": "Streamlined 1:1 Body CAD, Multi-View Lasso, 11 Bodies & 2-Sided CNC",
         "detail": "Opens CAD directly onto a full-width 1:1 Body canvas with categorized side pill menus & docked popups, chains & crops multi-view PDF/PSD plans, adds Bass/Semi-Hollow/Neck-Thru/ERG bodies, emits 3-Op 2-Sided CNC .ZIP jobs across 5 controllers, and adds 2D Top/Back Acoustic Graduation maps & 4 Bridge styles."
@@ -69,6 +94,11 @@
     ],
     "TONEFORGE": [
       {
+        "tag": "PLUGIN v2.1 & WARP/FREEZE",
+        "title": "Native .CLAP/.VST3/.AU v2.1 Studio Brass GUI, WSOLA Warp Markers & Track Freeze",
+        "detail": "Ships Studio Brass Win32 GUI, .NAM/.WAV loaders & v2.1 state restore inside downloadable Windows/macOS/Linux .ZIP plugins, adds WSOLA Elastic Audio Warp Markers & 1-click .NAM Track Freeze in DAW 3.0, live StudioMesh DSP listeners, and StoreKit2/Play Billing LLPRO."
+      },
+      {
         "tag": "NEURAL CAPTURE & VST3",
         "title": "In-App .NAM Capture Station & DAW-Loadable .CLAP / .VST3 / .AU v2.0",
         "detail": "Adds SoloCaster Split-LR Re-Amp Wizard, JS/WebGPU Linear/LSTM/WaveNet .NAM v0.5.4 training + PyTorch GPU Sidecar, and compliant COM/CLAP/AUv2 native DAW plugins with .NAM + LLVC1 pickup voicing."
@@ -91,6 +121,11 @@
     ],
     "FRETFORGE": [
       {
+        "tag": "STUDIOMESH & STORE BILLING",
+        "title": "Live StudioMesh Stage Controls, Native DSP Dry-Tap Sync & Store Billing LLPRO",
+        "detail": "Wires live StudioMesh transport, tempo & Quick Tuner commands, syncs silent native dry-tap capture in ll_realtime_amp_dsp.hpp, and adds StoreKit 2 / Play Billing LLPRO Pro bridge (v133)."
+      },
+      {
         "tag": "HIGHWAY & TRADING 4S",
         "title": "3D Expressive Articulation Highway & Trading-4s AI Soloist",
         "detail": "Adds curved pitch-bend ramps, diagonal slide rails, legato arcs, harmonic diamonds, palm-mute/vibrato trajectory grading, plus a chord-following Trading-4s AI Soloist scoring motif & Beat-1 guide-tone resolutions alongside StudioMesh Stage sync."
@@ -108,6 +143,11 @@
     ],
     "PRECISION_STROBE": [
       {
+        "tag": "NATIVE PITCH & STUDIOMESH",
+        "title": "Native C++17 AAudio/WASAPI Pitch Pipeline, Live StudioMesh & Store Billing",
+        "detail": "Adds lock-free C++17 AAudio/WASAPI silent pitch capture (LL_NativePitchInput) feeding YIN & Poly 6-Strobe, wires live StudioMesh tuning/calibrate control, and adds StoreKit 2 / Play Billing LLPRO bridge (v98)."
+      },
+      {
         "tag": "POLY 6-STROBE",
         "title": "Live 60 fps Polyphonic 6-String Harmonic-Cancelled I/Q Matrix",
         "detail": "Adds continuous 60 fps simultaneous multi-string I/Q strobe lanes with stiff-string harmonic cancellation across open tunings and 9 chord voicings, peg-turn guidance & StudioMesh Giant Stage Strobe support."
@@ -119,6 +159,11 @@
       }
     ],
     "EARFORGE": [
+      {
+        "tag": "NATIVE PITCH & STORE BILLING",
+        "title": "Native C++17 AAudio/WASAPI Pitch Capture & StoreKit 2 / Play Billing LLPRO",
+        "detail": "Adds lock-free C++17 AAudio/WASAPI low-latency pitch capture (LL_NativePitchInput) bypassing OS resamplers with CH1/CH2 trim parity, plus StoreKit 2 / Play Billing LLPRO bridge (v242)."
+      },
       {
         "tag": "SING-BACK & DICTATION",
         "title": "Drone Scale-Degree Sight-Singing & Melodic 8vb Staff/TAB Dictation",
