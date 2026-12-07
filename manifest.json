@@ -2073,13 +2073,129 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-06T23:50:28Z",
+    "updatedAt": "2026-12-07T03:43:02Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "🆕 LATEST WAVE — 5-PART ASSEMBLY .STEP (PCURVEs) + CUTAWAY RIBS + GORE TAP SOLVER, POLY GUITAR-TO-MIDI/MPE + DUAL-IR PHASE LOCK + VST3 v3.5, VIDEO/.TAB MIRROR COACH, 7-FRET SKI-JUMP + SADDLE JIG, CAGED VOICE-LEAD & LAZY BOOT 3.0",
-    "summary": "Ships Suite Performance 3.0 (-55% GuitarForge blocking boot JS via transparent lazy proxies + IndexedDB DraftVault), GuitarForge 5-Solid AP214 Assembly .STEP w/ dual PCURVEs + Unrolled Cutaway/Wedge Rib Jigs + Trevor Gore Free-Plate Tap-to-Thickness Solver, ToneForge Zero-Hardware Polyphonic Guitar-to-MIDI/MPE + Sub-Sample Dual-IR Phase Aligner + Native .VST3/.CLAP v3.5 (30 params, Strobe Tuner, Dual-Amp Bi-Amping & MIDI CC Learn), FretForge Frame-Locked Video/.TAB Mirror Coach + Percussive Slap/PM Grader + Chord-Tone Heatmap, Precision Strobe 7-Fret Twist/Ski-Jump Curve Profiler + Live Acoustic Saddle Filing Jig (LLSADDLE1_), and EarForge Position-Locked CAGED Voice-Leading Sprint + 2-Voice Harmony Duet Coach.",
-    "latestHighlights": [],
-    "totalItems": 0,
-    "apps": {}
+    "highlightsTitle": "🆕 LATEST WAVE — QUAD CORTEX PARITY+ ENGINE (4x8 DAG GRID, COUPLED POWER-AMP/Z_SPK, ADAA2, CAPTURE V2, AVX2/NEON C++17 & VST3 v3.6), LL_TACTILERIGKIT, DK-METHOD LIVE PEDAL SIMULATOR & KOREN SPICE-TO-.NAM DISTILLER",
+    "summary": "Executes all 3 phases of the Quad Cortex Parity+ & Circuit Simulator Roadmap: unifies C++17 RealtimeAmpDsp with AVX2/ARM64-NEON .NAM SIMD + resizable HiDPI .VST3/.CLAP v3.6.0 (34 params, Shift fine-tune), upgrades ToneForge with 16-partition Overlap-Save Cab FFT + zero-zipper TPT/SVF smoothing + ADAA2 + coupled Yeh FMV/Baxandall tone stacks + post-.NAM Coupled Power-Amp/Z_spk(f) + Gated WaveNet Capture V2 (ESR < 0.005) + 4x8 Freeform DAG Signal Matrix + LL_TactileRigKit rotary stomp switches, fixes FretForge native LLVC1 voicing + live slider tactile feedback, and launches GuitarForge's 4x DK-Method Live Pedal Schematic Simulator (<0.5ms) + Auto-PCB/Veroboard Compiler + Norman Koren Tube-Amp MNA Solver & Real SPICE-to-.NAM WaveNet Distillation.",
+    "latestHighlights": [
+      "ToneForge Quad Cortex Parity+: 4x8 Freeform DAG Grid, Coupled Power-Amp/Z_spk(f), ADAA2, Yeh ZDF Tone Stacks, Partitioned Cab FFT & Capture V2 (ESR < 0.005)",
+      "LL_TactileRigKit & Native Plugin v3.6.0: Dual-Action Rotary Stomp Switches, 5 Pot Tapers, Signal/Clip/GR/Sag Meters, AVX2/NEON SIMD & Resizable HiDPI VST3/CLAP",
+      "GuitarForge DK-Method Pedal Circuit Simulator: Interactive Schematic + ERC + Scope Probe, <0.5ms 4x Nodal Solver (.tfplug/Worklet) & 2-Layer PCB/Veroboard Auto-Router",
+      "GuitarForge Koren Tube-Amp MNA & SPICE-to-.NAM Distiller: Real Koren Triode/Pentode DC/Red-Plating Probe, Dual-Strip Turret Compiler & Trained .NAM v0.5.4 Weights"
+    ],
+    "totalItems": 7,
+    "apps": {
+      "TONEFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "3b0759b",
+            "dateIso": "2026-12-06T20:43:01-07:00",
+            "subject": "feat(quad-cortex): 4x8 DAG Matrix, LL_TactileRigKit, Coupled Power-Amp/Z_spk, ADAA2, Capture V2 & Plugin v3.6.0"
+          }
+        ],
+        "publishedSwBuild": 526,
+        "targetSwBuild": 527,
+        "updatedAt": "2026-12-06T20:43:01-07:00",
+        "items": [
+          {
+            "tag": "QUAD CORTEX PARITY+ DSP & CAPTURE V2",
+            "title": "Partitioned Cab FFT, Coupled Power-Amp/Z_spk(f), ADAA2, Yeh Tone Stacks & Capture V2",
+            "detail": "Upgrades live Worklet with 16-partition Overlap-Save FFT IR, zipper-free TPT/SVF smoothing, 10 ms Dual-Amp crossfade, post-.NAM reactive speaker load Z_spk(f), and C=8..16 Gated WaveNet Capture V2 (ESR < 0.005)."
+          },
+          {
+            "tag": "4x8 DAG GRID, TACTILE KIT & VST3 v3.6",
+            "title": "4x8 Freeform DAG Matrix, Rotary Stomp Switches, AVX2/NEON C++17 & Resizable Plugin v3.6.0",
+            "detail": "Adds 4x8 Split/Mix/LR4-Crossover/Sidechain routing, Dual-Action Rotary Stomp encoders, Signal/Clip/GR/Sag meters, AVX2/NEON .NAM SIMD, and resizable HiDPI VST3/CLAP v3.6.0 (34 params + Shift fine-tune)."
+          }
+        ]
+      },
+      "FRETFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "ebae8d2",
+            "dateIso": "2026-12-06T20:43:01-07:00",
+            "subject": "feat(amp): Native LLVC1 pickup voicing sync, TPT worklet smoothing, AVX2/NEON & live tactile sliders"
+          }
+        ],
+        "publishedSwBuild": 136,
+        "targetSwBuild": 137,
+        "updatedAt": "2026-12-06T20:43:01-07:00",
+        "items": [
+          {
+            "tag": "NATIVE LLVC1 & AVX2/NEON PARITY",
+            "title": "Native OS LLVC1 Pickup Voicing Sync, TPT Worklet Smoothing & Live Tactile Sliders",
+            "detail": "Forwards 256-tap LLVC1 pickup voicing FIRs cleanly to Android AAudio / Windows ASIO-WASAPI with FNV-1a drag deduplication, adds TPT EQ/drive smoothing, and updates Simple Play Rig bars live on drag."
+          }
+        ]
+      },
+      "GUITARFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "56ae44d",
+            "dateIso": "2026-12-06T20:43:01-07:00",
+            "subject": "feat(circuits,tactile): 4x DK-Method Live Pedal Simulator + Auto-PCB, Koren Tube MNA + SPICE-to-.NAM & 0.01-step pots"
+          }
+        ],
+        "publishedSwBuild": 831,
+        "targetSwBuild": 832,
+        "updatedAt": "2026-12-06T20:43:01-07:00",
+        "items": [
+          {
+            "tag": "DK-METHOD PEDAL CIRCUIT SIMULATOR",
+            "title": "Interactive Pedal Schematic Editor, Scope Probe, <0.5ms 4x DK Solver & Auto-PCB Compiler",
+            "detail": "Wires real R/C/Diode/BJT/JFET/MOSFET/Op-Amp schematics with ERC, node oscilloscope/THD probe, live 4x-oversampled AudioWorklet/.tfplug simulation, and DRC-clean 2-layer Gerber/Veroboard compilation."
+          },
+          {
+            "tag": "KOREN TUBE MNA & .NAM DISTILLATION",
+            "title": "Norman Koren Tube-Amp MNA Solver, Red-Plating Probe & Real SPICE-to-.NAM v0.5.4 Distiller",
+            "detail": "Solves coupled Koren triode/pentode stages + B+ sag + DC bias/dissipation alerts, auto-populates dual-strip 0.375\" turret boards, distills real trained WaveNet .NAM weights (ESR <= 0.011), and upgrades pots to 0.01-step precision."
+          }
+        ]
+      },
+      "PRECISION_STROBE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "2022432",
+            "dateIso": "2026-12-06T20:43:00-07:00",
+            "subject": "chore(native): sync AVX2/ARM64-NEON C++17 native audio engine (sw v102)"
+          }
+        ],
+        "publishedSwBuild": 101,
+        "targetSwBuild": 102,
+        "updatedAt": "2026-12-06T20:43:00-07:00",
+        "items": [
+          {
+            "tag": "NATIVE ARM64 NEON / AVX2 DSP SYNC",
+            "title": "Upgraded Shared C++17 Native Audio Header (AVX2 / ARM64 NEON SIMD & TPT Smoothing)",
+            "detail": "Syncs the unified AVX2 / ARM64 NEON vectorized C++17 native audio engine across Android NDK AAudio and desktop bridges."
+          }
+        ]
+      },
+      "EARFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "2e9ad11",
+            "dateIso": "2026-12-06T20:43:00-07:00",
+            "subject": "chore(native): sync AVX2/ARM64-NEON C++17 native audio engine (sw v246)"
+          }
+        ],
+        "publishedSwBuild": 245,
+        "targetSwBuild": 246,
+        "updatedAt": "2026-12-06T20:43:00-07:00",
+        "items": [
+          {
+            "tag": "NATIVE ARM64 NEON / AVX2 DSP SYNC",
+            "title": "Upgraded Shared C++17 Native Audio Header (AVX2 / ARM64 NEON SIMD & TPT Smoothing)",
+            "detail": "Syncs the unified AVX2 / ARM64 NEON vectorized C++17 native audio engine across Android NDK AAudio and desktop bridges."
+          }
+        ]
+      }
+    }
   },
   "plugins": {
     "win": {
