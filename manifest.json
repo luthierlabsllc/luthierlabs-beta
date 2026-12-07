@@ -1,13 +1,13 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
   "updatedAt": "2026-12-07T09:54:43Z",
-  "hubUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/",
+  "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
-      "apkUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
-      "hubAnchorUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/#guitarforge",
-      "sha256": "6528d9beac94",
+      "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
+      "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
+      "sha256": "d3365e917ff2",
       "sizeMb": "8.28",
       "releaseHistory": [
         {
@@ -606,22 +606,32 @@
             "Migrated Web Hub, 5 PWAs, OTA manifest, resumable APK/EXE downloads & StudioMesh/JamLink WebSockets to https://luthierla",
             "Upgraded Android BetaApkUpdater & Desktop live-pillar-updater to Fly.io primary with seamless fallback"
           ]
+        },
+        {
+          "seq": 49,
+          "androidVersionCode": 2157,
+          "swBuild": 836,
+          "sha256": "d3365e917ff2",
+          "sizeMb": "8.28",
+          "updatedAt": "2026-12-07T10:54:52Z",
+          "notes": [
+            "Stability & maintenance update"
+          ]
         }
       ],
-      "releaseSeq": 48,
-      "androidVersionCode": 2156,
-      "swBuild": 835,
-      "updatedAt": "2026-12-07T09:54:43Z",
+      "releaseSeq": 49,
+      "androidVersionCode": 2157,
+      "swBuild": 836,
+      "updatedAt": "2026-12-07T10:54:52Z",
       "whatsNew": [
-        "Migrated Web Hub, 5 PWAs, OTA manifest, resumable APK/EXE downloads & StudioMesh/JamLink WebSockets to https://luthierla",
-        "Upgraded Android BetaApkUpdater & Desktop live-pillar-updater to Fly.io primary with seamless fallback"
+        "Stability & maintenance update"
       ]
     },
     "TONEFORGE": {
       "version": "1.1.0",
-      "apkUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
-      "hubAnchorUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/#toneforge",
-      "sha256": "c77b1cb979d1",
+      "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
+      "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
+      "sha256": "9da6030eac7b",
       "sizeMb": "11.04",
       "releaseHistory": [
         {
@@ -978,22 +988,32 @@
             "Migrated Web Hub, 5 PWAs, OTA manifest, resumable APK/EXE downloads & StudioMesh/JamLink WebSockets to https://luthierla",
             "Upgraded Android BetaApkUpdater & Desktop live-pillar-updater to Fly.io primary with seamless fallback"
           ]
+        },
+        {
+          "seq": 30,
+          "androidVersionCode": 2074,
+          "swBuild": 531,
+          "sha256": "9da6030eac7b",
+          "sizeMb": "11.04",
+          "updatedAt": "2026-12-07T10:54:52Z",
+          "notes": [
+            "Stability & maintenance update"
+          ]
         }
       ],
-      "releaseSeq": 29,
-      "androidVersionCode": 2073,
-      "swBuild": 530,
-      "updatedAt": "2026-12-07T09:54:43Z",
+      "releaseSeq": 30,
+      "androidVersionCode": 2074,
+      "swBuild": 531,
+      "updatedAt": "2026-12-07T10:54:52Z",
       "whatsNew": [
-        "Migrated Web Hub, 5 PWAs, OTA manifest, resumable APK/EXE downloads & StudioMesh/JamLink WebSockets to https://luthierla",
-        "Upgraded Android BetaApkUpdater & Desktop live-pillar-updater to Fly.io primary with seamless fallback"
+        "Stability & maintenance update"
       ]
     },
     "FRETFORGE": {
       "version": "1.1.0",
-      "apkUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
-      "hubAnchorUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/#fretforge",
-      "sha256": "2be71ccaf0c8",
+      "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
+      "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
+      "sha256": "3bedbd01e900",
       "sizeMb": "10.78",
       "releaseHistory": [
         {
@@ -1372,21 +1392,31 @@
             "Migrated Web Hub, 5 PWAs, OTA manifest, resumable APK/EXE downloads & StudioMesh/JamLink WebSockets to https://luthierla",
             "Upgraded Android BetaApkUpdater & Desktop live-pillar-updater to Fly.io primary with seamless fallback"
           ]
+        },
+        {
+          "seq": 32,
+          "androidVersionCode": 2098,
+          "swBuild": 141,
+          "sha256": "3bedbd01e900",
+          "sizeMb": "10.78",
+          "updatedAt": "2026-12-07T10:54:52Z",
+          "notes": [
+            "Stability & maintenance update"
+          ]
         }
       ],
-      "releaseSeq": 31,
-      "androidVersionCode": 2097,
-      "swBuild": 140,
-      "updatedAt": "2026-12-07T09:54:43Z",
+      "releaseSeq": 32,
+      "androidVersionCode": 2098,
+      "swBuild": 141,
+      "updatedAt": "2026-12-07T10:54:52Z",
       "whatsNew": [
-        "Migrated Web Hub, 5 PWAs, OTA manifest, resumable APK/EXE downloads & StudioMesh/JamLink WebSockets to https://luthierla",
-        "Upgraded Android BetaApkUpdater & Desktop live-pillar-updater to Fly.io primary with seamless fallback"
+        "Stability & maintenance update"
       ]
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
-      "apkUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
-      "hubAnchorUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/#strobe",
+      "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
+      "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
       "sha256": "16e202b676d2",
       "sizeMb": "11.14",
       "releaseHistory": [
@@ -1764,8 +1794,8 @@
     },
     "EARFORGE": {
       "version": "1.1.0",
-      "apkUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/EarForge-GoldenEarGym-v1.1.0.apk",
-      "hubAnchorUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/#earforge",
+      "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/EarForge-GoldenEarGym-v1.1.0.apk",
+      "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#earforge",
       "sha256": "81365f4d99e9",
       "sizeMb": "10.25",
       "releaseHistory": [
@@ -2108,15 +2138,14 @@
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 19,
+      "seq": 20,
       "version": "1.1.0",
-      "exeUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "941b66b1fa46",
+      "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
+      "sha256": "c74314d7e384",
       "sizeMb": "89.74",
-      "updatedAt": "2026-12-07T09:54:43Z",
+      "updatedAt": "2026-12-07T10:54:52Z",
       "notes": [
-        "Migrated Web Hub, 5 PWAs, OTA manifest, resumable APK/EXE downloads & StudioMesh/JamLink WebSockets to https://luthierla",
-        "Upgraded Android BetaApkUpdater & Desktop live-pillar-updater to Fly.io primary with seamless fallback"
+        "Stability & maintenance update"
       ],
       "releaseHistory": [
         {
@@ -2329,6 +2358,16 @@
             "Migrated Web Hub, 5 PWAs, OTA manifest, resumable APK/EXE downloads & StudioMesh/JamLink WebSockets to https://luthierla",
             "Upgraded Android BetaApkUpdater & Desktop live-pillar-updater to Fly.io primary with seamless fallback"
           ]
+        },
+        {
+          "seq": 20,
+          "version": "1.1.0",
+          "sha256": "c74314d7e384",
+          "sizeMb": "89.74",
+          "updatedAt": "2026-12-07T10:54:52Z",
+          "notes": [
+            "Stability & maintenance update"
+          ]
         }
       ]
     }
@@ -2346,7 +2385,7 @@
     "win": {
       "version": "3.7.0",
       "label": "Windows (.VST3 + .CLAP)",
-      "zipUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
+      "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
       "sha256": "587d4d705a7e",
       "sizeMb": "0.46",
       "updatedAt": "2026-12-07T09:54:43Z"
