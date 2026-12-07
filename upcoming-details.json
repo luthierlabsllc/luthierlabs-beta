@@ -1,7 +1,7 @@
 {
   "releaseWindow": "Queued for Next Build Wave",
-  "highlightsTitle": "🆕 LATEST WAVE — FULL TONE3000 NAM-A2 & .NAMB BINARY ENGINE (SLIMMABLECONTAINER / SLIMMABLEWAVENET, 0.11ms WASM SIMD128 & SINGLE-__m256 AVX2/NEON A2-FAST, 8 FILM HOOKS, GROUPED CONV1D, CAPTURE V2 A2 TRAINER & PLUGIN v3.7.0)",
-  "summary": "Delivers 100% Tone3000 / NeuralAmpModelerCore NAM-A2 and .NAMB v1 binary parity across the entire LuthierLabs 5-App Suite: compiles SlimmableContainer & SlimmableWavenet multi-tier captures with glitch-free AUTO/LITE/STD/FULL live quality switching, grouped/depthwise Conv1D, all 8 FiLM conditioning hooks, all 11 official activations, ConvNet, and CRC32-verified .NAMB binary models across AudioWorklet, 0.11ms WASM SIMD128, single-__m256 C++17 AVX2 / ARM64 NEON, Tone3000 Vault, Capture Station V2 23-layer [3, 8] Slimmable A2 trainer, AmpForge SPICE-to-A2/.NAMB distiller, and native .VST3/.CLAP v3.7.0 (35 host-automatable parameters).",
+  "highlightsTitle": "🆕 LATEST WAVE — OFFICIAL TONE3000 API v1 + OAUTH 2.0 PKCE (S256), RFC 8628 DEVICE AUTH, 7 DESIGN REQUIREMENTS, CALIBRATED dBu GAIN STAGING, ELECTRON PERSISTENT OAUTH & VST3/CLAP v3.8.0",
+  "summary": "Upgrades ToneForge Studio, FretForge Guitar Coach, LuthierLabs Desktop, and our Windows VST3/CLAP v3.8.0 plugins to full official TONE3000 API v1 & Independent-Developer compliance: 1-click OAuth 2.0 + PKCE (S256) with proactive refresh, RFC 8628 Device Authorization (tone3000.com/activate) for plugin/headless hosts, architecture=2 Select & Load Tone flows, bounded Favorites/Created/Downloaded/Trending/Latest library views, signal-block T3K origin badges & in-pack variant switchers, LLCAL1 calibrated dBu input gain matching, and official TONE3000 cross-promotion.",
   "latestHighlights": [],
   "apps": {}
 }

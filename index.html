@@ -584,6 +584,188 @@
       gap: 8px;
     }
     details.upgrade-note summary::-webkit-details-marker { display: none; }
+    .t3k-promo-card {
+      background: radial-gradient(125% 145% at 0% 0%, rgba(212, 168, 83, 0.14) 0%, rgba(7, 10, 16, 0.98) 52%, #0b1120 100%);
+      border: 1.5px solid var(--brass);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(253, 230, 138, 0.12);
+      scroll-margin-top: 14px;
+    }
+    .t3k-promo-card:target {
+      border-color: var(--amber);
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.25), 0 18px 44px rgba(0, 0, 0, 0.65);
+    }
+    .t3k-promo-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .t3k-cobrand {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .t3k-ll-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border-radius: 9px;
+      background: #140f05;
+      border: 1px solid var(--brass);
+      color: #fde68a;
+      font-size: 11.5px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .t3k-cross-x {
+      color: var(--brass);
+      font-size: 15px;
+      font-weight: 900;
+      opacity: 0.85;
+      user-select: none;
+    }
+    .t3k-logo-plate {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 13px;
+      border-radius: 10px;
+      background: #04060c;
+      border: 1px solid rgba(212, 168, 83, 0.45);
+      text-decoration: none;
+      transition: border-color 140ms ease, transform 120ms ease;
+    }
+    .t3k-logo-plate:hover {
+      border-color: var(--amber);
+      transform: translateY(-1px);
+    }
+    .t3k-full-logo {
+      display: block;
+      width: 189px;
+      max-width: 100%;
+      height: auto;
+    }
+    .t3k-partner-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #a7f3d0;
+      background: rgba(6, 78, 59, 0.75);
+      border: 1px solid var(--emerald);
+      border-radius: 999px;
+      padding: 4px 10px;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .t3k-cta-btn {
+      min-height: 46px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      border: 1.5px solid var(--amber);
+      background: linear-gradient(135deg, #451a03 0%, #78350f 100%);
+      color: #fef3c7;
+      font-size: 13.5px;
+      font-weight: 900;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      transition: border-color 140ms ease, filter 140ms ease, transform 120ms ease;
+    }
+    .t3k-cta-btn:hover {
+      border-color: #fde68a;
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+    .t3k-promo-copy {
+      margin: 12px 0 0;
+      font-size: 13px;
+      color: #e2e8f0;
+      line-height: 1.55;
+    }
+    .t3k-promo-copy strong {
+      color: #fef3c7;
+    }
+    .t3k-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 12px;
+    }
+    .t3k-feat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 800;
+      color: #fde68a;
+      background: #120e05;
+      border: 1px solid rgba(212, 168, 83, 0.55);
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
+    .t3k-compat-row {
+      margin-top: 9px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .t3k-compat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 32px;
+      padding: 5px 11px 5px 9px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #04060c 0%, #140f05 100%);
+      border: 1px solid rgba(212, 168, 83, 0.55);
+      color: #fde68a;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: border-color 140ms ease, color 140ms ease, transform 120ms ease;
+    }
+    .t3k-compat-pill:hover {
+      border-color: var(--amber);
+      color: #fef3c7;
+      transform: translateY(-1px);
+    }
+    .t3k-mini-logo {
+      display: block;
+      height: 16px;
+      width: auto;
+      flex-shrink: 0;
+    }
+    @media (max-width: 560px) {
+      .t3k-cta-btn {
+        width: 100%;
+      }
+      .t3k-full-logo {
+        width: 168px;
+      }
+    }
+    @media (pointer: coarse) {
+      .t3k-compat-pill {
+        min-height: 36px;
+        padding: 6px 12px 6px 10px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -609,6 +791,7 @@
       </div>
       <div class="device-smart-bar" id="device-smart-bar"></div>
       <nav class="jump-bar" aria-label="Quick app jump links">
+        <a class="jump-pill" href="#t3k-cross-promo" style="border-color:#d4a853; color:#fde68a;">⚡ TONE3000 NAM</a>
         <a class="jump-pill" href="#android-apps-grid" style="border-color:#10b981; color:#a7f3d0;">📱 5 Android Apps</a>
         <a class="jump-pill" href="#desktop-win" style="border-color:#0284c7; color:#bae6fd;">💻 Windows PC (.EXE)</a>
         <a class="jump-pill" href="#guitarforge">🛠️ GuitarForge</a>
@@ -628,6 +811,36 @@
         <li><strong>3. Install the new v1.1.0 APKs &amp; import your <code>.llbundle</code>:</strong> All v1.1.0 APKs below are built with our dedicated <code>beta</code> buildType and signed with the permanent LuthierLabs Store key (<code>0D:CB:20:41…</code>) — restoring <strong>1-tap auto-cleaning private-cache in-app APK updates</strong> (zero <code>Downloads/</code> clutter) alongside unified Store key compatibility. Once installed, import your <code>.llbundle</code> backup via <strong>Top Bezel → 📦 Bundle → Import <code>.llbundle</code></strong> — <strong>every future Beta &amp; Store update installs seamlessly in place</strong> without ever needing to uninstall again.</li>
       </ul>
     </details>
+
+    <section class="t3k-promo-card" id="t3k-cross-promo" aria-label="TONE3000 Neural Amp Modeler Partnership">
+      <div class="t3k-promo-top">
+        <div class="t3k-cobrand">
+          <span class="t3k-ll-badge">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 1.2L13.6 4.6C13.9 9.5 11.4 12.9 8 14.8C4.6 12.9 2.1 9.5 2.4 4.6L8 1.2Z" stroke="#fbbf24" stroke-width="1.5" fill="#291d06"/>
+              <path d="M4.6 8.2H6.3L7.3 5.7L8.7 10.3L9.7 8.2H11.4" stroke="#fde68a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            LuthierLabs Suite
+          </span>
+          <span class="t3k-cross-x" aria-hidden="true">×</span>
+          <a class="t3k-logo-plate" href="https://www.tone3000.com" target="_blank" rel="noopener noreferrer" aria-label="Visit TONE3000.com — Neural Amp Modeler Captures and Impulse Responses">
+            <img class="t3k-full-logo" src="./assets/tone3000-logo.svg" alt="TONE3000 — Neural Amp Modeler (NAM) Captures and IRs" width="189" height="29" />
+          </a>
+          <span class="t3k-partner-tag">Official NAM &amp; IR Integration</span>
+        </div>
+        <a class="t3k-cta-btn" href="https://www.tone3000.com" target="_blank" rel="noopener noreferrer">Explore TONE3000.com ↗</a>
+      </div>
+      <p class="t3k-promo-copy">
+        <strong>LuthierLabs</strong> has partnered with <strong>TONE3000</strong> to give players instant access to a massive library of community-created Neural Amp Modeler (NAM-A2 &amp; A1) captures and studio Impulse Responses (IRs) of real analog amps, cabinets, and pedals — directly inside <strong>ToneForge Studio</strong>, <strong>FretForge Guitar Coach</strong>, <strong>LuthierLabs Desktop</strong>, and our <strong>Windows VST3/CLAP plugins</strong>.
+      </p>
+      <div class="t3k-pill-row" aria-label="TONE3000 integration capabilities">
+        <span class="t3k-feat-pill">NAM-A2 &amp; .NAMB Ready</span>
+        <span class="t3k-feat-pill">1-Click TONE3000 Select Flow</span>
+        <span class="t3k-feat-pill">Favorites &amp; Library Sync</span>
+        <span class="t3k-feat-pill">In-Pack Variant Switcher</span>
+        <span class="t3k-feat-pill">Calibrated dBu Gain Matching</span>
+      </div>
+    </section>
 
     <article class="card" id="desktop-win" style="margin-bottom:16px; border-color:#0284c7;">
       <div>
@@ -701,8 +914,14 @@
               <p class="card-sub">Amp Engine 3.0 (.NAM + ADAA), 66-Slot Bank, 6-Stem Isolator &amp; Play View DAW</p>
             </div>
           </div>
+          <div class="t3k-compat-row">
+            <a class="t3k-compat-pill" href="https://www.tone3000.com" target="_blank" rel="noopener noreferrer" title="Browse Neural Amp Modeler captures &amp; studio IRs on TONE3000.com">
+              <img class="t3k-mini-logo" src="./assets/t3k-logo.svg" alt="T3K — TONE3000" width="47" height="16" />
+              <span>Powered by TONE3000 NAM-A2 &amp; IRs ↗</span>
+            </a>
+          </div>
           <ul class="highlights" style="margin-top:10px;">
-            <li>Amp Engine 3.0 ADAA drives, clean .NAM power-amp, Tone3000 vault &amp; 66-slot Rig Bank</li>
+            <li>Amp Engine 3.0 ADAA drives, clean .NAM power-amp, TONE3000 Vault &amp; 66-slot Rig Bank</li>
             <li>AudioWorklet Dry-DI capture, 6-Stem Isolator, 4-Scene Play View &amp; Wah/Whammy ribbon</li>
             <li>USB-C CH1/CH2 auto-detect, LLCAL1 trim calibration, wireless beltpack &amp; BT footswitch</li>
           </ul>
@@ -736,9 +955,15 @@
               <p class="card-sub">52 Multi-Instrument Drills (4–8str), &lt;3 ms Amp Studio, P–i–m–a &amp; 3D Highway</p>
             </div>
           </div>
+          <div class="t3k-compat-row">
+            <a class="t3k-compat-pill" href="https://www.tone3000.com" target="_blank" rel="noopener noreferrer" title="Browse Neural Amp Modeler captures &amp; studio IRs on TONE3000.com">
+              <img class="t3k-mini-logo" src="./assets/t3k-logo.svg" alt="T3K — TONE3000" width="47" height="16" />
+              <span>Powered by TONE3000 NAM-A2 &amp; IRs ↗</span>
+            </a>
+          </div>
           <ul class="highlights" style="margin-top:10px;">
             <li>52 drills (4–8str) + AudioWorklet DSP &amp; LLCAL1 latency-compensated 3D Highway</li>
-            <li>&lt;3 ms FretForgeLiveAmpWorklet, 2048-tap FFT Cab IR, Tone3000 Vault &amp; P–i–m–a Coach</li>
+            <li>&lt;3 ms FretForgeLiveAmpWorklet, 2048-tap FFT Cab IR, TONE3000 Vault &amp; P–i–m–a Coach</li>
             <li>Guitar Pro (.GP/.GP5), MusicXML 4.0, WSOLA slow-downer &amp; safe E_STD Setup Coach</li>
           </ul>
         </div>
