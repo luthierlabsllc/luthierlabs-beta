@@ -7,21 +7,9 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "6e3538fefc7e",
+      "sha256": "300d29dc5e76",
       "sizeMb": "8.29",
       "releaseHistory": [
-        {
-          "seq": 1,
-          "androidVersionCode": 2106,
-          "swBuild": 760,
-          "sha256": "c0fa2932cf49",
-          "sizeMb": "9.39",
-          "updatedAt": "2026-11-25T08:48:00Z",
-          "notes": [
-            "First shared-key beta build — future updates install in place",
-            "Suite Hub update checker"
-          ]
-        },
         {
           "seq": 2,
           "androidVersionCode": 2107,
@@ -628,12 +616,23 @@
           "notes": [
             "Stability & maintenance update"
           ]
+        },
+        {
+          "seq": 51,
+          "androidVersionCode": 2159,
+          "swBuild": 838,
+          "sha256": "300d29dc5e76",
+          "sizeMb": "8.29",
+          "updatedAt": "2026-12-07T13:54:36Z",
+          "notes": [
+            "Stability & maintenance update"
+          ]
         }
       ],
-      "releaseSeq": 50,
-      "androidVersionCode": 2158,
-      "swBuild": 837,
-      "updatedAt": "2026-12-07T12:31:22Z",
+      "releaseSeq": 51,
+      "androidVersionCode": 2159,
+      "swBuild": 838,
+      "updatedAt": "2026-12-07T13:54:36Z",
       "whatsNew": [
         "Stability & maintenance update"
       ]
@@ -642,8 +641,8 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "a4ba3428ea9f",
-      "sizeMb": "11.04",
+      "sha256": "bf69a0ab3eb6",
+      "sizeMb": "11.18",
       "releaseHistory": [
         {
           "seq": 1,
@@ -1021,12 +1020,23 @@
           "notes": [
             "Stability & maintenance update"
           ]
+        },
+        {
+          "seq": 32,
+          "androidVersionCode": 2076,
+          "swBuild": 533,
+          "sha256": "bf69a0ab3eb6",
+          "sizeMb": "11.18",
+          "updatedAt": "2026-12-07T13:54:36Z",
+          "notes": [
+            "Stability & maintenance update"
+          ]
         }
       ],
-      "releaseSeq": 31,
-      "androidVersionCode": 2075,
-      "swBuild": 532,
-      "updatedAt": "2026-12-07T12:31:22Z",
+      "releaseSeq": 32,
+      "androidVersionCode": 2076,
+      "swBuild": 533,
+      "updatedAt": "2026-12-07T13:54:36Z",
       "whatsNew": [
         "Stability & maintenance update"
       ]
@@ -1035,8 +1045,8 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "57cf002e4b63",
-      "sizeMb": "10.78",
+      "sha256": "435fadb91e08",
+      "sizeMb": "10.92",
       "releaseHistory": [
         {
           "seq": 1,
@@ -1436,12 +1446,23 @@
           "notes": [
             "Stability & maintenance update"
           ]
+        },
+        {
+          "seq": 34,
+          "androidVersionCode": 2100,
+          "swBuild": 143,
+          "sha256": "435fadb91e08",
+          "sizeMb": "10.92",
+          "updatedAt": "2026-12-07T13:54:36Z",
+          "notes": [
+            "Stability & maintenance update"
+          ]
         }
       ],
-      "releaseSeq": 33,
-      "androidVersionCode": 2099,
-      "swBuild": 142,
-      "updatedAt": "2026-12-07T12:31:22Z",
+      "releaseSeq": 34,
+      "androidVersionCode": 2100,
+      "swBuild": 143,
+      "updatedAt": "2026-12-07T13:54:36Z",
       "whatsNew": [
         "Stability & maintenance update"
       ]
@@ -2191,12 +2212,12 @@
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 21,
+      "seq": 22,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "a0f2cc865d95",
-      "sizeMb": "89.75",
-      "updatedAt": "2026-12-07T12:31:22Z",
+      "sha256": "c2e9ffff7ca5",
+      "sizeMb": "90.04",
+      "updatedAt": "2026-12-07T13:54:36Z",
       "notes": [
         "Stability & maintenance update"
       ],
@@ -2428,6 +2449,16 @@
           "sha256": "a0f2cc865d95",
           "sizeMb": "89.75",
           "updatedAt": "2026-12-07T12:31:22Z",
+          "notes": [
+            "Stability & maintenance update"
+          ]
+        },
+        {
+          "seq": 22,
+          "version": "1.1.0",
+          "sha256": "c2e9ffff7ca5",
+          "sizeMb": "90.04",
+          "updatedAt": "2026-12-07T13:54:36Z",
           "notes": [
             "Stability & maintenance update"
           ]
