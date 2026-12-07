@@ -7,21 +7,9 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "b3073729bca5",
+      "sha256": "3ec9d59448ff",
       "sizeMb": "8.33",
       "releaseHistory": [
-        {
-          "seq": 9,
-          "androidVersionCode": 2114,
-          "swBuild": 767,
-          "sha256": "351fbd83ef6a",
-          "sizeMb": "9.46",
-          "updatedAt": "2026-11-25T19:14:30Z",
-          "notes": [
-            "Suite Hub now shows Up to Date / N Updates Behind for all 5 apps",
-            "\"What's New\" summary for every update in Suite Hub & the Beta page"
-          ]
-        },
         {
           "seq": 10,
           "androidVersionCode": 2115,
@@ -624,12 +612,23 @@
           "notes": [
             "Stability & maintenance update"
           ]
+        },
+        {
+          "seq": 59,
+          "androidVersionCode": 2167,
+          "swBuild": 846,
+          "sha256": "3ec9d59448ff",
+          "sizeMb": "8.33",
+          "updatedAt": "2026-12-07T20:13:58Z",
+          "notes": [
+            "Stability & maintenance update"
+          ]
         }
       ],
-      "releaseSeq": 58,
-      "androidVersionCode": 2166,
-      "swBuild": 845,
-      "updatedAt": "2026-12-07T19:41:37Z",
+      "releaseSeq": 59,
+      "androidVersionCode": 2167,
+      "swBuild": 846,
+      "updatedAt": "2026-12-07T20:13:58Z",
       "whatsNew": [
         "Stability & maintenance update"
       ]
@@ -638,8 +637,8 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "82d139b11eaa",
-      "sizeMb": "11.32",
+      "sha256": "76dd4aaaf289",
+      "sizeMb": "11.33",
       "releaseHistory": [
         {
           "seq": 1,
@@ -1105,12 +1104,23 @@
           "notes": [
             "Stability & maintenance update"
           ]
+        },
+        {
+          "seq": 40,
+          "androidVersionCode": 2084,
+          "swBuild": 541,
+          "sha256": "76dd4aaaf289",
+          "sizeMb": "11.33",
+          "updatedAt": "2026-12-07T20:13:58Z",
+          "notes": [
+            "Stability & maintenance update"
+          ]
         }
       ],
-      "releaseSeq": 39,
-      "androidVersionCode": 2083,
-      "swBuild": 540,
-      "updatedAt": "2026-12-07T19:41:37Z",
+      "releaseSeq": 40,
+      "androidVersionCode": 2084,
+      "swBuild": 541,
+      "updatedAt": "2026-12-07T20:13:58Z",
       "whatsNew": [
         "Stability & maintenance update"
       ]
@@ -1119,7 +1129,7 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "956b7d0f9304",
+      "sha256": "0766d9f6d3d0",
       "sizeMb": "11.05",
       "releaseHistory": [
         {
@@ -1608,12 +1618,23 @@
           "notes": [
             "Stability & maintenance update"
           ]
+        },
+        {
+          "seq": 42,
+          "androidVersionCode": 2108,
+          "swBuild": 151,
+          "sha256": "0766d9f6d3d0",
+          "sizeMb": "11.05",
+          "updatedAt": "2026-12-07T20:13:58Z",
+          "notes": [
+            "Stability & maintenance update"
+          ]
         }
       ],
-      "releaseSeq": 41,
-      "androidVersionCode": 2107,
-      "swBuild": 150,
-      "updatedAt": "2026-12-07T19:41:37Z",
+      "releaseSeq": 42,
+      "androidVersionCode": 2108,
+      "swBuild": 151,
+      "updatedAt": "2026-12-07T20:13:58Z",
       "whatsNew": [
         "Stability & maintenance update"
       ]
@@ -1622,7 +1643,7 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "5b4ee185d019",
+      "sha256": "1e0a839654dc",
       "sizeMb": "11.18",
       "releaseHistory": [
         {
@@ -2074,12 +2095,23 @@
           "notes": [
             "Stability & maintenance update"
           ]
+        },
+        {
+          "seq": 39,
+          "androidVersionCode": 2090,
+          "swBuild": 113,
+          "sha256": "1e0a839654dc",
+          "sizeMb": "11.18",
+          "updatedAt": "2026-12-07T20:13:58Z",
+          "notes": [
+            "Stability & maintenance update"
+          ]
         }
       ],
-      "releaseSeq": 38,
-      "androidVersionCode": 2089,
-      "swBuild": 112,
-      "updatedAt": "2026-12-07T19:41:37Z",
+      "releaseSeq": 39,
+      "androidVersionCode": 2090,
+      "swBuild": 113,
+      "updatedAt": "2026-12-07T20:13:58Z",
       "whatsNew": [
         "Stability & maintenance update"
       ]
@@ -2088,7 +2120,7 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/EarForge-GoldenEarGym-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#earforge",
-      "sha256": "c4558dde6e20",
+      "sha256": "891226a501fe",
       "sizeMb": "10.30",
       "releaseHistory": [
         {
@@ -2503,12 +2535,23 @@
           "notes": [
             "Stability & maintenance update"
           ]
+        },
+        {
+          "seq": 36,
+          "androidVersionCode": 2047,
+          "swBuild": 257,
+          "sha256": "891226a501fe",
+          "sizeMb": "10.30",
+          "updatedAt": "2026-12-07T20:13:58Z",
+          "notes": [
+            "Stability & maintenance update"
+          ]
         }
       ],
-      "releaseSeq": 35,
-      "androidVersionCode": 2046,
-      "swBuild": 256,
-      "updatedAt": "2026-12-07T19:41:37Z",
+      "releaseSeq": 36,
+      "androidVersionCode": 2047,
+      "swBuild": 257,
+      "updatedAt": "2026-12-07T20:13:58Z",
       "whatsNew": [
         "Stability & maintenance update"
       ]
@@ -2517,12 +2560,12 @@
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 29,
+      "seq": 30,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "965ba6f996a2",
-      "sizeMb": "90.45",
-      "updatedAt": "2026-12-07T19:41:37Z",
+      "sha256": "e394e6ad7d30",
+      "sizeMb": "90.46",
+      "updatedAt": "2026-12-07T20:13:58Z",
       "notes": [
         "Stability & maintenance update"
       ],
@@ -2834,6 +2877,16 @@
           "sha256": "965ba6f996a2",
           "sizeMb": "90.45",
           "updatedAt": "2026-12-07T19:41:37Z",
+          "notes": [
+            "Stability & maintenance update"
+          ]
+        },
+        {
+          "seq": 30,
+          "version": "1.1.0",
+          "sha256": "e394e6ad7d30",
+          "sizeMb": "90.46",
+          "updatedAt": "2026-12-07T20:13:58Z",
           "notes": [
             "Stability & maintenance update"
           ]
