@@ -862,8 +862,8 @@
         <div class="meta" style="margin-bottom:10px;">
           <span>Target: Windows 10/11 (x64)</span>
           <span>89.74 MB</span>
-          <span>Shell Seq: 18</span>
-          <span>SHA256: 0de2b246337a</span>
+          <span>Shell Seq: 19</span>
+          <span>SHA256: 941b66b1fa46</span>
         </div>
         <div class="actions">
           <a class="dl-btn" id="desktop-win-dl-btn" href="https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe" style="background:linear-gradient(135deg,#0284c7,#0369a1);">💻 Download Windows Installer (.EXE v1.1.0)</a>
@@ -894,7 +894,7 @@
           <div class="meta" style="margin-bottom:10px;">
             <span>Drawer: LL GuitarForge</span>
             <span>8.28 MB</span>
-            <span>SHA256: ac3d645594ae</span>
+            <span>SHA256: 6528d9beac94</span>
           </div>
           <div class="actions">
             <a class="dl-btn" href="https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk">⬇️ Download Android .APK (v1.1.0)</a>
@@ -930,7 +930,7 @@
           <div class="meta" style="margin-bottom:10px;">
             <span>Drawer: LL ToneForge</span>
             <span>11.04 MB</span>
-            <span>SHA256: 2a62897398a2</span>
+            <span>SHA256: c77b1cb979d1</span>
           </div>
           <div class="actions">
             <a class="dl-btn" href="https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk">⬇️ Download Android .APK (v1.1.0)</a>
@@ -971,7 +971,7 @@
           <div class="meta" style="margin-bottom:10px;">
             <span>Drawer: LL FretForge</span>
             <span>10.78 MB</span>
-            <span>SHA256: aa0cc437fc14</span>
+            <span>SHA256: 2be71ccaf0c8</span>
           </div>
           <div class="actions">
             <a class="dl-btn" href="https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk">⬇️ Download Android .APK (v1.1.0)</a>
@@ -1000,8 +1000,8 @@
         <div>
           <div class="meta" style="margin-bottom:10px;">
             <span>Drawer: LL Strobe Tuner</span>
-            <span>11.12 MB</span>
-            <span>SHA256: 33c24ae8369c</span>
+            <span>11.14 MB</span>
+            <span>SHA256: 16e202b676d2</span>
           </div>
           <div class="actions">
             <a class="dl-btn" href="https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk">⬇️ Download Android .APK (v1.1.0)</a>
@@ -1031,7 +1031,7 @@
           <div class="meta" style="margin-bottom:10px;">
             <span>Drawer: LL EarForge</span>
             <span>10.25 MB</span>
-            <span>SHA256: f19545d9297e</span>
+            <span>SHA256: 81365f4d99e9</span>
           </div>
           <div class="actions">
             <a class="dl-btn" href="https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/EarForge-GoldenEarGym-v1.1.0.apk">⬇️ Download Android .APK (v1.1.0)</a>
@@ -1061,9 +1061,44 @@
 
   <script>
     (function () {
-      var BASE_URL = 'https://luthierlabsllc.github.io/luthierlabs-beta/';
+      var isSelfHostedSuiteOrigin = Boolean(
+        typeof window !== 'undefined' &&
+        window.location &&
+        /^https?:$/i.test(window.location.protocol || '') &&
+        window.location.hostname &&
+        !/github\.io$/i.test(window.location.hostname)
+      );
+      var BASE_URL = isSelfHostedSuiteOrigin
+        ? (window.location.origin + (window.location.pathname || '/').replace(/\/index\.html$/i, '').replace(/\/?$/, '/'))
+        : 'https://luthierlabsllc.github.io/luthierlabs-beta/';
+      window.__LL_BETA_BASE_URL__ = BASE_URL;
+
+      var SAME_ORIGIN_PREVIEW_MAP = {
+        'desktop-win': './guitarforge/quartet-hub.html',
+        'guitarforge': './guitarforge/',
+        'toneforge': './toneforge/',
+        'fretforge': './fretforge/',
+        'strobe': './precision-strobe/',
+        'earforge': './earforge/'
+      };
+
+      if (isSelfHostedSuiteOrigin) {
+        Object.keys(SAME_ORIGIN_PREVIEW_MAP).forEach(function (cardId) {
+          var cardEl = document.getElementById(cardId);
+          if (!cardEl) return;
+          Array.prototype.forEach.call(cardEl.querySelectorAll('.web-preview-btn'), function (link) {
+            if (link.closest && link.closest('#toneforge-plugins-row')) return;
+            link.href = SAME_ORIGIN_PREVIEW_MAP[cardId];
+          });
+        });
+      }
+
       var toastEl = document.getElementById('share-toast');
       var toastTimer = null;
+
+      function getActiveBaseUrl() {
+        return window.__LL_BETA_BASE_URL__ || BASE_URL;
+      }
 
       function showToast(msg) {
         toastEl.textContent = msg;
@@ -1092,7 +1127,7 @@
         shareLink(
           'LuthierLabs 5-App Guitar Suite (Android Beta v1.1.0)',
           'Install any of the 5 LuthierLabs Android beta apps directly (no login required):',
-          BASE_URL
+          getActiveBaseUrl()
         );
       });
 
@@ -1103,7 +1138,7 @@
           shareLink(
             appName + ' — Android Beta (v1.1.0)',
             'Download the ' + appName + ' Android beta APK:',
-            BASE_URL + '#' + appId
+            getActiveBaseUrl() + '#' + appId
           );
         });
       });
@@ -1122,11 +1157,71 @@
       var CARD_TO_APP = { guitarforge: 'GUITARFORGE', toneforge: 'TONEFORGE', fretforge: 'FRETFORGE', strobe: 'PRECISION_STROBE', earforge: 'EARFORGE' };
       var APP_TO_CARD = { GUITARFORGE: 'guitarforge', TONEFORGE: 'toneforge', FRETFORGE: 'fretforge', PRECISION_STROBE: 'strobe', EARFORGE: 'earforge' };
 
+      function hydrateDesktopAndPlugins(m) {
+        if (!m) return;
+        if (m.hubUrl && window.location && window.location.hostname && !/github\.io$/i.test(window.location.hostname)) {
+          window.__LL_BETA_BASE_URL__ = String(m.hubUrl).replace(/\/?$/, '/');
+        }
+        var win = m.desktop && m.desktop.win;
+        var card = document.getElementById('desktop-win');
+        var wnBox = document.getElementById('desktop-win-whatsnew');
+        var dlBtn = document.getElementById('desktop-win-dl-btn');
+        if (card && win) {
+          if (win.exeUrl && dlBtn) {
+            dlBtn.href = win.exeUrl;
+            dlBtn.textContent = '💻 Download Windows Installer (.EXE v' + (win.version || '1.1.0') + ')';
+          }
+          var spans = card.querySelectorAll('.meta span');
+          if (spans[1] && win.sizeMb) spans[1].textContent = win.sizeMb + ' MB';
+          if (spans[2] && win.seq) spans[2].textContent = 'Shell Seq: ' + win.seq;
+          if (spans[3] && win.sha256) spans[3].textContent = 'SHA256: ' + win.sha256;
+
+          if (wnBox && Array.isArray(win.notes) && win.notes.length) {
+            wnBox.textContent = '';
+            var wrap = document.createElement('div');
+            wrap.className = 'whatsnew';
+            var head = document.createElement('div');
+            head.className = 'wn-head';
+            var title = document.createElement('span');
+            title.textContent = 'Latest PC Shell Release (Seq #' + (win.seq || 1) + ')';
+            var stamp = document.createElement('span');
+            stamp.className = 'wn-stamp';
+            stamp.textContent = win.updatedAt ? String(win.updatedAt).slice(0, 10) : '';
+            head.appendChild(title);
+            head.appendChild(stamp);
+            wrap.appendChild(head);
+            var ul = document.createElement('ul');
+            win.notes.forEach(function (n) {
+              var li = document.createElement('li');
+              li.textContent = String(n || '');
+              ul.appendChild(li);
+            });
+            wrap.appendChild(ul);
+            wnBox.appendChild(wrap);
+          }
+        }
+
+        var plugRow = document.getElementById('toneforge-plugins-row');
+        if (plugRow && m.plugins) {
+          Array.prototype.forEach.call(plugRow.querySelectorAll('a.web-preview-btn'), function (a) {
+            var curHref = String(a.getAttribute('href') || '');
+            if (/Plugins-Windows\.zip$/i.test(curHref) && m.plugins.win && m.plugins.win.zipUrl) {
+              a.href = m.plugins.win.zipUrl;
+            } else if (/Plugins-macOS\.zip$/i.test(curHref) && m.plugins.mac && m.plugins.mac.zipUrl) {
+              a.href = m.plugins.mac.zipUrl;
+            } else if (/Plugins-Linux\.zip$/i.test(curHref) && m.plugins.linux && m.plugins.linux.zipUrl) {
+              a.href = m.plugins.linux.zipUrl;
+            }
+          });
+        }
+      }
+
       (function initDesktopWinCard() {
         var shareWinBtn = document.getElementById('share-win-btn');
         if (shareWinBtn) {
           shareWinBtn.addEventListener('click', function () {
-            var shareUrl = 'https://luthierlabsllc.github.io/luthierlabs-beta/#desktop-win';
+            var base = window.__LL_BETA_BASE_URL__ || 'https://luthierlabsllc.github.io/luthierlabs-beta/';
+            var shareUrl = base + '#desktop-win';
             if (navigator.share) {
               navigator.share({ title: 'LuthierLabs Studio — Windows PC Installer', text: 'Download all 5 LuthierLabs apps for Windows 10/11 PC (auto-syncing):', url: shareUrl }).catch(function () {});
             } else if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1137,49 +1232,6 @@
             }
           });
         }
-
-        fetch('./manifest.json?t=' + Date.now(), { cache: 'no-store' })
-          .then(function (r) { return r && r.ok ? r.json() : null; })
-          .then(function (manifest) {
-            var win = manifest && manifest.desktop && manifest.desktop.win;
-            var card = document.getElementById('desktop-win');
-            var wnBox = document.getElementById('desktop-win-whatsnew');
-            var dlBtn = document.getElementById('desktop-win-dl-btn');
-            if (!card || !win) return;
-            if (win.exeUrl && dlBtn) {
-              dlBtn.href = win.exeUrl;
-              dlBtn.textContent = '💻 Download Windows Installer (.EXE v' + (win.version || '1.1.0') + ')';
-            }
-            var spans = card.querySelectorAll('.meta span');
-            if (spans[1] && win.sizeMb) spans[1].textContent = win.sizeMb + ' MB';
-            if (spans[2] && win.seq) spans[2].textContent = 'Shell Seq: ' + win.seq;
-            if (spans[3] && win.sha256) spans[3].textContent = 'SHA256: ' + win.sha256;
-
-            if (wnBox && Array.isArray(win.notes) && win.notes.length) {
-              wnBox.textContent = '';
-              var wrap = document.createElement('div');
-              wrap.className = 'whatsnew';
-              var head = document.createElement('div');
-              head.className = 'wn-head';
-              var title = document.createElement('span');
-              title.textContent = 'Latest PC Shell Release (Seq #' + (win.seq || 1) + ')';
-              var stamp = document.createElement('span');
-              stamp.className = 'wn-stamp';
-              stamp.textContent = win.updatedAt ? String(win.updatedAt).slice(0, 10) : '';
-              head.appendChild(title);
-              head.appendChild(stamp);
-              wrap.appendChild(head);
-              var ul = document.createElement('ul');
-              win.notes.forEach(function (n) {
-                var li = document.createElement('li');
-                li.textContent = String(n || '');
-                ul.appendChild(li);
-              });
-              wrap.appendChild(ul);
-              wnBox.appendChild(wrap);
-            }
-          })
-          .catch(function () {});
       })();
       var CODE_TO_APP = { GF: 'GUITARFORGE', TF: 'TONEFORGE', FF: 'FRETFORGE', PS: 'PRECISION_STROBE', EF: 'EARFORGE' };
       var manifest = null;
@@ -1689,6 +1741,7 @@
 
       function render() {
         if (!manifest || !manifest.apps) return;
+        hydrateDesktopAndPlugins(manifest);
         var handoff = readJson(HANDOFF_KEY);
         var ledger = readJson(LEDGER_KEY) || {};
         var counts = { known: 0, behind: 0, upToDate: 0, notInstalled: 0, fromDevice: false };

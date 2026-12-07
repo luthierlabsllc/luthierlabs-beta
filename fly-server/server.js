@@ -1,0 +1,1092 @@
+#!/usr/bin/env node
+'use strict';
+
+/**
+ * LuthierLabs Suite — Fly.io Zero-Dependency Node 22 HTTP + RFC 6455 WebSocket Edge Server
+ * ----------------------------------------------------------------------------------------
+ * Serves:
+ *  - GET  /healthz                             (Fly health check)
+ *  - GET  /manifest.json                       (Persistent /data/releases/manifest.json w/ public fallback)
+ *  - GET  /releases/<tag>/<filename>           (Streaming APK/EXE/ZIP downloads w/ HTTP 206 Range support)
+ *  - PUT  /api/admin/releases/<tag>/<filename> (Bearer-authed streaming atomic upload + SHA-256 verification)
+ *  - PUT  /api/admin/manifest                  (Bearer-authed atomic manifest.json publisher)
+ *  - GET  /*                                   (Beta Hub + 5 Offline PWAs w/ COOP popup preservation & gzip)
+ *  - WS   /studiomesh-ws & /jamlink-ws         (RFC 6455 room/PIN peer relay w/ Ping/Pong & 30s cleanup)
+ */
+
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
+const zlib = require('zlib');
+const { pipeline } = require('stream');
+
+const WS_MAGIC_GUID = '258EAFA5-E914-47DA-95CA-C5AB0DC85B11';
+const SAFE_SEGMENT_RE = /^[A-Za-z0-9._-]+$/;
+const DEFAULT_MAX_UPLOAD_BYTES = 300 * 1024 * 1024; // 300 MB
+const DEFAULT_MAX_MANIFEST_BYTES = 5 * 1024 * 1024; // 5 MB
+const DEFAULT_MAX_WS_PAYLOAD_BYTES = 256 * 1024;    // 256 KB
+const GZIP_MIN_BYTES = 1024;
+
+const APP_SUBDIRS = new Set([
+  '/guitarforge',
+  '/toneforge',
+  '/fretforge',
+  '/precision-strobe',
+  '/earforge'
+]);
+
+const WS_RELAY_PATHS = new Set([
+  '/studiomesh-ws',
+  '/jamlink-ws'
+]);
+
+const NO_CACHE_BASENAMES = new Set([
+  'sw.js',
+  'index.html',
+  'quartet-hub.html',
+  'manifest.webmanifest',
+  'store-release.config.json'
+]);
+
+const STATIC_CACHE_HOUR_EXTS = new Set([
+  '.js',
+  '.mjs',
+  '.css',
+  '.svg',
+  '.png',
+  '.jpg',
+  '.jpeg',
+  '.webp',
+  '.gif',
+  '.ico',
+  '.wasm',
+  '.woff',
+  '.woff2',
+  '.wav',
+  '.mp3'
+]);
+
+const COMPRESSIBLE_EXTS = new Set([
+  '.html',
+  '.js',
+  '.mjs',
+  '.css',
+  '.json',
+  '.webmanifest',
+  '.svg',
+  '.wasm',
+  '.md',
+  '.txt',
+  '.xml',
+  '.musicxml',
+  '.nam'
+]);
+
+const STATIC_MIME_TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.mjs': 'application/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.nam': 'application/json; charset=utf-8',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.gif': 'image/gif',
+  '.ico': 'image/x-icon',
+  '.wasm': 'application/wasm',
+  '.wav': 'audio/wav',
+  '.mp3': 'audio/mpeg',
+  '.md': 'text/markdown; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
+  '.musicxml': 'application/xml; charset=utf-8',
+  '.woff': 'font/woff',
+  '.woff2': 'font/woff2',
+  '.namb': 'application/octet-stream'
+};
+
+const RELEASE_MIME_TYPES = {
+  '.apk': 'application/vnd.android.package-archive',
+  '.aab': 'application/octet-stream',
+  '.exe': 'application/vnd.microsoft.portable-executable',
+  '.zip': 'application/zip',
+  '.json': 'application/json; charset=utf-8',
+  '.sha256': 'text/plain; charset=utf-8'
+};
+
+function isValidSegment(seg) {
+  if (typeof seg !== 'string' || !seg.length || seg.length > 200) return false;
+  if (seg === '.' || seg === '..' || seg.includes('..')) return false;
+  return SAFE_SEGMENT_RE.test(seg);
+}
+
+function verifyBearerToken(authHeader, expectedSecret) {
+  if (typeof expectedSecret !== 'string' || expectedSecret.length === 0) return false;
+  if (typeof authHeader !== 'string' || authHeader.length === 0) return false;
+  const m = authHeader.match(/^Bearer\s+([^\s]+)$/i);
+  if (!m || !m[1]) return false;
+  const providedDigest = crypto.createHash('sha256').update(m[1], 'utf8').digest();
+  const expectedDigest = crypto.createHash('sha256').update(expectedSecret, 'utf8').digest();
+  return crypto.timingSafeEqual(providedDigest, expectedDigest);
+}
+
+function parseByteRange(rangeHeader, totalSize) {
+  if (typeof rangeHeader !== 'string' || !rangeHeader.trim()) return null;
+  const raw = rangeHeader.trim();
+  if (!/^bytes=/i.test(raw)) return null;
+  const spec = raw.slice(6).trim();
+  if (!spec || spec.includes(',')) return { unsatisfiable: true };
+  const m = spec.match(/^(\d*)-(\d*)$/);
+  if (!m) return { unsatisfiable: true };
+
+  const startStr = m[1];
+  const endStr = m[2];
+  if (startStr === '' && endStr === '') return { unsatisfiable: true };
+  if (totalSize <= 0) return { unsatisfiable: true };
+
+  let start;
+  let end;
+  if (startStr === '') {
+    const suffixLen = parseInt(endStr, 10);
+    if (!Number.isFinite(suffixLen) || suffixLen <= 0) return { unsatisfiable: true };
+    start = Math.max(0, totalSize - suffixLen);
+    end = totalSize - 1;
+  } else {
+    start = parseInt(startStr, 10);
+    end = endStr === '' ? (totalSize - 1) : parseInt(endStr, 10);
+    if (!Number.isFinite(start) || !Number.isFinite(end)) return { unsatisfiable: true };
+    if (start < 0 || start >= totalSize || start > end) return { unsatisfiable: true };
+    if (end >= totalSize) end = totalSize - 1;
+  }
+  return { start, end };
+}
+
+function atomicRenameSync(tempPath, destPath) {
+  try {
+    fs.renameSync(tempPath, destPath);
+  } catch (err) {
+    if (process.platform === 'win32' && (err.code === 'EPERM' || err.code === 'EEXIST') && fs.existsSync(destPath)) {
+      fs.unlinkSync(destPath);
+      fs.renameSync(tempPath, destPath);
+      return;
+    }
+    throw err;
+  }
+}
+
+function safeUnlinkSync(filePath) {
+  if (!filePath) return;
+  try {
+    if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
+  } catch (_) {}
+}
+
+function applySecurityHeaders(res) {
+  res.setHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+}
+
+function sendJson(res, statusCode, payload, extraHeaders) {
+  if (res.headersSent) return;
+  applySecurityHeaders(res);
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  if (!res.getHeader('Cache-Control')) {
+    res.setHeader('Cache-Control', 'no-store');
+  }
+  if (extraHeaders && typeof extraHeaders === 'object') {
+    for (const [k, v] of Object.entries(extraHeaders)) {
+      res.setHeader(k, v);
+    }
+  }
+  const body = Buffer.from(JSON.stringify(payload), 'utf8');
+  res.setHeader('Content-Length', String(body.length));
+  res.writeHead(statusCode);
+  res.end(body);
+}
+
+function acceptsGzip(req) {
+  const ae = String((req && req.headers && req.headers['accept-encoding']) || '');
+  return /\bgzip\b/i.test(ae);
+}
+
+function computeFileEtag(filePath, stat) {
+  const sidecar = filePath + '.sha256';
+  try {
+    if (fs.existsSync(sidecar)) {
+      const firstToken = fs.readFileSync(sidecar, 'utf8').trim().split(/\s+/)[0];
+      if (/^[0-9a-f]{12,64}$/i.test(firstToken)) {
+        return '"' + firstToken.slice(0, 16).toLowerCase() + '-' + stat.size + '"';
+      }
+    }
+  } catch (_) {}
+  return '"' + stat.size.toString(16) + '-' + Math.trunc(stat.mtimeMs).toString(16) + '"';
+}
+
+function encodeWsFrame(opcode, payloadBuf) {
+  const data = Buffer.isBuffer(payloadBuf) ? payloadBuf : Buffer.from(String(payloadBuf || ''), 'utf8');
+  const len = data.length;
+  let header;
+  if (len < 126) {
+    header = Buffer.allocUnsafe(2);
+    header[0] = 0x80 | (opcode & 0x0f);
+    header[1] = len;
+  } else if (len < 65536) {
+    header = Buffer.allocUnsafe(4);
+    header[0] = 0x80 | (opcode & 0x0f);
+    header[1] = 126;
+    header.writeUInt16BE(len, 2);
+  } else {
+    header = Buffer.allocUnsafe(10);
+    header[0] = 0x80 | (opcode & 0x0f);
+    header[1] = 127;
+    header.writeUInt32BE(0, 2);
+    header.writeUInt32BE(len, 6);
+  }
+  return Buffer.concat([header, data]);
+}
+
+function buildWsCloseFrame(code) {
+  const buf = Buffer.allocUnsafe(2);
+  buf.writeUInt16BE(code || 1000, 0);
+  return encodeWsFrame(0x8, buf);
+}
+
+function tryConsumeWsFrames(recvBuf, maxPayloadBytes, onFrame) {
+  let buf = recvBuf;
+  while (buf.length >= 2) {
+    const b0 = buf[0];
+    const b1 = buf[1];
+    const fin = (b0 & 0x80) !== 0;
+    const rsv = b0 & 0x70;
+    if (rsv !== 0) {
+      const err = new Error('Unsupported WebSocket RSV bits');
+      err.wsCloseCode = 1002;
+      throw err;
+    }
+    const opcode = b0 & 0x0f;
+    const masked = (b1 & 0x80) !== 0;
+    let payloadLen = b1 & 0x7f;
+    let offset = 2;
+
+    if (payloadLen === 126) {
+      if (buf.length < 4) break;
+      payloadLen = buf.readUInt16BE(2);
+      offset = 4;
+    } else if (payloadLen === 127) {
+      if (buf.length < 10) break;
+      const hi = buf.readUInt32BE(2);
+      const lo = buf.readUInt32BE(6);
+      payloadLen = hi * 4294967296 + lo;
+      offset = 10;
+    }
+
+    if (!Number.isFinite(payloadLen) || payloadLen < 0 || payloadLen > maxPayloadBytes) {
+      const err = new Error('WebSocket frame exceeds max size');
+      err.wsCloseCode = 1009;
+      throw err;
+    }
+
+    let maskKey = null;
+    if (masked) {
+      if (buf.length < offset + 4 + payloadLen) break;
+      maskKey = buf.subarray(offset, offset + 4);
+      offset += 4;
+    } else if (buf.length < offset + payloadLen) {
+      break;
+    }
+
+    const payload = Buffer.allocUnsafe(payloadLen);
+    if (masked) {
+      for (let i = 0; i < payloadLen; i++) {
+        payload[i] = buf[offset + i] ^ maskKey[i & 3];
+      }
+    } else {
+      buf.copy(payload, 0, offset, offset + payloadLen);
+    }
+
+    buf = buf.subarray(offset + payloadLen);
+    onFrame(opcode, payload, fin, masked);
+  }
+  return buf;
+}
+
+function createFlyEdgeServer(opts) {
+  const o = opts || {};
+  const publicDir = path.resolve(o.publicDir || path.join(__dirname, '..', 'public'));
+  const releasesDir = path.resolve(o.releasesDir || process.env.LL_RELEASES_DIR || '/data/releases');
+  const maxUploadBytes = Math.max(1024, Number(o.maxUploadBytes) || DEFAULT_MAX_UPLOAD_BYTES);
+  const maxManifestBytes = Math.max(1024, Number(o.maxManifestBytes) || DEFAULT_MAX_MANIFEST_BYTES);
+  const maxWsPayloadBytes = Math.max(1024, Number(o.maxWsPayloadBytes) || DEFAULT_MAX_WS_PAYLOAD_BYTES);
+  const wsCleanupIntervalMs = Math.max(250, Number(o.wsCleanupIntervalMs) || 30000);
+
+  function getPublishToken() {
+    if (o.publishToken !== undefined) return String(o.publishToken || '');
+    return String(process.env.LL_FLY_PUBLISH_TOKEN || '');
+  }
+
+  function serveStaticOrManifestFile(req, res, filePath, stat, mimeType, cacheControl, extraHeaders, allowGzip) {
+    applySecurityHeaders(res);
+    res.setHeader('Content-Type', mimeType);
+    res.setHeader('Cache-Control', cacheControl);
+    if (extraHeaders) {
+      for (const [k, v] of Object.entries(extraHeaders)) {
+        res.setHeader(k, v);
+      }
+    }
+    const useGzip = Boolean(allowGzip && stat.size >= GZIP_MIN_BYTES && acceptsGzip(req));
+    if (allowGzip) {
+      res.setHeader('Vary', 'Accept-Encoding');
+    }
+    if (useGzip) {
+      res.setHeader('Content-Encoding', 'gzip');
+      res.writeHead(200);
+      if (req.method === 'HEAD') {
+        res.end();
+        return;
+      }
+      pipeline(fs.createReadStream(filePath), zlib.createGzip(), res, () => {});
+      return;
+    }
+
+    res.setHeader('Content-Length', String(stat.size));
+    res.writeHead(200);
+    if (req.method === 'HEAD') {
+      res.end();
+      return;
+    }
+    pipeline(fs.createReadStream(filePath), res, () => {});
+  }
+
+  function handleGetReleaseAsset(req, res, tag, fileName) {
+    if (!isValidSegment(tag) || !isValidSegment(fileName)) {
+      return sendJson(res, 400, { ok: false, error: 'Invalid release tag or filename' });
+    }
+    const filePath = path.resolve(releasesDir, tag, fileName);
+    if (!filePath.startsWith(releasesDir + path.sep)) {
+      return sendJson(res, 400, { ok: false, error: 'Invalid release path' });
+    }
+    let stat;
+    try {
+      stat = fs.statSync(filePath);
+    } catch (_) {
+      return sendJson(res, 404, { ok: false, error: 'Release asset not found' });
+    }
+    if (!stat.isFile()) {
+      return sendJson(res, 404, { ok: false, error: 'Release asset not found' });
+    }
+
+    const ext = path.extname(fileName).toLowerCase();
+    const mimeType = RELEASE_MIME_TYPES[ext] || 'application/octet-stream';
+    const etag = computeFileEtag(filePath, stat);
+
+    applySecurityHeaders(res);
+    res.setHeader('Content-Type', mimeType);
+    res.setHeader('Accept-Ranges', 'bytes');
+    res.setHeader('ETag', etag);
+    res.setHeader('Last-Modified', stat.mtime.toUTCString());
+    res.setHeader('Cache-Control', 'public, max-age=300');
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Content-Disposition', `attachment; filename="${fileName}"`);
+
+    const rangeHeader = req.headers.range;
+    if (rangeHeader) {
+      const range = parseByteRange(rangeHeader, stat.size);
+      if (range && range.unsatisfiable) {
+        res.setHeader('Content-Range', `bytes */${stat.size}`);
+        res.setHeader('Content-Length', '0');
+        res.writeHead(416);
+        res.end();
+        return;
+      }
+      if (range) {
+        const chunkLen = range.end - range.start + 1;
+        res.setHeader('Content-Range', `bytes ${range.start}-${range.end}/${stat.size}`);
+        res.setHeader('Content-Length', String(chunkLen));
+        res.writeHead(206);
+        if (req.method === 'HEAD') {
+          res.end();
+          return;
+        }
+        pipeline(fs.createReadStream(filePath, { start: range.start, end: range.end }), res, () => {});
+        return;
+      }
+    }
+
+    const inm = req.headers['if-none-match'];
+    if (inm && String(inm).trim() === etag) {
+      res.writeHead(304);
+      res.end();
+      return;
+    }
+
+    res.setHeader('Content-Length', String(stat.size));
+    res.writeHead(200);
+    if (req.method === 'HEAD') {
+      res.end();
+      return;
+    }
+    pipeline(fs.createReadStream(filePath), res, () => {});
+  }
+
+  function handlePutAdminRelease(req, res, tag, fileName) {
+    if (!verifyBearerToken(req.headers.authorization, getPublishToken())) {
+      return sendJson(res, 401, { ok: false, error: 'Unauthorized' }, {
+        'WWW-Authenticate': 'Bearer realm="luthierlabs-fly-admin"'
+      });
+    }
+    if (!isValidSegment(tag) || !isValidSegment(fileName)) {
+      return sendJson(res, 400, { ok: false, error: 'Invalid release tag or filename' });
+    }
+    const declaredLen = req.headers['content-length'] !== undefined ? Number(req.headers['content-length']) : null;
+    if (declaredLen !== null && (!Number.isFinite(declaredLen) || declaredLen < 0)) {
+      return sendJson(res, 400, { ok: false, error: 'Invalid Content-Length' });
+    }
+    if (declaredLen !== null && declaredLen > maxUploadBytes) {
+      req.resume();
+      return sendJson(res, 413, { ok: false, error: 'Upload exceeds 300 MB limit' }, { Connection: 'close' });
+    }
+
+    const expectedShaRaw = String(req.headers['x-expected-sha256'] || '').trim().toLowerCase();
+    if (expectedShaRaw && !/^(?:[0-9a-f]{12}|[0-9a-f]{64})$/.test(expectedShaRaw)) {
+      req.resume();
+      return sendJson(res, 422, { ok: false, error: 'Invalid x-expected-sha256 header format' });
+    }
+
+    const tagDir = path.resolve(releasesDir, tag);
+    if (!tagDir.startsWith(releasesDir + path.sep)) {
+      req.resume();
+      return sendJson(res, 400, { ok: false, error: 'Invalid release directory' });
+    }
+    fs.mkdirSync(tagDir, { recursive: true });
+
+    const destPath = path.join(tagDir, fileName);
+    const randSuffix = crypto.randomBytes(4).toString('hex');
+    const tempPath = `${destPath}.part-${process.pid}-${Date.now()}-${randSuffix}`;
+
+    const hash = crypto.createHash('sha256');
+    const outStream = fs.createWriteStream(tempPath);
+    let sizeBytes = 0;
+    let settled = false;
+
+    function abortUpload(statusCode, message, extra) {
+      if (settled) return;
+      settled = true;
+      try { outStream.destroy(); } catch (_) {}
+      safeUnlinkSync(tempPath);
+      if (statusCode) {
+        const extraHdrs = Object.assign({}, extra || {});
+        if (statusCode === 413) extraHdrs.Connection = 'close';
+        sendJson(res, statusCode, { ok: false, error: message }, extraHdrs);
+      }
+    }
+
+    req.on('data', (chunk) => {
+      if (settled) return;
+      sizeBytes += chunk.length;
+      if (sizeBytes > maxUploadBytes) {
+        req.pause();
+        abortUpload(413, 'Upload exceeds 300 MB limit');
+        req.resume();
+        return;
+      }
+      hash.update(chunk);
+      if (!outStream.write(chunk)) {
+        req.pause();
+      }
+    });
+
+    outStream.on('drain', () => {
+      if (!settled) req.resume();
+    });
+
+    req.on('aborted', () => {
+      abortUpload(0, 'Client aborted upload');
+    });
+
+    req.on('error', () => {
+      abortUpload(400, 'Upload stream error');
+    });
+
+    outStream.on('error', () => {
+      abortUpload(500, 'Disk write error');
+    });
+
+    req.on('end', () => {
+      if (settled) return;
+      outStream.end();
+    });
+
+    outStream.on('close', () => {
+      if (settled) return;
+      if (!req.complete) {
+        abortUpload(400, 'Incomplete upload stream');
+        return;
+      }
+      settled = true;
+      const sha256 = hash.digest('hex');
+      const sha256Short = sha256.slice(0, 12);
+
+      if (expectedShaRaw) {
+        const matched = expectedShaRaw.length === 64
+          ? (sha256 === expectedShaRaw)
+          : (sha256Short === expectedShaRaw);
+        if (!matched) {
+          safeUnlinkSync(tempPath);
+          return sendJson(res, 422, {
+            ok: false,
+            error: 'SHA-256 verification failed',
+            expected: expectedShaRaw,
+            actual: expectedShaRaw.length === 64 ? sha256 : sha256Short
+          });
+        }
+      }
+
+      try {
+        atomicRenameSync(tempPath, destPath);
+        fs.writeFileSync(`${destPath}.sha256`, `${sha256}  ${fileName}\n`, 'utf8');
+      } catch (_) {
+        safeUnlinkSync(tempPath);
+        return sendJson(res, 500, { ok: false, error: 'Failed to finalize release file' });
+      }
+
+      const sizeMb = (sizeBytes / 1048576).toFixed(2);
+      return sendJson(res, 200, {
+        ok: true,
+        tag,
+        fileName,
+        sizeBytes,
+        sizeMb,
+        sha256,
+        sha256Short
+      });
+    });
+  }
+
+  function handlePutAdminManifest(req, res) {
+    if (!verifyBearerToken(req.headers.authorization, getPublishToken())) {
+      return sendJson(res, 401, { ok: false, error: 'Unauthorized' }, {
+        'WWW-Authenticate': 'Bearer realm="luthierlabs-fly-admin"'
+      });
+    }
+
+    const declaredLen = req.headers['content-length'] !== undefined ? Number(req.headers['content-length']) : null;
+    if (declaredLen !== null && declaredLen > maxManifestBytes) {
+      req.resume();
+      return sendJson(res, 413, { ok: false, error: 'Manifest exceeds 5 MB limit' });
+    }
+
+    const chunks = [];
+    let totalBytes = 0;
+    let aborted = false;
+
+    req.on('data', (chunk) => {
+      if (aborted) return;
+      totalBytes += chunk.length;
+      if (totalBytes > maxManifestBytes) {
+        aborted = true;
+        sendJson(res, 413, { ok: false, error: 'Manifest exceeds 5 MB limit' });
+        req.resume();
+        return;
+      }
+      chunks.push(chunk);
+    });
+
+    req.on('error', () => {
+      if (!aborted) {
+        aborted = true;
+        sendJson(res, 400, { ok: false, error: 'Manifest stream error' });
+      }
+    });
+
+    req.on('end', () => {
+      if (aborted) return;
+      if (!req.complete) {
+        return sendJson(res, 400, { ok: false, error: 'Incomplete manifest upload' });
+      }
+      let body;
+      try {
+        body = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+      } catch (_) {
+        return sendJson(res, 400, { ok: false, error: 'Malformed JSON body' });
+      }
+
+      if (!body || typeof body !== 'object' || Array.isArray(body) ||
+          body.schema !== 'luthierlabs-beta-manifest/v1' ||
+          !body.apps || typeof body.apps !== 'object' || Array.isArray(body.apps)) {
+        return sendJson(res, 422, { ok: false, error: 'Invalid manifest schema' });
+      }
+
+      fs.mkdirSync(releasesDir, { recursive: true });
+      const destPath = path.join(releasesDir, 'manifest.json');
+      const tempPath = `${destPath}.part-${process.pid}-${Date.now()}-${crypto.randomBytes(4).toString('hex')}`;
+      try {
+        fs.writeFileSync(tempPath, JSON.stringify(body, null, 2) + '\n', 'utf8');
+        atomicRenameSync(tempPath, destPath);
+      } catch (_) {
+        safeUnlinkSync(tempPath);
+        return sendJson(res, 500, { ok: false, error: 'Failed to persist manifest.json' });
+      }
+
+      return sendJson(res, 200, { ok: true, updatedAt: body.updatedAt || null });
+    });
+  }
+
+  const server = http.createServer((req, res) => {
+    applySecurityHeaders(res);
+
+    const rawUrl = String(req.url || '/');
+    const qIdx = rawUrl.indexOf('?');
+    const rawPathname = qIdx >= 0 ? rawUrl.slice(0, qIdx) : rawUrl;
+    const rawSearch = qIdx >= 0 ? rawUrl.slice(qIdx) : '';
+
+    // Pre-normalization traversal & control-char guard
+    if (rawPathname.includes('\\') || rawPathname.includes('\0') ||
+        /(?:^|\/)\.\.(?:\/|$)/.test(rawPathname) ||
+        /%2e|%2f|%5c|%00/i.test(rawPathname)) {
+      return sendJson(res, 400, { ok: false, error: 'Invalid request path' });
+    }
+
+    let parsedUrl;
+    try {
+      parsedUrl = new URL(rawUrl, 'http://localhost');
+    } catch (_) {
+      return sendJson(res, 400, { ok: false, error: 'Malformed URL' });
+    }
+
+    const pathname = parsedUrl.pathname;
+    const method = String(req.method || 'GET').toUpperCase();
+
+    if (method === 'OPTIONS') {
+      res.setHeader('Access-Control-Allow-Origin', '*');
+      res.setHeader('Access-Control-Allow-Methods', 'GET, HEAD, PUT, OPTIONS');
+      res.setHeader('Access-Control-Allow-Headers', 'Authorization, Content-Type, Range, X-Expected-SHA256');
+      res.writeHead(204);
+      res.end();
+      return;
+    }
+
+    // 1. Health check
+    if (pathname === '/healthz') {
+      if (method !== 'GET' && method !== 'HEAD') {
+        return sendJson(res, 405, { ok: false, error: 'Method not allowed' });
+      }
+      const payload = {
+        ok: true,
+        service: 'luthierlabs-suite-fly',
+        hasPublishSecret: Boolean(getPublishToken()),
+        releasesReady: fs.existsSync(releasesDir)
+      };
+      if (method === 'HEAD') {
+        const buf = Buffer.from(JSON.stringify(payload), 'utf8');
+        res.setHeader('Content-Type', 'application/json; charset=utf-8');
+        res.setHeader('Cache-Control', 'no-store');
+        res.setHeader('Content-Length', String(buf.length));
+        res.writeHead(200);
+        res.end();
+        return;
+      }
+      return sendJson(res, 200, payload);
+    }
+
+    // 2. Live manifest.json (persistent volume -> public fallback)
+    if (pathname === '/manifest.json') {
+      if (method !== 'GET' && method !== 'HEAD') {
+        return sendJson(res, 405, { ok: false, error: 'Method not allowed' });
+      }
+      const volManifest = path.join(releasesDir, 'manifest.json');
+      const pubManifest = path.join(publicDir, 'manifest.json');
+      let chosen = null;
+      let stat = null;
+      for (const candidate of [volManifest, pubManifest]) {
+        try {
+          const st = fs.statSync(candidate);
+          if (st.isFile()) {
+            chosen = candidate;
+            stat = st;
+            break;
+          }
+        } catch (_) {}
+      }
+      if (!chosen || !stat) {
+        return sendJson(res, 404, { ok: false, error: 'manifest.json not found' });
+      }
+      return serveStaticOrManifestFile(
+        req,
+        res,
+        chosen,
+        stat,
+        'application/json; charset=utf-8',
+        'no-cache, no-store, must-revalidate',
+        { 'Access-Control-Allow-Origin': '*' },
+        true
+      );
+    }
+
+    // 3. Admin endpoints
+    if (pathname === '/api/admin/manifest') {
+      if (method !== 'PUT') {
+        return sendJson(res, 405, { ok: false, error: 'Method not allowed' });
+      }
+      return handlePutAdminManifest(req, res);
+    }
+
+    if (rawPathname.startsWith('/api/admin/releases/')) {
+      if (method !== 'PUT') {
+        return sendJson(res, 405, { ok: false, error: 'Method not allowed' });
+      }
+      const rest = rawPathname.slice('/api/admin/releases/'.length);
+      const parts = rest.split('/');
+      if (parts.length !== 2) {
+        return sendJson(res, 400, { ok: false, error: 'Expected /api/admin/releases/<tag>/<filename>' });
+      }
+      return handlePutAdminRelease(req, res, parts[0], parts[1]);
+    }
+
+    // 4. Streaming release downloads (w/ HTTP 206 Range support)
+    if (rawPathname.startsWith('/releases/')) {
+      if (method !== 'GET' && method !== 'HEAD') {
+        return sendJson(res, 405, { ok: false, error: 'Method not allowed' });
+      }
+      const rest = rawPathname.slice('/releases/'.length);
+      const parts = rest.split('/');
+      if (parts.length !== 2) {
+        return sendJson(res, 400, { ok: false, error: 'Expected /releases/<tag>/<filename>' });
+      }
+      return handleGetReleaseAsset(req, res, parts[0], parts[1]);
+    }
+
+    // 5. Static Web Hub & 5 Offline PWAs
+    if (method !== 'GET' && method !== 'HEAD') {
+      return sendJson(res, 405, { ok: false, error: 'Method not allowed' });
+    }
+
+    if (APP_SUBDIRS.has(pathname)) {
+      res.setHeader('Location', `${pathname}/${rawSearch}`);
+      res.setHeader('Cache-Control', 'no-cache');
+      res.writeHead(301);
+      res.end();
+      return;
+    }
+
+    if (pathname === '/quartet-hub.html') {
+      res.setHeader('Location', `/guitarforge/quartet-hub.html${rawSearch}`);
+      res.setHeader('Cache-Control', 'no-cache');
+      res.writeHead(302);
+      res.end();
+      return;
+    }
+
+    let decodedPath;
+    try {
+      decodedPath = decodeURIComponent(pathname);
+    } catch (_) {
+      return sendJson(res, 400, { ok: false, error: 'Invalid URI encoding' });
+    }
+    if (decodedPath.includes('\0') || decodedPath.includes('\\') || /(?:^|\/)\.\.(?:\/|$)/.test(decodedPath)) {
+      return sendJson(res, 400, { ok: false, error: 'Invalid path' });
+    }
+
+    const relPath = decodedPath.replace(/^\/+/, '');
+    let targetPath = path.resolve(publicDir, relPath);
+    if (targetPath !== publicDir && !targetPath.startsWith(publicDir + path.sep)) {
+      return sendJson(res, 403, { ok: false, error: 'Forbidden' });
+    }
+
+    let stat;
+    try {
+      stat = fs.statSync(targetPath);
+    } catch (_) {
+      return sendJson(res, 404, { ok: false, error: 'Not found' });
+    }
+
+    if (stat.isDirectory()) {
+      if (!pathname.endsWith('/')) {
+        res.setHeader('Location', `${pathname}/${rawSearch}`);
+        res.setHeader('Cache-Control', 'no-cache');
+        res.writeHead(301);
+        res.end();
+        return;
+      }
+      targetPath = path.join(targetPath, 'index.html');
+      try {
+        stat = fs.statSync(targetPath);
+      } catch (_) {
+        return sendJson(res, 404, { ok: false, error: 'Not found' });
+      }
+    }
+
+    if (!stat.isFile()) {
+      return sendJson(res, 404, { ok: false, error: 'Not found' });
+    }
+
+    const baseName = path.basename(targetPath);
+    const ext = path.extname(baseName).toLowerCase();
+    const mimeType = STATIC_MIME_TYPES[ext] || 'application/octet-stream';
+
+    let cacheControl = 'public, max-age=300';
+    if (NO_CACHE_BASENAMES.has(baseName) || ext === '.html' || ext === '.webmanifest') {
+      cacheControl = 'no-cache';
+    } else if (STATIC_CACHE_HOUR_EXTS.has(ext)) {
+      cacheControl = 'public, max-age=3600';
+    }
+
+    const allowGzip = COMPRESSIBLE_EXTS.has(ext);
+    return serveStaticOrManifestFile(req, res, targetPath, stat, mimeType, cacheControl, null, allowGzip);
+  });
+
+  // =========================================================================
+  // Built-in RFC 6455 WebSocket Relay (/studiomesh-ws & /jamlink-ws)
+  // =========================================================================
+  const wsRooms = new Map(); // roomKey -> Set<client>
+
+  function removeWsClient(client) {
+    const set = wsRooms.get(client.roomKey);
+    if (set) {
+      set.delete(client);
+      if (set.size === 0) wsRooms.delete(client.roomKey);
+    }
+  }
+
+  function broadcastToRoom(sender, opcode, payloadBuf) {
+    const peers = wsRooms.get(sender.roomKey);
+    if (!peers || peers.size <= 1) return;
+    const frame = encodeWsFrame(opcode, payloadBuf);
+    for (const peer of peers) {
+      if (peer === sender) continue;
+      if (!peer.socket || peer.socket.destroyed || !peer.socket.writable) {
+        removeWsClient(peer);
+        continue;
+      }
+      try {
+        peer.socket.write(frame);
+      } catch (_) {
+        removeWsClient(peer);
+      }
+    }
+  }
+
+  server.on('upgrade', (req, socket, head) => {
+    let parsedUrl;
+    try {
+      parsedUrl = new URL(String(req.url || '/'), 'http://localhost');
+    } catch (_) {
+      socket.write('HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n');
+      socket.destroy();
+      return;
+    }
+
+    if (!WS_RELAY_PATHS.has(parsedUrl.pathname)) {
+      socket.write('HTTP/1.1 404 Not Found\r\nConnection: close\r\n\r\n');
+      socket.destroy();
+      return;
+    }
+
+    const upgradeHdr = String(req.headers.upgrade || '').toLowerCase();
+    const wsKey = String(req.headers['sec-websocket-key'] || '').trim();
+    if (upgradeHdr !== 'websocket' || !wsKey) {
+      socket.write('HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n');
+      socket.destroy();
+      return;
+    }
+
+    const acceptKey = crypto
+      .createHash('sha1')
+      .update(wsKey + WS_MAGIC_GUID)
+      .digest('base64');
+
+    const roomToken = String(
+      parsedUrl.searchParams.get('pin') ||
+      parsedUrl.searchParams.get('room') ||
+      'default'
+    ).slice(0, 128);
+    const roomKey = `${parsedUrl.pathname}:${roomToken}`;
+
+    try {
+      socket.setNoDelay(true);
+      socket.write(
+        'HTTP/1.1 101 Switching Protocols\r\n' +
+        'Upgrade: websocket\r\n' +
+        'Connection: Upgrade\r\n' +
+        `Sec-WebSocket-Accept: ${acceptKey}\r\n` +
+        '\r\n'
+      );
+    } catch (_) {
+      socket.destroy();
+      return;
+    }
+
+    const client = {
+      socket,
+      roomKey,
+      recvBuf: Buffer.alloc(0),
+      fragOpcode: 0,
+      fragChunks: [],
+      fragBytes: 0,
+      lastSeenAt: Date.now()
+    };
+
+    if (!wsRooms.has(roomKey)) wsRooms.set(roomKey, new Set());
+    wsRooms.get(roomKey).add(client);
+
+    function closeAndRemove(closeCode) {
+      removeWsClient(client);
+      if (!socket.destroyed && socket.writable && closeCode) {
+        try {
+          socket.end(buildWsCloseFrame(closeCode));
+          return;
+        } catch (_) {}
+      }
+      try { socket.destroy(); } catch (_) {}
+    }
+
+    function onSocketChunk(chunk) {
+      if (!chunk || !chunk.length) return;
+      client.lastSeenAt = Date.now();
+      if (client.recvBuf.length + chunk.length > maxWsPayloadBytes * 2) {
+        closeAndRemove(1009);
+        return;
+      }
+      client.recvBuf = client.recvBuf.length ? Buffer.concat([client.recvBuf, chunk]) : chunk;
+
+      try {
+        client.recvBuf = tryConsumeWsFrames(client.recvBuf, maxWsPayloadBytes, (opcode, payload, fin) => {
+          if ((opcode & 0x08) !== 0 && !fin) {
+            closeAndRemove(1002);
+            return;
+          }
+          if (opcode === 0x9) {
+            // Ping -> Pong (RFC 6455 control frames must be <= 125 bytes)
+            if (payload.length > 125) {
+              closeAndRemove(1002);
+              return;
+            }
+            if (!socket.destroyed && socket.writable) {
+              socket.write(encodeWsFrame(0xA, payload));
+            }
+            return;
+          }
+          if (opcode === 0xA) {
+            // Pong
+            return;
+          }
+          if (opcode === 0x8) {
+            // Close
+            const echoCode = payload.length >= 2 ? payload.readUInt16BE(0) : 1000;
+            closeAndRemove(echoCode);
+            return;
+          }
+          if (opcode === 0x1 || opcode === 0x2) {
+            if (client.fragOpcode !== 0) {
+              closeAndRemove(1002);
+              return;
+            }
+            if (fin) {
+              broadcastToRoom(client, opcode, payload);
+            } else {
+              client.fragOpcode = opcode;
+              client.fragChunks = [payload];
+              client.fragBytes = payload.length;
+            }
+            return;
+          }
+          if (opcode === 0x0) {
+            if (client.fragOpcode === 0) {
+              closeAndRemove(1002);
+              return;
+            }
+            client.fragBytes += payload.length;
+            if (client.fragBytes > maxWsPayloadBytes) {
+              closeAndRemove(1009);
+              return;
+            }
+            client.fragChunks.push(payload);
+            if (fin) {
+              const full = Buffer.concat(client.fragChunks);
+              const origOp = client.fragOpcode;
+              client.fragOpcode = 0;
+              client.fragChunks = [];
+              client.fragBytes = 0;
+              broadcastToRoom(client, origOp, full);
+            }
+            return;
+          }
+          // Unknown opcode
+          closeAndRemove(1002);
+        });
+      } catch (err) {
+        closeAndRemove((err && err.wsCloseCode) || 1002);
+      }
+    }
+
+    socket.on('data', onSocketChunk);
+    socket.on('close', () => removeWsClient(client));
+    socket.on('end', () => removeWsClient(client));
+    socket.on('error', () => removeWsClient(client));
+
+    if (head && head.length > 0) {
+      onSocketChunk(head);
+    }
+  });
+
+  const wsSweepTimer = setInterval(() => {
+    for (const [roomKey, peers] of wsRooms.entries()) {
+      for (const peer of peers) {
+        if (!peer.socket || peer.socket.destroyed || !peer.socket.writable) {
+          peers.delete(peer);
+        }
+      }
+      if (peers.size === 0) wsRooms.delete(roomKey);
+    }
+  }, wsCleanupIntervalMs);
+  if (typeof wsSweepTimer.unref === 'function') wsSweepTimer.unref();
+
+  server.on('close', () => {
+    clearInterval(wsSweepTimer);
+    for (const peers of wsRooms.values()) {
+      for (const peer of peers) {
+        try { peer.socket.destroy(); } catch (_) {}
+      }
+    }
+    wsRooms.clear();
+  });
+
+  server.flyConfig = { publicDir, releasesDir };
+  server.wsRooms = wsRooms;
+  return server;
+}
+
+if (require.main === module) {
+  const port = Number(process.env.PORT) || 8080;
+  const host = process.env.HOST || '0.0.0.0';
+  const srv = createFlyEdgeServer();
+  srv.listen(port, host, () => {
+    console.log(
+      `[luthierlabs-suite-fly] listening on http://${host}:${port} ` +
+      `(publicDir=${srv.flyConfig.publicDir}, releasesDir=${srv.flyConfig.releasesDir})`
+    );
+  });
+
+  const shutdown = () => {
+    srv.close(() => process.exit(0));
+    setTimeout(() => process.exit(0), 3000).unref();
+  };
+  process.on('SIGTERM', shutdown);
+  process.on('SIGINT', shutdown);
+}
+
+module.exports = Object.assign(createFlyEdgeServer, {
+  createFlyEdgeServer,
+  isValidSegment,
+  verifyBearerToken,
+  parseByteRange,
+  encodeWsFrame,
+  tryConsumeWsFrames,
+  APP_SUBDIRS,
+  WS_RELAY_PATHS
+});

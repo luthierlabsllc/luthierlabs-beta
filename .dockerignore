@@ -1,0 +1,20 @@
+# Ignore everything by default so the remote Fly build context stays tiny (~22 MB)
+*
+
+# Allow only the edge server and staged public web bundle
+!fly-server
+!fly-server/**
+!.fly-stage
+.fly-stage/*
+!.fly-stage/public
+!.fly-stage/public/**
+
+# Explicit safety exclusions — never send secrets, git metadata, or dev files
+.git
+.git/**
+.tigris-local
+.tigris-local/**
+node_modules
+tests
+scripts
+*.env*

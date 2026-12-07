@@ -1,0 +1,795 @@
+#!/usr/bin/env node
+'use strict';
+
+/**
+ * LuthierLabs Suite — Fly.io Edge Server, Bundle Stager & Wave Publisher Test Suite
+ * ---------------------------------------------------------------------------------
+ * Run: `node tests/fly-edge-server.test.js`
+ */
+
+const assert = require('assert');
+const crypto = require('crypto');
+const fs = require('fs');
+const http = require('http');
+const net = require('net');
+const os = require('os');
+const path = require('path');
+const vm = require('vm');
+const zlib = require('zlib');
+
+const {
+  createFlyEdgeServer,
+  isValidSegment,
+  verifyBearerToken,
+  parseByteRange
+} = require('../fly-server/server');
+const { refreshIndexHtml } = require('../scripts/sync-manifest');
+const { stageFlyBundle } = require('../scripts/stage-fly-bundle');
+const {
+  buildFlyNativeManifest,
+  buildAwsSigV4Headers,
+  redactSecrets,
+  publishFlyWave
+} = require('../scripts/publish-fly-wave');
+
+const BETA_ROOT = path.resolve(__dirname, '..');
+
+function httpRequestRaw(port, opts) {
+  const {
+    method = 'GET',
+    reqPath = '/',
+    headers = {},
+    body = null
+  } = opts || {};
+
+  return new Promise((resolve, reject) => {
+    const req = http.request({
+      hostname: '127.0.0.1',
+      port,
+      method,
+      path: reqPath,
+      headers
+    }, (res) => {
+      const chunks = [];
+      res.on('data', (c) => chunks.push(c));
+      res.on('end', () => {
+        const rawBuffer = Buffer.concat(chunks);
+        resolve({
+          statusCode: res.statusCode,
+          headers: res.headers,
+          buffer: rawBuffer,
+          text: () => rawBuffer.toString('utf8'),
+          json: () => JSON.parse(rawBuffer.toString('utf8'))
+        });
+      });
+    });
+    req.on('error', reject);
+    if (body !== null && body !== undefined) {
+      req.write(Buffer.isBuffer(body) ? body : Buffer.from(body));
+    }
+    req.end();
+  });
+}
+
+function buildMaskedClientWsFrame(opcode, payload, fin = true) {
+  const data = Buffer.isBuffer(payload) ? payload : Buffer.from(String(payload), 'utf8');
+  const maskKey = crypto.randomBytes(4);
+  const len = data.length;
+  let header;
+  const b0 = (fin ? 0x80 : 0x00) | (opcode & 0x0f);
+  if (len < 126) {
+    header = Buffer.alloc(6);
+    header[0] = b0;
+    header[1] = 0x80 | len;
+    maskKey.copy(header, 2);
+  } else if (len < 65536) {
+    header = Buffer.alloc(8);
+    header[0] = b0;
+    header[1] = 0x80 | 126;
+    header.writeUInt16BE(len, 2);
+    maskKey.copy(header, 4);
+  } else {
+    header = Buffer.alloc(14);
+    header[0] = b0;
+    header[1] = 0x80 | 127;
+    header.writeUInt32BE(0, 2);
+    header.writeUInt32BE(len, 6);
+    maskKey.copy(header, 10);
+  }
+  const masked = Buffer.alloc(len);
+  for (let i = 0; i < len; i++) {
+    masked[i] = data[i] ^ maskKey[i & 3];
+  }
+  return Buffer.concat([header, masked]);
+}
+
+function connectTestWsClient(port, wsPath) {
+  return new Promise((resolve, reject) => {
+    const key = crypto.randomBytes(16).toString('base64');
+    const expectedAccept = crypto
+      .createHash('sha1')
+      .update(key + '258EAFA5-E914-47DA-95CA-C5AB0DC85B11')
+      .digest('base64');
+
+    const socket = net.createConnection({ host: '127.0.0.1', port }, () => {
+      socket.write(
+        `GET ${wsPath} HTTP/1.1\r\n` +
+        `Host: 127.0.0.1:${port}\r\n` +
+        'Upgrade: websocket\r\n' +
+        'Connection: Upgrade\r\n' +
+        `Sec-WebSocket-Key: ${key}\r\n` +
+        'Sec-WebSocket-Version: 13\r\n\r\n'
+      );
+    });
+
+    let upgraded = false;
+    let buf = Buffer.alloc(0);
+    const receivedFrames = [];
+    const waiters = [];
+
+    function pushIncomingFrame(frame) {
+      if (waiters.length > 0) {
+        const w = waiters.shift();
+        w(frame);
+      } else {
+        receivedFrames.push(frame);
+      }
+    }
+
+    function drainWsFrames() {
+      while (buf.length >= 2) {
+        const b0 = buf[0];
+        const b1 = buf[1];
+        const fin = (b0 & 0x80) !== 0;
+        const opcode = b0 & 0x0f;
+        const masked = (b1 & 0x80) !== 0;
+        let len = b1 & 0x7f;
+        let offset = 2;
+        if (len === 126) {
+          if (buf.length < 4) break;
+          len = buf.readUInt16BE(2);
+          offset = 4;
+        } else if (len === 127) {
+          if (buf.length < 10) break;
+          len = buf.readUInt32BE(2) * 4294967296 + buf.readUInt32BE(6);
+          offset = 10;
+        }
+        if (masked) offset += 4;
+        if (buf.length < offset + len) break;
+        const payload = Buffer.from(buf.subarray(offset, offset + len));
+        buf = buf.subarray(offset + len);
+        pushIncomingFrame({ opcode, fin, masked, payload });
+      }
+    }
+
+    socket.on('data', (chunk) => {
+      buf = Buffer.concat([buf, chunk]);
+      if (!upgraded) {
+        const idx = buf.indexOf('\r\n\r\n');
+        if (idx < 0) return;
+        const headerBlock = buf.subarray(0, idx).toString('utf8');
+        buf = buf.subarray(idx + 4);
+        const statusLine = headerBlock.split('\r\n')[0];
+        if (!statusLine.includes('101')) {
+          socket.destroy();
+          reject(new Error(`WS upgrade rejected: ${statusLine}`));
+          return;
+        }
+        assert(
+          headerBlock.includes(`Sec-WebSocket-Accept: ${expectedAccept}`),
+          'Expected RFC 6455 Sec-WebSocket-Accept header'
+        );
+        upgraded = true;
+        resolve({
+          socket,
+          sendFrame(opcode, payload, fin = true) {
+            socket.write(buildMaskedClientWsFrame(opcode, payload, fin));
+          },
+          nextFrame(timeoutMs = 2000) {
+            if (receivedFrames.length > 0) {
+              return Promise.resolve(receivedFrames.shift());
+            }
+            return new Promise((resFrame, rejFrame) => {
+              const timer = setTimeout(() => {
+                const i = waiters.indexOf(onFrame);
+                if (i >= 0) waiters.splice(i, 1);
+                rejFrame(new Error(`Timed out waiting for WS frame on ${wsPath}`));
+              }, timeoutMs);
+              function onFrame(f) {
+                clearTimeout(timer);
+                resFrame(f);
+              }
+              waiters.push(onFrame);
+            });
+          },
+          close() {
+            try { socket.destroy(); } catch (_) {}
+          }
+        });
+      }
+      if (upgraded && buf.length > 0) {
+        drainWsFrames();
+      }
+    });
+
+    socket.on('error', (err) => {
+      if (!upgraded) reject(err);
+    });
+  });
+}
+
+async function runTests() {
+  let passed = 0;
+  function ok(label) {
+    passed += 1;
+    console.log(`  ✓ ${label}`);
+  }
+
+  console.log('[fly-edge-server.test] Starting verification...');
+
+  // -------------------------------------------------------------------------
+  // 1. Unit checks: segment validation, constant-time Bearer check, Range math
+  // -------------------------------------------------------------------------
+  assert.strictEqual(isValidSegment('v1.1.0'), true);
+  assert.strictEqual(isValidSegment('GuitarForge-ToneStudio-v1.1.0.apk'), true);
+  assert.strictEqual(isValidSegment('..'), false);
+  assert.strictEqual(isValidSegment('.'), false);
+  assert.strictEqual(isValidSegment('foo..bar'), false);
+  assert.strictEqual(isValidSegment('a/b'), false);
+  assert.strictEqual(isValidSegment('a\\b'), false);
+  assert.strictEqual(isValidSegment('foo%2fbar'), false);
+
+  assert.strictEqual(verifyBearerToken('Bearer super-secret-token-123', 'super-secret-token-123'), true);
+  assert.strictEqual(verifyBearerToken('Bearer wrong-token', 'super-secret-token-123'), false);
+  assert.strictEqual(verifyBearerToken('Basic super-secret-token-123', 'super-secret-token-123'), false);
+  assert.strictEqual(verifyBearerToken('Bearer anything', ''), false);
+
+  assert.deepStrictEqual(parseByteRange('bytes=0-99', 1000), { start: 0, end: 99 });
+  assert.deepStrictEqual(parseByteRange('bytes=500-', 1000), { start: 500, end: 999 });
+  assert.deepStrictEqual(parseByteRange('bytes=-200', 1000), { start: 800, end: 999 });
+  assert.deepStrictEqual(parseByteRange('bytes=900-5000', 1000), { start: 900, end: 999 });
+  assert.deepStrictEqual(parseByteRange('bytes=1000-1050', 1000), { unsatisfiable: true });
+  assert.deepStrictEqual(parseByteRange('bytes=500-200', 1000), { unsatisfiable: true });
+  ok('Unit guards: path segments, constant-time SHA-256 Bearer auth & RFC 9110 Range parser');
+
+  // -------------------------------------------------------------------------
+  // 2. Ephemeral Fly Edge Server fixture & HTTP routes
+  // -------------------------------------------------------------------------
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'll-fly-edge-test-'));
+  const publicDir = path.join(tmpRoot, 'public');
+  const releasesDir = path.join(tmpRoot, 'releases');
+  fs.mkdirSync(publicDir, { recursive: true });
+  fs.mkdirSync(releasesDir, { recursive: true });
+
+  const fallbackManifest = {
+    schema: 'luthierlabs-beta-manifest/v1',
+    updatedAt: '2026-12-01T00:00:00Z',
+    hubUrl: 'https://fallback.example/',
+    apps: { GUITARFORGE: { version: '1.1.0' } }
+  };
+  fs.writeFileSync(path.join(publicDir, 'manifest.json'), JSON.stringify(fallbackManifest, null, 2));
+  fs.writeFileSync(path.join(publicDir, 'index.html'), '<!doctype html><html><body>Hub Root</body></html>');
+  fs.writeFileSync(path.join(publicDir, 'sw.js'), "const CACHE_NAME = 'll-test-v1';\n");
+
+  for (const slug of ['guitarforge', 'toneforge', 'fretforge', 'precision-strobe', 'earforge']) {
+    const dir = path.join(publicDir, slug);
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, 'index.html'), `<!doctype html><title>${slug}</title>` + 'A'.repeat(2048));
+    fs.writeFileSync(path.join(dir, 'app.js'), `window.__APP = "${slug}";\n` + '// pad\n'.repeat(300));
+    fs.writeFileSync(path.join(dir, 'sw.js'), `const CACHE_NAME = '${slug}-v10';\n`);
+  }
+  fs.writeFileSync(path.join(publicDir, 'guitarforge', 'quartet-hub.html'), '<!doctype html><title>Quartet Split Hub</title>');
+
+  const TEST_TOKEN = 'test_fly_pub_' + crypto.randomBytes(16).toString('hex');
+  const server = createFlyEdgeServer({
+    publicDir,
+    releasesDir,
+    publishToken: TEST_TOKEN,
+    maxUploadBytes: 2 * 1024 * 1024, // 2 MB cap for fast 413 testing
+    wsCleanupIntervalMs: 300
+  });
+
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const port = server.address().port;
+
+  try {
+    // 2a. /healthz
+    const health = await httpRequestRaw(port, { reqPath: '/healthz' });
+    assert.strictEqual(health.statusCode, 200);
+    assert.deepStrictEqual(health.json(), {
+      ok: true,
+      service: 'luthierlabs-suite-fly',
+      hasPublishSecret: true,
+      releasesReady: true
+    });
+    assert.strictEqual(health.headers['cross-origin-opener-policy'], 'same-origin-allow-popups');
+    assert.strictEqual(health.headers['x-content-type-options'], 'nosniff');
+    assert.strictEqual(health.headers['referrer-policy'], 'strict-origin-when-cross-origin');
+    ok('GET /healthz + COOP same-origin-allow-popups & security headers');
+
+    // 2b. /manifest.json fallback -> PUT /api/admin/manifest -> live override
+    const manFallback = await httpRequestRaw(port, { reqPath: '/manifest.json' });
+    assert.strictEqual(manFallback.statusCode, 200);
+    assert.strictEqual(manFallback.headers['cache-control'], 'no-cache, no-store, must-revalidate');
+    assert.strictEqual(manFallback.headers['access-control-allow-origin'], '*');
+    assert.strictEqual(manFallback.json().hubUrl, 'https://fallback.example/');
+
+    const unauthMan = await httpRequestRaw(port, {
+      method: 'PUT',
+      reqPath: '/api/admin/manifest',
+      body: JSON.stringify(fallbackManifest)
+    });
+    assert.strictEqual(unauthMan.statusCode, 401);
+
+    const badSchemaMan = await httpRequestRaw(port, {
+      method: 'PUT',
+      reqPath: '/api/admin/manifest',
+      headers: { Authorization: `Bearer ${TEST_TOKEN}` },
+      body: JSON.stringify({ schema: 'wrong', apps: null })
+    });
+    assert.strictEqual(badSchemaMan.statusCode, 422);
+
+    const liveManifest = {
+      schema: 'luthierlabs-beta-manifest/v1',
+      updatedAt: '2026-12-07T10:00:00Z',
+      hubUrl: 'https://luthierlabs-suite.fly.dev/',
+      apps: {
+        GUITARFORGE: {
+          version: '1.1.0',
+          apkUrl: 'https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk'
+        }
+      }
+    };
+    const putManRes = await httpRequestRaw(port, {
+      method: 'PUT',
+      reqPath: '/api/admin/manifest',
+      headers: {
+        Authorization: `Bearer ${TEST_TOKEN}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(liveManifest)
+    });
+    assert.strictEqual(putManRes.statusCode, 200);
+    assert.deepStrictEqual(putManRes.json(), { ok: true, updatedAt: '2026-12-07T10:00:00Z' });
+
+    const manLive = await httpRequestRaw(port, { reqPath: '/manifest.json' });
+    assert.strictEqual(manLive.statusCode, 200);
+    assert.strictEqual(manLive.json().hubUrl, 'https://luthierlabs-suite.fly.dev/');
+    ok('GET/HEAD /manifest.json fallback & authenticated atomic PUT /api/admin/manifest');
+
+    // 2c. Admin binary upload, SHA-256 verification, 413 cap, traversal rejection & HTTP 206 Range downloads
+    const apkPayload = crypto.randomBytes(65536);
+    const apkSha = crypto.createHash('sha256').update(apkPayload).digest('hex');
+
+    // Unauthorized PUT
+    const unauthPut = await httpRequestRaw(port, {
+      method: 'PUT',
+      reqPath: '/api/admin/releases/v1.1.0/TestApp.apk',
+      headers: { Authorization: 'Bearer wrong' },
+      body: apkPayload
+    });
+    assert.strictEqual(unauthPut.statusCode, 401);
+
+    // Path traversal rejections
+    for (const badPath of [
+      '/releases/v1.1.0/../manifest.json',
+      '/releases/v1.1.0/%2e%2e%2fmanifest.json',
+      '/releases/..%2fv1.1.0/TestApp.apk',
+      '/api/admin/releases/v1.1.0/..%2fhack.apk',
+      '/../manifest.json'
+    ]) {
+      const travRes = await httpRequestRaw(port, {
+        method: badPath.startsWith('/api/') ? 'PUT' : 'GET',
+        reqPath: badPath,
+        headers: { Authorization: `Bearer ${TEST_TOKEN}` }
+      });
+      assert.strictEqual(travRes.statusCode, 400, `Expected 400 for ${badPath}, got ${travRes.statusCode}`);
+    }
+
+    // SHA-256 mismatch -> 422 and zero .part-* leftovers
+    const badShaPut = await httpRequestRaw(port, {
+      method: 'PUT',
+      reqPath: '/api/admin/releases/v1.1.0/TestApp.apk',
+      headers: {
+        Authorization: `Bearer ${TEST_TOKEN}`,
+        'X-Expected-SHA256': '000000000000'
+      },
+      body: apkPayload
+    });
+    assert.strictEqual(badShaPut.statusCode, 422);
+    const v110Dir = path.join(releasesDir, 'v1.1.0');
+    if (fs.existsSync(v110Dir)) {
+      assert.strictEqual(fs.readdirSync(v110Dir).length, 0, 'Expected zero leftover .part files after 422');
+    }
+
+    // Exceed maxUploadBytes (2 MB test cap) -> 413
+    const tooBigRes = await httpRequestRaw(port, {
+      method: 'PUT',
+      reqPath: '/api/admin/releases/v1.1.0/Huge.exe',
+      headers: {
+        Authorization: `Bearer ${TEST_TOKEN}`,
+        'Content-Length': String(3 * 1024 * 1024)
+      }
+    });
+    assert.strictEqual(tooBigRes.statusCode, 413);
+
+    // Valid streaming upload (64-char SHA-256) + .exe (12-char SHA-256 prefix) + .zip
+    const goodApkPut = await httpRequestRaw(port, {
+      method: 'PUT',
+      reqPath: '/api/admin/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk',
+      headers: {
+        Authorization: `Bearer ${TEST_TOKEN}`,
+        'X-Expected-SHA256': apkSha
+      },
+      body: apkPayload
+    });
+    assert.strictEqual(goodApkPut.statusCode, 200);
+    const putJson = goodApkPut.json();
+    assert.strictEqual(putJson.ok, true);
+    assert.strictEqual(putJson.fileName, 'GuitarForge-ToneStudio-v1.1.0.apk');
+    assert.strictEqual(putJson.sizeBytes, apkPayload.length);
+    assert.strictEqual(putJson.sha256, apkSha);
+    assert.strictEqual(putJson.sha256Short, apkSha.slice(0, 12));
+    assert(fs.existsSync(path.join(v110Dir, 'GuitarForge-ToneStudio-v1.1.0.apk.sha256')));
+
+    const exePayload = crypto.randomBytes(4096);
+    const exeShaShort = crypto.createHash('sha256').update(exePayload).digest('hex').slice(0, 12);
+    const goodExePut = await httpRequestRaw(port, {
+      method: 'PUT',
+      reqPath: '/api/admin/releases/v1.1.0/Setup-v1.1.0.exe',
+      headers: {
+        Authorization: `Bearer ${TEST_TOKEN}`,
+        'X-Expected-SHA256': exeShaShort
+      },
+      body: exePayload
+    });
+    assert.strictEqual(goodExePut.statusCode, 200);
+
+    // Full download + MIME + headers
+    const fullGet = await httpRequestRaw(port, {
+      reqPath: '/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk'
+    });
+    assert.strictEqual(fullGet.statusCode, 200);
+    assert.strictEqual(fullGet.headers['content-type'], 'application/vnd.android.package-archive');
+    assert.strictEqual(fullGet.headers['accept-ranges'], 'bytes');
+    assert.strictEqual(fullGet.headers['content-disposition'], 'attachment; filename="GuitarForge-ToneStudio-v1.1.0.apk"');
+    assert.strictEqual(fullGet.headers['access-control-allow-origin'], '*');
+    assert(fullGet.buffer.equals(apkPayload));
+
+    const exeHead = await httpRequestRaw(port, {
+      method: 'HEAD',
+      reqPath: '/releases/v1.1.0/Setup-v1.1.0.exe'
+    });
+    assert.strictEqual(exeHead.statusCode, 200);
+    assert.strictEqual(exeHead.headers['content-type'], 'application/vnd.microsoft.portable-executable');
+    assert.strictEqual(exeHead.headers['content-length'], String(exePayload.length));
+    assert.strictEqual(exeHead.buffer.length, 0);
+
+    // HTTP 206 Partial Content Range requests
+    const rangeMid = await httpRequestRaw(port, {
+      reqPath: '/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk',
+      headers: { Range: 'bytes=1024-4095' }
+    });
+    assert.strictEqual(rangeMid.statusCode, 206);
+    assert.strictEqual(rangeMid.headers['content-range'], `bytes 1024-4095/${apkPayload.length}`);
+    assert.strictEqual(rangeMid.headers['content-length'], '3072');
+    assert(rangeMid.buffer.equals(apkPayload.subarray(1024, 4096)));
+
+    const rangeTail = await httpRequestRaw(port, {
+      reqPath: '/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk',
+      headers: { Range: 'bytes=-512' }
+    });
+    assert.strictEqual(rangeTail.statusCode, 206);
+    assert(rangeTail.buffer.equals(apkPayload.subarray(apkPayload.length - 512)));
+
+    const range416 = await httpRequestRaw(port, {
+      reqPath: '/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk',
+      headers: { Range: 'bytes=999999-1000000' }
+    });
+    assert.strictEqual(range416.statusCode, 416);
+    ok('PUT /api/admin/releases + SHA-256 guard + GET/HEAD /releases + HTTP 206 Partial Content');
+
+    // 2d. Static PWA directory redirects, /quartet-hub.html redirect, Cache-Control & Gzip
+    for (const slug of ['guitarforge', 'toneforge', 'fretforge', 'precision-strobe', 'earforge']) {
+      const redir = await httpRequestRaw(port, { reqPath: `/${slug}?from=hub` });
+      assert.strictEqual(redir.statusCode, 301);
+      assert.strictEqual(redir.headers.location, `/${slug}/?from=hub`);
+    }
+
+    const qhRedir = await httpRequestRaw(port, { reqPath: '/quartet-hub.html?split=1' });
+    assert.strictEqual(qhRedir.statusCode, 302);
+    assert.strictEqual(qhRedir.headers.location, '/guitarforge/quartet-hub.html?split=1');
+
+    const swRes = await httpRequestRaw(port, { reqPath: '/guitarforge/sw.js' });
+    assert.strictEqual(swRes.statusCode, 200);
+    assert.strictEqual(swRes.headers['cache-control'], 'no-cache');
+
+    const jsGzipRes = await httpRequestRaw(port, {
+      reqPath: '/toneforge/app.js',
+      headers: { 'Accept-Encoding': 'gzip, deflate' }
+    });
+    assert.strictEqual(jsGzipRes.statusCode, 200);
+    assert.strictEqual(jsGzipRes.headers['cache-control'], 'public, max-age=3600');
+    assert.strictEqual(jsGzipRes.headers['content-encoding'], 'gzip');
+    const gunzipped = zlib.gunzipSync(jsGzipRes.buffer).toString('utf8');
+    assert(gunzipped.includes('window.__APP = "toneforge";'));
+    ok('Static 5-PWA 301 redirects, /quartet-hub.html redirect, Cache-Control & gzip compression');
+
+    // 2e. RFC 6455 WebSocket Relay (/studiomesh-ws & /jamlink-ws)
+    const wsA = await connectTestWsClient(port, '/studiomesh-ws?pin=4821');
+    const wsB = await connectTestWsClient(port, '/studiomesh-ws?pin=4821');
+    const wsOtherPin = await connectTestWsClient(port, '/studiomesh-ws?pin=9999');
+    const jl1 = await connectTestWsClient(port, '/jamlink-ws?room=duet-alpha');
+    const jl2 = await connectTestWsClient(port, '/jamlink-ws?room=duet-alpha');
+
+    // Ping -> Pong
+    wsA.sendFrame(0x9, 'hb-42');
+    const pong = await wsA.nextFrame();
+    assert.strictEqual(pong.opcode, 0xA);
+    assert.strictEqual(pong.masked, false);
+    assert.strictEqual(pong.payload.toString('utf8'), 'hb-42');
+
+    // Masked text broadcast within pin=4821 only
+    const meshPayload = JSON.stringify({ type: 'LIVE_PITCH', payload: { noteName: 'E2', cents: 0.2 } });
+    wsA.sendFrame(0x1, meshPayload);
+    const fromA = await wsB.nextFrame();
+    assert.strictEqual(fromA.opcode, 0x1);
+    assert.strictEqual(fromA.masked, false);
+    assert.strictEqual(fromA.payload.toString('utf8'), meshPayload);
+
+    // Extended-length (>126 bytes) masked binary broadcast on /jamlink-ws
+    const binAudio = crypto.randomBytes(2048);
+    jl1.sendFrame(0x2, binAudio);
+    const jlRecv = await jl2.nextFrame();
+    assert.strictEqual(jlRecv.opcode, 0x2);
+    assert(jlRecv.payload.equals(binAudio));
+
+    // Verify wsOtherPin did not receive pin=4821 traffic by pinging it and reading its first frame (Pong)
+    wsOtherPin.sendFrame(0x9, 'check-isolation');
+    const isoPong = await wsOtherPin.nextFrame();
+    assert.strictEqual(isoPong.opcode, 0xA);
+    assert.strictEqual(isoPong.payload.toString('utf8'), 'check-isolation');
+
+    wsA.close();
+    wsB.close();
+    wsOtherPin.close();
+    jl1.close();
+    jl2.close();
+
+    // Wait >300ms cleanup cycle so closed sockets are swept cleanly
+    await new Promise((r) => setTimeout(r, 450));
+    assert.strictEqual(server.wsRooms.size, 0, 'Expected WS room sweep to remove closed sockets');
+    ok('RFC 6455 WebSocket relay (/studiomesh-ws & /jamlink-ws): room isolation, binary/text, Ping/Pong & cleanup');
+
+    // -----------------------------------------------------------------------
+    // 3. End-to-End Wave Publisher + Backfill against local Fly Edge Server
+    // -----------------------------------------------------------------------
+    const waveTmp = fs.mkdtempSync(path.join(os.tmpdir(), 'll-fly-wave-test-'));
+    const localApkDir = path.join(waveTmp, 'apk-dir');
+    fs.mkdirSync(localApkDir, { recursive: true });
+
+    // Host a fake "upstream backfill" binary on our local server first
+    const backfillBytes = Buffer.from('FAKE_BACKFILL_EARFORGE_APK_' + 'X'.repeat(512), 'utf8');
+    const backfillSha = crypto.createHash('sha256').update(backfillBytes).digest('hex');
+    await httpRequestRaw(port, {
+      method: 'PUT',
+      reqPath: '/api/admin/releases/v1.0.9/EarForge-GoldenEarGym-v1.1.0.apk',
+      headers: { Authorization: `Bearer ${TEST_TOKEN}`, 'X-Expected-SHA256': backfillSha },
+      body: backfillBytes
+    });
+
+    // Place one local plugin zip in localApkDir
+    const localWinZip = Buffer.from('PK\x03\x04FAKE_VST3_ZIP_PAYLOAD', 'utf8');
+    const localWinZipSha = crypto.createHash('sha256').update(localWinZip).digest('hex').slice(0, 12);
+    fs.writeFileSync(path.join(localApkDir, 'ToneForgeStudio-Plugins-Windows.zip'), localWinZip);
+
+    const testManifestPath = path.join(waveTmp, 'manifest.json');
+    const baseUrlLocal = `http://127.0.0.1:${port}`;
+    fs.writeFileSync(testManifestPath, JSON.stringify({
+      schema: 'luthierlabs-beta-manifest/v1',
+      updatedAt: '2026-12-07T00:00:00Z',
+      hubUrl: 'https://luthierlabsllc.github.io/luthierlabs-beta/',
+      apps: {
+        EARFORGE: {
+          version: '1.1.0',
+          apkUrl: `${baseUrlLocal}/releases/v1.0.9/EarForge-GoldenEarGym-v1.1.0.apk`,
+          hubAnchorUrl: 'https://luthierlabsllc.github.io/luthierlabs-beta/#earforge',
+          sha256: backfillSha.slice(0, 12),
+          sizeMb: '0.00',
+          releaseHistory: []
+        }
+      },
+      desktop: {
+        win: {
+          seq: 18,
+          version: '1.1.0',
+          exeUrl: 'https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe',
+          sha256: '0de2b246337a',
+          sizeMb: '89.74'
+        }
+      },
+      plugins: {
+        win: {
+          version: '3.8.0',
+          label: 'Windows (.VST3 + .CLAP)',
+          zipUrl: 'https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/ToneForgeStudio-Plugins-Windows.zip',
+          sha256: localWinZipSha,
+          sizeMb: '0.00'
+        }
+      }
+    }, null, 2));
+
+    // Delete desktop.win backfill target for this quick test so only EARFORGE backfills from local
+    const testManObj = JSON.parse(fs.readFileSync(testManifestPath, 'utf8'));
+    testManObj.desktop.win.exeUrl = '';
+    fs.writeFileSync(testManifestPath, JSON.stringify(testManObj, null, 2));
+
+    const waveRes = await publishFlyWave({
+      skipDeploy: true,
+      backfillFromCurrent: true,
+      apkDir: localApkDir,
+      baseUrl: baseUrlLocal,
+      publishToken: TEST_TOKEN,
+      manifestPath: testManifestPath,
+      quiet: true
+    });
+
+    assert.strictEqual(waveRes.ok, true);
+    assert.strictEqual(waveRes.manifestPublished, true);
+    assert.strictEqual(waveRes.uploadedBinaries.length, 2);
+    assert.strictEqual(waveRes.flyManifest.hubUrl, `${baseUrlLocal}/`);
+    assert.strictEqual(
+      waveRes.flyManifest.apps.EARFORGE.apkUrl,
+      `${baseUrlLocal}/releases/v1.1.0/EarForge-GoldenEarGym-v1.1.0.apk`
+    );
+    assert.strictEqual(
+      waveRes.flyManifest.apps.EARFORGE.hubAnchorUrl,
+      `${baseUrlLocal}/#earforge`
+    );
+    assert.strictEqual(
+      waveRes.flyManifest.plugins.win.zipUrl,
+      `${baseUrlLocal}/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip`
+    );
+
+    const backfilledOnFly = await httpRequestRaw(port, {
+      reqPath: '/releases/v1.1.0/EarForge-GoldenEarGym-v1.1.0.apk'
+    });
+    assert.strictEqual(backfilledOnFly.statusCode, 200);
+    assert(backfilledOnFly.buffer.equals(backfillBytes));
+
+    // Verify AWS SigV4 helper & secret redaction
+    const sigHdrs = buildAwsSigV4Headers({
+      method: 'PUT',
+      url: 'https://fly.storage.tigris.dev/ll-bucket/releases/v1.1.0/Test.apk',
+      region: 'auto',
+      accessKeyId: 'tid_test_key',
+      secretAccessKey: 'tsec_super_secret_val',
+      payloadSha256: backfillSha,
+      contentLength: 1234,
+      now: new Date('2026-12-07T09:00:00Z')
+    });
+    assert(/^AWS4-HMAC-SHA256 Credential=tid_test_key\/20261207\/auto\/s3\/aws4_request/.test(sigHdrs.Authorization));
+    assert.strictEqual(redactSecrets('err with secret_abc_123', ['secret_abc_123']), 'err with [REDACTED]');
+
+    fs.rmSync(waveTmp, { recursive: true, force: true });
+    ok('publish-fly-wave.js: streaming upload, --backfill-from-current SHA-256 verification, Fly manifest rewrite & AWS SigV4');
+  } finally {
+    await new Promise((resolve) => server.close(resolve));
+    fs.rmSync(tmpRoot, { recursive: true, force: true });
+  }
+
+  // -------------------------------------------------------------------------
+  // 4. Beta Hub index.html compatibility w/ sync-manifest.js & Fly DOM hydration
+  // -------------------------------------------------------------------------
+  const realManifest = JSON.parse(fs.readFileSync(path.join(BETA_ROOT, 'manifest.json'), 'utf8'));
+  const realIndexHtml = fs.readFileSync(path.join(BETA_ROOT, 'index.html'), 'utf8');
+  assert.strictEqual(
+    refreshIndexHtml(realIndexHtml, realManifest),
+    realIndexHtml,
+    'Expected scripts/sync-manifest.js refreshIndexHtml() to be 100% idempotent on index.html'
+  );
+
+  // Verify buildFlyNativeManifest on full real manifest.json
+  const fullFlyMan = buildFlyNativeManifest(realManifest, {
+    baseUrl: 'https://luthierlabs-suite.fly.dev',
+    tag: 'v1.1.0'
+  });
+  assert.strictEqual(fullFlyMan.hubUrl, 'https://luthierlabs-suite.fly.dev/');
+  assert.strictEqual(
+    fullFlyMan.apps.GUITARFORGE.apkUrl,
+    'https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk'
+  );
+  assert.strictEqual(fullFlyMan.apps.PRECISION_STROBE.hubAnchorUrl, 'https://luthierlabs-suite.fly.dev/#strobe');
+  assert.strictEqual(
+    fullFlyMan.desktop.win.exeUrl,
+    'https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe'
+  );
+  assert.strictEqual(
+    fullFlyMan.plugins.win.zipUrl,
+    'https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip'
+  );
+
+  // Execute index.html's first script block in a lightweight sandbox for Fly.io vs GitHub Pages hostnames
+  const scriptMatches = Array.from(realIndexHtml.matchAll(/<script>([\s\S]*?)<\/script>/g));
+  assert(scriptMatches.length >= 2, 'Expected 2 inline <script> blocks in LuthierLabs-Beta/index.html');
+
+  function simulateFirstScriptForHost(hostname) {
+    const cards = {};
+    const pluginRowObj = { id: 'toneforge-plugins-row' };
+    ['desktop-win', 'guitarforge', 'toneforge', 'fretforge', 'strobe', 'earforge'].forEach((id) => {
+      const links = [{
+        href: `https://luthierlabsllc.github.io/${id}/`,
+        closest: () => null
+      }];
+      if (id === 'toneforge') {
+        links.push({
+          href: 'https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/ToneForgeStudio-Plugins-Windows.zip',
+          closest: (sel) => (sel === '#toneforge-plugins-row' ? pluginRowObj : null)
+        });
+      }
+      cards[id] = {
+        id,
+        querySelectorAll: (sel) => (sel === '.web-preview-btn' ? links : []),
+        _links: links
+      };
+    });
+
+    const sandbox = {
+      window: {
+        location: {
+          protocol: 'https:',
+          hostname,
+          origin: `https://${hostname}`,
+          pathname: '/'
+        }
+      },
+      navigator: {},
+      setTimeout,
+      clearTimeout,
+      document: {
+        getElementById: (id) => cards[id] || { style: {}, addEventListener: () => {} },
+        querySelectorAll: () => []
+      }
+    };
+    vm.runInNewContext(scriptMatches[0][1], sandbox);
+    return { cards, baseUrl: sandbox.window.__LL_BETA_BASE_URL__ };
+  }
+
+  const flySim = simulateFirstScriptForHost('luthierlabs-suite.fly.dev');
+  assert.strictEqual(flySim.baseUrl, 'https://luthierlabs-suite.fly.dev/');
+  assert.strictEqual(flySim.cards['desktop-win']._links[0].href, './guitarforge/quartet-hub.html');
+  assert.strictEqual(flySim.cards.guitarforge._links[0].href, './guitarforge/');
+  assert.strictEqual(flySim.cards.toneforge._links[0].href, './toneforge/');
+  assert.strictEqual(
+    flySim.cards.toneforge._links[1].href,
+    'https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/ToneForgeStudio-Plugins-Windows.zip',
+    'Plugin .ZIP link inside #toneforge-plugins-row must not be overwritten with ./toneforge/'
+  );
+  assert.strictEqual(flySim.cards.fretforge._links[0].href, './fretforge/');
+  assert.strictEqual(flySim.cards.strobe._links[0].href, './precision-strobe/');
+  assert.strictEqual(flySim.cards.earforge._links[0].href, './earforge/');
+
+  const ghSim = simulateFirstScriptForHost('luthierlabsllc.github.io');
+  assert.strictEqual(ghSim.baseUrl, 'https://luthierlabsllc.github.io/luthierlabs-beta/');
+  assert.strictEqual(ghSim.cards.guitarforge._links[0].href, 'https://luthierlabsllc.github.io/guitarforge/');
+  ok('LuthierLabs-Beta/index.html: sync-manifest.js idempotency & Fly.io same-origin preview hydration');
+
+  // -------------------------------------------------------------------------
+  // 5. Stage real .fly-stage/public bundle check
+  // -------------------------------------------------------------------------
+  const staged = stageFlyBundle({ quiet: true });
+  assert.strictEqual(staged.ok, true);
+  assert.strictEqual(staged.apps.length, 5);
+  assert(fs.existsSync(path.join(staged.outDir, 'index.html')));
+  assert(fs.existsSync(path.join(staged.outDir, 'manifest.json')));
+  assert(fs.existsSync(path.join(staged.outDir, 'guitarforge', 'quartet-hub.html')));
+  assert(!fs.existsSync(path.join(staged.outDir, '.tigris-local')));
+  ok(`stage-fly-bundle.js: staged all 5 Suite PWAs (${staged.totalFiles} files, ${staged.totalMb} MB)`);
+
+  console.log(`\n[fly-edge-server.test] ALL ${passed} TEST GROUPS PASSED!`);
+}
+
+runTests().catch((err) => {
+  console.error('[fly-edge-server.test] FAILED:', err);
+  process.exit(1);
+});

@@ -1,13 +1,13 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-07T09:08:11Z",
+  "updatedAt": "2026-12-07T09:54:43Z",
   "hubUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/#guitarforge",
-      "sha256": "ac3d645594ae",
+      "sha256": "6528d9beac94",
       "sizeMb": "8.28",
       "releaseHistory": [
         {
@@ -594,22 +594,34 @@
             "LuthierLabs Studio Desktop Electron persistent sandboxed TONE3000 OAuth PKCE popup (persist:tone3000) & loopback/deep-li",
             "Bundled ToneForge .VST3 / .CLAP v3.8.0 plugins with calibrated TONE3000 dBu pre-NAM input trim sidecar support"
           ]
+        },
+        {
+          "seq": 48,
+          "androidVersionCode": 2156,
+          "swBuild": 835,
+          "sha256": "6528d9beac94",
+          "sizeMb": "8.28",
+          "updatedAt": "2026-12-07T09:54:43Z",
+          "notes": [
+            "Migrated Web Hub, 5 PWAs, OTA manifest, resumable APK/EXE downloads & StudioMesh/JamLink WebSockets to https://luthierla",
+            "Upgraded Android BetaApkUpdater & Desktop live-pillar-updater to Fly.io primary with seamless fallback"
+          ]
         }
       ],
-      "releaseSeq": 47,
-      "androidVersionCode": 2155,
-      "swBuild": 834,
-      "updatedAt": "2026-12-07T09:08:11Z",
+      "releaseSeq": 48,
+      "androidVersionCode": 2156,
+      "swBuild": 835,
+      "updatedAt": "2026-12-07T09:54:43Z",
       "whatsNew": [
-        "LuthierLabs Studio Desktop Electron persistent sandboxed TONE3000 OAuth PKCE popup (persist:tone3000) & loopback/deep-li",
-        "Bundled ToneForge .VST3 / .CLAP v3.8.0 plugins with calibrated TONE3000 dBu pre-NAM input trim sidecar support"
+        "Migrated Web Hub, 5 PWAs, OTA manifest, resumable APK/EXE downloads & StudioMesh/JamLink WebSockets to https://luthierla",
+        "Upgraded Android BetaApkUpdater & Desktop live-pillar-updater to Fly.io primary with seamless fallback"
       ]
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/#toneforge",
-      "sha256": "2a62897398a2",
+      "sha256": "c77b1cb979d1",
       "sizeMb": "11.04",
       "releaseHistory": [
         {
@@ -954,23 +966,34 @@
             "All 7 Official TONE3000 Design Requirements: Signal-Block Entry Points (Amp, Cab & Pedal), Partnership Splash, Your Tone",
             "Architecture=2 NAM-A2 Select & Load Tone Flows + Authenticated Bearer model_url Downloads + LLCAL1 Calibrated dBu Gain S"
           ]
+        },
+        {
+          "seq": 29,
+          "androidVersionCode": 2073,
+          "swBuild": 530,
+          "sha256": "c77b1cb979d1",
+          "sizeMb": "11.04",
+          "updatedAt": "2026-12-07T09:54:43Z",
+          "notes": [
+            "Migrated Web Hub, 5 PWAs, OTA manifest, resumable APK/EXE downloads & StudioMesh/JamLink WebSockets to https://luthierla",
+            "Upgraded Android BetaApkUpdater & Desktop live-pillar-updater to Fly.io primary with seamless fallback"
+          ]
         }
       ],
-      "releaseSeq": 28,
-      "androidVersionCode": 2072,
-      "swBuild": 529,
-      "updatedAt": "2026-12-07T09:08:11Z",
+      "releaseSeq": 29,
+      "androidVersionCode": 2073,
+      "swBuild": 530,
+      "updatedAt": "2026-12-07T09:54:43Z",
       "whatsNew": [
-        "Official TONE3000 API v1 + OAuth 2.0 PKCE (S256) + RFC 8628 Device Authorization (tone3000.com/activate) with automatic ",
-        "All 7 Official TONE3000 Design Requirements: Signal-Block Entry Points (Amp, Cab & Pedal), Partnership Splash, Your Tone",
-        "Architecture=2 NAM-A2 Select & Load Tone Flows + Authenticated Bearer model_url Downloads + LLCAL1 Calibrated dBu Gain S"
+        "Migrated Web Hub, 5 PWAs, OTA manifest, resumable APK/EXE downloads & StudioMesh/JamLink WebSockets to https://luthierla",
+        "Upgraded Android BetaApkUpdater & Desktop live-pillar-updater to Fly.io primary with seamless fallback"
       ]
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/#fretforge",
-      "sha256": "aa0cc437fc14",
+      "sha256": "2be71ccaf0c8",
       "sizeMb": "10.78",
       "releaseHistory": [
         {
@@ -1337,24 +1360,35 @@
             "Co-Branded Partnership Splash, Your Tones Library Sync (Favorites, Created, Downloaded, Trending, Latest), Loaded T3K Si",
             "Architecture=2 NAM-A2 Select Flow + Authenticated Bearer model_url Downloads + LLCAL1 Calibrated dBu Gain Matching"
           ]
+        },
+        {
+          "seq": 31,
+          "androidVersionCode": 2097,
+          "swBuild": 140,
+          "sha256": "2be71ccaf0c8",
+          "sizeMb": "10.78",
+          "updatedAt": "2026-12-07T09:54:43Z",
+          "notes": [
+            "Migrated Web Hub, 5 PWAs, OTA manifest, resumable APK/EXE downloads & StudioMesh/JamLink WebSockets to https://luthierla",
+            "Upgraded Android BetaApkUpdater & Desktop live-pillar-updater to Fly.io primary with seamless fallback"
+          ]
         }
       ],
-      "releaseSeq": 30,
-      "androidVersionCode": 2096,
-      "swBuild": 139,
-      "updatedAt": "2026-12-07T09:08:11Z",
+      "releaseSeq": 31,
+      "androidVersionCode": 2097,
+      "swBuild": 140,
+      "updatedAt": "2026-12-07T09:54:43Z",
       "whatsNew": [
-        "Official TONE3000 API v1 + OAuth 2.0 PKCE (S256) + RFC 8628 Device Authorization inside Amp & Ear Simple Play Rig (Amp, ",
-        "Co-Branded Partnership Splash, Your Tones Library Sync (Favorites, Created, Downloaded, Trending, Latest), Loaded T3K Si",
-        "Architecture=2 NAM-A2 Select Flow + Authenticated Bearer model_url Downloads + LLCAL1 Calibrated dBu Gain Matching"
+        "Migrated Web Hub, 5 PWAs, OTA manifest, resumable APK/EXE downloads & StudioMesh/JamLink WebSockets to https://luthierla",
+        "Upgraded Android BetaApkUpdater & Desktop live-pillar-updater to Fly.io primary with seamless fallback"
       ]
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/#strobe",
-      "sha256": "33c24ae8369c",
-      "sizeMb": "11.12",
+      "sha256": "16e202b676d2",
+      "sizeMb": "11.14",
       "releaseHistory": [
         {
           "seq": 1,
@@ -1705,22 +1739,34 @@
             "Synced C++17 NAM-A2 Native Audio Engine (`AVX2` / `ARM64 NEON`)",
             "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
           ]
+        },
+        {
+          "seq": 30,
+          "androidVersionCode": 2081,
+          "swBuild": 104,
+          "sha256": "16e202b676d2",
+          "sizeMb": "11.14",
+          "updatedAt": "2026-12-07T09:54:43Z",
+          "notes": [
+            "Migrated Web Hub, 5 PWAs, OTA manifest, resumable APK/EXE downloads & StudioMesh/JamLink WebSockets to https://luthierla",
+            "Upgraded Android BetaApkUpdater & Desktop live-pillar-updater to Fly.io primary with seamless fallback"
+          ]
         }
       ],
-      "releaseSeq": 29,
-      "androidVersionCode": 2080,
-      "swBuild": 103,
-      "updatedAt": "2026-12-07T06:55:51Z",
+      "releaseSeq": 30,
+      "androidVersionCode": 2081,
+      "swBuild": 104,
+      "updatedAt": "2026-12-07T09:54:43Z",
       "whatsNew": [
-        "Synced C++17 NAM-A2 Native Audio Engine (`AVX2` / `ARM64 NEON`)",
-        "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
+        "Migrated Web Hub, 5 PWAs, OTA manifest, resumable APK/EXE downloads & StudioMesh/JamLink WebSockets to https://luthierla",
+        "Upgraded Android BetaApkUpdater & Desktop live-pillar-updater to Fly.io primary with seamless fallback"
       ]
     },
     "EARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/EarForge-GoldenEarGym-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/#earforge",
-      "sha256": "f19545d9297e",
+      "sha256": "81365f4d99e9",
       "sizeMb": "10.25",
       "releaseHistory": [
         {
@@ -2035,30 +2081,42 @@
             "Synced C++17 NAM-A2 Native Audio Engine (`AVX2` / `ARM64 NEON`)",
             "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
           ]
+        },
+        {
+          "seq": 27,
+          "androidVersionCode": 2038,
+          "swBuild": 248,
+          "sha256": "81365f4d99e9",
+          "sizeMb": "10.25",
+          "updatedAt": "2026-12-07T09:54:43Z",
+          "notes": [
+            "Migrated Web Hub, 5 PWAs, OTA manifest, resumable APK/EXE downloads & StudioMesh/JamLink WebSockets to https://luthierla",
+            "Upgraded Android BetaApkUpdater & Desktop live-pillar-updater to Fly.io primary with seamless fallback"
+          ]
         }
       ],
-      "releaseSeq": 26,
-      "androidVersionCode": 2037,
-      "swBuild": 247,
-      "updatedAt": "2026-12-07T06:55:51Z",
+      "releaseSeq": 27,
+      "androidVersionCode": 2038,
+      "swBuild": 248,
+      "updatedAt": "2026-12-07T09:54:43Z",
       "whatsNew": [
-        "Synced C++17 NAM-A2 Native Audio Engine (`AVX2` / `ARM64 NEON`)",
-        "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
+        "Migrated Web Hub, 5 PWAs, OTA manifest, resumable APK/EXE downloads & StudioMesh/JamLink WebSockets to https://luthierla",
+        "Upgraded Android BetaApkUpdater & Desktop live-pillar-updater to Fly.io primary with seamless fallback"
       ]
     }
   },
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 18,
+      "seq": 19,
       "version": "1.1.0",
       "exeUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "0de2b246337a",
+      "sha256": "941b66b1fa46",
       "sizeMb": "89.74",
-      "updatedAt": "2026-12-07T09:08:11Z",
+      "updatedAt": "2026-12-07T09:54:43Z",
       "notes": [
-        "Persistent sandboxed TONE3000 OAuth 2.0 PKCE popup (persist:tone3000) across ToneForge & FretForge windows + Split Studi",
-        "Bundled ToneForge Studio .VST3 / .CLAP v3.8.0 plugins with calibrated TONE3000 dBu sidecar input trim + official TONE300"
+        "Migrated Web Hub, 5 PWAs, OTA manifest, resumable APK/EXE downloads & StudioMesh/JamLink WebSockets to https://luthierla",
+        "Upgraded Android BetaApkUpdater & Desktop live-pillar-updater to Fly.io primary with seamless fallback"
       ],
       "releaseHistory": [
         {
@@ -2260,12 +2318,23 @@
             "Persistent sandboxed TONE3000 OAuth 2.0 PKCE popup (persist:tone3000) across ToneForge & FretForge windows + Split Studi",
             "Bundled ToneForge Studio .VST3 / .CLAP v3.8.0 plugins with calibrated TONE3000 dBu sidecar input trim + official TONE300"
           ]
+        },
+        {
+          "seq": 19,
+          "version": "1.1.0",
+          "sha256": "941b66b1fa46",
+          "sizeMb": "89.74",
+          "updatedAt": "2026-12-07T09:54:43Z",
+          "notes": [
+            "Migrated Web Hub, 5 PWAs, OTA manifest, resumable APK/EXE downloads & StudioMesh/JamLink WebSockets to https://luthierla",
+            "Upgraded Android BetaApkUpdater & Desktop live-pillar-updater to Fly.io primary with seamless fallback"
+          ]
         }
       ]
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-07T09:08:12Z",
+    "updatedAt": "2026-12-07T09:57:53Z",
     "releaseWindow": "Queued for Next Build Wave",
     "highlightsTitle": "🆕 LATEST WAVE — OFFICIAL TONE3000 API v1 + OAUTH 2.0 PKCE (S256), RFC 8628 DEVICE AUTH, 7 DESIGN REQUIREMENTS, CALIBRATED dBu GAIN STAGING, ELECTRON PERSISTENT OAUTH & VST3/CLAP v3.8.0",
     "summary": "Upgrades ToneForge Studio, FretForge Guitar Coach, LuthierLabs Desktop, and our Windows VST3/CLAP v3.8.0 plugins to full official TONE3000 API v1 & Independent-Developer compliance: 1-click OAuth 2.0 + PKCE (S256) with proactive refresh, RFC 8628 Device Authorization (tone3000.com/activate) for plugin/headless hosts, architecture=2 Select & Load Tone flows, bounded Favorites/Created/Downloaded/Trending/Latest library views, signal-block T3K origin badges & in-pack variant switchers, LLCAL1 calibrated dBu input gain matching, and official TONE3000 cross-promotion.",
@@ -2278,9 +2347,9 @@
       "version": "3.7.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "2ca978c18397",
+      "sha256": "587d4d705a7e",
       "sizeMb": "0.46",
-      "updatedAt": "2026-12-07T09:08:11Z"
+      "updatedAt": "2026-12-07T09:54:43Z"
     },
     "mac": {
       "version": "2.1.0",
