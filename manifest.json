@@ -7,23 +7,9 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "3ec9d59448ff",
+      "sha256": "12cd272360e0",
       "sizeMb": "8.33",
       "releaseHistory": [
-        {
-          "seq": 10,
-          "androidVersionCode": 2115,
-          "swBuild": 771,
-          "sha256": "1d686fdd228d",
-          "sizeMb": "9.47",
-          "updatedAt": "2026-11-25T22:04:05Z",
-          "notes": [
-            "18 neck carve profiles (incl. 6 Ibanez Wizard/AZ + Jazz & P-Bass) with manifold .STL & ball-nose .GCODE",
-            "Op-1 face-up truss rod CNC slot (.GCODE), 5 truss rod specs & live wood-floor safety check",
-            "Full CAD dimension & geometry audit across router, bridge, headstock, neck, gauge & amp templates",
-            "CAD/CNC ALPHA disclaimer banner with 1-tap detailed issue reporting across all CAD tools"
-          ]
-        },
         {
           "seq": 11,
           "androidVersionCode": 2116,
@@ -623,12 +609,23 @@
           "notes": [
             "Stability & maintenance update"
           ]
+        },
+        {
+          "seq": 60,
+          "androidVersionCode": 2168,
+          "swBuild": 847,
+          "sha256": "12cd272360e0",
+          "sizeMb": "8.33",
+          "updatedAt": "2026-12-07T23:22:56Z",
+          "notes": [
+            "Stability & maintenance update"
+          ]
         }
       ],
-      "releaseSeq": 59,
-      "androidVersionCode": 2167,
-      "swBuild": 846,
-      "updatedAt": "2026-12-07T20:13:58Z",
+      "releaseSeq": 60,
+      "androidVersionCode": 2168,
+      "swBuild": 847,
+      "updatedAt": "2026-12-07T23:22:56Z",
       "whatsNew": [
         "Stability & maintenance update"
       ]
@@ -637,8 +634,8 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "76dd4aaaf289",
-      "sizeMb": "11.33",
+      "sha256": "26e245992196",
+      "sizeMb": "11.38",
       "releaseHistory": [
         {
           "seq": 1,
@@ -1115,12 +1112,23 @@
           "notes": [
             "Stability & maintenance update"
           ]
+        },
+        {
+          "seq": 41,
+          "androidVersionCode": 2085,
+          "swBuild": 542,
+          "sha256": "26e245992196",
+          "sizeMb": "11.38",
+          "updatedAt": "2026-12-07T23:22:56Z",
+          "notes": [
+            "Stability & maintenance update"
+          ]
         }
       ],
-      "releaseSeq": 40,
-      "androidVersionCode": 2084,
-      "swBuild": 541,
-      "updatedAt": "2026-12-07T20:13:58Z",
+      "releaseSeq": 41,
+      "androidVersionCode": 2085,
+      "swBuild": 542,
+      "updatedAt": "2026-12-07T23:22:56Z",
       "whatsNew": [
         "Stability & maintenance update"
       ]
@@ -1129,8 +1137,8 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "0766d9f6d3d0",
-      "sizeMb": "11.05",
+      "sha256": "23c941794f6c",
+      "sizeMb": "11.06",
       "releaseHistory": [
         {
           "seq": 1,
@@ -1629,12 +1637,23 @@
           "notes": [
             "Stability & maintenance update"
           ]
+        },
+        {
+          "seq": 43,
+          "androidVersionCode": 2109,
+          "swBuild": 152,
+          "sha256": "23c941794f6c",
+          "sizeMb": "11.06",
+          "updatedAt": "2026-12-07T23:22:56Z",
+          "notes": [
+            "Stability & maintenance update"
+          ]
         }
       ],
-      "releaseSeq": 42,
-      "androidVersionCode": 2108,
-      "swBuild": 151,
-      "updatedAt": "2026-12-07T20:13:58Z",
+      "releaseSeq": 43,
+      "androidVersionCode": 2109,
+      "swBuild": 152,
+      "updatedAt": "2026-12-07T23:22:56Z",
       "whatsNew": [
         "Stability & maintenance update"
       ]
@@ -1643,7 +1662,7 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "1e0a839654dc",
+      "sha256": "d3fd04442916",
       "sizeMb": "11.18",
       "releaseHistory": [
         {
@@ -2106,12 +2125,23 @@
           "notes": [
             "Stability & maintenance update"
           ]
+        },
+        {
+          "seq": 40,
+          "androidVersionCode": 2091,
+          "swBuild": 114,
+          "sha256": "d3fd04442916",
+          "sizeMb": "11.18",
+          "updatedAt": "2026-12-07T23:22:56Z",
+          "notes": [
+            "Stability & maintenance update"
+          ]
         }
       ],
-      "releaseSeq": 39,
-      "androidVersionCode": 2090,
-      "swBuild": 113,
-      "updatedAt": "2026-12-07T20:13:58Z",
+      "releaseSeq": 40,
+      "androidVersionCode": 2091,
+      "swBuild": 114,
+      "updatedAt": "2026-12-07T23:22:56Z",
       "whatsNew": [
         "Stability & maintenance update"
       ]
@@ -2120,7 +2150,7 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/EarForge-GoldenEarGym-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#earforge",
-      "sha256": "891226a501fe",
+      "sha256": "2a9e74956c99",
       "sizeMb": "10.30",
       "releaseHistory": [
         {
@@ -2546,12 +2576,23 @@
           "notes": [
             "Stability & maintenance update"
           ]
+        },
+        {
+          "seq": 37,
+          "androidVersionCode": 2048,
+          "swBuild": 258,
+          "sha256": "2a9e74956c99",
+          "sizeMb": "10.30",
+          "updatedAt": "2026-12-07T23:22:56Z",
+          "notes": [
+            "Stability & maintenance update"
+          ]
         }
       ],
-      "releaseSeq": 36,
-      "androidVersionCode": 2047,
-      "swBuild": 257,
-      "updatedAt": "2026-12-07T20:13:58Z",
+      "releaseSeq": 37,
+      "androidVersionCode": 2048,
+      "swBuild": 258,
+      "updatedAt": "2026-12-07T23:22:56Z",
       "whatsNew": [
         "Stability & maintenance update"
       ]
@@ -2560,12 +2601,12 @@
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 30,
+      "seq": 31,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "e394e6ad7d30",
-      "sizeMb": "90.46",
-      "updatedAt": "2026-12-07T20:13:58Z",
+      "sha256": "d81eacec0143",
+      "sizeMb": "90.43",
+      "updatedAt": "2026-12-07T23:22:56Z",
       "notes": [
         "Stability & maintenance update"
       ],
@@ -2887,6 +2928,16 @@
           "sha256": "e394e6ad7d30",
           "sizeMb": "90.46",
           "updatedAt": "2026-12-07T20:13:58Z",
+          "notes": [
+            "Stability & maintenance update"
+          ]
+        },
+        {
+          "seq": 31,
+          "version": "1.1.0",
+          "sha256": "d81eacec0143",
+          "sizeMb": "90.43",
+          "updatedAt": "2026-12-07T23:22:56Z",
           "notes": [
             "Stability & maintenance update"
           ]
