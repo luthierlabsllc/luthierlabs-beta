@@ -1,14 +1,14 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-07T04:18:15Z",
+  "updatedAt": "2026-12-07T06:55:51Z",
   "hubUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/#guitarforge",
-      "sha256": "2ad8b163240e",
-      "sizeMb": "8.27",
+      "sha256": "55a825d827f8",
+      "sizeMb": "8.28",
       "releaseHistory": [
         {
           "seq": 1,
@@ -570,15 +570,26 @@
             "Norman Koren Tube-Amp MNA Solver, Red-Plating Probe & Real SPICE-to-.NAM v0.5.4 Distiller",
             "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
           ]
+        },
+        {
+          "seq": 46,
+          "androidVersionCode": 2154,
+          "swBuild": 833,
+          "sha256": "55a825d827f8",
+          "sizeMb": "8.28",
+          "updatedAt": "2026-12-07T06:55:51Z",
+          "notes": [
+            "AmpForge SPICE-to-NAM-A2 Slimmable & `.NAMB` Binary Distiller",
+            "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
+          ]
         }
       ],
-      "releaseSeq": 45,
-      "androidVersionCode": 2153,
-      "swBuild": 832,
-      "updatedAt": "2026-12-07T04:18:15Z",
+      "releaseSeq": 46,
+      "androidVersionCode": 2154,
+      "swBuild": 833,
+      "updatedAt": "2026-12-07T06:55:51Z",
       "whatsNew": [
-        "Interactive Pedal Schematic Editor, Scope Probe, <0.5ms 4x DK Solver & Auto-PCB Compiler",
-        "Norman Koren Tube-Amp MNA Solver, Red-Plating Probe & Real SPICE-to-.NAM v0.5.4 Distiller",
+        "AmpForge SPICE-to-NAM-A2 Slimmable & `.NAMB` Binary Distiller",
         "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
       ]
     },
@@ -586,8 +597,8 @@
       "version": "1.1.0",
       "apkUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/#toneforge",
-      "sha256": "328533d880ae",
-      "sizeMb": "10.73",
+      "sha256": "5fed31b0ee21",
+      "sizeMb": "10.98",
       "releaseHistory": [
         {
           "seq": 1,
@@ -906,15 +917,26 @@
             "4x8 Freeform DAG Matrix, Rotary Stomp Switches, AVX2/NEON C++17 & Resizable Plugin v3.6.0",
             "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
           ]
+        },
+        {
+          "seq": 27,
+          "androidVersionCode": 2071,
+          "swBuild": 528,
+          "sha256": "5fed31b0ee21",
+          "sizeMb": "10.98",
+          "updatedAt": "2026-12-07T06:55:51Z",
+          "notes": [
+            "100% Tone3000 NAM-A2 (`Slimmable`, `FiLM`, Grouped Conv) & `.NAMB` Engine + Plugin `v3.7.0`",
+            "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
+          ]
         }
       ],
-      "releaseSeq": 26,
-      "androidVersionCode": 2070,
-      "swBuild": 527,
-      "updatedAt": "2026-12-07T04:18:15Z",
+      "releaseSeq": 27,
+      "androidVersionCode": 2071,
+      "swBuild": 528,
+      "updatedAt": "2026-12-07T06:55:51Z",
       "whatsNew": [
-        "Partitioned Cab FFT, Coupled Power-Amp/Z_spk(f), ADAA2, Yeh Tone Stacks & Capture V2",
-        "4x8 Freeform DAG Matrix, Rotary Stomp Switches, AVX2/NEON C++17 & Resizable Plugin v3.6.0",
+        "100% Tone3000 NAM-A2 (`Slimmable`, `FiLM`, Grouped Conv) & `.NAMB` Engine + Plugin `v3.7.0`",
         "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
       ]
     },
@@ -922,8 +944,8 @@
       "version": "1.1.0",
       "apkUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/#fretforge",
-      "sha256": "f860f5042ea7",
-      "sizeMb": "10.48",
+      "sha256": "b8b4c5ea58c1",
+      "sizeMb": "10.72",
       "releaseHistory": [
         {
           "seq": 1,
@@ -1264,14 +1286,26 @@
             "Native OS LLVC1 Pickup Voicing Sync, TPT Worklet Smoothing & Live Tactile Sliders",
             "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
           ]
+        },
+        {
+          "seq": 29,
+          "androidVersionCode": 2095,
+          "swBuild": 138,
+          "sha256": "b8b4c5ea58c1",
+          "sizeMb": "10.72",
+          "updatedAt": "2026-12-07T06:55:51Z",
+          "notes": [
+            "Exact 23-Layer NAM-A2, `Slimmable` Tier Switching & `.NAMB` Binary Support",
+            "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
+          ]
         }
       ],
-      "releaseSeq": 28,
-      "androidVersionCode": 2094,
-      "swBuild": 137,
-      "updatedAt": "2026-12-07T04:18:15Z",
+      "releaseSeq": 29,
+      "androidVersionCode": 2095,
+      "swBuild": 138,
+      "updatedAt": "2026-12-07T06:55:51Z",
       "whatsNew": [
-        "Native OS LLVC1 Pickup Voicing Sync, TPT Worklet Smoothing & Live Tactile Sliders",
+        "Exact 23-Layer NAM-A2, `Slimmable` Tier Switching & `.NAMB` Binary Support",
         "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
       ]
     },
@@ -1279,8 +1313,8 @@
       "version": "1.1.0",
       "apkUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/#strobe",
-      "sha256": "a2fe48d78055",
-      "sizeMb": "10.92",
+      "sha256": "33c24ae8369c",
+      "sizeMb": "11.12",
       "releaseHistory": [
         {
           "seq": 1,
@@ -1619,14 +1653,26 @@
             "Upgraded Shared C++17 Native Audio Header (AVX2 / ARM64 NEON SIMD & TPT Smoothing)",
             "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
           ]
+        },
+        {
+          "seq": 29,
+          "androidVersionCode": 2080,
+          "swBuild": 103,
+          "sha256": "33c24ae8369c",
+          "sizeMb": "11.12",
+          "updatedAt": "2026-12-07T06:55:51Z",
+          "notes": [
+            "Synced C++17 NAM-A2 Native Audio Engine (`AVX2` / `ARM64 NEON`)",
+            "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
+          ]
         }
       ],
-      "releaseSeq": 28,
-      "androidVersionCode": 2079,
-      "swBuild": 102,
-      "updatedAt": "2026-12-07T04:18:15Z",
+      "releaseSeq": 29,
+      "androidVersionCode": 2080,
+      "swBuild": 103,
+      "updatedAt": "2026-12-07T06:55:51Z",
       "whatsNew": [
-        "Upgraded Shared C++17 Native Audio Header (AVX2 / ARM64 NEON SIMD & TPT Smoothing)",
+        "Synced C++17 NAM-A2 Native Audio Engine (`AVX2` / `ARM64 NEON`)",
         "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
       ]
     },
@@ -1634,8 +1680,8 @@
       "version": "1.1.0",
       "apkUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/EarForge-GoldenEarGym-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabsllc.github.io/luthierlabs-beta/#earforge",
-      "sha256": "98401c9491dc",
-      "sizeMb": "10.05",
+      "sha256": "f19545d9297e",
+      "sizeMb": "10.25",
       "releaseHistory": [
         {
           "seq": 1,
@@ -1937,14 +1983,26 @@
             "Upgraded Shared C++17 Native Audio Header (AVX2 / ARM64 NEON SIMD & TPT Smoothing)",
             "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
           ]
+        },
+        {
+          "seq": 26,
+          "androidVersionCode": 2037,
+          "swBuild": 247,
+          "sha256": "f19545d9297e",
+          "sizeMb": "10.25",
+          "updatedAt": "2026-12-07T06:55:51Z",
+          "notes": [
+            "Synced C++17 NAM-A2 Native Audio Engine (`AVX2` / `ARM64 NEON`)",
+            "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
+          ]
         }
       ],
-      "releaseSeq": 25,
-      "androidVersionCode": 2036,
-      "swBuild": 246,
-      "updatedAt": "2026-12-07T04:18:15Z",
+      "releaseSeq": 26,
+      "androidVersionCode": 2037,
+      "swBuild": 247,
+      "updatedAt": "2026-12-07T06:55:51Z",
       "whatsNew": [
-        "Upgraded Shared C++17 Native Audio Header (AVX2 / ARM64 NEON SIMD & TPT Smoothing)",
+        "Synced C++17 NAM-A2 Native Audio Engine (`AVX2` / `ARM64 NEON`)",
         "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
       ]
     }
@@ -1952,12 +2010,12 @@
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 16,
+      "seq": 17,
       "version": "1.1.0",
       "exeUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "db5bf4bbd37b",
-      "sizeMb": "89.54",
-      "updatedAt": "2026-12-07T04:18:15Z",
+      "sha256": "925cebe7f24e",
+      "sizeMb": "89.70",
+      "updatedAt": "2026-12-07T06:55:51Z",
       "notes": [
         "Updated 5-App Quartet Desktop Workstation with latest Suite web bundles & low-latency bridge",
         "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
@@ -2140,151 +2198,38 @@
             "Updated 5-App Quartet Desktop Workstation with latest Suite web bundles & low-latency bridge",
             "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
           ]
+        },
+        {
+          "seq": 17,
+          "version": "1.1.0",
+          "sha256": "925cebe7f24e",
+          "sizeMb": "89.70",
+          "updatedAt": "2026-12-07T06:55:51Z",
+          "notes": [
+            "Updated 5-App Quartet Desktop Workstation with latest Suite web bundles & low-latency bridge",
+            "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
+          ]
         }
       ]
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-07T06:46:21Z",
+    "updatedAt": "2026-12-07T06:55:52Z",
     "releaseWindow": "Queued for Next Build Wave",
     "highlightsTitle": "🆕 LATEST WAVE — FULL TONE3000 NAM-A2 & .NAMB BINARY ENGINE (SLIMMABLECONTAINER / SLIMMABLEWAVENET, 0.11ms WASM SIMD128 & SINGLE-__m256 AVX2/NEON A2-FAST, 8 FILM HOOKS, GROUPED CONV1D, CAPTURE V2 A2 TRAINER & PLUGIN v3.7.0)",
     "summary": "Delivers 100% Tone3000 / NeuralAmpModelerCore NAM-A2 and .NAMB v1 binary parity across the entire LuthierLabs 5-App Suite: compiles SlimmableContainer & SlimmableWavenet multi-tier captures with glitch-free AUTO/LITE/STD/FULL live quality switching, grouped/depthwise Conv1D, all 8 FiLM conditioning hooks, all 11 official activations, ConvNet, and CRC32-verified .NAMB binary models across AudioWorklet, 0.11ms WASM SIMD128, single-__m256 C++17 AVX2 / ARM64 NEON, Tone3000 Vault, Capture Station V2 23-layer [3, 8] Slimmable A2 trainer, AmpForge SPICE-to-A2/.NAMB distiller, and native .VST3/.CLAP v3.7.0 (35 host-automatable parameters).",
-    "latestHighlights": [
-      {
-        "badge": "TONEFORGE + PLUGIN v3.7",
-        "title": "Full NAM-A2 (`SlimmableContainer`, `FiLM`, Grouped Conv) & `.NAMB` Binary Engine",
-        "detail": "Runs 23-layer `A2-Full` (`C=8`) in `0.11 ms` (`128f` WASM `SIMD128`) & single-`__m256` C++17 `AVX2`/`NEON`, adds live `AUTO | LITE | STD | FULL` quality switching (`kParamNamQualityTier` #35 in `.VST3`/`.CLAP` `v3.7.0`), `.NAMB` v1 binary Vault unpack/export, and 23-layer `[3, 8]` Slimmable A2 training (`ESR < 0.009`) in Capture Station."
-      },
-      {
-        "badge": "FRETFORGE",
-        "title": "Exact 23-Layer NAM-A2, `Slimmable` & `.NAMB` Live Coaching Rig",
-        "detail": "Upgrades `GT_NamEngine` & `FretForgeLiveAmpWorklet` to execute 100% exact 23-layer `A2-Full`/`A2-Lite`, `SlimmableContainer`/`SlimmableWavenet`, `FiLM`, grouped `Conv1D`, and `.NAMB` binary captures synced with Tone3000 Vault."
-      },
-      {
-        "badge": "GUITARFORGE",
-        "title": "AmpForge SPICE-to-NAM-A2 Slimmable & `.NAMB` Binary Distiller",
-        "detail": "Distills custom Norman Koren MNA tube-amp schematics directly into 23-layer Slimmable `[3, 8]` `NAM-A2` (`ESR = 0.0062`) and embedded-ready `.NAMB` v1 binary captures (`0x4E414D42` + IEEE 802.3 CRC32)."
-      }
-    ],
-    "totalItems": 5,
-    "apps": {
-      "TONEFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "c2a7423",
-            "dateIso": "2026-12-06T23:46:21-07:00",
-            "subject": "feat(nam-a2): full Tone3000 NAM-A2 (Slimmable, FiLM, Grouped Conv, 0.11ms SIMD128, .NAMB v1) & Plugin v3.7.0"
-          }
-        ],
-        "publishedSwBuild": 527,
-        "targetSwBuild": 528,
-        "updatedAt": "2026-12-06T23:46:21-07:00",
-        "items": [
-          {
-            "title": "100% Tone3000 NAM-A2 (`Slimmable`, `FiLM`, Grouped Conv) & `.NAMB` Engine + Plugin `v3.7.0`",
-            "items": [
-              "`SlimmableContainer` & `SlimmableWavenet` (`slice_channels_uniform`) with pre-warmed glitch-free `AUTO | LITE | STD | FULL` live tier switching (`#tf-nam-a2-tier-bar`)",
-              "4-frame tiled `wasm32 SIMD128` (`0.113 ms`/128f) & single-`__m256` C++17 `AVX2` / `ARM64 NEON` 23-layer `A2-Full` (`C=8`) & `A2-Lite` (`C=3`) fast paths, grouped/depthwise `Conv1D`, all 8 `FiLM` hooks, 11 activations, & `ConvNet`",
-              "Tone3000 `.NAMB` v1 binary + `.ZIP` Vault unpack/export, 3 built-in 23-layer A2 Slimmable captures, Capture Station 23-layer `[3, 8]` Slimmable A2 trainer (`ESR = 0.0088`), & `.VST3`/`.CLAP` `v3.7.0` (`35` params)"
-            ]
-          }
-        ]
-      },
-      "FRETFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "7924e6c",
-            "dateIso": "2026-12-06T23:46:20-07:00",
-            "subject": "feat(nam-a2): exact 23-layer NAM-A2, Slimmable tiers, FiLM, grouped Conv1D & .NAMB v1 binary support"
-          }
-        ],
-        "publishedSwBuild": 137,
-        "targetSwBuild": 138,
-        "updatedAt": "2026-12-06T23:46:20-07:00",
-        "items": [
-          {
-            "title": "Exact 23-Layer NAM-A2, `Slimmable` Tier Switching & `.NAMB` Binary Support",
-            "items": [
-              "Exact 23-layer `A2-Full` & `A2-Lite`, `SlimmableContainer`/`SlimmableWavenet`, grouped `Conv1D`, 8 `FiLM` hooks, & `.NAMB` v1 binary support across `GT_NamEngine`, `FretForgeLiveAmpWorklet`, & Tone3000 Vault"
-            ]
-          }
-        ]
-      },
-      "GUITARFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "a223b3f",
-            "dateIso": "2026-12-06T23:46:21-07:00",
-            "subject": "feat(ampforge-a2): SPICE-to-NAM-A2 23-layer Slimmable [3,8] & .NAMB v1 binary distiller"
-          }
-        ],
-        "publishedSwBuild": 832,
-        "targetSwBuild": 833,
-        "updatedAt": "2026-12-06T23:46:21-07:00",
-        "items": [
-          {
-            "title": "AmpForge SPICE-to-NAM-A2 Slimmable & `.NAMB` Binary Distiller",
-            "items": [
-              "Distills custom Koren MNA tube-amp circuits into 23-layer `[3, 8]` Slimmable `NAM-A2` (`ESR = 0.0062`) and CRC32-verified `.NAMB` v1 binary files (`#ll-af-export-nam-a2-btn`, `#ll-af-export-namb-btn`)"
-            ]
-          }
-        ]
-      },
-      "PRECISION_STROBE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "ac71a81",
-            "dateIso": "2026-12-06T23:46:20-07:00",
-            "subject": "chore(native): sync C++17 NAM-A2 AVX2/NEON & FiLM native audio engine (sw v103)"
-          }
-        ],
-        "publishedSwBuild": 102,
-        "targetSwBuild": 103,
-        "updatedAt": "2026-12-06T23:46:20-07:00",
-        "items": [
-          {
-            "title": "Synced C++17 NAM-A2 Native Audio Engine (`AVX2` / `ARM64 NEON`)",
-            "items": [
-              "Updated shared `ll_realtime_amp_dsp.hpp` header with single-`__m256` AVX2 / ARM64 NEON 23-layer NAM-A2, `Slimmable` multi-tier bank, and `FiLM` SIMD primitives"
-            ]
-          }
-        ]
-      },
-      "EARFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "ebfbb65",
-            "dateIso": "2026-12-06T23:46:20-07:00",
-            "subject": "chore(native): sync C++17 NAM-A2 AVX2/NEON & FiLM native audio engine (sw v247)"
-          }
-        ],
-        "publishedSwBuild": 246,
-        "targetSwBuild": 247,
-        "updatedAt": "2026-12-06T23:46:20-07:00",
-        "items": [
-          {
-            "title": "Synced C++17 NAM-A2 Native Audio Engine (`AVX2` / `ARM64 NEON`)",
-            "items": [
-              "Updated shared `ll_realtime_amp_dsp.hpp` header with single-`__m256` AVX2 / ARM64 NEON 23-layer NAM-A2, `Slimmable` multi-tier bank, and `FiLM` SIMD primitives"
-            ]
-          }
-        ]
-      }
-    }
+    "latestHighlights": [],
+    "totalItems": 0,
+    "apps": {}
   },
   "plugins": {
     "win": {
-      "version": "3.6.0",
+      "version": "3.7.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "8351176105eb",
-      "sizeMb": "0.36",
-      "updatedAt": "2026-12-07T04:18:15Z"
+      "sha256": "57c56533037d",
+      "sizeMb": "0.46",
+      "updatedAt": "2026-12-07T06:55:51Z"
     },
     "mac": {
       "version": "2.1.0",
