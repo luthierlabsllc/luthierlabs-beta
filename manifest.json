@@ -1,6 +1,6 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-10T22:52:58Z",
+  "updatedAt": "2026-12-10T23:05:49Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
@@ -3136,13 +3136,125 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-10T22:52:59Z",
+    "updatedAt": "2026-12-10T23:05:49Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "🆕 DEC 10 SUITE WAVE — MY GUITAR GARAGE CRUD, TOUR ALIGNMENT, ALL 5 COLOR SCHEMES & FRETBOARD DOT THEMES",
-    "summary": "Delivers full My Guitar Garage CRUD (clean empty start with zero factory defaults), precision-centered Tour spotlight beacon rings, all 5 Studio color schemes (Vellum, OLED, Studio Brass, Obsidian, Neon) with unaffiliated brand cleanup, FretForge standard dot markers across all 7 fretboard color themes, and detailed per-build release notes.",
-    "latestHighlights": [],
-    "totalItems": 0,
-    "apps": {}
+    "highlightsTitle": "🆕 ANIMATED STUDIO BRASS SYNC & REFRESH FEEDBACK ACROSS QUARTET HUB & ALL 5 APPS",
+    "summary": "Adds unmistakable live visual feedback whenever Refresh, Check for Updates, or Sync PC Suite Updates is clicked: a smoothly spinning vector SVG icon cycling through Studio Brass, Cyan, and Emerald, a luminous power-up fill bar (with live determinate progress during multi-app PC sync), and an emerald completion confirmation flash.",
+    "latestHighlights": [
+      {
+        "appId": "GUITARFORGE",
+        "badge": "⚡ Sync Power-Up",
+        "text": "Quartet Hub Sync PC Suite Updates, Update PC Shell (.EXE), and Refresh buttons now feature a spinning color-shifting SVG icon, sweeping/determinate power-up charge fill bar, and emerald completion flash."
+      },
+      {
+        "appId": "ALL_SUITE",
+        "badge": "🔄 Live Refresh UI",
+        "text": "All 5 apps' Suite Updates modal and History Refresh buttons now spin, glow through Studio Brass -> Cyan -> Emerald, and flash a ✓ Updated confirmation with prefers-reduced-motion support."
+      }
+    ],
+    "totalItems": 5,
+    "apps": {
+      "TONEFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "5abc349",
+            "dateIso": "2026-12-10T16:05:30-07:00",
+            "subject": "feat(ux): add spinning color-shift icon, power-up charge fill & completion flash to Refresh and Sync buttons"
+          }
+        ],
+        "publishedSwBuild": 545,
+        "targetSwBuild": 546,
+        "updatedAt": "2026-12-10T16:05:30-07:00",
+        "items": [
+          {
+            "tag": "UX FEEDBACK",
+            "title": "Animated Power-Up Feedback on Refresh & Check for Updates",
+            "detail": "Synced shared Suite Updates & History Refresh button animations with a spinning color-cycling SVG icon, power-up sweep fill, and ✓ Updated completion flash."
+          }
+        ]
+      },
+      "FRETFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "b18317d",
+            "dateIso": "2026-12-10T16:05:28-07:00",
+            "subject": "feat(ux): add spinning color-shift icon, power-up charge fill & completion flash to Refresh and Sync buttons"
+          }
+        ],
+        "publishedSwBuild": 154,
+        "targetSwBuild": 155,
+        "updatedAt": "2026-12-10T16:05:28-07:00",
+        "items": [
+          {
+            "tag": "UX FEEDBACK",
+            "title": "Animated Power-Up Feedback on Refresh & Check for Updates",
+            "detail": "Synced shared Suite Updates & History Refresh button animations with a spinning color-cycling SVG icon, power-up sweep fill, and ✓ Updated completion flash."
+          }
+        ]
+      },
+      "GUITARFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "4c45361",
+            "dateIso": "2026-12-10T16:05:32-07:00",
+            "subject": "feat(ux): add spinning color-shift icon, live power-up fill & completion flash to Quartet Hub Sync and Refresh buttons"
+          }
+        ],
+        "publishedSwBuild": 849,
+        "targetSwBuild": 850,
+        "updatedAt": "2026-12-10T16:05:32-07:00",
+        "items": [
+          {
+            "tag": "UX FEEDBACK",
+            "title": "Spinning Color-Shift & Power-Up Fill for Sync & Refresh Buttons",
+            "detail": "Quartet Hub's Sync PC Suite Updates, Update PC Shell (.EXE), and Updates Hub Refresh buttons now animate with a spinning vector icon, Brass -> Cyan -> Emerald glow, live determinate progress fill on multi-app downloads, and emerald ✓ Synced / ✓ Updated confirmation."
+          }
+        ]
+      },
+      "PRECISION_STROBE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "c14ff72",
+            "dateIso": "2026-12-10T16:05:26-07:00",
+            "subject": "feat(ux): add spinning color-shift icon, power-up charge fill & completion flash to Refresh and Sync buttons"
+          }
+        ],
+        "publishedSwBuild": 116,
+        "targetSwBuild": 117,
+        "updatedAt": "2026-12-10T16:05:26-07:00",
+        "items": [
+          {
+            "tag": "UX FEEDBACK",
+            "title": "Animated Power-Up Feedback on Refresh & Check for Updates",
+            "detail": "Synced shared Suite Updates & History Refresh button animations with a spinning color-cycling SVG icon, power-up sweep fill, and ✓ Updated completion flash."
+          }
+        ]
+      },
+      "EARFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "e5a3e64",
+            "dateIso": "2026-12-10T16:05:23-07:00",
+            "subject": "feat(ux): add spinning color-shift icon, power-up charge fill & completion flash to Refresh and Sync buttons"
+          }
+        ],
+        "publishedSwBuild": 260,
+        "targetSwBuild": 261,
+        "updatedAt": "2026-12-10T16:05:23-07:00",
+        "items": [
+          {
+            "tag": "UX FEEDBACK",
+            "title": "Animated Power-Up Feedback on Refresh & Check for Updates",
+            "detail": "Synced shared Suite Updates & History Refresh button animations with a spinning color-cycling SVG icon, power-up sweep fill, and ✓ Updated completion flash."
+          }
+        ]
+      }
+    }
   },
   "plugins": {
     "win": {
