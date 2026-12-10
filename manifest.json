@@ -883,7 +883,7 @@
           "notes": [
             "60fps Parallel Blend, Caret/PointerCancel/Leak Fixes & Tone3000 Live Preview",
             "<10ms C++17 WaveNet/LSTM .NAM Inference, 68% Watchdog & 44px I/O Pills",
-            "Tone3000 & Lava Studio Publisher ('LLabs -' / NAM A2 Trainer)",
+            "Tone3000 NAM A2 Publisher ('LLabs -' / NAM A2 Trainer)",
             "3-Way Speakers / Headphones / Both, Dual AAudio & Wake Recovery"
           ]
         },
@@ -1431,7 +1431,7 @@
           "notes": [
             "Smooth P-i-m-a / Bandmate Sliders, Tone3000 Live Preview & Synced Output Route",
             "Native C++17 WaveNet/LSTM .NAM, Simultaneous Dry-DI Tap & 44px Route Pills",
-            "Simple Play Amp Tone3000 & Lava Studio Publisher ('LLabs -')",
+            "Simple Play Amp Tone3000 Publisher ('LLabs -')",
             "Simple Amp I/O Bar, Dual AAudio Speaker Route & Wake Recovery"
           ]
         },
