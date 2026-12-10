@@ -1,7 +1,16 @@
 {
   "releaseWindow": "Queued for Next Build Wave",
-  "highlightsTitle": "🆕 ANIMATED STUDIO BRASS SYNC & REFRESH FEEDBACK ACROSS QUARTET HUB & ALL 5 APPS",
-  "summary": "Adds unmistakable live visual feedback whenever Refresh, Check for Updates, or Sync PC Suite Updates is clicked: a smoothly spinning vector SVG icon cycling through Studio Brass, Cyan, and Emerald, a luminous power-up fill bar (with live determinate progress during multi-app PC sync), and an emerald completion confirmation flash.",
+  "highlightsTitle": "⚡ SURFACED CPU / GPU HARDWARE ACCELERATOR SWITCH ACROSS ALL 5 APPS & QUARTET HUB",
+  "summary": "Brings the CPU / GPU Hardware Accelerator governor out of the Engineering Lab drawer into the Unified 44px Top Bezel, Studio Menu 4-chip quick selector, Quartet 4.0 Launchpad, and Universal /gpu search—with live cross-tab sync and full Daylight Vellum contrast.",
   "latestHighlights": [],
-  "apps": {}
+  "apps": {
+    "PC_STUDIO": {
+      "label": "PC Studio Desktop (.EXE)",
+      "title": "Quartet 4.0 Launchpad & 5-App Unified Top Bezel CPU/GPU Hardware Accelerator Switch",
+      "details": [
+        "Added live CPU/GPU accelerator button on Quartet 4.0 Launchpad and Unified Top Bezel across all 5 embedded Suite apps",
+        "Added 4-chip Auto / CPU Eco / GPU Bal / Ultra switcher in Studio Menu, /gpu search shortcut, and Daylight Vellum modal contrast"
+      ]
+    }
+  }
 }

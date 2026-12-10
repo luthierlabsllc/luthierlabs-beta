@@ -1,26 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-10T23:13:26Z",
+  "updatedAt": "2026-12-10T23:35:35Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "f8dbffc889a7",
+      "sha256": "6bc41447d29b",
       "sizeMb": "8.35",
       "releaseHistory": [
-        {
-          "seq": 15,
-          "androidVersionCode": 2120,
-          "swBuild": 776,
-          "sha256": "e473fa017a99",
-          "sizeMb": "9.51",
-          "updatedAt": "2026-11-26T08:53:54Z",
-          "notes": [
-            "Safe Body Weight Relief & Chambering CAD (1:1 router jigs + CNC .GCODE) for all body templates"
-          ]
-        },
         {
           "seq": 16,
           "androidVersionCode": 2121,
@@ -622,21 +611,32 @@
           "notes": [
             "Spinning Color-Shift & Power-Up Fill for Sync & Refresh Buttons"
           ]
+        },
+        {
+          "seq": 65,
+          "androidVersionCode": 2173,
+          "swBuild": 851,
+          "sha256": "6bc41447d29b",
+          "sizeMb": "8.35",
+          "updatedAt": "2026-12-10T23:35:35Z",
+          "notes": [
+            "Surface CPU/GPU hardware accelerator switch across Top Bezel, Studio Menu & Quartet Hub"
+          ]
         }
       ],
-      "releaseSeq": 64,
-      "androidVersionCode": 2172,
-      "swBuild": 850,
-      "updatedAt": "2026-12-10T23:13:26Z",
+      "releaseSeq": 65,
+      "androidVersionCode": 2173,
+      "swBuild": 851,
+      "updatedAt": "2026-12-10T23:35:35Z",
       "whatsNew": [
-        "Spinning Color-Shift & Power-Up Fill for Sync & Refresh Buttons"
+        "Surface CPU/GPU hardware accelerator switch across Top Bezel, Studio Menu & Quartet Hub"
       ]
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "dfc10e19ccc5",
+      "sha256": "4ed394e36088",
       "sizeMb": "11.42",
       "releaseHistory": [
         {
@@ -1173,22 +1173,33 @@
           "notes": [
             "Animated Power-Up Feedback on Refresh & Check for Updates"
           ]
+        },
+        {
+          "seq": 46,
+          "androidVersionCode": 2090,
+          "swBuild": 547,
+          "sha256": "4ed394e36088",
+          "sizeMb": "11.42",
+          "updatedAt": "2026-12-10T23:35:35Z",
+          "notes": [
+            "Surface CPU/GPU hardware accelerator switch in Top Bezel, Studio Menu & Vellum modal"
+          ]
         }
       ],
-      "releaseSeq": 45,
-      "androidVersionCode": 2089,
-      "swBuild": 546,
-      "updatedAt": "2026-12-10T23:13:26Z",
+      "releaseSeq": 46,
+      "androidVersionCode": 2090,
+      "swBuild": 547,
+      "updatedAt": "2026-12-10T23:35:35Z",
       "whatsNew": [
-        "Animated Power-Up Feedback on Refresh & Check for Updates"
+        "Surface CPU/GPU hardware accelerator switch in Top Bezel, Studio Menu & Vellum modal"
       ]
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "6e59c14c2267",
-      "sizeMb": "11.07",
+      "sha256": "09f24c3f57f5",
+      "sizeMb": "11.08",
       "releaseHistory": [
         {
           "seq": 1,
@@ -1746,21 +1757,32 @@
           "notes": [
             "Animated Power-Up Feedback on Refresh & Check for Updates"
           ]
+        },
+        {
+          "seq": 48,
+          "androidVersionCode": 2114,
+          "swBuild": 156,
+          "sha256": "09f24c3f57f5",
+          "sizeMb": "11.08",
+          "updatedAt": "2026-12-10T23:35:35Z",
+          "notes": [
+            "Surface CPU/GPU hardware accelerator switch in Top Bezel, Studio Menu & Vellum modal"
+          ]
         }
       ],
-      "releaseSeq": 47,
-      "androidVersionCode": 2113,
-      "swBuild": 155,
-      "updatedAt": "2026-12-10T23:13:26Z",
+      "releaseSeq": 48,
+      "androidVersionCode": 2114,
+      "swBuild": 156,
+      "updatedAt": "2026-12-10T23:35:35Z",
       "whatsNew": [
-        "Animated Power-Up Feedback on Refresh & Check for Updates"
+        "Surface CPU/GPU hardware accelerator switch in Top Bezel, Studio Menu & Vellum modal"
       ]
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "84eea21be160",
+      "sha256": "69edfc19c8db",
       "sizeMb": "11.20",
       "releaseHistory": [
         {
@@ -2280,21 +2302,32 @@
           "notes": [
             "Animated Power-Up Feedback on Refresh & Check for Updates"
           ]
+        },
+        {
+          "seq": 45,
+          "androidVersionCode": 2096,
+          "swBuild": 118,
+          "sha256": "69edfc19c8db",
+          "sizeMb": "11.20",
+          "updatedAt": "2026-12-10T23:35:35Z",
+          "notes": [
+            "Surface CPU/GPU hardware accelerator switch in Top Bezel, Studio Menu & Vellum modal"
+          ]
         }
       ],
-      "releaseSeq": 44,
-      "androidVersionCode": 2095,
-      "swBuild": 117,
-      "updatedAt": "2026-12-10T23:13:26Z",
+      "releaseSeq": 45,
+      "androidVersionCode": 2096,
+      "swBuild": 118,
+      "updatedAt": "2026-12-10T23:35:35Z",
       "whatsNew": [
-        "Animated Power-Up Feedback on Refresh & Check for Updates"
+        "Surface CPU/GPU hardware accelerator switch in Top Bezel, Studio Menu & Vellum modal"
       ]
     },
     "EARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/EarForge-GoldenEarGym-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#earforge",
-      "sha256": "fbd70131f648",
+      "sha256": "61d5cf697fa6",
       "sizeMb": "10.31",
       "releaseHistory": [
         {
@@ -2777,29 +2810,40 @@
           "notes": [
             "Animated Power-Up Feedback on Refresh & Check for Updates"
           ]
+        },
+        {
+          "seq": 42,
+          "androidVersionCode": 2053,
+          "swBuild": 262,
+          "sha256": "61d5cf697fa6",
+          "sizeMb": "10.31",
+          "updatedAt": "2026-12-10T23:35:35Z",
+          "notes": [
+            "Surface CPU/GPU hardware accelerator switch in Top Bezel, Studio Menu & Vellum modal"
+          ]
         }
       ],
-      "releaseSeq": 41,
-      "androidVersionCode": 2052,
-      "swBuild": 261,
-      "updatedAt": "2026-12-10T23:13:26Z",
+      "releaseSeq": 42,
+      "androidVersionCode": 2053,
+      "swBuild": 262,
+      "updatedAt": "2026-12-10T23:35:35Z",
       "whatsNew": [
-        "Animated Power-Up Feedback on Refresh & Check for Updates"
+        "Surface CPU/GPU hardware accelerator switch in Top Bezel, Studio Menu & Vellum modal"
       ]
     }
   },
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 35,
+      "seq": 36,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "9c819f656554",
-      "sizeMb": "90.51",
-      "updatedAt": "2026-12-10T23:13:26Z",
+      "sha256": "3d411c445119",
+      "sizeMb": "90.52",
+      "updatedAt": "2026-12-10T23:35:35Z",
       "notes": [
-        "Quartet Hub Sync PC Suite Updates, Update PC Shell (.EXE), and Refresh buttons now feature a spinning color-shifting SVG icon, sweeping/determinate power-up charge fill bar, and emerald completion flash.",
-        "All 5 apps' Suite Updates modal and History Refresh buttons now spin, glow through Studio Brass -> Cyan -> Emerald, and flash a ✓ Updated confirmation with prefers-reduced-motion support."
+        "Surface CPU/GPU hardware accelerator switch in Top Bezel, Studio Menu & Vellum modal",
+        "Surface CPU/GPU hardware accelerator switch across Top Bezel, Studio Menu & Quartet Hub"
       ],
       "releaseHistory": [
         {
@@ -3176,15 +3220,26 @@
             "Quartet Hub Sync PC Suite Updates, Update PC Shell (.EXE), and Refresh buttons now feature a spinning color-shifting SVG icon, sweeping/determinate power-up charge fill bar, and emerald completion flash.",
             "All 5 apps' Suite Updates modal and History Refresh buttons now spin, glow through Studio Brass -> Cyan -> Emerald, and flash a ✓ Updated confirmation with prefers-reduced-motion support."
           ]
+        },
+        {
+          "seq": 36,
+          "version": "1.1.0",
+          "sha256": "3d411c445119",
+          "sizeMb": "90.52",
+          "updatedAt": "2026-12-10T23:35:35Z",
+          "notes": [
+            "Surface CPU/GPU hardware accelerator switch in Top Bezel, Studio Menu & Vellum modal",
+            "Surface CPU/GPU hardware accelerator switch across Top Bezel, Studio Menu & Quartet Hub"
+          ]
         }
       ]
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-10T23:13:28Z",
+    "updatedAt": "2026-12-10T23:35:37Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "🆕 ANIMATED STUDIO BRASS SYNC & REFRESH FEEDBACK ACROSS QUARTET HUB & ALL 5 APPS",
-    "summary": "Adds unmistakable live visual feedback whenever Refresh, Check for Updates, or Sync PC Suite Updates is clicked: a smoothly spinning vector SVG icon cycling through Studio Brass, Cyan, and Emerald, a luminous power-up fill bar (with live determinate progress during multi-app PC sync), and an emerald completion confirmation flash.",
+    "highlightsTitle": "⚡ SURFACED CPU / GPU HARDWARE ACCELERATOR SWITCH ACROSS ALL 5 APPS & QUARTET HUB",
+    "summary": "Brings the CPU / GPU Hardware Accelerator governor out of the Engineering Lab drawer into the Unified 44px Top Bezel, Studio Menu 4-chip quick selector, Quartet 4.0 Launchpad, and Universal /gpu search—with live cross-tab sync and full Daylight Vellum contrast.",
     "latestHighlights": [],
     "totalItems": 0,
     "apps": {}
@@ -3194,9 +3249,9 @@
       "version": "3.7.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "ebca34e4bcea",
+      "sha256": "75f11cc30e45",
       "sizeMb": "0.46",
-      "updatedAt": "2026-12-10T23:13:26Z"
+      "updatedAt": "2026-12-10T23:35:35Z"
     },
     "mac": {
       "version": "2.1.0",
