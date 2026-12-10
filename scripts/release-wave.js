@@ -220,7 +220,8 @@ function runCmd(bin, args, cwd, allowFail) {
     if (allowFail) return null;
     const stderr = (err && err.stderr ? String(err.stderr) : '').trim();
     const stdout = (err && err.stdout ? String(err.stdout) : '').trim();
-    throw new Error(`${bin} ${args.join(' ')} failed${stderr ? ': ' + stderr : (stdout ? ': ' + stdout : '')}`);
+    const detail = stderr || stdout || (err && err.message ? String(err.message) : '');
+    throw new Error(`${bin} ${args.join(' ')} failed${detail ? ': ' + detail : ''}`);
   }
 }
 
@@ -322,9 +323,12 @@ function bumpSwBuildInRepo(target, manifest, opts) {
     }
   }
 
-  const npmBin = process.platform === 'win32' ? 'npm.cmd' : 'npm';
   const syncScript = target.appId === 'GUITARFORGE' ? 'build:offline' : 'sync:www';
-  runCmd(npmBin, ['run', syncScript], target.repoPath);
+  if (process.platform === 'win32') {
+    runCmd('cmd.exe', ['/d', '/s', '/c', 'npm', 'run', syncScript], target.repoPath);
+  } else {
+    runCmd('npm', ['run', syncScript], target.repoPath);
+  }
 
   runCmd('git', ['add', '-A'], target.repoPath);
   const msg = bumpedShellSeq != null
