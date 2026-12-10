@@ -1,7 +1,104 @@
 {
-  "releaseWindow": "Queued for Next Build Wave",
-  "highlightsTitle": "🆕 LATEST WAVE — OFFICIAL TONE3000 API v1 + OAUTH 2.0 PKCE (S256), RFC 8628 DEVICE AUTH, 7 DESIGN REQUIREMENTS, CALIBRATED dBu GAIN STAGING, ELECTRON PERSISTENT OAUTH & VST3/CLAP v3.8.0",
-  "summary": "Upgrades ToneForge Studio, FretForge Guitar Coach, LuthierLabs Desktop, and our Windows VST3/CLAP v3.8.0 plugins to full official TONE3000 API v1 & Independent-Developer compliance: 1-click OAuth 2.0 + PKCE (S256) with proactive refresh, RFC 8628 Device Authorization (tone3000.com/activate) for plugin/headless hosts, architecture=2 Select & Load Tone flows, bounded Favorites/Created/Downloaded/Trending/Latest library views, signal-block T3K origin badges & in-pack variant switchers, LLCAL1 calibrated dBu input gain matching, and official TONE3000 cross-promotion.",
-  "latestHighlights": [],
-  "apps": {}
+  "releaseWindow": "Dec 10 Wave — Verified in Repo, Queued for Next Suite Build",
+  "highlightsTitle": "🆕 DEC 10 SUITE WAVE — MY GUITAR GARAGE CRUD, TOUR ALIGNMENT, ALL 5 COLOR SCHEMES & FRETBOARD DOT THEMES",
+  "summary": "Delivers full My Guitar Garage CRUD (clean empty start with zero factory defaults), precision-centered Tour spotlight beacon rings, all 5 Studio color schemes (Vellum, OLED, Studio Brass, Obsidian, Neon) with unaffiliated brand cleanup, FretForge standard dot markers across all 7 fretboard color themes, and detailed per-build release notes.",
+  "latestHighlights": [
+    {
+      "appId": "GUITARFORGE",
+      "badge": "🎸 Garage CRUD",
+      "text": "My Guitar Garage now supports full create, edit, duplicate, delete & undo across all 5 apps — removed factory default guitars so your garage starts clean."
+    },
+    {
+      "appId": "GUITARFORGE",
+      "badge": "🎯 Tour Beacon",
+      "text": "Fixed Tour button spotlight ring misalignment using centered CSS transform, zoom-scale normalization & ResizeObserver tracking."
+    },
+    {
+      "appId": "TONEFORGE",
+      "badge": "🎨 5 Color Schemes",
+      "text": "Restored all 5 Studio color schemes (Obsidian, Studio Brass, Vellum, OLED, Neon) across the Studio Menu & ToneForge DAW and removed unaffiliated brand mentions."
+    },
+    {
+      "appId": "FRETFORGE",
+      "badge": "🪵 Fretboard Dots",
+      "text": "Kept all 7 Fretboard wood/color palettes & layout sync in FretForge while replacing custom inlays (blocks, sharktooth, trapezoids, birds) with standard centered dot markers."
+    }
+  ],
+  "apps": {
+    "GUITARFORGE": [
+      {
+        "tag": "GARAGE CRUD",
+        "title": "My Guitar Garage — Full Create, Edit, Duplicate & Delete (No Factory Defaults)",
+        "detail": "Removed pre-populated factory default guitars so My Guitar Garage starts clean; added inline create/edit form, duplicate, delete, clear, and undo banner synced across all 5 apps."
+      },
+      {
+        "tag": "TOUR FIX",
+        "title": "Tour Button Highlight Ring Alignment Fix",
+        "detail": "Centered the pulsing Tour spotlight beacon rings directly over #ll-bezel-tour-open-btn with CSS zoom normalization and ResizeObserver tracking."
+      },
+      {
+        "tag": "5 THEMES",
+        "title": "Restored All 5 Color Schemes & Quartet Hub Specific Release Notes",
+        "detail": "Restored Obsidian, Studio Brass, Daylight Vellum, OLED Black, and Neon themes in the Studio Menu; upgraded Quartet Hub update cards and release scripts to display detailed per-build changelogs."
+      }
+    ],
+    "TONEFORGE": [
+      {
+        "tag": "5 THEMES",
+        "title": "Restored All 5 Studio & DAW Color Schemes + Brand Cleanup",
+        "detail": "Restored Obsidian, Studio Brass, Daylight Vellum, OLED Black, and Neon/Neon Signal across both the Studio Menu and DAW theme switcher; removed all unaffiliated third-party brand mentions."
+      },
+      {
+        "tag": "GARAGE CRUD",
+        "title": "My Guitar Garage — Full CRUD & Clean Empty Start",
+        "detail": "Create, edit, duplicate, and remove your own Guitar Digital Twins with undo support and zero pre-populated factory defaults."
+      },
+      {
+        "tag": "TOUR FIX",
+        "title": "Tour Button Highlight Alignment Fix",
+        "detail": "Centered the Tour button spotlight beacon rings accurately across all viewport zoom levels and layouts."
+      }
+    ],
+    "FRETFORGE": [
+      {
+        "tag": "FRETBOARD",
+        "title": "7 Fretboard Color Themes with Standard Centered Dot Markers",
+        "detail": "Preserved all 7 wood/color palettes (East Indian Rosewood, Macassar Ebony, Amber Maple, Roasted Flame Maple, Heritage Rosewood, Midnight Violet Ebony, Studio Brass Obsidian) and layout sync while replacing custom inlays with standard single/double dot markers across 3D/2D highways, swatches, and fingerboard guides."
+      },
+      {
+        "tag": "GARAGE CRUD",
+        "title": "My Guitar Garage — Full CRUD & Clean Empty Start",
+        "detail": "Create, edit, duplicate, and delete your guitars with zero factory defaults and cross-app Digital Twin sync."
+      },
+      {
+        "tag": "5 THEMES + TOUR",
+        "title": "All 5 Color Schemes, Brand Cleanup & Centered Tour Beacon",
+        "detail": "Restored all 5 Studio color schemes, removed unaffiliated brand mentions, and centered the Tour spotlight beacon rings."
+      }
+    ],
+    "PRECISION_STROBE": [
+      {
+        "tag": "GARAGE CRUD",
+        "title": "My Guitar Garage — Full CRUD & Clean Empty Start",
+        "detail": "Create, edit, duplicate, and delete Guitar Digital Twins cleanly with undo support and zero factory defaults."
+      },
+      {
+        "tag": "5 THEMES + TOUR",
+        "title": "All 5 Color Schemes & Tour Button Highlight Fix",
+        "detail": "Restored Obsidian, Studio Brass, Daylight Vellum, OLED Black, and Neon in the Studio Menu and fixed Tour button spotlight ring alignment."
+      }
+    ],
+    "EARFORGE": [
+      {
+        "tag": "GARAGE CRUD",
+        "title": "My Guitar Garage — Full CRUD & Clean Empty Start",
+        "detail": "Synced full create/edit/duplicate/delete Guitar Garage support with zero pre-populated factory default instruments."
+      },
+      {
+        "tag": "5 THEMES + TOUR",
+        "title": "All 5 Color Schemes & Tour Button Highlight Fix",
+        "detail": "Restored all 5 Studio color schemes in the Studio Menu and centered the pulsing Tour spotlight beacon rings."
+      }
+    ]
+  }
 }

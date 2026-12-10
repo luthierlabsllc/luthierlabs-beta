@@ -20,13 +20,24 @@ const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
+const { execFileSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
+const PROJECTS_DIR = path.resolve(ROOT, '..');
 const MANIFEST_PATH = path.join(ROOT, 'manifest.json');
+const DETAILS_PATH = path.join(ROOT, 'upcoming-details.json');
 const INDEX_PATH = path.join(ROOT, 'index.html');
 const HISTORY_CAP = 50;
-const MAX_NOTES = 4;
-const MAX_NOTE_LEN = 120;
+const MAX_NOTES = 6;
+const MAX_NOTE_LEN = 220;
+
+const SUITE_APP_REPOS = {
+  GUITARFORGE: 'LuthierLab-Architect',
+  TONEFORGE: 'ToneForge-Studio',
+  FRETFORGE: 'GuitarTutor-Coach',
+  PRECISION_STROBE: 'PrecisionStrobe-Tuner',
+  EARFORGE: 'EarForge-Gym'
+};
 
 const APP_CARD_IDS = {
   GUITARFORGE: 'guitarforge',
@@ -113,17 +124,162 @@ function inspectApk(apkPath) {
 }
 
 function cleanNotes(list) {
-  return (Array.isArray(list) ? list : [])
-    .map((n) => String(n || '').replace(/\s+/g, ' ').trim().slice(0, MAX_NOTE_LEN))
-    .filter(Boolean)
-    .slice(0, MAX_NOTES);
+  const seen = new Set();
+  const out = [];
+  for (const raw of (Array.isArray(list) ? list : [])) {
+    const s = String(raw || '').replace(/\s+/g, ' ').trim().slice(0, MAX_NOTE_LEN);
+    if (!s) continue;
+    const key = s.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(s);
+    if (out.length >= MAX_NOTES) break;
+  }
+  return out;
 }
 
-function notesForApp(notesMap, appId) {
+function cleanCommitSubject(subject) {
+  let s = String(subject || '')
+    .replace(/\s*\[skip ci\]\s*/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!s) return '';
+  if (/^(?:SW cache v\d+\s*\+\s*www mirror sync|chore\(sw\):|chore\(release\): bump SW|ci:\s*set explicit artifact|chore:\s*mark .*TODO|Add TODO\.md)/i.test(s)) {
+    return '';
+  }
+  s = s.replace(/^(?:feat|fix|chore|perf|refactor|docs|style|test)(?:\([^)]+\))?:\s*/i, '').trim();
+  if (!s) return '';
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
+function readCuratedDetailsSafe(detailsObj) {
+  if (detailsObj && typeof detailsObj === 'object') return detailsObj;
+  try {
+    if (fs.existsSync(DETAILS_PATH)) {
+      return JSON.parse(fs.readFileSync(DETAILS_PATH, 'utf8'));
+    }
+  } catch (_) {}
+  return null;
+}
+
+function readCuratedUpcomingNotes(appId, detailsObj) {
+  const curated = readCuratedDetailsSafe(detailsObj);
+  if (!curated) return [];
+  const apps = curated.apps && typeof curated.apps === 'object' ? curated.apps : {};
+  if (appId === 'DESKTOP_WIN') {
+    const hl = Array.isArray(curated.latestHighlights) ? curated.latestHighlights : [];
+    const fromHl = hl
+      .map((h) => {
+        if (!h) return '';
+        const text = String(h.text || [h.title, h.detail].filter(Boolean).join(' — ')).trim();
+        return text;
+      })
+      .filter(Boolean);
+    if (fromHl.length) return cleanNotes(fromHl);
+    const combined = [];
+    for (const items of Object.values(apps)) {
+      if (!Array.isArray(items)) continue;
+      for (const it of items) {
+        if (it && it.title) combined.push(it.title);
+      }
+    }
+    return cleanNotes(combined);
+  }
+  const items = Array.isArray(apps[appId]) ? apps[appId] : [];
+  return cleanNotes(items.map((it) => {
+    if (!it) return '';
+    const t = String(it.title || '').trim();
+    const d = String(it.detail || '').trim();
+    if (t && d) {
+      const combined = `${t} — ${d}`;
+      return combined.length <= MAX_NOTE_LEN ? combined : t;
+    }
+    return t || d;
+  }));
+}
+
+function readRepoCommitNotesSince(repoDirName, sinceIso, maxCount) {
+  const repoPath = path.join(PROJECTS_DIR, repoDirName);
+  if (!fs.existsSync(repoPath)) return [];
+  const cap = maxCount || MAX_NOTES;
+  try {
+    const args = ['-C', repoPath, 'log', '--no-merges', '-n', '12', '--pretty=format:%cI|%s'];
+    if (sinceIso) {
+      const sinceMs = Date.parse(sinceIso);
+      if (Number.isFinite(sinceMs)) {
+        args.splice(3, 0, `--since=${new Date(sinceMs + 90 * 1000).toISOString()}`);
+      }
+    }
+    const raw = execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+    if (!raw) return [];
+    const notes = [];
+    for (const line of raw.split(/\r?\n/)) {
+      const idx = line.indexOf('|');
+      const subj = idx >= 0 ? line.slice(idx + 1) : line;
+      const cleaned = cleanCommitSubject(subj);
+      if (cleaned) notes.push(cleaned);
+      if (notes.length >= cap) break;
+    }
+    return cleanNotes(notes);
+  } catch (_) {
+    return [];
+  }
+}
+
+function getPrevUpdatedAtForApp(manifest, appId) {
+  if (!manifest || typeof manifest !== 'object') return null;
+  if (appId === 'DESKTOP_WIN') {
+    const win = manifest.desktop && manifest.desktop.win;
+    const hist = win && Array.isArray(win.releaseHistory) ? win.releaseHistory : [];
+    const last = hist[hist.length - 1];
+    return (last && last.updatedAt) || (win && win.updatedAt) || null;
+  }
+  const app = manifest.apps && manifest.apps[appId];
+  const hist = app && Array.isArray(app.releaseHistory) ? app.releaseHistory : [];
+  const last = hist[hist.length - 1];
+  return (last && last.updatedAt) || (app && app.updatedAt) || null;
+}
+
+function resolveAutoNotesForApp(appId, opts) {
+  const o = opts || {};
+  const fromCurated = readCuratedUpcomingNotes(appId, o.upcomingDetails);
+  if (fromCurated.length) return fromCurated;
+
+  const prevUpdatedAt = o.sinceIso !== undefined ? o.sinceIso : getPrevUpdatedAtForApp(o.manifest, appId);
+  if (appId === 'DESKTOP_WIN') {
+    const agg = [];
+    for (const dir of Object.values(SUITE_APP_REPOS)) {
+      agg.push(...readRepoCommitNotesSince(dir, prevUpdatedAt, 2));
+    }
+    const cleaned = cleanNotes(agg);
+    if (cleaned.length) return cleaned;
+  } else if (SUITE_APP_REPOS[appId]) {
+    const ownCommits = readRepoCommitNotesSince(SUITE_APP_REPOS[appId], prevUpdatedAt, MAX_NOTES);
+    if (ownCommits.length) return ownCommits;
+    // Fallback to sibling wave commits when rebuilt for Suite parity
+    const waveCommits = [];
+    for (const [otherId, dir] of Object.entries(SUITE_APP_REPOS)) {
+      if (otherId === appId) continue;
+      waveCommits.push(...readRepoCommitNotesSince(dir, prevUpdatedAt, 2));
+    }
+    const cleanedWave = cleanNotes(waveCommits);
+    if (cleanedWave.length) {
+      return cleanNotes([`Synced Suite wave: ${cleanedWave[0]}`].concat(cleanedWave.slice(1, 3)));
+    }
+  }
+  return [];
+}
+
+function notesForApp(notesMap, appId, opts) {
   const own = (notesMap && notesMap[appId]) || [];
   const shared = (notesMap && notesMap.ALL) || [];
   const merged = cleanNotes(own.concat(shared));
-  return merged.length ? merged : ['Stability & maintenance update'];
+  if (merged.length) return merged;
+  if (opts && opts.autoResolve) {
+    const autoNotes = resolveAutoNotesForApp(appId, opts);
+    if (autoNotes.length) return autoNotes;
+  }
+  return ['Stability & maintenance update'];
 }
 
 const DEFAULT_WIN_EXE_NAME = 'LuthierLabs-Studio-Setup-v1.1.0-x64.exe';
@@ -271,6 +427,7 @@ function main() {
   }
   const manifest = JSON.parse(fs.readFileSync(MANIFEST_PATH, 'utf8'));
   const notesMap = args.notes ? JSON.parse(fs.readFileSync(args.notes, 'utf8')) : {};
+  const upcomingDetails = readCuratedDetailsSafe(null);
   const stampIso = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
   const changed = [];
 
@@ -282,7 +439,7 @@ function main() {
       continue;
     }
     const info = inspectApk(apkPath);
-    if (applyApkInfoToApp(app, info, notesForApp(notesMap, appId), stampIso)) {
+    if (applyApkInfoToApp(app, info, notesForApp(notesMap, appId, { autoResolve: true, manifest, upcomingDetails }), stampIso)) {
       changed.push(appId);
       if (manifest.upcomingUpdates && manifest.upcomingUpdates.apps && manifest.upcomingUpdates.apps[appId]) {
         const stg = manifest.upcomingUpdates.apps[appId];
@@ -301,7 +458,7 @@ function main() {
   const winExePath = path.join(args.apkDir, winFileName);
   if (fs.existsSync(winExePath)) {
     const winInfo = inspectDesktopExe(winExePath);
-    if (applyDesktopExeInfo(manifest, winInfo, notesForApp(notesMap, 'DESKTOP_WIN'), stampIso, existingWinUrl || DEFAULT_WIN_EXE_URL)) {
+    if (applyDesktopExeInfo(manifest, winInfo, notesForApp(notesMap, 'DESKTOP_WIN', { autoResolve: true, manifest, upcomingDetails }), stampIso, existingWinUrl || DEFAULT_WIN_EXE_URL)) {
       const winObj = manifest.desktop.win;
       changed.push('DESKTOP_WIN');
       console.log(`+ DESKTOP_WIN: seq ${winObj.seq} · v${winObj.version} · ${winInfo.sizeMb} MB · ${winInfo.sha256}`);
@@ -354,6 +511,7 @@ function main() {
 
 module.exports = {
   HISTORY_CAP,
+  SUITE_APP_REPOS,
   readZipEntry,
   parseAxmlVersionCode,
   parseSwBuild,
@@ -364,6 +522,8 @@ module.exports = {
   inspectPluginZip,
   applyPluginZipInfo,
   cleanNotes,
+  cleanCommitSubject,
+  resolveAutoNotesForApp,
   notesForApp,
   applyApkInfoToApp,
   refreshIndexHtml

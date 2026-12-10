@@ -1,6 +1,6 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-08T13:39:55Z",
+  "updatedAt": "2026-12-10T22:41:08Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
@@ -473,7 +473,9 @@
           "sizeMb": "8.28",
           "updatedAt": "2026-12-07T10:54:52Z",
           "notes": [
-            "Stability & maintenance update"
+            "Fixed LL_RIG_BANK_SYNC broadcast echo freeze & added live Upgrade Bank progress bar",
+            "Cut over Web, Android BetaApkUpdater & Desktop OTA primary endpoints to Fly.io edge with GitHub Pages fallback",
+            "Added Electron persistent sandboxed TONE3000 OAuth PKCE popup (persist:tone3000) & sandboxed CDP test downloads"
           ]
         },
         {
@@ -484,7 +486,7 @@
           "sizeMb": "8.29",
           "updatedAt": "2026-12-07T12:31:22Z",
           "notes": [
-            "Stability & maintenance update"
+            "Audio I/O fix: shared WASAPI default output, Strum Check mic stream release & 1-click Live Guitar + SoloCaster input boost"
           ]
         },
         {
@@ -495,7 +497,7 @@
           "sizeMb": "8.29",
           "updatedAt": "2026-12-07T13:54:36Z",
           "notes": [
-            "Stability & maintenance update"
+            "Packaged 5-in-1 Desktop bundle & offline SW cache (v838) with 18 owned SPICE-distilled .NAMB WaveNet models"
           ]
         },
         {
@@ -506,7 +508,7 @@
           "sizeMb": "8.31",
           "updatedAt": "2026-12-07T14:37:44Z",
           "notes": [
-            "Stability & maintenance update"
+            "Added Multi-Track Interactive Spotlight Tours & 60-Feature Critical Feature Academy (/tour, /academy, /features)"
           ]
         },
         {
@@ -517,7 +519,7 @@
           "sizeMb": "8.32",
           "updatedAt": "2026-12-07T15:22:13Z",
           "notes": [
-            "Stability & maintenance update"
+            "Added first-visit multi-color focusing Tour beacon & Start Here callout on the unified top bezel"
           ]
         },
         {
@@ -528,7 +530,7 @@
           "sizeMb": "8.33",
           "updatedAt": "2026-12-07T16:00:16Z",
           "notes": [
-            "Stability & maintenance update"
+            "Added 24-step exhaustive screen & sub-screen GuitarForge walkthrough tour with modal occlusion guard"
           ]
         },
         {
@@ -539,7 +541,7 @@
           "sizeMb": "8.33",
           "updatedAt": "2026-12-07T16:51:29Z",
           "notes": [
-            "Stability & maintenance update"
+            "Fixed Split-Studio audio contention with single-engine mutex, Auto-Gain input staging & zero-stutter DSP"
           ]
         },
         {
@@ -550,7 +552,7 @@
           "sizeMb": "8.33",
           "updatedAt": "2026-12-07T18:17:59Z",
           "notes": [
-            "Stability & maintenance update"
+            "Locked top-bezel pill, input trim & pitch jewel geometry to prevent horizontal jitter during live audio"
           ]
         },
         {
@@ -561,7 +563,7 @@
           "sizeMb": "8.33",
           "updatedAt": "2026-12-07T18:52:11Z",
           "notes": [
-            "Stability & maintenance update"
+            "Synced Suite wave (Desktop Seq 28) with SPICE-distilled NAM-A2 pack, 6,347-sample RF calibration & clean rig pairing"
           ]
         },
         {
@@ -572,7 +574,7 @@
           "sizeMb": "8.33",
           "updatedAt": "2026-12-07T19:41:37Z",
           "notes": [
-            "Stability & maintenance update"
+            "Synced Suite wave (Desktop Seq 29) for click-anywhere signal chain blocks, Dual Bi-Amp A+B live routing cards & active circuit pulsing"
           ]
         },
         {
@@ -583,7 +585,7 @@
           "sizeMb": "8.33",
           "updatedAt": "2026-12-07T20:13:58Z",
           "notes": [
-            "Stability & maintenance update"
+            "Synced Suite wave (Desktop Seq 30) with DrumForge 6-kit physical/circuit/EPROM drum engine overhaul"
           ]
         },
         {
@@ -594,7 +596,7 @@
           "sizeMb": "8.33",
           "updatedAt": "2026-12-07T23:22:56Z",
           "notes": [
-            "Stability & maintenance update"
+            "Synced Suite wave (Desktop Seq 31) for Beat & Synth Studio (TR-808/909 circuit drums, Poly/FM synth & DAW Arrange)"
           ]
         },
         {
@@ -605,7 +607,7 @@
           "sizeMb": "8.33",
           "updatedAt": "2026-12-08T01:00:45Z",
           "notes": [
-            "Stability & maintenance update"
+            "Synced Suite wave (Desktop Seq 32, SW v848) for ToneForge DAW RT Engine v1, Neon Signal theme & 48px touch targets"
           ]
         },
         {
@@ -616,7 +618,7 @@
           "sizeMb": "8.33",
           "updatedAt": "2026-12-08T13:39:55Z",
           "notes": [
-            "Stability & maintenance update"
+            "Synced Suite Beta Hub & Desktop Shell Seq 33 for ToneForge DAW automation lanes, pinch-zoom timeline & RT parity"
           ]
         }
       ],
@@ -625,7 +627,7 @@
       "swBuild": 848,
       "updatedAt": "2026-12-08T13:39:55Z",
       "whatsNew": [
-        "Stability & maintenance update"
+        "Synced Suite Beta Hub & Desktop Shell Seq 33 for ToneForge DAW automation lanes, pinch-zoom timeline & RT parity"
       ]
     },
     "TONEFORGE": {
@@ -998,7 +1000,9 @@
           "sizeMb": "11.04",
           "updatedAt": "2026-12-07T10:54:52Z",
           "notes": [
-            "Stability & maintenance update"
+            "Upgraded to Official TONE3000 API v1 with OAuth 2.0 PKCE, RFC 8628 Device Auth, 7 Design Requirements & VST3/CLAP v3.8.0 calibrated dBu trim",
+            "Fixed LL_RIG_BANK_SYNC broadcast echo freeze & added live Upgrade Bank progress bar",
+            "Cut over Web & Android BetaApkUpdater primary endpoints to Fly.io edge with GitHub Pages fallback"
           ]
         },
         {
@@ -1009,7 +1013,7 @@
           "sizeMb": "11.04",
           "updatedAt": "2026-12-07T12:31:22Z",
           "notes": [
-            "Stability & maintenance update"
+            "Audio I/O fix: shared WASAPI default output, Strum Check mic stream release & 1-click Live Guitar + SoloCaster input boost"
           ]
         },
         {
@@ -1020,7 +1024,7 @@
           "sizeMb": "11.18",
           "updatedAt": "2026-12-07T13:54:36Z",
           "notes": [
-            "Stability & maintenance update"
+            "Bundled 18 owned SPICE-distilled .NAMB WaveNet amp models & 2x/4x polyphase oversampling (100% offline from first boot)"
           ]
         },
         {
@@ -1031,7 +1035,7 @@
           "sizeMb": "11.21",
           "updatedAt": "2026-12-07T14:37:44Z",
           "notes": [
-            "Stability & maintenance update"
+            "Added Multi-Track Interactive Spotlight Tours & 60-Feature Critical Feature Academy (/tour, /academy, /features)"
           ]
         },
         {
@@ -1042,7 +1046,7 @@
           "sizeMb": "11.21",
           "updatedAt": "2026-12-07T15:22:13Z",
           "notes": [
-            "Stability & maintenance update"
+            "Added first-visit multi-color focusing Tour beacon & Start Here callout on the unified top bezel"
           ]
         },
         {
@@ -1053,7 +1057,7 @@
           "sizeMb": "11.23",
           "updatedAt": "2026-12-07T16:00:16Z",
           "notes": [
-            "Stability & maintenance update"
+            "Added 18-step screen-synced ToneForge walkthrough & sub-screen tours with modal occlusion guard"
           ]
         },
         {
@@ -1064,7 +1068,7 @@
           "sizeMb": "11.23",
           "updatedAt": "2026-12-07T16:51:29Z",
           "notes": [
-            "Stability & maintenance update"
+            "Fixed Split-Studio audio contention with single-engine mutex, Auto-Gain input staging & zero-stutter DSP"
           ]
         },
         {
@@ -1075,7 +1079,7 @@
           "sizeMb": "11.23",
           "updatedAt": "2026-12-07T18:17:59Z",
           "notes": [
-            "Stability & maintenance update"
+            "Eliminated top-bar layout shaking during live .NAM monitoring & DAW playback; locked top-bezel pill geometry"
           ]
         },
         {
@@ -1086,7 +1090,7 @@
           "sizeMb": "11.31",
           "updatedAt": "2026-12-07T18:52:11Z",
           "notes": [
-            "Stability & maintenance update"
+            "Upgraded SPICE-distilled NAM-A2 pack with 6,347-sample RF calibration & clean amp/cab rig pairing"
           ]
         },
         {
@@ -1097,7 +1101,7 @@
           "sizeMb": "11.32",
           "updatedAt": "2026-12-07T19:41:37Z",
           "notes": [
-            "Stability & maintenance update"
+            "Click-anywhere signal chain blocks, Dual Bi-Amp A+B live routing cards & active circuit pulsing animations"
           ]
         },
         {
@@ -1108,7 +1112,7 @@
           "sizeMb": "11.33",
           "updatedAt": "2026-12-07T20:13:58Z",
           "notes": [
-            "Stability & maintenance update"
+            "DrumForge overhaul: 6 distinct physical/circuit/EPROM kits, per-kit room IRs, Beat styleIdx/WASAPI playback fix & EZ Producer/DAW/Sketcher drum upgrades"
           ]
         },
         {
@@ -1119,7 +1123,7 @@
           "sizeMb": "11.38",
           "updatedAt": "2026-12-07T23:22:56Z",
           "notes": [
-            "Stability & maintenance update"
+            "Beat & Synth Studio: TR-808/909 analog circuit composer (LL_AnalogDrumEngine), Poly/FM synth AudioWorklet + live recording & DAW Arrange timeline"
           ]
         },
         {
@@ -1130,7 +1134,7 @@
           "sizeMb": "11.40",
           "updatedAt": "2026-12-08T01:00:45Z",
           "notes": [
-            "Stability & maintenance update"
+            "DAW Real-Time Engine v1 (TF_RtEngine AudioWorklet), Neon Signal theme, 48px tablet touch targets & SW v543 cache sync"
           ]
         },
         {
@@ -1141,7 +1145,7 @@
           "sizeMb": "11.41",
           "updatedAt": "2026-12-08T13:39:55Z",
           "notes": [
-            "Stability & maintenance update"
+            "DAW automation lanes, inertia/pinch-zoom timeline, BUFFER fallback playhead follower & real-time AudioWorklet parity (SW v544)"
           ]
         }
       ],
@@ -1150,7 +1154,7 @@
       "swBuild": 544,
       "updatedAt": "2026-12-08T13:39:55Z",
       "whatsNew": [
-        "Stability & maintenance update"
+        "DAW automation lanes, inertia/pinch-zoom timeline, BUFFER fallback playhead follower & real-time AudioWorklet parity (SW v544)"
       ]
     },
     "FRETFORGE": {
@@ -1545,7 +1549,9 @@
           "sizeMb": "10.78",
           "updatedAt": "2026-12-07T10:54:52Z",
           "notes": [
-            "Stability & maintenance update"
+            "Upgraded to Official TONE3000 API v1 with OAuth 2.0 PKCE, Device Auth, 7 Design Requirements & calibrated dBu gain staging",
+            "Fixed LL_RIG_BANK_SYNC broadcast echo freeze & added live Upgrade Bank progress bar",
+            "Cut over Web & Android BetaApkUpdater primary endpoints to Fly.io edge with GitHub Pages fallback"
           ]
         },
         {
@@ -1556,7 +1562,7 @@
           "sizeMb": "10.78",
           "updatedAt": "2026-12-07T12:31:22Z",
           "notes": [
-            "Stability & maintenance update"
+            "Audio I/O fix: shared WASAPI default output, Strum Check mic stream release & 1-click Live Guitar + SoloCaster input boost"
           ]
         },
         {
@@ -1567,7 +1573,7 @@
           "sizeMb": "10.92",
           "updatedAt": "2026-12-07T13:54:36Z",
           "notes": [
-            "Stability & maintenance update"
+            "Bundled 18 owned SPICE-distilled .NAMB WaveNet amp models for zero-download offline Amp Studio playback"
           ]
         },
         {
@@ -1578,7 +1584,7 @@
           "sizeMb": "10.95",
           "updatedAt": "2026-12-07T14:37:44Z",
           "notes": [
-            "Stability & maintenance update"
+            "Added Multi-Track Interactive Spotlight Tours & 60-Feature Critical Feature Academy (/tour, /academy, /features)"
           ]
         },
         {
@@ -1589,7 +1595,7 @@
           "sizeMb": "10.95",
           "updatedAt": "2026-12-07T15:22:13Z",
           "notes": [
-            "Stability & maintenance update"
+            "Added first-visit multi-color focusing Tour beacon & Start Here callout on the unified top bezel"
           ]
         },
         {
@@ -1600,7 +1606,7 @@
           "sizeMb": "10.97",
           "updatedAt": "2026-12-07T16:00:16Z",
           "notes": [
-            "Stability & maintenance update"
+            "Added 18-step screen-synced FretForge walkthrough & sub-screen tours with modal occlusion guard"
           ]
         },
         {
@@ -1611,7 +1617,7 @@
           "sizeMb": "10.97",
           "updatedAt": "2026-12-07T16:51:29Z",
           "notes": [
-            "Stability & maintenance update"
+            "Fixed Split-Studio audio contention with single-engine mutex, Auto-Gain input staging & zero-stutter DSP"
           ]
         },
         {
@@ -1622,7 +1628,7 @@
           "sizeMb": "10.97",
           "updatedAt": "2026-12-07T18:17:59Z",
           "notes": [
-            "Stability & maintenance update"
+            "Locked top-bezel trim & pitch jewel box-sizing to eliminate horizontal bar jitter during live coaching"
           ]
         },
         {
@@ -1633,7 +1639,7 @@
           "sizeMb": "11.05",
           "updatedAt": "2026-12-07T18:52:11Z",
           "notes": [
-            "Stability & maintenance update"
+            "Upgraded SPICE-distilled NAM-A2 pack with 6,347-sample RF calibration & clean amp/cab rig pairing"
           ]
         },
         {
@@ -1644,7 +1650,7 @@
           "sizeMb": "11.05",
           "updatedAt": "2026-12-07T19:41:37Z",
           "notes": [
-            "Stability & maintenance update"
+            "Synced click-anywhere signal chain blocks, Dual Bi-Amp A+B live routing cards & active circuit pulsing"
           ]
         },
         {
@@ -1655,7 +1661,7 @@
           "sizeMb": "11.05",
           "updatedAt": "2026-12-07T20:13:58Z",
           "notes": [
-            "Stability & maintenance update"
+            "DrumForge overhaul: 6 distinct physical/circuit/EPROM kits, per-kit room IRs & Song-Sketcher kit voicing"
           ]
         },
         {
@@ -1666,7 +1672,7 @@
           "sizeMb": "11.06",
           "updatedAt": "2026-12-07T23:22:56Z",
           "notes": [
-            "Stability & maintenance update"
+            "Added LL_AnalogDrumEngine TR-808/909 analog circuit drum core & DrumForge 808 kit delegation"
           ]
         },
         {
@@ -1677,7 +1683,7 @@
           "sizeMb": "11.06",
           "updatedAt": "2026-12-08T01:00:45Z",
           "notes": [
-            "Stability & maintenance update"
+            "Synced Suite wave (SW v153) for DAW RT Engine v1, Neon Signal theme & 48px tablet touch targets"
           ]
         },
         {
@@ -1688,7 +1694,7 @@
           "sizeMb": "11.06",
           "updatedAt": "2026-12-08T13:39:55Z",
           "notes": [
-            "Stability & maintenance update"
+            "Synced Suite Beta Hub & Desktop Shell Seq 33 for ToneForge DAW automation lanes, pinch-zoom timeline & RT parity"
           ]
         }
       ],
@@ -1697,7 +1703,7 @@
       "swBuild": 153,
       "updatedAt": "2026-12-08T13:39:55Z",
       "whatsNew": [
-        "Stability & maintenance update"
+        "Synced Suite Beta Hub & Desktop Shell Seq 33 for ToneForge DAW automation lanes, pinch-zoom timeline & RT parity"
       ]
     },
     "PRECISION_STROBE": {
@@ -2077,7 +2083,8 @@
           "sizeMb": "11.14",
           "updatedAt": "2026-12-07T12:31:22Z",
           "notes": [
-            "Stability & maintenance update"
+            "Audio I/O fix: shared WASAPI default output, Strum Check mic stream release & 1-click Live Guitar + SoloCaster input boost",
+            "Cut over Web & Android BetaApkUpdater primary endpoints to Fly.io edge with GitHub Pages fallback"
           ]
         },
         {
@@ -2088,7 +2095,7 @@
           "sizeMb": "11.17",
           "updatedAt": "2026-12-07T14:37:44Z",
           "notes": [
-            "Stability & maintenance update"
+            "Added Multi-Track Interactive Spotlight Tours & 60-Feature Critical Feature Academy (/tour, /academy, /features)"
           ]
         },
         {
@@ -2099,7 +2106,7 @@
           "sizeMb": "11.17",
           "updatedAt": "2026-12-07T15:22:13Z",
           "notes": [
-            "Stability & maintenance update"
+            "Added first-visit multi-color focusing Tour beacon & Start Here callout on the unified top bezel"
           ]
         },
         {
@@ -2110,7 +2117,7 @@
           "sizeMb": "11.18",
           "updatedAt": "2026-12-07T16:00:16Z",
           "notes": [
-            "Stability & maintenance update"
+            "Added 16-step screen-synced Precision Strobe walkthrough & sub-screen tours"
           ]
         },
         {
@@ -2121,7 +2128,7 @@
           "sizeMb": "11.18",
           "updatedAt": "2026-12-07T16:51:29Z",
           "notes": [
-            "Stability & maintenance update"
+            "Fixed Split-Studio audio contention with single-engine mutex, Auto-Gain input staging & zero-stutter DSP"
           ]
         },
         {
@@ -2132,7 +2139,7 @@
           "sizeMb": "11.18",
           "updatedAt": "2026-12-07T18:17:59Z",
           "notes": [
-            "Stability & maintenance update"
+            "Locked top-bezel trim & pitch jewel box-sizing to eliminate horizontal bar jitter during strobe tuning"
           ]
         },
         {
@@ -2143,7 +2150,7 @@
           "sizeMb": "11.18",
           "updatedAt": "2026-12-07T18:52:11Z",
           "notes": [
-            "Stability & maintenance update"
+            "Synced Suite wave (Desktop Seq 28) with SPICE-distilled NAM-A2 pack, 6,347-sample RF calibration & clean rig pairing"
           ]
         },
         {
@@ -2154,7 +2161,7 @@
           "sizeMb": "11.18",
           "updatedAt": "2026-12-07T19:41:37Z",
           "notes": [
-            "Stability & maintenance update"
+            "Synced Suite wave (Desktop Seq 29) with click-anywhere signal chain blocks & Dual Bi-Amp A+B routing cards"
           ]
         },
         {
@@ -2165,7 +2172,7 @@
           "sizeMb": "11.18",
           "updatedAt": "2026-12-07T20:13:58Z",
           "notes": [
-            "Stability & maintenance update"
+            "Synced Suite wave (Desktop Seq 30) with DrumForge 6-kit physical/circuit/EPROM drum engine overhaul"
           ]
         },
         {
@@ -2176,7 +2183,7 @@
           "sizeMb": "11.18",
           "updatedAt": "2026-12-07T23:22:56Z",
           "notes": [
-            "Stability & maintenance update"
+            "Synced Suite wave (Desktop Seq 31) for Beat & Synth Studio (TR-808/909 circuit drums + Poly/FM synth)"
           ]
         },
         {
@@ -2187,7 +2194,7 @@
           "sizeMb": "11.18",
           "updatedAt": "2026-12-08T01:00:45Z",
           "notes": [
-            "Stability & maintenance update"
+            "Synced Suite wave (SW v115) for DAW RT Engine v1, Neon Signal theme & 48px tablet touch targets"
           ]
         },
         {
@@ -2198,7 +2205,7 @@
           "sizeMb": "11.18",
           "updatedAt": "2026-12-08T13:39:55Z",
           "notes": [
-            "Stability & maintenance update"
+            "Synced Suite Beta Hub & Desktop Shell Seq 33 for ToneForge DAW automation lanes, pinch-zoom timeline & RT parity"
           ]
         }
       ],
@@ -2207,7 +2214,7 @@
       "swBuild": 115,
       "updatedAt": "2026-12-08T13:39:55Z",
       "whatsNew": [
-        "Stability & maintenance update"
+        "Synced Suite Beta Hub & Desktop Shell Seq 33 for ToneForge DAW automation lanes, pinch-zoom timeline & RT parity"
       ]
     },
     "EARFORGE": {
@@ -2550,7 +2557,8 @@
           "sizeMb": "10.25",
           "updatedAt": "2026-12-07T12:31:22Z",
           "notes": [
-            "Stability & maintenance update"
+            "Audio I/O fix: shared WASAPI default output, Strum Check mic stream release & 1-click Live Guitar + SoloCaster input boost",
+            "Cut over Web & Android BetaApkUpdater primary endpoints to Fly.io edge with GitHub Pages fallback"
           ]
         },
         {
@@ -2561,7 +2569,7 @@
           "sizeMb": "10.28",
           "updatedAt": "2026-12-07T14:37:44Z",
           "notes": [
-            "Stability & maintenance update"
+            "Added Multi-Track Interactive Spotlight Tours & 60-Feature Critical Feature Academy (/tour, /academy, /features)"
           ]
         },
         {
@@ -2572,7 +2580,7 @@
           "sizeMb": "10.28",
           "updatedAt": "2026-12-07T15:22:13Z",
           "notes": [
-            "Stability & maintenance update"
+            "Added first-visit multi-color focusing Tour beacon & Start Here callout on the unified top bezel"
           ]
         },
         {
@@ -2583,7 +2591,7 @@
           "sizeMb": "10.30",
           "updatedAt": "2026-12-07T16:00:16Z",
           "notes": [
-            "Stability & maintenance update"
+            "Added 16-step screen-synced EarForge walkthrough & sub-screen tours"
           ]
         },
         {
@@ -2594,7 +2602,7 @@
           "sizeMb": "10.30",
           "updatedAt": "2026-12-07T16:51:29Z",
           "notes": [
-            "Stability & maintenance update"
+            "Fixed Split-Studio audio contention with single-engine mutex, Auto-Gain input staging & zero-stutter DSP"
           ]
         },
         {
@@ -2605,7 +2613,7 @@
           "sizeMb": "10.30",
           "updatedAt": "2026-12-07T18:17:59Z",
           "notes": [
-            "Stability & maintenance update"
+            "Locked top-bezel trim & pitch jewel box-sizing to eliminate horizontal bar jitter during ear training"
           ]
         },
         {
@@ -2616,7 +2624,7 @@
           "sizeMb": "10.30",
           "updatedAt": "2026-12-07T18:52:11Z",
           "notes": [
-            "Stability & maintenance update"
+            "Synced Suite wave (Desktop Seq 28) with SPICE-distilled NAM-A2 pack, 6,347-sample RF calibration & clean rig pairing"
           ]
         },
         {
@@ -2627,7 +2635,7 @@
           "sizeMb": "10.30",
           "updatedAt": "2026-12-07T19:41:37Z",
           "notes": [
-            "Stability & maintenance update"
+            "Synced Suite wave (Desktop Seq 29) with click-anywhere signal chain blocks & Dual Bi-Amp A+B routing cards"
           ]
         },
         {
@@ -2638,7 +2646,7 @@
           "sizeMb": "10.30",
           "updatedAt": "2026-12-07T20:13:58Z",
           "notes": [
-            "Stability & maintenance update"
+            "Synced Suite wave (Desktop Seq 30) with DrumForge 6-kit physical/circuit/EPROM drum engine overhaul"
           ]
         },
         {
@@ -2649,7 +2657,7 @@
           "sizeMb": "10.30",
           "updatedAt": "2026-12-07T23:22:56Z",
           "notes": [
-            "Stability & maintenance update"
+            "Synced Suite wave (Desktop Seq 31) for Beat & Synth Studio (TR-808/909 circuit drums + Poly/FM synth)"
           ]
         },
         {
@@ -2660,7 +2668,7 @@
           "sizeMb": "10.30",
           "updatedAt": "2026-12-08T01:00:45Z",
           "notes": [
-            "Stability & maintenance update"
+            "Synced Suite wave (SW v259) for DAW RT Engine v1, Neon Signal theme & 48px tablet touch targets"
           ]
         },
         {
@@ -2671,7 +2679,7 @@
           "sizeMb": "10.30",
           "updatedAt": "2026-12-08T13:39:55Z",
           "notes": [
-            "Stability & maintenance update"
+            "Synced Suite Beta Hub & Desktop Shell Seq 33 for ToneForge DAW automation lanes, pinch-zoom timeline & RT parity"
           ]
         }
       ],
@@ -2680,7 +2688,7 @@
       "swBuild": 259,
       "updatedAt": "2026-12-08T13:39:55Z",
       "whatsNew": [
-        "Stability & maintenance update"
+        "Synced Suite Beta Hub & Desktop Shell Seq 33 for ToneForge DAW automation lanes, pinch-zoom timeline & RT parity"
       ]
     }
   },
@@ -2694,7 +2702,7 @@
       "sizeMb": "90.46",
       "updatedAt": "2026-12-08T13:39:55Z",
       "notes": [
-        "Stability & maintenance update"
+        "Desktop Shell Seq 33: ToneForge DAW automation lanes, inertia/pinch-zoom timeline, BUFFER fallback follower & RT AudioWorklet parity"
       ],
       "releaseHistory": [
         {
@@ -2915,7 +2923,7 @@
           "sizeMb": "89.74",
           "updatedAt": "2026-12-07T10:54:52Z",
           "notes": [
-            "Stability & maintenance update"
+            "Cut over Desktop OTA updater & Quartet Hub to Fly.io edge with persistent TONE3000 OAuth PKCE popup & Upgrade Bank progress bar"
           ]
         },
         {
@@ -2925,7 +2933,7 @@
           "sizeMb": "89.75",
           "updatedAt": "2026-12-07T12:31:22Z",
           "notes": [
-            "Stability & maintenance update"
+            "Desktop Audio I/O fix: shared WASAPI default output, Strum Check stream release & 1-click Live Guitar + SoloCaster input boost"
           ]
         },
         {
@@ -2935,7 +2943,7 @@
           "sizeMb": "90.04",
           "updatedAt": "2026-12-07T13:54:36Z",
           "notes": [
-            "Stability & maintenance update"
+            "Desktop Shell Seq 22: bundled 18 owned SPICE-distilled .NAMB WaveNet models & 2x/4x oversampling across ToneForge & FretForge"
           ]
         },
         {
@@ -2945,7 +2953,7 @@
           "sizeMb": "90.15",
           "updatedAt": "2026-12-07T14:37:44Z",
           "notes": [
-            "Stability & maintenance update"
+            "Desktop Shell Seq 23: Multi-Track Interactive Spotlight Tours & 60-Feature Critical Feature Academy across all 5 apps"
           ]
         },
         {
@@ -2955,7 +2963,7 @@
           "sizeMb": "90.16",
           "updatedAt": "2026-12-07T15:22:13Z",
           "notes": [
-            "Stability & maintenance update"
+            "Desktop Shell Seq 24: first-visit multi-color focusing Tour beacon & Start Here callout on top bezel"
           ]
         },
         {
@@ -2965,7 +2973,7 @@
           "sizeMb": "90.28",
           "updatedAt": "2026-12-07T16:00:16Z",
           "notes": [
-            "Stability & maintenance update"
+            "Desktop Shell Seq 25: exhaustive screen-synced walkthrough tours & occlusion guards across all 5 Suite apps"
           ]
         },
         {
@@ -2975,7 +2983,7 @@
           "sizeMb": "90.28",
           "updatedAt": "2026-12-07T16:51:29Z",
           "notes": [
-            "Stability & maintenance update"
+            "Desktop Shell Seq 26: single-engine Split-Studio audio mutex, Auto-Gain staging & zero-stutter DSP"
           ]
         },
         {
@@ -2985,7 +2993,7 @@
           "sizeMb": "90.28",
           "updatedAt": "2026-12-07T18:17:59Z",
           "notes": [
-            "Stability & maintenance update"
+            "Desktop Shell Seq 27: locked top-bezel pill & trim geometry to eliminate bar shaking during live monitoring & DAW playback"
           ]
         },
         {
@@ -2995,7 +3003,7 @@
           "sizeMb": "90.44",
           "updatedAt": "2026-12-07T18:52:11Z",
           "notes": [
-            "Stability & maintenance update"
+            "Desktop Shell Seq 28: SPICE-distilled NAM-A2 pack, 6,347-sample RF calibration & clean amp/cab rig pairing"
           ]
         },
         {
@@ -3005,7 +3013,7 @@
           "sizeMb": "90.45",
           "updatedAt": "2026-12-07T19:41:37Z",
           "notes": [
-            "Stability & maintenance update"
+            "Desktop Shell Seq 29: click-anywhere signal chain blocks, Dual Bi-Amp A+B live routing cards & active circuit pulsing"
           ]
         },
         {
@@ -3015,7 +3023,7 @@
           "sizeMb": "90.46",
           "updatedAt": "2026-12-07T20:13:58Z",
           "notes": [
-            "Stability & maintenance update"
+            "Desktop Shell Seq 30: DrumForge 6-kit physical/circuit/EPROM overhaul, per-kit room IRs & Beat WASAPI playback fix"
           ]
         },
         {
@@ -3025,7 +3033,7 @@
           "sizeMb": "90.43",
           "updatedAt": "2026-12-07T23:22:56Z",
           "notes": [
-            "Stability & maintenance update"
+            "Desktop Shell Seq 31: Beat & Synth Studio — TR-808/909 analog circuit composer, Poly/FM synth AudioWorklet + recording & DAW Arrange timeline"
           ]
         },
         {
@@ -3035,7 +3043,7 @@
           "sizeMb": "90.45",
           "updatedAt": "2026-12-08T01:00:45Z",
           "notes": [
-            "Stability & maintenance update"
+            "Desktop Shell Seq 32: ToneForge DAW Real-Time Engine v1 (AudioWorklet), Neon Signal theme & 48px tablet touch targets"
           ]
         },
         {
@@ -3045,20 +3053,207 @@
           "sizeMb": "90.46",
           "updatedAt": "2026-12-08T13:39:55Z",
           "notes": [
-            "Stability & maintenance update"
+            "Desktop Shell Seq 33: ToneForge DAW automation lanes, inertia/pinch-zoom timeline, BUFFER fallback follower & RT AudioWorklet parity"
           ]
         }
       ]
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-08T13:39:55Z",
-    "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "🆕 LATEST WAVE — OFFICIAL TONE3000 API v1 + OAUTH 2.0 PKCE (S256), RFC 8628 DEVICE AUTH, 7 DESIGN REQUIREMENTS, CALIBRATED dBu GAIN STAGING, ELECTRON PERSISTENT OAUTH & VST3/CLAP v3.8.0",
-    "summary": "Upgrades ToneForge Studio, FretForge Guitar Coach, LuthierLabs Desktop, and our Windows VST3/CLAP v3.8.0 plugins to full official TONE3000 API v1 & Independent-Developer compliance: 1-click OAuth 2.0 + PKCE (S256) with proactive refresh, RFC 8628 Device Authorization (tone3000.com/activate) for plugin/headless hosts, architecture=2 Select & Load Tone flows, bounded Favorites/Created/Downloaded/Trending/Latest library views, signal-block T3K origin badges & in-pack variant switchers, LLCAL1 calibrated dBu input gain matching, and official TONE3000 cross-promotion.",
-    "latestHighlights": [],
-    "totalItems": 0,
-    "apps": {}
+    "updatedAt": "2026-12-10T22:41:08Z",
+    "releaseWindow": "Dec 10 Wave — Verified in Repo, Queued for Next Suite Build",
+    "highlightsTitle": "🆕 DEC 10 SUITE WAVE — MY GUITAR GARAGE CRUD, TOUR ALIGNMENT, ALL 5 COLOR SCHEMES & FRETBOARD DOT THEMES",
+    "summary": "Delivers full My Guitar Garage CRUD (clean empty start with zero factory defaults), precision-centered Tour spotlight beacon rings, all 5 Studio color schemes (Vellum, OLED, Studio Brass, Obsidian, Neon) with unaffiliated brand cleanup, FretForge standard dot markers across all 7 fretboard color themes, and detailed per-build release notes.",
+    "latestHighlights": [
+      {
+        "appId": "GUITARFORGE",
+        "badge": "🎸 Garage CRUD",
+        "text": "My Guitar Garage now supports full create, edit, duplicate, delete & undo across all 5 apps — removed factory default guitars so your garage starts clean."
+      },
+      {
+        "appId": "GUITARFORGE",
+        "badge": "🎯 Tour Beacon",
+        "text": "Fixed Tour button spotlight ring misalignment using centered CSS transform, zoom-scale normalization & ResizeObserver tracking."
+      },
+      {
+        "appId": "TONEFORGE",
+        "badge": "🎨 5 Color Schemes",
+        "text": "Restored all 5 Studio color schemes (Obsidian, Studio Brass, Vellum, OLED, Neon) across the Studio Menu & ToneForge DAW and removed unaffiliated brand mentions."
+      },
+      {
+        "appId": "FRETFORGE",
+        "badge": "🪵 Fretboard Dots",
+        "text": "Kept all 7 Fretboard wood/color palettes & layout sync in FretForge while replacing custom inlays (blocks, sharktooth, trapezoids, birds) with standard centered dot markers."
+      }
+    ],
+    "totalItems": 13,
+    "apps": {
+      "TONEFORGE": {
+        "commitsAhead": 2,
+        "commits": [
+          {
+            "hash": "d215761",
+            "dateIso": "2026-12-10T15:40:54-07:00",
+            "subject": "feat(updates): display SW build badge and freshest Beta Hub timestamp in companion suite"
+          },
+          {
+            "hash": "9055881",
+            "dateIso": "2026-12-10T15:09:15-07:00",
+            "subject": "feat: Garage CRUD, Tour beacon fix, 5 color schemes & remove third-party brand mentions"
+          }
+        ],
+        "publishedSwBuild": 544,
+        "targetSwBuild": 545,
+        "updatedAt": "2026-12-10T15:40:54-07:00",
+        "items": [
+          {
+            "tag": "5 THEMES",
+            "title": "Restored All 5 Studio & DAW Color Schemes + Brand Cleanup",
+            "detail": "Restored Obsidian, Studio Brass, Daylight Vellum, OLED Black, and Neon/Neon Signal across both the Studio Menu and DAW theme switcher; removed all unaffiliated third-party brand mentions."
+          },
+          {
+            "tag": "GARAGE CRUD",
+            "title": "My Guitar Garage — Full CRUD & Clean Empty Start",
+            "detail": "Create, edit, duplicate, and remove your own Guitar Digital Twins with undo support and zero pre-populated factory defaults."
+          },
+          {
+            "tag": "TOUR FIX",
+            "title": "Tour Button Highlight Alignment Fix",
+            "detail": "Centered the Tour button spotlight beacon rings accurately across all viewport zoom levels and layouts."
+          }
+        ]
+      },
+      "FRETFORGE": {
+        "commitsAhead": 2,
+        "commits": [
+          {
+            "hash": "fe47c28",
+            "dateIso": "2026-12-10T15:40:51-07:00",
+            "subject": "feat(fretboard): replace custom inlays with standard centered dot markers across all 7 themes & sync updates hub"
+          },
+          {
+            "hash": "b07db0d",
+            "dateIso": "2026-12-10T15:09:12-07:00",
+            "subject": "feat: Garage CRUD, Tour beacon fix, 5 color schemes & remove third-party brand mentions"
+          }
+        ],
+        "publishedSwBuild": 153,
+        "targetSwBuild": 154,
+        "updatedAt": "2026-12-10T15:40:51-07:00",
+        "items": [
+          {
+            "tag": "FRETBOARD",
+            "title": "7 Fretboard Color Themes with Standard Centered Dot Markers",
+            "detail": "Preserved all 7 wood/color palettes (East Indian Rosewood, Macassar Ebony, Amber Maple, Roasted Flame Maple, Heritage Rosewood, Midnight Violet Ebony, Studio Brass Obsidian) and layout sync while replacing custom inlays with standard single/double dot markers across 3D/2D highways, swatches, and fingerboard guides."
+          },
+          {
+            "tag": "GARAGE CRUD",
+            "title": "My Guitar Garage — Full CRUD & Clean Empty Start",
+            "detail": "Create, edit, duplicate, and delete your guitars with zero factory defaults and cross-app Digital Twin sync."
+          },
+          {
+            "tag": "5 THEMES + TOUR",
+            "title": "All 5 Color Schemes, Brand Cleanup & Centered Tour Beacon",
+            "detail": "Restored all 5 Studio color schemes, removed unaffiliated brand mentions, and centered the Tour spotlight beacon rings."
+          }
+        ]
+      },
+      "GUITARFORGE": {
+        "commitsAhead": 2,
+        "commits": [
+          {
+            "hash": "ebab4a8",
+            "dateIso": "2026-12-10T15:40:56-07:00",
+            "subject": "feat(quartet-hub): multi-line specific release notes, staged Next preview, SW build badge & TODO update"
+          },
+          {
+            "hash": "56c1931",
+            "dateIso": "2026-12-10T15:09:17-07:00",
+            "subject": "feat: Garage CRUD (no defaults), Tour beacon fix, 5 color schemes & TODO/GEMINI sync"
+          }
+        ],
+        "publishedSwBuild": 848,
+        "targetSwBuild": 849,
+        "updatedAt": "2026-12-10T15:40:56-07:00",
+        "items": [
+          {
+            "tag": "GARAGE CRUD",
+            "title": "My Guitar Garage — Full Create, Edit, Duplicate & Delete (No Factory Defaults)",
+            "detail": "Removed pre-populated factory default guitars so My Guitar Garage starts clean; added inline create/edit form, duplicate, delete, clear, and undo banner synced across all 5 apps."
+          },
+          {
+            "tag": "TOUR FIX",
+            "title": "Tour Button Highlight Ring Alignment Fix",
+            "detail": "Centered the pulsing Tour spotlight beacon rings directly over #ll-bezel-tour-open-btn with CSS zoom normalization and ResizeObserver tracking."
+          },
+          {
+            "tag": "5 THEMES",
+            "title": "Restored All 5 Color Schemes & Quartet Hub Specific Release Notes",
+            "detail": "Restored Obsidian, Studio Brass, Daylight Vellum, OLED Black, and Neon themes in the Studio Menu; upgraded Quartet Hub update cards and release scripts to display detailed per-build changelogs."
+          }
+        ]
+      },
+      "PRECISION_STROBE": {
+        "commitsAhead": 2,
+        "commits": [
+          {
+            "hash": "4a179c1",
+            "dateIso": "2026-12-10T15:40:49-07:00",
+            "subject": "feat(updates): display SW build badge and freshest Beta Hub timestamp in companion suite"
+          },
+          {
+            "hash": "50ee855",
+            "dateIso": "2026-12-10T15:09:10-07:00",
+            "subject": "feat: sync Garage CRUD (no factory defaults), Tour beacon fix & all 5 color schemes"
+          }
+        ],
+        "publishedSwBuild": 115,
+        "targetSwBuild": 116,
+        "updatedAt": "2026-12-10T15:40:49-07:00",
+        "items": [
+          {
+            "tag": "GARAGE CRUD",
+            "title": "My Guitar Garage — Full CRUD & Clean Empty Start",
+            "detail": "Create, edit, duplicate, and delete Guitar Digital Twins cleanly with undo support and zero factory defaults."
+          },
+          {
+            "tag": "5 THEMES + TOUR",
+            "title": "All 5 Color Schemes & Tour Button Highlight Fix",
+            "detail": "Restored Obsidian, Studio Brass, Daylight Vellum, OLED Black, and Neon in the Studio Menu and fixed Tour button spotlight ring alignment."
+          }
+        ]
+      },
+      "EARFORGE": {
+        "commitsAhead": 2,
+        "commits": [
+          {
+            "hash": "83c9a6e",
+            "dateIso": "2026-12-10T15:40:46-07:00",
+            "subject": "feat(updates): display SW build badge and freshest Beta Hub timestamp in companion suite"
+          },
+          {
+            "hash": "0f5a614",
+            "dateIso": "2026-12-10T15:09:07-07:00",
+            "subject": "feat: sync Garage CRUD (no factory defaults), Tour beacon fix & all 5 color schemes"
+          }
+        ],
+        "publishedSwBuild": 259,
+        "targetSwBuild": 260,
+        "updatedAt": "2026-12-10T15:40:46-07:00",
+        "items": [
+          {
+            "tag": "GARAGE CRUD",
+            "title": "My Guitar Garage — Full CRUD & Clean Empty Start",
+            "detail": "Synced full create/edit/duplicate/delete Guitar Garage support with zero pre-populated factory default instruments."
+          },
+          {
+            "tag": "5 THEMES + TOUR",
+            "title": "All 5 Color Schemes & Tour Button Highlight Fix",
+            "detail": "Restored all 5 Studio color schemes in the Studio Menu and centered the pulsing Tour spotlight beacon rings."
+          }
+        ]
+      }
+    }
   },
   "plugins": {
     "win": {

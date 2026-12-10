@@ -674,6 +674,7 @@ async function runTests() {
     fs.rmSync(waveTmp, { recursive: true, force: true });
     ok('publish-fly-wave.js: streaming upload, --backfill-from-current SHA-256 verification, Fly manifest rewrite & AWS SigV4');
   } finally {
+    if (typeof server.closeAllConnections === 'function') server.closeAllConnections();
     await new Promise((resolve) => server.close(resolve));
     fs.rmSync(tmpRoot, { recursive: true, force: true });
   }
@@ -785,6 +786,43 @@ async function runTests() {
   assert(fs.existsSync(path.join(staged.outDir, 'guitarforge', 'quartet-hub.html')));
   assert(!fs.existsSync(path.join(staged.outDir, '.tigris-local')));
   ok(`stage-fly-bundle.js: staged all 5 Suite PWAs (${staged.totalFiles} files, ${staged.totalMb} MB)`);
+
+  // -------------------------------------------------------------------------
+  // 6. Specific release notes guard & --manifest-only CLI flag
+  // -------------------------------------------------------------------------
+  {
+    const { notesForApp } = require('../scripts/sync-manifest');
+    const { parseArgs } = require('../scripts/publish-fly-wave');
+    assert.strictEqual(parseArgs(['--manifest-only']).manifestOnly, true);
+    const autoCurated = notesForApp({}, 'FRETFORGE', {
+      autoResolve: true,
+      upcomingDetails: {
+        apps: {
+          FRETFORGE: [
+            { title: 'Standard Dot Markers', detail: 'Replaced custom inlays with centered dots while keeping theme colors.' }
+          ]
+        }
+      }
+    });
+    assert(autoCurated.length === 1 && autoCurated[0].includes('Standard Dot Markers') && !/Stability & maintenance/i.test(autoCurated[0]));
+
+    const liveMan = JSON.parse(fs.readFileSync(path.join(BETA_ROOT, 'manifest.json'), 'utf8'));
+    for (const [id, app] of Object.entries(liveMan.apps || {})) {
+      for (const h of (app.releaseHistory || [])) {
+        assert(
+          !(Array.isArray(h.notes) && h.notes.length === 1 && /Stability & maintenance update/i.test(h.notes[0])),
+          `Generic "Stability & maintenance update" note found in ${id} seq=${h.seq}`
+        );
+      }
+    }
+    for (const h of ((liveMan.desktop && liveMan.desktop.win && liveMan.desktop.win.releaseHistory) || [])) {
+      assert(
+        !(Array.isArray(h.notes) && h.notes.length === 1 && /Stability & maintenance update/i.test(h.notes[0])),
+        `Generic "Stability & maintenance update" note found in DESKTOP_WIN seq=${h.seq}`
+      );
+    }
+    ok('Specific release notes auto-resolver & zero-generic-notes manifest guard');
+  }
 
   console.log(`\n[fly-edge-server.test] ALL ${passed} TEST GROUPS PASSED!`);
 }

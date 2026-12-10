@@ -14,6 +14,7 @@
  * CLI flags:
  *   --skip-deploy            Upload binaries & manifest only (skip flyctl deploy)
  *   --skip-binaries          Stage & deploy static web apps only
+ *   --manifest-only          Publish the refreshed Fly-native manifest.json only (skip deploy & binary uploads)
  *   --dry-run                Validate inputs & print planned actions with zero network mutations
  *   --apk-dir <dir>          Local release binaries directory (default ../LuthierLab-Architect/dist-local-release)
  *   --backfill-from-current  Download any missing APK/ZIP/EXE from existing manifest.json URLs, verify SHA-256 prefix, and upload to Fly
@@ -31,6 +32,7 @@ const { spawnSync } = require('child_process');
 
 const { stageFlyBundle } = require('./stage-fly-bundle');
 const {
+  HISTORY_CAP,
   inspectApk,
   inspectDesktopExe,
   inspectPluginZip,
@@ -62,6 +64,7 @@ function parseArgs(argv) {
   const args = {
     skipDeploy: false,
     skipBinaries: false,
+    manifestOnly: false,
     dryRun: false,
     backfillFromCurrent: false,
     tigrisS3: false,
@@ -74,6 +77,7 @@ function parseArgs(argv) {
     const a = argv[i];
     if (a === '--skip-deploy') args.skipDeploy = true;
     else if (a === '--skip-binaries') args.skipBinaries = true;
+    else if (a === '--manifest-only') args.manifestOnly = true;
     else if (a === '--dry-run') args.dryRun = true;
     else if (a === '--backfill-from-current') args.backfillFromCurrent = true;
     else if (a === '--tigris-s3') args.tigrisS3 = true;
@@ -512,7 +516,10 @@ async function collectReleaseTargets(manifest, opts) {
       expectedSha: app.sha256,
       onLocalInspect(localPath) {
         const info = inspectApk(localPath);
-        applyApkInfoToApp(app, info, notesForApp(notesMap, appId), stampIso);
+        if (applyApkInfoToApp(app, info, notesForApp(notesMap, appId, { autoResolve: true, manifest }), stampIso)) {
+          manifest.updatedAt = stampIso;
+          manifest.historyCap = HISTORY_CAP;
+        }
       }
     });
   }
@@ -529,7 +536,10 @@ async function collectReleaseTargets(manifest, opts) {
       expectedSha: winObj.sha256,
       onLocalInspect(localPath) {
         const info = inspectDesktopExe(localPath);
-        applyDesktopExeInfo(manifest, info, notesForApp(notesMap, 'DESKTOP_WIN'), stampIso, winObj.exeUrl);
+        if (applyDesktopExeInfo(manifest, info, notesForApp(notesMap, 'DESKTOP_WIN', { autoResolve: true, manifest }), stampIso, winObj.exeUrl)) {
+          manifest.updatedAt = stampIso;
+          manifest.historyCap = HISTORY_CAP;
+        }
       }
     });
   }
@@ -546,7 +556,9 @@ async function collectReleaseTargets(manifest, opts) {
       expectedSha: existing && existing.sha256,
       onLocalInspect(localPath) {
         const info = inspectPluginZip(localPath);
-        applyPluginZipInfo(manifest, osKey, meta, info, stampIso);
+        if (applyPluginZipInfo(manifest, osKey, meta, info, stampIso)) {
+          manifest.updatedAt = stampIso;
+        }
       }
     });
   }
@@ -608,10 +620,36 @@ async function collectReleaseTargets(manifest, opts) {
   return resolved;
 }
 
+function syncManifestUpdatedAt(manifest) {
+  if (!manifest || typeof manifest !== 'object') return;
+  let maxTs = Date.parse(manifest.updatedAt || '') || 0;
+  const bumpTs = (iso) => {
+    const t = Date.parse(iso || '');
+    if (Number.isFinite(t) && t > maxTs) maxTs = t;
+  };
+  for (const app of Object.values(manifest.apps || {})) {
+    bumpTs(app && app.updatedAt);
+    const hist = app && Array.isArray(app.releaseHistory) ? app.releaseHistory : [];
+    if (hist.length) bumpTs(hist[hist.length - 1].updatedAt);
+  }
+  if (manifest.desktop && manifest.desktop.win) {
+    bumpTs(manifest.desktop.win.updatedAt);
+    const dHist = Array.isArray(manifest.desktop.win.releaseHistory) ? manifest.desktop.win.releaseHistory : [];
+    if (dHist.length) bumpTs(dHist[dHist.length - 1].updatedAt);
+  }
+  if (manifest.upcomingUpdates && manifest.upcomingUpdates.totalItems > 0) {
+    bumpTs(manifest.upcomingUpdates.updatedAt);
+  }
+  if (maxTs > 0) {
+    manifest.updatedAt = new Date(maxTs).toISOString().replace(/\.\d{3}Z$/, 'Z');
+  }
+}
+
 async function publishFlyWave(rawOpts) {
   const o = Object.assign({
     skipDeploy: false,
     skipBinaries: false,
+    manifestOnly: false,
     dryRun: false,
     backfillFromCurrent: false,
     tigrisS3: false,
@@ -628,7 +666,7 @@ async function publishFlyWave(rawOpts) {
   const baseUrl = String(o.baseUrl || flyCfg.baseUrl || DEFAULT_BASE_URL).replace(/\/+$/, '');
   const publishToken = String(o.publishToken !== undefined ? o.publishToken : flyCfg.publishToken);
 
-  if (!o.dryRun && !o.skipBinaries && !publishToken) {
+  if (!o.dryRun && (!o.skipBinaries || o.manifestOnly) && !publishToken) {
     throw new Error('Missing publishToken in .tigris-local/fly-publish.json (or LL_FLY_PUBLISH_TOKEN)');
   }
 
@@ -643,6 +681,25 @@ async function publishFlyWave(rawOpts) {
     manifestPublished: false,
     flyManifest: null
   };
+
+  if (o.manifestOnly) {
+    const workingManifest = JSON.parse(fs.readFileSync(o.manifestPath, 'utf8'));
+    syncManifestUpdatedAt(workingManifest);
+    const flyManifest = buildFlyNativeManifest(workingManifest, { baseUrl, tag: o.tag });
+    results.flyManifest = flyManifest;
+    if (o.dryRun) {
+      if (!o.quiet) {
+        console.log(`[publish-fly-wave] [DRY-RUN] Would PUT ${baseUrl}/api/admin/manifest (updatedAt=${flyManifest.updatedAt})`);
+      }
+    } else {
+      const manRes = await putFlyManifest({ baseUrl, manifest: flyManifest, publishToken });
+      results.manifestPublished = Boolean(manRes && manRes.ok);
+      if (!o.quiet) {
+        console.log(`[publish-fly-wave] Published Fly-native manifest.json (updatedAt=${manRes.updatedAt})`);
+      }
+    }
+    return results;
+  }
 
   // Step 1: Stage static 5-app bundle & deploy to Fly.io
   if (!o.skipDeploy) {
@@ -742,6 +799,7 @@ async function publishFlyWave(rawOpts) {
         }
       }
 
+      syncManifestUpdatedAt(workingManifest);
       const flyManifest = buildFlyNativeManifest(workingManifest, {
         baseUrl,
         tag: o.tag,

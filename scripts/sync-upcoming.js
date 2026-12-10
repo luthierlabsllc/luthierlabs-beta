@@ -36,6 +36,18 @@ function parseSwBuild(swPath) {
   return m ? parseInt(m[1], 10) : null;
 }
 
+function isMetaOnlyFilePath(filePath) {
+  const f = String(filePath || '').replace(/\\/g, '/').trim();
+  if (!f) return true;
+  return (
+    f === 'TODO.md' ||
+    f === 'GEMINI.md' ||
+    f === 'README.md' ||
+    f.startsWith('.github/') ||
+    f.startsWith('.agents/')
+  );
+}
+
 function readGitCommitsAhead(repoPath) {
   try {
     const out = execFileSync('git', ['-C', repoPath, 'log', 'origin/main..HEAD', '--pretty=format:%h|%cI|%s'], {
@@ -52,6 +64,63 @@ function readGitCommitsAhead(repoPath) {
   }
 }
 
+function readGitCommitsSincePublished(repoPath, pubUpdatedAtIso) {
+  const pubMs = pubUpdatedAtIso ? Date.parse(pubUpdatedAtIso) : NaN;
+  if (!Number.isFinite(pubMs)) return [];
+  const sinceIso = new Date(pubMs + 90 * 1000).toISOString();
+  try {
+    const out = execFileSync(
+      'git',
+      ['-C', repoPath, 'log', '--no-merges', `--since=${sinceIso}`, '--pretty=format:===COMMIT===%h|%cI|%s', '--name-only'],
+      { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }
+    ).trim();
+    if (!out) return [];
+    const blocks = out.split('===COMMIT===').map((b) => b.trim()).filter(Boolean);
+    const results = [];
+    for (const block of blocks) {
+      const lines = block.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      if (!lines.length) continue;
+      const [hash, dateIso, ...rest] = lines[0].split('|');
+      const subject = rest.join('|').trim();
+      const files = lines.slice(1);
+      const hasAppCodeChange = files.length === 0 || files.some((fp) => !isMetaOnlyFilePath(fp));
+      if (!hasAppCodeChange) continue;
+      if (/^(?:SW cache v\d+\s*\+\s*www mirror sync|chore\(sw\):|chore\(release\): bump SW)/i.test(subject)) continue;
+      results.push({ hash: (hash || '').trim(), dateIso: (dateIso || '').trim(), subject });
+    }
+    return results;
+  } catch {
+    return [];
+  }
+}
+
+function hasDirtyAppSource(repoPath) {
+  try {
+    const out = execFileSync('git', ['-C', repoPath, 'status', '--porcelain'], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore']
+    }).trim();
+    if (!out) return false;
+    return out.split(/\r?\n/).some((line) => {
+      const filePart = line.slice(3).trim();
+      return filePart && !isMetaOnlyFilePath(filePart);
+    });
+  } catch {
+    return false;
+  }
+}
+
+function mergeCommitsUnique(listA, listB) {
+  const seen = new Set();
+  const out = [];
+  for (const c of (listA || []).concat(listB || [])) {
+    if (!c || !c.hash || seen.has(c.hash)) continue;
+    seen.add(c.hash);
+    out.push(c);
+  }
+  return out;
+}
+
 function syncUpcoming() {
   const manifest = JSON.parse(fs.readFileSync(MANIFEST_PATH, 'utf8'));
   const curated = fs.existsSync(DETAILS_PATH) ? JSON.parse(fs.readFileSync(DETAILS_PATH, 'utf8')) : { apps: {} };
@@ -61,16 +130,22 @@ function syncUpcoming() {
   for (const spec of SUITE_REPOS) {
     const repoPath = path.join(PROJECTS_DIR, spec.dir);
     if (!fs.existsSync(repoPath)) continue;
-    const commits = readGitCommitsAhead(repoPath);
-    const localSwBuild = parseSwBuild(path.join(repoPath, 'sw.js'));
     const pubApp = manifest.apps && manifest.apps[spec.appId];
     const pubHist = (pubApp && Array.isArray(pubApp.releaseHistory)) ? pubApp.releaseHistory : [];
+    const pubLatestEntry = pubHist.length ? pubHist[pubHist.length - 1] : null;
+    const pubUpdatedAt = (pubLatestEntry && pubLatestEntry.updatedAt) || (pubApp && pubApp.updatedAt) || null;
     const pubLatestSw = pubApp && pubApp.swBuild != null
       ? +pubApp.swBuild
-      : (pubHist.length && pubHist[pubHist.length - 1].swBuild != null ? +pubHist[pubHist.length - 1].swBuild : null);
+      : (pubLatestEntry && pubLatestEntry.swBuild != null ? +pubLatestEntry.swBuild : null);
+
+    const aheadCommits = readGitCommitsAhead(repoPath);
+    const unbuiltCommits = readGitCommitsSincePublished(repoPath, pubUpdatedAt);
+    const commits = mergeCommitsUnique(aheadCommits, unbuiltCommits);
+    const dirtyApp = hasDirtyAppSource(repoPath);
+    const localSwBuild = parseSwBuild(path.join(repoPath, 'sw.js'));
 
     const hasUnbuiltSw = localSwBuild != null && pubLatestSw != null && localSwBuild > pubLatestSw;
-    if (!commits.length && !hasUnbuiltSw) {
+    if (!commits.length && !hasUnbuiltSw && !dirtyApp) {
       continue;
     }
 
@@ -78,9 +153,9 @@ function syncUpcoming() {
     const items = curatedItems.length
       ? curatedItems
       : commits.map((c) => ({
-          tag: 'STAGED COMMIT',
+          tag: 'QUEUED UPDATE',
           title: c.subject.replace(/^[a-z]+(\([^)]+\))?:\s*/i, ''),
-          detail: `Committed locally (${c.hash}) and queued for the next APK build.`
+          detail: `Verified in repo (${c.hash}) and queued for the next build & Fly.io wave.`
         }));
 
     if (!items.length) continue;
@@ -89,22 +164,29 @@ function syncUpcoming() {
       commitsAhead: commits.length,
       commits: commits.map((c) => ({ hash: c.hash, dateIso: c.dateIso, subject: c.subject })),
       publishedSwBuild: pubLatestSw,
-      targetSwBuild: localSwBuild,
-      updatedAt: (commits[0] && commits[0].dateIso) || new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'),
+      targetSwBuild: hasUnbuiltSw ? localSwBuild : (localSwBuild != null ? localSwBuild + 1 : null),
+      updatedAt: dirtyApp
+        ? new Date().toISOString().replace(/\.\d{3}Z$/, 'Z')
+        : ((commits[0] && commits[0].dateIso) || new Date().toISOString().replace(/\.\d{3}Z$/, 'Z')),
       items
     };
     totalItems += items.length;
   }
 
+  const nowIso = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
   manifest.upcomingUpdates = {
-    updatedAt: new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'),
+    updatedAt: nowIso,
     releaseWindow: curated.releaseWindow || 'Queued for Next Build Wave',
     highlightsTitle: curated.highlightsTitle || '🆕 LATEST STAGED WAVE — NEXT-LEVEL UX, LIVE AUDIO & SUITE HIGHLIGHTS',
-    summary: curated.summary || 'Completed and verified locally — awaiting next CI build & release upload.',
-    latestHighlights: Array.isArray(curated.latestHighlights) ? curated.latestHighlights : [],
+    summary: curated.summary || 'Completed and verified — awaiting next Suite build & Fly.io wave.',
+    latestHighlights: totalItems > 0 && Array.isArray(curated.latestHighlights) ? curated.latestHighlights : [],
     totalItems,
     apps: stagedApps
   };
+
+  if (totalItems > 0) {
+    manifest.updatedAt = nowIso;
+  }
 
   fs.writeFileSync(MANIFEST_PATH, JSON.stringify(manifest, null, 2) + '\n');
   console.log(`Synced upcomingUpdates into manifest.json: ${Object.keys(stagedApps).length} apps, ${totalItems} staged feature summaries.`);
