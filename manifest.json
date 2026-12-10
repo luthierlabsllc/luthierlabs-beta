@@ -1,26 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-10T23:05:49Z",
+  "updatedAt": "2026-12-10T23:13:26Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "555f184af004",
-      "sizeMb": "8.34",
+      "sha256": "f8dbffc889a7",
+      "sizeMb": "8.35",
       "releaseHistory": [
-        {
-          "seq": 14,
-          "androidVersionCode": 2119,
-          "swBuild": 775,
-          "sha256": "d7bc5076e342",
-          "sizeMb": "9.48",
-          "updatedAt": "2026-11-26T02:56:30Z",
-          "notes": [
-            "6-app Diagnostics parity (incl. EarForge & Quartet Hub), /diag & PC capturePage"
-          ]
-        },
         {
           "seq": 15,
           "androidVersionCode": 2120,
@@ -622,23 +611,32 @@
             "Tour Button Highlight Ring Alignment Fix — Centered the pulsing Tour spotlight beacon rings directly over #ll-bezel-tour-open-btn with CSS zoom normalization and ResizeObserver tracking.",
             "Restored All 5 Color Schemes & Quartet Hub Specific Release Notes"
           ]
+        },
+        {
+          "seq": 64,
+          "androidVersionCode": 2172,
+          "swBuild": 850,
+          "sha256": "f8dbffc889a7",
+          "sizeMb": "8.35",
+          "updatedAt": "2026-12-10T23:13:26Z",
+          "notes": [
+            "Spinning Color-Shift & Power-Up Fill for Sync & Refresh Buttons"
+          ]
         }
       ],
-      "releaseSeq": 63,
-      "androidVersionCode": 2171,
-      "swBuild": 849,
-      "updatedAt": "2026-12-10T22:52:58Z",
+      "releaseSeq": 64,
+      "androidVersionCode": 2172,
+      "swBuild": 850,
+      "updatedAt": "2026-12-10T23:13:26Z",
       "whatsNew": [
-        "My Guitar Garage — Full Create, Edit, Duplicate & Delete (No Factory Defaults)",
-        "Tour Button Highlight Ring Alignment Fix — Centered the pulsing Tour spotlight beacon rings directly over #ll-bezel-tour-open-btn with CSS zoom normalization and ResizeObserver tracking.",
-        "Restored All 5 Color Schemes & Quartet Hub Specific Release Notes"
+        "Spinning Color-Shift & Power-Up Fill for Sync & Refresh Buttons"
       ]
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "20f6abdd5e9a",
+      "sha256": "dfc10e19ccc5",
       "sizeMb": "11.42",
       "releaseHistory": [
         {
@@ -1164,23 +1162,32 @@
             "My Guitar Garage — Full CRUD & Clean Empty Start — Create, edit, duplicate, and remove your own Guitar Digital Twins with undo support and zero pre-populated factory defaults.",
             "Tour Button Highlight Alignment Fix — Centered the Tour button spotlight beacon rings accurately across all viewport zoom levels and layouts."
           ]
+        },
+        {
+          "seq": 45,
+          "androidVersionCode": 2089,
+          "swBuild": 546,
+          "sha256": "dfc10e19ccc5",
+          "sizeMb": "11.42",
+          "updatedAt": "2026-12-10T23:13:26Z",
+          "notes": [
+            "Animated Power-Up Feedback on Refresh & Check for Updates"
+          ]
         }
       ],
-      "releaseSeq": 44,
-      "androidVersionCode": 2088,
-      "swBuild": 545,
-      "updatedAt": "2026-12-10T22:52:58Z",
+      "releaseSeq": 45,
+      "androidVersionCode": 2089,
+      "swBuild": 546,
+      "updatedAt": "2026-12-10T23:13:26Z",
       "whatsNew": [
-        "Restored All 5 Studio & DAW Color Schemes + Brand Cleanup",
-        "My Guitar Garage — Full CRUD & Clean Empty Start — Create, edit, duplicate, and remove your own Guitar Digital Twins with undo support and zero pre-populated factory defaults.",
-        "Tour Button Highlight Alignment Fix — Centered the Tour button spotlight beacon rings accurately across all viewport zoom levels and layouts."
+        "Animated Power-Up Feedback on Refresh & Check for Updates"
       ]
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "83b30c4cfa63",
+      "sha256": "6e59c14c2267",
       "sizeMb": "11.07",
       "releaseHistory": [
         {
@@ -1728,23 +1735,32 @@
             "My Guitar Garage — Full CRUD & Clean Empty Start — Create, edit, duplicate, and delete your guitars with zero factory defaults and cross-app Digital Twin sync.",
             "All 5 Color Schemes, Brand Cleanup & Centered Tour Beacon — Restored all 5 Studio color schemes, removed unaffiliated brand mentions, and centered the Tour spotlight beacon rings."
           ]
+        },
+        {
+          "seq": 47,
+          "androidVersionCode": 2113,
+          "swBuild": 155,
+          "sha256": "6e59c14c2267",
+          "sizeMb": "11.07",
+          "updatedAt": "2026-12-10T23:13:26Z",
+          "notes": [
+            "Animated Power-Up Feedback on Refresh & Check for Updates"
+          ]
         }
       ],
-      "releaseSeq": 46,
-      "androidVersionCode": 2112,
-      "swBuild": 154,
-      "updatedAt": "2026-12-10T22:52:58Z",
+      "releaseSeq": 47,
+      "androidVersionCode": 2113,
+      "swBuild": 155,
+      "updatedAt": "2026-12-10T23:13:26Z",
       "whatsNew": [
-        "7 Fretboard Color Themes with Standard Centered Dot Markers",
-        "My Guitar Garage — Full CRUD & Clean Empty Start — Create, edit, duplicate, and delete your guitars with zero factory defaults and cross-app Digital Twin sync.",
-        "All 5 Color Schemes, Brand Cleanup & Centered Tour Beacon — Restored all 5 Studio color schemes, removed unaffiliated brand mentions, and centered the Tour spotlight beacon rings."
+        "Animated Power-Up Feedback on Refresh & Check for Updates"
       ]
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "7e255ada37ea",
+      "sha256": "84eea21be160",
       "sizeMb": "11.20",
       "releaseHistory": [
         {
@@ -2253,22 +2269,32 @@
             "My Guitar Garage — Full CRUD & Clean Empty Start — Create, edit, duplicate, and delete Guitar Digital Twins cleanly with undo support and zero factory defaults.",
             "All 5 Color Schemes & Tour Button Highlight Fix — Restored Obsidian, Studio Brass, Daylight Vellum, OLED Black, and Neon in the Studio Menu and fixed Tour button spotlight ring alignment."
           ]
+        },
+        {
+          "seq": 44,
+          "androidVersionCode": 2095,
+          "swBuild": 117,
+          "sha256": "84eea21be160",
+          "sizeMb": "11.20",
+          "updatedAt": "2026-12-10T23:13:26Z",
+          "notes": [
+            "Animated Power-Up Feedback on Refresh & Check for Updates"
+          ]
         }
       ],
-      "releaseSeq": 43,
-      "androidVersionCode": 2094,
-      "swBuild": 116,
-      "updatedAt": "2026-12-10T22:52:58Z",
+      "releaseSeq": 44,
+      "androidVersionCode": 2095,
+      "swBuild": 117,
+      "updatedAt": "2026-12-10T23:13:26Z",
       "whatsNew": [
-        "My Guitar Garage — Full CRUD & Clean Empty Start — Create, edit, duplicate, and delete Guitar Digital Twins cleanly with undo support and zero factory defaults.",
-        "All 5 Color Schemes & Tour Button Highlight Fix — Restored Obsidian, Studio Brass, Daylight Vellum, OLED Black, and Neon in the Studio Menu and fixed Tour button spotlight ring alignment."
+        "Animated Power-Up Feedback on Refresh & Check for Updates"
       ]
     },
     "EARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/EarForge-GoldenEarGym-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#earforge",
-      "sha256": "4053971ccb7f",
+      "sha256": "fbd70131f648",
       "sizeMb": "10.31",
       "releaseHistory": [
         {
@@ -2740,32 +2766,40 @@
             "My Guitar Garage — Full CRUD & Clean Empty Start — Synced full create/edit/duplicate/delete Guitar Garage support with zero pre-populated factory default instruments.",
             "All 5 Color Schemes & Tour Button Highlight Fix — Restored all 5 Studio color schemes in the Studio Menu and centered the pulsing Tour spotlight beacon rings."
           ]
+        },
+        {
+          "seq": 41,
+          "androidVersionCode": 2052,
+          "swBuild": 261,
+          "sha256": "fbd70131f648",
+          "sizeMb": "10.31",
+          "updatedAt": "2026-12-10T23:13:26Z",
+          "notes": [
+            "Animated Power-Up Feedback on Refresh & Check for Updates"
+          ]
         }
       ],
-      "releaseSeq": 40,
-      "androidVersionCode": 2051,
-      "swBuild": 260,
-      "updatedAt": "2026-12-10T22:52:58Z",
+      "releaseSeq": 41,
+      "androidVersionCode": 2052,
+      "swBuild": 261,
+      "updatedAt": "2026-12-10T23:13:26Z",
       "whatsNew": [
-        "My Guitar Garage — Full CRUD & Clean Empty Start — Synced full create/edit/duplicate/delete Guitar Garage support with zero pre-populated factory default instruments.",
-        "All 5 Color Schemes & Tour Button Highlight Fix — Restored all 5 Studio color schemes in the Studio Menu and centered the pulsing Tour spotlight beacon rings."
+        "Animated Power-Up Feedback on Refresh & Check for Updates"
       ]
     }
   },
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 34,
+      "seq": 35,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "8dcfbeaae26f",
+      "sha256": "9c819f656554",
       "sizeMb": "90.51",
-      "updatedAt": "2026-12-10T22:52:58Z",
+      "updatedAt": "2026-12-10T23:13:26Z",
       "notes": [
-        "My Guitar Garage now supports full create, edit, duplicate, delete & undo across all 5 apps — removed factory default guitars so your garage starts clean.",
-        "Fixed Tour button spotlight ring misalignment using centered CSS transform, zoom-scale normalization & ResizeObserver tracking.",
-        "Restored all 5 Studio color schemes (Obsidian, Studio Brass, Vellum, OLED, Neon) across the Studio Menu & ToneForge DAW and removed unaffiliated brand mentions.",
-        "Kept all 7 Fretboard wood/color palettes & layout sync in FretForge while replacing custom inlays (blocks, sharktooth, trapezoids, birds) with standard centered dot markers."
+        "Quartet Hub Sync PC Suite Updates, Update PC Shell (.EXE), and Refresh buttons now feature a spinning color-shifting SVG icon, sweeping/determinate power-up charge fill bar, and emerald completion flash.",
+        "All 5 apps' Suite Updates modal and History Refresh buttons now spin, glow through Studio Brass -> Cyan -> Emerald, and flash a ✓ Updated confirmation with prefers-reduced-motion support."
       ],
       "releaseHistory": [
         {
@@ -3131,139 +3165,38 @@
             "Restored all 5 Studio color schemes (Obsidian, Studio Brass, Vellum, OLED, Neon) across the Studio Menu & ToneForge DAW and removed unaffiliated brand mentions.",
             "Kept all 7 Fretboard wood/color palettes & layout sync in FretForge while replacing custom inlays (blocks, sharktooth, trapezoids, birds) with standard centered dot markers."
           ]
+        },
+        {
+          "seq": 35,
+          "version": "1.1.0",
+          "sha256": "9c819f656554",
+          "sizeMb": "90.51",
+          "updatedAt": "2026-12-10T23:13:26Z",
+          "notes": [
+            "Quartet Hub Sync PC Suite Updates, Update PC Shell (.EXE), and Refresh buttons now feature a spinning color-shifting SVG icon, sweeping/determinate power-up charge fill bar, and emerald completion flash.",
+            "All 5 apps' Suite Updates modal and History Refresh buttons now spin, glow through Studio Brass -> Cyan -> Emerald, and flash a ✓ Updated confirmation with prefers-reduced-motion support."
+          ]
         }
       ]
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-10T23:05:49Z",
+    "updatedAt": "2026-12-10T23:13:28Z",
     "releaseWindow": "Queued for Next Build Wave",
     "highlightsTitle": "🆕 ANIMATED STUDIO BRASS SYNC & REFRESH FEEDBACK ACROSS QUARTET HUB & ALL 5 APPS",
     "summary": "Adds unmistakable live visual feedback whenever Refresh, Check for Updates, or Sync PC Suite Updates is clicked: a smoothly spinning vector SVG icon cycling through Studio Brass, Cyan, and Emerald, a luminous power-up fill bar (with live determinate progress during multi-app PC sync), and an emerald completion confirmation flash.",
-    "latestHighlights": [
-      {
-        "appId": "GUITARFORGE",
-        "badge": "⚡ Sync Power-Up",
-        "text": "Quartet Hub Sync PC Suite Updates, Update PC Shell (.EXE), and Refresh buttons now feature a spinning color-shifting SVG icon, sweeping/determinate power-up charge fill bar, and emerald completion flash."
-      },
-      {
-        "appId": "ALL_SUITE",
-        "badge": "🔄 Live Refresh UI",
-        "text": "All 5 apps' Suite Updates modal and History Refresh buttons now spin, glow through Studio Brass -> Cyan -> Emerald, and flash a ✓ Updated confirmation with prefers-reduced-motion support."
-      }
-    ],
-    "totalItems": 5,
-    "apps": {
-      "TONEFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "5abc349",
-            "dateIso": "2026-12-10T16:05:30-07:00",
-            "subject": "feat(ux): add spinning color-shift icon, power-up charge fill & completion flash to Refresh and Sync buttons"
-          }
-        ],
-        "publishedSwBuild": 545,
-        "targetSwBuild": 546,
-        "updatedAt": "2026-12-10T16:05:30-07:00",
-        "items": [
-          {
-            "tag": "UX FEEDBACK",
-            "title": "Animated Power-Up Feedback on Refresh & Check for Updates",
-            "detail": "Synced shared Suite Updates & History Refresh button animations with a spinning color-cycling SVG icon, power-up sweep fill, and ✓ Updated completion flash."
-          }
-        ]
-      },
-      "FRETFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "b18317d",
-            "dateIso": "2026-12-10T16:05:28-07:00",
-            "subject": "feat(ux): add spinning color-shift icon, power-up charge fill & completion flash to Refresh and Sync buttons"
-          }
-        ],
-        "publishedSwBuild": 154,
-        "targetSwBuild": 155,
-        "updatedAt": "2026-12-10T16:05:28-07:00",
-        "items": [
-          {
-            "tag": "UX FEEDBACK",
-            "title": "Animated Power-Up Feedback on Refresh & Check for Updates",
-            "detail": "Synced shared Suite Updates & History Refresh button animations with a spinning color-cycling SVG icon, power-up sweep fill, and ✓ Updated completion flash."
-          }
-        ]
-      },
-      "GUITARFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "4c45361",
-            "dateIso": "2026-12-10T16:05:32-07:00",
-            "subject": "feat(ux): add spinning color-shift icon, live power-up fill & completion flash to Quartet Hub Sync and Refresh buttons"
-          }
-        ],
-        "publishedSwBuild": 849,
-        "targetSwBuild": 850,
-        "updatedAt": "2026-12-10T16:05:32-07:00",
-        "items": [
-          {
-            "tag": "UX FEEDBACK",
-            "title": "Spinning Color-Shift & Power-Up Fill for Sync & Refresh Buttons",
-            "detail": "Quartet Hub's Sync PC Suite Updates, Update PC Shell (.EXE), and Updates Hub Refresh buttons now animate with a spinning vector icon, Brass -> Cyan -> Emerald glow, live determinate progress fill on multi-app downloads, and emerald ✓ Synced / ✓ Updated confirmation."
-          }
-        ]
-      },
-      "PRECISION_STROBE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "c14ff72",
-            "dateIso": "2026-12-10T16:05:26-07:00",
-            "subject": "feat(ux): add spinning color-shift icon, power-up charge fill & completion flash to Refresh and Sync buttons"
-          }
-        ],
-        "publishedSwBuild": 116,
-        "targetSwBuild": 117,
-        "updatedAt": "2026-12-10T16:05:26-07:00",
-        "items": [
-          {
-            "tag": "UX FEEDBACK",
-            "title": "Animated Power-Up Feedback on Refresh & Check for Updates",
-            "detail": "Synced shared Suite Updates & History Refresh button animations with a spinning color-cycling SVG icon, power-up sweep fill, and ✓ Updated completion flash."
-          }
-        ]
-      },
-      "EARFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "e5a3e64",
-            "dateIso": "2026-12-10T16:05:23-07:00",
-            "subject": "feat(ux): add spinning color-shift icon, power-up charge fill & completion flash to Refresh and Sync buttons"
-          }
-        ],
-        "publishedSwBuild": 260,
-        "targetSwBuild": 261,
-        "updatedAt": "2026-12-10T16:05:23-07:00",
-        "items": [
-          {
-            "tag": "UX FEEDBACK",
-            "title": "Animated Power-Up Feedback on Refresh & Check for Updates",
-            "detail": "Synced shared Suite Updates & History Refresh button animations with a spinning color-cycling SVG icon, power-up sweep fill, and ✓ Updated completion flash."
-          }
-        ]
-      }
-    }
+    "latestHighlights": [],
+    "totalItems": 0,
+    "apps": {}
   },
   "plugins": {
     "win": {
       "version": "3.7.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "9db4a9d8d453",
+      "sha256": "ebca34e4bcea",
       "sizeMb": "0.46",
-      "updatedAt": "2026-12-10T22:52:58Z"
+      "updatedAt": "2026-12-10T23:13:26Z"
     },
     "mac": {
       "version": "2.1.0",

@@ -2,53 +2,6 @@
   "releaseWindow": "Queued for Next Build Wave",
   "highlightsTitle": "🆕 ANIMATED STUDIO BRASS SYNC & REFRESH FEEDBACK ACROSS QUARTET HUB & ALL 5 APPS",
   "summary": "Adds unmistakable live visual feedback whenever Refresh, Check for Updates, or Sync PC Suite Updates is clicked: a smoothly spinning vector SVG icon cycling through Studio Brass, Cyan, and Emerald, a luminous power-up fill bar (with live determinate progress during multi-app PC sync), and an emerald completion confirmation flash.",
-  "latestHighlights": [
-    {
-      "appId": "GUITARFORGE",
-      "badge": "⚡ Sync Power-Up",
-      "text": "Quartet Hub Sync PC Suite Updates, Update PC Shell (.EXE), and Refresh buttons now feature a spinning color-shifting SVG icon, sweeping/determinate power-up charge fill bar, and emerald completion flash."
-    },
-    {
-      "appId": "ALL_SUITE",
-      "badge": "🔄 Live Refresh UI",
-      "text": "All 5 apps' Suite Updates modal and History Refresh buttons now spin, glow through Studio Brass -> Cyan -> Emerald, and flash a ✓ Updated confirmation with prefers-reduced-motion support."
-    }
-  ],
-  "apps": {
-    "GUITARFORGE": [
-      {
-        "tag": "UX FEEDBACK",
-        "title": "Spinning Color-Shift & Power-Up Fill for Sync & Refresh Buttons",
-        "detail": "Quartet Hub's Sync PC Suite Updates, Update PC Shell (.EXE), and Updates Hub Refresh buttons now animate with a spinning vector icon, Brass -> Cyan -> Emerald glow, live determinate progress fill on multi-app downloads, and emerald ✓ Synced / ✓ Updated confirmation."
-      }
-    ],
-    "TONEFORGE": [
-      {
-        "tag": "UX FEEDBACK",
-        "title": "Animated Power-Up Feedback on Refresh & Check for Updates",
-        "detail": "Synced shared Suite Updates & History Refresh button animations with a spinning color-cycling SVG icon, power-up sweep fill, and ✓ Updated completion flash."
-      }
-    ],
-    "FRETFORGE": [
-      {
-        "tag": "UX FEEDBACK",
-        "title": "Animated Power-Up Feedback on Refresh & Check for Updates",
-        "detail": "Synced shared Suite Updates & History Refresh button animations with a spinning color-cycling SVG icon, power-up sweep fill, and ✓ Updated completion flash."
-      }
-    ],
-    "PRECISION_STROBE": [
-      {
-        "tag": "UX FEEDBACK",
-        "title": "Animated Power-Up Feedback on Refresh & Check for Updates",
-        "detail": "Synced shared Suite Updates & History Refresh button animations with a spinning color-cycling SVG icon, power-up sweep fill, and ✓ Updated completion flash."
-      }
-    ],
-    "EARFORGE": [
-      {
-        "tag": "UX FEEDBACK",
-        "title": "Animated Power-Up Feedback on Refresh & Check for Updates",
-        "detail": "Synced shared Suite Updates & History Refresh button animations with a spinning color-cycling SVG icon, power-up sweep fill, and ✓ Updated completion flash."
-      }
-    ]
-  }
+  "latestHighlights": [],
+  "apps": {}
 }
