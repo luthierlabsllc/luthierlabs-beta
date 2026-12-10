@@ -1,26 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-10T22:41:08Z",
+  "updatedAt": "2026-12-10T22:52:58Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "abec95fd11aa",
-      "sizeMb": "8.33",
+      "sha256": "555f184af004",
+      "sizeMb": "8.34",
       "releaseHistory": [
-        {
-          "seq": 13,
-          "androidVersionCode": 2118,
-          "swBuild": 774,
-          "sha256": "fef723a558eb",
-          "sizeMb": "9.48",
-          "updatedAt": "2026-11-26T01:56:36Z",
-          "notes": [
-            "Unified 5-app PC desktop workstation support & Quartet Hub OTA sync"
-          ]
-        },
         {
           "seq": 14,
           "androidVersionCode": 2119,
@@ -620,22 +609,37 @@
           "notes": [
             "Synced Suite Beta Hub & Desktop Shell Seq 33 for ToneForge DAW automation lanes, pinch-zoom timeline & RT parity"
           ]
+        },
+        {
+          "seq": 63,
+          "androidVersionCode": 2171,
+          "swBuild": 849,
+          "sha256": "555f184af004",
+          "sizeMb": "8.34",
+          "updatedAt": "2026-12-10T22:52:58Z",
+          "notes": [
+            "My Guitar Garage — Full Create, Edit, Duplicate & Delete (No Factory Defaults)",
+            "Tour Button Highlight Ring Alignment Fix — Centered the pulsing Tour spotlight beacon rings directly over #ll-bezel-tour-open-btn with CSS zoom normalization and ResizeObserver tracking.",
+            "Restored All 5 Color Schemes & Quartet Hub Specific Release Notes"
+          ]
         }
       ],
-      "releaseSeq": 62,
-      "androidVersionCode": 2170,
-      "swBuild": 848,
-      "updatedAt": "2026-12-08T13:39:55Z",
+      "releaseSeq": 63,
+      "androidVersionCode": 2171,
+      "swBuild": 849,
+      "updatedAt": "2026-12-10T22:52:58Z",
       "whatsNew": [
-        "Synced Suite Beta Hub & Desktop Shell Seq 33 for ToneForge DAW automation lanes, pinch-zoom timeline & RT parity"
+        "My Guitar Garage — Full Create, Edit, Duplicate & Delete (No Factory Defaults)",
+        "Tour Button Highlight Ring Alignment Fix — Centered the pulsing Tour spotlight beacon rings directly over #ll-bezel-tour-open-btn with CSS zoom normalization and ResizeObserver tracking.",
+        "Restored All 5 Color Schemes & Quartet Hub Specific Release Notes"
       ]
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "a0640e130782",
-      "sizeMb": "11.41",
+      "sha256": "20f6abdd5e9a",
+      "sizeMb": "11.42",
       "releaseHistory": [
         {
           "seq": 1,
@@ -1147,22 +1151,37 @@
           "notes": [
             "DAW automation lanes, inertia/pinch-zoom timeline, BUFFER fallback playhead follower & real-time AudioWorklet parity (SW v544)"
           ]
+        },
+        {
+          "seq": 44,
+          "androidVersionCode": 2088,
+          "swBuild": 545,
+          "sha256": "20f6abdd5e9a",
+          "sizeMb": "11.42",
+          "updatedAt": "2026-12-10T22:52:58Z",
+          "notes": [
+            "Restored All 5 Studio & DAW Color Schemes + Brand Cleanup",
+            "My Guitar Garage — Full CRUD & Clean Empty Start — Create, edit, duplicate, and remove your own Guitar Digital Twins with undo support and zero pre-populated factory defaults.",
+            "Tour Button Highlight Alignment Fix — Centered the Tour button spotlight beacon rings accurately across all viewport zoom levels and layouts."
+          ]
         }
       ],
-      "releaseSeq": 43,
-      "androidVersionCode": 2087,
-      "swBuild": 544,
-      "updatedAt": "2026-12-08T13:39:55Z",
+      "releaseSeq": 44,
+      "androidVersionCode": 2088,
+      "swBuild": 545,
+      "updatedAt": "2026-12-10T22:52:58Z",
       "whatsNew": [
-        "DAW automation lanes, inertia/pinch-zoom timeline, BUFFER fallback playhead follower & real-time AudioWorklet parity (SW v544)"
+        "Restored All 5 Studio & DAW Color Schemes + Brand Cleanup",
+        "My Guitar Garage — Full CRUD & Clean Empty Start — Create, edit, duplicate, and remove your own Guitar Digital Twins with undo support and zero pre-populated factory defaults.",
+        "Tour Button Highlight Alignment Fix — Centered the Tour button spotlight beacon rings accurately across all viewport zoom levels and layouts."
       ]
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "7ccba9257fca",
-      "sizeMb": "11.06",
+      "sha256": "83b30c4cfa63",
+      "sizeMb": "11.07",
       "releaseHistory": [
         {
           "seq": 1,
@@ -1696,22 +1715,37 @@
           "notes": [
             "Synced Suite Beta Hub & Desktop Shell Seq 33 for ToneForge DAW automation lanes, pinch-zoom timeline & RT parity"
           ]
+        },
+        {
+          "seq": 46,
+          "androidVersionCode": 2112,
+          "swBuild": 154,
+          "sha256": "83b30c4cfa63",
+          "sizeMb": "11.07",
+          "updatedAt": "2026-12-10T22:52:58Z",
+          "notes": [
+            "7 Fretboard Color Themes with Standard Centered Dot Markers",
+            "My Guitar Garage — Full CRUD & Clean Empty Start — Create, edit, duplicate, and delete your guitars with zero factory defaults and cross-app Digital Twin sync.",
+            "All 5 Color Schemes, Brand Cleanup & Centered Tour Beacon — Restored all 5 Studio color schemes, removed unaffiliated brand mentions, and centered the Tour spotlight beacon rings."
+          ]
         }
       ],
-      "releaseSeq": 45,
-      "androidVersionCode": 2111,
-      "swBuild": 153,
-      "updatedAt": "2026-12-08T13:39:55Z",
+      "releaseSeq": 46,
+      "androidVersionCode": 2112,
+      "swBuild": 154,
+      "updatedAt": "2026-12-10T22:52:58Z",
       "whatsNew": [
-        "Synced Suite Beta Hub & Desktop Shell Seq 33 for ToneForge DAW automation lanes, pinch-zoom timeline & RT parity"
+        "7 Fretboard Color Themes with Standard Centered Dot Markers",
+        "My Guitar Garage — Full CRUD & Clean Empty Start — Create, edit, duplicate, and delete your guitars with zero factory defaults and cross-app Digital Twin sync.",
+        "All 5 Color Schemes, Brand Cleanup & Centered Tour Beacon — Restored all 5 Studio color schemes, removed unaffiliated brand mentions, and centered the Tour spotlight beacon rings."
       ]
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "755217d0263c",
-      "sizeMb": "11.18",
+      "sha256": "7e255ada37ea",
+      "sizeMb": "11.20",
       "releaseHistory": [
         {
           "seq": 1,
@@ -2207,22 +2241,35 @@
           "notes": [
             "Synced Suite Beta Hub & Desktop Shell Seq 33 for ToneForge DAW automation lanes, pinch-zoom timeline & RT parity"
           ]
+        },
+        {
+          "seq": 43,
+          "androidVersionCode": 2094,
+          "swBuild": 116,
+          "sha256": "7e255ada37ea",
+          "sizeMb": "11.20",
+          "updatedAt": "2026-12-10T22:52:58Z",
+          "notes": [
+            "My Guitar Garage — Full CRUD & Clean Empty Start — Create, edit, duplicate, and delete Guitar Digital Twins cleanly with undo support and zero factory defaults.",
+            "All 5 Color Schemes & Tour Button Highlight Fix — Restored Obsidian, Studio Brass, Daylight Vellum, OLED Black, and Neon in the Studio Menu and fixed Tour button spotlight ring alignment."
+          ]
         }
       ],
-      "releaseSeq": 42,
-      "androidVersionCode": 2093,
-      "swBuild": 115,
-      "updatedAt": "2026-12-08T13:39:55Z",
+      "releaseSeq": 43,
+      "androidVersionCode": 2094,
+      "swBuild": 116,
+      "updatedAt": "2026-12-10T22:52:58Z",
       "whatsNew": [
-        "Synced Suite Beta Hub & Desktop Shell Seq 33 for ToneForge DAW automation lanes, pinch-zoom timeline & RT parity"
+        "My Guitar Garage — Full CRUD & Clean Empty Start — Create, edit, duplicate, and delete Guitar Digital Twins cleanly with undo support and zero factory defaults.",
+        "All 5 Color Schemes & Tour Button Highlight Fix — Restored Obsidian, Studio Brass, Daylight Vellum, OLED Black, and Neon in the Studio Menu and fixed Tour button spotlight ring alignment."
       ]
     },
     "EARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/EarForge-GoldenEarGym-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#earforge",
-      "sha256": "1859ee23608c",
-      "sizeMb": "10.30",
+      "sha256": "4053971ccb7f",
+      "sizeMb": "10.31",
       "releaseHistory": [
         {
           "seq": 1,
@@ -2681,28 +2728,44 @@
           "notes": [
             "Synced Suite Beta Hub & Desktop Shell Seq 33 for ToneForge DAW automation lanes, pinch-zoom timeline & RT parity"
           ]
+        },
+        {
+          "seq": 40,
+          "androidVersionCode": 2051,
+          "swBuild": 260,
+          "sha256": "4053971ccb7f",
+          "sizeMb": "10.31",
+          "updatedAt": "2026-12-10T22:52:58Z",
+          "notes": [
+            "My Guitar Garage — Full CRUD & Clean Empty Start — Synced full create/edit/duplicate/delete Guitar Garage support with zero pre-populated factory default instruments.",
+            "All 5 Color Schemes & Tour Button Highlight Fix — Restored all 5 Studio color schemes in the Studio Menu and centered the pulsing Tour spotlight beacon rings."
+          ]
         }
       ],
-      "releaseSeq": 39,
-      "androidVersionCode": 2050,
-      "swBuild": 259,
-      "updatedAt": "2026-12-08T13:39:55Z",
+      "releaseSeq": 40,
+      "androidVersionCode": 2051,
+      "swBuild": 260,
+      "updatedAt": "2026-12-10T22:52:58Z",
       "whatsNew": [
-        "Synced Suite Beta Hub & Desktop Shell Seq 33 for ToneForge DAW automation lanes, pinch-zoom timeline & RT parity"
+        "My Guitar Garage — Full CRUD & Clean Empty Start — Synced full create/edit/duplicate/delete Guitar Garage support with zero pre-populated factory default instruments.",
+        "All 5 Color Schemes & Tour Button Highlight Fix — Restored all 5 Studio color schemes in the Studio Menu and centered the pulsing Tour spotlight beacon rings."
       ]
     }
   },
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 33,
+      "seq": 34,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "48c358c25443",
-      "sizeMb": "90.46",
-      "updatedAt": "2026-12-08T13:39:55Z",
+      "sha256": "8dcfbeaae26f",
+      "sizeMb": "90.51",
+      "updatedAt": "2026-12-10T22:52:58Z",
       "notes": [
-        "Desktop Shell Seq 33: ToneForge DAW automation lanes, inertia/pinch-zoom timeline, BUFFER fallback follower & RT AudioWorklet parity"
+        "My Guitar Garage now supports full create, edit, duplicate, delete & undo across all 5 apps — removed factory default guitars so your garage starts clean.",
+        "Fixed Tour button spotlight ring misalignment using centered CSS transform, zoom-scale normalization & ResizeObserver tracking.",
+        "Restored all 5 Studio color schemes (Obsidian, Studio Brass, Vellum, OLED, Neon) across the Studio Menu & ToneForge DAW and removed unaffiliated brand mentions.",
+        "Kept all 7 Fretboard wood/color palettes & layout sync in FretForge while replacing custom inlays (blocks, sharktooth, trapezoids, birds) with standard centered dot markers."
       ],
       "releaseHistory": [
         {
@@ -3055,214 +3118,40 @@
           "notes": [
             "Desktop Shell Seq 33: ToneForge DAW automation lanes, inertia/pinch-zoom timeline, BUFFER fallback follower & RT AudioWorklet parity"
           ]
+        },
+        {
+          "seq": 34,
+          "version": "1.1.0",
+          "sha256": "8dcfbeaae26f",
+          "sizeMb": "90.51",
+          "updatedAt": "2026-12-10T22:52:58Z",
+          "notes": [
+            "My Guitar Garage now supports full create, edit, duplicate, delete & undo across all 5 apps — removed factory default guitars so your garage starts clean.",
+            "Fixed Tour button spotlight ring misalignment using centered CSS transform, zoom-scale normalization & ResizeObserver tracking.",
+            "Restored all 5 Studio color schemes (Obsidian, Studio Brass, Vellum, OLED, Neon) across the Studio Menu & ToneForge DAW and removed unaffiliated brand mentions.",
+            "Kept all 7 Fretboard wood/color palettes & layout sync in FretForge while replacing custom inlays (blocks, sharktooth, trapezoids, birds) with standard centered dot markers."
+          ]
         }
       ]
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-10T22:41:08Z",
-    "releaseWindow": "Dec 10 Wave — Verified in Repo, Queued for Next Suite Build",
+    "updatedAt": "2026-12-10T22:52:59Z",
+    "releaseWindow": "Queued for Next Build Wave",
     "highlightsTitle": "🆕 DEC 10 SUITE WAVE — MY GUITAR GARAGE CRUD, TOUR ALIGNMENT, ALL 5 COLOR SCHEMES & FRETBOARD DOT THEMES",
     "summary": "Delivers full My Guitar Garage CRUD (clean empty start with zero factory defaults), precision-centered Tour spotlight beacon rings, all 5 Studio color schemes (Vellum, OLED, Studio Brass, Obsidian, Neon) with unaffiliated brand cleanup, FretForge standard dot markers across all 7 fretboard color themes, and detailed per-build release notes.",
-    "latestHighlights": [
-      {
-        "appId": "GUITARFORGE",
-        "badge": "🎸 Garage CRUD",
-        "text": "My Guitar Garage now supports full create, edit, duplicate, delete & undo across all 5 apps — removed factory default guitars so your garage starts clean."
-      },
-      {
-        "appId": "GUITARFORGE",
-        "badge": "🎯 Tour Beacon",
-        "text": "Fixed Tour button spotlight ring misalignment using centered CSS transform, zoom-scale normalization & ResizeObserver tracking."
-      },
-      {
-        "appId": "TONEFORGE",
-        "badge": "🎨 5 Color Schemes",
-        "text": "Restored all 5 Studio color schemes (Obsidian, Studio Brass, Vellum, OLED, Neon) across the Studio Menu & ToneForge DAW and removed unaffiliated brand mentions."
-      },
-      {
-        "appId": "FRETFORGE",
-        "badge": "🪵 Fretboard Dots",
-        "text": "Kept all 7 Fretboard wood/color palettes & layout sync in FretForge while replacing custom inlays (blocks, sharktooth, trapezoids, birds) with standard centered dot markers."
-      }
-    ],
-    "totalItems": 13,
-    "apps": {
-      "TONEFORGE": {
-        "commitsAhead": 2,
-        "commits": [
-          {
-            "hash": "d215761",
-            "dateIso": "2026-12-10T15:40:54-07:00",
-            "subject": "feat(updates): display SW build badge and freshest Beta Hub timestamp in companion suite"
-          },
-          {
-            "hash": "9055881",
-            "dateIso": "2026-12-10T15:09:15-07:00",
-            "subject": "feat: Garage CRUD, Tour beacon fix, 5 color schemes & remove third-party brand mentions"
-          }
-        ],
-        "publishedSwBuild": 544,
-        "targetSwBuild": 545,
-        "updatedAt": "2026-12-10T15:40:54-07:00",
-        "items": [
-          {
-            "tag": "5 THEMES",
-            "title": "Restored All 5 Studio & DAW Color Schemes + Brand Cleanup",
-            "detail": "Restored Obsidian, Studio Brass, Daylight Vellum, OLED Black, and Neon/Neon Signal across both the Studio Menu and DAW theme switcher; removed all unaffiliated third-party brand mentions."
-          },
-          {
-            "tag": "GARAGE CRUD",
-            "title": "My Guitar Garage — Full CRUD & Clean Empty Start",
-            "detail": "Create, edit, duplicate, and remove your own Guitar Digital Twins with undo support and zero pre-populated factory defaults."
-          },
-          {
-            "tag": "TOUR FIX",
-            "title": "Tour Button Highlight Alignment Fix",
-            "detail": "Centered the Tour button spotlight beacon rings accurately across all viewport zoom levels and layouts."
-          }
-        ]
-      },
-      "FRETFORGE": {
-        "commitsAhead": 2,
-        "commits": [
-          {
-            "hash": "fe47c28",
-            "dateIso": "2026-12-10T15:40:51-07:00",
-            "subject": "feat(fretboard): replace custom inlays with standard centered dot markers across all 7 themes & sync updates hub"
-          },
-          {
-            "hash": "b07db0d",
-            "dateIso": "2026-12-10T15:09:12-07:00",
-            "subject": "feat: Garage CRUD, Tour beacon fix, 5 color schemes & remove third-party brand mentions"
-          }
-        ],
-        "publishedSwBuild": 153,
-        "targetSwBuild": 154,
-        "updatedAt": "2026-12-10T15:40:51-07:00",
-        "items": [
-          {
-            "tag": "FRETBOARD",
-            "title": "7 Fretboard Color Themes with Standard Centered Dot Markers",
-            "detail": "Preserved all 7 wood/color palettes (East Indian Rosewood, Macassar Ebony, Amber Maple, Roasted Flame Maple, Heritage Rosewood, Midnight Violet Ebony, Studio Brass Obsidian) and layout sync while replacing custom inlays with standard single/double dot markers across 3D/2D highways, swatches, and fingerboard guides."
-          },
-          {
-            "tag": "GARAGE CRUD",
-            "title": "My Guitar Garage — Full CRUD & Clean Empty Start",
-            "detail": "Create, edit, duplicate, and delete your guitars with zero factory defaults and cross-app Digital Twin sync."
-          },
-          {
-            "tag": "5 THEMES + TOUR",
-            "title": "All 5 Color Schemes, Brand Cleanup & Centered Tour Beacon",
-            "detail": "Restored all 5 Studio color schemes, removed unaffiliated brand mentions, and centered the Tour spotlight beacon rings."
-          }
-        ]
-      },
-      "GUITARFORGE": {
-        "commitsAhead": 2,
-        "commits": [
-          {
-            "hash": "ebab4a8",
-            "dateIso": "2026-12-10T15:40:56-07:00",
-            "subject": "feat(quartet-hub): multi-line specific release notes, staged Next preview, SW build badge & TODO update"
-          },
-          {
-            "hash": "56c1931",
-            "dateIso": "2026-12-10T15:09:17-07:00",
-            "subject": "feat: Garage CRUD (no defaults), Tour beacon fix, 5 color schemes & TODO/GEMINI sync"
-          }
-        ],
-        "publishedSwBuild": 848,
-        "targetSwBuild": 849,
-        "updatedAt": "2026-12-10T15:40:56-07:00",
-        "items": [
-          {
-            "tag": "GARAGE CRUD",
-            "title": "My Guitar Garage — Full Create, Edit, Duplicate & Delete (No Factory Defaults)",
-            "detail": "Removed pre-populated factory default guitars so My Guitar Garage starts clean; added inline create/edit form, duplicate, delete, clear, and undo banner synced across all 5 apps."
-          },
-          {
-            "tag": "TOUR FIX",
-            "title": "Tour Button Highlight Ring Alignment Fix",
-            "detail": "Centered the pulsing Tour spotlight beacon rings directly over #ll-bezel-tour-open-btn with CSS zoom normalization and ResizeObserver tracking."
-          },
-          {
-            "tag": "5 THEMES",
-            "title": "Restored All 5 Color Schemes & Quartet Hub Specific Release Notes",
-            "detail": "Restored Obsidian, Studio Brass, Daylight Vellum, OLED Black, and Neon themes in the Studio Menu; upgraded Quartet Hub update cards and release scripts to display detailed per-build changelogs."
-          }
-        ]
-      },
-      "PRECISION_STROBE": {
-        "commitsAhead": 2,
-        "commits": [
-          {
-            "hash": "4a179c1",
-            "dateIso": "2026-12-10T15:40:49-07:00",
-            "subject": "feat(updates): display SW build badge and freshest Beta Hub timestamp in companion suite"
-          },
-          {
-            "hash": "50ee855",
-            "dateIso": "2026-12-10T15:09:10-07:00",
-            "subject": "feat: sync Garage CRUD (no factory defaults), Tour beacon fix & all 5 color schemes"
-          }
-        ],
-        "publishedSwBuild": 115,
-        "targetSwBuild": 116,
-        "updatedAt": "2026-12-10T15:40:49-07:00",
-        "items": [
-          {
-            "tag": "GARAGE CRUD",
-            "title": "My Guitar Garage — Full CRUD & Clean Empty Start",
-            "detail": "Create, edit, duplicate, and delete Guitar Digital Twins cleanly with undo support and zero factory defaults."
-          },
-          {
-            "tag": "5 THEMES + TOUR",
-            "title": "All 5 Color Schemes & Tour Button Highlight Fix",
-            "detail": "Restored Obsidian, Studio Brass, Daylight Vellum, OLED Black, and Neon in the Studio Menu and fixed Tour button spotlight ring alignment."
-          }
-        ]
-      },
-      "EARFORGE": {
-        "commitsAhead": 2,
-        "commits": [
-          {
-            "hash": "83c9a6e",
-            "dateIso": "2026-12-10T15:40:46-07:00",
-            "subject": "feat(updates): display SW build badge and freshest Beta Hub timestamp in companion suite"
-          },
-          {
-            "hash": "0f5a614",
-            "dateIso": "2026-12-10T15:09:07-07:00",
-            "subject": "feat: sync Garage CRUD (no factory defaults), Tour beacon fix & all 5 color schemes"
-          }
-        ],
-        "publishedSwBuild": 259,
-        "targetSwBuild": 260,
-        "updatedAt": "2026-12-10T15:40:46-07:00",
-        "items": [
-          {
-            "tag": "GARAGE CRUD",
-            "title": "My Guitar Garage — Full CRUD & Clean Empty Start",
-            "detail": "Synced full create/edit/duplicate/delete Guitar Garage support with zero pre-populated factory default instruments."
-          },
-          {
-            "tag": "5 THEMES + TOUR",
-            "title": "All 5 Color Schemes & Tour Button Highlight Fix",
-            "detail": "Restored all 5 Studio color schemes in the Studio Menu and centered the pulsing Tour spotlight beacon rings."
-          }
-        ]
-      }
-    }
+    "latestHighlights": [],
+    "totalItems": 0,
+    "apps": {}
   },
   "plugins": {
     "win": {
       "version": "3.7.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "587d4d705a7e",
+      "sha256": "9db4a9d8d453",
       "sizeMb": "0.46",
-      "updatedAt": "2026-12-07T09:54:43Z"
+      "updatedAt": "2026-12-10T22:52:58Z"
     },
     "mac": {
       "version": "2.1.0",
