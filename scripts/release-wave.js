@@ -407,7 +407,9 @@ function inspectRepoGitState(spec, manifest) {
     unbuiltCommits,
     pubUpdatedAt,
     localSwBuild,
-    pubSwBuild
+    pubSwBuild,
+    // First wave for a brand-new Suite app (no manifest entry yet) must always build & publish.
+    neverPublished: !pubApp
   };
 }
 
@@ -574,6 +576,7 @@ async function main() {
 
   const toBuild = targets.filter((t) =>
     opts.forceBuild ||
+    t.neverPublished ||
     t.commitsAhead > 0 ||
     (Array.isArray(t.unbuiltCommits) && t.unbuiltCommits.length > 0) ||
     opts.skipPush ||
