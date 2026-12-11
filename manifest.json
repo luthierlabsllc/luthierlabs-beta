@@ -1,28 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-11T11:37:57Z",
+  "updatedAt": "2026-12-11T11:52:22Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "ea89cec4976e",
-      "sizeMb": "8.35",
+      "sha256": "13372b904fe0",
+      "sizeMb": "8.37",
       "releaseHistory": [
-        {
-          "seq": 17,
-          "androidVersionCode": 2122,
-          "swBuild": 778,
-          "sha256": "6605359ce267",
-          "sizeMb": "9.53",
-          "updatedAt": "2026-11-26T13:23:46Z",
-          "notes": [
-            "Fixed G&L PTB floating ground, Modern/'50s tone lug wiring & loaded multimeter math",
-            "Fixed Calm-mode rig sync, Legends/Quick-Start preset hydration, PCB->GRBL G-code & Vellum contrast",
-            "Fixed all Omnibox/⌘K/Cockpit routes, child CAD modal z-index stacking & scoped 1:1 print/PDF sheets"
-          ]
-        },
         {
           "seq": 18,
           "androidVersionCode": 2123,
@@ -621,22 +608,33 @@
           "notes": [
             "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill"
           ]
+        },
+        {
+          "seq": 67,
+          "androidVersionCode": 2175,
+          "swBuild": 853,
+          "sha256": "13372b904fe0",
+          "sizeMb": "8.37",
+          "updatedAt": "2026-12-11T11:52:22Z",
+          "notes": [
+            "5-app switcher now includes LLabsSTUDIO"
+          ]
         }
       ],
-      "releaseSeq": 66,
-      "androidVersionCode": 2174,
-      "swBuild": 852,
-      "updatedAt": "2026-12-11T02:41:22Z",
+      "releaseSeq": 67,
+      "androidVersionCode": 2175,
+      "swBuild": 853,
+      "updatedAt": "2026-12-11T11:52:22Z",
       "whatsNew": [
-        "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill"
+        "5-app switcher now includes LLabsSTUDIO"
       ]
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "e085ac0324fd",
-      "sizeMb": "11.43",
+      "sha256": "0c58a7720817",
+      "sizeMb": "11.44",
       "releaseHistory": [
         {
           "seq": 1,
@@ -1194,22 +1192,33 @@
           "notes": [
             "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill"
           ]
+        },
+        {
+          "seq": 48,
+          "androidVersionCode": 2092,
+          "swBuild": 549,
+          "sha256": "0c58a7720817",
+          "sizeMb": "11.44",
+          "updatedAt": "2026-12-11T11:52:22Z",
+          "notes": [
+            "Record & Mix in LLabsSTUDIO handoff"
+          ]
         }
       ],
-      "releaseSeq": 47,
-      "androidVersionCode": 2091,
-      "swBuild": 548,
-      "updatedAt": "2026-12-11T02:41:22Z",
+      "releaseSeq": 48,
+      "androidVersionCode": 2092,
+      "swBuild": 549,
+      "updatedAt": "2026-12-11T11:52:22Z",
       "whatsNew": [
-        "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill"
+        "Record & Mix in LLabsSTUDIO handoff"
       ]
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "dccd6c62dc84",
-      "sizeMb": "11.08",
+      "sha256": "128c601b9913",
+      "sizeMb": "11.27",
       "releaseHistory": [
         {
           "seq": 1,
@@ -1789,22 +1798,33 @@
           "notes": [
             "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill"
           ]
+        },
+        {
+          "seq": 50,
+          "androidVersionCode": 2116,
+          "swBuild": 158,
+          "sha256": "128c601b9913",
+          "sizeMb": "11.27",
+          "updatedAt": "2026-12-11T11:52:22Z",
+          "notes": [
+            "Built-in Ear Gym (formerly EarForge)"
+          ]
         }
       ],
-      "releaseSeq": 49,
-      "androidVersionCode": 2115,
-      "swBuild": 157,
-      "updatedAt": "2026-12-11T02:41:22Z",
+      "releaseSeq": 50,
+      "androidVersionCode": 2116,
+      "swBuild": 158,
+      "updatedAt": "2026-12-11T11:52:22Z",
       "whatsNew": [
-        "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill"
+        "Built-in Ear Gym (formerly EarForge)"
       ]
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "a45160b02d93",
-      "sizeMb": "11.20",
+      "sha256": "0d7743cc1dba",
+      "sizeMb": "11.22",
       "releaseHistory": [
         {
           "seq": 1,
@@ -2345,14 +2365,25 @@
           "notes": [
             "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill"
           ]
+        },
+        {
+          "seq": 47,
+          "androidVersionCode": 2098,
+          "swBuild": 120,
+          "sha256": "0d7743cc1dba",
+          "sizeMb": "11.22",
+          "updatedAt": "2026-12-11T11:52:22Z",
+          "notes": [
+            "Suite lineup update — App switcher, suite catalog and Android companion detection now include LLabsSTUDIO; EarForge shortcuts open the Ear Gym inside FretForge."
+          ]
         }
       ],
-      "releaseSeq": 46,
-      "androidVersionCode": 2097,
-      "swBuild": 119,
-      "updatedAt": "2026-12-11T02:41:22Z",
+      "releaseSeq": 47,
+      "androidVersionCode": 2098,
+      "swBuild": 120,
+      "updatedAt": "2026-12-11T11:52:22Z",
       "whatsNew": [
-        "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill"
+        "Suite lineup update — App switcher, suite catalog and Android companion detection now include LLabsSTUDIO; EarForge shortcuts open the Ear Gym inside FretForge."
       ]
     },
     "EARFORGE": {
@@ -2876,19 +2907,52 @@
       "whatsNew": [
         "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill"
       ]
+    },
+    "LLABS_STUDIO": {
+      "version": "1.1.0",
+      "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
+      "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
+      "sha256": "22d19ee7249b",
+      "sizeMb": "9.20",
+      "releaseSeq": 1,
+      "androidVersionCode": 2001,
+      "swBuild": 1,
+      "updatedAt": "2026-12-11T11:52:22Z",
+      "whatsNew": [
+        "LLabsSTUDIO flagship DAW",
+        "Rig handoff from ToneForge — Rigs sent from ToneForge arrive on the selected track (\"Rig received from ToneForge\"), and the context button jumps back to ToneForge to capture or dial a new amp."
+      ],
+      "releaseHistory": [
+        {
+          "seq": 1,
+          "androidVersionCode": 2001,
+          "swBuild": 1,
+          "sha256": "22d19ee7249b",
+          "sizeMb": "9.20",
+          "updatedAt": "2026-12-11T11:52:22Z",
+          "notes": [
+            "LLabsSTUDIO flagship DAW",
+            "Rig handoff from ToneForge — Rigs sent from ToneForge arrive on the selected track (\"Rig received from ToneForge\"), and the context button jumps back to ToneForge to capture or dial a new amp."
+          ]
+        }
+      ]
     }
   },
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 37,
+      "seq": 38,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "7c50bb832843",
-      "sizeMb": "90.53",
-      "updatedAt": "2026-12-11T02:41:22Z",
+      "sha256": "4cc70bb72853",
+      "sizeMb": "91.59",
+      "updatedAt": "2026-12-11T11:52:22Z",
       "notes": [
-        "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill"
+        "LLabsSTUDIO flagship DAW",
+        "Suite lineup update — App switcher, suite catalog and Android companion detection now include LLabsSTUDIO; EarForge shortcuts open the Ear Gym inside FretForge.",
+        "Built-in Ear Gym (formerly EarForge)",
+        "Record & Mix in LLabsSTUDIO handoff",
+        "5-app switcher now includes LLabsSTUDIO"
       ],
       "releaseHistory": [
         {
@@ -3286,131 +3350,41 @@
           "notes": [
             "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill"
           ]
+        },
+        {
+          "seq": 38,
+          "version": "1.1.0",
+          "sha256": "4cc70bb72853",
+          "sizeMb": "91.59",
+          "updatedAt": "2026-12-11T11:52:22Z",
+          "notes": [
+            "LLabsSTUDIO flagship DAW",
+            "Suite lineup update — App switcher, suite catalog and Android companion detection now include LLabsSTUDIO; EarForge shortcuts open the Ear Gym inside FretForge.",
+            "Built-in Ear Gym (formerly EarForge)",
+            "Record & Mix in LLabsSTUDIO handoff",
+            "5-app switcher now includes LLabsSTUDIO"
+          ]
         }
       ]
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-11T11:37:57Z",
+    "updatedAt": "2026-12-11T11:52:24Z",
     "releaseWindow": "Queued for Next Build Wave",
     "highlightsTitle": "🎚️ NEW FLAGSHIP DAW: LLabsSTUDIO JOINS THE SUITE · EARFORGE MOVES INTO FRETFORGE",
     "summary": "The full multi-track DAW now lives in its own flagship app, LLabsSTUDIO (com.luthierlab.studio, /studio/). ToneForge focuses on neural amps, capture & tone clone and hands your rig to LLabsSTUDIO in one tap. EarForge is retired as a standalone app — all its drills now open as the Ear Gym inside FretForge, with your progress carried over.",
-    "latestHighlights": [
-      "LLabsSTUDIO flagship DAW: Pro DAW, EZ Producer & Visual Rig with re-amping, 6-Stem AI & DrumForge",
-      "ToneForge: new \"Record & Mix in LLabsSTUDIO\" rig handoff; DAW lenses moved to LLabsSTUDIO",
-      "FretForge: built-in Ear Gym replaces the standalone EarForge app (old links redirect)"
-    ],
-    "totalItems": 6,
-    "apps": {
-      "TONEFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "0684223",
-            "dateIso": "2026-12-11T04:37:11-07:00",
-            "subject": "ToneForge: host-gate DAW lenses to LLabsSTUDIO, add Record & Mix in LLabsSTUDIO handoff"
-          }
-        ],
-        "publishedSwBuild": 548,
-        "targetSwBuild": 549,
-        "updatedAt": "2026-12-11T04:37:11-07:00",
-        "items": [
-          {
-            "tag": "FOCUS",
-            "title": "Record & Mix in LLabsSTUDIO handoff",
-            "detail": "ToneForge now centres on neural amps, Visual Rig, Capture & Tone Clone. The Pro DAW and EZ Producer lenses moved to LLabsSTUDIO; one tap carries your current amp, cab and pedal chain there."
-          }
-        ]
-      },
-      "FRETFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "ad02926",
-            "dateIso": "2026-12-11T04:37:09-07:00",
-            "subject": "FretForge: built-in Ear Gym (EarForge folded in) + LLabsSTUDIO suite wiring"
-          }
-        ],
-        "publishedSwBuild": 157,
-        "targetSwBuild": 158,
-        "updatedAt": "2026-12-11T04:37:09-07:00",
-        "items": [
-          {
-            "tag": "NEW",
-            "title": "Built-in Ear Gym (formerly EarForge)",
-            "detail": "Scale degrees, EQ Sniper, Tone Cracker, Touch Neck, Soundcheck and NeuroForge drills now open in an Ear Gym window inside FretForge (header button, / search or #eargym links). EarForge progress carries over and weak-degree Rx lands straight on the 3D Highway."
-          }
-        ]
-      },
-      "GUITARFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "37a4ab6",
-            "dateIso": "2026-12-11T04:37:14-07:00",
-            "subject": "Suite: split LLabsSTUDIO DAW, fold EarForge into FretForge Ear Gym, retarget tours/launcher/desktop/release tooling"
-          }
-        ],
-        "publishedSwBuild": 852,
-        "targetSwBuild": 853,
-        "updatedAt": "2026-12-11T04:37:14-07:00",
-        "items": [
-          {
-            "tag": "SUITE",
-            "title": "5-app switcher now includes LLabsSTUDIO",
-            "detail": "Top bezel, launcher, Quartet Hub, tours & Feature Academy, /daw and /studio commands and the desktop app now list LLabsSTUDIO in place of EarForge; legacy EarForge links open FretForge's Ear Gym."
-          }
-        ]
-      },
-      "PRECISION_STROBE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "29db0ed",
-            "dateIso": "2026-12-11T04:37:06-07:00",
-            "subject": "Suite: LLabsSTUDIO replaces EarForge (shared modules, store config, Android package queries)"
-          }
-        ],
-        "publishedSwBuild": 119,
-        "targetSwBuild": 120,
-        "updatedAt": "2026-12-11T04:37:06-07:00",
-        "items": [
-          {
-            "tag": "SUITE",
-            "title": "Suite lineup update",
-            "detail": "App switcher, suite catalog and Android companion detection now include LLabsSTUDIO; EarForge shortcuts open the Ear Gym inside FretForge."
-          }
-        ]
-      },
-      "LLABS_STUDIO": {
-        "commitsAhead": 0,
-        "commits": [],
-        "publishedSwBuild": null,
-        "targetSwBuild": 1,
-        "updatedAt": "2026-12-11T11:37:57Z",
-        "items": [
-          {
-            "tag": "NEW APP",
-            "title": "LLabsSTUDIO flagship DAW",
-            "detail": "Record, arrange, mix & automate in a dedicated app: opens straight into the Pro DAW with EZ Producer and Visual Rig lenses, Dry-DI re-amping, 6-Stem AI isolation, DrumForge and -14 LUFS bounces."
-          },
-          {
-            "tag": "ROUND-TRIP",
-            "title": "Rig handoff from ToneForge",
-            "detail": "Rigs sent from ToneForge arrive on the selected track (\"Rig received from ToneForge\"), and the context button jumps back to ToneForge to capture or dial a new amp."
-          }
-        ]
-      }
-    }
+    "latestHighlights": [],
+    "totalItems": 0,
+    "apps": {}
   },
   "plugins": {
     "win": {
       "version": "3.7.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "764c9f05218a",
+      "sha256": "26ec44bdf157",
       "sizeMb": "0.46",
-      "updatedAt": "2026-12-11T02:41:22Z"
+      "updatedAt": "2026-12-11T11:52:22Z"
     },
     "mac": {
       "version": "2.1.0",
