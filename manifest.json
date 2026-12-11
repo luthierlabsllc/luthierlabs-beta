@@ -1,6 +1,6 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-11T02:41:22Z",
+  "updatedAt": "2026-12-11T11:37:57Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
@@ -2357,6 +2357,9 @@
     },
     "EARFORGE": {
       "version": "1.1.0",
+      "retired": true,
+      "retiredInto": "FRETFORGE",
+      "retiredNote": "EarForge now lives inside FretForge as the Ear Gym.",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/EarForge-GoldenEarGym-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#earforge",
       "sha256": "5c0edcf9e009",
@@ -3288,13 +3291,117 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-11T02:41:24Z",
+    "updatedAt": "2026-12-11T11:37:57Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "⚙️ SETTINGS MENU CLEANUP, VISUAL-MODE QUICK PILLS & CLEANER TOP BEZEL",
-    "summary": "Removes the Setlist pill from the top row across all 5 apps (moving it cleanly inside Settings -> Suite Panels), organizes Display/Visual and Audio/Hardware settings inside the renamed Settings dropdown drawer, and adds 1-tap Phone/Tablet layout and Color Scheme quick pills right on the top bezel.",
-    "latestHighlights": [],
-    "totalItems": 0,
-    "apps": {}
+    "highlightsTitle": "🎚️ NEW FLAGSHIP DAW: LLabsSTUDIO JOINS THE SUITE · EARFORGE MOVES INTO FRETFORGE",
+    "summary": "The full multi-track DAW now lives in its own flagship app, LLabsSTUDIO (com.luthierlab.studio, /studio/). ToneForge focuses on neural amps, capture & tone clone and hands your rig to LLabsSTUDIO in one tap. EarForge is retired as a standalone app — all its drills now open as the Ear Gym inside FretForge, with your progress carried over.",
+    "latestHighlights": [
+      "LLabsSTUDIO flagship DAW: Pro DAW, EZ Producer & Visual Rig with re-amping, 6-Stem AI & DrumForge",
+      "ToneForge: new \"Record & Mix in LLabsSTUDIO\" rig handoff; DAW lenses moved to LLabsSTUDIO",
+      "FretForge: built-in Ear Gym replaces the standalone EarForge app (old links redirect)"
+    ],
+    "totalItems": 6,
+    "apps": {
+      "TONEFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "0684223",
+            "dateIso": "2026-12-11T04:37:11-07:00",
+            "subject": "ToneForge: host-gate DAW lenses to LLabsSTUDIO, add Record & Mix in LLabsSTUDIO handoff"
+          }
+        ],
+        "publishedSwBuild": 548,
+        "targetSwBuild": 549,
+        "updatedAt": "2026-12-11T04:37:11-07:00",
+        "items": [
+          {
+            "tag": "FOCUS",
+            "title": "Record & Mix in LLabsSTUDIO handoff",
+            "detail": "ToneForge now centres on neural amps, Visual Rig, Capture & Tone Clone. The Pro DAW and EZ Producer lenses moved to LLabsSTUDIO; one tap carries your current amp, cab and pedal chain there."
+          }
+        ]
+      },
+      "FRETFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "ad02926",
+            "dateIso": "2026-12-11T04:37:09-07:00",
+            "subject": "FretForge: built-in Ear Gym (EarForge folded in) + LLabsSTUDIO suite wiring"
+          }
+        ],
+        "publishedSwBuild": 157,
+        "targetSwBuild": 158,
+        "updatedAt": "2026-12-11T04:37:09-07:00",
+        "items": [
+          {
+            "tag": "NEW",
+            "title": "Built-in Ear Gym (formerly EarForge)",
+            "detail": "Scale degrees, EQ Sniper, Tone Cracker, Touch Neck, Soundcheck and NeuroForge drills now open in an Ear Gym window inside FretForge (header button, / search or #eargym links). EarForge progress carries over and weak-degree Rx lands straight on the 3D Highway."
+          }
+        ]
+      },
+      "GUITARFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "37a4ab6",
+            "dateIso": "2026-12-11T04:37:14-07:00",
+            "subject": "Suite: split LLabsSTUDIO DAW, fold EarForge into FretForge Ear Gym, retarget tours/launcher/desktop/release tooling"
+          }
+        ],
+        "publishedSwBuild": 852,
+        "targetSwBuild": 853,
+        "updatedAt": "2026-12-11T04:37:14-07:00",
+        "items": [
+          {
+            "tag": "SUITE",
+            "title": "5-app switcher now includes LLabsSTUDIO",
+            "detail": "Top bezel, launcher, Quartet Hub, tours & Feature Academy, /daw and /studio commands and the desktop app now list LLabsSTUDIO in place of EarForge; legacy EarForge links open FretForge's Ear Gym."
+          }
+        ]
+      },
+      "PRECISION_STROBE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "29db0ed",
+            "dateIso": "2026-12-11T04:37:06-07:00",
+            "subject": "Suite: LLabsSTUDIO replaces EarForge (shared modules, store config, Android package queries)"
+          }
+        ],
+        "publishedSwBuild": 119,
+        "targetSwBuild": 120,
+        "updatedAt": "2026-12-11T04:37:06-07:00",
+        "items": [
+          {
+            "tag": "SUITE",
+            "title": "Suite lineup update",
+            "detail": "App switcher, suite catalog and Android companion detection now include LLabsSTUDIO; EarForge shortcuts open the Ear Gym inside FretForge."
+          }
+        ]
+      },
+      "LLABS_STUDIO": {
+        "commitsAhead": 0,
+        "commits": [],
+        "publishedSwBuild": null,
+        "targetSwBuild": 1,
+        "updatedAt": "2026-12-11T11:37:57Z",
+        "items": [
+          {
+            "tag": "NEW APP",
+            "title": "LLabsSTUDIO flagship DAW",
+            "detail": "Record, arrange, mix & automate in a dedicated app: opens straight into the Pro DAW with EZ Producer and Visual Rig lenses, Dry-DI re-amping, 6-Stem AI isolation, DrumForge and -14 LUFS bounces."
+          },
+          {
+            "tag": "ROUND-TRIP",
+            "title": "Rig handoff from ToneForge",
+            "detail": "Rigs sent from ToneForge arrive on the selected track (\"Rig received from ToneForge\"), and the context button jumps back to ToneForge to capture or dial a new amp."
+          }
+        ]
+      }
+    }
   },
   "plugins": {
     "win": {

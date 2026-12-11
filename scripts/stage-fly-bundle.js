@@ -11,7 +11,8 @@
  *      /toneforge/        <- ../ToneForge-Studio/www
  *      /fretforge/        <- ../GuitarTutor-Coach/www
  *      /precision-strobe/ <- ../PrecisionStrobe-Tuner/www
- *      /earforge/         <- ../EarForge-Gym/www
+ *      /studio/           <- ../LLabsSTUDIO/www
+ *    (/earforge/ is retired: fly-server redirects it to /fretforge/#eargym)
  */
 
 const fs = require('fs');
@@ -26,7 +27,7 @@ const APP_BUNDLES = Object.freeze([
   { slug: 'toneforge',        repoDir: 'ToneForge-Studio',      requireFiles: ['index.html'] },
   { slug: 'fretforge',        repoDir: 'GuitarTutor-Coach',     requireFiles: ['index.html'] },
   { slug: 'precision-strobe', repoDir: 'PrecisionStrobe-Tuner', requireFiles: ['index.html'] },
-  { slug: 'earforge',         repoDir: 'EarForge-Gym',          requireFiles: ['index.html'] }
+  { slug: 'studio',           repoDir: 'LLabsSTUDIO',           requireFiles: ['index.html'] }
 ]);
 
 const SKIP_NAMES = new Set([

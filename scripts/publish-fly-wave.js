@@ -57,7 +57,7 @@ const APP_CARD_IDS = Object.freeze({
   TONEFORGE: 'toneforge',
   FRETFORGE: 'fretforge',
   PRECISION_STROBE: 'strobe',
-  EARFORGE: 'earforge'
+  LLABS_STUDIO: 'studio'
 });
 
 function parseArgs(argv) {
@@ -327,7 +327,7 @@ function buildFlyNativeManifest(sourceManifest, opts) {
   if (manifest.apps && typeof manifest.apps === 'object') {
     for (const [appId, app] of Object.entries(manifest.apps)) {
       if (!app || typeof app !== 'object') continue;
-      const cardId = APP_CARD_IDS[appId];
+      const cardId = APP_CARD_IDS[appId] || (app.retired && app.retiredInto ? APP_CARD_IDS[app.retiredInto] : '');
       if (cardId) {
         app.hubAnchorUrl = `${cleanBaseUrl}/#${cardId}`;
       }

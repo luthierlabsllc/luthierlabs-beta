@@ -271,7 +271,7 @@ async function runTests() {
   fs.writeFileSync(path.join(publicDir, 'index.html'), '<!doctype html><html><body>Hub Root</body></html>');
   fs.writeFileSync(path.join(publicDir, 'sw.js'), "const CACHE_NAME = 'll-test-v1';\n");
 
-  for (const slug of ['guitarforge', 'toneforge', 'fretforge', 'precision-strobe', 'earforge']) {
+  for (const slug of ['guitarforge', 'toneforge', 'fretforge', 'precision-strobe', 'studio']) {
     const dir = path.join(publicDir, slug);
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, 'index.html'), `<!doctype html><title>${slug}</title>` + 'A'.repeat(2048));
@@ -490,11 +490,27 @@ async function runTests() {
     ok('PUT /api/admin/releases + SHA-256 guard + GET/HEAD /releases + HTTP 206 Partial Content');
 
     // 2d. Static PWA directory redirects, /quartet-hub.html redirect, Cache-Control & Gzip
-    for (const slug of ['guitarforge', 'toneforge', 'fretforge', 'precision-strobe', 'earforge']) {
+    for (const slug of ['guitarforge', 'toneforge', 'fretforge', 'precision-strobe', 'studio']) {
       const redir = await httpRequestRaw(port, { reqPath: `/${slug}?from=hub` });
       assert.strictEqual(redir.statusCode, 301);
       assert.strictEqual(redir.headers.location, `/${slug}/?from=hub`);
     }
+
+    // Retired EarForge: every /earforge URL lands in the FretForge Ear Gym; its old SW is replaced by a kill-switch.
+    for (const [reqPath, expectLoc] of [
+      ['/earforge', '/fretforge/#eargym'],
+      ['/earforge/', '/fretforge/#eargym'],
+      ['/earforge/index.html', '/fretforge/#eargym'],
+      ['/earforge/?drill=DRILL_EQ_SNIPER', '/fretforge/#eargym=DRILL_EQ_SNIPER']
+    ]) {
+      const efRedir = await httpRequestRaw(port, { reqPath });
+      assert.strictEqual(efRedir.statusCode, 302, `Expected 302 for retired ${reqPath}`);
+      assert.strictEqual(efRedir.headers.location, expectLoc);
+    }
+    const efSw = await httpRequestRaw(port, { reqPath: '/earforge/sw.js' });
+    assert.strictEqual(efSw.statusCode, 200);
+    assert(/javascript/.test(String(efSw.headers['content-type'])), 'Kill-switch SW must be served as JavaScript');
+    assert(efSw.buffer.toString('utf8').includes('registration.unregister()'), 'Kill-switch SW must unregister the retired EarForge worker');
 
     const qhRedir = await httpRequestRaw(port, { reqPath: '/quartet-hub.html?split=1' });
     assert.strictEqual(qhRedir.statusCode, 302);
@@ -569,11 +585,11 @@ async function runTests() {
     fs.mkdirSync(localApkDir, { recursive: true });
 
     // Host a fake "upstream backfill" binary on our local server first
-    const backfillBytes = Buffer.from('FAKE_BACKFILL_EARFORGE_APK_' + 'X'.repeat(512), 'utf8');
+    const backfillBytes = Buffer.from('FAKE_BACKFILL_LLABS_STUDIO_APK_' + 'X'.repeat(512), 'utf8');
     const backfillSha = crypto.createHash('sha256').update(backfillBytes).digest('hex');
     await httpRequestRaw(port, {
       method: 'PUT',
-      reqPath: '/api/admin/releases/v1.0.9/EarForge-GoldenEarGym-v1.1.0.apk',
+      reqPath: '/api/admin/releases/v1.0.9/LLabsSTUDIO-v1.1.0.apk',
       headers: { Authorization: `Bearer ${TEST_TOKEN}`, 'X-Expected-SHA256': backfillSha },
       body: backfillBytes
     });
@@ -590,10 +606,10 @@ async function runTests() {
       updatedAt: '2026-12-07T00:00:00Z',
       hubUrl: 'https://luthierlabsllc.github.io/luthierlabs-beta/',
       apps: {
-        EARFORGE: {
+        LLABS_STUDIO: {
           version: '1.1.0',
-          apkUrl: `${baseUrlLocal}/releases/v1.0.9/EarForge-GoldenEarGym-v1.1.0.apk`,
-          hubAnchorUrl: 'https://luthierlabsllc.github.io/luthierlabs-beta/#earforge',
+          apkUrl: `${baseUrlLocal}/releases/v1.0.9/LLabsSTUDIO-v1.1.0.apk`,
+          hubAnchorUrl: 'https://luthierlabsllc.github.io/luthierlabs-beta/#studio',
           sha256: backfillSha.slice(0, 12),
           sizeMb: '0.00',
           releaseHistory: []
@@ -619,7 +635,7 @@ async function runTests() {
       }
     }, null, 2));
 
-    // Delete desktop.win backfill target for this quick test so only EARFORGE backfills from local
+    // Delete desktop.win backfill target for this quick test so only LLABS_STUDIO backfills from local
     const testManObj = JSON.parse(fs.readFileSync(testManifestPath, 'utf8'));
     testManObj.desktop.win.exeUrl = '';
     fs.writeFileSync(testManifestPath, JSON.stringify(testManObj, null, 2));
@@ -639,12 +655,12 @@ async function runTests() {
     assert.strictEqual(waveRes.uploadedBinaries.length, 2);
     assert.strictEqual(waveRes.flyManifest.hubUrl, `${baseUrlLocal}/`);
     assert.strictEqual(
-      waveRes.flyManifest.apps.EARFORGE.apkUrl,
-      `${baseUrlLocal}/releases/v1.1.0/EarForge-GoldenEarGym-v1.1.0.apk`
+      waveRes.flyManifest.apps.LLABS_STUDIO.apkUrl,
+      `${baseUrlLocal}/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk`
     );
     assert.strictEqual(
-      waveRes.flyManifest.apps.EARFORGE.hubAnchorUrl,
-      `${baseUrlLocal}/#earforge`
+      waveRes.flyManifest.apps.LLABS_STUDIO.hubAnchorUrl,
+      `${baseUrlLocal}/#studio`
     );
     assert.strictEqual(
       waveRes.flyManifest.plugins.win.zipUrl,
@@ -652,7 +668,7 @@ async function runTests() {
     );
 
     const backfilledOnFly = await httpRequestRaw(port, {
-      reqPath: '/releases/v1.1.0/EarForge-GoldenEarGym-v1.1.0.apk'
+      reqPath: '/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk'
     });
     assert.strictEqual(backfilledOnFly.statusCode, 200);
     assert(backfilledOnFly.buffer.equals(backfillBytes));
@@ -717,7 +733,7 @@ async function runTests() {
   function simulateFirstScriptForHost(hostname) {
     const cards = {};
     const pluginRowObj = { id: 'toneforge-plugins-row' };
-    ['desktop-win', 'guitarforge', 'toneforge', 'fretforge', 'strobe', 'earforge'].forEach((id) => {
+    ['desktop-win', 'guitarforge', 'toneforge', 'fretforge', 'strobe', 'studio'].forEach((id) => {
       const links = [{
         href: `https://luthierlabsllc.github.io/${id}/`,
         closest: () => null
@@ -768,7 +784,7 @@ async function runTests() {
   );
   assert.strictEqual(flySim.cards.fretforge._links[0].href, './fretforge/');
   assert.strictEqual(flySim.cards.strobe._links[0].href, './precision-strobe/');
-  assert.strictEqual(flySim.cards.earforge._links[0].href, './earforge/');
+  assert.strictEqual(flySim.cards.studio._links[0].href, './studio/');
 
   const ghSim = simulateFirstScriptForHost('luthierlabsllc.github.io');
   assert.strictEqual(ghSim.baseUrl, 'https://luthierlabsllc.github.io/luthierlabs-beta/');

@@ -36,7 +36,7 @@ const SUITE_APP_REPOS = {
   TONEFORGE: 'ToneForge-Studio',
   FRETFORGE: 'GuitarTutor-Coach',
   PRECISION_STROBE: 'PrecisionStrobe-Tuner',
-  EARFORGE: 'EarForge-Gym'
+  LLABS_STUDIO: 'LLabsSTUDIO'
 };
 
 const APP_CARD_IDS = {
@@ -44,7 +44,7 @@ const APP_CARD_IDS = {
   TONEFORGE: 'toneforge',
   FRETFORGE: 'fretforge',
   PRECISION_STROBE: 'strobe',
-  EARFORGE: 'earforge'
+  LLABS_STUDIO: 'studio'
 };
 
 function readZipEntry(buf, entryName) {
@@ -388,6 +388,33 @@ function applyApkInfoToApp(app, info, notes, stampIso) {
   return true;
 }
 
+// Apps that may not have a manifest entry yet (first release wave). Entries are created on demand so
+// the live manifest never advertises an app before its first APK is published.
+const SUITE_APP_SEEDS = {
+  LLABS_STUDIO: { apkFileName: 'LLabsSTUDIO-v1.1.0.apk', cardId: 'studio' }
+};
+
+function ensureSuiteAppSeeds(manifest) {
+  if (!manifest.apps || typeof manifest.apps !== 'object') manifest.apps = {};
+  for (const [appId, seed] of Object.entries(SUITE_APP_SEEDS)) {
+    if (manifest.apps[appId]) continue;
+    manifest.apps[appId] = {
+      version: '1.1.0',
+      apkUrl: 'https://luthierlabs-suite.fly.dev/releases/v1.1.0/' + seed.apkFileName,
+      hubAnchorUrl: 'https://luthierlabs-suite.fly.dev/#' + seed.cardId,
+      sha256: '',
+      sizeMb: '',
+      releaseSeq: 0,
+      androidVersionCode: 0,
+      swBuild: 0,
+      updatedAt: null,
+      whatsNew: [],
+      releaseHistory: []
+    };
+  }
+  return manifest;
+}
+
 function refreshIndexHtml(html, manifest) {
   let out = html;
   for (const [appId, cardId] of Object.entries(APP_CARD_IDS)) {
@@ -395,8 +422,8 @@ function refreshIndexHtml(html, manifest) {
     if (!app) continue;
     const re = new RegExp('(<article class="card" id="' + cardId + '"[\\s\\S]*?</article>)');
     out = out.replace(re, (block) => block
-      .replace(/<span>[\d.]+ MB<\/span>/, '<span>' + app.sizeMb + ' MB</span>')
-      .replace(/SHA256: [0-9a-f]{6,64}/, 'SHA256: ' + app.sha256));
+      .replace(/<span>(?:[\d.]+ MB|Pending first wave)<\/span>/, '<span>' + app.sizeMb + ' MB</span>')
+      .replace(/SHA256: (?:[0-9a-f]{6,64}|pending)/, 'SHA256: ' + app.sha256));
   }
   const win = manifest.desktop && manifest.desktop.win;
   if (win && win.sizeMb && win.sha256) {
@@ -430,8 +457,13 @@ function main() {
   const upcomingDetails = readCuratedDetailsSafe(null);
   const stampIso = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
   const changed = [];
+  ensureSuiteAppSeeds(manifest);
 
   for (const [appId, app] of Object.entries(manifest.apps)) {
+    if (app && app.retired) {
+      console.log(`- ${appId}: retired${app.retiredInto ? ' into ' + app.retiredInto : ''}, skipped`);
+      continue;
+    }
     const fileName = path.basename(String(app.apkUrl || ''));
     const apkPath = path.join(args.apkDir, fileName);
     if (!fileName || !fs.existsSync(apkPath)) {
@@ -484,6 +516,11 @@ function main() {
     }
   }
 
+  for (const appId of Object.keys(SUITE_APP_SEEDS)) {
+    const seeded = manifest.apps[appId];
+    if (seeded && !seeded.sha256 && !(seeded.releaseSeq > 0)) delete manifest.apps[appId];
+  }
+
   if (!changed.length) {
     console.log('No APK or Desktop installer changes detected — manifest.json left untouched.');
     return;
@@ -526,6 +563,8 @@ module.exports = {
   resolveAutoNotesForApp,
   notesForApp,
   applyApkInfoToApp,
+  ensureSuiteAppSeeds,
+  SUITE_APP_SEEDS,
   refreshIndexHtml
 };
 

@@ -29,7 +29,11 @@
  *   node scripts/release-wave.js
  *   node scripts/release-wave.js --skip-desktop
  *   node scripts/release-wave.js --skip-fly
- *   node scripts/release-wave.js --only EARFORGE,PRECISION_STROBE
+ *   node scripts/release-wave.js --only LLABS_STUDIO,PRECISION_STROBE
+ *
+ * Suite (5 apps): LLabsSTUDIO (flagship DAW), Precision Strobe, FretForge (incl. the Ear Gym that
+ * replaced the retired standalone EarForge app), ToneForge, GuitarForge. LLabsSTUDIO's src/ mirrors
+ * ToneForge-Studio/src (run LuthierLab-Architect/scripts/sync-studio-from-toneforge.js before a wave).
  */
 
 const fs = require('fs');
@@ -49,12 +53,12 @@ const PRIVATE_BETA_TAG = 'beta-1.1.0';
 // Ordered intentionally: 4 sibling pillars push FIRST; LuthierLab-Architect pushes LAST.
 const SUITE_WAVE_ORDER = [
   {
-    appId: 'EARFORGE',
-    dir: 'EarForge-Gym',
-    ghRepo: 'luthierlabsllc/earforge-gym',
+    appId: 'LLABS_STUDIO',
+    dir: 'LLabsSTUDIO',
+    ghRepo: 'luthierlabsllc/llabs-studio',
     apkWorkflow: 'build-apk.yml',
-    apkArtifact: 'EarForge-Gym-Android-APK',
-    apkFileName: 'EarForge-GoldenEarGym-v1.1.0.apk'
+    apkArtifact: 'LLabsSTUDIO-Android-APK',
+    apkFileName: 'LLabsSTUDIO-v1.1.0.apk'
   },
   {
     appId: 'PRECISION_STROBE',
@@ -112,8 +116,16 @@ const ALIAS_MAP = {
   STROBE: 'PRECISION_STROBE',
   PRECISION_STROBE: 'PRECISION_STROBE',
   TUNER: 'PRECISION_STROBE',
-  EF: 'EARFORGE',
-  EARFORGE: 'EARFORGE'
+  LS: 'LLABS_STUDIO',
+  STUDIO: 'LLABS_STUDIO',
+  DAW: 'LLABS_STUDIO',
+  LLABSSTUDIO: 'LLABS_STUDIO',
+  LLABS_STUDIO: 'LLABS_STUDIO'
+};
+
+const RETIRED_APP_IDS = {
+  EF: 'EarForge was retired into FretForge (Ear Gym) — release FRETFORGE instead.',
+  EARFORGE: 'EarForge was retired into FretForge (Ear Gym) — release FRETFORGE instead.'
 };
 
 function requireWaveOptionValue(flag, nextArg) {
@@ -133,6 +145,9 @@ function parseWaveOnlySet(raw) {
     throw new Error('Option --only requires at least one Suite app identifier');
   }
   for (const id of resolved) {
+    if (RETIRED_APP_IDS[id]) {
+      throw new Error('Retired --only app identifier: ' + id + '. ' + RETIRED_APP_IDS[id]);
+    }
     if (!SUITE_WAVE_ORDER.some((s) => s.appId === id)) {
       throw new Error('Unknown --only app identifier: ' + id);
     }
@@ -348,14 +363,26 @@ function inspectRepoGitState(spec, manifest) {
   if (!fs.existsSync(repoPath)) {
     throw new Error(`Missing sibling repo directory: ${repoPath}`);
   }
-  const branch = runCmd('git', ['rev-parse', '--abbrev-ref', 'HEAD'], repoPath);
-  const headSha = runCmd('git', ['rev-parse', 'HEAD'], repoPath);
+  const branch = runCmd('git', ['symbolic-ref', '--short', 'HEAD'], repoPath, true) ||
+    runCmd('git', ['rev-parse', '--abbrev-ref', 'HEAD'], repoPath);
+  const headSha = runCmd('git', ['rev-parse', '--verify', '--quiet', 'HEAD'], repoPath, true) || '';
   const dirty = runCmd('git', ['status', '--porcelain'], repoPath);
-  const counts = runCmd('git', ['rev-list', '--left-right', '--count', 'origin/main...HEAD'], repoPath);
-  const [behindStr, aheadStr] = (counts || '0\t0').split(/\s+/);
-  const commitsBehind = parseInt(behindStr, 10) || 0;
-  const commitsAhead = parseInt(aheadStr, 10) || 0;
-  const aheadSubjects = commitsAhead > 0 ? readGitCommitsAheadList(repoPath) : [];
+  // New repos (e.g. LLabsSTUDIO's first wave) have no origin/main yet: everything local is "ahead".
+  const hasUpstream = Boolean(runCmd('git', ['rev-parse', '--verify', '--quiet', 'origin/main'], repoPath, true));
+  let commitsBehind = 0;
+  let commitsAhead = 0;
+  let aheadSubjects = [];
+  if (hasUpstream) {
+    const counts = runCmd('git', ['rev-list', '--left-right', '--count', 'origin/main...HEAD'], repoPath);
+    const [behindStr, aheadStr] = (counts || '0\t0').split(/\s+/);
+    commitsBehind = parseInt(behindStr, 10) || 0;
+    commitsAhead = parseInt(aheadStr, 10) || 0;
+    aheadSubjects = commitsAhead > 0 ? readGitCommitsAheadList(repoPath) : [];
+  } else if (headSha) {
+    commitsAhead = parseInt(runCmd('git', ['rev-list', '--count', 'HEAD'], repoPath, true) || '0', 10) || 0;
+    const rawSubjects = runCmd('git', ['log', '-n', '20', '--pretty=format:%s'], repoPath, true);
+    aheadSubjects = rawSubjects ? rawSubjects.split(/\r?\n/).map((s) => s.trim()).filter(Boolean) : [];
+  }
   const localSwBuild = parseSwBuildFromFile(path.join(repoPath, 'sw.js'));
   const pubApp = manifest.apps && manifest.apps[spec.appId];
   const pubHist = (pubApp && Array.isArray(pubApp.releaseHistory)) ? pubApp.releaseHistory : [];
@@ -370,7 +397,8 @@ function inspectRepoGitState(spec, manifest) {
     repoPath,
     branch,
     headSha,
-    shortSha: headSha.slice(0, 7),
+    hasUpstream,
+    shortSha: headSha ? headSha.slice(0, 7) : '(no commits)',
     isClean: dirty.length === 0,
     dirtySummary: dirty,
     commitsBehind,
@@ -522,6 +550,7 @@ async function main() {
 
   console.log('=== LuthierLabs 5-App Suite Release Wave Preflight ===');
   console.log(`Build Mode: ${opts.local ? '100% LOCAL PC BUILD (0.0 GitHub Actions min)' : 'REMOTE GITHUB ACTIONS (--allow-github-actions)'}`);
+  const preflightErrors = [];
   for (const t of targets) {
     const unbuiltCount = Array.isArray(t.unbuiltCommits) ? t.unbuiltCommits.length : 0;
     console.log(
@@ -530,14 +559,17 @@ async function main() {
       `${t.isClean ? 'CLEAN' : 'DIRTY'} | ${t.apkFileName}`
     );
     if (!t.isClean) {
-      throw new Error(`${t.dir} has uncommitted changes:\n${t.dirtySummary}`);
+      preflightErrors.push(`${t.dir} has uncommitted changes:\n${t.dirtySummary}`);
+    } else if (t.branch !== 'main') {
+      preflightErrors.push(`${t.dir} is on branch "${t.branch}" (expected "main")`);
+    } else if (t.commitsBehind > 0) {
+      preflightErrors.push(`${t.dir} is ${t.commitsBehind} commit(s) behind origin/main — rebase before releasing.`);
+    } else if (!t.headSha) {
+      preflightErrors.push(`${t.dir} has no commits yet — commit before releasing.`);
     }
-    if (t.branch !== 'main') {
-      throw new Error(`${t.dir} is on branch "${t.branch}" (expected "main")`);
-    }
-    if (t.commitsBehind > 0) {
-      throw new Error(`${t.dir} is ${t.commitsBehind} commit(s) behind origin/main — rebase before releasing.`);
-    }
+  }
+  if (preflightErrors.length) {
+    throw new Error(preflightErrors.join('\n\n'));
   }
 
   const toBuild = targets.filter((t) =>
@@ -637,7 +669,7 @@ async function main() {
         for (const t of toBuild) {
           if (t.commitsAhead > 0) {
             console.log(`→ Pushing ${t.dir} (${t.commitsAhead} commits ahead) -> ${t.ghRepo} main...`);
-            runCmd('git', ['push', 'origin', 'main'], t.repoPath);
+            runCmd('git', t.hasUpstream === false ? ['push', '-u', 'origin', 'main'] : ['push', 'origin', 'main'], t.repoPath);
           } else {
             console.log(`= ${t.dir} already pushed to origin/main (${t.shortSha}).`);
           }
@@ -717,7 +749,7 @@ async function main() {
           for (const t of siblingTargets) {
             if (t.commitsAhead > 0) {
               console.log(`→ Pushing ${t.dir} (${t.commitsAhead} commits ahead) -> ${t.ghRepo} main...`);
-              runCmd('git', ['push', 'origin', 'main'], t.repoPath);
+              runCmd('git', t.hasUpstream === false ? ['push', '-u', 'origin', 'main'] : ['push', 'origin', 'main'], t.repoPath);
             }
           }
           await sleep(8000);

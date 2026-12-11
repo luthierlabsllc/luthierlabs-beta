@@ -1,15 +1,60 @@
 {
   "releaseWindow": "Queued for Next Build Wave",
-  "highlightsTitle": "⚙️ SETTINGS MENU CLEANUP, VISUAL-MODE QUICK PILLS & CLEANER TOP BEZEL",
-  "summary": "Removes the Setlist pill from the top row across all 5 apps (moving it cleanly inside Settings -> Suite Panels), organizes Display/Visual and Audio/Hardware settings inside the renamed Settings dropdown drawer, and adds 1-tap Phone/Tablet layout and Color Scheme quick pills right on the top bezel.",
-  "latestHighlights": [],
+  "highlightsTitle": "🎚️ NEW FLAGSHIP DAW: LLabsSTUDIO JOINS THE SUITE · EARFORGE MOVES INTO FRETFORGE",
+  "summary": "The full multi-track DAW now lives in its own flagship app, LLabsSTUDIO (com.luthierlab.studio, /studio/). ToneForge focuses on neural amps, capture & tone clone and hands your rig to LLabsSTUDIO in one tap. EarForge is retired as a standalone app — all its drills now open as the Ear Gym inside FretForge, with your progress carried over.",
+  "latestHighlights": [
+    "LLabsSTUDIO flagship DAW: Pro DAW, EZ Producer & Visual Rig with re-amping, 6-Stem AI & DrumForge",
+    "ToneForge: new \"Record & Mix in LLabsSTUDIO\" rig handoff; DAW lenses moved to LLabsSTUDIO",
+    "FretForge: built-in Ear Gym replaces the standalone EarForge app (old links redirect)"
+  ],
   "apps": {
+    "LLABS_STUDIO": [
+      {
+        "tag": "NEW APP",
+        "title": "LLabsSTUDIO flagship DAW",
+        "detail": "Record, arrange, mix & automate in a dedicated app: opens straight into the Pro DAW with EZ Producer and Visual Rig lenses, Dry-DI re-amping, 6-Stem AI isolation, DrumForge and -14 LUFS bounces."
+      },
+      {
+        "tag": "ROUND-TRIP",
+        "title": "Rig handoff from ToneForge",
+        "detail": "Rigs sent from ToneForge arrive on the selected track (\"Rig received from ToneForge\"), and the context button jumps back to ToneForge to capture or dial a new amp."
+      }
+    ],
+    "TONEFORGE": [
+      {
+        "tag": "FOCUS",
+        "title": "Record & Mix in LLabsSTUDIO handoff",
+        "detail": "ToneForge now centres on neural amps, Visual Rig, Capture & Tone Clone. The Pro DAW and EZ Producer lenses moved to LLabsSTUDIO; one tap carries your current amp, cab and pedal chain there."
+      }
+    ],
+    "FRETFORGE": [
+      {
+        "tag": "NEW",
+        "title": "Built-in Ear Gym (formerly EarForge)",
+        "detail": "Scale degrees, EQ Sniper, Tone Cracker, Touch Neck, Soundcheck and NeuroForge drills now open in an Ear Gym window inside FretForge (header button, / search or #eargym links). EarForge progress carries over and weak-degree Rx lands straight on the 3D Highway."
+      }
+    ],
+    "GUITARFORGE": [
+      {
+        "tag": "SUITE",
+        "title": "5-app switcher now includes LLabsSTUDIO",
+        "detail": "Top bezel, launcher, Quartet Hub, tours & Feature Academy, /daw and /studio commands and the desktop app now list LLabsSTUDIO in place of EarForge; legacy EarForge links open FretForge's Ear Gym."
+      }
+    ],
+    "PRECISION_STROBE": [
+      {
+        "tag": "SUITE",
+        "title": "Suite lineup update",
+        "detail": "App switcher, suite catalog and Android companion detection now include LLabsSTUDIO; EarForge shortcuts open the Ear Gym inside FretForge."
+      }
+    ],
     "PC_STUDIO": {
       "label": "PC Studio Desktop (.EXE)",
-      "title": "Settings Menu Cleanup, Visual-Mode Top Pills & Setlist Removed from Top Row Across All 5 Apps",
+      "title": "LLabsSTUDIO Added to the Desktop Suite & EarForge Folded into FretForge",
       "details": [
-        "Removed the Setlist pill from the top bezel row across Quartet 4.0 and all 5 embedded Suite apps (moved into Settings dropdown)",
-        "Reorganized Display & Visual + Audio & Hardware settings inside Settings and added 1-tap Phone/Tablet + Color Scheme quick pills on the top bezel"
+        "Desktop now bundles and launches LLabsSTUDIO (--app=studio / daw) alongside the other 4 apps",
+        "Old EarForge links and --app=earforge open FretForge's built-in Ear Gym",
+        "Settings menu cleanup with 1-tap Phone/Tablet + Color Scheme quick pills on the top bezel (from the previous wave)"
       ]
     }
   }

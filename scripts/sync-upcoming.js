@@ -26,7 +26,7 @@ const SUITE_REPOS = [
   { appId: 'FRETFORGE', dir: 'GuitarTutor-Coach' },
   { appId: 'GUITARFORGE', dir: 'LuthierLab-Architect' },
   { appId: 'PRECISION_STROBE', dir: 'PrecisionStrobe-Tuner' },
-  { appId: 'EARFORGE', dir: 'EarForge-Gym' }
+  { appId: 'LLABS_STUDIO', dir: 'LLabsSTUDIO' }
 ];
 
 function parseSwBuild(swPath) {
@@ -145,7 +145,9 @@ function syncUpcoming() {
     const localSwBuild = parseSwBuild(path.join(repoPath, 'sw.js'));
 
     const hasUnbuiltSw = localSwBuild != null && pubLatestSw != null && localSwBuild > pubLatestSw;
-    if (!commits.length && !hasUnbuiltSw && !dirtyApp) {
+    // A brand-new Suite app (e.g. LLabsSTUDIO before its first wave) has no manifest entry yet: stage it.
+    const neverPublished = !pubApp;
+    if (!commits.length && !hasUnbuiltSw && !dirtyApp && !neverPublished) {
       continue;
     }
 
@@ -164,7 +166,7 @@ function syncUpcoming() {
       commitsAhead: commits.length,
       commits: commits.map((c) => ({ hash: c.hash, dateIso: c.dateIso, subject: c.subject })),
       publishedSwBuild: pubLatestSw,
-      targetSwBuild: hasUnbuiltSw ? localSwBuild : (localSwBuild != null ? localSwBuild + 1 : null),
+      targetSwBuild: (hasUnbuiltSw || neverPublished) ? localSwBuild : (localSwBuild != null ? localSwBuild + 1 : null),
       updatedAt: dirtyApp
         ? new Date().toISOString().replace(/\.\d{3}Z$/, 'Z')
         : ((commits[0] && commits[0].dateIso) || new Date().toISOString().replace(/\.\d{3}Z$/, 'Z')),

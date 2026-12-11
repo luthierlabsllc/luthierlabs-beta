@@ -33,8 +33,31 @@ const APP_SUBDIRS = new Set([
   '/toneforge',
   '/fretforge',
   '/precision-strobe',
-  '/earforge'
+  '/studio'
 ]);
+
+// EarForge was retired into FretForge as the Ear Gym. Old /earforge/ links redirect there, and the
+// legacy service worker is replaced by a kill-switch that clears its caches and re-homes open tabs.
+const RETIRED_EARFORGE_PREFIX = '/earforge';
+const EARFORGE_KILL_SWITCH_SW = [
+  "self.addEventListener('install', function () { self.skipWaiting(); });",
+  "self.addEventListener('activate', function (event) {",
+  "  event.waitUntil((async function () {",
+  "    try { var keys = await caches.keys(); await Promise.all(keys.filter(function (k) { return /earforge/i.test(k); }).map(function (k) { return caches.delete(k); })); } catch (e) {}",
+  "    try { await self.registration.unregister(); } catch (e) {}",
+  "    try { var wins = await self.clients.matchAll({ type: 'window' }); wins.forEach(function (c) { c.navigate('/fretforge/#eargym'); }); } catch (e) {}",
+  "  })());",
+  "});"
+].join('\n') + '\n';
+
+function resolveRetiredEarForgeLocation(pathname, rawSearch) {
+  let drill = '';
+  try {
+    const sp = new URLSearchParams(String(rawSearch || '').replace(/^\?/, ''));
+    drill = String(sp.get('drill') || '').replace(/[^A-Za-z0-9_]/g, '');
+  } catch (_) {}
+  return '/fretforge/#eargym' + (drill ? '=' + drill : '');
+}
 
 const WS_RELAY_PATHS = new Set([
   '/studiomesh-ws',
@@ -766,6 +789,22 @@ function createFlyEdgeServer(opts) {
       return sendJson(res, 405, { ok: false, error: 'Method not allowed' });
     }
 
+    if (pathname === RETIRED_EARFORGE_PREFIX || pathname.startsWith(RETIRED_EARFORGE_PREFIX + '/')) {
+      if (pathname === RETIRED_EARFORGE_PREFIX + '/sw.js') {
+        res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+        res.setHeader('Cache-Control', 'no-cache');
+        res.setHeader('Service-Worker-Allowed', RETIRED_EARFORGE_PREFIX + '/');
+        res.writeHead(200);
+        res.end(method === 'HEAD' ? undefined : EARFORGE_KILL_SWITCH_SW);
+        return;
+      }
+      res.setHeader('Location', resolveRetiredEarForgeLocation(pathname, rawSearch));
+      res.setHeader('Cache-Control', 'no-cache');
+      res.writeHead(302);
+      res.end();
+      return;
+    }
+
     if (APP_SUBDIRS.has(pathname)) {
       res.setHeader('Location', `${pathname}/${rawSearch}`);
       res.setHeader('Cache-Control', 'no-cache');
@@ -1088,5 +1127,6 @@ module.exports = Object.assign(createFlyEdgeServer, {
   encodeWsFrame,
   tryConsumeWsFrames,
   APP_SUBDIRS,
+  resolveRetiredEarForgeLocation,
   WS_RELAY_PATHS
 });
