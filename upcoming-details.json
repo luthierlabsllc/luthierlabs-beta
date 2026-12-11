@@ -1,15 +1,15 @@
 {
   "releaseWindow": "Queued for Next Build Wave",
-  "highlightsTitle": "⚡ SURFACED CPU / GPU HARDWARE ACCELERATOR SWITCH ACROSS ALL 5 APPS & QUARTET HUB",
-  "summary": "Brings the CPU / GPU Hardware Accelerator governor out of the Engineering Lab drawer into the Unified 44px Top Bezel, Studio Menu 4-chip quick selector, Quartet 4.0 Launchpad, and Universal /gpu search—with live cross-tab sync and full Daylight Vellum contrast.",
+  "highlightsTitle": "⚙️ SETTINGS MENU CLEANUP, VISUAL-MODE QUICK PILLS & CLEANER TOP BEZEL",
+  "summary": "Removes the Setlist pill from the top row across all 5 apps (moving it cleanly inside Settings -> Suite Panels), organizes Display/Visual and Audio/Hardware settings inside the renamed Settings dropdown drawer, and adds 1-tap Phone/Tablet layout and Color Scheme quick pills right on the top bezel.",
   "latestHighlights": [],
   "apps": {
     "PC_STUDIO": {
       "label": "PC Studio Desktop (.EXE)",
-      "title": "Quartet 4.0 Launchpad & 5-App Unified Top Bezel CPU/GPU Hardware Accelerator Switch",
+      "title": "Settings Menu Cleanup, Visual-Mode Top Pills & Setlist Removed from Top Row Across All 5 Apps",
       "details": [
-        "Added live CPU/GPU accelerator button on Quartet 4.0 Launchpad and Unified Top Bezel across all 5 embedded Suite apps",
-        "Added 4-chip Auto / CPU Eco / GPU Bal / Ultra switcher in Studio Menu, /gpu search shortcut, and Daylight Vellum modal contrast"
+        "Removed the Setlist pill from the top bezel row across Quartet 4.0 and all 5 embedded Suite apps (moved into Settings dropdown)",
+        "Reorganized Display & Visual + Audio & Hardware settings inside Settings and added 1-tap Phone/Tablet + Color Scheme quick pills on the top bezel"
       ]
     }
   }

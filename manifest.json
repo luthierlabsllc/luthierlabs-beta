@@ -1,27 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-10T23:35:35Z",
+  "updatedAt": "2026-12-11T02:41:22Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "6bc41447d29b",
+      "sha256": "ea89cec4976e",
       "sizeMb": "8.35",
       "releaseHistory": [
-        {
-          "seq": 16,
-          "androidVersionCode": 2121,
-          "swBuild": 777,
-          "sha256": "f82bb770581f",
-          "sizeMb": "9.52",
-          "updatedAt": "2026-11-26T11:51:53Z",
-          "notes": [
-            "Automatic launch update check prompts with What's New & one-tap in-place update",
-            "Skip-this-build & Later options plus sibling app update alerts"
-          ]
-        },
         {
           "seq": 17,
           "androidVersionCode": 2122,
@@ -622,22 +610,33 @@
           "notes": [
             "Surface CPU/GPU hardware accelerator switch across Top Bezel, Studio Menu & Quartet Hub"
           ]
+        },
+        {
+          "seq": 66,
+          "androidVersionCode": 2174,
+          "swBuild": 852,
+          "sha256": "ea89cec4976e",
+          "sizeMb": "8.35",
+          "updatedAt": "2026-12-11T02:41:22Z",
+          "notes": [
+            "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill"
+          ]
         }
       ],
-      "releaseSeq": 65,
-      "androidVersionCode": 2173,
-      "swBuild": 851,
-      "updatedAt": "2026-12-10T23:35:35Z",
+      "releaseSeq": 66,
+      "androidVersionCode": 2174,
+      "swBuild": 852,
+      "updatedAt": "2026-12-11T02:41:22Z",
       "whatsNew": [
-        "Surface CPU/GPU hardware accelerator switch across Top Bezel, Studio Menu & Quartet Hub"
+        "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill"
       ]
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "4ed394e36088",
-      "sizeMb": "11.42",
+      "sha256": "e085ac0324fd",
+      "sizeMb": "11.43",
       "releaseHistory": [
         {
           "seq": 1,
@@ -1184,21 +1183,32 @@
           "notes": [
             "Surface CPU/GPU hardware accelerator switch in Top Bezel, Studio Menu & Vellum modal"
           ]
+        },
+        {
+          "seq": 47,
+          "androidVersionCode": 2091,
+          "swBuild": 548,
+          "sha256": "e085ac0324fd",
+          "sizeMb": "11.43",
+          "updatedAt": "2026-12-11T02:41:22Z",
+          "notes": [
+            "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill"
+          ]
         }
       ],
-      "releaseSeq": 46,
-      "androidVersionCode": 2090,
-      "swBuild": 547,
-      "updatedAt": "2026-12-10T23:35:35Z",
+      "releaseSeq": 47,
+      "androidVersionCode": 2091,
+      "swBuild": 548,
+      "updatedAt": "2026-12-11T02:41:22Z",
       "whatsNew": [
-        "Surface CPU/GPU hardware accelerator switch in Top Bezel, Studio Menu & Vellum modal"
+        "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill"
       ]
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "09f24c3f57f5",
+      "sha256": "dccd6c62dc84",
       "sizeMb": "11.08",
       "releaseHistory": [
         {
@@ -1768,21 +1778,32 @@
           "notes": [
             "Surface CPU/GPU hardware accelerator switch in Top Bezel, Studio Menu & Vellum modal"
           ]
+        },
+        {
+          "seq": 49,
+          "androidVersionCode": 2115,
+          "swBuild": 157,
+          "sha256": "dccd6c62dc84",
+          "sizeMb": "11.08",
+          "updatedAt": "2026-12-11T02:41:22Z",
+          "notes": [
+            "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill"
+          ]
         }
       ],
-      "releaseSeq": 48,
-      "androidVersionCode": 2114,
-      "swBuild": 156,
-      "updatedAt": "2026-12-10T23:35:35Z",
+      "releaseSeq": 49,
+      "androidVersionCode": 2115,
+      "swBuild": 157,
+      "updatedAt": "2026-12-11T02:41:22Z",
       "whatsNew": [
-        "Surface CPU/GPU hardware accelerator switch in Top Bezel, Studio Menu & Vellum modal"
+        "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill"
       ]
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "69edfc19c8db",
+      "sha256": "a45160b02d93",
       "sizeMb": "11.20",
       "releaseHistory": [
         {
@@ -2313,21 +2334,32 @@
           "notes": [
             "Surface CPU/GPU hardware accelerator switch in Top Bezel, Studio Menu & Vellum modal"
           ]
+        },
+        {
+          "seq": 46,
+          "androidVersionCode": 2097,
+          "swBuild": 119,
+          "sha256": "a45160b02d93",
+          "sizeMb": "11.20",
+          "updatedAt": "2026-12-11T02:41:22Z",
+          "notes": [
+            "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill"
+          ]
         }
       ],
-      "releaseSeq": 45,
-      "androidVersionCode": 2096,
-      "swBuild": 118,
-      "updatedAt": "2026-12-10T23:35:35Z",
+      "releaseSeq": 46,
+      "androidVersionCode": 2097,
+      "swBuild": 119,
+      "updatedAt": "2026-12-11T02:41:22Z",
       "whatsNew": [
-        "Surface CPU/GPU hardware accelerator switch in Top Bezel, Studio Menu & Vellum modal"
+        "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill"
       ]
     },
     "EARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/EarForge-GoldenEarGym-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#earforge",
-      "sha256": "61d5cf697fa6",
+      "sha256": "5c0edcf9e009",
       "sizeMb": "10.31",
       "releaseHistory": [
         {
@@ -2821,29 +2853,39 @@
           "notes": [
             "Surface CPU/GPU hardware accelerator switch in Top Bezel, Studio Menu & Vellum modal"
           ]
+        },
+        {
+          "seq": 43,
+          "androidVersionCode": 2054,
+          "swBuild": 263,
+          "sha256": "5c0edcf9e009",
+          "sizeMb": "10.31",
+          "updatedAt": "2026-12-11T02:41:22Z",
+          "notes": [
+            "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill"
+          ]
         }
       ],
-      "releaseSeq": 42,
-      "androidVersionCode": 2053,
-      "swBuild": 262,
-      "updatedAt": "2026-12-10T23:35:35Z",
+      "releaseSeq": 43,
+      "androidVersionCode": 2054,
+      "swBuild": 263,
+      "updatedAt": "2026-12-11T02:41:22Z",
       "whatsNew": [
-        "Surface CPU/GPU hardware accelerator switch in Top Bezel, Studio Menu & Vellum modal"
+        "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill"
       ]
     }
   },
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 36,
+      "seq": 37,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "3d411c445119",
-      "sizeMb": "90.52",
-      "updatedAt": "2026-12-10T23:35:35Z",
+      "sha256": "7c50bb832843",
+      "sizeMb": "90.53",
+      "updatedAt": "2026-12-11T02:41:22Z",
       "notes": [
-        "Surface CPU/GPU hardware accelerator switch in Top Bezel, Studio Menu & Vellum modal",
-        "Surface CPU/GPU hardware accelerator switch across Top Bezel, Studio Menu & Quartet Hub"
+        "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill"
       ],
       "releaseHistory": [
         {
@@ -3231,15 +3273,25 @@
             "Surface CPU/GPU hardware accelerator switch in Top Bezel, Studio Menu & Vellum modal",
             "Surface CPU/GPU hardware accelerator switch across Top Bezel, Studio Menu & Quartet Hub"
           ]
+        },
+        {
+          "seq": 37,
+          "version": "1.1.0",
+          "sha256": "7c50bb832843",
+          "sizeMb": "90.53",
+          "updatedAt": "2026-12-11T02:41:22Z",
+          "notes": [
+            "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill"
+          ]
         }
       ]
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-10T23:35:37Z",
+    "updatedAt": "2026-12-11T02:41:24Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "⚡ SURFACED CPU / GPU HARDWARE ACCELERATOR SWITCH ACROSS ALL 5 APPS & QUARTET HUB",
-    "summary": "Brings the CPU / GPU Hardware Accelerator governor out of the Engineering Lab drawer into the Unified 44px Top Bezel, Studio Menu 4-chip quick selector, Quartet 4.0 Launchpad, and Universal /gpu search—with live cross-tab sync and full Daylight Vellum contrast.",
+    "highlightsTitle": "⚙️ SETTINGS MENU CLEANUP, VISUAL-MODE QUICK PILLS & CLEANER TOP BEZEL",
+    "summary": "Removes the Setlist pill from the top row across all 5 apps (moving it cleanly inside Settings -> Suite Panels), organizes Display/Visual and Audio/Hardware settings inside the renamed Settings dropdown drawer, and adds 1-tap Phone/Tablet layout and Color Scheme quick pills right on the top bezel.",
     "latestHighlights": [],
     "totalItems": 0,
     "apps": {}
@@ -3249,9 +3301,9 @@
       "version": "3.7.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "75f11cc30e45",
+      "sha256": "764c9f05218a",
       "sizeMb": "0.46",
-      "updatedAt": "2026-12-10T23:35:35Z"
+      "updatedAt": "2026-12-11T02:41:22Z"
     },
     "mac": {
       "version": "2.1.0",
