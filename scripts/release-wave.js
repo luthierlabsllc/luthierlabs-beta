@@ -44,6 +44,8 @@ const { execFileSync } = require('child_process');
 const BETA_ROOT = path.resolve(__dirname, '..');
 const PROJECTS_DIR = path.resolve(BETA_ROOT, '..');
 const LOCAL_BUILDER_SCRIPT = path.join(PROJECTS_DIR, 'LuthierLab-Architect', 'scripts', 'build-suite-local.js');
+const PLAY_PUBLISHER_SCRIPT = path.join(PROJECTS_DIR, 'LuthierLab-Architect', 'scripts', 'publish-google-play.js');
+const PlayPublisher = require(PLAY_PUBLISHER_SCRIPT);
 const MANIFEST_PATH = path.join(BETA_ROOT, 'manifest.json');
 const DETAILS_PATH = path.join(BETA_ROOT, 'upcoming-details.json');
 const PUBLIC_BETA_REPO = 'luthierlabsllc/luthierlabs-beta';
@@ -170,7 +172,13 @@ function parseArgs(argv) {
     forceBuild: false,
     pollIntervalMs: 15000,
     timeoutMinutes: 35,
-    only: null
+    only: null,
+    playTrack: 'internal',
+    playTrackExplicit: false,
+    skipPlay: false,
+    playApps: null,
+    syncPlayMetadata: false,
+    playStatus: 'auto'
   };
   const args = Array.isArray(argv) ? argv : [];
   for (let i = 0; i < args.length; i++) {
@@ -188,7 +196,23 @@ function parseArgs(argv) {
     else if (a === '--skip-tests') opts.skipTests = true;
     else if (a === '--skip-fly') opts.skipFly = true;
     else if (a === '--skip-github-upload') opts.skipGithubUpload = true;
-    else if (a === '--no-bump-sw') opts.autoBumpSw = false;
+    else if (a === '--skip-play') opts.skipPlay = true;
+    else if (a === '--sync-play-metadata') opts.syncPlayMetadata = true;
+    else if (a === '--play-track') {
+      opts.playTrack = PlayPublisher.normalizePlayTrack(requireWaveOptionValue('--play-track', args[++i]));
+      opts.playTrackExplicit = true;
+    } else if (a.startsWith('--play-track=')) {
+      opts.playTrack = PlayPublisher.normalizePlayTrack(requireWaveOptionValue('--play-track', a.slice('--play-track='.length)));
+      opts.playTrackExplicit = true;
+    } else if (a === '--play-apps') {
+      opts.playApps = parseWaveOnlySet(requireWaveOptionValue('--play-apps', args[++i]));
+    } else if (a.startsWith('--play-apps=')) {
+      opts.playApps = parseWaveOnlySet(a.slice('--play-apps='.length));
+    } else if (a === '--play-status') {
+      opts.playStatus = PlayPublisher.normalizePlayStatus(requireWaveOptionValue('--play-status', args[++i]));
+    } else if (a.startsWith('--play-status=')) {
+      opts.playStatus = PlayPublisher.normalizePlayStatus(requireWaveOptionValue('--play-status', a.slice('--play-status='.length)));
+    } else if (a === '--no-bump-sw') opts.autoBumpSw = false;
     else if (a === '--force-build') opts.forceBuild = true;
     else if (a === '--only') {
       opts.only = parseWaveOnlySet(requireWaveOptionValue('--only', args[++i]));
@@ -209,7 +233,52 @@ function parseArgs(argv) {
   return opts;
 }
 
-function buildLocalSuiteBuilderArgs(stagingDir, opts, toBuild) {
+function resolveWavePlayTargets(toBuild, opts, saStatusOverride) {
+  const o = opts || {};
+  const track = o.playTrack || 'internal';
+  const saStatus = saStatusOverride || PlayPublisher.inspectPlayServiceAccount();
+
+  if (o.skipPlay) {
+    return { enabled: false, reason: 'SKIPPED (--skip-play)', track, targets: [], saStatus };
+  }
+  if (o.local === false) {
+    return { enabled: false, reason: 'SKIPPED (--allow-github-actions mode)', track, targets: [], saStatus };
+  }
+
+  const queuedIds = new Set((Array.isArray(toBuild) ? toBuild : []).map((t) => (typeof t === 'string' ? t : t.appId)));
+  const enrolled = o.playApps ? Array.from(o.playApps) : PlayPublisher.getReleasedStoreAppIds(PROJECTS_DIR);
+  const candidates = enrolled.filter((id) => queuedIds.has(id));
+
+  if (candidates.length === 0) {
+    return { enabled: false, reason: 'NONE QUEUED (no Play-enrolled app in wave)', track, targets: [], saStatus };
+  }
+
+  if (!saStatus.ready) {
+    if (o.playTrackExplicit || o.playApps || o.syncPlayMetadata) {
+      throw new Error(
+        `Google Play publishing was explicitly requested (${o.playTrackExplicit ? `--play-track ${track}` : (o.playApps ? '--play-apps' : '--sync-play-metadata')}), ` +
+        `but ${saStatus.filePath} is not provisioned yet. Save your Google Cloud Service Account JSON there first.`
+      );
+    }
+    return {
+      enabled: false,
+      reason: 'SKIPPED (.signing-local/play-service-account.json not provisioned yet)',
+      track,
+      targets: [],
+      saStatus
+    };
+  }
+
+  return {
+    enabled: true,
+    reason: 'ENABLED',
+    track,
+    targets: candidates,
+    saStatus
+  };
+}
+
+function buildLocalSuiteBuilderArgs(stagingDir, opts, toBuild, playPlan) {
   const args = [LOCAL_BUILDER_SCRIPT, '--staging-dir', stagingDir];
   if (Array.isArray(toBuild) && toBuild.length > 0) {
     if (toBuild.length < SUITE_WAVE_ORDER.length) {
@@ -217,6 +286,9 @@ function buildLocalSuiteBuilderArgs(stagingDir, opts, toBuild) {
     }
   } else if (opts && opts.only && opts.only.size > 0 && opts.only.size < SUITE_WAVE_ORDER.length) {
     args.push('--only', Array.from(opts.only).join(','));
+  }
+  if (playPlan && playPlan.enabled && Array.isArray(playPlan.targets) && playPlan.targets.length > 0) {
+    args.push('--aab-apps', playPlan.targets.join(','));
   }
   if (opts && opts.skipDesktop) args.push('--skip-desktop');
   if (opts && opts.skipPlugins) args.push('--skip-plugins');
@@ -583,6 +655,8 @@ async function main() {
     (t.localSwBuild && t.pubSwBuild && t.localSwBuild > t.pubSwBuild)
   );
 
+  const playPlan = resolveWavePlayTargets(toBuild, opts);
+
   if (opts.dryRun) {
     console.log(`\n[DRY RUN] Apps queued to build & publish: ${toBuild.length ? toBuild.map((t) => t.appId).join(', ') : 'NONE (all up to date)'}`);
     if (opts.autoBumpSw && toBuild.length > 0) {
@@ -594,10 +668,17 @@ async function main() {
       }
     }
     if (opts.local && toBuild.length > 0) {
-      const previewArgs = buildLocalSuiteBuilderArgs('<tempStagingDir>', opts, toBuild);
+      const previewArgs = buildLocalSuiteBuilderArgs('<tempStagingDir>', opts, toBuild, playPlan);
       console.log(`[DRY RUN] Local builder invocation: node ${previewArgs.map((a) => (a.includes(' ') ? '"' + a + '"' : a)).join(' ')}`);
     }
     console.log(`[DRY RUN] Fly.io edge publish: ${opts.skipFly ? 'SKIPPED (--skip-fly)' : 'ENABLED (static 5-PWA deploy + release binaries + Fly-native manifest.json)'}`);
+    console.log(
+      `[DRY RUN] Google Play Store publish: ${
+        playPlan.enabled
+          ? `ENABLED -> track=${playPlan.track} apps=${playPlan.targets.join(',')} (status=${opts.playStatus}, metadata=${opts.syncPlayMetadata ? 'SYNC' : 'OFF'}, serviceAccount=${playPlan.saStatus.clientEmail})`
+          : playPlan.reason
+      }`
+    );
     console.log('[DRY RUN] Zero network pushes or uploads performed.');
     console.log('[DRY RUN] Preview of auto-compiled What\'s New notes:');
     console.log(JSON.stringify(notesMap, null, 2));
@@ -653,7 +734,7 @@ async function main() {
       if (!fs.existsSync(LOCAL_BUILDER_SCRIPT)) {
         throw new Error(`Missing local builder script: ${LOCAL_BUILDER_SCRIPT}`);
       }
-      const builderArgs = buildLocalSuiteBuilderArgs(stagingDir, opts, toBuild);
+      const builderArgs = buildLocalSuiteBuilderArgs(stagingDir, opts, toBuild, playPlan);
       console.log('\n=== Step 1: Building Targeted Suite Artifacts Locally Before Push ===');
       execFileSync(process.execPath, builderArgs, {
         cwd: PROJECTS_DIR,
@@ -858,6 +939,26 @@ async function main() {
       });
       console.log(`✓ Fly.io edge wave live at ${flyRes.baseUrl} (deployedStatic=${flyRes.deployedStatic}, binaries=${flyRes.uploadedBinaries.length}, manifestPublished=${flyRes.manifestPublished})`);
     }
+
+    if (playPlan.enabled) {
+      console.log(`\n=== Final Google Play Console Publish: track=${playPlan.track} (${playPlan.targets.join(', ')}) ===`);
+      const playRes = await PlayPublisher.runGooglePlayPublish({
+        only: new Set(playPlan.targets),
+        track: playPlan.track,
+        status: opts.playStatus,
+        syncMetadata: opts.syncPlayMetadata,
+        notesMap
+      });
+      for (const r of playRes.published) {
+        console.log(
+          `✓ [Play Store] ${r.appId} (${r.packageName}) vc${r.versionCode} -> track=${r.track} status=${r.releaseStatus}` +
+          (r.changesNotSentForReview ? ' (changesNotSentForReview=true)' : '') +
+          ` editId=${r.editId}`
+        );
+      }
+    } else {
+      console.log(`\n[Play Store] ${playPlan.reason}`);
+    }
   } finally {
     try { fs.rmSync(tmpRoot, { recursive: true, force: true }); } catch (_e) {}
   }
@@ -867,6 +968,7 @@ module.exports = {
   SUITE_WAVE_ORDER,
   ALIAS_MAP,
   parseArgs,
+  resolveWavePlayTargets,
   buildLocalSuiteBuilderArgs,
   buildReleaseNotesMap,
   bumpSwBuildInRepo,
