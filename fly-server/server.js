@@ -821,6 +821,111 @@ function createFlyEdgeServer(opts) {
       return;
     }
 
+    if (pathname === '/privacy' || pathname === '/privacy/' || pathname === '/privacy-policy') {
+      const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      let mdText = '';
+      try {
+        const ppFile = path.join(publicDir, 'PRIVACY_POLICY.md');
+        if (fs.existsSync(ppFile)) mdText = fs.readFileSync(ppFile, 'utf8');
+      } catch (_) {}
+      if (!mdText) {
+        mdText = '# Privacy Policy — LuthierLabs Suite\n\nAll audio, microphone, and Neural DSP processing in Precision Strobe Tuner, GuitarForge, FretForge, ToneForge, and LLabsSTUDIO runs 100% locally on your device. Zero audio is uploaded and zero personal accounts or ad trackers are used.\n\nContact: luthierlabsllc@gmail.com';
+      }
+      const inlineFmt = (line) => esc(line)
+        .replace(/`([^`]+)`/g, '<code>$1</code>')
+        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+        .replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
+      const lines = mdText.replace(/\r\n/g, '\n').split('\n');
+      const chunks = [];
+      let inList = false;
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line) {
+          if (inList) { chunks.push('</ul>'); inList = false; }
+          continue;
+        }
+        if (line.startsWith('### ')) {
+          if (inList) { chunks.push('</ul>'); inList = false; }
+          chunks.push('<h3>' + inlineFmt(line.slice(4)) + '</h3>');
+        } else if (line.startsWith('## ')) {
+          if (inList) { chunks.push('</ul>'); inList = false; }
+          chunks.push('<h2>' + inlineFmt(line.slice(3)) + '</h2>');
+        } else if (line.startsWith('# ')) {
+          if (inList) { chunks.push('</ul>'); inList = false; }
+          chunks.push('<h1>' + inlineFmt(line.slice(2)) + '</h1>');
+        } else if (line.startsWith('- ') || line.startsWith('* ')) {
+          if (!inList) { chunks.push('<ul>'); inList = true; }
+          chunks.push('<li>' + inlineFmt(line.slice(2)) + '</li>');
+        } else {
+          if (inList) { chunks.push('</ul>'); inList = false; }
+          chunks.push('<p>' + inlineFmt(line) + '</p>');
+        }
+      }
+      if (inList) chunks.push('</ul>');
+      const html = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+        '<title>Privacy Policy — LuthierLabs Suite</title>' +
+        '<style>body{margin:0;background:#020617;color:#e2e8f0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.65;padding:24px 16px;}' +
+        '.card{max-width:860px;margin:0 auto;background:#0b1120;border:1.5px solid #d4a853;border-radius:14px;padding:28px 26px;box-shadow:0 20px 50px rgba(0,0,0,.6);}' +
+        'h1{margin-top:0;color:#fde68a;font-size:26px;border-bottom:1px solid #334155;padding-bottom:10px;}h2{color:#fbbf24;font-size:18px;margin-top:24px;}h3{color:#38bdf8;font-size:15px;}' +
+        'code{background:#040814;border:1px solid #1e293b;border-radius:5px;padding:1px 6px;color:#a7f3d0;font-size:0.92em;}' +
+        'a{color:#38bdf8;text-decoration:none;}a:hover{text-decoration:underline;}ul{padding-left:20px;}li{margin:6px 0;}' +
+        '.nav{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;padding-top:16px;border-top:1px solid #1e293b;font-size:13px;}' +
+        '.pill{display:inline-block;padding:6px 12px;border-radius:8px;border:1px solid #d4a853;background:#1c1204;color:#fde68a;font-weight:700;}</style></head><body>' +
+        '<main class="card">' + chunks.join('\n') +
+        '<nav class="nav"><a class="pill" href="/support">Support &amp; Contact</a><a class="pill" href="/">LuthierLabs Suite Hub</a><a class="pill" href="/PRIVACY_POLICY.md">Raw Markdown</a></nav>' +
+        '</main></body></html>';
+      applySecurityHeaders(res);
+      const body = Buffer.from(html, 'utf8');
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      res.setHeader('Cache-Control', 'public, max-age=300');
+      res.setHeader('Content-Length', String(body.length));
+      res.writeHead(200);
+      res.end(method === 'HEAD' ? undefined : body);
+      return;
+    }
+
+    if (pathname === '/support' || pathname === '/support/') {
+      const html = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+        '<title>Support — LuthierLabs Suite</title>' +
+        '<style>body{margin:0;background:#020617;color:#e2e8f0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.65;padding:24px 16px;}' +
+        '.card{max-width:860px;margin:0 auto;background:#0b1120;border:1.5px solid #d4a853;border-radius:14px;padding:28px 26px;box-shadow:0 20px 50px rgba(0,0,0,.6);}' +
+        'h1{margin-top:0;color:#fde68a;font-size:26px;border-bottom:1px solid #334155;padding-bottom:10px;}h2{color:#fbbf24;font-size:18px;margin-top:24px;}' +
+        'code{background:#040814;border:1px solid #1e293b;border-radius:5px;padding:1px 6px;color:#a7f3d0;font-size:0.92em;}' +
+        'a{color:#38bdf8;text-decoration:none;}a:hover{text-decoration:underline;}ul{padding-left:20px;}li{margin:6px 0;}' +
+        '.box{background:#040814;border:1px solid #1e293b;border-radius:10px;padding:14px 16px;margin:14px 0;}' +
+        '.nav{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;padding-top:16px;border-top:1px solid #1e293b;font-size:13px;}' +
+        '.pill{display:inline-block;padding:6px 12px;border-radius:8px;border:1px solid #d4a853;background:#1c1204;color:#fde68a;font-weight:700;}</style></head><body>' +
+        '<main class="card">' +
+        '<h1>LuthierLabs Suite — Official Support</h1>' +
+        '<p><strong>Publisher:</strong> LuthierLabs LLC &middot; <strong>Support Email:</strong> <a href="mailto:luthierlabsllc@gmail.com">luthierlabsllc@gmail.com</a></p>' +
+        '<div class="box"><strong>Direct Support:</strong> Email <a href="mailto:luthierlabsllc@gmail.com">luthierlabsllc@gmail.com</a> with your app name, device model, and Android/iOS/Windows version. We respond to purchase, audio-interface, and bug inquiries promptly.</div>' +
+        '<h2>1. Covered Applications</h2><ul>' +
+        '<li><strong>Precision Strobe Tuner</strong> (<code>io.precisionstrobe.tuner</code>) — ±0.05¢ Quadrature I/Q &amp; YIN strobe tuner, Poly 6-Strobe, 12th-Fret Intonation Coach, 45s Setup Scan &amp; Luthier Lab.</li>' +
+        '<li><strong>GuitarForge: Tone Studio CAD</strong> (<code>com.luthierlab.wiring</code>) — Custom guitar wiring looms, 1:1 CNC/router templates, Pickup Winder &amp; Tube/Pedal simulation.</li>' +
+        '<li><strong>FretForge: Guitar Coach</strong> (<code>com.luthierlab.guitartutor</code>) — Live mic feedback, 3D Highway, .TAB Lab, Amp Studio &amp; built-in Ear Gym.</li>' +
+        '<li><strong>ToneForge: Neural Amp &amp; Rig Studio</strong> (<code>com.luthierlab.toneforge</code>) — Dual .NAM/.NAMB amp heads, 2D speaker-cone mic room &amp; studio effects rack.</li>' +
+        '<li><strong>LLabsSTUDIO</strong> (<code>com.luthierlab.studio</code>) — Multi-track DAW, automation, MIDI piano roll, elastic audio &amp; .NAM re-amping.</li>' +
+        '</ul>' +
+        '<h2>2. Restoring Purchases &amp; Desktop Claim Keys</h2><ul>' +
+        '<li><strong>Google Play / Apple App Store Restore:</strong> Open the <strong>Suite / Pro</strong> menu &rarr; tap <strong>Restore Purchases</strong> while signed into the same Google or Apple account.</li>' +
+        '<li><strong>Unlocking Windows, macOS &amp; Web Desktop:</strong> Your mobile one-time Pro upgrade generates a 20-character offline <code>LLPRO-...</code> Universal Claim Key on the Pro tab. Paste or scan its QR code in the Desktop or Web app to unlock Pro with zero subscription or account required.</li>' +
+        '</ul>' +
+        '<h2>3. USB Audio Interface &amp; Microphone Tips</h2><ul>' +
+        '<li>Connect a class-compliant USB-C guitar interface (Hi-Z / Instrument mode) or tap the <strong>Input</strong> control to switch between Input 1, Input 2, and Mono Sum.</li>' +
+        '<li>On Android &amp; Windows, all audio DSP runs 100% locally on-device with zero cloud audio upload.</li>' +
+        '</ul>' +
+        '<nav class="nav"><a class="pill" href="/privacy">Privacy Policy</a><a class="pill" href="/">LuthierLabs Suite Hub</a><a class="pill" href="mailto:luthierlabsllc@gmail.com">Email Support</a></nav>' +
+        '</main></body></html>';
+      applySecurityHeaders(res);
+      const body = Buffer.from(html, 'utf8');
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      res.setHeader('Cache-Control', 'public, max-age=300');
+      res.setHeader('Content-Length', String(body.length));
+      res.writeHead(200);
+      res.end(method === 'HEAD' ? undefined : body);
+      return;
+    }
+
     let decodedPath;
     try {
       decodedPath = decodeURIComponent(pathname);

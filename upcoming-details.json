@@ -1,23 +1,53 @@
 {
   "releaseWindow": "Queued for Next Build Wave",
-  "highlightsTitle": "⚡ NATIVE <10 MS FRETFORGE SILENT PITCH CAPTURE & STORE ROLLOUT PRESETS",
-  "summary": "FretForge and its built-in Ear Gym now boot native C++17 AAudio/WASAPI silent pitch capture (<10 ms) even when wet Amp Studio monitoring is OFF, and all 5 Suite apps include declarative store-only rollout presets plus refreshed Google Play / App Store listings and 24-bit RGB screenshots.",
-  "latestHighlights": [],
+  "highlightsTitle": "💳 GOOGLE PLAY BILLING v7, STORE LOCKDOWN & LIVE /PRIVACY + /SUPPORT",
+  "summary": "All 5 LuthierLabs Suite apps now ship native Android Google Play Billing Library v7.1.1 (StoreBillingPlugin.java), Store-only rollout & UI lockdown (FIRST_PRECISION_STROBE), Precision Strobe Free/Pro Store gating, Free-Tier QR security hardening, and live Studio Brass HTML /privacy & /support pages on Fly.io.",
+  "latestHighlights": [
+    "Native Android Google Play Billing v7.1.1 (StoreBillingPlugin.java) with mandatory purchase acknowledgement & Restore Purchases across all 5 apps",
+    "Precision Strobe Tuner Store-only Free/Pro gate: 100% free & ad-free Stage Tune plus one-time Pro Luthier Lab unlock ($6.99 launch)",
+    "Store-runtime policy lockdown: hides sideload .APK updaters, demo unlockers & DEPLOY tools on Play/App Store builds and removes free-tier demo QR leaks",
+    "Live Studio Brass /privacy and /support HTML endpoints deployed to luthierlabs-suite.fly.dev for Play Console & App Store Connect"
+  ],
   "apps": {
-    "LLABSSTUDIO": {
-      "label": "LLabsSTUDIO: Flagship DAW",
-      "title": "Expanded Store Copy, Upload Key Parity & Store Rollout Presets",
-      "details": [
-        "Expanded Play/App Store full descriptions & changelogs covering Pro-Tools-class Aux Buses, Playlists/Comp Lanes, Markers & ToneForge handoff",
-        "Provisioned Android upload keystore parity & synced store-only rolloutConfig presets"
-      ]
-    },
-    "PC_STUDIO": {
-      "label": "PC Studio Desktop (.EXE)",
-      "title": "Native <10 ms FretForge WASAPI Silent Pitch Capture & Store Config Sync",
-      "details": [
-        "FretForge Highway & Ear Gym now boot native <10 ms Windows WASAPI silent pitch capture automatically even with wet Amp Studio OFF"
-      ]
-    }
+    "PRECISION_STROBE": [
+      {
+        "tag": "PLAY BILLING v7",
+        "title": "Native Google Play Billing v7.1.1 & Store Free/Pro Gate",
+        "detail": "Added StoreBillingPlugin.java (getProducts, purchase + acknowledgePurchase, restorePurchases) and Store-only Free/Pro gating keeping Stage Tune 100% free & ad-free while unlocking Poly 6-Strobe, 12th Intonation, Luthier Lab & 45s Setup Scan via io.precisionstrobe.tuner.pro_unlock."
+      },
+      {
+        "tag": "STORE HARDENING",
+        "title": "FIRST_PRECISION_STROBE Rollout, QR Fix & Live /privacy URL",
+        "detail": "Fixed isStoreDistributedRuntime() detection, suppressed sideload .APK/demo controls on Play builds, closed free-tier QR key minting, and pointed Privacy Policy & Support links to https://luthierlabs-suite.fly.dev/privacy and /support."
+      }
+    ],
+    "GUITARFORGE": [
+      {
+        "tag": "PLAY BILLING v7",
+        "title": "Native Google Play Billing v7.1.1 & Store-Mode UI Lockdown",
+        "detail": "Added StoreBillingPlugin.java, fixed isStoreDistributedRuntime() + store-release.config.json auto-hydration in ll-companion-suite.js, removed free-tier demo QR leaks, and added Play Billing v7 + /privacy verification to audit:store."
+      }
+    ],
+    "FRETFORGE": [
+      {
+        "tag": "PLAY BILLING v7",
+        "title": "Native Play Billing v7.1.1 & Wet NativeAmp Ear Gym Pitch Guard",
+        "detail": "Added StoreBillingPlugin.java, guarded Ear Gym LL_NativePitchInput against interrupting active wet LL_NativeAmp sessions, synced tf-tone3000-browser.js parity, and updated Privacy Policy to https://luthierlabs-suite.fly.dev/privacy."
+      }
+    ],
+    "TONEFORGE": [
+      {
+        "tag": "PLAY BILLING v7",
+        "title": "Play Billing v7.1.1, VST3 v3.8.0 & Refreshed Store Copy",
+        "detail": "Added StoreBillingPlugin.java, added llabsstudio://oauth/callback routing in tf-tone3000-browser.js, bumped vst3-plugin/CMakeLists.txt to v3.8.0, and refreshed Fastlane Android/iOS listing descriptions to focus on Neural Amp & Rig."
+      }
+    ],
+    "LLABS_STUDIO": [
+      {
+        "tag": "PLAY BILLING v7",
+        "title": "Native Play Billing v7.1.1, OAuth Callback & Privacy Sync",
+        "detail": "Added StoreBillingPlugin.java, synced llabsstudio://oauth/callback TONE3000 deep-link parity from ToneForge, and updated Store rollout & live Fly.io /privacy configuration."
+      }
+    ]
   }
 }
