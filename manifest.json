@@ -1,6 +1,6 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-13T16:33:26Z",
+  "updatedAt": "2026-12-13T18:27:27Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
@@ -1887,20 +1887,9 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "b09d42dcbba0",
-      "sizeMb": "11.88",
+      "sha256": "b85556918f8e",
+      "sizeMb": "11.89",
       "releaseHistory": [
-        {
-          "seq": 3,
-          "androidVersionCode": 2054,
-          "swBuild": 54,
-          "sha256": "7d45ae5a3523",
-          "sizeMb": "8.79",
-          "updatedAt": "2026-11-25T09:27:00Z",
-          "notes": [
-            "Unified LuthierLabs Beta signing across all 5 apps"
-          ]
-        },
         {
           "seq": 4,
           "androidVersionCode": 2055,
@@ -2490,14 +2479,27 @@
           "notes": [
             "Restore 1-tap Report Bug in Pure Stage, add real-guitar green-lock hysteresis & fix Vellum canvas drift"
           ]
+        },
+        {
+          "seq": 53,
+          "androidVersionCode": 2112,
+          "swBuild": 126,
+          "sha256": "b85556918f8e",
+          "sizeMb": "11.89",
+          "updatedAt": "2026-12-13T18:27:27Z",
+          "notes": [
+            "12th-Fret Intonation Auto-String & Wrong-String Detection",
+            "Instrument-Aware YIN Sub-Bass Floor & Stability Capture Gate"
+          ]
         }
       ],
-      "releaseSeq": 52,
-      "androidVersionCode": 2111,
-      "swBuild": 125,
-      "updatedAt": "2026-12-13T16:33:26Z",
+      "releaseSeq": 53,
+      "androidVersionCode": 2112,
+      "swBuild": 126,
+      "updatedAt": "2026-12-13T18:27:27Z",
       "whatsNew": [
-        "Restore 1-tap Report Bug in Pure Stage, add real-guitar green-lock hysteresis & fix Vellum canvas drift"
+        "12th-Fret Intonation Auto-String & Wrong-String Detection",
+        "Instrument-Aware YIN Sub-Bass Floor & Stability Capture Gate"
       ]
     },
     "EARFORGE": {
@@ -3603,10 +3605,10 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-13T16:33:27Z",
+    "updatedAt": "2026-12-13T18:27:29Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "🐞 CLOSED-TESTING BUG REPORTER, REAL-GUITAR GREEN LOCK HYSTERESIS & VELLUM CANVAS FIX",
-    "summary": "Precision Strobe Tuner restores 1-tap Bug Reporting across Pure Stage phones & tablets, adds real-guitar green-lock hysteresis for rock-solid acoustic & electric sustain locking, and fixes the Daylight Vellum theme canvas border-box drift across all 5 LuthierLabs Suite apps.",
+    "highlightsTitle": "🎯 12TH-FRET INTONATION AUTO-STRING, SMART GUITAR YIN FLOOR & STABILITY CAPTURE GATE",
+    "summary": "Precision Strobe Tuner upgrades 12th-Fret Intonation with automatic plucked-string detection (Auto-String), an instrument-aware YIN sub-bass floor blocking 26 Hz room rumble, stability-spread capture gating, and instant silence unlock during Note Hold.",
     "latestHighlights": [],
     "totalItems": 0,
     "apps": {}

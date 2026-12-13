@@ -1,7 +1,7 @@
 {
   "releaseWindow": "Queued for Next Build Wave",
-  "highlightsTitle": "🐞 CLOSED-TESTING BUG REPORTER, REAL-GUITAR GREEN LOCK HYSTERESIS & VELLUM CANVAS FIX",
-  "summary": "Precision Strobe Tuner restores 1-tap Bug Reporting across Pure Stage phones & tablets, adds real-guitar green-lock hysteresis for rock-solid acoustic & electric sustain locking, and fixes the Daylight Vellum theme canvas border-box drift across all 5 LuthierLabs Suite apps.",
+  "highlightsTitle": "🎯 12TH-FRET INTONATION AUTO-STRING, SMART GUITAR YIN FLOOR & STABILITY CAPTURE GATE",
+  "summary": "Precision Strobe Tuner upgrades 12th-Fret Intonation with automatic plucked-string detection (Auto-String), an instrument-aware YIN sub-bass floor blocking 26 Hz room rumble, stability-spread capture gating, and instant silence unlock during Note Hold.",
   "latestHighlights": [],
   "apps": {}
 }
