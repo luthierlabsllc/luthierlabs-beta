@@ -1,27 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-13T18:27:27Z",
+  "updatedAt": "2026-12-13T19:47:54Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "f758def1783a",
-      "sizeMb": "9.02",
+      "sha256": "453d7e999ab9",
+      "sizeMb": "9.03",
       "releaseHistory": [
-        {
-          "seq": 23,
-          "androidVersionCode": 2128,
-          "swBuild": 784,
-          "sha256": "920a3db42b61",
-          "sizeMb": "9.55",
-          "updatedAt": "2026-11-26T22:24:03Z",
-          "notes": [
-            "Upgraded 3D X-Ray Cutaway to pull exact 1:1 CAD body splines (190-220 pts), cavities, F-holes & carved tops",
-            "Added 3D cylindrical pots/DPDTs, 12-pole pickups, Weight Relief X-Ray toggle & Live Wide-Body CAD sync"
-          ]
-        },
         {
           "seq": 24,
           "androidVersionCode": 2129,
@@ -633,34 +621,34 @@
           "notes": [
             "Fix Daylight Vellum theme canvas border-box sizing in design system"
           ]
+        },
+        {
+          "seq": 73,
+          "androidVersionCode": 2182,
+          "swBuild": 859,
+          "sha256": "453d7e999ab9",
+          "sizeMb": "9.03",
+          "updatedAt": "2026-12-13T19:47:54Z",
+          "notes": [
+            "4-Band Strobe Ladder Fix, Live Play/YouTube URLs & Cumulative Rollout Presets"
+          ]
         }
       ],
-      "releaseSeq": 72,
-      "androidVersionCode": 2181,
-      "swBuild": 858,
-      "updatedAt": "2026-12-13T16:33:26Z",
+      "releaseSeq": 73,
+      "androidVersionCode": 2182,
+      "swBuild": 859,
+      "updatedAt": "2026-12-13T19:47:54Z",
       "whatsNew": [
-        "Fix Daylight Vellum theme canvas border-box sizing in design system"
+        "4-Band Strobe Ladder Fix, Live Play/YouTube URLs & Cumulative Rollout Presets"
       ]
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "640b461b1360",
+      "sha256": "faaf06360c91",
       "sizeMb": "12.10",
       "releaseHistory": [
-        {
-          "seq": 4,
-          "androidVersionCode": 2046,
-          "swBuild": 455,
-          "sha256": "6f1455bc5124",
-          "sizeMb": "8.33",
-          "updatedAt": "2026-11-25T12:21:53Z",
-          "notes": [
-            "Shared Suite design sync"
-          ]
-        },
         {
           "seq": 5,
           "androidVersionCode": 2047,
@@ -1253,34 +1241,34 @@
           "notes": [
             "Fix Daylight Vellum theme canvas border-box sizing in design system"
           ]
+        },
+        {
+          "seq": 54,
+          "androidVersionCode": 2099,
+          "swBuild": 555,
+          "sha256": "faaf06360c91",
+          "sizeMb": "12.10",
+          "updatedAt": "2026-12-13T19:47:54Z",
+          "notes": [
+            "Live Precision Strobe Play URLs, Async Channel Hydration & Cumulative Rollout Presets"
+          ]
         }
       ],
-      "releaseSeq": 53,
-      "androidVersionCode": 2098,
-      "swBuild": 554,
-      "updatedAt": "2026-12-13T16:33:26Z",
+      "releaseSeq": 54,
+      "androidVersionCode": 2099,
+      "swBuild": 555,
+      "updatedAt": "2026-12-13T19:47:54Z",
       "whatsNew": [
-        "Fix Daylight Vellum theme canvas border-box sizing in design system"
+        "Live Precision Strobe Play URLs, Async Channel Hydration & Cumulative Rollout Presets"
       ]
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "c47f8d718d9b",
+      "sha256": "613252a9e5b6",
       "sizeMb": "11.96",
       "releaseHistory": [
-        {
-          "seq": 6,
-          "androidVersionCode": 2071,
-          "swBuild": 71,
-          "sha256": "ded29e2825a2",
-          "sizeMb": "8.10",
-          "updatedAt": "2026-11-25T18:27:23Z",
-          "notes": [
-            "Updates download to a self-cleaning private cache — no more .apk clutter in Downloads"
-          ]
-        },
         {
           "seq": 7,
           "androidVersionCode": 2072,
@@ -1873,34 +1861,34 @@
           "notes": [
             "Fix Daylight Vellum theme canvas border-box sizing in design system"
           ]
+        },
+        {
+          "seq": 56,
+          "androidVersionCode": 2123,
+          "swBuild": 164,
+          "sha256": "613252a9e5b6",
+          "sizeMb": "11.96",
+          "updatedAt": "2026-12-13T19:47:54Z",
+          "notes": [
+            "Live Precision Strobe Play URLs, Async Channel Hydration & Cumulative Rollout Presets"
+          ]
         }
       ],
-      "releaseSeq": 55,
-      "androidVersionCode": 2122,
-      "swBuild": 163,
-      "updatedAt": "2026-12-13T16:33:26Z",
+      "releaseSeq": 56,
+      "androidVersionCode": 2123,
+      "swBuild": 164,
+      "updatedAt": "2026-12-13T19:47:54Z",
       "whatsNew": [
-        "Fix Daylight Vellum theme canvas border-box sizing in design system"
+        "Live Precision Strobe Play URLs, Async Channel Hydration & Cumulative Rollout Presets"
       ]
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "b85556918f8e",
+      "sha256": "7b138a884816",
       "sizeMb": "11.89",
       "releaseHistory": [
-        {
-          "seq": 4,
-          "androidVersionCode": 2055,
-          "swBuild": 55,
-          "sha256": "80947b905be4",
-          "sizeMb": "8.79",
-          "updatedAt": "2026-11-25T11:28:14Z",
-          "notes": [
-            "Pocket Beltpack labeled for 2-device (laptop + phone) setups"
-          ]
-        },
         {
           "seq": 5,
           "androidVersionCode": 2056,
@@ -2491,15 +2479,27 @@
             "12th-Fret Intonation Auto-String & Wrong-String Detection",
             "Instrument-Aware YIN Sub-Bass Floor & Stability Capture Gate"
           ]
+        },
+        {
+          "seq": 54,
+          "androidVersionCode": 2114,
+          "swBuild": 127,
+          "sha256": "7b138a884816",
+          "sizeMb": "11.89",
+          "updatedAt": "2026-12-13T19:47:54Z",
+          "notes": [
+            "4-Band Ladder Header Scaling, Text Bounds & Mic-Pill Spacing",
+            "Live YouTube Promo Video, Google Play URLs & Closed Beta Staging"
+          ]
         }
       ],
-      "releaseSeq": 53,
-      "androidVersionCode": 2112,
-      "swBuild": 126,
-      "updatedAt": "2026-12-13T18:27:27Z",
+      "releaseSeq": 54,
+      "androidVersionCode": 2114,
+      "swBuild": 127,
+      "updatedAt": "2026-12-13T19:47:54Z",
       "whatsNew": [
-        "12th-Fret Intonation Auto-String & Wrong-String Detection",
-        "Instrument-Aware YIN Sub-Bass Floor & Stability Capture Gate"
+        "4-Band Ladder Header Scaling, Text Bounds & Mic-Pill Spacing",
+        "Live YouTube Promo Video, Google Play URLs & Closed Beta Staging"
       ]
     },
     "EARFORGE": {
@@ -3028,14 +3028,14 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "9b918fad3de3",
+      "sha256": "22129ebc42e5",
       "sizeMb": "12.91",
-      "releaseSeq": 6,
-      "androidVersionCode": 2007,
-      "swBuild": 6,
-      "updatedAt": "2026-12-13T16:33:26Z",
+      "releaseSeq": 7,
+      "androidVersionCode": 2008,
+      "swBuild": 7,
+      "updatedAt": "2026-12-13T19:47:54Z",
       "whatsNew": [
-        "Fix Daylight Vellum theme canvas border-box sizing in design system"
+        "Live Precision Strobe Play URLs, Async Channel Hydration & Cumulative Rollout Presets"
       ],
       "releaseHistory": [
         {
@@ -3110,6 +3110,17 @@
           "notes": [
             "Fix Daylight Vellum theme canvas border-box sizing in design system"
           ]
+        },
+        {
+          "seq": 7,
+          "androidVersionCode": 2008,
+          "swBuild": 7,
+          "sha256": "22129ebc42e5",
+          "sizeMb": "12.91",
+          "updatedAt": "2026-12-13T19:47:54Z",
+          "notes": [
+            "Live Precision Strobe Play URLs, Async Channel Hydration & Cumulative Rollout Presets"
+          ]
         }
       ]
     }
@@ -3117,15 +3128,16 @@
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 43,
+      "seq": 44,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "4585d04c4c5c",
+      "sha256": "a7b421a55f6a",
       "sizeMb": "91.78",
-      "updatedAt": "2026-12-13T16:33:26Z",
+      "updatedAt": "2026-12-13T19:47:54Z",
       "notes": [
-        "Fix Daylight Vellum theme canvas border-box sizing in design system",
-        "Restore 1-tap Report Bug in Pure Stage, add real-guitar green-lock hysteresis & fix Vellum canvas drift"
+        "Live Precision Strobe Play URLs, Async Channel Hydration & Cumulative Rollout Presets",
+        "4-Band Ladder Header Scaling, Text Bounds & Mic-Pill Spacing",
+        "4-Band Strobe Ladder Fix, Live Play/YouTube URLs & Cumulative Rollout Presets"
       ],
       "releaseHistory": [
         {
@@ -3600,15 +3612,27 @@
             "Fix Daylight Vellum theme canvas border-box sizing in design system",
             "Restore 1-tap Report Bug in Pure Stage, add real-guitar green-lock hysteresis & fix Vellum canvas drift"
           ]
+        },
+        {
+          "seq": 44,
+          "version": "1.1.0",
+          "sha256": "a7b421a55f6a",
+          "sizeMb": "91.78",
+          "updatedAt": "2026-12-13T19:47:54Z",
+          "notes": [
+            "Live Precision Strobe Play URLs, Async Channel Hydration & Cumulative Rollout Presets",
+            "4-Band Ladder Header Scaling, Text Bounds & Mic-Pill Spacing",
+            "4-Band Strobe Ladder Fix, Live Play/YouTube URLs & Cumulative Rollout Presets"
+          ]
         }
       ]
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-13T18:27:29Z",
+    "updatedAt": "2026-12-13T19:47:56Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "🎯 12TH-FRET INTONATION AUTO-STRING, SMART GUITAR YIN FLOOR & STABILITY CAPTURE GATE",
-    "summary": "Precision Strobe Tuner upgrades 12th-Fret Intonation with automatic plucked-string detection (Auto-String), an instrument-aware YIN sub-bass floor blocking 26 Hz room rumble, stability-spread capture gating, and instant silence unlock during Note Hold.",
+    "highlightsTitle": "🎯 4-BAND LADDER POLISH, LIVE PLAY/YOUTUBE/BETA-GROUP LINKS & CLOSED TESTING WAVE",
+    "summary": "Precision Strobe Tuner fixes 4-Band Ladder top-header clipping & mic-pill spacing and links the live YouTube demo video, while all 5 LuthierLabs Suite apps wire live Google Play Store URLs, the reusable luthierlabs-beta Google Group, async channel hydration, and cumulative Suite rollout presets.",
     "latestHighlights": [],
     "totalItems": 0,
     "apps": {}
@@ -3618,9 +3642,9 @@
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "34b0e3affe8e",
+      "sha256": "876d461c5da0",
       "sizeMb": "0.46",
-      "updatedAt": "2026-12-13T16:33:26Z"
+      "updatedAt": "2026-12-13T19:47:54Z"
     },
     "mac": {
       "version": "2.1.0",
