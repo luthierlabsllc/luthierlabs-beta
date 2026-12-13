@@ -1,7 +1,7 @@
 {
   "releaseWindow": "Queued for Next Build Wave",
-  "highlightsTitle": "🌀 10-HARMONIC PURE OLED STROBE, FREE ECHO MODE, 88-KEY PIANO STRETCH & POLY 6 LOCKING",
-  "summary": "Precision Strobe Tuner introduces a true 1–10 Harmonic Quadrature I/Q Multi-Ring Strobe, Pure Black (#000) OLED Pure Stage phone chrome, inline Note Lock + Scrollable Note/Hz Tape + Free Pitch Pipe + Free Eyes-Free Echo Mode + Live VU/Draggable Noise-Gate bar, full 88-Key Piano range (13.75–4500 Hz) with Live Guided Piano Stretch Assistant, offline Smart Custom Tunings (LLTUN1_), Poly 6-Strobe tap-to-arm & acoustic locking fixes, and a visual Before/After Pro paywall with live localized Store pricing across all 5 LuthierLabs Suite apps.",
+  "highlightsTitle": "🐞 CLOSED-TESTING BUG REPORTER, REAL-GUITAR GREEN LOCK HYSTERESIS & VELLUM CANVAS FIX",
+  "summary": "Precision Strobe Tuner restores 1-tap Bug Reporting across Pure Stage phones & tablets, adds real-guitar green-lock hysteresis for rock-solid acoustic & electric sustain locking, and fixes the Daylight Vellum theme canvas border-box drift across all 5 LuthierLabs Suite apps.",
   "latestHighlights": [],
   "apps": {}
 }

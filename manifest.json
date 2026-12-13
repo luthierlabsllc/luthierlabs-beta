@@ -1,27 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-13T14:37:27Z",
+  "updatedAt": "2026-12-13T16:33:26Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "d9796f380bd6",
+      "sha256": "f758def1783a",
       "sizeMb": "9.02",
       "releaseHistory": [
-        {
-          "seq": 22,
-          "androidVersionCode": 2127,
-          "swBuild": 783,
-          "sha256": "b6b9b5a46ff9",
-          "sizeMb": "9.53",
-          "updatedAt": "2026-11-26T21:58:51Z",
-          "notes": [
-            "Clarified '1. Pickups & Wire Color Code' with a Wire Color Scheme explainer & Unknown Wires wizard button",
-            "Added 'Wire Colors:' label and live colored-dot Lead Swatch bar (Hot, Split, Ground / +9V) on each slot"
-          ]
-        },
         {
           "seq": 23,
           "androidVersionCode": 2128,
@@ -634,34 +622,34 @@
           "notes": [
             "Visual Pro Paywall, Billing v8 Lifecycle Auto-Restore & Tablet Bezel Polish"
           ]
+        },
+        {
+          "seq": 72,
+          "androidVersionCode": 2181,
+          "swBuild": 858,
+          "sha256": "f758def1783a",
+          "sizeMb": "9.02",
+          "updatedAt": "2026-12-13T16:33:26Z",
+          "notes": [
+            "Fix Daylight Vellum theme canvas border-box sizing in design system"
+          ]
         }
       ],
-      "releaseSeq": 71,
-      "androidVersionCode": 2180,
-      "swBuild": 857,
-      "updatedAt": "2026-12-13T14:37:27Z",
+      "releaseSeq": 72,
+      "androidVersionCode": 2181,
+      "swBuild": 858,
+      "updatedAt": "2026-12-13T16:33:26Z",
       "whatsNew": [
-        "Visual Pro Paywall, Billing v8 Lifecycle Auto-Restore & Tablet Bezel Polish"
+        "Fix Daylight Vellum theme canvas border-box sizing in design system"
       ]
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "fccc35d1afcf",
+      "sha256": "640b461b1360",
       "sizeMb": "12.10",
       "releaseHistory": [
-        {
-          "seq": 3,
-          "androidVersionCode": 2045,
-          "swBuild": 454,
-          "sha256": "614880cd07d0",
-          "sizeMb": "8.33",
-          "updatedAt": "2026-11-25T11:28:14Z",
-          "notes": [
-            "Pocket Beltpack labeled for 2-device (laptop + phone) setups"
-          ]
-        },
         {
           "seq": 4,
           "androidVersionCode": 2046,
@@ -1254,34 +1242,34 @@
           "notes": [
             "Synced Visual Pro Paywall, Live Store Currency & Zero-Ads Label"
           ]
+        },
+        {
+          "seq": 53,
+          "androidVersionCode": 2098,
+          "swBuild": 554,
+          "sha256": "640b461b1360",
+          "sizeMb": "12.10",
+          "updatedAt": "2026-12-13T16:33:26Z",
+          "notes": [
+            "Fix Daylight Vellum theme canvas border-box sizing in design system"
+          ]
         }
       ],
-      "releaseSeq": 52,
-      "androidVersionCode": 2097,
-      "swBuild": 553,
-      "updatedAt": "2026-12-13T14:37:27Z",
+      "releaseSeq": 53,
+      "androidVersionCode": 2098,
+      "swBuild": 554,
+      "updatedAt": "2026-12-13T16:33:26Z",
       "whatsNew": [
-        "Synced Visual Pro Paywall, Live Store Currency & Zero-Ads Label"
+        "Fix Daylight Vellum theme canvas border-box sizing in design system"
       ]
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "ac362f8f82a5",
+      "sha256": "c47f8d718d9b",
       "sizeMb": "11.96",
       "releaseHistory": [
-        {
-          "seq": 5,
-          "androidVersionCode": 2070,
-          "swBuild": 70,
-          "sha256": "8665aa697222",
-          "sizeMb": "8.09",
-          "updatedAt": "2026-11-25T12:21:53Z",
-          "notes": [
-            "Shared Suite design sync"
-          ]
-        },
         {
           "seq": 6,
           "androidVersionCode": 2071,
@@ -1874,34 +1862,34 @@
           "notes": [
             "Synced Visual Pro Paywall, Live Store Currency & Zero-Ads Label"
           ]
+        },
+        {
+          "seq": 55,
+          "androidVersionCode": 2122,
+          "swBuild": 163,
+          "sha256": "c47f8d718d9b",
+          "sizeMb": "11.96",
+          "updatedAt": "2026-12-13T16:33:26Z",
+          "notes": [
+            "Fix Daylight Vellum theme canvas border-box sizing in design system"
+          ]
         }
       ],
-      "releaseSeq": 54,
-      "androidVersionCode": 2121,
-      "swBuild": 162,
-      "updatedAt": "2026-12-13T14:37:27Z",
+      "releaseSeq": 55,
+      "androidVersionCode": 2122,
+      "swBuild": 163,
+      "updatedAt": "2026-12-13T16:33:26Z",
       "whatsNew": [
-        "Synced Visual Pro Paywall, Live Store Currency & Zero-Ads Label"
+        "Fix Daylight Vellum theme canvas border-box sizing in design system"
       ]
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "743863eec982",
+      "sha256": "b09d42dcbba0",
       "sizeMb": "11.88",
       "releaseHistory": [
-        {
-          "seq": 2,
-          "androidVersionCode": 2053,
-          "swBuild": 54,
-          "sha256": "8adb39683f4d",
-          "sizeMb": "8.79",
-          "updatedAt": "2026-11-25T09:11:00Z",
-          "notes": [
-            "Plain-English Bench Link labels"
-          ]
-        },
         {
           "seq": 3,
           "androidVersionCode": 2054,
@@ -2491,17 +2479,25 @@
             "Poly 6-Strobe Tap-to-Arm Locking, +11 dB I/Q Preamp Parity & Auto-Detect Settings",
             "Pure Stage Giant Tablet Strobe Wheel, Spotlight Tour Sync, Billing v8 Auto-Restore & LLTUN1_ Deep-Links"
           ]
+        },
+        {
+          "seq": 52,
+          "androidVersionCode": 2111,
+          "swBuild": 125,
+          "sha256": "b09d42dcbba0",
+          "sizeMb": "11.88",
+          "updatedAt": "2026-12-13T16:33:26Z",
+          "notes": [
+            "Restore 1-tap Report Bug in Pure Stage, add real-guitar green-lock hysteresis & fix Vellum canvas drift"
+          ]
         }
       ],
-      "releaseSeq": 51,
-      "androidVersionCode": 2109,
-      "swBuild": 124,
-      "updatedAt": "2026-12-13T14:37:27Z",
+      "releaseSeq": 52,
+      "androidVersionCode": 2111,
+      "swBuild": 125,
+      "updatedAt": "2026-12-13T16:33:26Z",
       "whatsNew": [
-        "True 1–10 Harmonic Multi-Ring Strobe, Pure Stage OLED & Inline Quick Strip",
-        "88-Key Piano (13.75–4500 Hz), Guided Piano Stretch Assistant & Offline LLTUN1_ Share",
-        "Poly 6-Strobe Tap-to-Arm Locking, +11 dB I/Q Preamp Parity & Auto-Detect Settings",
-        "Pure Stage Giant Tablet Strobe Wheel, Spotlight Tour Sync, Billing v8 Auto-Restore & LLTUN1_ Deep-Links"
+        "Restore 1-tap Report Bug in Pure Stage, add real-guitar green-lock hysteresis & fix Vellum canvas drift"
       ]
     },
     "EARFORGE": {
@@ -3030,14 +3026,14 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "9393b98b1b05",
+      "sha256": "9b918fad3de3",
       "sizeMb": "12.91",
-      "releaseSeq": 5,
-      "androidVersionCode": 2006,
-      "swBuild": 5,
-      "updatedAt": "2026-12-13T14:37:27Z",
+      "releaseSeq": 6,
+      "androidVersionCode": 2007,
+      "swBuild": 6,
+      "updatedAt": "2026-12-13T16:33:26Z",
       "whatsNew": [
-        "Synced Visual Pro Paywall, Live Store Currency & Zero-Ads Label"
+        "Fix Daylight Vellum theme canvas border-box sizing in design system"
       ],
       "releaseHistory": [
         {
@@ -3101,6 +3097,17 @@
           "notes": [
             "Synced Visual Pro Paywall, Live Store Currency & Zero-Ads Label"
           ]
+        },
+        {
+          "seq": 6,
+          "androidVersionCode": 2007,
+          "swBuild": 6,
+          "sha256": "9b918fad3de3",
+          "sizeMb": "12.91",
+          "updatedAt": "2026-12-13T16:33:26Z",
+          "notes": [
+            "Fix Daylight Vellum theme canvas border-box sizing in design system"
+          ]
         }
       ]
     }
@@ -3108,16 +3115,15 @@
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 42,
+      "seq": 43,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "723181b4c839",
+      "sha256": "4585d04c4c5c",
       "sizeMb": "91.78",
-      "updatedAt": "2026-12-13T14:37:27Z",
+      "updatedAt": "2026-12-13T16:33:26Z",
       "notes": [
-        "Synced Visual Pro Paywall, Live Store Currency & Zero-Ads Label",
-        "True 1–10 Harmonic Multi-Ring Strobe, Pure Stage OLED & Inline Quick Strip",
-        "Visual Pro Paywall, Billing v8 Lifecycle Auto-Restore & Tablet Bezel Polish"
+        "Fix Daylight Vellum theme canvas border-box sizing in design system",
+        "Restore 1-tap Report Bug in Pure Stage, add real-guitar green-lock hysteresis & fix Vellum canvas drift"
       ],
       "releaseHistory": [
         {
@@ -3581,15 +3587,26 @@
             "True 1–10 Harmonic Multi-Ring Strobe, Pure Stage OLED & Inline Quick Strip",
             "Visual Pro Paywall, Billing v8 Lifecycle Auto-Restore & Tablet Bezel Polish"
           ]
+        },
+        {
+          "seq": 43,
+          "version": "1.1.0",
+          "sha256": "4585d04c4c5c",
+          "sizeMb": "91.78",
+          "updatedAt": "2026-12-13T16:33:26Z",
+          "notes": [
+            "Fix Daylight Vellum theme canvas border-box sizing in design system",
+            "Restore 1-tap Report Bug in Pure Stage, add real-guitar green-lock hysteresis & fix Vellum canvas drift"
+          ]
         }
       ]
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-13T14:37:29Z",
+    "updatedAt": "2026-12-13T16:33:27Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "🌀 10-HARMONIC PURE OLED STROBE, FREE ECHO MODE, 88-KEY PIANO STRETCH & POLY 6 LOCKING",
-    "summary": "Precision Strobe Tuner introduces a true 1–10 Harmonic Quadrature I/Q Multi-Ring Strobe, Pure Black (#000) OLED Pure Stage phone chrome, inline Note Lock + Scrollable Note/Hz Tape + Free Pitch Pipe + Free Eyes-Free Echo Mode + Live VU/Draggable Noise-Gate bar, full 88-Key Piano range (13.75–4500 Hz) with Live Guided Piano Stretch Assistant, offline Smart Custom Tunings (LLTUN1_), Poly 6-Strobe tap-to-arm & acoustic locking fixes, and a visual Before/After Pro paywall with live localized Store pricing across all 5 LuthierLabs Suite apps.",
+    "highlightsTitle": "🐞 CLOSED-TESTING BUG REPORTER, REAL-GUITAR GREEN LOCK HYSTERESIS & VELLUM CANVAS FIX",
+    "summary": "Precision Strobe Tuner restores 1-tap Bug Reporting across Pure Stage phones & tablets, adds real-guitar green-lock hysteresis for rock-solid acoustic & electric sustain locking, and fixes the Daylight Vellum theme canvas border-box drift across all 5 LuthierLabs Suite apps.",
     "latestHighlights": [],
     "totalItems": 0,
     "apps": {}
@@ -3599,9 +3616,9 @@
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "0e77d556ed77",
+      "sha256": "34b0e3affe8e",
       "sizeMb": "0.46",
-      "updatedAt": "2026-12-13T14:37:27Z"
+      "updatedAt": "2026-12-13T16:33:26Z"
     },
     "mac": {
       "version": "2.1.0",
