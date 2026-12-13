@@ -2,43 +2,8 @@
   "releaseWindow": "Queued for Next Build Wave",
   "highlightsTitle": "⚡ NATIVE <10 MS FRETFORGE SILENT PITCH CAPTURE & STORE ROLLOUT PRESETS",
   "summary": "FretForge and its built-in Ear Gym now boot native C++17 AAudio/WASAPI silent pitch capture (<10 ms) even when wet Amp Studio monitoring is OFF, and all 5 Suite apps include declarative store-only rollout presets plus refreshed Google Play / App Store listings and 24-bit RGB screenshots.",
-  "latestHighlights": [
-    "FretForge: Native <10 ms silent AAudio/WASAPI pitch capture (LL_NativePitchInput) on Android & Windows Desktop with clean wet-amp exclusive stream handoff",
-    "Suite Store Launch Readiness: Declarative store-only rolloutConfig presets across all 5 apps, LLabsSTUDIO upload signing parity & refreshed 5-app Fastlane store copy + 25 24-bit RGB screenshots"
-  ],
+  "latestHighlights": [],
   "apps": {
-    "FRETFORGE": {
-      "label": "FretForge: Guitar Coach (+ Ear Gym)",
-      "title": "Native <10 ms Silent AAudio / WASAPI Pitch Capture & Store Rollout Readiness",
-      "details": [
-        "Automatically captures <10 ms dry guitar audio via C++17 AAudio (Android) or WASAPI (Windows Desktop) when wet Amp Studio is OFF, with clean exclusive-stream handoff when toggling Amp Studio ON",
-        "Added declarative store-only rolloutConfig presets & refreshed Play/App Store changelogs and 24-bit RGB screenshots"
-      ]
-    },
-    "GUITARFORGE": {
-      "label": "GuitarForge: Tone Studio CAD",
-      "title": "Store-Only Rollout Presets & Refreshed Store Screenshots",
-      "details": [
-        "Added store-only rolloutConfig presets in ll-companion-suite.js & store-release.config.json (keeping Fly.io Web, Beta APKs & Desktop EXE unlocked)",
-        "Refreshed Google Play & App Store changelogs and 24-bit RGB screenshots"
-      ]
-    },
-    "TONEFORGE": {
-      "label": "ToneForge: Neural Rig & Amp Studio",
-      "title": "Store-Only Rollout Presets & Refreshed Store Screenshots",
-      "details": [
-        "Synced store-only rolloutConfig presets across companion-suite.js & store-release.config.json",
-        "Refreshed Google Play & App Store changelogs and 24-bit RGB screenshots"
-      ]
-    },
-    "PRECISION_STROBE": {
-      "label": "Precision Strobe Tuner",
-      "title": "Store-Only Rollout Presets & Refreshed Store Screenshots",
-      "details": [
-        "Synced store-only rolloutConfig presets across companion-suite.js & store-release.config.json",
-        "Refreshed Google Play & App Store changelogs and 24-bit RGB screenshots (featuring Sustain Gate pill & maximized rotor)"
-      ]
-    },
     "LLABSSTUDIO": {
       "label": "LLabsSTUDIO: Flagship DAW",
       "title": "Expanded Store Copy, Upload Key Parity & Store Rollout Presets",

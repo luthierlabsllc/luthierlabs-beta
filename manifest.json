@@ -1,26 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-13T02:11:05Z",
+  "updatedAt": "2026-12-13T02:20:35Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "e82a05ad272d",
-      "sizeMb": "8.39",
+      "sha256": "64371a9622e7",
+      "sizeMb": "8.40",
       "releaseHistory": [
-        {
-          "seq": 20,
-          "androidVersionCode": 2125,
-          "swBuild": 781,
-          "sha256": "621644e36953",
-          "sizeMb": "9.53",
-          "updatedAt": "2026-11-26T19:46:59Z",
-          "notes": [
-            "Synced Suite Lab Drawer Digital Twin scale/gauge telemetry, JamLink/Bundle/Suite modal z-index & Vellum daylight rules"
-          ]
-        },
         {
           "seq": 21,
           "androidVersionCode": 2126,
@@ -629,40 +618,44 @@
             "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill",
             "Surface CPU/GPU hardware accelerator switch across Top Bezel, Studio Menu & Quartet Hub"
           ]
+        },
+        {
+          "seq": 70,
+          "androidVersionCode": 2178,
+          "swBuild": 856,
+          "sha256": "64371a9622e7",
+          "sizeMb": "8.40",
+          "updatedAt": "2026-12-13T02:20:35Z",
+          "notes": [
+            "Add store-only rolloutConfig presets in ll-companion-suite.js, refresh Fastlane metadata/screenshots & update diag triage timestamp",
+            "Add staged 1-app crossover notice/badges, Garage scale/gauge highlights & Clone My Guitar countdown + per-pickup capture (16 TODO items complete)",
+            "Complete 22 CAD/Suite TODO items, unclipped 1:1 Headstock/Weight-Relief jigs, 3-mode QR Share & lazy-bytes audit hardening",
+            "Sync LL Future implementation backlog (9 CAD items + archive completed)",
+            "Suite: split LLabsSTUDIO DAW, fold EarForge into FretForge Ear Gym, retarget tours/launcher/desktop/release tooling",
+            "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill"
+          ]
         }
       ],
-      "releaseSeq": 69,
-      "androidVersionCode": 2177,
-      "swBuild": 855,
-      "updatedAt": "2026-12-13T01:41:55Z",
+      "releaseSeq": 70,
+      "androidVersionCode": 2178,
+      "swBuild": 856,
+      "updatedAt": "2026-12-13T02:20:35Z",
       "whatsNew": [
+        "Add store-only rolloutConfig presets in ll-companion-suite.js, refresh Fastlane metadata/screenshots & update diag triage timestamp",
         "Add staged 1-app crossover notice/badges, Garage scale/gauge highlights & Clone My Guitar countdown + per-pickup capture (16 TODO items complete)",
         "Complete 22 CAD/Suite TODO items, unclipped 1:1 Headstock/Weight-Relief jigs, 3-mode QR Share & lazy-bytes audit hardening",
         "Sync LL Future implementation backlog (9 CAD items + archive completed)",
         "Suite: split LLabsSTUDIO DAW, fold EarForge into FretForge Ear Gym, retarget tours/launcher/desktop/release tooling",
-        "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill",
-        "Surface CPU/GPU hardware accelerator switch across Top Bezel, Studio Menu & Quartet Hub"
+        "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill"
       ]
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "d8f948a86645",
+      "sha256": "7a04424f049e",
       "sizeMb": "11.47",
       "releaseHistory": [
-        {
-          "seq": 1,
-          "androidVersionCode": 2043,
-          "swBuild": 453,
-          "sha256": "efda8dda2e5e",
-          "sizeMb": "8.32",
-          "updatedAt": "2026-11-25T08:48:00Z",
-          "notes": [
-            "First shared-key beta build — future updates install in place",
-            "Suite Hub update checker"
-          ]
-        },
         {
           "seq": 2,
           "androidVersionCode": 2044,
@@ -1250,39 +1243,44 @@
             "Surface CPU/GPU hardware accelerator switch in Top Bezel, Studio Menu & Vellum modal",
             "Add spinning color-shift icon, power-up charge fill & completion flash to Refresh and Sync buttons"
           ]
+        },
+        {
+          "seq": 51,
+          "androidVersionCode": 2095,
+          "swBuild": 552,
+          "sha256": "7a04424f049e",
+          "sizeMb": "11.47",
+          "updatedAt": "2026-12-13T02:20:35Z",
+          "notes": [
+            "Add declarative store rolloutConfig presets & refresh Fastlane release notes and 24-bit RGB store screenshots",
+            "Sync staged 1-app crossover indicators, Garage scale/gauge highlights & Clone My Guitar countdown + per-pickup capture",
+            "Add Pro-Tools DAW mixing/handoff, streamlined ToneForge Quick Setups/Knob-Bar/Dual-Amp, de-clicked DrumForge & 3-mode QR Share",
+            "ToneForge: host-gate DAW lenses to LLabsSTUDIO, add Record & Mix in LLabsSTUDIO handoff",
+            "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill",
+            "Surface CPU/GPU hardware accelerator switch in Top Bezel, Studio Menu & Vellum modal"
+          ]
         }
       ],
-      "releaseSeq": 50,
-      "androidVersionCode": 2094,
-      "swBuild": 551,
-      "updatedAt": "2026-12-13T01:41:55Z",
+      "releaseSeq": 51,
+      "androidVersionCode": 2095,
+      "swBuild": 552,
+      "updatedAt": "2026-12-13T02:20:35Z",
       "whatsNew": [
+        "Add declarative store rolloutConfig presets & refresh Fastlane release notes and 24-bit RGB store screenshots",
         "Sync staged 1-app crossover indicators, Garage scale/gauge highlights & Clone My Guitar countdown + per-pickup capture",
         "Add Pro-Tools DAW mixing/handoff, streamlined ToneForge Quick Setups/Knob-Bar/Dual-Amp, de-clicked DrumForge & 3-mode QR Share",
         "ToneForge: host-gate DAW lenses to LLabsSTUDIO, add Record & Mix in LLabsSTUDIO handoff",
         "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill",
-        "Surface CPU/GPU hardware accelerator switch in Top Bezel, Studio Menu & Vellum modal",
-        "Add spinning color-shift icon, power-up charge fill & completion flash to Refresh and Sync buttons"
+        "Surface CPU/GPU hardware accelerator switch in Top Bezel, Studio Menu & Vellum modal"
       ]
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "d4582417737d",
+      "sha256": "49ff4e047113",
       "sizeMb": "11.33",
       "releaseHistory": [
-        {
-          "seq": 3,
-          "androidVersionCode": 2068,
-          "swBuild": 68,
-          "sha256": "d4f84403a3bd",
-          "sizeMb": "8.09",
-          "updatedAt": "2026-11-25T09:27:00Z",
-          "notes": [
-            "Unified LuthierLabs Beta signing across all 5 apps"
-          ]
-        },
         {
           "seq": 4,
           "androidVersionCode": 2069,
@@ -1870,26 +1868,42 @@
             "Surface CPU/GPU hardware accelerator switch in Top Bezel, Studio Menu & Vellum modal",
             "Add spinning color-shift icon, power-up charge fill & completion flash to Refresh and Sync buttons"
           ]
+        },
+        {
+          "seq": 53,
+          "androidVersionCode": 2119,
+          "swBuild": 161,
+          "sha256": "49ff4e047113",
+          "sizeMb": "11.33",
+          "updatedAt": "2026-12-13T02:20:35Z",
+          "notes": [
+            "Wire <10ms native silent AAudio/WASAPI pitch capture (LL_NativePitchInput), store rolloutConfig presets & refresh Fastlane store metadata/screenshots",
+            "Add YouTube/Spotify tab capture, drill declutter/video start CTA, live Highway ghost note + delay sync, 7 Technique Workshops & staged Suite/Garage updates",
+            "Add low-latency pitch/highway sync HUD, GT_FretboardAcademy, de-clicked DrumForge & 3-mode QR Share",
+            "FretForge: built-in Ear Gym (EarForge folded in) + LLabsSTUDIO suite wiring",
+            "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill",
+            "Surface CPU/GPU hardware accelerator switch in Top Bezel, Studio Menu & Vellum modal"
+          ]
         }
       ],
-      "releaseSeq": 52,
-      "androidVersionCode": 2118,
-      "swBuild": 160,
-      "updatedAt": "2026-12-13T01:41:55Z",
+      "releaseSeq": 53,
+      "androidVersionCode": 2119,
+      "swBuild": 161,
+      "updatedAt": "2026-12-13T02:20:35Z",
       "whatsNew": [
+        "Wire <10ms native silent AAudio/WASAPI pitch capture (LL_NativePitchInput), store rolloutConfig presets & refresh Fastlane store metadata/screenshots",
         "Add YouTube/Spotify tab capture, drill declutter/video start CTA, live Highway ghost note + delay sync, 7 Technique Workshops & staged Suite/Garage updates",
         "Add low-latency pitch/highway sync HUD, GT_FretboardAcademy, de-clicked DrumForge & 3-mode QR Share",
         "FretForge: built-in Ear Gym (EarForge folded in) + LLabsSTUDIO suite wiring",
         "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill",
-        "Surface CPU/GPU hardware accelerator switch in Top Bezel, Studio Menu & Vellum modal",
-        "Add spinning color-shift icon, power-up charge fill & completion flash to Refresh and Sync buttons"
+        "Surface CPU/GPU hardware accelerator switch in Top Bezel, Studio Menu & Vellum modal"
       ]
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "ecd20fa490d5",
+      "sha256": "bfc5604275a9",
       "sizeMb": "11.24",
       "releaseHistory": [
         {
@@ -2474,19 +2488,35 @@
             "Surface CPU/GPU hardware accelerator switch in Top Bezel, Studio Menu & Vellum modal",
             "Add spinning color-shift icon, power-up charge fill & completion flash to Refresh and Sync buttons"
           ]
+        },
+        {
+          "seq": 50,
+          "androidVersionCode": 2101,
+          "swBuild": 123,
+          "sha256": "bfc5604275a9",
+          "sizeMb": "11.24",
+          "updatedAt": "2026-12-13T02:20:35Z",
+          "notes": [
+            "Add declarative store rolloutConfig presets & refresh Fastlane release notes and 24-bit RGB store screenshots",
+            "Add Sustain Gate pill/slider, maximized rotor display, armed 12th-fret intonation capture & staged Suite crossover/Garage updates",
+            "Sync 3-mode QR Share (Wi-Fi/Cellular/Bluetooth) & companion suite updates",
+            "Suite: LLabsSTUDIO replaces EarForge (shared modules, store config, Android package queries)",
+            "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill",
+            "Surface CPU/GPU hardware accelerator switch in Top Bezel, Studio Menu & Vellum modal"
+          ]
         }
       ],
-      "releaseSeq": 49,
-      "androidVersionCode": 2100,
-      "swBuild": 122,
-      "updatedAt": "2026-12-13T01:41:55Z",
+      "releaseSeq": 50,
+      "androidVersionCode": 2101,
+      "swBuild": 123,
+      "updatedAt": "2026-12-13T02:20:35Z",
       "whatsNew": [
+        "Add declarative store rolloutConfig presets & refresh Fastlane release notes and 24-bit RGB store screenshots",
         "Add Sustain Gate pill/slider, maximized rotor display, armed 12th-fret intonation capture & staged Suite crossover/Garage updates",
         "Sync 3-mode QR Share (Wi-Fi/Cellular/Bluetooth) & companion suite updates",
         "Suite: LLabsSTUDIO replaces EarForge (shared modules, store config, Android package queries)",
         "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill",
-        "Surface CPU/GPU hardware accelerator switch in Top Bezel, Studio Menu & Vellum modal",
-        "Add spinning color-shift icon, power-up charge fill & completion flash to Refresh and Sync buttons"
+        "Surface CPU/GPU hardware accelerator switch in Top Bezel, Studio Menu & Vellum modal"
       ]
     },
     "EARFORGE": {
@@ -3015,13 +3045,14 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "3d159285ec66",
+      "sha256": "2b4e764413d4",
       "sizeMb": "12.29",
-      "releaseSeq": 3,
-      "androidVersionCode": 2003,
-      "swBuild": 3,
-      "updatedAt": "2026-12-13T01:41:55Z",
+      "releaseSeq": 4,
+      "androidVersionCode": 2004,
+      "swBuild": 4,
+      "updatedAt": "2026-12-13T02:20:35Z",
       "whatsNew": [
+        "Expand Fastlane Play/App Store descriptions & changelogs and sync declarative store rolloutConfig presets",
         "Sync staged 1-app crossover indicators, Garage scale/gauge highlights & Clone My Guitar countdown + per-pickup capture",
         "Sync Pro-Tools DAW mixing, ToneForge session handoff, store screenshots/splashes, GEMINI.md & lazy-boot bytes",
         "LLabsSTUDIO: initial flagship DAW split from ToneForge (host-gated src mirror, com.luthierlab.studio, /studio/)"
@@ -3063,6 +3094,20 @@
             "Sync Pro-Tools DAW mixing, ToneForge session handoff, store screenshots/splashes, GEMINI.md & lazy-boot bytes",
             "LLabsSTUDIO: initial flagship DAW split from ToneForge (host-gated src mirror, com.luthierlab.studio, /studio/)"
           ]
+        },
+        {
+          "seq": 4,
+          "androidVersionCode": 2004,
+          "swBuild": 4,
+          "sha256": "2b4e764413d4",
+          "sizeMb": "12.29",
+          "updatedAt": "2026-12-13T02:20:35Z",
+          "notes": [
+            "Expand Fastlane Play/App Store descriptions & changelogs and sync declarative store rolloutConfig presets",
+            "Sync staged 1-app crossover indicators, Garage scale/gauge highlights & Clone My Guitar countdown + per-pickup capture",
+            "Sync Pro-Tools DAW mixing, ToneForge session handoff, store screenshots/splashes, GEMINI.md & lazy-boot bytes",
+            "LLabsSTUDIO: initial flagship DAW split from ToneForge (host-gated src mirror, com.luthierlab.studio, /studio/)"
+          ]
         }
       ]
     }
@@ -3070,17 +3115,17 @@
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 40,
+      "seq": 41,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "bc3d63161ac5",
-      "sizeMb": "91.72",
-      "updatedAt": "2026-12-13T01:41:55Z",
+      "sha256": "e5f52e2e7c37",
+      "sizeMb": "91.73",
+      "updatedAt": "2026-12-13T02:20:35Z",
       "notes": [
-        "Sync staged 1-app crossover indicators, Garage scale/gauge highlights & Clone My Guitar countdown + per-pickup capture",
-        "Add Sustain Gate pill/slider, maximized rotor display, armed 12th-fret intonation capture & staged Suite crossover/Garage updates",
-        "Add YouTube/Spotify tab capture, drill declutter/video start CTA, live Highway ghost note + delay sync, 7 Technique Workshops & staged Suite/Garage updates",
-        "Add staged 1-app crossover notice/badges, Garage scale/gauge highlights & Clone My Guitar countdown + per-pickup capture (16 TODO items complete)"
+        "Expand Fastlane Play/App Store descriptions & changelogs and sync declarative store rolloutConfig presets",
+        "Add declarative store rolloutConfig presets & refresh Fastlane release notes and 24-bit RGB store screenshots",
+        "Wire <10ms native silent AAudio/WASAPI pitch capture (LL_NativePitchInput), store rolloutConfig presets & refresh Fastlane store metadata/screenshots",
+        "Add store-only rolloutConfig presets in ll-companion-suite.js, refresh Fastlane metadata/screenshots & update diag triage timestamp"
       ],
       "releaseHistory": [
         {
@@ -3519,131 +3564,40 @@
             "Add YouTube/Spotify tab capture, drill declutter/video start CTA, live Highway ghost note + delay sync, 7 Technique Workshops & staged Suite/Garage updates",
             "Add staged 1-app crossover notice/badges, Garage scale/gauge highlights & Clone My Guitar countdown + per-pickup capture (16 TODO items complete)"
           ]
+        },
+        {
+          "seq": 41,
+          "version": "1.1.0",
+          "sha256": "e5f52e2e7c37",
+          "sizeMb": "91.73",
+          "updatedAt": "2026-12-13T02:20:35Z",
+          "notes": [
+            "Expand Fastlane Play/App Store descriptions & changelogs and sync declarative store rolloutConfig presets",
+            "Add declarative store rolloutConfig presets & refresh Fastlane release notes and 24-bit RGB store screenshots",
+            "Wire <10ms native silent AAudio/WASAPI pitch capture (LL_NativePitchInput), store rolloutConfig presets & refresh Fastlane store metadata/screenshots",
+            "Add store-only rolloutConfig presets in ll-companion-suite.js, refresh Fastlane metadata/screenshots & update diag triage timestamp"
+          ]
         }
       ]
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-13T02:11:05Z",
+    "updatedAt": "2026-12-13T02:20:37Z",
     "releaseWindow": "Queued for Next Build Wave",
     "highlightsTitle": "⚡ NATIVE <10 MS FRETFORGE SILENT PITCH CAPTURE & STORE ROLLOUT PRESETS",
     "summary": "FretForge and its built-in Ear Gym now boot native C++17 AAudio/WASAPI silent pitch capture (<10 ms) even when wet Amp Studio monitoring is OFF, and all 5 Suite apps include declarative store-only rollout presets plus refreshed Google Play / App Store listings and 24-bit RGB screenshots.",
-    "latestHighlights": [
-      "FretForge: Native <10 ms silent AAudio/WASAPI pitch capture (LL_NativePitchInput) on Android & Windows Desktop with clean wet-amp exclusive stream handoff",
-      "Suite Store Launch Readiness: Declarative store-only rolloutConfig presets across all 5 apps, LLabsSTUDIO upload signing parity & refreshed 5-app Fastlane store copy + 25 24-bit RGB screenshots"
-    ],
-    "totalItems": 5,
-    "apps": {
-      "TONEFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "71c959f",
-            "dateIso": "2026-12-12T19:10:32-07:00",
-            "subject": "Add declarative store rolloutConfig presets & refresh Fastlane release notes and 24-bit RGB store screenshots"
-          }
-        ],
-        "publishedSwBuild": 551,
-        "targetSwBuild": 552,
-        "updatedAt": "2026-12-12T19:10:32-07:00",
-        "items": [
-          {
-            "tag": "QUEUED UPDATE",
-            "title": "Add declarative store rolloutConfig presets & refresh Fastlane release notes and 24-bit RGB store screenshots",
-            "detail": "Verified in repo (71c959f) and queued for the next build & Fly.io wave."
-          }
-        ]
-      },
-      "FRETFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "79843d5",
-            "dateIso": "2026-12-12T19:10:28-07:00",
-            "subject": "Wire <10ms native silent AAudio/WASAPI pitch capture (LL_NativePitchInput), store rolloutConfig presets & refresh Fastlane store metadata/screenshots"
-          }
-        ],
-        "publishedSwBuild": 160,
-        "targetSwBuild": 161,
-        "updatedAt": "2026-12-12T19:10:28-07:00",
-        "items": [
-          {
-            "tag": "QUEUED UPDATE",
-            "title": "Wire <10ms native silent AAudio/WASAPI pitch capture (LL_NativePitchInput), store rolloutConfig presets & refresh Fastlane store metadata/screenshots",
-            "detail": "Verified in repo (79843d5) and queued for the next build & Fly.io wave."
-          }
-        ]
-      },
-      "GUITARFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "74ec50f",
-            "dateIso": "2026-12-12T19:10:38-07:00",
-            "subject": "Add store-only rolloutConfig presets in ll-companion-suite.js, refresh Fastlane metadata/screenshots & update diag triage timestamp"
-          }
-        ],
-        "publishedSwBuild": 855,
-        "targetSwBuild": 856,
-        "updatedAt": "2026-12-12T19:10:38-07:00",
-        "items": [
-          {
-            "tag": "QUEUED UPDATE",
-            "title": "Add store-only rolloutConfig presets in ll-companion-suite.js, refresh Fastlane metadata/screenshots & update diag triage timestamp",
-            "detail": "Verified in repo (74ec50f) and queued for the next build & Fly.io wave."
-          }
-        ]
-      },
-      "PRECISION_STROBE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "020219e",
-            "dateIso": "2026-12-12T19:10:24-07:00",
-            "subject": "Add declarative store rolloutConfig presets & refresh Fastlane release notes and 24-bit RGB store screenshots"
-          }
-        ],
-        "publishedSwBuild": 122,
-        "targetSwBuild": 123,
-        "updatedAt": "2026-12-12T19:10:24-07:00",
-        "items": [
-          {
-            "tag": "QUEUED UPDATE",
-            "title": "Add declarative store rolloutConfig presets & refresh Fastlane release notes and 24-bit RGB store screenshots",
-            "detail": "Verified in repo (020219e) and queued for the next build & Fly.io wave."
-          }
-        ]
-      },
-      "LLABS_STUDIO": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "d8e71a7",
-            "dateIso": "2026-12-12T19:10:36-07:00",
-            "subject": "Expand Fastlane Play/App Store descriptions & changelogs and sync declarative store rolloutConfig presets"
-          }
-        ],
-        "publishedSwBuild": 3,
-        "targetSwBuild": 4,
-        "updatedAt": "2026-12-12T19:10:36-07:00",
-        "items": [
-          {
-            "tag": "QUEUED UPDATE",
-            "title": "Expand Fastlane Play/App Store descriptions & changelogs and sync declarative store rolloutConfig presets",
-            "detail": "Verified in repo (d8e71a7) and queued for the next build & Fly.io wave."
-          }
-        ]
-      }
-    }
+    "latestHighlights": [],
+    "totalItems": 0,
+    "apps": {}
   },
   "plugins": {
     "win": {
       "version": "3.7.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "f904e52073a4",
+      "sha256": "140eb56543e7",
       "sizeMb": "0.46",
-      "updatedAt": "2026-12-13T01:41:55Z"
+      "updatedAt": "2026-12-13T02:20:35Z"
     },
     "mac": {
       "version": "2.1.0",
