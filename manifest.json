@@ -1,6 +1,6 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-11T11:52:22Z",
+  "updatedAt": "2026-12-13T00:09:50Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
@@ -3369,13 +3369,119 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-11T11:52:24Z",
+    "updatedAt": "2026-12-13T00:09:50Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "🎚️ NEW FLAGSHIP DAW: LLabsSTUDIO JOINS THE SUITE · EARFORGE MOVES INTO FRETFORGE",
-    "summary": "The full multi-track DAW now lives in its own flagship app, LLabsSTUDIO (com.luthierlab.studio, /studio/). ToneForge focuses on neural amps, capture & tone clone and hands your rig to LLabsSTUDIO in one tap. EarForge is retired as a standalone app — all its drills now open as the Ear Gym inside FretForge, with your progress carried over.",
-    "latestHighlights": [],
-    "totalItems": 0,
-    "apps": {}
+    "highlightsTitle": "🚀 MAJOR SUITE WAVE: LOW-LATENCY FRETFORGE SYNC, PRO LLabsSTUDIO MIXING & CAD OVERHAUL",
+    "summary": "All 22 queued Suite upgrades plus FretForge live-guitar latency improvements are staged for the next build wave: 2× faster pitch lock & 1-click Highway Sync HUD, Fretboard & Theory Academy, Pro-Tools-class LLabsSTUDIO mixing & ToneForge session handoff, authentic 1:1 GuitarForge CAD/Headstock/Weight-Relief blueprints, de-clicked DrumForge, and 3-mode Wi-Fi/Cellular/Bluetooth QR Share.",
+    "latestHighlights": [
+      "FretForge: 2× faster adaptive pitch hop, 48 ms fast-riff onset capture, live Highway Sync HUD (−5/+5 ms + 1-click Auto-Align) & GT_FretboardAcademy",
+      "LLabsSTUDIO & ToneForge: Aux Sends/Return Buses, Playlists & Comp Lanes, Markers (1–99), Pro Bounce, full ToneForge→Studio handoff, Knob/Bar toggle & stacked Dual-Amp heads",
+      "GuitarForge CAD: Authentic body/pocket dimensions, right-click drag pan, 3D X/Y/Z axis locks, Ctrl+C/V copy-paste, unclipped 1:1 Headstock & single-sheet Weight-Relief jigs",
+      "Suite-wide: De-clicked DrumForge voice/room tails & 3-mode QR Share (Wi-Fi LAN, Cellular Fly Relay, Bluetooth/Offline)"
+    ],
+    "totalItems": 5,
+    "apps": {
+      "TONEFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "a3b5767",
+            "dateIso": "2026-12-12T17:09:13-07:00",
+            "subject": "Add Pro-Tools DAW mixing/handoff, streamlined ToneForge Quick Setups/Knob-Bar/Dual-Amp, de-clicked DrumForge & 3-mode QR Share"
+          }
+        ],
+        "publishedSwBuild": 549,
+        "targetSwBuild": 550,
+        "updatedAt": "2026-12-12T17:09:13-07:00",
+        "items": [
+          {
+            "tag": "QUEUED UPDATE",
+            "title": "Add Pro-Tools DAW mixing/handoff, streamlined ToneForge Quick Setups/Knob-Bar/Dual-Amp, de-clicked DrumForge & 3-mode QR Share",
+            "detail": "Verified in repo (a3b5767) and queued for the next build & Fly.io wave."
+          }
+        ]
+      },
+      "FRETFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "97afbb8",
+            "dateIso": "2026-12-12T17:09:11-07:00",
+            "subject": "Add low-latency pitch/highway sync HUD, GT_FretboardAcademy, de-clicked DrumForge & 3-mode QR Share"
+          }
+        ],
+        "publishedSwBuild": 158,
+        "targetSwBuild": 159,
+        "updatedAt": "2026-12-12T17:09:11-07:00",
+        "items": [
+          {
+            "tag": "QUEUED UPDATE",
+            "title": "Add low-latency pitch/highway sync HUD, GT_FretboardAcademy, de-clicked DrumForge & 3-mode QR Share",
+            "detail": "Verified in repo (97afbb8) and queued for the next build & Fly.io wave."
+          }
+        ]
+      },
+      "GUITARFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "d137808",
+            "dateIso": "2026-12-12T17:09:25-07:00",
+            "subject": "Complete 22 CAD/Suite TODO items, unclipped 1:1 Headstock/Weight-Relief jigs, 3-mode QR Share & lazy-bytes audit hardening"
+          }
+        ],
+        "publishedSwBuild": 853,
+        "targetSwBuild": 854,
+        "updatedAt": "2026-12-12T17:09:25-07:00",
+        "items": [
+          {
+            "tag": "QUEUED UPDATE",
+            "title": "Complete 22 CAD/Suite TODO items, unclipped 1:1 Headstock/Weight-Relief jigs, 3-mode QR Share & lazy-bytes audit hardening",
+            "detail": "Verified in repo (d137808) and queued for the next build & Fly.io wave."
+          }
+        ]
+      },
+      "PRECISION_STROBE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "5b4b5ac",
+            "dateIso": "2026-12-12T17:09:08-07:00",
+            "subject": "Sync 3-mode QR Share (Wi-Fi/Cellular/Bluetooth) & companion suite updates"
+          }
+        ],
+        "publishedSwBuild": 120,
+        "targetSwBuild": 121,
+        "updatedAt": "2026-12-12T17:09:08-07:00",
+        "items": [
+          {
+            "tag": "QUEUED UPDATE",
+            "title": "Sync 3-mode QR Share (Wi-Fi/Cellular/Bluetooth) & companion suite updates",
+            "detail": "Verified in repo (5b4b5ac) and queued for the next build & Fly.io wave."
+          }
+        ]
+      },
+      "LLABS_STUDIO": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "7496b3b",
+            "dateIso": "2026-12-12T17:09:16-07:00",
+            "subject": "Sync Pro-Tools DAW mixing, ToneForge session handoff, store screenshots/splashes, GEMINI.md & lazy-boot bytes"
+          }
+        ],
+        "publishedSwBuild": 1,
+        "targetSwBuild": 2,
+        "updatedAt": "2026-12-12T17:09:16-07:00",
+        "items": [
+          {
+            "tag": "QUEUED UPDATE",
+            "title": "Sync Pro-Tools DAW mixing, ToneForge session handoff, store screenshots/splashes, GEMINI.md & lazy-boot bytes",
+            "detail": "Verified in repo (7496b3b) and queued for the next build & Fly.io wave."
+          }
+        ]
+      }
+    }
   },
   "plugins": {
     "win": {

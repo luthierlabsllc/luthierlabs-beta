@@ -1,16 +1,64 @@
 {
   "releaseWindow": "Queued for Next Build Wave",
-  "highlightsTitle": "🎚️ NEW FLAGSHIP DAW: LLabsSTUDIO JOINS THE SUITE · EARFORGE MOVES INTO FRETFORGE",
-  "summary": "The full multi-track DAW now lives in its own flagship app, LLabsSTUDIO (com.luthierlab.studio, /studio/). ToneForge focuses on neural amps, capture & tone clone and hands your rig to LLabsSTUDIO in one tap. EarForge is retired as a standalone app — all its drills now open as the Ear Gym inside FretForge, with your progress carried over.",
-  "latestHighlights": [],
+  "highlightsTitle": "🚀 MAJOR SUITE WAVE: LOW-LATENCY FRETFORGE SYNC, PRO LLabsSTUDIO MIXING & CAD OVERHAUL",
+  "summary": "All 22 queued Suite upgrades plus FretForge live-guitar latency improvements are staged for the next build wave: 2× faster pitch lock & 1-click Highway Sync HUD, Fretboard & Theory Academy, Pro-Tools-class LLabsSTUDIO mixing & ToneForge session handoff, authentic 1:1 GuitarForge CAD/Headstock/Weight-Relief blueprints, de-clicked DrumForge, and 3-mode Wi-Fi/Cellular/Bluetooth QR Share.",
+  "latestHighlights": [
+    "FretForge: 2× faster adaptive pitch hop, 48 ms fast-riff onset capture, live Highway Sync HUD (−5/+5 ms + 1-click Auto-Align) & GT_FretboardAcademy",
+    "LLabsSTUDIO & ToneForge: Aux Sends/Return Buses, Playlists & Comp Lanes, Markers (1–99), Pro Bounce, full ToneForge→Studio handoff, Knob/Bar toggle & stacked Dual-Amp heads",
+    "GuitarForge CAD: Authentic body/pocket dimensions, right-click drag pan, 3D X/Y/Z axis locks, Ctrl+C/V copy-paste, unclipped 1:1 Headstock & single-sheet Weight-Relief jigs",
+    "Suite-wide: De-clicked DrumForge voice/room tails & 3-mode QR Share (Wi-Fi LAN, Cellular Fly Relay, Bluetooth/Offline)"
+  ],
   "apps": {
+    "GUITARFORGE": {
+      "label": "GuitarForge: Tone Studio CAD",
+      "title": "Authentic 1:1 CAD, Right-Click Pan, 3D Axis Locks & Unclipped Headstock/Weight-Relief Jigs",
+      "details": [
+        "Authentic body dimensions on all 11 presets + 6 model-specific neck pockets (33 cavities) and restored Sculpt brush",
+        "Right-click drag canvas pan, 3D FREE/X/Y/Z axis lock bars, Ctrl+C/V copy-paste & extruded 3D Assembly body silhouette",
+        "Unclipped 1:1 Headstock Drill sheets (9/9 profiles + custom tuners + flat-neck string-tree gating), clearer Neck Master views & single-sheet Weight-Relief US Letter packing",
+        "Pedal Creator & Amp Creator surfaced directly in the 3-zone workspace bar + 3-mode Wi-Fi/Cellular/Bluetooth QR Share"
+      ]
+    },
+    "TONEFORGE": {
+      "label": "ToneForge: Neural Rig & Amp Studio",
+      "title": "Streamlined Quick Amp Setups, Knob/Bar Toggle, Dual-Amp Stack & Full LLabsSTUDIO Handoff",
+      "details": [
+        "Streamlined Quick Amp Tone Setups row with inline Guitar Legends & offline TONE3000 capture selectors, top-left More Tools & clickable parameter history bar",
+        "Knob/Dial ↔ horizontal Bar-Graph visual toggle + vertically stacked Dual-Amp A/B hardware heads",
+        "1-tap full session handoff (stems, MIDI/drum clips, clip gain, aux buses, markers & active LLTF1 rig) into LLabsSTUDIO + de-clicked DrumForge tails"
+      ]
+    },
+    "LLABSSTUDIO": {
+      "label": "LLabsSTUDIO: Flagship DAW",
+      "title": "Pro-Tools-Class Mixing, Full ToneForge Handoff & Dedicated Store Art",
+      "details": [
+        "Aux Sends & Return Buses (Hall Reverb, Delay, Parallel Comp), Playlists & Comp Lanes (15 ms crossfade), per-clip gain (−24..+24 dB) & Markers (1–99)",
+        "Mobile-responsive Pro Bounce/Export dialog (Master/Stems/Aux, 44.1/48/96 kHz, 16/24/32-bit, normalize) & host-aware status bar",
+        "Full ToneForge→LLabsSTUDIO session import + dedicated Studio Brass screenshots, feature graphic & Android density splashes"
+      ]
+    },
+    "FRETFORGE": {
+      "label": "FretForge: Guitar Coach (+ Ear Gym)",
+      "title": "Low-Latency Guitar Pitch/Highway Sync HUD & Complete Fretboard/Theory Academy",
+      "details": [
+        "2× faster 512-sample adaptive YIN pitch hop, 48 ms 16th-note onset capture, sample-accurate native dry-tap timestamps, instant 5 ms strike-line pulse & soft-strum chord recovery",
+        "Live Highway Sync HUD (−5 / ⚡ ms / +5) with automatic I/O latency baseline & 1-click Auto-Align from recent hits",
+        "New GT_FretboardAcademy: 5-stage fretboard mastery, 10-scale box/3NPS trainer, 8-pattern BPM Speed Ladder/Burst Trainer & 10 Music Theory/Practice lessons + de-clicked DrumForge"
+      ]
+    },
+    "PRECISION_STROBE": {
+      "label": "Precision Strobe Tuner",
+      "title": "3-Mode StudioMesh QR Share (Wi-Fi / Cellular / Bluetooth)",
+      "details": [
+        "Added 3-mode QR Share transport (Wi-Fi LAN, Cellular Relay via Fly.io /studiomesh-ws, Bluetooth/Offline LLMESH1 tokens) synced with the 5-App Suite"
+      ]
+    },
     "PC_STUDIO": {
       "label": "PC Studio Desktop (.EXE)",
-      "title": "LLabsSTUDIO Added to the Desktop Suite & EarForge Folded into FretForge",
+      "title": "All 5 Suite Upgrades + Automated Lazy-Boot Parity & LLabsSTUDIO DAW",
       "details": [
-        "Desktop now bundles and launches LLabsSTUDIO (--app=studio / daw) alongside the other 4 apps",
-        "Old EarForge links and --app=earforge open FretForge's built-in Ear Gym",
-        "Settings menu cleanup with 1-tap Phone/Tablet + Color Scheme quick pills on the top bezel (from the previous wave)"
+        "Bundles updated GuitarForge CAD, ToneForge, LLabsSTUDIO DAW, FretForge (low-latency sync + Academy + Ear Gym) & Precision Strobe",
+        "3-mode QR Share (Wi-Fi LAN, Cellular Fly Relay, Bluetooth/Offline) & hardened lazy-boot byte-size verification across all 118 lazy scripts"
       ]
     }
   }
