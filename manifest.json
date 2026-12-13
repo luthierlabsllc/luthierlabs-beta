@@ -1,26 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-13T01:32:49Z",
+  "updatedAt": "2026-12-13T01:41:55Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "3489da589358",
-      "sizeMb": "8.38",
+      "sha256": "e82a05ad272d",
+      "sizeMb": "8.39",
       "releaseHistory": [
-        {
-          "seq": 19,
-          "androidVersionCode": 2124,
-          "swBuild": 780,
-          "sha256": "10c610ba44e7",
-          "sizeMb": "9.53",
-          "updatedAt": "2026-11-26T15:24:02Z",
-          "notes": [
-            "Synced Suite DesignSystem Vellum daylight rules, Phone Mode toolbox & Back navigation stack"
-          ]
-        },
         {
           "seq": 20,
           "androidVersionCode": 2125,
@@ -624,27 +613,43 @@
             "Surface CPU/GPU hardware accelerator switch across Top Bezel, Studio Menu & Quartet Hub",
             "Add spinning color-shift icon, live power-up fill & completion flash to Quartet Hub Sync and Refresh buttons"
           ]
+        },
+        {
+          "seq": 69,
+          "androidVersionCode": 2177,
+          "swBuild": 855,
+          "sha256": "e82a05ad272d",
+          "sizeMb": "8.39",
+          "updatedAt": "2026-12-13T01:41:55Z",
+          "notes": [
+            "Add staged 1-app crossover notice/badges, Garage scale/gauge highlights & Clone My Guitar countdown + per-pickup capture (16 TODO items complete)",
+            "Complete 22 CAD/Suite TODO items, unclipped 1:1 Headstock/Weight-Relief jigs, 3-mode QR Share & lazy-bytes audit hardening",
+            "Sync LL Future implementation backlog (9 CAD items + archive completed)",
+            "Suite: split LLabsSTUDIO DAW, fold EarForge into FretForge Ear Gym, retarget tours/launcher/desktop/release tooling",
+            "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill",
+            "Surface CPU/GPU hardware accelerator switch across Top Bezel, Studio Menu & Quartet Hub"
+          ]
         }
       ],
-      "releaseSeq": 68,
-      "androidVersionCode": 2176,
-      "swBuild": 854,
-      "updatedAt": "2026-12-13T00:19:08Z",
+      "releaseSeq": 69,
+      "androidVersionCode": 2177,
+      "swBuild": 855,
+      "updatedAt": "2026-12-13T01:41:55Z",
       "whatsNew": [
+        "Add staged 1-app crossover notice/badges, Garage scale/gauge highlights & Clone My Guitar countdown + per-pickup capture (16 TODO items complete)",
         "Complete 22 CAD/Suite TODO items, unclipped 1:1 Headstock/Weight-Relief jigs, 3-mode QR Share & lazy-bytes audit hardening",
         "Sync LL Future implementation backlog (9 CAD items + archive completed)",
         "Suite: split LLabsSTUDIO DAW, fold EarForge into FretForge Ear Gym, retarget tours/launcher/desktop/release tooling",
         "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill",
-        "Surface CPU/GPU hardware accelerator switch across Top Bezel, Studio Menu & Quartet Hub",
-        "Add spinning color-shift icon, live power-up fill & completion flash to Quartet Hub Sync and Refresh buttons"
+        "Surface CPU/GPU hardware accelerator switch across Top Bezel, Studio Menu & Quartet Hub"
       ]
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "daee2f8086e4",
-      "sizeMb": "11.46",
+      "sha256": "d8f948a86645",
+      "sizeMb": "11.47",
       "releaseHistory": [
         {
           "seq": 1,
@@ -1229,39 +1234,44 @@
             "Add spinning color-shift icon, power-up charge fill & completion flash to Refresh and Sync buttons",
             "Display SW build badge and freshest Beta Hub timestamp in companion suite"
           ]
+        },
+        {
+          "seq": 50,
+          "androidVersionCode": 2094,
+          "swBuild": 551,
+          "sha256": "d8f948a86645",
+          "sizeMb": "11.47",
+          "updatedAt": "2026-12-13T01:41:55Z",
+          "notes": [
+            "Sync staged 1-app crossover indicators, Garage scale/gauge highlights & Clone My Guitar countdown + per-pickup capture",
+            "Add Pro-Tools DAW mixing/handoff, streamlined ToneForge Quick Setups/Knob-Bar/Dual-Amp, de-clicked DrumForge & 3-mode QR Share",
+            "ToneForge: host-gate DAW lenses to LLabsSTUDIO, add Record & Mix in LLabsSTUDIO handoff",
+            "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill",
+            "Surface CPU/GPU hardware accelerator switch in Top Bezel, Studio Menu & Vellum modal",
+            "Add spinning color-shift icon, power-up charge fill & completion flash to Refresh and Sync buttons"
+          ]
         }
       ],
-      "releaseSeq": 49,
-      "androidVersionCode": 2093,
-      "swBuild": 550,
-      "updatedAt": "2026-12-13T00:19:08Z",
+      "releaseSeq": 50,
+      "androidVersionCode": 2094,
+      "swBuild": 551,
+      "updatedAt": "2026-12-13T01:41:55Z",
       "whatsNew": [
+        "Sync staged 1-app crossover indicators, Garage scale/gauge highlights & Clone My Guitar countdown + per-pickup capture",
         "Add Pro-Tools DAW mixing/handoff, streamlined ToneForge Quick Setups/Knob-Bar/Dual-Amp, de-clicked DrumForge & 3-mode QR Share",
         "ToneForge: host-gate DAW lenses to LLabsSTUDIO, add Record & Mix in LLabsSTUDIO handoff",
         "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill",
         "Surface CPU/GPU hardware accelerator switch in Top Bezel, Studio Menu & Vellum modal",
-        "Add spinning color-shift icon, power-up charge fill & completion flash to Refresh and Sync buttons",
-        "Display SW build badge and freshest Beta Hub timestamp in companion suite"
+        "Add spinning color-shift icon, power-up charge fill & completion flash to Refresh and Sync buttons"
       ]
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "cf64694d9b76",
-      "sizeMb": "11.30",
+      "sha256": "d4582417737d",
+      "sizeMb": "11.33",
       "releaseHistory": [
-        {
-          "seq": 2,
-          "androidVersionCode": 2067,
-          "swBuild": 68,
-          "sha256": "d975b2658630",
-          "sizeMb": "8.09",
-          "updatedAt": "2026-11-25T09:11:00Z",
-          "notes": [
-            "Plain-English Bench Link labels"
-          ]
-        },
         {
           "seq": 3,
           "androidVersionCode": 2068,
@@ -1844,27 +1854,43 @@
             "Add spinning color-shift icon, power-up charge fill & completion flash to Refresh and Sync buttons",
             "Replace custom inlays with standard centered dot markers across all 7 themes & sync updates hub"
           ]
+        },
+        {
+          "seq": 52,
+          "androidVersionCode": 2118,
+          "swBuild": 160,
+          "sha256": "d4582417737d",
+          "sizeMb": "11.33",
+          "updatedAt": "2026-12-13T01:41:55Z",
+          "notes": [
+            "Add YouTube/Spotify tab capture, drill declutter/video start CTA, live Highway ghost note + delay sync, 7 Technique Workshops & staged Suite/Garage updates",
+            "Add low-latency pitch/highway sync HUD, GT_FretboardAcademy, de-clicked DrumForge & 3-mode QR Share",
+            "FretForge: built-in Ear Gym (EarForge folded in) + LLabsSTUDIO suite wiring",
+            "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill",
+            "Surface CPU/GPU hardware accelerator switch in Top Bezel, Studio Menu & Vellum modal",
+            "Add spinning color-shift icon, power-up charge fill & completion flash to Refresh and Sync buttons"
+          ]
         }
       ],
-      "releaseSeq": 51,
-      "androidVersionCode": 2117,
-      "swBuild": 159,
-      "updatedAt": "2026-12-13T00:19:08Z",
+      "releaseSeq": 52,
+      "androidVersionCode": 2118,
+      "swBuild": 160,
+      "updatedAt": "2026-12-13T01:41:55Z",
       "whatsNew": [
+        "Add YouTube/Spotify tab capture, drill declutter/video start CTA, live Highway ghost note + delay sync, 7 Technique Workshops & staged Suite/Garage updates",
         "Add low-latency pitch/highway sync HUD, GT_FretboardAcademy, de-clicked DrumForge & 3-mode QR Share",
         "FretForge: built-in Ear Gym (EarForge folded in) + LLabsSTUDIO suite wiring",
         "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill",
         "Surface CPU/GPU hardware accelerator switch in Top Bezel, Studio Menu & Vellum modal",
-        "Add spinning color-shift icon, power-up charge fill & completion flash to Refresh and Sync buttons",
-        "Replace custom inlays with standard centered dot markers across all 7 themes & sync updates hub"
+        "Add spinning color-shift icon, power-up charge fill & completion flash to Refresh and Sync buttons"
       ]
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "708720fbc729",
-      "sizeMb": "11.22",
+      "sha256": "ecd20fa490d5",
+      "sizeMb": "11.24",
       "releaseHistory": [
         {
           "seq": 1,
@@ -2432,19 +2458,35 @@
             "Add spinning color-shift icon, power-up charge fill & completion flash to Refresh and Sync buttons",
             "Display SW build badge and freshest Beta Hub timestamp in companion suite"
           ]
+        },
+        {
+          "seq": 49,
+          "androidVersionCode": 2100,
+          "swBuild": 122,
+          "sha256": "ecd20fa490d5",
+          "sizeMb": "11.24",
+          "updatedAt": "2026-12-13T01:41:55Z",
+          "notes": [
+            "Add Sustain Gate pill/slider, maximized rotor display, armed 12th-fret intonation capture & staged Suite crossover/Garage updates",
+            "Sync 3-mode QR Share (Wi-Fi/Cellular/Bluetooth) & companion suite updates",
+            "Suite: LLabsSTUDIO replaces EarForge (shared modules, store config, Android package queries)",
+            "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill",
+            "Surface CPU/GPU hardware accelerator switch in Top Bezel, Studio Menu & Vellum modal",
+            "Add spinning color-shift icon, power-up charge fill & completion flash to Refresh and Sync buttons"
+          ]
         }
       ],
-      "releaseSeq": 48,
-      "androidVersionCode": 2099,
-      "swBuild": 121,
-      "updatedAt": "2026-12-13T00:19:08Z",
+      "releaseSeq": 49,
+      "androidVersionCode": 2100,
+      "swBuild": 122,
+      "updatedAt": "2026-12-13T01:41:55Z",
       "whatsNew": [
+        "Add Sustain Gate pill/slider, maximized rotor display, armed 12th-fret intonation capture & staged Suite crossover/Garage updates",
         "Sync 3-mode QR Share (Wi-Fi/Cellular/Bluetooth) & companion suite updates",
         "Suite: LLabsSTUDIO replaces EarForge (shared modules, store config, Android package queries)",
         "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill",
         "Surface CPU/GPU hardware accelerator switch in Top Bezel, Studio Menu & Vellum modal",
-        "Add spinning color-shift icon, power-up charge fill & completion flash to Refresh and Sync buttons",
-        "Display SW build badge and freshest Beta Hub timestamp in companion suite"
+        "Add spinning color-shift icon, power-up charge fill & completion flash to Refresh and Sync buttons"
       ]
     },
     "EARFORGE": {
@@ -2973,13 +3015,14 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "2ea6a0af6540",
-      "sizeMb": "12.28",
-      "releaseSeq": 2,
-      "androidVersionCode": 2002,
-      "swBuild": 2,
-      "updatedAt": "2026-12-13T00:19:08Z",
+      "sha256": "3d159285ec66",
+      "sizeMb": "12.29",
+      "releaseSeq": 3,
+      "androidVersionCode": 2003,
+      "swBuild": 3,
+      "updatedAt": "2026-12-13T01:41:55Z",
       "whatsNew": [
+        "Sync staged 1-app crossover indicators, Garage scale/gauge highlights & Clone My Guitar countdown + per-pickup capture",
         "Sync Pro-Tools DAW mixing, ToneForge session handoff, store screenshots/splashes, GEMINI.md & lazy-boot bytes",
         "LLabsSTUDIO: initial flagship DAW split from ToneForge (host-gated src mirror, com.luthierlab.studio, /studio/)"
       ],
@@ -3007,6 +3050,19 @@
             "Sync Pro-Tools DAW mixing, ToneForge session handoff, store screenshots/splashes, GEMINI.md & lazy-boot bytes",
             "LLabsSTUDIO: initial flagship DAW split from ToneForge (host-gated src mirror, com.luthierlab.studio, /studio/)"
           ]
+        },
+        {
+          "seq": 3,
+          "androidVersionCode": 2003,
+          "swBuild": 3,
+          "sha256": "3d159285ec66",
+          "sizeMb": "12.29",
+          "updatedAt": "2026-12-13T01:41:55Z",
+          "notes": [
+            "Sync staged 1-app crossover indicators, Garage scale/gauge highlights & Clone My Guitar countdown + per-pickup capture",
+            "Sync Pro-Tools DAW mixing, ToneForge session handoff, store screenshots/splashes, GEMINI.md & lazy-boot bytes",
+            "LLabsSTUDIO: initial flagship DAW split from ToneForge (host-gated src mirror, com.luthierlab.studio, /studio/)"
+          ]
         }
       ]
     }
@@ -3014,18 +3070,17 @@
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 39,
+      "seq": 40,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "df78423a0879",
-      "sizeMb": "91.66",
-      "updatedAt": "2026-12-13T00:19:08Z",
+      "sha256": "bc3d63161ac5",
+      "sizeMb": "91.72",
+      "updatedAt": "2026-12-13T01:41:55Z",
       "notes": [
-        "Sync Pro-Tools DAW mixing, ToneForge session handoff, store screenshots/splashes, GEMINI.md & lazy-boot bytes",
-        "Sync 3-mode QR Share (Wi-Fi/Cellular/Bluetooth) & companion suite updates",
-        "Add low-latency pitch/highway sync HUD, GT_FretboardAcademy, de-clicked DrumForge & 3-mode QR Share",
-        "Add Pro-Tools DAW mixing/handoff, streamlined ToneForge Quick Setups/Knob-Bar/Dual-Amp, de-clicked DrumForge & 3-mode QR Share",
-        "Complete 22 CAD/Suite TODO items, unclipped 1:1 Headstock/Weight-Relief jigs, 3-mode QR Share & lazy-bytes audit hardening"
+        "Sync staged 1-app crossover indicators, Garage scale/gauge highlights & Clone My Guitar countdown + per-pickup capture",
+        "Add Sustain Gate pill/slider, maximized rotor display, armed 12th-fret intonation capture & staged Suite crossover/Garage updates",
+        "Add YouTube/Spotify tab capture, drill declutter/video start CTA, live Highway ghost note + delay sync, 7 Technique Workshops & staged Suite/Garage updates",
+        "Add staged 1-app crossover notice/badges, Garage scale/gauge highlights & Clone My Guitar countdown + per-pickup capture (16 TODO items complete)"
       ],
       "releaseHistory": [
         {
@@ -3451,132 +3506,40 @@
             "Add Pro-Tools DAW mixing/handoff, streamlined ToneForge Quick Setups/Knob-Bar/Dual-Amp, de-clicked DrumForge & 3-mode QR Share",
             "Complete 22 CAD/Suite TODO items, unclipped 1:1 Headstock/Weight-Relief jigs, 3-mode QR Share & lazy-bytes audit hardening"
           ]
+        },
+        {
+          "seq": 40,
+          "version": "1.1.0",
+          "sha256": "bc3d63161ac5",
+          "sizeMb": "91.72",
+          "updatedAt": "2026-12-13T01:41:55Z",
+          "notes": [
+            "Sync staged 1-app crossover indicators, Garage scale/gauge highlights & Clone My Guitar countdown + per-pickup capture",
+            "Add Sustain Gate pill/slider, maximized rotor display, armed 12th-fret intonation capture & staged Suite crossover/Garage updates",
+            "Add YouTube/Spotify tab capture, drill declutter/video start CTA, live Highway ghost note + delay sync, 7 Technique Workshops & staged Suite/Garage updates",
+            "Add staged 1-app crossover notice/badges, Garage scale/gauge highlights & Clone My Guitar countdown + per-pickup capture (16 TODO items complete)"
+          ]
         }
       ]
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-13T01:32:49Z",
+    "updatedAt": "2026-12-13T01:41:57Z",
     "releaseWindow": "Queued for Next Build Wave",
     "highlightsTitle": "🎸 LIVE HIGHWAY GHOST NOTE, YOUTUBE/SPOTIFY CAPTURE, STROBE SUSTAIN GATE & GUIDED CLONE",
     "summary": "All 16 new items from the latest backlog are staged for the next build wave: FretForge YouTube/Spotify audio-to-TAB/stem capture, decluttered drills + obvious Video Start button, live Highway Ghost Note + delay sync & 7 Technique Workshops; Precision Strobe Sustain Gate pill, maximized display & armed 12th-fret intonation capture; and Suite-wide staged 1-app crossover indicators + My Guitar Garage highlights & Clone My Guitar countdown/pickup voicing.",
-    "latestHighlights": [
-      "FretForge: Live Highway Ghost Note + delay/input sync, YouTube/Spotify tab capture to .TAB/muted stem, decluttered drills + Start Video CTA & 7 Featured Technique Workshops",
-      "Precision Strobe: Sustain Gate ON/OFF pill + inline slider, maximized rotor canvas & armed 12th-fret intonation capture with recording banner",
-      "Suite Shell & My Guitar Garage: Staged 1-app-at-a-time SOON/GET crossover badges & notice modal, highlighted Scale/Gauge presets & Clone My Guitar 3s/5s countdown + per-pickup capture"
-    ],
-    "totalItems": 5,
-    "apps": {
-      "TONEFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "f41ed7f",
-            "dateIso": "2026-12-12T18:32:16-07:00",
-            "subject": "Sync staged 1-app crossover indicators, Garage scale/gauge highlights & Clone My Guitar countdown + per-pickup capture"
-          }
-        ],
-        "publishedSwBuild": 550,
-        "targetSwBuild": 551,
-        "updatedAt": "2026-12-12T18:32:16-07:00",
-        "items": [
-          {
-            "tag": "QUEUED UPDATE",
-            "title": "Sync staged 1-app crossover indicators, Garage scale/gauge highlights & Clone My Guitar countdown + per-pickup capture",
-            "detail": "Verified in repo (f41ed7f) and queued for the next build & Fly.io wave."
-          }
-        ]
-      },
-      "FRETFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "947f445",
-            "dateIso": "2026-12-12T18:32:14-07:00",
-            "subject": "Add YouTube/Spotify tab capture, drill declutter/video start CTA, live Highway ghost note + delay sync, 7 Technique Workshops & staged Suite/Garage updates"
-          }
-        ],
-        "publishedSwBuild": 159,
-        "targetSwBuild": 160,
-        "updatedAt": "2026-12-12T18:32:14-07:00",
-        "items": [
-          {
-            "tag": "QUEUED UPDATE",
-            "title": "Add YouTube/Spotify tab capture, drill declutter/video start CTA, live Highway ghost note + delay sync, 7 Technique Workshops & staged Suite/Garage updates",
-            "detail": "Verified in repo (947f445) and queued for the next build & Fly.io wave."
-          }
-        ]
-      },
-      "GUITARFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "0db93e8",
-            "dateIso": "2026-12-12T18:32:21-07:00",
-            "subject": "Add staged 1-app crossover notice/badges, Garage scale/gauge highlights & Clone My Guitar countdown + per-pickup capture (16 TODO items complete)"
-          }
-        ],
-        "publishedSwBuild": 854,
-        "targetSwBuild": 855,
-        "updatedAt": "2026-12-12T18:32:21-07:00",
-        "items": [
-          {
-            "tag": "QUEUED UPDATE",
-            "title": "Add staged 1-app crossover notice/badges, Garage scale/gauge highlights & Clone My Guitar countdown + per-pickup capture (16 TODO items complete)",
-            "detail": "Verified in repo (0db93e8) and queued for the next build & Fly.io wave."
-          }
-        ]
-      },
-      "PRECISION_STROBE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "209aecd",
-            "dateIso": "2026-12-12T18:32:12-07:00",
-            "subject": "Add Sustain Gate pill/slider, maximized rotor display, armed 12th-fret intonation capture & staged Suite crossover/Garage updates"
-          }
-        ],
-        "publishedSwBuild": 121,
-        "targetSwBuild": 122,
-        "updatedAt": "2026-12-12T18:32:12-07:00",
-        "items": [
-          {
-            "tag": "QUEUED UPDATE",
-            "title": "Add Sustain Gate pill/slider, maximized rotor display, armed 12th-fret intonation capture & staged Suite crossover/Garage updates",
-            "detail": "Verified in repo (209aecd) and queued for the next build & Fly.io wave."
-          }
-        ]
-      },
-      "LLABS_STUDIO": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "0b49aae",
-            "dateIso": "2026-12-12T18:32:19-07:00",
-            "subject": "Sync staged 1-app crossover indicators, Garage scale/gauge highlights & Clone My Guitar countdown + per-pickup capture"
-          }
-        ],
-        "publishedSwBuild": 2,
-        "targetSwBuild": 3,
-        "updatedAt": "2026-12-12T18:32:19-07:00",
-        "items": [
-          {
-            "tag": "QUEUED UPDATE",
-            "title": "Sync staged 1-app crossover indicators, Garage scale/gauge highlights & Clone My Guitar countdown + per-pickup capture",
-            "detail": "Verified in repo (0b49aae) and queued for the next build & Fly.io wave."
-          }
-        ]
-      }
-    }
+    "latestHighlights": [],
+    "totalItems": 0,
+    "apps": {}
   },
   "plugins": {
     "win": {
       "version": "3.7.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "20d7f9ae9df8",
+      "sha256": "f904e52073a4",
       "sizeMb": "0.46",
-      "updatedAt": "2026-12-13T00:19:08Z"
+      "updatedAt": "2026-12-13T01:41:55Z"
     },
     "mac": {
       "version": "2.1.0",

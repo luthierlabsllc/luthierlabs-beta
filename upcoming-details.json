@@ -2,48 +2,8 @@
   "releaseWindow": "Queued for Next Build Wave",
   "highlightsTitle": "🎸 LIVE HIGHWAY GHOST NOTE, YOUTUBE/SPOTIFY CAPTURE, STROBE SUSTAIN GATE & GUIDED CLONE",
   "summary": "All 16 new items from the latest backlog are staged for the next build wave: FretForge YouTube/Spotify audio-to-TAB/stem capture, decluttered drills + obvious Video Start button, live Highway Ghost Note + delay sync & 7 Technique Workshops; Precision Strobe Sustain Gate pill, maximized display & armed 12th-fret intonation capture; and Suite-wide staged 1-app crossover indicators + My Guitar Garage highlights & Clone My Guitar countdown/pickup voicing.",
-  "latestHighlights": [
-    "FretForge: Live Highway Ghost Note + delay/input sync, YouTube/Spotify tab capture to .TAB/muted stem, decluttered drills + Start Video CTA & 7 Featured Technique Workshops",
-    "Precision Strobe: Sustain Gate ON/OFF pill + inline slider, maximized rotor canvas & armed 12th-fret intonation capture with recording banner",
-    "Suite Shell & My Guitar Garage: Staged 1-app-at-a-time SOON/GET crossover badges & notice modal, highlighted Scale/Gauge presets & Clone My Guitar 3s/5s countdown + per-pickup capture"
-  ],
+  "latestHighlights": [],
   "apps": {
-    "FRETFORGE": {
-      "label": "FretForge: Guitar Coach (+ Ear Gym)",
-      "title": "Live Highway Ghost Note, YouTube/Spotify Tab Capture, Decluttered Drills & 7 Technique Workshops",
-      "details": [
-        "Live Highway Ghost Note overlays on 3D/2D/HUD/Fingerboard SVG with fret/string delta, wound-string transient & sustain guards, speaker-latency visual sync & top-bezel IN mic delegation",
-        "YouTube / Spotify browser tab audio capture to Muted Stem + .TAB or .TAB-Only directly inside Drop-Any-Song",
-        "Decluttered drill workspace (Drop-Any-Song & Video Coach tucked cleanly until opened) + prominent ▶ START VIDEO + HIGHWAY button",
-        "7 Featured Technique Workshops (Triads & Lead, Am-F-C-G Flow, Bends/Legato, 4-3-2 Triads, Melodic A Minor, Cliff Exercise, Diagonal Pentatonic + 3-Fret Shift) with 3D Highway .TABs"
-      ]
-    },
-    "PRECISION_STROBE": {
-      "label": "Precision Strobe Tuner",
-      "title": "Sustain Gate Pill + Slider, Maximized Display & Armed 12th-Fret Intonation Capture",
-      "details": [
-        "Sustain Gate ON/OFF pill with inline 0–100% slider damping pick-attack strobe jumpiness",
-        "Maximized dynamic strobe canvas across desktop/tablet/mobile with tighter Crystal I/Q telemetry boxes & unclipped mobile ring text",
-        "Armed 12th-Fret Intonation Setup recording (auto-starts mic, pulsing recording banner + Cancel, 350ms settle & octave-up validation) + top-bezel IN toggle"
-      ]
-    },
-    "GUITARFORGE": {
-      "label": "GuitarForge: Tone Studio CAD",
-      "title": "Staged 1-App Crossover Indicators, Garage Highlights & Guided Clone My Guitar",
-      "details": [
-        "Staged 1-app-at-a-time release badges (SOON/GET) & crossover notice modal across Top Bezel, App Popover, Sidecar & in-app launchers",
-        "My Guitar Garage gold active Scale Length & String Gauge highlights, wider custom inputs & responsive single-column mobile layout",
-        "Clone My Guitar 3s/5s prep countdown + 5s listen window, clear Wood Tap vs Guided Per-Pickup capture (HSS/SSS/HH/SS/Single) & saved per-pickup Hz readouts"
-      ]
-    },
-    "TONEFORGE": {
-      "label": "ToneForge: Neural Rig & Amp Studio",
-      "title": "Staged Crossover Indicators, Garage Highlights & Guided Multi-Pickup Clone",
-      "details": [
-        "Staged 1-app crossover badges (SOON/GET) & notice modal synced across Top Bezel, Sidecar & launchers",
-        "My Guitar Garage scale/gauge active highlights, mobile form fix & Clone My Guitar countdown + per-pickup voicing capture"
-      ]
-    },
     "LLABSSTUDIO": {
       "label": "LLabsSTUDIO: Flagship DAW",
       "title": "Staged Crossover Indicators, Garage Highlights & Guided Multi-Pickup Clone",
