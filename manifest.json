@@ -1,6 +1,6 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-13T07:08:26Z",
+  "updatedAt": "2026-12-13T08:49:50Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
@@ -3582,21 +3582,26 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-13T07:08:26Z",
+    "updatedAt": "2026-12-13T08:49:50Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "📱 PHONE-FIRST STROBE UX, 6s+ ACOUSTIC SUSTAIN, AUTO-DETECT SETTINGS & PLAY BILLING v8",
-    "summary": "Precision Strobe Tuner introduces a phone-first giant tap-to-arm Strobe Wheel (61–70% screen height), dedicated full-screen Setup sheet, automatic +11 dB Android AAudio acoustic sustain boost with hysteresis hold (6s+ acoustic decay), 1-tap Auto-Detect Best Settings optimizer, focused mobile Pro upgrade sheet, landscape side-by-side Guided Tour alignment, and Play Billing v8 offerToken support across all 5 LuthierLabs Suite apps.",
+    "highlightsTitle": "🌀 10-HARMONIC PURE OLED STROBE, FREE ECHO MODE, 88-KEY PIANO STRETCH & POLY 6 LOCKING",
+    "summary": "Precision Strobe Tuner introduces a true 1–10 Harmonic Quadrature I/Q Multi-Ring Strobe, Pure Black (#000) OLED Pure Stage phone chrome, inline Note Lock + Scrollable Note/Hz Tape + Free Pitch Pipe + Free Eyes-Free Echo Mode + Live VU/Draggable Noise-Gate bar, full 88-Key Piano range (13.75–4500 Hz) with Live Guided Piano Stretch Assistant, offline Smart Custom Tunings (LLTUN1_), Poly 6-Strobe tap-to-arm & acoustic locking fixes, and a visual Before/After Pro paywall with live localized Store pricing across all 5 LuthierLabs Suite apps.",
     "latestHighlights": [
-      "Precision Strobe Phone-First UX: giant tap-anywhere-on-wheel mic toggle, 1-row Strobe/Poly 6/12th/Lab bar, dedicated full-screen Setup screen & always-Strobe-Wheel boot default",
-      "6s+ Acoustic Guitar Sustain Engine: automatic +11 dB built-in Android AAudio preamp boost, hysteresis sustain-hold gate (-78 dBFS floor), 360 ms smooth decay coast & 1-tap Auto-Detect Best Settings optimizer",
-      "Focused Mobile Store Pro Sheet & Play Billing v8.0.0 offerToken support across all 5 apps (zero beta/roadmap clutter on Store builds)",
-      "Side-by-side Landscape Guided Spotlight Tour layout (0 px overlap on phones) + Store-Free Pro tour guard across all 5 apps"
+      "True 1–10 Harmonic Quadrature I/Q Multi-Ring Strobe (1–4H Free, 5–10H Spectrum Pro) + Pure Black (#000) OLED Pure Stage mobile chrome & real 1×–4× Ladder partial phases",
+      "Inline Stage Quick Strip: 1-tap Note Lock, unclipped Scrollable Note+Hz Tape, Free Pitch Pipe (+ volume), Free Eyes-Free Echo Mode (620 ms feedback blanking + TalkBack cues) & Live VU + Draggable Noise Gate",
+      "Full 88-Key Piano & Sub-Contra Range (13.75 Hz A-1 – 4500 Hz C#8), Pro Guided Piano Stretch Assistant (live Fletcher B Railsback curve) & Offline Smart Custom Tunings (LLTUN1_ share links, zero login)",
+      "Poly 6-Strobe tap-to-arm + acoustic locking fixes (+11 dB preamp parity, wall-glitch & noise rejection) + Visual Before/After Pro Paywall w/ live localized Google Play pricing across all 5 Suite apps"
     ],
     "totalItems": 7,
     "apps": {
       "TONEFORGE": {
-        "commitsAhead": 4,
+        "commitsAhead": 5,
         "commits": [
+          {
+            "hash": "bdaa9f4",
+            "dateIso": "2026-12-13T01:49:24-07:00",
+            "subject": "chore(suite): sync Pure Stage phone chrome, visual Pro paywall & zero-ads freeTierLabel"
+          },
           {
             "hash": "57ff3b4",
             "dateIso": "2026-12-13T00:08:01-07:00",
@@ -3620,18 +3625,23 @@
         ],
         "publishedSwBuild": 552,
         "targetSwBuild": 553,
-        "updatedAt": "2026-12-13T00:08:01-07:00",
+        "updatedAt": "2026-12-13T01:49:24-07:00",
         "items": [
           {
-            "tag": "SUITE UX & BILLING",
-            "title": "Landscape Guided Tour Alignment, Focused Pro Sheet & Play Billing v8 offerToken",
-            "detail": "Synced side-by-side landscape Spotlight Tour layout in quartet-design-system.js, focusedProSheet Pro upgrade card in companion-suite.js, and Play Billing v8.0.0 offerToken support in StoreBillingPlugin.java."
+            "tag": "SUITE PAYWALL & UX",
+            "title": "Synced Visual Pro Paywall, Live Store Currency & Zero-Ads Label",
+            "detail": "Synced companion-suite.js visual focusedProSheet + async live Store pricing, quartet-design-system.js Pure Stage / SpotlightTour updates, and Free Edition (Zero Ads) store-release.config.json across web and www/."
           }
         ]
       },
       "FRETFORGE": {
-        "commitsAhead": 4,
+        "commitsAhead": 5,
         "commits": [
+          {
+            "hash": "abfd667",
+            "dateIso": "2026-12-13T01:49:22-07:00",
+            "subject": "chore(suite): sync Pure Stage phone chrome, visual Pro paywall & zero-ads freeTierLabel"
+          },
           {
             "hash": "ca8c2d9",
             "dateIso": "2026-12-13T00:07:59-07:00",
@@ -3655,18 +3665,23 @@
         ],
         "publishedSwBuild": 161,
         "targetSwBuild": 162,
-        "updatedAt": "2026-12-13T00:07:59-07:00",
+        "updatedAt": "2026-12-13T01:49:22-07:00",
         "items": [
           {
-            "tag": "SUITE UX & BILLING",
-            "title": "Landscape Guided Tour Alignment, Focused Pro Sheet & Play Billing v8 offerToken",
-            "detail": "Synced side-by-side landscape Spotlight Tour layout and Store-safe Home Pin suppression in quartet-design-system.js, focusedProSheet Pro upgrade card in companion-suite.js, and Play Billing v8.0.0 offerToken support in StoreBillingPlugin.java."
+            "tag": "SUITE PAYWALL & UX",
+            "title": "Synced Visual Pro Paywall, Live Store Currency & Zero-Ads Label",
+            "detail": "Synced companion-suite.js visual focusedProSheet + async live Store pricing, quartet-design-system.js Pure Stage / SpotlightTour updates, and Free Edition (Zero Ads) store-release.config.json across web and www/."
           }
         ]
       },
       "GUITARFORGE": {
-        "commitsAhead": 4,
+        "commitsAhead": 5,
         "commits": [
+          {
+            "hash": "10c95cc",
+            "dateIso": "2026-12-13T01:49:28-07:00",
+            "subject": "feat(suite): Pure Stage mobile chrome, Before/After Pro paywall w/ live Store price & zero-ads label"
+          },
           {
             "hash": "74e2416",
             "dateIso": "2026-12-13T00:08:06-07:00",
@@ -3690,18 +3705,23 @@
         ],
         "publishedSwBuild": 856,
         "targetSwBuild": 857,
-        "updatedAt": "2026-12-13T00:08:06-07:00",
+        "updatedAt": "2026-12-13T01:49:28-07:00",
         "items": [
           {
-            "tag": "SUITE UX & BILLING",
-            "title": "Landscape Side-by-Side Guided Tour, Focused Pro Sheet & Play Billing v8 offerToken",
-            "detail": "Upgraded ll-design-system.js Spotlight Tour with side-by-side Right/Left landscape placement and compact max-height mobile styling, added focusedProSheet mobile Pro upgrade UI to ll-companion-suite.js, and added Play Billing v8.0.0 offerToken support to StoreBillingPlugin.java."
+            "tag": "SUITE PAYWALL & UX",
+            "title": "Visual Before/After Pro Paywall, Live Store Pricing & Pure Stage Chrome",
+            "detail": "Upgraded ll-companion-suite.js focusedProSheet with inline Before/After SVG hero, async Google Play live currency lookup, Privacy/Support footer, and Free Edition (Zero Ads) label; added Pure Stage standalone phone chrome & SpotlightTour fallback in ll-design-system.js."
           }
         ]
       },
       "PRECISION_STROBE": {
-        "commitsAhead": 4,
+        "commitsAhead": 5,
         "commits": [
+          {
+            "hash": "826808e",
+            "dateIso": "2026-12-13T01:49:15-07:00",
+            "subject": "feat(strobe): 10-harmonic I/Q, Pure Stage OLED, free Echo Mode, 88-key piano stretch, LLTUN1_ & Poly 6 lock fixes"
+          },
           {
             "hash": "9d438e4",
             "dateIso": "2026-12-13T00:07:53-07:00",
@@ -3725,28 +3745,33 @@
         ],
         "publishedSwBuild": 123,
         "targetSwBuild": 124,
-        "updatedAt": "2026-12-13T00:07:53-07:00",
+        "updatedAt": "2026-12-13T01:49:15-07:00",
         "items": [
           {
-            "tag": "ACOUSTIC DSP",
-            "title": "6s+ Acoustic Sustain Tracking & 1-Tap Auto-Detect Best Settings",
-            "detail": "Added automatic +11 dB soft-limited software preamp boost for built-in Android AAudio UNPROCESSED mics, hysteresis sustain-hold gate (-78 dBFS floor) with 360 ms decay coast, relaxed sustain clarity, and 1-tap Auto-Detect Best Settings (Acoustic Phone Mic / Balanced Room / Direct USB / Noisy Stage)."
+            "tag": "10H I/Q & OLED",
+            "title": "True 1–10 Harmonic Multi-Ring Strobe, Pure Stage OLED & Inline Quick Strip",
+            "detail": "Added generalized 10-Harmonic Quadrature I/Q demodulator with per-harmonic adaptive 3-pole LPF & adaptive sub-block unwrapping, Pure Black (#000) OLED theme, Pure Stage standalone phone chrome (hiding top bezel), inline Note Lock, Scrollable Note+Hz Tape, Free Pitch Pipe + volume, Free Eyes-Free Echo Mode, Live VU + Draggable Noise Gate, Note Hold (0.4s..∞), 0.01¢ readout, and -0.0¢ / 906° Hardware Copilot dial fixes."
           },
           {
-            "tag": "PHONE UX",
-            "title": "Giant Tap-to-Arm Strobe Wheel, Dedicated Setup Screen & Focused Pro Sheet",
-            "detail": "Made the Strobe Wheel graphic itself the giant tap-to-arm mic button expanding to 61–70% of phone screens, moved secondary controls into a full-screen Setup sheet, defaulted boot to Strobe Wheel, streamlined Store Pro taps to a focused $6.99 sheet, and refreshed programmatic Play Store vector icon & 12 live-lit screenshots."
+            "tag": "PIANO & SMART TUNINGS",
+            "title": "88-Key Piano (13.75–4500 Hz), Guided Piano Stretch Assistant & Offline LLTUN1_ Share",
+            "detail": "Extended YIN & dynamic 8192-sample window for A-1 (13.75 Hz) through C#8 (4500 Hz) while keeping standard guitar tracking untouched, added Live Guided Piano Stretch Assistant (Fletcher B Railsback curve), and built offline Smart Custom Tuning parser + CRC-16 LLTUN1_ share links requiring zero login."
           },
           {
-            "tag": "PLAY BILLING v8",
-            "title": "Google Play Billing v8.0.0 offerToken, Store Gate & Landscape Tour Fix",
-            "detail": "Added Billing 8.0 getOneTimePurchaseOfferDetailsList() offerToken support in StoreBillingPlugin.java, optional classic bluetooth feature flag in AndroidManifest.xml, side-by-side landscape Spotlight Tour layout, and Store-Free 8-step Pro-preview tour guard."
+            "tag": "POLY 6 & ACOUSTIC DSP",
+            "title": "Poly 6-Strobe Tap-to-Arm Locking, +11 dB I/Q Preamp Parity & Auto-Detect Settings",
+            "detail": "Added tap-anywhere-on-matrix mic arming to Poly 6-Strobe, removed duplicate frame double-ingest and search-wall -47.1¢ glitches, added 5-sample median + 2-window jump confirmation and acoustic scale-invariant gating, unified +11 dB Android AAudio preamp parity across YIN/I/Q/Poly 6, and refreshed Play Store featureGraphic.png & 12 live-lit screenshots."
           }
         ]
       },
       "LLABS_STUDIO": {
-        "commitsAhead": 4,
+        "commitsAhead": 5,
         "commits": [
+          {
+            "hash": "8bbc223",
+            "dateIso": "2026-12-13T01:49:26-07:00",
+            "subject": "chore(suite): sync Pure Stage phone chrome, visual Pro paywall & zero-ads freeTierLabel"
+          },
           {
             "hash": "2a45c9e",
             "dateIso": "2026-12-13T00:08:04-07:00",
@@ -3770,12 +3795,12 @@
         ],
         "publishedSwBuild": 4,
         "targetSwBuild": 5,
-        "updatedAt": "2026-12-13T00:08:04-07:00",
+        "updatedAt": "2026-12-13T01:49:26-07:00",
         "items": [
           {
-            "tag": "SUITE UX & BILLING",
-            "title": "Landscape Guided Tour Alignment, Focused Pro Sheet & Play Billing v8 offerToken",
-            "detail": "Synced side-by-side landscape Spotlight Tour layout in quartet-design-system.js, focusedProSheet Pro upgrade card in companion-suite.js, and Play Billing v8.0.0 offerToken support in StoreBillingPlugin.java."
+            "tag": "SUITE PAYWALL & UX",
+            "title": "Synced Visual Pro Paywall, Live Store Currency & Zero-Ads Label",
+            "detail": "Synced companion-suite.js visual focusedProSheet + async live Store pricing, quartet-design-system.js Pure Stage / SpotlightTour updates, and Free Edition (Zero Ads) store-release.config.json across web and www/."
           }
         ]
       }
