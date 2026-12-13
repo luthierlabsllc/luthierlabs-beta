@@ -1,6 +1,6 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-13T19:47:54Z",
+  "updatedAt": "2026-12-13T20:13:24Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
@@ -3629,13 +3629,122 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-13T19:47:56Z",
+    "updatedAt": "2026-12-13T20:13:24Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "🎯 4-BAND LADDER POLISH, LIVE PLAY/YOUTUBE/BETA-GROUP LINKS & CLOSED TESTING WAVE",
-    "summary": "Precision Strobe Tuner fixes 4-Band Ladder top-header clipping & mic-pill spacing and links the live YouTube demo video, while all 5 LuthierLabs Suite apps wire live Google Play Store URLs, the reusable luthierlabs-beta Google Group, async channel hydration, and cumulative Suite rollout presets.",
-    "latestHighlights": [],
-    "totalItems": 0,
-    "apps": {}
+    "highlightsTitle": "👑 PER-APP PRO UPGRADE SHEETS & FRETFORGE PLAY STORE LAUNCH PREP",
+    "summary": "All 5 LuthierLabs Suite apps now render bespoke per-app Studio Brass Before→After Pro Upgrade cards, and FretForge adds Store-only Free-vs-Pro boundaries (keeping Web & Beta APKs 100% unlocked), an upgraded Play Store listing, and a 17-PNG live screenshot pack.",
+    "latestHighlights": [
+      "FretForge: Store-only Free/Pro Studio gating (zero ads, core drills & Ear Gym free forever), upgraded Play Store copy & 17-PNG Studio Brass screenshot pack.",
+      "All 5 Suite Apps: bespoke per-app focusedProModalHtml Before→After Pro Upgrade sheets ($6.99–$14.99 one-time + Desktop Pro unlock)."
+    ],
+    "totalItems": 6,
+    "apps": {
+      "TONEFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "85edabb",
+            "dateIso": "2026-12-13T13:12:44-07:00",
+            "subject": "feat(store): generalize per-app Pro Upgrade sheet (focusedProModalHtml) across all 5 Suite apps"
+          }
+        ],
+        "publishedSwBuild": 555,
+        "targetSwBuild": 556,
+        "updatedAt": "2026-12-13T13:12:44-07:00",
+        "items": [
+          {
+            "tag": "SUITE UI",
+            "title": "Bespoke ToneForge Neural Rig Pro Upgrade Sheet",
+            "detail": "Added dedicated ToneForge Dual .NAM + TONE3000 Before→After graphic and 5 rig unlock bullets in focusedProModalHtml."
+          }
+        ]
+      },
+      "FRETFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "18047a8",
+            "dateIso": "2026-12-13T13:12:39-07:00",
+            "subject": "feat(store): add Store-only Free/Pro gating, per-app Pro sheet, upgraded Play copy & 17-PNG screenshot pack"
+          }
+        ],
+        "publishedSwBuild": 164,
+        "targetSwBuild": 165,
+        "updatedAt": "2026-12-13T13:12:39-07:00",
+        "items": [
+          {
+            "tag": "PLAY STORE",
+            "title": "Store-Only Free/Pro Boundaries & 17-PNG Live Store Pack",
+            "detail": "Added isStoreProLocked() gating on 14 Pro Studio modules for Play Store Free builds (Web & Beta APKs remain 100% unlocked), upgraded Play Store description, and captured 17 live Studio Brass graphics (featureGraphic + 6 phone + 6 10-inch + 4 7-inch)."
+          },
+          {
+            "tag": "SUITE UI",
+            "title": "Bespoke Per-App Studio Brass Pro Upgrade Sheet",
+            "detail": "Generalized focusedProModalHtml across all 5 Suite apps with tailored Before→After visuals, claim-key placeholders, and 5 app-specific Pro unlock bullets."
+          }
+        ]
+      },
+      "GUITARFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "9b617a1",
+            "dateIso": "2026-12-13T13:12:46-07:00",
+            "subject": "feat(store): generalize per-app Pro Upgrade sheet (focusedProModalHtml) across all 5 Suite apps"
+          }
+        ],
+        "publishedSwBuild": 859,
+        "targetSwBuild": 860,
+        "updatedAt": "2026-12-13T13:12:46-07:00",
+        "items": [
+          {
+            "tag": "SUITE UI",
+            "title": "Bespoke GuitarForge CAD Pro Upgrade Sheet",
+            "detail": "Added dedicated GuitarForge Pro CAD Before→After graphic and 5 CAD/CNC/SPICE unlock bullets in focusedProModalHtml."
+          }
+        ]
+      },
+      "PRECISION_STROBE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "5ee91f0",
+            "dateIso": "2026-12-13T13:12:37-07:00",
+            "subject": "feat(store): generalize per-app Pro Upgrade sheet (focusedProModalHtml) across all 5 Suite apps"
+          }
+        ],
+        "publishedSwBuild": 127,
+        "targetSwBuild": 128,
+        "updatedAt": "2026-12-13T13:12:37-07:00",
+        "items": [
+          {
+            "tag": "SUITE UI",
+            "title": "Generalized Per-App Studio Brass Pro Upgrade Sheet",
+            "detail": "Synced shared companion-suite.js with per-app Pro Upgrade card profiles across all 5 LuthierLabs Suite apps."
+          }
+        ]
+      },
+      "LLABS_STUDIO": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "615bf4f",
+            "dateIso": "2026-12-13T13:12:35-07:00",
+            "subject": "feat(store): generalize per-app Pro Upgrade sheet (focusedProModalHtml) across all 5 Suite apps"
+          }
+        ],
+        "publishedSwBuild": 7,
+        "targetSwBuild": 8,
+        "updatedAt": "2026-12-13T13:12:35-07:00",
+        "items": [
+          {
+            "tag": "SUITE UI",
+            "title": "Bespoke LLabsSTUDIO DAW Pro Upgrade Sheet",
+            "detail": "Added dedicated LLabsSTUDIO Flagship DAW Before→After graphic and 5 mastering/track unlock bullets in focusedProModalHtml."
+          }
+        ]
+      }
+    }
   },
   "plugins": {
     "win": {
