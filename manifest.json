@@ -1,6 +1,6 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-13T01:41:55Z",
+  "updatedAt": "2026-12-13T02:11:05Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
@@ -3524,13 +3524,117 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-13T01:41:57Z",
+    "updatedAt": "2026-12-13T02:11:05Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "🎸 LIVE HIGHWAY GHOST NOTE, YOUTUBE/SPOTIFY CAPTURE, STROBE SUSTAIN GATE & GUIDED CLONE",
-    "summary": "All 16 new items from the latest backlog are staged for the next build wave: FretForge YouTube/Spotify audio-to-TAB/stem capture, decluttered drills + obvious Video Start button, live Highway Ghost Note + delay sync & 7 Technique Workshops; Precision Strobe Sustain Gate pill, maximized display & armed 12th-fret intonation capture; and Suite-wide staged 1-app crossover indicators + My Guitar Garage highlights & Clone My Guitar countdown/pickup voicing.",
-    "latestHighlights": [],
-    "totalItems": 0,
-    "apps": {}
+    "highlightsTitle": "⚡ NATIVE <10 MS FRETFORGE SILENT PITCH CAPTURE & STORE ROLLOUT PRESETS",
+    "summary": "FretForge and its built-in Ear Gym now boot native C++17 AAudio/WASAPI silent pitch capture (<10 ms) even when wet Amp Studio monitoring is OFF, and all 5 Suite apps include declarative store-only rollout presets plus refreshed Google Play / App Store listings and 24-bit RGB screenshots.",
+    "latestHighlights": [
+      "FretForge: Native <10 ms silent AAudio/WASAPI pitch capture (LL_NativePitchInput) on Android & Windows Desktop with clean wet-amp exclusive stream handoff",
+      "Suite Store Launch Readiness: Declarative store-only rolloutConfig presets across all 5 apps, LLabsSTUDIO upload signing parity & refreshed 5-app Fastlane store copy + 25 24-bit RGB screenshots"
+    ],
+    "totalItems": 5,
+    "apps": {
+      "TONEFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "71c959f",
+            "dateIso": "2026-12-12T19:10:32-07:00",
+            "subject": "Add declarative store rolloutConfig presets & refresh Fastlane release notes and 24-bit RGB store screenshots"
+          }
+        ],
+        "publishedSwBuild": 551,
+        "targetSwBuild": 552,
+        "updatedAt": "2026-12-12T19:10:32-07:00",
+        "items": [
+          {
+            "tag": "QUEUED UPDATE",
+            "title": "Add declarative store rolloutConfig presets & refresh Fastlane release notes and 24-bit RGB store screenshots",
+            "detail": "Verified in repo (71c959f) and queued for the next build & Fly.io wave."
+          }
+        ]
+      },
+      "FRETFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "79843d5",
+            "dateIso": "2026-12-12T19:10:28-07:00",
+            "subject": "Wire <10ms native silent AAudio/WASAPI pitch capture (LL_NativePitchInput), store rolloutConfig presets & refresh Fastlane store metadata/screenshots"
+          }
+        ],
+        "publishedSwBuild": 160,
+        "targetSwBuild": 161,
+        "updatedAt": "2026-12-12T19:10:28-07:00",
+        "items": [
+          {
+            "tag": "QUEUED UPDATE",
+            "title": "Wire <10ms native silent AAudio/WASAPI pitch capture (LL_NativePitchInput), store rolloutConfig presets & refresh Fastlane store metadata/screenshots",
+            "detail": "Verified in repo (79843d5) and queued for the next build & Fly.io wave."
+          }
+        ]
+      },
+      "GUITARFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "74ec50f",
+            "dateIso": "2026-12-12T19:10:38-07:00",
+            "subject": "Add store-only rolloutConfig presets in ll-companion-suite.js, refresh Fastlane metadata/screenshots & update diag triage timestamp"
+          }
+        ],
+        "publishedSwBuild": 855,
+        "targetSwBuild": 856,
+        "updatedAt": "2026-12-12T19:10:38-07:00",
+        "items": [
+          {
+            "tag": "QUEUED UPDATE",
+            "title": "Add store-only rolloutConfig presets in ll-companion-suite.js, refresh Fastlane metadata/screenshots & update diag triage timestamp",
+            "detail": "Verified in repo (74ec50f) and queued for the next build & Fly.io wave."
+          }
+        ]
+      },
+      "PRECISION_STROBE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "020219e",
+            "dateIso": "2026-12-12T19:10:24-07:00",
+            "subject": "Add declarative store rolloutConfig presets & refresh Fastlane release notes and 24-bit RGB store screenshots"
+          }
+        ],
+        "publishedSwBuild": 122,
+        "targetSwBuild": 123,
+        "updatedAt": "2026-12-12T19:10:24-07:00",
+        "items": [
+          {
+            "tag": "QUEUED UPDATE",
+            "title": "Add declarative store rolloutConfig presets & refresh Fastlane release notes and 24-bit RGB store screenshots",
+            "detail": "Verified in repo (020219e) and queued for the next build & Fly.io wave."
+          }
+        ]
+      },
+      "LLABS_STUDIO": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "d8e71a7",
+            "dateIso": "2026-12-12T19:10:36-07:00",
+            "subject": "Expand Fastlane Play/App Store descriptions & changelogs and sync declarative store rolloutConfig presets"
+          }
+        ],
+        "publishedSwBuild": 3,
+        "targetSwBuild": 4,
+        "updatedAt": "2026-12-12T19:10:36-07:00",
+        "items": [
+          {
+            "tag": "QUEUED UPDATE",
+            "title": "Expand Fastlane Play/App Store descriptions & changelogs and sync declarative store rolloutConfig presets",
+            "detail": "Verified in repo (d8e71a7) and queued for the next build & Fly.io wave."
+          }
+        ]
+      }
+    }
   },
   "plugins": {
     "win": {
