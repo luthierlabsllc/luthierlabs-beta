@@ -1,6 +1,6 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-13T04:06:09Z",
+  "updatedAt": "2026-12-13T04:25:24Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
@@ -3582,12 +3582,12 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-13T04:06:09Z",
+    "updatedAt": "2026-12-13T04:25:24Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "💳 GOOGLE PLAY BILLING v7, STORE LOCKDOWN & LIVE /PRIVACY + /SUPPORT",
-    "summary": "All 5 LuthierLabs Suite apps now ship native Android Google Play Billing Library v7.1.1 (StoreBillingPlugin.java), Store-only rollout & UI lockdown (FIRST_PRECISION_STROBE), Precision Strobe Free/Pro Store gating, Free-Tier QR security hardening, and live Studio Brass HTML /privacy & /support pages on Fly.io.",
+    "highlightsTitle": "💳 GOOGLE PLAY BILLING v8, STORE LOCKDOWN & LIVE /PRIVACY + /SUPPORT",
+    "summary": "All 5 LuthierLabs Suite apps now ship native Android Google Play Billing Library v8.0.0 (StoreBillingPlugin.java), Store-only rollout & UI lockdown (FIRST_PRECISION_STROBE), Precision Strobe Free/Pro Store gating, Free-Tier QR security hardening, and live Studio Brass HTML /privacy & /support pages on Fly.io.",
     "latestHighlights": [
-      "Native Android Google Play Billing v7.1.1 (StoreBillingPlugin.java) with mandatory purchase acknowledgement & Restore Purchases across all 5 apps",
+      "Native Android Google Play Billing v8.0.0 (StoreBillingPlugin.java) with mandatory purchase acknowledgement & Restore Purchases across all 5 apps",
       "Precision Strobe Tuner Store-only Free/Pro gate: 100% free & ad-free Stage Tune plus one-time Pro Luthier Lab unlock ($6.99 launch)",
       "Store-runtime policy lockdown: hides sideload .APK updaters, demo unlockers & DEPLOY tools on Play/App Store builds and removes free-tier demo QR leaks",
       "Live Studio Brass /privacy and /support HTML endpoints deployed to luthierlabs-suite.fly.dev for Play Console & App Store Connect"
@@ -3595,8 +3595,13 @@
     "totalItems": 6,
     "apps": {
       "TONEFORGE": {
-        "commitsAhead": 2,
+        "commitsAhead": 3,
         "commits": [
+          {
+            "hash": "f13d76c",
+            "dateIso": "2026-12-12T21:25:18-07:00",
+            "subject": "chore(billing): upgrade Google Play Billing Library to 8.0.0 (QueryProductDetailsResult)"
+          },
           {
             "hash": "f303dbb",
             "dateIso": "2026-12-12T21:06:02-07:00",
@@ -3610,18 +3615,23 @@
         ],
         "publishedSwBuild": 552,
         "targetSwBuild": 553,
-        "updatedAt": "2026-12-12T21:06:02-07:00",
+        "updatedAt": "2026-12-12T21:25:18-07:00",
         "items": [
           {
-            "tag": "PLAY BILLING v7",
-            "title": "Play Billing v7.1.1, VST3 v3.8.0 & Refreshed Store Copy",
+            "tag": "PLAY BILLING v8",
+            "title": "Play Billing v8.0.0, VST3 v3.8.0 & Refreshed Store Copy",
             "detail": "Added StoreBillingPlugin.java, added llabsstudio://oauth/callback routing in tf-tone3000-browser.js, bumped vst3-plugin/CMakeLists.txt to v3.8.0, and refreshed Fastlane Android/iOS listing descriptions to focus on Neural Amp & Rig."
           }
         ]
       },
       "FRETFORGE": {
-        "commitsAhead": 2,
+        "commitsAhead": 3,
         "commits": [
+          {
+            "hash": "12f303d",
+            "dateIso": "2026-12-12T21:25:16-07:00",
+            "subject": "chore(billing): upgrade Google Play Billing Library to 8.0.0 (QueryProductDetailsResult)"
+          },
           {
             "hash": "ea5b552",
             "dateIso": "2026-12-12T21:06:00-07:00",
@@ -3635,18 +3645,23 @@
         ],
         "publishedSwBuild": 161,
         "targetSwBuild": 162,
-        "updatedAt": "2026-12-12T21:06:00-07:00",
+        "updatedAt": "2026-12-12T21:25:16-07:00",
         "items": [
           {
-            "tag": "PLAY BILLING v7",
-            "title": "Native Play Billing v7.1.1 & Wet NativeAmp Ear Gym Pitch Guard",
+            "tag": "PLAY BILLING v8",
+            "title": "Native Play Billing v8.0.0 & Wet NativeAmp Ear Gym Pitch Guard",
             "detail": "Added StoreBillingPlugin.java, guarded Ear Gym LL_NativePitchInput against interrupting active wet LL_NativeAmp sessions, synced tf-tone3000-browser.js parity, and updated Privacy Policy to https://luthierlabs-suite.fly.dev/privacy."
           }
         ]
       },
       "GUITARFORGE": {
-        "commitsAhead": 2,
+        "commitsAhead": 3,
         "commits": [
+          {
+            "hash": "c27882f",
+            "dateIso": "2026-12-12T21:25:22-07:00",
+            "subject": "chore(billing): upgrade Google Play Billing Library to 8.0.0 (QueryProductDetailsResult)"
+          },
           {
             "hash": "1e66770",
             "dateIso": "2026-12-12T21:06:07-07:00",
@@ -3660,18 +3675,23 @@
         ],
         "publishedSwBuild": 856,
         "targetSwBuild": 857,
-        "updatedAt": "2026-12-12T21:06:07-07:00",
+        "updatedAt": "2026-12-12T21:25:22-07:00",
         "items": [
           {
-            "tag": "PLAY BILLING v7",
-            "title": "Native Google Play Billing v7.1.1 & Store-Mode UI Lockdown",
-            "detail": "Added StoreBillingPlugin.java, fixed isStoreDistributedRuntime() + store-release.config.json auto-hydration in ll-companion-suite.js, removed free-tier demo QR leaks, and added Play Billing v7 + /privacy verification to audit:store."
+            "tag": "PLAY BILLING v8",
+            "title": "Native Google Play Billing v8.0.0 & Store-Mode UI Lockdown",
+            "detail": "Added StoreBillingPlugin.java, fixed isStoreDistributedRuntime() + store-release.config.json auto-hydration in ll-companion-suite.js, removed free-tier demo QR leaks, and added Play Billing v8 + /privacy verification to audit:store."
           }
         ]
       },
       "PRECISION_STROBE": {
-        "commitsAhead": 2,
+        "commitsAhead": 3,
         "commits": [
+          {
+            "hash": "42688a0",
+            "dateIso": "2026-12-12T21:25:14-07:00",
+            "subject": "chore(billing): upgrade Google Play Billing Library to 8.0.0 (QueryProductDetailsResult)"
+          },
           {
             "hash": "5c83e6c",
             "dateIso": "2026-12-12T21:05:58-07:00",
@@ -3685,11 +3705,11 @@
         ],
         "publishedSwBuild": 123,
         "targetSwBuild": 124,
-        "updatedAt": "2026-12-12T21:05:58-07:00",
+        "updatedAt": "2026-12-12T21:25:14-07:00",
         "items": [
           {
-            "tag": "PLAY BILLING v7",
-            "title": "Native Google Play Billing v7.1.1 & Store Free/Pro Gate",
+            "tag": "PLAY BILLING v8",
+            "title": "Native Google Play Billing v8.0.0 & Store Free/Pro Gate",
             "detail": "Added StoreBillingPlugin.java (getProducts, purchase + acknowledgePurchase, restorePurchases) and Store-only Free/Pro gating keeping Stage Tune 100% free & ad-free while unlocking Poly 6-Strobe, 12th Intonation, Luthier Lab & 45s Setup Scan via io.precisionstrobe.tuner.pro_unlock."
           },
           {
@@ -3700,8 +3720,13 @@
         ]
       },
       "LLABS_STUDIO": {
-        "commitsAhead": 2,
+        "commitsAhead": 3,
         "commits": [
+          {
+            "hash": "6c5173c",
+            "dateIso": "2026-12-12T21:25:20-07:00",
+            "subject": "chore(billing): upgrade Google Play Billing Library to 8.0.0 (QueryProductDetailsResult)"
+          },
           {
             "hash": "5683bcd",
             "dateIso": "2026-12-12T21:06:04-07:00",
@@ -3715,11 +3740,11 @@
         ],
         "publishedSwBuild": 4,
         "targetSwBuild": 5,
-        "updatedAt": "2026-12-12T21:06:04-07:00",
+        "updatedAt": "2026-12-12T21:25:20-07:00",
         "items": [
           {
-            "tag": "PLAY BILLING v7",
-            "title": "Native Play Billing v7.1.1, OAuth Callback & Privacy Sync",
+            "tag": "PLAY BILLING v8",
+            "title": "Native Play Billing v8.0.0, OAuth Callback & Privacy Sync",
             "detail": "Added StoreBillingPlugin.java, synced llabsstudio://oauth/callback TONE3000 deep-link parity from ToneForge, and updated Store rollout & live Fly.io /privacy configuration."
           }
         ]
