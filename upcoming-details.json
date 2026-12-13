@@ -2,57 +2,6 @@
   "releaseWindow": "Queued for Next Build Wave",
   "highlightsTitle": "🌀 10-HARMONIC PURE OLED STROBE, FREE ECHO MODE, 88-KEY PIANO STRETCH & POLY 6 LOCKING",
   "summary": "Precision Strobe Tuner introduces a true 1–10 Harmonic Quadrature I/Q Multi-Ring Strobe, Pure Black (#000) OLED Pure Stage phone chrome, inline Note Lock + Scrollable Note/Hz Tape + Free Pitch Pipe + Free Eyes-Free Echo Mode + Live VU/Draggable Noise-Gate bar, full 88-Key Piano range (13.75–4500 Hz) with Live Guided Piano Stretch Assistant, offline Smart Custom Tunings (LLTUN1_), Poly 6-Strobe tap-to-arm & acoustic locking fixes, and a visual Before/After Pro paywall with live localized Store pricing across all 5 LuthierLabs Suite apps.",
-  "latestHighlights": [
-    "True 1–10 Harmonic Quadrature I/Q Multi-Ring Strobe (1–4H Free, 5–10H Spectrum Pro) + Pure Black (#000) OLED Pure Stage mobile chrome & real 1×–4× Ladder partial phases",
-    "Inline Stage Quick Strip: 1-tap Note Lock, unclipped Scrollable Note+Hz Tape, Free Pitch Pipe (+ volume), Free Eyes-Free Echo Mode (620 ms feedback blanking + TalkBack cues) & Live VU + Draggable Noise Gate",
-    "Full 88-Key Piano & Sub-Contra Range (13.75 Hz A-1 – 4500 Hz C#8), Pro Guided Piano Stretch Assistant (live Fletcher B Railsback curve) & Offline Smart Custom Tunings (LLTUN1_ share links, zero login)",
-    "Poly 6-Strobe tap-to-arm + acoustic locking fixes (+11 dB preamp parity, wall-glitch & noise rejection) + Visual Before/After Pro Paywall w/ live localized Google Play pricing across all 5 Suite apps"
-  ],
-  "apps": {
-    "PRECISION_STROBE": [
-      {
-        "tag": "10H I/Q & OLED",
-        "title": "True 1–10 Harmonic Multi-Ring Strobe, Pure Stage OLED & Inline Quick Strip",
-        "detail": "Added generalized 10-Harmonic Quadrature I/Q demodulator with per-harmonic adaptive 3-pole LPF & adaptive sub-block unwrapping, Pure Black (#000) OLED theme, Pure Stage standalone phone chrome (hiding top bezel), inline Note Lock, Scrollable Note+Hz Tape, Free Pitch Pipe + volume, Free Eyes-Free Echo Mode, Live VU + Draggable Noise Gate, Note Hold (0.4s..∞), 0.01¢ readout, and -0.0¢ / 906° Hardware Copilot dial fixes."
-      },
-      {
-        "tag": "PIANO & SMART TUNINGS",
-        "title": "88-Key Piano (13.75–4500 Hz), Guided Piano Stretch Assistant & Offline LLTUN1_ Share",
-        "detail": "Extended YIN & dynamic 8192-sample window for A-1 (13.75 Hz) through C#8 (4500 Hz) while keeping standard guitar tracking untouched, added Live Guided Piano Stretch Assistant (Fletcher B Railsback curve), and built offline Smart Custom Tuning parser + CRC-16 LLTUN1_ share links requiring zero login."
-      },
-      {
-        "tag": "POLY 6 & ACOUSTIC DSP",
-        "title": "Poly 6-Strobe Tap-to-Arm Locking, +11 dB I/Q Preamp Parity & Auto-Detect Settings",
-        "detail": "Added tap-anywhere-on-matrix mic arming to Poly 6-Strobe, removed duplicate frame double-ingest and search-wall -47.1¢ glitches, added 5-sample median + 2-window jump confirmation and acoustic scale-invariant gating, unified +11 dB Android AAudio preamp parity across YIN/I/Q/Poly 6, and refreshed Play Store featureGraphic.png & 12 live-lit screenshots."
-      }
-    ],
-    "GUITARFORGE": [
-      {
-        "tag": "SUITE PAYWALL & UX",
-        "title": "Visual Before/After Pro Paywall, Live Store Pricing & Pure Stage Chrome",
-        "detail": "Upgraded ll-companion-suite.js focusedProSheet with inline Before/After SVG hero, async Google Play live currency lookup, Privacy/Support footer, and Free Edition (Zero Ads) label; added Pure Stage standalone phone chrome & SpotlightTour fallback in ll-design-system.js."
-      }
-    ],
-    "FRETFORGE": [
-      {
-        "tag": "SUITE PAYWALL & UX",
-        "title": "Synced Visual Pro Paywall, Live Store Currency & Zero-Ads Label",
-        "detail": "Synced companion-suite.js visual focusedProSheet + async live Store pricing, quartet-design-system.js Pure Stage / SpotlightTour updates, and Free Edition (Zero Ads) store-release.config.json across web and www/."
-      }
-    ],
-    "TONEFORGE": [
-      {
-        "tag": "SUITE PAYWALL & UX",
-        "title": "Synced Visual Pro Paywall, Live Store Currency & Zero-Ads Label",
-        "detail": "Synced companion-suite.js visual focusedProSheet + async live Store pricing, quartet-design-system.js Pure Stage / SpotlightTour updates, and Free Edition (Zero Ads) store-release.config.json across web and www/."
-      }
-    ],
-    "LLABS_STUDIO": [
-      {
-        "tag": "SUITE PAYWALL & UX",
-        "title": "Synced Visual Pro Paywall, Live Store Currency & Zero-Ads Label",
-        "detail": "Synced companion-suite.js visual focusedProSheet + async live Store pricing, quartet-design-system.js Pure Stage / SpotlightTour updates, and Free Edition (Zero Ads) store-release.config.json across web and www/."
-      }
-    ]
-  }
+  "latestHighlights": [],
+  "apps": {}
 }

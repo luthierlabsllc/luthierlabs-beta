@@ -1,26 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-13T08:49:50Z",
+  "updatedAt": "2026-12-13T14:37:27Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "64371a9622e7",
-      "sizeMb": "8.40",
+      "sha256": "d9796f380bd6",
+      "sizeMb": "9.02",
       "releaseHistory": [
-        {
-          "seq": 21,
-          "androidVersionCode": 2126,
-          "swBuild": 782,
-          "sha256": "6612b762e74b",
-          "sizeMb": "9.53",
-          "updatedAt": "2026-11-26T21:37:38Z",
-          "notes": [
-            "Synced EarForge Psychoacoustics Lab Drawer telemetry/tools, Vellum daylight rules & BT footswitch guards"
-          ]
-        },
         {
           "seq": 22,
           "androidVersionCode": 2127,
@@ -634,39 +623,34 @@
             "Suite: split LLabsSTUDIO DAW, fold EarForge into FretForge Ear Gym, retarget tours/launcher/desktop/release tooling",
             "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill"
           ]
+        },
+        {
+          "seq": 71,
+          "androidVersionCode": 2180,
+          "swBuild": 857,
+          "sha256": "d9796f380bd6",
+          "sizeMb": "9.02",
+          "updatedAt": "2026-12-13T14:37:27Z",
+          "notes": [
+            "Visual Pro Paywall, Billing v8 Lifecycle Auto-Restore & Tablet Bezel Polish"
+          ]
         }
       ],
-      "releaseSeq": 70,
-      "androidVersionCode": 2178,
-      "swBuild": 856,
-      "updatedAt": "2026-12-13T02:20:35Z",
+      "releaseSeq": 71,
+      "androidVersionCode": 2180,
+      "swBuild": 857,
+      "updatedAt": "2026-12-13T14:37:27Z",
       "whatsNew": [
-        "Add store-only rolloutConfig presets in ll-companion-suite.js, refresh Fastlane metadata/screenshots & update diag triage timestamp",
-        "Add staged 1-app crossover notice/badges, Garage scale/gauge highlights & Clone My Guitar countdown + per-pickup capture (16 TODO items complete)",
-        "Complete 22 CAD/Suite TODO items, unclipped 1:1 Headstock/Weight-Relief jigs, 3-mode QR Share & lazy-bytes audit hardening",
-        "Sync LL Future implementation backlog (9 CAD items + archive completed)",
-        "Suite: split LLabsSTUDIO DAW, fold EarForge into FretForge Ear Gym, retarget tours/launcher/desktop/release tooling",
-        "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill"
+        "Visual Pro Paywall, Billing v8 Lifecycle Auto-Restore & Tablet Bezel Polish"
       ]
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "7a04424f049e",
-      "sizeMb": "11.47",
+      "sha256": "fccc35d1afcf",
+      "sizeMb": "12.10",
       "releaseHistory": [
-        {
-          "seq": 2,
-          "androidVersionCode": 2044,
-          "swBuild": 453,
-          "sha256": "a58a49768793",
-          "sizeMb": "8.32",
-          "updatedAt": "2026-11-25T09:27:00Z",
-          "notes": [
-            "Unified LuthierLabs Beta signing across all 5 apps"
-          ]
-        },
         {
           "seq": 3,
           "androidVersionCode": 2045,
@@ -1259,39 +1243,34 @@
             "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill",
             "Surface CPU/GPU hardware accelerator switch in Top Bezel, Studio Menu & Vellum modal"
           ]
+        },
+        {
+          "seq": 52,
+          "androidVersionCode": 2097,
+          "swBuild": 553,
+          "sha256": "fccc35d1afcf",
+          "sizeMb": "12.10",
+          "updatedAt": "2026-12-13T14:37:27Z",
+          "notes": [
+            "Synced Visual Pro Paywall, Live Store Currency & Zero-Ads Label"
+          ]
         }
       ],
-      "releaseSeq": 51,
-      "androidVersionCode": 2095,
-      "swBuild": 552,
-      "updatedAt": "2026-12-13T02:20:35Z",
+      "releaseSeq": 52,
+      "androidVersionCode": 2097,
+      "swBuild": 553,
+      "updatedAt": "2026-12-13T14:37:27Z",
       "whatsNew": [
-        "Add declarative store rolloutConfig presets & refresh Fastlane release notes and 24-bit RGB store screenshots",
-        "Sync staged 1-app crossover indicators, Garage scale/gauge highlights & Clone My Guitar countdown + per-pickup capture",
-        "Add Pro-Tools DAW mixing/handoff, streamlined ToneForge Quick Setups/Knob-Bar/Dual-Amp, de-clicked DrumForge & 3-mode QR Share",
-        "ToneForge: host-gate DAW lenses to LLabsSTUDIO, add Record & Mix in LLabsSTUDIO handoff",
-        "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill",
-        "Surface CPU/GPU hardware accelerator switch in Top Bezel, Studio Menu & Vellum modal"
+        "Synced Visual Pro Paywall, Live Store Currency & Zero-Ads Label"
       ]
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "49ff4e047113",
-      "sizeMb": "11.33",
+      "sha256": "ac362f8f82a5",
+      "sizeMb": "11.96",
       "releaseHistory": [
-        {
-          "seq": 4,
-          "androidVersionCode": 2069,
-          "swBuild": 69,
-          "sha256": "b6b797d09887",
-          "sizeMb": "8.09",
-          "updatedAt": "2026-11-25T11:28:14Z",
-          "notes": [
-            "Pocket Beltpack labeled for 2-device (laptop + phone) setups"
-          ]
-        },
         {
           "seq": 5,
           "androidVersionCode": 2070,
@@ -1884,40 +1863,34 @@
             "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill",
             "Surface CPU/GPU hardware accelerator switch in Top Bezel, Studio Menu & Vellum modal"
           ]
+        },
+        {
+          "seq": 54,
+          "androidVersionCode": 2121,
+          "swBuild": 162,
+          "sha256": "ac362f8f82a5",
+          "sizeMb": "11.96",
+          "updatedAt": "2026-12-13T14:37:27Z",
+          "notes": [
+            "Synced Visual Pro Paywall, Live Store Currency & Zero-Ads Label"
+          ]
         }
       ],
-      "releaseSeq": 53,
-      "androidVersionCode": 2119,
-      "swBuild": 161,
-      "updatedAt": "2026-12-13T02:20:35Z",
+      "releaseSeq": 54,
+      "androidVersionCode": 2121,
+      "swBuild": 162,
+      "updatedAt": "2026-12-13T14:37:27Z",
       "whatsNew": [
-        "Wire <10ms native silent AAudio/WASAPI pitch capture (LL_NativePitchInput), store rolloutConfig presets & refresh Fastlane store metadata/screenshots",
-        "Add YouTube/Spotify tab capture, drill declutter/video start CTA, live Highway ghost note + delay sync, 7 Technique Workshops & staged Suite/Garage updates",
-        "Add low-latency pitch/highway sync HUD, GT_FretboardAcademy, de-clicked DrumForge & 3-mode QR Share",
-        "FretForge: built-in Ear Gym (EarForge folded in) + LLabsSTUDIO suite wiring",
-        "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill",
-        "Surface CPU/GPU hardware accelerator switch in Top Bezel, Studio Menu & Vellum modal"
+        "Synced Visual Pro Paywall, Live Store Currency & Zero-Ads Label"
       ]
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "bfc5604275a9",
-      "sizeMb": "11.24",
+      "sha256": "743863eec982",
+      "sizeMb": "11.88",
       "releaseHistory": [
-        {
-          "seq": 1,
-          "androidVersionCode": 2052,
-          "swBuild": 53,
-          "sha256": "91d1434fe6da",
-          "sizeMb": "8.79",
-          "updatedAt": "2026-11-25T08:48:00Z",
-          "notes": [
-            "First shared-key beta build — future updates install in place",
-            "Suite Hub update checker"
-          ]
-        },
         {
           "seq": 2,
           "androidVersionCode": 2053,
@@ -2504,19 +2477,31 @@
             "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill",
             "Surface CPU/GPU hardware accelerator switch in Top Bezel, Studio Menu & Vellum modal"
           ]
+        },
+        {
+          "seq": 51,
+          "androidVersionCode": 2109,
+          "swBuild": 124,
+          "sha256": "743863eec982",
+          "sizeMb": "11.88",
+          "updatedAt": "2026-12-13T14:37:27Z",
+          "notes": [
+            "True 1–10 Harmonic Multi-Ring Strobe, Pure Stage OLED & Inline Quick Strip",
+            "88-Key Piano (13.75–4500 Hz), Guided Piano Stretch Assistant & Offline LLTUN1_ Share",
+            "Poly 6-Strobe Tap-to-Arm Locking, +11 dB I/Q Preamp Parity & Auto-Detect Settings",
+            "Pure Stage Giant Tablet Strobe Wheel, Spotlight Tour Sync, Billing v8 Auto-Restore & LLTUN1_ Deep-Links"
+          ]
         }
       ],
-      "releaseSeq": 50,
-      "androidVersionCode": 2101,
-      "swBuild": 123,
-      "updatedAt": "2026-12-13T02:20:35Z",
+      "releaseSeq": 51,
+      "androidVersionCode": 2109,
+      "swBuild": 124,
+      "updatedAt": "2026-12-13T14:37:27Z",
       "whatsNew": [
-        "Add declarative store rolloutConfig presets & refresh Fastlane release notes and 24-bit RGB store screenshots",
-        "Add Sustain Gate pill/slider, maximized rotor display, armed 12th-fret intonation capture & staged Suite crossover/Garage updates",
-        "Sync 3-mode QR Share (Wi-Fi/Cellular/Bluetooth) & companion suite updates",
-        "Suite: LLabsSTUDIO replaces EarForge (shared modules, store config, Android package queries)",
-        "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill",
-        "Surface CPU/GPU hardware accelerator switch in Top Bezel, Studio Menu & Vellum modal"
+        "True 1–10 Harmonic Multi-Ring Strobe, Pure Stage OLED & Inline Quick Strip",
+        "88-Key Piano (13.75–4500 Hz), Guided Piano Stretch Assistant & Offline LLTUN1_ Share",
+        "Poly 6-Strobe Tap-to-Arm Locking, +11 dB I/Q Preamp Parity & Auto-Detect Settings",
+        "Pure Stage Giant Tablet Strobe Wheel, Spotlight Tour Sync, Billing v8 Auto-Restore & LLTUN1_ Deep-Links"
       ]
     },
     "EARFORGE": {
@@ -3045,17 +3030,14 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "2b4e764413d4",
-      "sizeMb": "12.29",
-      "releaseSeq": 4,
-      "androidVersionCode": 2004,
-      "swBuild": 4,
-      "updatedAt": "2026-12-13T02:20:35Z",
+      "sha256": "9393b98b1b05",
+      "sizeMb": "12.91",
+      "releaseSeq": 5,
+      "androidVersionCode": 2006,
+      "swBuild": 5,
+      "updatedAt": "2026-12-13T14:37:27Z",
       "whatsNew": [
-        "Expand Fastlane Play/App Store descriptions & changelogs and sync declarative store rolloutConfig presets",
-        "Sync staged 1-app crossover indicators, Garage scale/gauge highlights & Clone My Guitar countdown + per-pickup capture",
-        "Sync Pro-Tools DAW mixing, ToneForge session handoff, store screenshots/splashes, GEMINI.md & lazy-boot bytes",
-        "LLabsSTUDIO: initial flagship DAW split from ToneForge (host-gated src mirror, com.luthierlab.studio, /studio/)"
+        "Synced Visual Pro Paywall, Live Store Currency & Zero-Ads Label"
       ],
       "releaseHistory": [
         {
@@ -3108,6 +3090,17 @@
             "Sync Pro-Tools DAW mixing, ToneForge session handoff, store screenshots/splashes, GEMINI.md & lazy-boot bytes",
             "LLabsSTUDIO: initial flagship DAW split from ToneForge (host-gated src mirror, com.luthierlab.studio, /studio/)"
           ]
+        },
+        {
+          "seq": 5,
+          "androidVersionCode": 2006,
+          "swBuild": 5,
+          "sha256": "9393b98b1b05",
+          "sizeMb": "12.91",
+          "updatedAt": "2026-12-13T14:37:27Z",
+          "notes": [
+            "Synced Visual Pro Paywall, Live Store Currency & Zero-Ads Label"
+          ]
         }
       ]
     }
@@ -3115,17 +3108,16 @@
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 41,
+      "seq": 42,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "e5f52e2e7c37",
-      "sizeMb": "91.73",
-      "updatedAt": "2026-12-13T02:20:35Z",
+      "sha256": "723181b4c839",
+      "sizeMb": "91.78",
+      "updatedAt": "2026-12-13T14:37:27Z",
       "notes": [
-        "Expand Fastlane Play/App Store descriptions & changelogs and sync declarative store rolloutConfig presets",
-        "Add declarative store rolloutConfig presets & refresh Fastlane release notes and 24-bit RGB store screenshots",
-        "Wire <10ms native silent AAudio/WASAPI pitch capture (LL_NativePitchInput), store rolloutConfig presets & refresh Fastlane store metadata/screenshots",
-        "Add store-only rolloutConfig presets in ll-companion-suite.js, refresh Fastlane metadata/screenshots & update diag triage timestamp"
+        "Synced Visual Pro Paywall, Live Store Currency & Zero-Ads Label",
+        "True 1–10 Harmonic Multi-Ring Strobe, Pure Stage OLED & Inline Quick Strip",
+        "Visual Pro Paywall, Billing v8 Lifecycle Auto-Restore & Tablet Bezel Polish"
       ],
       "releaseHistory": [
         {
@@ -3577,243 +3569,39 @@
             "Wire <10ms native silent AAudio/WASAPI pitch capture (LL_NativePitchInput), store rolloutConfig presets & refresh Fastlane store metadata/screenshots",
             "Add store-only rolloutConfig presets in ll-companion-suite.js, refresh Fastlane metadata/screenshots & update diag triage timestamp"
           ]
+        },
+        {
+          "seq": 42,
+          "version": "1.1.0",
+          "sha256": "723181b4c839",
+          "sizeMb": "91.78",
+          "updatedAt": "2026-12-13T14:37:27Z",
+          "notes": [
+            "Synced Visual Pro Paywall, Live Store Currency & Zero-Ads Label",
+            "True 1–10 Harmonic Multi-Ring Strobe, Pure Stage OLED & Inline Quick Strip",
+            "Visual Pro Paywall, Billing v8 Lifecycle Auto-Restore & Tablet Bezel Polish"
+          ]
         }
       ]
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-13T08:49:50Z",
+    "updatedAt": "2026-12-13T14:37:29Z",
     "releaseWindow": "Queued for Next Build Wave",
     "highlightsTitle": "🌀 10-HARMONIC PURE OLED STROBE, FREE ECHO MODE, 88-KEY PIANO STRETCH & POLY 6 LOCKING",
     "summary": "Precision Strobe Tuner introduces a true 1–10 Harmonic Quadrature I/Q Multi-Ring Strobe, Pure Black (#000) OLED Pure Stage phone chrome, inline Note Lock + Scrollable Note/Hz Tape + Free Pitch Pipe + Free Eyes-Free Echo Mode + Live VU/Draggable Noise-Gate bar, full 88-Key Piano range (13.75–4500 Hz) with Live Guided Piano Stretch Assistant, offline Smart Custom Tunings (LLTUN1_), Poly 6-Strobe tap-to-arm & acoustic locking fixes, and a visual Before/After Pro paywall with live localized Store pricing across all 5 LuthierLabs Suite apps.",
-    "latestHighlights": [
-      "True 1–10 Harmonic Quadrature I/Q Multi-Ring Strobe (1–4H Free, 5–10H Spectrum Pro) + Pure Black (#000) OLED Pure Stage mobile chrome & real 1×–4× Ladder partial phases",
-      "Inline Stage Quick Strip: 1-tap Note Lock, unclipped Scrollable Note+Hz Tape, Free Pitch Pipe (+ volume), Free Eyes-Free Echo Mode (620 ms feedback blanking + TalkBack cues) & Live VU + Draggable Noise Gate",
-      "Full 88-Key Piano & Sub-Contra Range (13.75 Hz A-1 – 4500 Hz C#8), Pro Guided Piano Stretch Assistant (live Fletcher B Railsback curve) & Offline Smart Custom Tunings (LLTUN1_ share links, zero login)",
-      "Poly 6-Strobe tap-to-arm + acoustic locking fixes (+11 dB preamp parity, wall-glitch & noise rejection) + Visual Before/After Pro Paywall w/ live localized Google Play pricing across all 5 Suite apps"
-    ],
-    "totalItems": 7,
-    "apps": {
-      "TONEFORGE": {
-        "commitsAhead": 5,
-        "commits": [
-          {
-            "hash": "bdaa9f4",
-            "dateIso": "2026-12-13T01:49:24-07:00",
-            "subject": "chore(suite): sync Pure Stage phone chrome, visual Pro paywall & zero-ads freeTierLabel"
-          },
-          {
-            "hash": "57ff3b4",
-            "dateIso": "2026-12-13T00:08:01-07:00",
-            "subject": "Sync side-by-side landscape Spotlight Tour, focused Store Pro sheet & Play Billing 8 offerToken"
-          },
-          {
-            "hash": "f13d76c",
-            "dateIso": "2026-12-12T21:25:18-07:00",
-            "subject": "chore(billing): upgrade Google Play Billing Library to 8.0.0 (QueryProductDetailsResult)"
-          },
-          {
-            "hash": "f303dbb",
-            "dateIso": "2026-12-12T21:06:02-07:00",
-            "subject": "chore(store): align publisher name to LuthierLabs across Privacy Policy & store config"
-          },
-          {
-            "hash": "ce90b06",
-            "dateIso": "2026-12-12T20:28:03-07:00",
-            "subject": "feat(store): Play Billing v7 StoreBillingPlugin, LLabsSTUDIO OAuth callback, VST3 v3.8.0 & Fastlane copy"
-          }
-        ],
-        "publishedSwBuild": 552,
-        "targetSwBuild": 553,
-        "updatedAt": "2026-12-13T01:49:24-07:00",
-        "items": [
-          {
-            "tag": "SUITE PAYWALL & UX",
-            "title": "Synced Visual Pro Paywall, Live Store Currency & Zero-Ads Label",
-            "detail": "Synced companion-suite.js visual focusedProSheet + async live Store pricing, quartet-design-system.js Pure Stage / SpotlightTour updates, and Free Edition (Zero Ads) store-release.config.json across web and www/."
-          }
-        ]
-      },
-      "FRETFORGE": {
-        "commitsAhead": 5,
-        "commits": [
-          {
-            "hash": "abfd667",
-            "dateIso": "2026-12-13T01:49:22-07:00",
-            "subject": "chore(suite): sync Pure Stage phone chrome, visual Pro paywall & zero-ads freeTierLabel"
-          },
-          {
-            "hash": "ca8c2d9",
-            "dateIso": "2026-12-13T00:07:59-07:00",
-            "subject": "Sync side-by-side landscape Spotlight Tour, focused Store Pro sheet & Play Billing 8 offerToken"
-          },
-          {
-            "hash": "12f303d",
-            "dateIso": "2026-12-12T21:25:16-07:00",
-            "subject": "chore(billing): upgrade Google Play Billing Library to 8.0.0 (QueryProductDetailsResult)"
-          },
-          {
-            "hash": "ea5b552",
-            "dateIso": "2026-12-12T21:06:00-07:00",
-            "subject": "chore(store): align publisher name to LuthierLabs across Privacy Policy & store config"
-          },
-          {
-            "hash": "9cab728",
-            "dateIso": "2026-12-12T20:28:01-07:00",
-            "subject": "feat(store): Play Billing v7 StoreBillingPlugin, wet NativeAmp pitch guard & Store rollout hardening"
-          }
-        ],
-        "publishedSwBuild": 161,
-        "targetSwBuild": 162,
-        "updatedAt": "2026-12-13T01:49:22-07:00",
-        "items": [
-          {
-            "tag": "SUITE PAYWALL & UX",
-            "title": "Synced Visual Pro Paywall, Live Store Currency & Zero-Ads Label",
-            "detail": "Synced companion-suite.js visual focusedProSheet + async live Store pricing, quartet-design-system.js Pure Stage / SpotlightTour updates, and Free Edition (Zero Ads) store-release.config.json across web and www/."
-          }
-        ]
-      },
-      "GUITARFORGE": {
-        "commitsAhead": 5,
-        "commits": [
-          {
-            "hash": "10c95cc",
-            "dateIso": "2026-12-13T01:49:28-07:00",
-            "subject": "feat(suite): Pure Stage mobile chrome, Before/After Pro paywall w/ live Store price & zero-ads label"
-          },
-          {
-            "hash": "74e2416",
-            "dateIso": "2026-12-13T00:08:06-07:00",
-            "subject": "Side-by-side landscape Spotlight Tour & Store-Free Pro guard, focused mobile Pro sheet & Play Billing 8 offerToken"
-          },
-          {
-            "hash": "c27882f",
-            "dateIso": "2026-12-12T21:25:22-07:00",
-            "subject": "chore(billing): upgrade Google Play Billing Library to 8.0.0 (QueryProductDetailsResult)"
-          },
-          {
-            "hash": "1e66770",
-            "dateIso": "2026-12-12T21:06:07-07:00",
-            "subject": "chore(store): align publisher name to LuthierLabs across Privacy Policy & store config"
-          },
-          {
-            "hash": "6eab75a",
-            "dateIso": "2026-12-12T20:28:08-07:00",
-            "subject": "feat(store): Play Billing v7 StoreBillingPlugin, Store runtime UI lockdown, QR leak fix & audit checks"
-          }
-        ],
-        "publishedSwBuild": 856,
-        "targetSwBuild": 857,
-        "updatedAt": "2026-12-13T01:49:28-07:00",
-        "items": [
-          {
-            "tag": "SUITE PAYWALL & UX",
-            "title": "Visual Before/After Pro Paywall, Live Store Pricing & Pure Stage Chrome",
-            "detail": "Upgraded ll-companion-suite.js focusedProSheet with inline Before/After SVG hero, async Google Play live currency lookup, Privacy/Support footer, and Free Edition (Zero Ads) label; added Pure Stage standalone phone chrome & SpotlightTour fallback in ll-design-system.js."
-          }
-        ]
-      },
-      "PRECISION_STROBE": {
-        "commitsAhead": 5,
-        "commits": [
-          {
-            "hash": "826808e",
-            "dateIso": "2026-12-13T01:49:15-07:00",
-            "subject": "feat(strobe): 10-harmonic I/Q, Pure Stage OLED, free Echo Mode, 88-key piano stretch, LLTUN1_ & Poly 6 lock fixes"
-          },
-          {
-            "hash": "9d438e4",
-            "dateIso": "2026-12-13T00:07:53-07:00",
-            "subject": "Phone-first giant tap-to-arm Strobe Wheel, 6s+ acoustic sustain DSP & Auto-Detect settings, focused Pro sheet, Billing 8 offerToken & Store graphics"
-          },
-          {
-            "hash": "42688a0",
-            "dateIso": "2026-12-12T21:25:14-07:00",
-            "subject": "chore(billing): upgrade Google Play Billing Library to 8.0.0 (QueryProductDetailsResult)"
-          },
-          {
-            "hash": "5c83e6c",
-            "dateIso": "2026-12-12T21:05:58-07:00",
-            "subject": "chore(store): align publisher name to LuthierLabs across Privacy Policy & store config"
-          },
-          {
-            "hash": "9d67e25",
-            "dateIso": "2026-12-12T20:27:59-07:00",
-            "subject": "feat(store): Play Billing v7 StoreBillingPlugin, Store Free/Pro gate & live Fly privacy URL"
-          }
-        ],
-        "publishedSwBuild": 123,
-        "targetSwBuild": 124,
-        "updatedAt": "2026-12-13T01:49:15-07:00",
-        "items": [
-          {
-            "tag": "10H I/Q & OLED",
-            "title": "True 1–10 Harmonic Multi-Ring Strobe, Pure Stage OLED & Inline Quick Strip",
-            "detail": "Added generalized 10-Harmonic Quadrature I/Q demodulator with per-harmonic adaptive 3-pole LPF & adaptive sub-block unwrapping, Pure Black (#000) OLED theme, Pure Stage standalone phone chrome (hiding top bezel), inline Note Lock, Scrollable Note+Hz Tape, Free Pitch Pipe + volume, Free Eyes-Free Echo Mode, Live VU + Draggable Noise Gate, Note Hold (0.4s..∞), 0.01¢ readout, and -0.0¢ / 906° Hardware Copilot dial fixes."
-          },
-          {
-            "tag": "PIANO & SMART TUNINGS",
-            "title": "88-Key Piano (13.75–4500 Hz), Guided Piano Stretch Assistant & Offline LLTUN1_ Share",
-            "detail": "Extended YIN & dynamic 8192-sample window for A-1 (13.75 Hz) through C#8 (4500 Hz) while keeping standard guitar tracking untouched, added Live Guided Piano Stretch Assistant (Fletcher B Railsback curve), and built offline Smart Custom Tuning parser + CRC-16 LLTUN1_ share links requiring zero login."
-          },
-          {
-            "tag": "POLY 6 & ACOUSTIC DSP",
-            "title": "Poly 6-Strobe Tap-to-Arm Locking, +11 dB I/Q Preamp Parity & Auto-Detect Settings",
-            "detail": "Added tap-anywhere-on-matrix mic arming to Poly 6-Strobe, removed duplicate frame double-ingest and search-wall -47.1¢ glitches, added 5-sample median + 2-window jump confirmation and acoustic scale-invariant gating, unified +11 dB Android AAudio preamp parity across YIN/I/Q/Poly 6, and refreshed Play Store featureGraphic.png & 12 live-lit screenshots."
-          }
-        ]
-      },
-      "LLABS_STUDIO": {
-        "commitsAhead": 5,
-        "commits": [
-          {
-            "hash": "8bbc223",
-            "dateIso": "2026-12-13T01:49:26-07:00",
-            "subject": "chore(suite): sync Pure Stage phone chrome, visual Pro paywall & zero-ads freeTierLabel"
-          },
-          {
-            "hash": "2a45c9e",
-            "dateIso": "2026-12-13T00:08:04-07:00",
-            "subject": "Sync side-by-side landscape Spotlight Tour, focused Store Pro sheet & Play Billing 8 offerToken"
-          },
-          {
-            "hash": "6c5173c",
-            "dateIso": "2026-12-12T21:25:20-07:00",
-            "subject": "chore(billing): upgrade Google Play Billing Library to 8.0.0 (QueryProductDetailsResult)"
-          },
-          {
-            "hash": "5683bcd",
-            "dateIso": "2026-12-12T21:06:04-07:00",
-            "subject": "chore(store): align publisher name to LuthierLabs across Privacy Policy & store config"
-          },
-          {
-            "hash": "422bd5d",
-            "dateIso": "2026-12-12T20:28:06-07:00",
-            "subject": "feat(store): Play Billing v7 StoreBillingPlugin, ToneForge src parity & live Fly privacy URL"
-          }
-        ],
-        "publishedSwBuild": 4,
-        "targetSwBuild": 5,
-        "updatedAt": "2026-12-13T01:49:26-07:00",
-        "items": [
-          {
-            "tag": "SUITE PAYWALL & UX",
-            "title": "Synced Visual Pro Paywall, Live Store Currency & Zero-Ads Label",
-            "detail": "Synced companion-suite.js visual focusedProSheet + async live Store pricing, quartet-design-system.js Pure Stage / SpotlightTour updates, and Free Edition (Zero Ads) store-release.config.json across web and www/."
-          }
-        ]
-      }
-    }
+    "latestHighlights": [],
+    "totalItems": 0,
+    "apps": {}
   },
   "plugins": {
     "win": {
-      "version": "3.7.0",
+      "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "140eb56543e7",
+      "sha256": "0e77d556ed77",
       "sizeMb": "0.46",
-      "updatedAt": "2026-12-13T02:20:35Z"
+      "updatedAt": "2026-12-13T14:37:27Z"
     },
     "mac": {
       "version": "2.1.0",
