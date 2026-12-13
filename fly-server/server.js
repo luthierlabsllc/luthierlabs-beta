@@ -897,7 +897,7 @@ function createFlyEdgeServer(opts) {
         '.pill{display:inline-block;padding:6px 12px;border-radius:8px;border:1px solid #d4a853;background:#1c1204;color:#fde68a;font-weight:700;}</style></head><body>' +
         '<main class="card">' +
         '<h1>LuthierLabs Suite — Official Support</h1>' +
-        '<p><strong>Publisher:</strong> LuthierLabs LLC &middot; <strong>Support Email:</strong> <a href="mailto:luthierlabsllc@gmail.com">luthierlabsllc@gmail.com</a></p>' +
+        '<p><strong>Publisher:</strong> LuthierLabs &middot; <strong>Support Email:</strong> <a href="mailto:luthierlabsllc@gmail.com">luthierlabsllc@gmail.com</a></p>' +
         '<div class="box"><strong>Direct Support:</strong> Email <a href="mailto:luthierlabsllc@gmail.com">luthierlabsllc@gmail.com</a> with your app name, device model, and Android/iOS/Windows version. We respond to purchase, audio-interface, and bug inquiries promptly.</div>' +
         '<h2>1. Covered Applications</h2><ul>' +
         '<li><strong>Precision Strobe Tuner</strong> (<code>io.precisionstrobe.tuner</code>) — ±0.05¢ Quadrature I/Q &amp; YIN strobe tuner, Poly 6-Strobe, 12th-Fret Intonation Coach, 45s Setup Scan &amp; Luthier Lab.</li>' +

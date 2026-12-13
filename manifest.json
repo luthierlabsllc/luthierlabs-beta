@@ -1,6 +1,6 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-13T03:28:11Z",
+  "updatedAt": "2026-12-13T04:06:09Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
@@ -3582,7 +3582,7 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-13T03:28:11Z",
+    "updatedAt": "2026-12-13T04:06:09Z",
     "releaseWindow": "Queued for Next Build Wave",
     "highlightsTitle": "💳 GOOGLE PLAY BILLING v7, STORE LOCKDOWN & LIVE /PRIVACY + /SUPPORT",
     "summary": "All 5 LuthierLabs Suite apps now ship native Android Google Play Billing Library v7.1.1 (StoreBillingPlugin.java), Store-only rollout & UI lockdown (FIRST_PRECISION_STROBE), Precision Strobe Free/Pro Store gating, Free-Tier QR security hardening, and live Studio Brass HTML /privacy & /support pages on Fly.io.",
@@ -3595,8 +3595,13 @@
     "totalItems": 6,
     "apps": {
       "TONEFORGE": {
-        "commitsAhead": 1,
+        "commitsAhead": 2,
         "commits": [
+          {
+            "hash": "f303dbb",
+            "dateIso": "2026-12-12T21:06:02-07:00",
+            "subject": "chore(store): align publisher name to LuthierLabs across Privacy Policy & store config"
+          },
           {
             "hash": "ce90b06",
             "dateIso": "2026-12-12T20:28:03-07:00",
@@ -3605,7 +3610,7 @@
         ],
         "publishedSwBuild": 552,
         "targetSwBuild": 553,
-        "updatedAt": "2026-12-12T20:28:03-07:00",
+        "updatedAt": "2026-12-12T21:06:02-07:00",
         "items": [
           {
             "tag": "PLAY BILLING v7",
@@ -3615,8 +3620,13 @@
         ]
       },
       "FRETFORGE": {
-        "commitsAhead": 1,
+        "commitsAhead": 2,
         "commits": [
+          {
+            "hash": "ea5b552",
+            "dateIso": "2026-12-12T21:06:00-07:00",
+            "subject": "chore(store): align publisher name to LuthierLabs across Privacy Policy & store config"
+          },
           {
             "hash": "9cab728",
             "dateIso": "2026-12-12T20:28:01-07:00",
@@ -3625,7 +3635,7 @@
         ],
         "publishedSwBuild": 161,
         "targetSwBuild": 162,
-        "updatedAt": "2026-12-12T20:28:01-07:00",
+        "updatedAt": "2026-12-12T21:06:00-07:00",
         "items": [
           {
             "tag": "PLAY BILLING v7",
@@ -3635,8 +3645,13 @@
         ]
       },
       "GUITARFORGE": {
-        "commitsAhead": 1,
+        "commitsAhead": 2,
         "commits": [
+          {
+            "hash": "1e66770",
+            "dateIso": "2026-12-12T21:06:07-07:00",
+            "subject": "chore(store): align publisher name to LuthierLabs across Privacy Policy & store config"
+          },
           {
             "hash": "6eab75a",
             "dateIso": "2026-12-12T20:28:08-07:00",
@@ -3645,7 +3660,7 @@
         ],
         "publishedSwBuild": 856,
         "targetSwBuild": 857,
-        "updatedAt": "2026-12-12T20:28:08-07:00",
+        "updatedAt": "2026-12-12T21:06:07-07:00",
         "items": [
           {
             "tag": "PLAY BILLING v7",
@@ -3655,8 +3670,13 @@
         ]
       },
       "PRECISION_STROBE": {
-        "commitsAhead": 1,
+        "commitsAhead": 2,
         "commits": [
+          {
+            "hash": "5c83e6c",
+            "dateIso": "2026-12-12T21:05:58-07:00",
+            "subject": "chore(store): align publisher name to LuthierLabs across Privacy Policy & store config"
+          },
           {
             "hash": "9d67e25",
             "dateIso": "2026-12-12T20:27:59-07:00",
@@ -3665,7 +3685,7 @@
         ],
         "publishedSwBuild": 123,
         "targetSwBuild": 124,
-        "updatedAt": "2026-12-12T20:27:59-07:00",
+        "updatedAt": "2026-12-12T21:05:58-07:00",
         "items": [
           {
             "tag": "PLAY BILLING v7",
@@ -3680,8 +3700,13 @@
         ]
       },
       "LLABS_STUDIO": {
-        "commitsAhead": 1,
+        "commitsAhead": 2,
         "commits": [
+          {
+            "hash": "5683bcd",
+            "dateIso": "2026-12-12T21:06:04-07:00",
+            "subject": "chore(store): align publisher name to LuthierLabs across Privacy Policy & store config"
+          },
           {
             "hash": "422bd5d",
             "dateIso": "2026-12-12T20:28:06-07:00",
@@ -3690,7 +3715,7 @@
         ],
         "publishedSwBuild": 4,
         "targetSwBuild": 5,
-        "updatedAt": "2026-12-12T20:28:06-07:00",
+        "updatedAt": "2026-12-12T21:06:04-07:00",
         "items": [
           {
             "tag": "PLAY BILLING v7",

@@ -1,12 +1,12 @@
 # Privacy Policy — LuthierLabs Suite
 
 **Effective Date:** December 12, 2026  
-**Publisher:** LuthierLabs LLC (`luthierlabsllc@gmail.com`)  
+**Publisher:** LuthierLabs (`luthierlabsllc@gmail.com`)  
 **Official Privacy URL:** https://luthierlabs-suite.fly.dev/privacy  
 **Support URL:** https://luthierlabs-suite.fly.dev/support
 
 ## 1. Covered Applications ("LuthierLabs Suite")
-This Privacy Policy applies across all five standalone and companion applications published by LuthierLabs LLC on Google Play Store, Apple App Store, Windows, macOS, and Web PWA:
+This Privacy Policy applies across all five standalone and companion applications published by LuthierLabs on Google Play Store, Apple App Store, Windows, macOS, and Web PWA:
 - **Precision Strobe Tuner** (`io.precisionstrobe.tuner`)
 - **GuitarForge: Tone Studio CAD** (`com.luthierlab.wiring`)
 - **FretForge: Guitar Coach** (`com.luthierlab.guitartutor`, including the built-in Ear Gym)
@@ -21,7 +21,7 @@ All microphone input, USB audio interface capture, sub-cent pitch detection (Qua
 - **Local Vault & Same-Device Suite Sync:** Custom tunings, wiring looms, Guitar Build Passports, setup diagnostics, `.nam` rigs, and sessions remain stored locally on your device (`localStorage`, `IndexedDB`, and Android signature-protected local preferences `SuiteSharedPrefsProvider` shared only between LuthierLabs apps installed on the same device) unless you explicitly export or share a file.
 
 ## 3. In-App Purchases & Offline Universal Claim Keys
-- **Store Billing:** Optional one-time Pro upgrades (such as `io.precisionstrobe.tuner.pro_unlock`) are processed directly by **Google Play Billing** (Google LLC) or **Apple StoreKit 2** (Apple Inc.). LuthierLabs LLC never receives or stores your payment card or billing details.
+- **Store Billing:** Optional one-time Pro upgrades (such as `io.precisionstrobe.tuner.pro_unlock`) are processed directly by **Google Play Billing** (Google LLC) or **Apple StoreKit 2** (Apple Inc.). LuthierLabs never receives or stores your payment card or billing details.
 - **Universal Claim Keys (`LLPRO-...`):** Purchased mobile upgrades generate a deterministic, offline-verifiable claim key so you can unlock the companion Windows, macOS, or Web Desktop editions without creating an account or uploading personal data.
 
 ## 4. Optional User-Initiated Network Features
@@ -36,7 +36,7 @@ All core functionality works offline. Network connections occur **only** when yo
 - **File Picker:** Used solely when you explicitly import or export `.nam`, `.wav`, `.tab`, `.gp`, `.mid`, `.llbundle`, `.json`, `.stl`, `.dxf`, or `.gcode` files.
 
 ## 6. Data Retention, Deletion & Children's Privacy
-Because LuthierLabs LLC does not collect personal user data or operate user-account databases, all app data lives strictly on your device. Uninstalling the app or clearing app storage permanently deletes all locally saved preferences and projects. Our apps do not knowingly collect personal information from children under 13.
+Because LuthierLabs does not collect personal user data or operate user-account databases, all app data lives strictly on your device. Uninstalling the app or clearing app storage permanently deletes all locally saved preferences and projects. Our apps do not knowingly collect personal information from children under 13.
 
 ## 7. Contact & Support
 For Google Play Store, Apple App Store, purchase-restore, or privacy questions, email **luthierlabsllc@gmail.com** or visit **https://luthierlabs-suite.fly.dev/support**.
