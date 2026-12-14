@@ -1,6 +1,6 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-14T08:22:01Z",
+  "updatedAt": "2026-12-14T09:07:25Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
@@ -644,20 +644,9 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "bb555a3e0791",
-      "sizeMb": "12.29",
+      "sha256": "f7041b697c8b",
+      "sizeMb": "12.31",
       "releaseHistory": [
-        {
-          "seq": 7,
-          "androidVersionCode": 2049,
-          "swBuild": 458,
-          "sha256": "07f5c168af90",
-          "sizeMb": "8.35",
-          "updatedAt": "2026-11-26T00:14:35Z",
-          "notes": [
-            "Tap any What's New box in Suite Hub to see the last 5 updates"
-          ]
-        },
         {
           "seq": 8,
           "androidVersionCode": 2050,
@@ -1252,36 +1241,34 @@
             "Synced Out-of-Process .VST3 / .CLAP Sidecar & Native Host Binary",
             "Monetization 2.0 Pro Gates & 17-PNG Play Store Media Pack — Aligned Store/Web/Desktop Pro Studio unlock ($19.99 / $49.99 Suite pass) and refreshed all 17 24-bit RGB Store screenshots & Fastlane metadata."
           ]
+        },
+        {
+          "seq": 57,
+          "androidVersionCode": 2103,
+          "swBuild": 560,
+          "sha256": "f7041b697c8b",
+          "sizeMb": "12.31",
+          "updatedAt": "2026-12-14T09:07:25Z",
+          "notes": [
+            "Tuning-Aware Drop & Extended-Range Audio-to-TAB + LLTAB1_ v2 Bridge"
+          ]
         }
       ],
-      "releaseSeq": 56,
-      "androidVersionCode": 2102,
-      "swBuild": 559,
-      "updatedAt": "2026-12-14T08:22:01Z",
+      "releaseSeq": 57,
+      "androidVersionCode": 2103,
+      "swBuild": 560,
+      "updatedAt": "2026-12-14T09:07:25Z",
       "whatsNew": [
-        "Focused Pure-Guitar ToneForge Workbench + Direct DrumForge 2.0 Handoff",
-        "Synced Out-of-Process .VST3 / .CLAP Sidecar & Native Host Binary",
-        "Monetization 2.0 Pro Gates & 17-PNG Play Store Media Pack — Aligned Store/Web/Desktop Pro Studio unlock ($19.99 / $49.99 Suite pass) and refreshed all 17 24-bit RGB Store screenshots & Fastlane metadata."
+        "Tuning-Aware Drop & Extended-Range Audio-to-TAB + LLTAB1_ v2 Bridge"
       ]
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "422c8050d1aa",
+      "sha256": "52fa163bacba",
       "sizeMb": "11.96",
       "releaseHistory": [
-        {
-          "seq": 9,
-          "androidVersionCode": 2075,
-          "swBuild": 75,
-          "sha256": "7b282d70b61c",
-          "sizeMb": "8.12",
-          "updatedAt": "2026-11-26T00:14:35Z",
-          "notes": [
-            "Tap any What's New box in Suite Hub to see the last 5 updates"
-          ]
-        },
         {
           "seq": 10,
           "androidVersionCode": 2076,
@@ -1871,14 +1858,25 @@
           "notes": [
             "Monetization 2.0 Pro Gates & Wave 2 Play Internal Release Sync"
           ]
+        },
+        {
+          "seq": 59,
+          "androidVersionCode": 2128,
+          "swBuild": 167,
+          "sha256": "52fa163bacba",
+          "sizeMb": "11.96",
+          "updatedAt": "2026-12-14T09:07:25Z",
+          "notes": [
+            "LLabsSTUDIO Guitar Wall Deep Drill Receiver, WSOLA Ref Backing & Spaced-Repetition Save"
+          ]
         }
       ],
-      "releaseSeq": 58,
-      "androidVersionCode": 2127,
-      "swBuild": 166,
-      "updatedAt": "2026-12-14T08:22:01Z",
+      "releaseSeq": 59,
+      "androidVersionCode": 2128,
+      "swBuild": 167,
+      "updatedAt": "2026-12-14T09:07:25Z",
       "whatsNew": [
-        "Monetization 2.0 Pro Gates & Wave 2 Play Internal Release Sync"
+        "LLabsSTUDIO Guitar Wall Deep Drill Receiver, WSOLA Ref Backing & Spaced-Repetition Save"
       ]
     },
     "PRECISION_STROBE": {
@@ -3026,16 +3024,15 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "0ce151b93654",
-      "sizeMb": "13.11",
-      "releaseSeq": 9,
-      "androidVersionCode": 2011,
-      "swBuild": 11,
-      "updatedAt": "2026-12-14T08:22:01Z",
+      "sha256": "6357b1708246",
+      "sizeMb": "13.13",
+      "releaseSeq": 10,
+      "androidVersionCode": 2012,
+      "swBuild": 12,
+      "updatedAt": "2026-12-14T09:07:25Z",
       "whatsNew": [
-        "Windows Desktop Out-of-Process .VST3 / .CLAP Third-Party Plugin Host (ll-vst-host-x64.exe)",
-        "Docked DrumForge 2.0 DAW Workstation, 6-Stem Multi-Out Explosion & Song Arranger",
-        "Monetization 2.0 Pro Gates & 17-PNG Play Store Media Pack"
+        "Guitar Wall Hybrid Practice Riff Shed (WSOLA Auto Speed-Ladder & 60fps Groove Coach)",
+        "Tuning-Aware Drop/ERG Audio-to-TAB & FretForge Round-Trip Graduation"
       ],
       "releaseHistory": [
         {
@@ -3148,6 +3145,18 @@
             "Windows Desktop Out-of-Process .VST3 / .CLAP Third-Party Plugin Host (ll-vst-host-x64.exe)",
             "Docked DrumForge 2.0 DAW Workstation, 6-Stem Multi-Out Explosion & Song Arranger",
             "Monetization 2.0 Pro Gates & 17-PNG Play Store Media Pack"
+          ]
+        },
+        {
+          "seq": 10,
+          "androidVersionCode": 2012,
+          "swBuild": 12,
+          "sha256": "6357b1708246",
+          "sizeMb": "13.13",
+          "updatedAt": "2026-12-14T09:07:25Z",
+          "notes": [
+            "Guitar Wall Hybrid Practice Riff Shed (WSOLA Auto Speed-Ladder & 60fps Groove Coach)",
+            "Tuning-Aware Drop/ERG Audio-to-TAB & FretForge Round-Trip Graduation"
           ]
         }
       ]
@@ -3687,10 +3696,10 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-14T08:22:02Z",
+    "updatedAt": "2026-12-14T09:07:27Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "🖥️ NATIVE VST3/CLAP PLUGIN HOST, DRUMFORGE 2.0 DAW WORKSTATION & SUITE MONETIZATION 2.0",
-    "summary": "LLabsSTUDIO introduces a Windows Desktop out-of-process .VST3/.CLAP third-party plugin host (ll-vst-host-x64.exe) and docked DrumForge 2.0 Workstation with 6-stem Multi-Out Explosion; ToneForge sharpens into a pure guitar rig; and all 5 apps upgrade to Monetization 2.0 + 17-PNG Store Packs.",
+    "highlightsTitle": "🎯 GUITAR WALL PRACTICE RIFF SHED & FRETFORGE FULL ROUND-TRIP BRIDGE",
+    "summary": "LLabsSTUDIO adds the hybrid Guitar Wall Practice Riff Shed (pitch-preserved WSOLA Auto Speed-Ladder, Ghost-Fade guide, 60fps Dual Onset/Mute-Gate groove lane & hands-free Bluetooth Footswitch) wired directly into FretForge's 3D Highway via tuning-aware LLTAB1_ v2 round-trip handoff and 24 kHz DAW Reference backing.",
     "latestHighlights": [],
     "totalItems": 0,
     "apps": {}
@@ -3700,9 +3709,9 @@
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "5a7f3f723a18",
+      "sha256": "0e2d340cf7a2",
       "sizeMb": "0.46",
-      "updatedAt": "2026-12-14T08:22:01Z"
+      "updatedAt": "2026-12-14T09:07:25Z"
     },
     "mac": {
       "version": "2.1.0",
