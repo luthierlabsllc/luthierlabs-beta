@@ -1,28 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-14T06:04:18Z",
+  "updatedAt": "2026-12-14T06:26:29Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "453d7e999ab9",
+      "sha256": "3e548b71e875",
       "sizeMb": "9.03",
       "releaseHistory": [
-        {
-          "seq": 24,
-          "androidVersionCode": 2129,
-          "swBuild": 785,
-          "sha256": "ad8f2ef7e404",
-          "sizeMb": "9.55",
-          "updatedAt": "2026-11-26T23:04:52Z",
-          "notes": [
-            "Unified pot counts across Schematic, Pictorial Pinout, Loom & 3D X-Ray (3/3 Strat, 4/4 LP, 2/2 Tele, 1/1 Direct).",
-            "Added Tone 2 (Bridge) schematic wiring & rotary dial, plus Tone Circuit Topology selector in Calm & Lab modes.",
-            "Moved Star Ground ring clear of Master Volume so zero labels or ground wires overlap potentiometer dials."
-          ]
-        },
         {
           "seq": 25,
           "androidVersionCode": 2130,
@@ -632,34 +619,34 @@
           "notes": [
             "4-Band Strobe Ladder Fix, Live Play/YouTube URLs & Cumulative Rollout Presets"
           ]
+        },
+        {
+          "seq": 74,
+          "androidVersionCode": 2183,
+          "swBuild": 860,
+          "sha256": "3e548b71e875",
+          "sizeMb": "9.03",
+          "updatedAt": "2026-12-14T06:26:29Z",
+          "notes": [
+            "Bespoke GuitarForge CAD Pro Upgrade Sheet — Added dedicated GuitarForge Pro CAD Before→After graphic and 5 CAD/CNC/SPICE unlock bullets in focusedProModalHtml."
+          ]
         }
       ],
-      "releaseSeq": 73,
-      "androidVersionCode": 2182,
-      "swBuild": 859,
-      "updatedAt": "2026-12-13T19:47:54Z",
+      "releaseSeq": 74,
+      "androidVersionCode": 2183,
+      "swBuild": 860,
+      "updatedAt": "2026-12-14T06:26:29Z",
       "whatsNew": [
-        "4-Band Strobe Ladder Fix, Live Play/YouTube URLs & Cumulative Rollout Presets"
+        "Bespoke GuitarForge CAD Pro Upgrade Sheet — Added dedicated GuitarForge Pro CAD Before→After graphic and 5 CAD/CNC/SPICE unlock bullets in focusedProModalHtml."
       ]
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "faaf06360c91",
-      "sizeMb": "12.10",
+      "sha256": "fedb736694d3",
+      "sizeMb": "12.27",
       "releaseHistory": [
-        {
-          "seq": 5,
-          "androidVersionCode": 2047,
-          "swBuild": 456,
-          "sha256": "658462720b93",
-          "sizeMb": "8.34",
-          "updatedAt": "2026-11-25T18:27:23Z",
-          "notes": [
-            "Updates download to a self-cleaning private cache — no more .apk clutter in Downloads"
-          ]
-        },
         {
           "seq": 6,
           "androidVersionCode": 2048,
@@ -1252,35 +1239,36 @@
           "notes": [
             "Live Precision Strobe Play URLs, Async Channel Hydration & Cumulative Rollout Presets"
           ]
+        },
+        {
+          "seq": 55,
+          "androidVersionCode": 2100,
+          "swBuild": 558,
+          "sha256": "fedb736694d3",
+          "sizeMb": "12.27",
+          "updatedAt": "2026-12-14T06:26:29Z",
+          "notes": [
+            "Shared DAW Engine 4.0, 8 Forge ReaPlugs, Render Matrix 2.0 & Guitar Wall Core",
+            "Bespoke ToneForge Neural Rig Pro Upgrade Sheet — Added dedicated ToneForge Dual .NAM + TONE3000 Before→After graphic and 5 rig unlock bullets in focusedProModalHtml."
+          ]
         }
       ],
-      "releaseSeq": 54,
-      "androidVersionCode": 2099,
-      "swBuild": 555,
-      "updatedAt": "2026-12-13T19:47:54Z",
+      "releaseSeq": 55,
+      "androidVersionCode": 2100,
+      "swBuild": 558,
+      "updatedAt": "2026-12-14T06:26:29Z",
       "whatsNew": [
-        "Live Precision Strobe Play URLs, Async Channel Hydration & Cumulative Rollout Presets"
+        "Shared DAW Engine 4.0, 8 Forge ReaPlugs, Render Matrix 2.0 & Guitar Wall Core",
+        "Bespoke ToneForge Neural Rig Pro Upgrade Sheet — Added dedicated ToneForge Dual .NAM + TONE3000 Before→After graphic and 5 rig unlock bullets in focusedProModalHtml."
       ]
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "613252a9e5b6",
+      "sha256": "6aff1c546aae",
       "sizeMb": "11.96",
       "releaseHistory": [
-        {
-          "seq": 7,
-          "androidVersionCode": 2072,
-          "swBuild": 72,
-          "sha256": "d68576362758",
-          "sizeMb": "8.11",
-          "updatedAt": "2026-11-25T19:14:30Z",
-          "notes": [
-            "Suite Hub now shows Up to Date / N Updates Behind for all 5 apps",
-            "\"What's New\" summary for every update in Suite Hub & the Beta page"
-          ]
-        },
         {
           "seq": 8,
           "androidVersionCode": 2074,
@@ -1872,34 +1860,36 @@
           "notes": [
             "Live Precision Strobe Play URLs, Async Channel Hydration & Cumulative Rollout Presets"
           ]
+        },
+        {
+          "seq": 57,
+          "androidVersionCode": 2125,
+          "swBuild": 165,
+          "sha256": "6aff1c546aae",
+          "sizeMb": "11.96",
+          "updatedAt": "2026-12-14T06:26:29Z",
+          "notes": [
+            "Store-Only Free/Pro Boundaries & 17-PNG Live Store Pack",
+            "Bespoke Per-App Studio Brass Pro Upgrade Sheet — Generalized focusedProModalHtml across all 5 Suite apps with tailored Before→After visuals, claim-key placeholders, and 5 app-specific Pro unlock bullets."
+          ]
         }
       ],
-      "releaseSeq": 56,
-      "androidVersionCode": 2123,
-      "swBuild": 164,
-      "updatedAt": "2026-12-13T19:47:54Z",
+      "releaseSeq": 57,
+      "androidVersionCode": 2125,
+      "swBuild": 165,
+      "updatedAt": "2026-12-14T06:26:29Z",
       "whatsNew": [
-        "Live Precision Strobe Play URLs, Async Channel Hydration & Cumulative Rollout Presets"
+        "Store-Only Free/Pro Boundaries & 17-PNG Live Store Pack",
+        "Bespoke Per-App Studio Brass Pro Upgrade Sheet — Generalized focusedProModalHtml across all 5 Suite apps with tailored Before→After visuals, claim-key placeholders, and 5 app-specific Pro unlock bullets."
       ]
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "7b138a884816",
+      "sha256": "90488f69fe99",
       "sizeMb": "11.89",
       "releaseHistory": [
-        {
-          "seq": 5,
-          "androidVersionCode": 2056,
-          "swBuild": 56,
-          "sha256": "602a7af08b37",
-          "sizeMb": "8.79",
-          "updatedAt": "2026-11-25T12:21:53Z",
-          "notes": [
-            "Shared Suite design sync"
-          ]
-        },
         {
           "seq": 6,
           "androidVersionCode": 2057,
@@ -2491,15 +2481,25 @@
             "4-Band Ladder Header Scaling, Text Bounds & Mic-Pill Spacing",
             "Live YouTube Promo Video, Google Play URLs & Closed Beta Staging"
           ]
+        },
+        {
+          "seq": 55,
+          "androidVersionCode": 2116,
+          "swBuild": 128,
+          "sha256": "90488f69fe99",
+          "sizeMb": "11.89",
+          "updatedAt": "2026-12-14T06:26:29Z",
+          "notes": [
+            "Generalized Per-App Studio Brass Pro Upgrade Sheet — Synced shared companion-suite.js with per-app Pro Upgrade card profiles across all 5 LuthierLabs Suite apps."
+          ]
         }
       ],
-      "releaseSeq": 54,
-      "androidVersionCode": 2114,
-      "swBuild": 127,
-      "updatedAt": "2026-12-13T19:47:54Z",
+      "releaseSeq": 55,
+      "androidVersionCode": 2116,
+      "swBuild": 128,
+      "updatedAt": "2026-12-14T06:26:29Z",
       "whatsNew": [
-        "4-Band Ladder Header Scaling, Text Bounds & Mic-Pill Spacing",
-        "Live YouTube Promo Video, Google Play URLs & Closed Beta Staging"
+        "Generalized Per-App Studio Brass Pro Upgrade Sheet — Synced shared companion-suite.js with per-app Pro Upgrade card profiles across all 5 LuthierLabs Suite apps."
       ]
     },
     "EARFORGE": {
@@ -3028,14 +3028,18 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "22129ebc42e5",
-      "sizeMb": "12.91",
-      "releaseSeq": 7,
-      "androidVersionCode": 2008,
-      "swBuild": 7,
-      "updatedAt": "2026-12-13T19:47:54Z",
+      "sha256": "e17388c128ce",
+      "sizeMb": "13.08",
+      "releaseSeq": 8,
+      "androidVersionCode": 2009,
+      "swBuild": 10,
+      "updatedAt": "2026-12-14T06:26:29Z",
       "whatsNew": [
-        "Live Precision Strobe Play URLs, Async Channel Hydration & Cumulative Rollout Presets"
+        "Multi-Track Guitar Wall Wizard & Live 5-Axis Take-Matcher",
+        "Chromatic Piano Roll, 133 ? Actions/Macros, Media/Video & Render Matrix 2.0",
+        "15-Point Home-Recording Preflight Audit, 22 Studio Presets & Mix Handoff ZIP",
+        "REAPER-Class Workstation, 64 Universal Tracks & 8 Forge ReaPlugs",
+        "Bespoke LLabsSTUDIO DAW Pro Upgrade Sheet — Added dedicated LLabsSTUDIO Flagship DAW Before→After graphic and 5 mastering/track unlock bullets in focusedProModalHtml."
       ],
       "releaseHistory": [
         {
@@ -3121,6 +3125,21 @@
           "notes": [
             "Live Precision Strobe Play URLs, Async Channel Hydration & Cumulative Rollout Presets"
           ]
+        },
+        {
+          "seq": 8,
+          "androidVersionCode": 2009,
+          "swBuild": 10,
+          "sha256": "e17388c128ce",
+          "sizeMb": "13.08",
+          "updatedAt": "2026-12-14T06:26:29Z",
+          "notes": [
+            "Multi-Track Guitar Wall Wizard & Live 5-Axis Take-Matcher",
+            "Chromatic Piano Roll, 133 ? Actions/Macros, Media/Video & Render Matrix 2.0",
+            "15-Point Home-Recording Preflight Audit, 22 Studio Presets & Mix Handoff ZIP",
+            "REAPER-Class Workstation, 64 Universal Tracks & 8 Forge ReaPlugs",
+            "Bespoke LLabsSTUDIO DAW Pro Upgrade Sheet — Added dedicated LLabsSTUDIO Flagship DAW Before→After graphic and 5 mastering/track unlock bullets in focusedProModalHtml."
+          ]
         }
       ]
     }
@@ -3128,16 +3147,18 @@
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 44,
+      "seq": 45,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "a7b421a55f6a",
-      "sizeMb": "91.78",
-      "updatedAt": "2026-12-13T19:47:54Z",
+      "sha256": "4b544246f3bb",
+      "sizeMb": "92.02",
+      "updatedAt": "2026-12-14T06:26:29Z",
       "notes": [
-        "Live Precision Strobe Play URLs, Async Channel Hydration & Cumulative Rollout Presets",
-        "4-Band Ladder Header Scaling, Text Bounds & Mic-Pill Spacing",
-        "4-Band Strobe Ladder Fix, Live Play/YouTube URLs & Cumulative Rollout Presets"
+        "Multi-Track Guitar Wall Wizard & Live 5-Axis Take-Matcher",
+        "Generalized Per-App Studio Brass Pro Upgrade Sheet — Synced shared companion-suite.js with per-app Pro Upgrade card profiles across all 5 LuthierLabs Suite apps.",
+        "Store-Only Free/Pro Boundaries & 17-PNG Live Store Pack",
+        "Shared DAW Engine 4.0, 8 Forge ReaPlugs, Render Matrix 2.0 & Guitar Wall Core",
+        "Bespoke GuitarForge CAD Pro Upgrade Sheet — Added dedicated GuitarForge Pro CAD Before→After graphic and 5 CAD/CNC/SPICE unlock bullets in focusedProModalHtml."
       ],
       "releaseHistory": [
         {
@@ -3624,173 +3645,41 @@
             "4-Band Ladder Header Scaling, Text Bounds & Mic-Pill Spacing",
             "4-Band Strobe Ladder Fix, Live Play/YouTube URLs & Cumulative Rollout Presets"
           ]
+        },
+        {
+          "seq": 45,
+          "version": "1.1.0",
+          "sha256": "4b544246f3bb",
+          "sizeMb": "92.02",
+          "updatedAt": "2026-12-14T06:26:29Z",
+          "notes": [
+            "Multi-Track Guitar Wall Wizard & Live 5-Axis Take-Matcher",
+            "Generalized Per-App Studio Brass Pro Upgrade Sheet — Synced shared companion-suite.js with per-app Pro Upgrade card profiles across all 5 LuthierLabs Suite apps.",
+            "Store-Only Free/Pro Boundaries & 17-PNG Live Store Pack",
+            "Shared DAW Engine 4.0, 8 Forge ReaPlugs, Render Matrix 2.0 & Guitar Wall Core",
+            "Bespoke GuitarForge CAD Pro Upgrade Sheet — Added dedicated GuitarForge Pro CAD Before→After graphic and 5 CAD/CNC/SPICE unlock bullets in focusedProModalHtml."
+          ]
         }
       ]
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-14T06:04:18Z",
+    "updatedAt": "2026-12-14T06:26:30Z",
     "releaseWindow": "Queued for Next Build Wave",
     "highlightsTitle": "🎚️ LLABSSTUDIO FLAGSHIP DAW (PHASES 1–3), 15-PT HANDOFF & GUITAR WALL TAKE-MATCHER",
     "summary": "LLabsSTUDIO graduates into a REAPER-class multi-track DAW with 64 universal tracks, 8 Forge ReaPlugs, 15-Point Studio Handoff, C-1..G9 Chromatic Piano Roll, 133 ? Actions/Macros, Media & Frame-Locked Video, Render Matrix 2.0, and the new 1–4 Track Guitar Wall Live 5-Axis Take-Matcher.",
-    "latestHighlights": [
-      "LLabsSTUDIO Flagship Workstation: 64 universal tracks, Folder Buses, Aux Sends, Sidechain Ch 3/4, Slip-Trim/Razor/Take Lanes, 100-step Undo, .llproj.zip & 8 Forge ReaPlugs DSP.",
-      "Guitar Wall & Live 5-Axis Take-Matcher: 1–4 track L/R/Quad rig wizard (-18% quad gain, Foam/Tape mask), 10s Pre-Flight Hi-Z/EMI/Intonation checks, live pocket/chorus/clone matcher, Retune Gate & 70% WSOLA tighten.",
-      "Phase 3 Pro Suite & 15-Pt Handoff: Docked C-1..G9 Piano Roll, 133 ? Actions/Macros, Media Explorer + Frame-Locked Video Track, Render Matrix 2.0 (Sinc/TPDF/LUFS/ZIP) & 15-Point Mix Handoff ZIP.",
-      "FretForge & Suite Pro Sheets: Store-only Free/Pro boundaries, 17-PNG Store pack & bespoke per-app Studio Brass Pro Upgrade sheets."
-    ],
-    "totalItems": 11,
-    "apps": {
-      "TONEFORGE": {
-        "commitsAhead": 2,
-        "commits": [
-          {
-            "hash": "7938858",
-            "dateIso": "2026-12-13T23:03:38-07:00",
-            "subject": "feat(daw): flagship REAPER-class workstation, 8 Forge ReaPlugs, 15-pt handoff, piano roll, video, render 2.0 & Guitar Wall Take-Matcher"
-          },
-          {
-            "hash": "85edabb",
-            "dateIso": "2026-12-13T13:12:44-07:00",
-            "subject": "feat(store): generalize per-app Pro Upgrade sheet (focusedProModalHtml) across all 5 Suite apps"
-          }
-        ],
-        "publishedSwBuild": 555,
-        "targetSwBuild": 558,
-        "updatedAt": "2026-12-13T23:03:38-07:00",
-        "items": [
-          {
-            "tag": "DAW ENGINE",
-            "title": "Shared DAW Engine 4.0, 8 Forge ReaPlugs, Render Matrix 2.0 & Guitar Wall Core",
-            "detail": "Upgraded canonical ToneForge/LLabsSTUDIO engine with 8 Forge ReaPlugs surgical processors, 512-phase windowed-sinc resampling, BS.1770-4 LUFS Render Matrix 2.0, 15-Point Studio Handoff, and Guitar Wall multi-track DSP."
-          },
-          {
-            "tag": "SUITE UI",
-            "title": "Bespoke ToneForge Neural Rig Pro Upgrade Sheet",
-            "detail": "Added dedicated ToneForge Dual .NAM + TONE3000 Before→After graphic and 5 rig unlock bullets in focusedProModalHtml."
-          }
-        ]
-      },
-      "FRETFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "18047a8",
-            "dateIso": "2026-12-13T13:12:39-07:00",
-            "subject": "feat(store): add Store-only Free/Pro gating, per-app Pro sheet, upgraded Play copy & 17-PNG screenshot pack"
-          }
-        ],
-        "publishedSwBuild": 164,
-        "targetSwBuild": 165,
-        "updatedAt": "2026-12-13T13:12:39-07:00",
-        "items": [
-          {
-            "tag": "PLAY STORE",
-            "title": "Store-Only Free/Pro Boundaries & 17-PNG Live Store Pack",
-            "detail": "Added isStoreProLocked() gating on 14 Pro Studio modules for Play Store Free builds (Web & Beta APKs remain 100% unlocked), upgraded Play Store description, and captured 17 live Studio Brass graphics (featureGraphic + 6 phone + 6 10-inch + 4 7-inch)."
-          },
-          {
-            "tag": "SUITE UI",
-            "title": "Bespoke Per-App Studio Brass Pro Upgrade Sheet",
-            "detail": "Generalized focusedProModalHtml across all 5 Suite apps with tailored Before→After visuals, claim-key placeholders, and 5 app-specific Pro unlock bullets."
-          }
-        ]
-      },
-      "GUITARFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "9b617a1",
-            "dateIso": "2026-12-13T13:12:46-07:00",
-            "subject": "feat(store): generalize per-app Pro Upgrade sheet (focusedProModalHtml) across all 5 Suite apps"
-          }
-        ],
-        "publishedSwBuild": 859,
-        "targetSwBuild": 860,
-        "updatedAt": "2026-12-13T13:12:46-07:00",
-        "items": [
-          {
-            "tag": "SUITE UI",
-            "title": "Bespoke GuitarForge CAD Pro Upgrade Sheet",
-            "detail": "Added dedicated GuitarForge Pro CAD Before→After graphic and 5 CAD/CNC/SPICE unlock bullets in focusedProModalHtml."
-          }
-        ]
-      },
-      "PRECISION_STROBE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "5ee91f0",
-            "dateIso": "2026-12-13T13:12:37-07:00",
-            "subject": "feat(store): generalize per-app Pro Upgrade sheet (focusedProModalHtml) across all 5 Suite apps"
-          }
-        ],
-        "publishedSwBuild": 127,
-        "targetSwBuild": 128,
-        "updatedAt": "2026-12-13T13:12:37-07:00",
-        "items": [
-          {
-            "tag": "SUITE UI",
-            "title": "Generalized Per-App Studio Brass Pro Upgrade Sheet",
-            "detail": "Synced shared companion-suite.js with per-app Pro Upgrade card profiles across all 5 LuthierLabs Suite apps."
-          }
-        ]
-      },
-      "LLABS_STUDIO": {
-        "commitsAhead": 2,
-        "commits": [
-          {
-            "hash": "9b698df",
-            "dateIso": "2026-12-13T23:03:42-07:00",
-            "subject": "feat(studio): flagship DAW workstation, 8 Forge ReaPlugs, 15-pt handoff, piano roll, video, render 2.0 & Guitar Wall Take-Matcher"
-          },
-          {
-            "hash": "615bf4f",
-            "dateIso": "2026-12-13T13:12:35-07:00",
-            "subject": "feat(store): generalize per-app Pro Upgrade sheet (focusedProModalHtml) across all 5 Suite apps"
-          }
-        ],
-        "publishedSwBuild": 7,
-        "targetSwBuild": 10,
-        "updatedAt": "2026-12-13T23:03:42-07:00",
-        "items": [
-          {
-            "tag": "GUITAR WALL",
-            "title": "Multi-Track Guitar Wall Wizard & Live 5-Axis Take-Matcher",
-            "detail": "1–4 track L/R/Quad wall builder (complementary .NAM amps/cabs/mics, -18% quad gain trim, interactive 6/7/8-string Foam & Painter's Tape SVG mask), 10s Pre-Flight checks (sub-0 dBFS Hi-Z squaring, 50/60 Hz chair-spin EMI null, 12th-fret intonation & string freshness), live 5-axis take comparison (pocket Δms, staccato gate, chorus pitch drift, taped-string bleed, Haas clone rejection), mandatory Retune Gate, per-bar Arrange Heatmap Ribbon, Auto-Punch Loosest Bar, Mono Chorus Check & non-destructive 70% WSOLA DI pocket tightener."
-          },
-          {
-            "tag": "PHASE 3 PRO",
-            "title": "Chromatic Piano Roll, 133 ? Actions/Macros, Media/Video & Render Matrix 2.0",
-            "detail": "Added docked C-1..G9 Chromatic Piano Roll (Scale Lock, Ghost Notes, Velocity/CC/MPE lanes), 133 searchable ? Actions with keymap remapper & atomic multi-step Custom Macros, Media Explorer + Frame-Locked Video Track (±1 frame PiP monitor), and Render Matrix 2.0 (512-phase Blackman-Harris sinc resampler, 16-bit TPDF dither, BS.1770-4 LUFS, Regions × Stems/Buses/Aux & PKZIP archive)."
-          },
-          {
-            "tag": "STUDIO HANDOFF",
-            "title": "15-Point Home-Recording Preflight Audit, 22 Studio Presets & Mix Handoff ZIP",
-            "detail": "Added 15-point automated recording guard (gain staging, DI cleanliness, open-string ring, 2-bar lead-in, de-click, auto-numbering, vocal lane consolidation, copy-paste double detection, 1-ch Mono WAV, Format-0 MIDI tempo/markers) plus 22 Forge ReaPlugs presets, 7 track chains & self-verified Consolidated Mix Handoff ZIP export."
-          },
-          {
-            "tag": "FLAGSHIP DAW",
-            "title": "REAPER-Class Workstation, 64 Universal Tracks & 8 Forge ReaPlugs",
-            "detail": "Cold-boot (<50 ms) Workstation with 8 project templates, 64 universal tracks, Folder Buses, Pre/Post Aux Sends, Sidechain Ch 3/4, Slip-Trim/Auto-Crossfade/WSOLA/Take Lanes/Ripple/Razor Edit, 100-step Undo/Redo, .llproj.zip export & 8 Forge ReaPlugs DSP inserts."
-          },
-          {
-            "tag": "SUITE UI",
-            "title": "Bespoke LLabsSTUDIO DAW Pro Upgrade Sheet",
-            "detail": "Added dedicated LLabsSTUDIO Flagship DAW Before→After graphic and 5 mastering/track unlock bullets in focusedProModalHtml."
-          }
-        ]
-      }
-    }
+    "latestHighlights": [],
+    "totalItems": 0,
+    "apps": {}
   },
   "plugins": {
     "win": {
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "876d461c5da0",
+      "sha256": "a4023f50d125",
       "sizeMb": "0.46",
-      "updatedAt": "2026-12-13T19:47:54Z"
+      "updatedAt": "2026-12-14T06:26:29Z"
     },
     "mac": {
       "version": "2.1.0",
