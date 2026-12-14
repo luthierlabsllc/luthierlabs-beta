@@ -1,6 +1,6 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-13T20:13:24Z",
+  "updatedAt": "2026-12-14T06:04:18Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
@@ -3629,19 +3629,26 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-13T20:13:24Z",
+    "updatedAt": "2026-12-14T06:04:18Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "👑 PER-APP PRO UPGRADE SHEETS & FRETFORGE PLAY STORE LAUNCH PREP",
-    "summary": "All 5 LuthierLabs Suite apps now render bespoke per-app Studio Brass Before→After Pro Upgrade cards, and FretForge adds Store-only Free-vs-Pro boundaries (keeping Web & Beta APKs 100% unlocked), an upgraded Play Store listing, and a 17-PNG live screenshot pack.",
+    "highlightsTitle": "🎚️ LLABSSTUDIO FLAGSHIP DAW (PHASES 1–3), 15-PT HANDOFF & GUITAR WALL TAKE-MATCHER",
+    "summary": "LLabsSTUDIO graduates into a REAPER-class multi-track DAW with 64 universal tracks, 8 Forge ReaPlugs, 15-Point Studio Handoff, C-1..G9 Chromatic Piano Roll, 133 ? Actions/Macros, Media & Frame-Locked Video, Render Matrix 2.0, and the new 1–4 Track Guitar Wall Live 5-Axis Take-Matcher.",
     "latestHighlights": [
-      "FretForge: Store-only Free/Pro Studio gating (zero ads, core drills & Ear Gym free forever), upgraded Play Store copy & 17-PNG Studio Brass screenshot pack.",
-      "All 5 Suite Apps: bespoke per-app focusedProModalHtml Before→After Pro Upgrade sheets ($6.99–$14.99 one-time + Desktop Pro unlock)."
+      "LLabsSTUDIO Flagship Workstation: 64 universal tracks, Folder Buses, Aux Sends, Sidechain Ch 3/4, Slip-Trim/Razor/Take Lanes, 100-step Undo, .llproj.zip & 8 Forge ReaPlugs DSP.",
+      "Guitar Wall & Live 5-Axis Take-Matcher: 1–4 track L/R/Quad rig wizard (-18% quad gain, Foam/Tape mask), 10s Pre-Flight Hi-Z/EMI/Intonation checks, live pocket/chorus/clone matcher, Retune Gate & 70% WSOLA tighten.",
+      "Phase 3 Pro Suite & 15-Pt Handoff: Docked C-1..G9 Piano Roll, 133 ? Actions/Macros, Media Explorer + Frame-Locked Video Track, Render Matrix 2.0 (Sinc/TPDF/LUFS/ZIP) & 15-Point Mix Handoff ZIP.",
+      "FretForge & Suite Pro Sheets: Store-only Free/Pro boundaries, 17-PNG Store pack & bespoke per-app Studio Brass Pro Upgrade sheets."
     ],
-    "totalItems": 6,
+    "totalItems": 11,
     "apps": {
       "TONEFORGE": {
-        "commitsAhead": 1,
+        "commitsAhead": 2,
         "commits": [
+          {
+            "hash": "7938858",
+            "dateIso": "2026-12-13T23:03:38-07:00",
+            "subject": "feat(daw): flagship REAPER-class workstation, 8 Forge ReaPlugs, 15-pt handoff, piano roll, video, render 2.0 & Guitar Wall Take-Matcher"
+          },
           {
             "hash": "85edabb",
             "dateIso": "2026-12-13T13:12:44-07:00",
@@ -3649,9 +3656,14 @@
           }
         ],
         "publishedSwBuild": 555,
-        "targetSwBuild": 556,
-        "updatedAt": "2026-12-13T13:12:44-07:00",
+        "targetSwBuild": 558,
+        "updatedAt": "2026-12-13T23:03:38-07:00",
         "items": [
+          {
+            "tag": "DAW ENGINE",
+            "title": "Shared DAW Engine 4.0, 8 Forge ReaPlugs, Render Matrix 2.0 & Guitar Wall Core",
+            "detail": "Upgraded canonical ToneForge/LLabsSTUDIO engine with 8 Forge ReaPlugs surgical processors, 512-phase windowed-sinc resampling, BS.1770-4 LUFS Render Matrix 2.0, 15-Point Studio Handoff, and Guitar Wall multi-track DSP."
+          },
           {
             "tag": "SUITE UI",
             "title": "Bespoke ToneForge Neural Rig Pro Upgrade Sheet",
@@ -3725,8 +3737,13 @@
         ]
       },
       "LLABS_STUDIO": {
-        "commitsAhead": 1,
+        "commitsAhead": 2,
         "commits": [
+          {
+            "hash": "9b698df",
+            "dateIso": "2026-12-13T23:03:42-07:00",
+            "subject": "feat(studio): flagship DAW workstation, 8 Forge ReaPlugs, 15-pt handoff, piano roll, video, render 2.0 & Guitar Wall Take-Matcher"
+          },
           {
             "hash": "615bf4f",
             "dateIso": "2026-12-13T13:12:35-07:00",
@@ -3734,9 +3751,29 @@
           }
         ],
         "publishedSwBuild": 7,
-        "targetSwBuild": 8,
-        "updatedAt": "2026-12-13T13:12:35-07:00",
+        "targetSwBuild": 10,
+        "updatedAt": "2026-12-13T23:03:42-07:00",
         "items": [
+          {
+            "tag": "GUITAR WALL",
+            "title": "Multi-Track Guitar Wall Wizard & Live 5-Axis Take-Matcher",
+            "detail": "1–4 track L/R/Quad wall builder (complementary .NAM amps/cabs/mics, -18% quad gain trim, interactive 6/7/8-string Foam & Painter's Tape SVG mask), 10s Pre-Flight checks (sub-0 dBFS Hi-Z squaring, 50/60 Hz chair-spin EMI null, 12th-fret intonation & string freshness), live 5-axis take comparison (pocket Δms, staccato gate, chorus pitch drift, taped-string bleed, Haas clone rejection), mandatory Retune Gate, per-bar Arrange Heatmap Ribbon, Auto-Punch Loosest Bar, Mono Chorus Check & non-destructive 70% WSOLA DI pocket tightener."
+          },
+          {
+            "tag": "PHASE 3 PRO",
+            "title": "Chromatic Piano Roll, 133 ? Actions/Macros, Media/Video & Render Matrix 2.0",
+            "detail": "Added docked C-1..G9 Chromatic Piano Roll (Scale Lock, Ghost Notes, Velocity/CC/MPE lanes), 133 searchable ? Actions with keymap remapper & atomic multi-step Custom Macros, Media Explorer + Frame-Locked Video Track (±1 frame PiP monitor), and Render Matrix 2.0 (512-phase Blackman-Harris sinc resampler, 16-bit TPDF dither, BS.1770-4 LUFS, Regions × Stems/Buses/Aux & PKZIP archive)."
+          },
+          {
+            "tag": "STUDIO HANDOFF",
+            "title": "15-Point Home-Recording Preflight Audit, 22 Studio Presets & Mix Handoff ZIP",
+            "detail": "Added 15-point automated recording guard (gain staging, DI cleanliness, open-string ring, 2-bar lead-in, de-click, auto-numbering, vocal lane consolidation, copy-paste double detection, 1-ch Mono WAV, Format-0 MIDI tempo/markers) plus 22 Forge ReaPlugs presets, 7 track chains & self-verified Consolidated Mix Handoff ZIP export."
+          },
+          {
+            "tag": "FLAGSHIP DAW",
+            "title": "REAPER-Class Workstation, 64 Universal Tracks & 8 Forge ReaPlugs",
+            "detail": "Cold-boot (<50 ms) Workstation with 8 project templates, 64 universal tracks, Folder Buses, Pre/Post Aux Sends, Sidechain Ch 3/4, Slip-Trim/Auto-Crossfade/WSOLA/Take Lanes/Ripple/Razor Edit, 100-step Undo/Redo, .llproj.zip export & 8 Forge ReaPlugs DSP inserts."
+          },
           {
             "tag": "SUITE UI",
             "title": "Bespoke LLabsSTUDIO DAW Pro Upgrade Sheet",
