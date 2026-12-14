@@ -1,7 +1,7 @@
 {
   "releaseWindow": "Queued for Next Build Wave",
-  "highlightsTitle": "🎚️ LLABSSTUDIO FLAGSHIP DAW (PHASES 1–3), 15-PT HANDOFF & GUITAR WALL TAKE-MATCHER",
-  "summary": "LLabsSTUDIO graduates into a REAPER-class multi-track DAW with 64 universal tracks, 8 Forge ReaPlugs, 15-Point Studio Handoff, C-1..G9 Chromatic Piano Roll, 133 ? Actions/Macros, Media & Frame-Locked Video, Render Matrix 2.0, and the new 1–4 Track Guitar Wall Live 5-Axis Take-Matcher.",
+  "highlightsTitle": "🖥️ NATIVE VST3/CLAP PLUGIN HOST, DRUMFORGE 2.0 DAW WORKSTATION & SUITE MONETIZATION 2.0",
+  "summary": "LLabsSTUDIO introduces a Windows Desktop out-of-process .VST3/.CLAP third-party plugin host (ll-vst-host-x64.exe) and docked DrumForge 2.0 Workstation with 6-stem Multi-Out Explosion; ToneForge sharpens into a pure guitar rig; and all 5 apps upgrade to Monetization 2.0 + 17-PNG Store Packs.",
   "latestHighlights": [],
   "apps": {}
 }
