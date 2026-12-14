@@ -1,7 +1,7 @@
 {
   "releaseWindow": "Queued for Next Build Wave",
-  "highlightsTitle": "🎯 GUITAR WALL PRACTICE RIFF SHED & FRETFORGE FULL ROUND-TRIP BRIDGE",
-  "summary": "LLabsSTUDIO adds the hybrid Guitar Wall Practice Riff Shed (pitch-preserved WSOLA Auto Speed-Ladder, Ghost-Fade guide, 60fps Dual Onset/Mute-Gate groove lane & hands-free Bluetooth Footswitch) wired directly into FretForge's 3D Highway via tuning-aware LLTAB1_ v2 round-trip handoff and 24 kHz DAW Reference backing.",
+  "highlightsTitle": "⚡ ZERO-DELAY MONITORING, BIT-ACCURATE .NAM TONE & STUDIO-GRADE TAB ENGINE",
+  "summary": "All 5 LuthierLabs Suite apps upgrade to 0-sample hybrid partitioned Cab IRs, lock-free ASRC/SHM/PDC low-latency audio, sample-rate-invariant .NAM & WASM SIMD128 bit-accurate parity (-107.9 dB), a unified Millimeter Fretboard Viterbi Solver, Drop-C/8-String 28 Hz polyphonic TAB transcription, Continuous Beat-Timeline 3D Highway, and spec-exact GP3/4/5/7/8, Mode-4/MPE MIDI & MusicXML importers.",
   "latestHighlights": [],
   "apps": {}
 }

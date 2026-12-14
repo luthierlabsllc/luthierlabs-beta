@@ -1,28 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-14T09:07:25Z",
+  "updatedAt": "2026-12-14T12:14:58Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "9ce3257eb2c7",
-      "sizeMb": "9.03",
+      "sha256": "bfdcd67b50f3",
+      "sizeMb": "9.04",
       "releaseHistory": [
-        {
-          "seq": 26,
-          "androidVersionCode": 2131,
-          "swBuild": 787,
-          "sha256": "305acef87e8a",
-          "sizeMb": "9.60",
-          "updatedAt": "2026-11-27T00:10:46Z",
-          "notes": [
-            "Added pre-import CAD File Viewer (/cadviewer & CAD Viewer / Load) to browse folders, multi-select files, or expand .ZIP ",
-            "Added zero-dependency .STEP/.STP (ISO-10303-21), Wavefront .OBJ, .PSD, & .ZIP CAD parsers alongside .DXF, .SVG, .PDF, an",
-            "Isolated automated browser-check & Desktop .tfvst.json exports so Downloads stays clean without numbered duplicate files"
-          ]
-        },
         {
           "seq": 27,
           "androidVersionCode": 2132,
@@ -629,35 +616,36 @@
             "Desktop 2.0 Installer Bundles Native Out-of-Process .VST3 / .CLAP Host (ll-vst-host-x64.exe)",
             "Monetization 2.0 Pro Gates & 17-PNG Play Store Media Pack"
           ]
+        },
+        {
+          "seq": 76,
+          "androidVersionCode": 2186,
+          "swBuild": 862,
+          "sha256": "bfdcd67b50f3",
+          "sizeMb": "9.04",
+          "updatedAt": "2026-12-14T12:14:58Z",
+          "notes": [
+            "Desktop Zero-Delay ASIO/WASAPI, 35-Param Live VST SHM & COOP/COEP",
+            "Unified Millimeter Fretboard Solver & LLCAL1 / Audio I/O Fixes"
+          ]
         }
       ],
-      "releaseSeq": 75,
-      "androidVersionCode": 2185,
-      "swBuild": 861,
-      "updatedAt": "2026-12-14T08:22:01Z",
+      "releaseSeq": 76,
+      "androidVersionCode": 2186,
+      "swBuild": 862,
+      "updatedAt": "2026-12-14T12:14:58Z",
       "whatsNew": [
-        "Desktop 2.0 Installer Bundles Native Out-of-Process .VST3 / .CLAP Host (ll-vst-host-x64.exe)",
-        "Monetization 2.0 Pro Gates & 17-PNG Play Store Media Pack"
+        "Desktop Zero-Delay ASIO/WASAPI, 35-Param Live VST SHM & COOP/COEP",
+        "Unified Millimeter Fretboard Solver & LLCAL1 / Audio I/O Fixes"
       ]
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "f7041b697c8b",
-      "sizeMb": "12.31",
+      "sha256": "e9e66c2cb4d6",
+      "sizeMb": "12.99",
       "releaseHistory": [
-        {
-          "seq": 8,
-          "androidVersionCode": 2050,
-          "swBuild": 459,
-          "sha256": "aa66130f3c29",
-          "sizeMb": "8.35",
-          "updatedAt": "2026-11-26T02:48:59Z",
-          "notes": [
-            "Added labeled Report Issue button & Phone Toolbox flight log entry"
-          ]
-        },
         {
           "seq": 9,
           "androidVersionCode": 2051,
@@ -1252,34 +1240,38 @@
           "notes": [
             "Tuning-Aware Drop & Extended-Range Audio-to-TAB + LLTAB1_ v2 Bridge"
           ]
+        },
+        {
+          "seq": 58,
+          "androidVersionCode": 2104,
+          "swBuild": 561,
+          "sha256": "e9e66c2cb4d6",
+          "sizeMb": "12.99",
+          "updatedAt": "2026-12-14T12:14:58Z",
+          "notes": [
+            "0-Sample Hybrid Partitioned Cab IR, Coherent Drop-D & ASIO/AAudio Polish",
+            "Bit-Accurate .NAM/.NAMB Across Web, WASM SIMD128, Native & VST3/CLAP",
+            "Unified Millimeter Fretboard Engine & Spec-Exact GP / MPE MIDI Sync"
+          ]
         }
       ],
-      "releaseSeq": 57,
-      "androidVersionCode": 2103,
-      "swBuild": 560,
-      "updatedAt": "2026-12-14T09:07:25Z",
+      "releaseSeq": 58,
+      "androidVersionCode": 2104,
+      "swBuild": 561,
+      "updatedAt": "2026-12-14T12:14:58Z",
       "whatsNew": [
-        "Tuning-Aware Drop & Extended-Range Audio-to-TAB + LLTAB1_ v2 Bridge"
+        "0-Sample Hybrid Partitioned Cab IR, Coherent Drop-D & ASIO/AAudio Polish",
+        "Bit-Accurate .NAM/.NAMB Across Web, WASM SIMD128, Native & VST3/CLAP",
+        "Unified Millimeter Fretboard Engine & Spec-Exact GP / MPE MIDI Sync"
       ]
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "52fa163bacba",
-      "sizeMb": "11.96",
+      "sha256": "1632dfd752ed",
+      "sizeMb": "12.64",
       "releaseHistory": [
-        {
-          "seq": 10,
-          "androidVersionCode": 2076,
-          "swBuild": 76,
-          "sha256": "9d74a272c0aa",
-          "sizeMb": "8.12",
-          "updatedAt": "2026-11-26T02:48:59Z",
-          "notes": [
-            "Added labeled Report Issue header button & /diag omnibox command"
-          ]
-        },
         {
           "seq": 11,
           "androidVersionCode": 2077,
@@ -1869,35 +1861,38 @@
           "notes": [
             "LLabsSTUDIO Guitar Wall Deep Drill Receiver, WSOLA Ref Backing & Spaced-Repetition Save"
           ]
+        },
+        {
+          "seq": 60,
+          "androidVersionCode": 2129,
+          "swBuild": 168,
+          "sha256": "1632dfd752ed",
+          "sizeMb": "12.64",
+          "updatedAt": "2026-12-14T12:14:58Z",
+          "notes": [
+            "Continuous Beat-Timeline 3D Highway & 28 Hz 7/8-String Live Pitch Lock",
+            "Millimeter Fretboard Viterbi, Auto GPU Sidecar & Spec-Exact GP/MIDI/XML",
+            "31-Band Minimum-Phase EQ-Match FIR & Bit-Accurate Live .NAM Amp"
+          ]
         }
       ],
-      "releaseSeq": 59,
-      "androidVersionCode": 2128,
-      "swBuild": 167,
-      "updatedAt": "2026-12-14T09:07:25Z",
+      "releaseSeq": 60,
+      "androidVersionCode": 2129,
+      "swBuild": 168,
+      "updatedAt": "2026-12-14T12:14:58Z",
       "whatsNew": [
-        "LLabsSTUDIO Guitar Wall Deep Drill Receiver, WSOLA Ref Backing & Spaced-Repetition Save"
+        "Continuous Beat-Timeline 3D Highway & 28 Hz 7/8-String Live Pitch Lock",
+        "Millimeter Fretboard Viterbi, Auto GPU Sidecar & Spec-Exact GP/MIDI/XML",
+        "31-Band Minimum-Phase EQ-Match FIR & Bit-Accurate Live .NAM Amp"
       ]
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "a199dd93701b",
-      "sizeMb": "11.89",
+      "sha256": "0549f7806d89",
+      "sizeMb": "12.48",
       "releaseHistory": [
-        {
-          "seq": 7,
-          "androidVersionCode": 2058,
-          "swBuild": 58,
-          "sha256": "5f2af0a04c2b",
-          "sizeMb": "8.81",
-          "updatedAt": "2026-11-25T19:14:30Z",
-          "notes": [
-            "Suite Hub now shows Up to Date / N Updates Behind for all 5 apps",
-            "\"What's New\" summary for every update in Suite Hub & the Beta page"
-          ]
-        },
         {
           "seq": 8,
           "androidVersionCode": 2059,
@@ -2488,14 +2483,25 @@
           "notes": [
             "Unified Suite Pro Pricing & Cross-Platform Entitlement Sync"
           ]
+        },
+        {
+          "seq": 57,
+          "androidVersionCode": 2118,
+          "swBuild": 130,
+          "sha256": "0549f7806d89",
+          "sizeMb": "12.48",
+          "updatedAt": "2026-12-14T12:14:58Z",
+          "notes": [
+            "LLCAL1 Calibration Fix, iOS Full-Bandwidth Mic & Shared Native DSP Sync"
+          ]
         }
       ],
-      "releaseSeq": 56,
-      "androidVersionCode": 2117,
-      "swBuild": 129,
-      "updatedAt": "2026-12-14T08:22:01Z",
+      "releaseSeq": 57,
+      "androidVersionCode": 2118,
+      "swBuild": 130,
+      "updatedAt": "2026-12-14T12:14:58Z",
       "whatsNew": [
-        "Unified Suite Pro Pricing & Cross-Platform Entitlement Sync"
+        "LLCAL1 Calibration Fix, iOS Full-Bandwidth Mic & Shared Native DSP Sync"
       ]
     },
     "EARFORGE": {
@@ -3024,15 +3030,16 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "6357b1708246",
-      "sizeMb": "13.13",
-      "releaseSeq": 10,
-      "androidVersionCode": 2012,
-      "swBuild": 12,
-      "updatedAt": "2026-12-14T09:07:25Z",
+      "sha256": "ea49a4c16303",
+      "sizeMb": "13.80",
+      "releaseSeq": 11,
+      "androidVersionCode": 2013,
+      "swBuild": 13,
+      "updatedAt": "2026-12-14T12:14:58Z",
       "whatsNew": [
-        "Guitar Wall Hybrid Practice Riff Shed (WSOLA Auto Speed-Ladder & 60fps Groove Coach)",
-        "Tuning-Aware Drop/ERG Audio-to-TAB & FretForge Round-Trip Graduation"
+        "Exact LLCAL1 Recording Alignment, 2-Stage PDC & Lock-Free VST SHM",
+        "Sample-Rate-Invariant .NAM, 8x–10x WASM SIMD128 & Clarity Fixes",
+        "Millimeter Fretboard Solver, Drop-C/8-Str Chug Onsets & LLTAB1_ v3"
       ],
       "releaseHistory": [
         {
@@ -3158,6 +3165,19 @@
             "Guitar Wall Hybrid Practice Riff Shed (WSOLA Auto Speed-Ladder & 60fps Groove Coach)",
             "Tuning-Aware Drop/ERG Audio-to-TAB & FretForge Round-Trip Graduation"
           ]
+        },
+        {
+          "seq": 11,
+          "androidVersionCode": 2013,
+          "swBuild": 13,
+          "sha256": "ea49a4c16303",
+          "sizeMb": "13.80",
+          "updatedAt": "2026-12-14T12:14:58Z",
+          "notes": [
+            "Exact LLCAL1 Recording Alignment, 2-Stage PDC & Lock-Free VST SHM",
+            "Sample-Rate-Invariant .NAM, 8x–10x WASM SIMD128 & Clarity Fixes",
+            "Millimeter Fretboard Solver, Drop-C/8-Str Chug Onsets & LLTAB1_ v3"
+          ]
         }
       ]
     }
@@ -3165,18 +3185,18 @@
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 46,
+      "seq": 47,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "9a6431b00fe4",
-      "sizeMb": "92.12",
-      "updatedAt": "2026-12-14T08:22:01Z",
+      "sha256": "e8d14273f710",
+      "sizeMb": "92.27",
+      "updatedAt": "2026-12-14T12:14:58Z",
       "notes": [
-        "Windows Desktop Out-of-Process .VST3 / .CLAP Third-Party Plugin Host (ll-vst-host-x64.exe)",
-        "Unified Suite Pro Pricing & Cross-Platform Entitlement Sync",
-        "Monetization 2.0 Pro Gates & Wave 2 Play Internal Release Sync",
-        "Focused Pure-Guitar ToneForge Workbench + Direct DrumForge 2.0 Handoff",
-        "Desktop 2.0 Installer Bundles Native Out-of-Process .VST3 / .CLAP Host (ll-vst-host-x64.exe)"
+        "Exact LLCAL1 Recording Alignment, 2-Stage PDC & Lock-Free VST SHM",
+        "LLCAL1 Calibration Fix, iOS Full-Bandwidth Mic & Shared Native DSP Sync",
+        "Continuous Beat-Timeline 3D Highway & 28 Hz 7/8-String Live Pitch Lock",
+        "0-Sample Hybrid Partitioned Cab IR, Coherent Drop-D & ASIO/AAudio Polish",
+        "Desktop Zero-Delay ASIO/WASAPI, 35-Param Live VST SHM & COOP/COEP"
       ],
       "releaseHistory": [
         {
@@ -3691,15 +3711,29 @@
             "Focused Pure-Guitar ToneForge Workbench + Direct DrumForge 2.0 Handoff",
             "Desktop 2.0 Installer Bundles Native Out-of-Process .VST3 / .CLAP Host (ll-vst-host-x64.exe)"
           ]
+        },
+        {
+          "seq": 47,
+          "version": "1.1.0",
+          "sha256": "e8d14273f710",
+          "sizeMb": "92.27",
+          "updatedAt": "2026-12-14T12:14:58Z",
+          "notes": [
+            "Exact LLCAL1 Recording Alignment, 2-Stage PDC & Lock-Free VST SHM",
+            "LLCAL1 Calibration Fix, iOS Full-Bandwidth Mic & Shared Native DSP Sync",
+            "Continuous Beat-Timeline 3D Highway & 28 Hz 7/8-String Live Pitch Lock",
+            "0-Sample Hybrid Partitioned Cab IR, Coherent Drop-D & ASIO/AAudio Polish",
+            "Desktop Zero-Delay ASIO/WASAPI, 35-Param Live VST SHM & COOP/COEP"
+          ]
         }
       ]
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-14T09:07:27Z",
+    "updatedAt": "2026-12-14T12:15:00Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "🎯 GUITAR WALL PRACTICE RIFF SHED & FRETFORGE FULL ROUND-TRIP BRIDGE",
-    "summary": "LLabsSTUDIO adds the hybrid Guitar Wall Practice Riff Shed (pitch-preserved WSOLA Auto Speed-Ladder, Ghost-Fade guide, 60fps Dual Onset/Mute-Gate groove lane & hands-free Bluetooth Footswitch) wired directly into FretForge's 3D Highway via tuning-aware LLTAB1_ v2 round-trip handoff and 24 kHz DAW Reference backing.",
+    "highlightsTitle": "⚡ ZERO-DELAY MONITORING, BIT-ACCURATE .NAM TONE & STUDIO-GRADE TAB ENGINE",
+    "summary": "All 5 LuthierLabs Suite apps upgrade to 0-sample hybrid partitioned Cab IRs, lock-free ASRC/SHM/PDC low-latency audio, sample-rate-invariant .NAM & WASM SIMD128 bit-accurate parity (-107.9 dB), a unified Millimeter Fretboard Viterbi Solver, Drop-C/8-String 28 Hz polyphonic TAB transcription, Continuous Beat-Timeline 3D Highway, and spec-exact GP3/4/5/7/8, Mode-4/MPE MIDI & MusicXML importers.",
     "latestHighlights": [],
     "totalItems": 0,
     "apps": {}
@@ -3709,9 +3743,9 @@
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "0e2d340cf7a2",
-      "sizeMb": "0.46",
-      "updatedAt": "2026-12-14T09:07:25Z"
+      "sha256": "de1f67c8d026",
+      "sizeMb": "0.48",
+      "updatedAt": "2026-12-14T12:14:58Z"
     },
     "mac": {
       "version": "2.1.0",
