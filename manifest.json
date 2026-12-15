@@ -1,6 +1,6 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-15T16:42:07Z",
+  "updatedAt": "2026-12-15T21:38:59Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
@@ -3839,18 +3839,24 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-15T16:42:07Z",
+    "updatedAt": "2026-12-15T21:38:59Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "🧪 GOOGLE PLAY INTERNAL TESTING LINKS WIRED ACROSS ALL 5 APPS",
-    "summary": "Wires all 5 live Google Play Internal Testing opt-in URLs (Precision Strobe, ToneForge, FretForge, GuitarForge, and LLabsSTUDIO) into store-release.config.json and companion-suite launch sheets across the entire 5-App Suite.",
+    "highlightsTitle": "🔐 LICENSE KEY REVOCATION GUARD & GOOGLE PLAY TESTING LINKS (ALL 5 APPS)",
+    "summary": "Adds REVOKED_UNLOCK_KEYS and shared BETA-seed leak protection inside companion-suite across all 5 apps alongside all 5 live Google Play Internal Testing URLs and single-use $0 Google Play Promo Code beta guidance.",
     "latestHighlights": [
-      "Wire all 5 live Google Play Internal Testing URLs into Suite Hub and companion app store cards across all 5 repos"
+      "Add REVOKED_UNLOCK_KEYS and shared BETA-seed leak protection inside companion-suite across all 5 apps (preserving real purchases & Play reviewer keys)",
+      "Wire all 5 live Google Play Internal Testing URLs into Suite Hub & companion app store launch metadata"
     ],
-    "totalItems": 5,
+    "totalItems": 10,
     "apps": {
       "TONEFORGE": {
-        "commitsAhead": 1,
+        "commitsAhead": 2,
         "commits": [
+          {
+            "hash": "7bc939e",
+            "dateIso": "2026-12-15T14:38:28-07:00",
+            "subject": "feat(license): add REVOKED_UNLOCK_KEYS and shared BETA seed guard to companion-suite"
+          },
           {
             "hash": "43da5d2",
             "dateIso": "2026-12-15T09:41:39-07:00",
@@ -3859,14 +3865,20 @@
         ],
         "publishedSwBuild": 565,
         "targetSwBuild": 566,
-        "updatedAt": "2026-12-15T09:41:39-07:00",
+        "updatedAt": "2026-12-15T14:38:28-07:00",
         "items": [
+          "Add REVOKED_UNLOCK_KEYS & shared BETA-seed guard in companion-suite.js",
           "Wire all 5 Google Play Internal Testing opt-in URLs into store-release.config.json and companion-suite.js"
         ]
       },
       "FRETFORGE": {
-        "commitsAhead": 1,
+        "commitsAhead": 2,
         "commits": [
+          {
+            "hash": "73abec0",
+            "dateIso": "2026-12-15T14:38:26-07:00",
+            "subject": "feat(license): add REVOKED_UNLOCK_KEYS and shared BETA seed guard to companion-suite"
+          },
           {
             "hash": "77a0c36",
             "dateIso": "2026-12-15T09:41:37-07:00",
@@ -3875,14 +3887,20 @@
         ],
         "publishedSwBuild": 173,
         "targetSwBuild": 174,
-        "updatedAt": "2026-12-15T09:41:37-07:00",
+        "updatedAt": "2026-12-15T14:38:26-07:00",
         "items": [
+          "Add REVOKED_UNLOCK_KEYS & shared BETA-seed guard in companion-suite.js",
           "Wire all 5 Google Play Internal Testing opt-in URLs into store-release.config.json and companion-suite.js"
         ]
       },
       "GUITARFORGE": {
-        "commitsAhead": 1,
+        "commitsAhead": 2,
         "commits": [
+          {
+            "hash": "f47e4d8",
+            "dateIso": "2026-12-15T14:38:30-07:00",
+            "subject": "feat(license): add REVOKED_UNLOCK_KEYS, shared BETA seed guard & unit tests across all 5 apps"
+          },
           {
             "hash": "c9a0cb6",
             "dateIso": "2026-12-15T09:41:42-07:00",
@@ -3891,14 +3909,20 @@
         ],
         "publishedSwBuild": 866,
         "targetSwBuild": 867,
-        "updatedAt": "2026-12-15T09:41:42-07:00",
+        "updatedAt": "2026-12-15T14:38:30-07:00",
         "items": [
+          "Add REVOKED_UNLOCK_KEYS & shared BETA-seed guard in ll-companion-suite.js with unit tests",
           "Wire all 5 Google Play Internal Testing opt-in URLs into store-release.config.json and ll-companion-suite.js"
         ]
       },
       "PRECISION_STROBE": {
-        "commitsAhead": 1,
+        "commitsAhead": 2,
         "commits": [
+          {
+            "hash": "caa3d2d",
+            "dateIso": "2026-12-15T14:38:24-07:00",
+            "subject": "feat(license): add REVOKED_UNLOCK_KEYS and shared BETA seed guard to companion-suite"
+          },
           {
             "hash": "39a0aad",
             "dateIso": "2026-12-15T09:41:35-07:00",
@@ -3907,14 +3931,20 @@
         ],
         "publishedSwBuild": 134,
         "targetSwBuild": 135,
-        "updatedAt": "2026-12-15T09:41:35-07:00",
+        "updatedAt": "2026-12-15T14:38:24-07:00",
         "items": [
+          "Add REVOKED_UNLOCK_KEYS & shared BETA-seed guard in companion-suite.js",
           "Wire all 5 Google Play Internal Testing opt-in URLs into store-release.config.json and companion-suite.js"
         ]
       },
       "LLABS_STUDIO": {
-        "commitsAhead": 1,
+        "commitsAhead": 2,
         "commits": [
+          {
+            "hash": "5250a9a",
+            "dateIso": "2026-12-15T14:38:12-07:00",
+            "subject": "feat(license): add REVOKED_UNLOCK_KEYS and shared BETA seed guard to companion-suite"
+          },
           {
             "hash": "385555d",
             "dateIso": "2026-12-15T09:41:32-07:00",
@@ -3923,8 +3953,9 @@
         ],
         "publishedSwBuild": 17,
         "targetSwBuild": 18,
-        "updatedAt": "2026-12-15T09:41:32-07:00",
+        "updatedAt": "2026-12-15T14:38:12-07:00",
         "items": [
+          "Add REVOKED_UNLOCK_KEYS & shared BETA-seed guard in companion-suite.js",
           "Wire all 5 Google Play Internal Testing opt-in URLs into store-release.config.json and companion-suite.js"
         ]
       }
