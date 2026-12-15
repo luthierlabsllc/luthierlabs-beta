@@ -1,29 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-15T22:16:30Z",
+  "updatedAt": "2026-12-15T23:51:45Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "eca7635cab2b",
-      "sizeMb": "9.08",
+      "sha256": "620b86af84e1",
+      "sizeMb": "9.10",
       "releaseHistory": [
-        {
-          "seq": 32,
-          "androidVersionCode": 2137,
-          "swBuild": 793,
-          "sha256": "f32b554004c7",
-          "sizeMb": "9.68",
-          "updatedAt": "2026-11-27T03:54:04Z",
-          "notes": [
-            "Fine-Zoom Border Sculptor: up to 1400% cursor zoom, Push/Pull Edge w/ photo-edge magnet & Redraw Stroke",
-            "Box Re-Fix Border: draw a box around any problem border spot to re-solve just that section + spike pruner",
-            "Optional Internal Routing Cavities & F-Holes: auto-detect or Box-Trace straight to 1:1 Blueprint, .SVG & .DXF",
-            "0°/90° Straighten button + default vertical centerline, flat widest-bout & 55.56 mm neck-pocket calipers"
-          ]
-        },
         {
           "seq": 33,
           "androidVersionCode": 2138,
@@ -625,34 +611,34 @@
           "notes": [
             "Keep sideloaded Beta APK in-app updater on .APK channel while Store builds route to Google Play"
           ]
+        },
+        {
+          "seq": 82,
+          "androidVersionCode": 2194,
+          "swBuild": 868,
+          "sha256": "620b86af84e1",
+          "sizeMb": "9.10",
+          "updatedAt": "2026-12-15T23:51:45Z",
+          "notes": [
+            "GuitarForge CAD & Photo Tracer: Undo/Auto-Align/F-Hole Mirror, Brand-Free Carved Tops, Multi-Point Marquee, Mouse/Pen Gestures, Box Round-Off + 4x Loupe & Auto-Center Photo Leveling"
+          ]
         }
       ],
-      "releaseSeq": 81,
-      "androidVersionCode": 2193,
-      "swBuild": 867,
-      "updatedAt": "2026-12-15T22:16:30Z",
+      "releaseSeq": 82,
+      "androidVersionCode": 2194,
+      "swBuild": 868,
+      "updatedAt": "2026-12-15T23:51:45Z",
       "whatsNew": [
-        "Keep sideloaded Beta APK in-app updater on .APK channel while Store builds route to Google Play"
+        "GuitarForge CAD & Photo Tracer: Undo/Auto-Align/F-Hole Mirror, Brand-Free Carved Tops, Multi-Point Marquee, Mouse/Pen Gestures, Box Round-Off + 4x Loupe & Auto-Center Photo Leveling"
       ]
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "601eae219621",
+      "sha256": "a5223707e70c",
       "sizeMb": "13.06",
       "releaseHistory": [
-        {
-          "seq": 14,
-          "androidVersionCode": 2056,
-          "swBuild": 465,
-          "sha256": "5a4051519650",
-          "sizeMb": "8.37",
-          "updatedAt": "2026-11-26T19:46:59Z",
-          "notes": [
-            "Synced shared Quartet DesignSystem, JamLink/Bundle/Suite modal z-index & BT footswitch guards"
-          ]
-        },
         {
           "seq": 15,
           "androidVersionCode": 2057,
@@ -1253,34 +1239,34 @@
           "notes": [
             "Keep sideloaded Beta APK in-app updater on .APK channel while Store builds route to Google Play"
           ]
+        },
+        {
+          "seq": 64,
+          "androidVersionCode": 2112,
+          "swBuild": 567,
+          "sha256": "a5223707e70c",
+          "sizeMb": "13.06",
+          "updatedAt": "2026-12-15T23:51:45Z",
+          "notes": [
+            "Sync shared quartet-design-system brand-free carved-top preset labels"
+          ]
         }
       ],
-      "releaseSeq": 63,
-      "androidVersionCode": 2111,
-      "swBuild": 566,
-      "updatedAt": "2026-12-15T22:16:30Z",
+      "releaseSeq": 64,
+      "androidVersionCode": 2112,
+      "swBuild": 567,
+      "updatedAt": "2026-12-15T23:51:45Z",
       "whatsNew": [
-        "Keep sideloaded Beta APK in-app updater on .APK channel while Store builds route to Google Play"
+        "Sync shared quartet-design-system brand-free carved-top preset labels"
       ]
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "0aa7be39e450",
+      "sha256": "d54e4096e6d1",
       "sizeMb": "12.67",
       "releaseHistory": [
-        {
-          "seq": 17,
-          "androidVersionCode": 2083,
-          "swBuild": 83,
-          "sha256": "8c9cd64221b9",
-          "sizeMb": "8.16",
-          "updatedAt": "2026-11-26T21:37:38Z",
-          "notes": [
-            "Synced shared Quartet DesignSystem EarForge Lab Drawer, Vellum daylight rules & BT footswitch guards"
-          ]
-        },
         {
           "seq": 18,
           "androidVersionCode": 2084,
@@ -1876,35 +1862,34 @@
             "Keep sideloaded Beta APK in-app updater on .APK channel while Store builds route to Google Play",
             "Expect GOOGLE_PLAY for wired playInternalTestUrl & test empty-URL fallback"
           ]
+        },
+        {
+          "seq": 67,
+          "androidVersionCode": 2137,
+          "swBuild": 175,
+          "sha256": "d54e4096e6d1",
+          "sizeMb": "12.67",
+          "updatedAt": "2026-12-15T23:51:45Z",
+          "notes": [
+            "Sync shared quartet-design-system brand-free carved-top preset labels"
+          ]
         }
       ],
-      "releaseSeq": 66,
-      "androidVersionCode": 2136,
-      "swBuild": 174,
-      "updatedAt": "2026-12-15T22:16:30Z",
+      "releaseSeq": 67,
+      "androidVersionCode": 2137,
+      "swBuild": 175,
+      "updatedAt": "2026-12-15T23:51:45Z",
       "whatsNew": [
-        "Keep sideloaded Beta APK in-app updater on .APK channel while Store builds route to Google Play",
-        "Expect GOOGLE_PLAY for wired playInternalTestUrl & test empty-URL fallback"
+        "Sync shared quartet-design-system brand-free carved-top preset labels"
       ]
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "1e95b7077501",
+      "sha256": "9ccb331ab030",
       "sizeMb": "12.49",
       "releaseHistory": [
-        {
-          "seq": 13,
-          "androidVersionCode": 2064,
-          "swBuild": 64,
-          "sha256": "03268d3a3e09",
-          "sizeMb": "8.85",
-          "updatedAt": "2026-11-26T13:23:46Z",
-          "notes": [
-            "Synced Suite Omnibox, Back/Escape modal stack, multi-page PDF export & Vellum contrast fixes"
-          ]
-        },
         {
           "seq": 14,
           "androidVersionCode": 2065,
@@ -2496,14 +2481,25 @@
           "notes": [
             "Keep sideloaded Beta APK in-app updater on .APK channel while Store builds route to Google Play"
           ]
+        },
+        {
+          "seq": 63,
+          "androidVersionCode": 2125,
+          "swBuild": 136,
+          "sha256": "9ccb331ab030",
+          "sizeMb": "12.49",
+          "updatedAt": "2026-12-15T23:51:45Z",
+          "notes": [
+            "Sync shared quartet-design-system brand-free carved-top preset labels"
+          ]
         }
       ],
-      "releaseSeq": 62,
-      "androidVersionCode": 2124,
-      "swBuild": 135,
-      "updatedAt": "2026-12-15T22:16:30Z",
+      "releaseSeq": 63,
+      "androidVersionCode": 2125,
+      "swBuild": 136,
+      "updatedAt": "2026-12-15T23:51:45Z",
       "whatsNew": [
-        "Keep sideloaded Beta APK in-app updater on .APK channel while Store builds route to Google Play"
+        "Sync shared quartet-design-system brand-free carved-top preset labels"
       ]
     },
     "EARFORGE": {
@@ -3032,14 +3028,14 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "c3001b4c17ab",
+      "sha256": "21fac229f395",
       "sizeMb": "13.88",
-      "releaseSeq": 16,
-      "androidVersionCode": 2020,
-      "swBuild": 18,
-      "updatedAt": "2026-12-15T22:16:30Z",
+      "releaseSeq": 17,
+      "androidVersionCode": 2021,
+      "swBuild": 19,
+      "updatedAt": "2026-12-15T23:51:45Z",
       "whatsNew": [
-        "Keep sideloaded Beta APK in-app updater on .APK channel while Store builds route to Google Play"
+        "Sync shared quartet-design-system brand-free carved-top preset labels"
       ],
       "releaseHistory": [
         {
@@ -3240,6 +3236,17 @@
           "notes": [
             "Keep sideloaded Beta APK in-app updater on .APK channel while Store builds route to Google Play"
           ]
+        },
+        {
+          "seq": 17,
+          "androidVersionCode": 2021,
+          "swBuild": 19,
+          "sha256": "21fac229f395",
+          "sizeMb": "13.88",
+          "updatedAt": "2026-12-15T23:51:45Z",
+          "notes": [
+            "Sync shared quartet-design-system brand-free carved-top preset labels"
+          ]
         }
       ]
     }
@@ -3247,27 +3254,17 @@
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 52,
+      "seq": 53,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "9e89336d3ec4",
-      "sizeMb": "92.53",
-      "updatedAt": "2026-12-15T22:16:30Z",
+      "sha256": "79e09eb011ec",
+      "sizeMb": "92.56",
+      "updatedAt": "2026-12-15T23:51:45Z",
       "notes": [
-        "Keep sideloaded Beta APK in-app updater on .APK channel while Store builds route to Google Play"
+        "Sync shared quartet-design-system brand-free carved-top preset labels",
+        "GuitarForge CAD & Photo Tracer: Undo/Auto-Align/F-Hole Mirror, Brand-Free Carved Tops, Multi-Point Marquee, Mouse/Pen Gestures, Box Round-Off + 4x Loupe & Auto-Center Photo Leveling"
       ],
       "releaseHistory": [
-        {
-          "seq": 3,
-          "version": "1.1.0",
-          "sha256": "1a00afcdf035",
-          "sizeMb": "88.14",
-          "updatedAt": "2026-11-27T00:33:17Z",
-          "notes": [
-            "Upgraded Windows PC Shell (Seq 3) with Build Version in title bar, automatic ServiceWorker/HTTP cache purge & 3-min OTA ",
-            "Bundled GuitarForge Build 788 (3-pot Strat schematic parity, Ctrl+Z undo, CAD File Viewer & clean .tfvst Downloads)"
-          ]
-        },
         {
           "seq": 4,
           "version": "1.1.0",
@@ -3818,15 +3815,26 @@
           "notes": [
             "Keep sideloaded Beta APK in-app updater on .APK channel while Store builds route to Google Play"
           ]
+        },
+        {
+          "seq": 53,
+          "version": "1.1.0",
+          "sha256": "79e09eb011ec",
+          "sizeMb": "92.56",
+          "updatedAt": "2026-12-15T23:51:45Z",
+          "notes": [
+            "Sync shared quartet-design-system brand-free carved-top preset labels",
+            "GuitarForge CAD & Photo Tracer: Undo/Auto-Align/F-Hole Mirror, Brand-Free Carved Tops, Multi-Point Marquee, Mouse/Pen Gestures, Box Round-Off + 4x Loupe & Auto-Center Photo Leveling"
+          ]
         }
       ]
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-15T22:16:31Z",
+    "updatedAt": "2026-12-15T23:51:46Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "🔐 LICENSE KEY REVOCATION GUARD & GOOGLE PLAY TESTING LINKS (ALL 5 APPS)",
-    "summary": "Adds REVOKED_UNLOCK_KEYS and shared BETA-seed leak protection inside companion-suite across all 5 apps alongside all 5 live Google Play Internal Testing URLs and single-use $0 Google Play Promo Code beta guidance.",
+    "highlightsTitle": "🎸 GUITARFORGE 1:1 CAD & PHOTO TRACER PRO UPGRADE + BRAND-FREE CARVED TOPS",
+    "summary": "Major GuitarForge 1:1 Guitar Body CAD & Photo Tracer upgrade: Ctrl+Z/Ctrl+Y modal Undo, neck-pocket-safe Auto-Align, object twist & X/Y inversion + mirrored ES-335 F-holes, 8 brand-free carved-top & 14 contour presets, multi-point Ctrl+Click & marquee box editing with forgiving grab halos, double-tap area zoom + stylus palm guard/eraser, Photo Tracer Box Round-Off + Push/Pull + 4x Loupe ported into regular CAD, and automatic angled-photo centerline & level compensation.",
     "latestHighlights": [],
     "totalItems": 0,
     "apps": {}
@@ -3836,9 +3844,9 @@
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "5327d6019443",
+      "sha256": "668a26ea8d80",
       "sizeMb": "0.48",
-      "updatedAt": "2026-12-15T22:16:30Z"
+      "updatedAt": "2026-12-15T23:51:45Z"
     },
     "mac": {
       "version": "2.1.0",
