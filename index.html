@@ -875,6 +875,22 @@
       </div>
     </article>
 
+    <section id="play-closed-beta-banner" aria-label="Google Play Closed Beta Instructions" style="margin:0 0 16px; padding:14px 16px; border-radius:12px; background:linear-gradient(135deg, rgba(6,78,59,0.34), rgba(15,23,42,0.92)); border:1.5px solid #10b981;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+        <div style="font-size:14px; font-weight:900; color:#6ee7b7;">🧪 Android Testers: Install via Google Play Closed Beta (Counts Toward 14-Day Launch Gate)</div>
+        <span id="play-beta-mode-pill" style="font-family:monospace; font-size:10.5px; font-weight:800; padding:3px 8px; border-radius:999px; border:1px solid #fbbf24; background:rgba(251,191,36,0.14); color:#fde68a;">⏳ Play Closed Beta Pending Approval</span>
+      </div>
+      <ol style="margin:0 0 10px; padding-left:18px; font-size:12px; color:#e2e8f0; line-height:1.5;">
+        <li><strong>Step 1 — Join the Beta Google Group once:</strong> Tap <em>Join / Apply to Beta Group</em> below using the <strong>exact same Google account</strong> you use in the Google Play Store app (joining once covers all 5 apps so Play Store won’t show <em>“App not available”</em>).</li>
+        <li><strong>Step 2 — Install all 5 apps from Google Play (not direct <code>.APK</code> files):</strong> Direct website <code>.APK</code> downloads do <strong>not</strong> count toward Google Play’s 12-tester / 14-day requirement. Uninstall any older website <code>.APK</code> first, then install via Google Play and keep all 5 installed for 14 days.</li>
+        <li><strong>⚠️ No purchase required — Buy Pro charges real money in Closed Beta:</strong> All 5 apps include a full <strong>100% ad-free Free tier</strong>. Tapping <em>Buy Pro</em> inside Google Play Closed Beta triggers a <strong>real Google Play charge</strong>. Check the Google Group welcome message for your <strong>complimentary Beta Tester Pro Unlock Key</strong> (or Google Play Promo Code) to test Pro features free!</li>
+      </ol>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+        <a id="play-beta-join-group-btn" class="web-preview-btn" target="_blank" rel="noopener noreferrer" href="https://groups.google.com/g/luthierlabs-beta" style="border-color:#d4a853; background:#291d06; color:#fde68a; font-weight:900;">1. Join / Apply to Beta Group (Required First) ↗</a>
+        <span id="play-beta-group-joined-badge" style="display:none; font-size:11.5px; font-weight:800; color:#6ee7b7;">✓ Group step visited — tap any app below to open Google Play</span>
+      </div>
+    </section>
+
     <main class="grid" id="android-apps-grid">
       <article class="card" id="guitarforge">
         <div>
@@ -1053,6 +1069,14 @@
         </div>
       </article>
     </main>
+
+    <details class="howto" id="dev-direct-apk-drawer" style="display:none; margin-top:14px; border-color:#475569;">
+      <summary>🛠️ Developers Only: Direct Android .APK Downloads (Does NOT count toward Google Play 14-day test)</summary>
+      <p style="margin:8px 0 10px; font-size:12px; color:#fca5a5; line-height:1.45;">
+        <strong>Closed Beta testers:</strong> Skip these direct <code>.APK</code> files — sideloaded APKs do <strong>not</strong> count toward Google Play’s 12-tester / 14-day requirement. Use the Google Play buttons above instead.
+      </p>
+      <div id="dev-direct-apk-links" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+    </details>
 
     <details class="howto" open>
       <summary>How to Install on Android (30 Seconds)</summary>
@@ -1245,6 +1269,21 @@
         }
       })();
       var CODE_TO_APP = { GF: 'GUITARFORGE', TF: 'TONEFORGE', FF: 'FRETFORGE', PS: 'PRECISION_STROBE', LS: 'LLABS_STUDIO', EF: 'EARFORGE' };
+      var PLAY_BETA_GROUP_URL = 'https://groups.google.com/g/luthierlabs-beta';
+      var PLAY_CLOSED_BETA_URLS = {
+        GUITARFORGE: 'https://play.google.com/apps/testing/com.luthierlab.wiring',
+        TONEFORGE: 'https://play.google.com/apps/testing/com.luthierlab.toneforge',
+        FRETFORGE: 'https://play.google.com/apps/testing/com.luthierlab.guitartutor',
+        PRECISION_STROBE: 'https://play.google.com/apps/testing/io.precisionstrobe.tuner',
+        LLABS_STUDIO: 'https://play.google.com/apps/testing/com.luthierlab.studio'
+      };
+      // Flip to true once Google Play approves Closed Testing (alpha) so all 5 Android cards direct straight to Play Store.
+      // Preview Option 1 anytime with ?playbeta=1; force raw APK cards anytime with ?apk=1.
+      var PLAY_CLOSED_BETA_LIVE = false;
+      var GROUP_JOINED_KEY = 'll_beta_group_joined_v1';
+      var _pageParams = new URLSearchParams(window.location.search || '');
+      var FORCE_APK_MODE = _pageParams.get('apk') === '1';
+      var IS_PLAY_BETA_REDIRECT = !FORCE_APK_MODE && (PLAY_CLOSED_BETA_LIVE || _pageParams.get('playbeta') === '1');
       var manifest = null;
       var lastStatus = {};
 
@@ -1792,17 +1831,58 @@
 
           var btn = card.querySelector('.dl-btn');
             if (btn) {
-              if (app.apkUrl) btn.href = app.apkUrl;
-              btn.classList.remove('is-current', 'is-behind');
-              if (st.state === 'UP_TO_DATE') { btn.textContent = '✓ Up to Date · Re-download .APK'; btn.classList.add('is-current'); }
-              else if (st.state === 'BEHIND') { btn.textContent = '⬆️ Update .APK (' + st.behindCount + ' Behind)'; btn.classList.add('is-behind'); }
-              else if (st.state === 'NOT_INSTALLED') btn.textContent = '⬇️ Install Android .APK (v' + (app.version || '1.1.0') + ')';
-              else btn.textContent = '⬇️ Download Android .APK (v' + (app.version || '1.1.0') + ')';
+              if (app.apkUrl) btn.setAttribute('data-direct-apk-url', app.apkUrl);
+              var playOptInUrl = PLAY_CLOSED_BETA_URLS[appId] || '';
+              if (IS_PLAY_BETA_REDIRECT && playOptInUrl) {
+                btn.href = playOptInUrl;
+                btn.target = '_blank';
+                btn.rel = 'noopener noreferrer';
+                btn.setAttribute('data-play-redirect', '1');
+                btn.classList.remove('is-current', 'is-behind');
+                btn.textContent = '▶️ Install on Google Play (Closed Beta)';
+              } else {
+                btn.removeAttribute('data-play-redirect');
+                btn.removeAttribute('target');
+                if (app.apkUrl) btn.href = app.apkUrl;
+                btn.classList.remove('is-current', 'is-behind');
+                if (st.state === 'UP_TO_DATE') { btn.textContent = '✓ Up to Date · Re-download .APK'; btn.classList.add('is-current'); }
+                else if (st.state === 'BEHIND') { btn.textContent = '⬆️ Update .APK (' + st.behindCount + ' Behind)'; btn.classList.add('is-behind'); }
+                else if (st.state === 'NOT_INSTALLED') btn.textContent = '⬇️ Install Android .APK (v' + (app.version || '1.1.0') + ')';
+                else btn.textContent = '⬇️ Download Android .APK (v' + (app.version || '1.1.0') + ')';
+              }
             }
             var hBtn = card.querySelector('.hist-app-btn[data-hist-target]');
             var hCount = historyOf(app).length;
             if (hBtn && hCount) hBtn.textContent = '📜 Updates (' + hCount + ')';
           });
+          var modePill = document.getElementById('play-beta-mode-pill');
+          if (modePill) {
+            if (IS_PLAY_BETA_REDIRECT) {
+              modePill.textContent = PLAY_CLOSED_BETA_LIVE ? '✅ Google Play Closed Beta Live' : '🧪 Previewing Play Store Redirect (?playbeta=1)';
+              modePill.style.borderColor = '#10b981';
+              modePill.style.background = 'rgba(16,185,129,0.16)';
+              modePill.style.color = '#a7f3d0';
+            }
+          }
+          var joinedBadge = document.getElementById('play-beta-group-joined-badge');
+          if (joinedBadge) {
+            try { joinedBadge.style.display = localStorage.getItem(GROUP_JOINED_KEY) === '1' ? 'inline-block' : 'none'; } catch (e) {}
+          }
+          var devDrawer = document.getElementById('dev-direct-apk-drawer');
+          var devLinks = document.getElementById('dev-direct-apk-links');
+          if (devDrawer && devLinks) {
+            if (IS_PLAY_BETA_REDIRECT) {
+              devDrawer.style.display = 'block';
+              devLinks.innerHTML = ['GUITARFORGE', 'TONEFORGE', 'FRETFORGE', 'PRECISION_STROBE', 'LLABS_STUDIO'].map(function (id) {
+                var a = manifest.apps && manifest.apps[id];
+                var meta = APP_META[id];
+                if (!a || !a.apkUrl || !meta) return '';
+                return '<a class="web-preview-btn" href="' + esc(a.apkUrl) + '">' + esc(meta.icon + ' ' + meta.short) + ' .APK</a>';
+              }).join('');
+            } else {
+              devDrawer.style.display = 'none';
+            }
+          }
           var winHistBtn = document.querySelector('#desktop-win .hist-app-btn[data-hist-target="DESKTOP_WIN"]');
           var winCount = desktopHistoryOf().length;
           if (winHistBtn && winCount) winHistBtn.textContent = '📜 Updates (' + winCount + ')';
@@ -1834,10 +1914,64 @@
 
       loadHandoff();
 
+      function markBetaGroupVisited() {
+        try { localStorage.setItem(GROUP_JOINED_KEY, '1'); } catch (e) {}
+        var b = document.getElementById('play-beta-group-joined-badge');
+        if (b) b.style.display = 'inline-block';
+      }
+
+      function closePlayBetaGateModal() {
+        var existing = document.getElementById('play-beta-gate-modal');
+        if (existing) existing.remove();
+      }
+
+      function openPlayBetaGateModal(appId, playUrl) {
+        closePlayBetaGateModal();
+        var meta = APP_META[appId] || { full: 'LuthierLabs App' };
+        var wrap = document.createElement('div');
+        wrap.id = 'play-beta-gate-modal';
+        wrap.className = 'wn-hist-backdrop';
+        wrap.innerHTML = '<div class="wn-hist-card" role="dialog" aria-modal="true" style="max-width:520px;">' +
+          '<div class="wn-hist-head"><div><div class="wn-hist-title">🧪 Step 1 Required Before Google Play</div>' +
+          '<div class="wn-hist-sub">' + esc(meta.full) + '</div></div>' +
+          '<button type="button" class="wn-hist-close" id="play-gate-close">✕ Close</button></div>' +
+          '<p style="margin:10px 0 8px; font-size:12.5px; color:#e2e8f0; line-height:1.5;">Have you already joined the <strong>LuthierLabs Beta Google Group</strong> using the <strong>same Google account</strong> signed into your Play Store app? Without joining first, Google Play will show <em>“App not available”</em>.</p>' +
+          '<p style="margin:0 0 12px; font-size:12px; color:#fde68a; background:rgba(212,168,83,0.12); border:1px solid #d4a853; border-radius:8px; padding:8px 10px; line-height:1.45;"><strong>⚠️ Buy Pro Note:</strong> The Free tier has zero ads — no purchase is needed to test. Tapping <em>Buy Pro</em> in Closed Beta charges real money; check the Google Group welcome message for your free Beta Tester Pro Unlock Key!</p>' +
+          '<div style="display:flex; flex-direction:column; gap:8px;">' +
+            '<a id="play-gate-step1" class="dl-btn" target="_blank" rel="noopener noreferrer" href="' + esc(PLAY_BETA_GROUP_URL) + '" style="text-align:center; background:linear-gradient(135deg,#d97706,#b45309);">1. Join / Apply to Beta Group First ↗</a>' +
+            '<a id="play-gate-step2" class="dl-btn" target="_blank" rel="noopener noreferrer" href="' + esc(playUrl) + '" style="text-align:center;">2. Already in Group — Open Google Play ↗</a>' +
+          '</div>' +
+        '</div>';
+        document.body.appendChild(wrap);
+        wrap.addEventListener('click', function (ev) {
+          var el = ev.target;
+          if (el === wrap || (el.closest && el.closest('#play-gate-close'))) {
+            closePlayBetaGateModal();
+          } else if (el.closest && (el.closest('#play-gate-step1') || el.closest('#play-gate-step2'))) {
+            markBetaGroupVisited();
+            setTimeout(closePlayBetaGateModal, 120);
+          }
+        });
+      }
+
+      var joinGroupBtn = document.getElementById('play-beta-join-group-btn');
+      if (joinGroupBtn) {
+        joinGroupBtn.addEventListener('click', markBetaGroupVisited);
+      }
+
       Array.prototype.forEach.call(document.querySelectorAll('.dl-btn'), function (btn) {
-        btn.addEventListener('click', function () {
+        btn.addEventListener('click', function (ev) {
           var card = btn.closest('.card');
           var appId = card ? CARD_TO_APP[card.id] : null;
+          if (btn.getAttribute('data-play-redirect') === '1' && appId) {
+            var alreadyJoined = false;
+            try { alreadyJoined = localStorage.getItem(GROUP_JOINED_KEY) === '1'; } catch (e) {}
+            if (!alreadyJoined) {
+              ev.preventDefault();
+              openPlayBetaGateModal(appId, btn.href);
+              return;
+            }
+          }
           var app = appId && manifest && manifest.apps ? manifest.apps[appId] : null;
           if (!app) return;
           var ledger = readJson(LEDGER_KEY) || {};
