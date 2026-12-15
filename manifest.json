@@ -1,27 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-15T21:38:59Z",
+  "updatedAt": "2026-12-15T22:16:30Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "6e57b3f6804b",
+      "sha256": "eca7635cab2b",
       "sizeMb": "9.08",
       "releaseHistory": [
-        {
-          "seq": 31,
-          "androidVersionCode": 2136,
-          "swBuild": 792,
-          "sha256": "a65fefdf55ba",
-          "sizeMb": "9.66",
-          "updatedAt": "2026-11-27T02:56:44Z",
-          "notes": [
-            "Overhauled Photo-to-1:1 Body Tracer with CIE Lab + binding-ridge 2D Marching-Squares contour detection that captures dee",
-            "Added interactive Photo Outline Verifier (+Keep / -Exclude brushes, Neck-Heel cut line, 44 draggable spline nodes, 4x Ed"
-          ]
-        },
         {
           "seq": 32,
           "androidVersionCode": 2137,
@@ -626,39 +614,34 @@
             "Add LuthierBug ESP32-S3 wireless CAD/firmware, -6 dBFS DI Auto-Gain & Engineer Tone Pack sync",
             "Harden lazy-boot CDP static server keep-alive & SW bypass"
           ]
+        },
+        {
+          "seq": 81,
+          "androidVersionCode": 2193,
+          "swBuild": 867,
+          "sha256": "eca7635cab2b",
+          "sizeMb": "9.08",
+          "updatedAt": "2026-12-15T22:16:30Z",
+          "notes": [
+            "Keep sideloaded Beta APK in-app updater on .APK channel while Store builds route to Google Play"
+          ]
         }
       ],
-      "releaseSeq": 80,
-      "androidVersionCode": 2192,
-      "swBuild": 866,
-      "updatedAt": "2026-12-15T12:00:15Z",
+      "releaseSeq": 81,
+      "androidVersionCode": 2193,
+      "swBuild": 867,
+      "updatedAt": "2026-12-15T22:16:30Z",
       "whatsNew": [
-        "Fix multi-app Play Store INSTALL_FAILED_DUPLICATE_PERMISSION across all 5 apps, add AAB guard & update GEMINI.md",
-        "Keep Tour & Settings on-screen on portrait tablets and preserve scroll across refreshBezel",
-        "Add BOM vendor links, interactive 3D print blueprint, 8-step build guide & Suite background mic auto-release",
-        "Clarify wireless guitar hardware guide, enable all-5 Play internal testing & update GEMINI.md",
-        "Add LuthierBug ESP32-S3 wireless CAD/firmware, -6 dBFS DI Auto-Gain & Engineer Tone Pack sync",
-        "Harden lazy-boot CDP static server keep-alive & SW bypass"
+        "Keep sideloaded Beta APK in-app updater on .APK channel while Store builds route to Google Play"
       ]
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "494b1f6087f6",
+      "sha256": "601eae219621",
       "sizeMb": "13.06",
       "releaseHistory": [
-        {
-          "seq": 13,
-          "androidVersionCode": 2055,
-          "swBuild": 464,
-          "sha256": "7b3ca0a32104",
-          "sizeMb": "8.37",
-          "updatedAt": "2026-11-26T15:24:02Z",
-          "notes": [
-            "Synced Suite DesignSystem Vellum daylight rules, Phone Mode toolbox & Back navigation stack"
-          ]
-        },
         {
           "seq": 14,
           "androidVersionCode": 2056,
@@ -1259,39 +1242,34 @@
             "Add Studio Engineer Anti-Fizz Tone Pack, Mix-Guard HUD, Pre-EQ10, FX-Return & Wireless TX",
             "Prioritize host automation & MIDI CC over live SHM resync"
           ]
+        },
+        {
+          "seq": 63,
+          "androidVersionCode": 2111,
+          "swBuild": 566,
+          "sha256": "601eae219621",
+          "sizeMb": "13.06",
+          "updatedAt": "2026-12-15T22:16:30Z",
+          "notes": [
+            "Keep sideloaded Beta APK in-app updater on .APK channel while Store builds route to Google Play"
+          ]
         }
       ],
-      "releaseSeq": 62,
-      "androidVersionCode": 2110,
-      "swBuild": 565,
-      "updatedAt": "2026-12-15T12:00:15Z",
+      "releaseSeq": 63,
+      "androidVersionCode": 2111,
+      "swBuild": 566,
+      "updatedAt": "2026-12-15T22:16:30Z",
       "whatsNew": [
-        "Remove colliding SUITE_PREFS_SYNC manifest permission & enforce Binder UID allowlist in SuiteSharedPrefsProvider",
-        "Keep Tour & Settings on-screen on portrait tablets and preserve scroll across refreshBezel",
-        "Auto-release native AAudio & live monitor on Android onStop/background",
-        "Clarify 1/4-inch vs USB-C wireless guitar guide & enable 5-app Play internal testing",
-        "Add Studio Engineer Anti-Fizz Tone Pack, Mix-Guard HUD, Pre-EQ10, FX-Return & Wireless TX",
-        "Prioritize host automation & MIDI CC over live SHM resync"
+        "Keep sideloaded Beta APK in-app updater on .APK channel while Store builds route to Google Play"
       ]
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "434cc9248503",
+      "sha256": "0aa7be39e450",
       "sizeMb": "12.67",
       "releaseHistory": [
-        {
-          "seq": 16,
-          "androidVersionCode": 2082,
-          "swBuild": 82,
-          "sha256": "022b3a5f9dae",
-          "sizeMb": "8.16",
-          "updatedAt": "2026-11-26T19:46:59Z",
-          "notes": [
-            "Synced Phase 7D Fix-My-Setup routing, shared Quartet DesignSystem & JamLink/Bundle/Suite modal z-index"
-          ]
-        },
         {
           "seq": 17,
           "androidVersionCode": 2083,
@@ -1886,40 +1864,36 @@
             "Add Scale-to-Solo Phrasing Academy, Live Bend Coach, 6 Highway Etudes, Jam Phrasing Coach & IP-safe pedagogy scrub",
             "Add Song Constructor LLSONG1_ handoff, -6 dBFS DI Auto-Gain & Wireless TX support"
           ]
+        },
+        {
+          "seq": 66,
+          "androidVersionCode": 2136,
+          "swBuild": 174,
+          "sha256": "0aa7be39e450",
+          "sizeMb": "12.67",
+          "updatedAt": "2026-12-15T22:16:30Z",
+          "notes": [
+            "Keep sideloaded Beta APK in-app updater on .APK channel while Store builds route to Google Play",
+            "Expect GOOGLE_PLAY for wired playInternalTestUrl & test empty-URL fallback"
+          ]
         }
       ],
-      "releaseSeq": 65,
-      "androidVersionCode": 2135,
-      "swBuild": 173,
-      "updatedAt": "2026-12-15T12:00:15Z",
+      "releaseSeq": 66,
+      "androidVersionCode": 2136,
+      "swBuild": 174,
+      "updatedAt": "2026-12-15T22:16:30Z",
       "whatsNew": [
-        "Remove colliding SUITE_PREFS_SYNC manifest permission & enforce Binder UID allowlist in SuiteSharedPrefsProvider",
-        "Keep Tour & Settings on-screen on portrait tablets and preserve scroll across refreshBezel",
-        "Auto-release mic & amp monitor on Android onStop/background",
-        "Clarify 1/4-inch vs USB-C wireless guitar guide & enable 5-app Play internal testing",
-        "Add Scale-to-Solo Phrasing Academy, Live Bend Coach, 6 Highway Etudes, Jam Phrasing Coach & IP-safe pedagogy scrub",
-        "Add Song Constructor LLSONG1_ handoff, -6 dBFS DI Auto-Gain & Wireless TX support"
+        "Keep sideloaded Beta APK in-app updater on .APK channel while Store builds route to Google Play",
+        "Expect GOOGLE_PLAY for wired playInternalTestUrl & test empty-URL fallback"
       ]
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "e5942a8a2487",
+      "sha256": "1e95b7077501",
       "sizeMb": "12.49",
       "releaseHistory": [
-        {
-          "seq": 12,
-          "androidVersionCode": 2063,
-          "swBuild": 63,
-          "sha256": "56d16b54a2e5",
-          "sizeMb": "8.85",
-          "updatedAt": "2026-11-26T11:51:53Z",
-          "notes": [
-            "Automatic launch update check prompts with What's New & one-tap in-place update",
-            "Skip-this-build & Later options plus sibling app update alerts"
-          ]
-        },
         {
           "seq": 13,
           "androidVersionCode": 2064,
@@ -2511,19 +2485,25 @@
             "Add -6 dBFS DI Auto-Gain, Weak-DI guard & Wireless TX / LuthierBug bridge",
             "Zero-delay LLCAL1 storage fix, iOS full-bandwidth mic & shared native DSP sync"
           ]
+        },
+        {
+          "seq": 62,
+          "androidVersionCode": 2124,
+          "swBuild": 135,
+          "sha256": "1e95b7077501",
+          "sizeMb": "12.49",
+          "updatedAt": "2026-12-15T22:16:30Z",
+          "notes": [
+            "Keep sideloaded Beta APK in-app updater on .APK channel while Store builds route to Google Play"
+          ]
         }
       ],
-      "releaseSeq": 61,
-      "androidVersionCode": 2123,
-      "swBuild": 134,
-      "updatedAt": "2026-12-15T12:00:15Z",
+      "releaseSeq": 62,
+      "androidVersionCode": 2124,
+      "swBuild": 135,
+      "updatedAt": "2026-12-15T22:16:30Z",
       "whatsNew": [
-        "Remove colliding SUITE_PREFS_SYNC manifest permission & enforce Binder UID allowlist in SuiteSharedPrefsProvider",
-        "Keep Tour & Settings on-screen on portrait tablets and preserve scroll across refreshBezel",
-        "Auto-release native AAudio & WebAudio mic on Android onStop/background",
-        "Clarify 1/4-inch vs USB-C wireless guitar guide & enable 5-app Play internal testing",
-        "Add -6 dBFS DI Auto-Gain, Weak-DI guard & Wireless TX / LuthierBug bridge",
-        "Zero-delay LLCAL1 storage fix, iOS full-bandwidth mic & shared native DSP sync"
+        "Keep sideloaded Beta APK in-app updater on .APK channel while Store builds route to Google Play"
       ]
     },
     "EARFORGE": {
@@ -3052,19 +3032,14 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "27c783f33577",
+      "sha256": "c3001b4c17ab",
       "sizeMb": "13.88",
-      "releaseSeq": 15,
-      "androidVersionCode": 2019,
-      "swBuild": 17,
-      "updatedAt": "2026-12-15T12:00:15Z",
+      "releaseSeq": 16,
+      "androidVersionCode": 2020,
+      "swBuild": 18,
+      "updatedAt": "2026-12-15T22:16:30Z",
       "whatsNew": [
-        "Remove colliding SUITE_PREFS_SYNC manifest permission & enforce Binder UID allowlist in SuiteSharedPrefsProvider",
-        "Keep Tour & Settings on-screen on portrait tablets and preserve scroll across refreshBezel",
-        "Auto-release native AAudio & live monitor on Android onStop/background",
-        "Clarify 1/4-inch vs USB-C wireless guitar guide & enable 5-app Play internal testing",
-        "Add Song Constructor, Engineer Mix-Guard, Anti-Fizz DSP, Human Feel 40% & 10s Readiness",
-        "Phase 0-3: Zero-delay PDC/ASRC/SHM DAW, bit-accurate .NAM parity, mm Fretboard Solver & TAB corpus"
+        "Keep sideloaded Beta APK in-app updater on .APK channel while Store builds route to Google Play"
       ],
       "releaseHistory": [
         {
@@ -3254,6 +3229,17 @@
             "Add Song Constructor, Engineer Mix-Guard, Anti-Fizz DSP, Human Feel 40% & 10s Readiness",
             "Phase 0-3: Zero-delay PDC/ASRC/SHM DAW, bit-accurate .NAM parity, mm Fretboard Solver & TAB corpus"
           ]
+        },
+        {
+          "seq": 16,
+          "androidVersionCode": 2020,
+          "swBuild": 18,
+          "sha256": "c3001b4c17ab",
+          "sizeMb": "13.88",
+          "updatedAt": "2026-12-15T22:16:30Z",
+          "notes": [
+            "Keep sideloaded Beta APK in-app updater on .APK channel while Store builds route to Google Play"
+          ]
         }
       ]
     }
@@ -3261,28 +3247,16 @@
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 51,
+      "seq": 52,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "88ac02be5ed3",
+      "sha256": "9e89336d3ec4",
       "sizeMb": "92.53",
-      "updatedAt": "2026-12-15T12:00:15Z",
+      "updatedAt": "2026-12-15T22:16:30Z",
       "notes": [
-        "Remove colliding SUITE_PREFS_SYNC manifest permission & enforce Binder UID allowlist in SuiteSharedPrefsProvider",
-        "Fix multi-app Play Store INSTALL_FAILED_DUPLICATE_PERMISSION across all 5 apps, add AAB guard & update GEMINI.md"
+        "Keep sideloaded Beta APK in-app updater on .APK channel while Store builds route to Google Play"
       ],
       "releaseHistory": [
-        {
-          "seq": 2,
-          "version": "1.1.0",
-          "sha256": "f332f2da9c48",
-          "sizeMb": "87.99",
-          "updatedAt": "2026-11-26T02:56:30Z",
-          "notes": [
-            "Bundled all 5 updated apps with Report Issue + /diag support",
-            "Native Electron page screenshots & mailto draft forwarding (Seq 2)"
-          ]
-        },
         {
           "seq": 3,
           "version": "1.1.0",
@@ -3834,141 +3808,37 @@
             "Remove colliding SUITE_PREFS_SYNC manifest permission & enforce Binder UID allowlist in SuiteSharedPrefsProvider",
             "Fix multi-app Play Store INSTALL_FAILED_DUPLICATE_PERMISSION across all 5 apps, add AAB guard & update GEMINI.md"
           ]
+        },
+        {
+          "seq": 52,
+          "version": "1.1.0",
+          "sha256": "9e89336d3ec4",
+          "sizeMb": "92.53",
+          "updatedAt": "2026-12-15T22:16:30Z",
+          "notes": [
+            "Keep sideloaded Beta APK in-app updater on .APK channel while Store builds route to Google Play"
+          ]
         }
       ]
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-15T21:38:59Z",
+    "updatedAt": "2026-12-15T22:16:31Z",
     "releaseWindow": "Queued for Next Build Wave",
     "highlightsTitle": "🔐 LICENSE KEY REVOCATION GUARD & GOOGLE PLAY TESTING LINKS (ALL 5 APPS)",
     "summary": "Adds REVOKED_UNLOCK_KEYS and shared BETA-seed leak protection inside companion-suite across all 5 apps alongside all 5 live Google Play Internal Testing URLs and single-use $0 Google Play Promo Code beta guidance.",
-    "latestHighlights": [
-      "Add REVOKED_UNLOCK_KEYS and shared BETA-seed leak protection inside companion-suite across all 5 apps (preserving real purchases & Play reviewer keys)",
-      "Wire all 5 live Google Play Internal Testing URLs into Suite Hub & companion app store launch metadata"
-    ],
-    "totalItems": 10,
-    "apps": {
-      "TONEFORGE": {
-        "commitsAhead": 2,
-        "commits": [
-          {
-            "hash": "7bc939e",
-            "dateIso": "2026-12-15T14:38:28-07:00",
-            "subject": "feat(license): add REVOKED_UNLOCK_KEYS and shared BETA seed guard to companion-suite"
-          },
-          {
-            "hash": "43da5d2",
-            "dateIso": "2026-12-15T09:41:39-07:00",
-            "subject": "chore(store): wire all 5 Google Play Internal Testing URLs across suite config & companion-suite"
-          }
-        ],
-        "publishedSwBuild": 565,
-        "targetSwBuild": 566,
-        "updatedAt": "2026-12-15T14:38:28-07:00",
-        "items": [
-          "Add REVOKED_UNLOCK_KEYS & shared BETA-seed guard in companion-suite.js",
-          "Wire all 5 Google Play Internal Testing opt-in URLs into store-release.config.json and companion-suite.js"
-        ]
-      },
-      "FRETFORGE": {
-        "commitsAhead": 2,
-        "commits": [
-          {
-            "hash": "73abec0",
-            "dateIso": "2026-12-15T14:38:26-07:00",
-            "subject": "feat(license): add REVOKED_UNLOCK_KEYS and shared BETA seed guard to companion-suite"
-          },
-          {
-            "hash": "77a0c36",
-            "dateIso": "2026-12-15T09:41:37-07:00",
-            "subject": "chore(store): wire all 5 Google Play Internal Testing URLs across suite config & companion-suite"
-          }
-        ],
-        "publishedSwBuild": 173,
-        "targetSwBuild": 174,
-        "updatedAt": "2026-12-15T14:38:26-07:00",
-        "items": [
-          "Add REVOKED_UNLOCK_KEYS & shared BETA-seed guard in companion-suite.js",
-          "Wire all 5 Google Play Internal Testing opt-in URLs into store-release.config.json and companion-suite.js"
-        ]
-      },
-      "GUITARFORGE": {
-        "commitsAhead": 2,
-        "commits": [
-          {
-            "hash": "f47e4d8",
-            "dateIso": "2026-12-15T14:38:30-07:00",
-            "subject": "feat(license): add REVOKED_UNLOCK_KEYS, shared BETA seed guard & unit tests across all 5 apps"
-          },
-          {
-            "hash": "c9a0cb6",
-            "dateIso": "2026-12-15T09:41:42-07:00",
-            "subject": "chore(store): wire all 5 Google Play Internal Testing URLs across suite config & companion-suite"
-          }
-        ],
-        "publishedSwBuild": 866,
-        "targetSwBuild": 867,
-        "updatedAt": "2026-12-15T14:38:30-07:00",
-        "items": [
-          "Add REVOKED_UNLOCK_KEYS & shared BETA-seed guard in ll-companion-suite.js with unit tests",
-          "Wire all 5 Google Play Internal Testing opt-in URLs into store-release.config.json and ll-companion-suite.js"
-        ]
-      },
-      "PRECISION_STROBE": {
-        "commitsAhead": 2,
-        "commits": [
-          {
-            "hash": "caa3d2d",
-            "dateIso": "2026-12-15T14:38:24-07:00",
-            "subject": "feat(license): add REVOKED_UNLOCK_KEYS and shared BETA seed guard to companion-suite"
-          },
-          {
-            "hash": "39a0aad",
-            "dateIso": "2026-12-15T09:41:35-07:00",
-            "subject": "chore(store): wire all 5 Google Play Internal Testing URLs across suite config & companion-suite"
-          }
-        ],
-        "publishedSwBuild": 134,
-        "targetSwBuild": 135,
-        "updatedAt": "2026-12-15T14:38:24-07:00",
-        "items": [
-          "Add REVOKED_UNLOCK_KEYS & shared BETA-seed guard in companion-suite.js",
-          "Wire all 5 Google Play Internal Testing opt-in URLs into store-release.config.json and companion-suite.js"
-        ]
-      },
-      "LLABS_STUDIO": {
-        "commitsAhead": 2,
-        "commits": [
-          {
-            "hash": "5250a9a",
-            "dateIso": "2026-12-15T14:38:12-07:00",
-            "subject": "feat(license): add REVOKED_UNLOCK_KEYS and shared BETA seed guard to companion-suite"
-          },
-          {
-            "hash": "385555d",
-            "dateIso": "2026-12-15T09:41:32-07:00",
-            "subject": "chore(store): wire all 5 Google Play Internal Testing URLs across suite config & companion-suite"
-          }
-        ],
-        "publishedSwBuild": 17,
-        "targetSwBuild": 18,
-        "updatedAt": "2026-12-15T14:38:12-07:00",
-        "items": [
-          "Add REVOKED_UNLOCK_KEYS & shared BETA-seed guard in companion-suite.js",
-          "Wire all 5 Google Play Internal Testing opt-in URLs into store-release.config.json and companion-suite.js"
-        ]
-      }
-    }
+    "latestHighlights": [],
+    "totalItems": 0,
+    "apps": {}
   },
   "plugins": {
     "win": {
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "18ef77c5cb76",
+      "sha256": "5327d6019443",
       "sizeMb": "0.48",
-      "updatedAt": "2026-12-15T12:00:15Z"
+      "updatedAt": "2026-12-15T22:16:30Z"
     },
     "mac": {
       "version": "2.1.0",

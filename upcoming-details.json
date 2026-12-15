@@ -2,30 +2,6 @@
   "releaseWindow": "Queued for Next Build Wave",
   "highlightsTitle": "🔐 LICENSE KEY REVOCATION GUARD & GOOGLE PLAY TESTING LINKS (ALL 5 APPS)",
   "summary": "Adds REVOKED_UNLOCK_KEYS and shared BETA-seed leak protection inside companion-suite across all 5 apps alongside all 5 live Google Play Internal Testing URLs and single-use $0 Google Play Promo Code beta guidance.",
-  "latestHighlights": [
-    "Add REVOKED_UNLOCK_KEYS and shared BETA-seed leak protection inside companion-suite across all 5 apps (preserving real purchases & Play reviewer keys)",
-    "Wire all 5 live Google Play Internal Testing URLs into Suite Hub & companion app store launch metadata"
-  ],
-  "apps": {
-    "GUITARFORGE": [
-      "Add REVOKED_UNLOCK_KEYS & shared BETA-seed guard in ll-companion-suite.js with unit tests",
-      "Wire all 5 Google Play Internal Testing opt-in URLs into store-release.config.json and ll-companion-suite.js"
-    ],
-    "TONEFORGE": [
-      "Add REVOKED_UNLOCK_KEYS & shared BETA-seed guard in companion-suite.js",
-      "Wire all 5 Google Play Internal Testing opt-in URLs into store-release.config.json and companion-suite.js"
-    ],
-    "FRETFORGE": [
-      "Add REVOKED_UNLOCK_KEYS & shared BETA-seed guard in companion-suite.js",
-      "Wire all 5 Google Play Internal Testing opt-in URLs into store-release.config.json and companion-suite.js"
-    ],
-    "PRECISION_STROBE": [
-      "Add REVOKED_UNLOCK_KEYS & shared BETA-seed guard in companion-suite.js",
-      "Wire all 5 Google Play Internal Testing opt-in URLs into store-release.config.json and companion-suite.js"
-    ],
-    "LLABS_STUDIO": [
-      "Add REVOKED_UNLOCK_KEYS & shared BETA-seed guard in companion-suite.js",
-      "Wire all 5 Google Play Internal Testing opt-in URLs into store-release.config.json and companion-suite.js"
-    ]
-  }
+  "latestHighlights": [],
+  "apps": {}
 }
