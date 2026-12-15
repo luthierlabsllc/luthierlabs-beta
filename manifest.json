@@ -1,6 +1,6 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-15T12:00:15Z",
+  "updatedAt": "2026-12-15T16:42:07Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
@@ -3839,13 +3839,96 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-15T12:00:16Z",
+    "updatedAt": "2026-12-15T16:42:07Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "📱 MULTI-APP GOOGLE PLAY STORE COEXISTENCE FIX & SUITE SYNC HARDENING (ALL 5 APPS)",
-    "summary": "Removes the colliding global SUITE_PREFS_SYNC Android manifest permission that caused INSTALL_FAILED_DUPLICATE_PERMISSION when installing multiple LuthierLabs apps from Google Play App Signing, replacing it with kernel-enforced Binder UID package allowlisting in SuiteSharedPrefsProvider across all 5 apps.",
-    "latestHighlights": [],
-    "totalItems": 0,
-    "apps": {}
+    "highlightsTitle": "🧪 GOOGLE PLAY INTERNAL TESTING LINKS WIRED ACROSS ALL 5 APPS",
+    "summary": "Wires all 5 live Google Play Internal Testing opt-in URLs (Precision Strobe, ToneForge, FretForge, GuitarForge, and LLabsSTUDIO) into store-release.config.json and companion-suite launch sheets across the entire 5-App Suite.",
+    "latestHighlights": [
+      "Wire all 5 live Google Play Internal Testing URLs into Suite Hub and companion app store cards across all 5 repos"
+    ],
+    "totalItems": 5,
+    "apps": {
+      "TONEFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "43da5d2",
+            "dateIso": "2026-12-15T09:41:39-07:00",
+            "subject": "chore(store): wire all 5 Google Play Internal Testing URLs across suite config & companion-suite"
+          }
+        ],
+        "publishedSwBuild": 565,
+        "targetSwBuild": 566,
+        "updatedAt": "2026-12-15T09:41:39-07:00",
+        "items": [
+          "Wire all 5 Google Play Internal Testing opt-in URLs into store-release.config.json and companion-suite.js"
+        ]
+      },
+      "FRETFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "77a0c36",
+            "dateIso": "2026-12-15T09:41:37-07:00",
+            "subject": "chore(store): wire all 5 Google Play Internal Testing URLs across suite config & companion-suite"
+          }
+        ],
+        "publishedSwBuild": 173,
+        "targetSwBuild": 174,
+        "updatedAt": "2026-12-15T09:41:37-07:00",
+        "items": [
+          "Wire all 5 Google Play Internal Testing opt-in URLs into store-release.config.json and companion-suite.js"
+        ]
+      },
+      "GUITARFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "c9a0cb6",
+            "dateIso": "2026-12-15T09:41:42-07:00",
+            "subject": "chore(store): wire all 5 Google Play Internal Testing URLs across suite config & companion-suite"
+          }
+        ],
+        "publishedSwBuild": 866,
+        "targetSwBuild": 867,
+        "updatedAt": "2026-12-15T09:41:42-07:00",
+        "items": [
+          "Wire all 5 Google Play Internal Testing opt-in URLs into store-release.config.json and ll-companion-suite.js"
+        ]
+      },
+      "PRECISION_STROBE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "39a0aad",
+            "dateIso": "2026-12-15T09:41:35-07:00",
+            "subject": "chore(store): wire all 5 Google Play Internal Testing URLs across suite config & companion-suite"
+          }
+        ],
+        "publishedSwBuild": 134,
+        "targetSwBuild": 135,
+        "updatedAt": "2026-12-15T09:41:35-07:00",
+        "items": [
+          "Wire all 5 Google Play Internal Testing opt-in URLs into store-release.config.json and companion-suite.js"
+        ]
+      },
+      "LLABS_STUDIO": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "385555d",
+            "dateIso": "2026-12-15T09:41:32-07:00",
+            "subject": "chore(store): wire all 5 Google Play Internal Testing URLs across suite config & companion-suite"
+          }
+        ],
+        "publishedSwBuild": 17,
+        "targetSwBuild": 18,
+        "updatedAt": "2026-12-15T09:41:32-07:00",
+        "items": [
+          "Wire all 5 Google Play Internal Testing opt-in URLs into store-release.config.json and companion-suite.js"
+        ]
+      }
+    }
   },
   "plugins": {
     "win": {
