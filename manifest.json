@@ -1,28 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-15T06:42:12Z",
+  "updatedAt": "2026-12-15T09:29:08Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "208105d5f205",
-      "sizeMb": "9.06",
+      "sha256": "99cad932547e",
+      "sizeMb": "9.08",
       "releaseHistory": [
-        {
-          "seq": 28,
-          "androidVersionCode": 2133,
-          "swBuild": 789,
-          "sha256": "a646d447352f",
-          "sizeMb": "9.61",
-          "updatedAt": "2026-11-27T01:10:56Z",
-          "notes": [
-            "Expanded PC & Web layout to full edge-to-edge monitor width (21:9 / 32:9 Ultrawide & 4K ready) with no 1380px/1650px sid",
-            "Added top-bar UI Zoom (- / 100% / +), Fit-to-Monitor sync, Fullscreen (F11), and Ctrl+/Ctrl-/Ctrl+0/Ctrl+Wheel scaling",
-            "Added full-viewport Split Studio with auto-collapsing launch cards, 50/50 · 60/40 · 40/60 ratios & 3-App Ultrawide mode"
-          ]
-        },
         {
           "seq": 29,
           "androidVersionCode": 2134,
@@ -627,36 +614,34 @@
             "LuthierBug ESP32-S3 Zero-Dongle Wi-Fi Guitar Bug Plans",
             "-6 dBFS Amp-Sim DI Auto-Gain & Wireless TX Auto-Profile"
           ]
+        },
+        {
+          "seq": 78,
+          "androidVersionCode": 2189,
+          "swBuild": 864,
+          "sha256": "99cad932547e",
+          "sizeMb": "9.08",
+          "updatedAt": "2026-12-15T09:29:08Z",
+          "notes": [
+            "Add BOM vendor links, interactive 3D print blueprint, 8-step build guide & Suite background mic auto-release"
+          ]
         }
       ],
-      "releaseSeq": 77,
-      "androidVersionCode": 2187,
-      "swBuild": 863,
-      "updatedAt": "2026-12-15T00:58:47Z",
+      "releaseSeq": 78,
+      "androidVersionCode": 2189,
+      "swBuild": 864,
+      "updatedAt": "2026-12-15T09:29:08Z",
       "whatsNew": [
-        "LuthierBug ESP32-S3 Zero-Dongle Wi-Fi Guitar Bug Plans",
-        "-6 dBFS Amp-Sim DI Auto-Gain & Wireless TX Auto-Profile"
+        "Add BOM vendor links, interactive 3D print blueprint, 8-step build guide & Suite background mic auto-release"
       ]
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "e45cc35b039b",
+      "sha256": "c8cd2c650dc9",
       "sizeMb": "13.06",
       "releaseHistory": [
-        {
-          "seq": 10,
-          "androidVersionCode": 2052,
-          "swBuild": 461,
-          "sha256": "21d5bd5bf227",
-          "sizeMb": "8.36",
-          "updatedAt": "2026-11-26T11:51:53Z",
-          "notes": [
-            "Automatic launch update check prompts with What's New & one-tap in-place update",
-            "Skip-this-build & Later options plus sibling app update alerts"
-          ]
-        },
         {
           "seq": 11,
           "androidVersionCode": 2053,
@@ -1254,36 +1239,34 @@
             "Pre-Amp 10-Band EQ, Real Amp FX-Return & Dual-1176 Direct",
             "Live Mix-Guard HUD, Dial-in-Mix Bed, Scope & 3-Variant .NAM"
           ]
+        },
+        {
+          "seq": 60,
+          "androidVersionCode": 2107,
+          "swBuild": 563,
+          "sha256": "c8cd2c650dc9",
+          "sizeMb": "13.06",
+          "updatedAt": "2026-12-15T09:29:08Z",
+          "notes": [
+            "Auto-release native AAudio & live monitor on Android onStop/background"
+          ]
         }
       ],
-      "releaseSeq": 59,
-      "androidVersionCode": 2105,
-      "swBuild": 562,
-      "updatedAt": "2026-12-15T00:58:47Z",
+      "releaseSeq": 60,
+      "androidVersionCode": 2107,
+      "swBuild": 563,
+      "updatedAt": "2026-12-15T09:29:08Z",
       "whatsNew": [
-        "Carnivore Modern High-Gain Speaker & 7\" Cab Condenser IR",
-        "Pre-Amp 10-Band EQ, Real Amp FX-Return & Dual-1176 Direct",
-        "Live Mix-Guard HUD, Dial-in-Mix Bed, Scope & 3-Variant .NAM"
+        "Auto-release native AAudio & live monitor on Android onStop/background"
       ]
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "1fde0d4b9876",
+      "sha256": "217d0e946db7",
       "sizeMb": "12.67",
       "releaseHistory": [
-        {
-          "seq": 13,
-          "androidVersionCode": 2079,
-          "swBuild": 79,
-          "sha256": "7057ea11244e",
-          "sizeMb": "8.15",
-          "updatedAt": "2026-11-26T13:23:46Z",
-          "notes": [
-            "Synced Suite Omnibox, Back/Escape modal stack, multi-page PDF export & Vellum contrast fixes"
-          ]
-        },
         {
           "seq": 14,
           "androidVersionCode": 2080,
@@ -1875,36 +1858,34 @@
           "notes": [
             "Add Scale-to-Solo Phrasing Academy, Live Bend Coach, 6 Highway Etudes, Jam Phrasing Coach & IP-safe pedagogy scrub"
           ]
+        },
+        {
+          "seq": 63,
+          "androidVersionCode": 2132,
+          "swBuild": 171,
+          "sha256": "217d0e946db7",
+          "sizeMb": "12.67",
+          "updatedAt": "2026-12-15T09:29:08Z",
+          "notes": [
+            "Auto-release mic & amp monitor on Android onStop/background"
+          ]
         }
       ],
-      "releaseSeq": 62,
-      "androidVersionCode": 2131,
-      "swBuild": 170,
-      "updatedAt": "2026-12-15T04:39:21Z",
+      "releaseSeq": 63,
+      "androidVersionCode": 2132,
+      "swBuild": 171,
+      "updatedAt": "2026-12-15T09:29:08Z",
       "whatsNew": [
-        "Add Scale-to-Solo Phrasing Academy, Live Bend Coach, 6 Highway Etudes, Jam Phrasing Coach & IP-safe pedagogy scrub"
+        "Auto-release mic & amp monitor on Android onStop/background"
       ]
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "07959fc1f0f5",
+      "sha256": "f494ab6e4823",
       "sizeMb": "12.49",
       "releaseHistory": [
-        {
-          "seq": 9,
-          "androidVersionCode": 2060,
-          "swBuild": 60,
-          "sha256": "70f00c86826f",
-          "sizeMb": "8.83",
-          "updatedAt": "2026-11-26T00:57:22Z",
-          "notes": [
-            "Guitar-Calm Strobe Feel + ±0.5¢–10¢ Lock Window slider with wide-tolerance chord advisor",
-            "Guided String Progression: hands-free string-by-string auto-advance with hold bar & order picker",
-            "Live String & Tuner Doctor: detects worn strings, tuner gear backlash, nut ping & string stretch"
-          ]
-        },
         {
           "seq": 10,
           "androidVersionCode": 2061,
@@ -2493,14 +2474,25 @@
           "notes": [
             "-6 dBFS DI Auto-Gain & Wireless Guitar TX Support"
           ]
+        },
+        {
+          "seq": 59,
+          "androidVersionCode": 2120,
+          "swBuild": 132,
+          "sha256": "f494ab6e4823",
+          "sizeMb": "12.49",
+          "updatedAt": "2026-12-15T09:29:08Z",
+          "notes": [
+            "Auto-release native AAudio & WebAudio mic on Android onStop/background"
+          ]
         }
       ],
-      "releaseSeq": 58,
-      "androidVersionCode": 2119,
-      "swBuild": 131,
-      "updatedAt": "2026-12-15T00:58:47Z",
+      "releaseSeq": 59,
+      "androidVersionCode": 2120,
+      "swBuild": 132,
+      "updatedAt": "2026-12-15T09:29:08Z",
       "whatsNew": [
-        "-6 dBFS DI Auto-Gain & Wireless Guitar TX Support"
+        "Auto-release native AAudio & WebAudio mic on Android onStop/background"
       ]
     },
     "EARFORGE": {
@@ -3029,16 +3021,14 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "245a9cf004ec",
+      "sha256": "464c3f8ae0c1",
       "sizeMb": "13.88",
-      "releaseSeq": 12,
-      "androidVersionCode": 2014,
-      "swBuild": 14,
-      "updatedAt": "2026-12-15T00:58:47Z",
+      "releaseSeq": 13,
+      "androidVersionCode": 2016,
+      "swBuild": 15,
+      "updatedAt": "2026-12-15T09:29:08Z",
       "whatsNew": [
-        "Docked 3-Mode Song Constructor & FretForge LLSONG1_ Bridge",
-        "Human Feel Guard (40%) & Optional 10s Studio Readiness",
-        "Live Mix-Guard HUD, Peek Full Band & Anti-Fizz Rig Suite"
+        "Auto-release native AAudio & live monitor on Android onStop/background"
       ],
       "releaseHistory": [
         {
@@ -3190,6 +3180,17 @@
             "Human Feel Guard (40%) & Optional 10s Studio Readiness",
             "Live Mix-Guard HUD, Peek Full Band & Anti-Fizz Rig Suite"
           ]
+        },
+        {
+          "seq": 13,
+          "androidVersionCode": 2016,
+          "swBuild": 15,
+          "sha256": "464c3f8ae0c1",
+          "sizeMb": "13.88",
+          "updatedAt": "2026-12-15T09:29:08Z",
+          "notes": [
+            "Auto-release native AAudio & live monitor on Android onStop/background"
+          ]
         }
       ]
     }
@@ -3197,18 +3198,17 @@
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 48,
+      "seq": 49,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "9c2335bb6321",
-      "sizeMb": "92.50",
-      "updatedAt": "2026-12-15T00:58:47Z",
+      "sha256": "0d2a0482d398",
+      "sizeMb": "92.53",
+      "updatedAt": "2026-12-15T09:29:08Z",
       "notes": [
-        "Docked 3-Mode Song Constructor & FretForge LLSONG1_ Bridge",
-        "-6 dBFS DI Auto-Gain & Wireless Guitar TX Support",
-        "LLabsSTUDIO Song Constructor (#gt_song=LLSONG1_) Handoff — Direct import of Song Constructor chords, scales, and anti-mud harmony parts straight into Jam Room loops, Theory neck, and Beat-Timeline 3D Highway.",
-        "Carnivore Modern High-Gain Speaker & 7\" Cab Condenser IR",
-        "LuthierBug ESP32-S3 Zero-Dongle Wi-Fi Guitar Bug Plans"
+        "Auto-release native AAudio & live monitor on Android onStop/background",
+        "Auto-release native AAudio & WebAudio mic on Android onStop/background",
+        "Auto-release mic & amp monitor on Android onStop/background",
+        "Add BOM vendor links, interactive 3D print blueprint, 8-step build guide & Suite background mic auto-release"
       ],
       "releaseHistory": [
         {
@@ -3751,131 +3751,40 @@
             "Carnivore Modern High-Gain Speaker & 7\" Cab Condenser IR",
             "LuthierBug ESP32-S3 Zero-Dongle Wi-Fi Guitar Bug Plans"
           ]
+        },
+        {
+          "seq": 49,
+          "version": "1.1.0",
+          "sha256": "0d2a0482d398",
+          "sizeMb": "92.53",
+          "updatedAt": "2026-12-15T09:29:08Z",
+          "notes": [
+            "Auto-release native AAudio & live monitor on Android onStop/background",
+            "Auto-release native AAudio & WebAudio mic on Android onStop/background",
+            "Auto-release mic & amp monitor on Android onStop/background",
+            "Add BOM vendor links, interactive 3D print blueprint, 8-step build guide & Suite background mic auto-release"
+          ]
         }
       ]
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-15T06:42:12Z",
+    "updatedAt": "2026-12-15T09:29:09Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "📡 WIRELESS GUITAR HARDWARE GUIDE ACCURACY & FULL 5-APP PLAY INTERNAL TESTING ENROLLMENT",
-    "summary": "Clarifies the in-app Wireless Guitar Hardware Guide across all 5 LuthierLabs apps (distinguishing 1/4\" 5.8G/2.4G guitar bugs paired with compact USB-C Hi-Z interfaces from 1-plug USB-C 2.4G RX kits) and enables automated Google Play Internal Testing builds for all 5 Suite apps.",
-    "latestHighlights": [
-      "📡 Clearer Wireless Guitar Guide (All 5 Apps): Puts 5.8G/2.4G 1/4\" guitar bugs (Lekato WS-50/WS-90, M-VAVE WP-5G, Xvive A58/U2, NUX B-5RC, Boss WL-20, Spark LINK) + compact USB-C Hi-Z interface first, and separates true 1-plug USB-C RX kits (Rode, DJI, Hollyland, Comica + 1/4\"→3.5mm cable).",
-      "🚀 Full 5-App Google Play Internal Testing Automation: GuitarForge, ToneForge, LLabsSTUDIO, FretForge, and Precision Strobe are all enrolled on Play Internal Testing via playInternalTestingApps while preserving WAVE_2_STROBE_FRETFORGE public rollout gating."
-    ],
-    "totalItems": 5,
-    "apps": {
-      "TONEFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "b083b7d",
-            "dateIso": "2026-12-14T23:41:48-07:00",
-            "subject": "chore(audio-io,play): clarify 1/4-inch vs USB-C wireless guitar guide & enable 5-app Play internal testing"
-          }
-        ],
-        "publishedSwBuild": 562,
-        "targetSwBuild": 563,
-        "updatedAt": "2026-12-14T23:41:48-07:00",
-        "items": [
-          {
-            "tag": "QUEUED UPDATE",
-            "title": "clarify 1/4-inch vs USB-C wireless guitar guide & enable 5-app Play internal testing",
-            "detail": "Verified in repo (b083b7d) and queued for the next build & Fly.io wave."
-          }
-        ]
-      },
-      "FRETFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "1233308",
-            "dateIso": "2026-12-14T23:41:46-07:00",
-            "subject": "chore(audio-io,play): clarify 1/4-inch vs USB-C wireless guitar guide & enable 5-app Play internal testing"
-          }
-        ],
-        "publishedSwBuild": 170,
-        "targetSwBuild": 171,
-        "updatedAt": "2026-12-14T23:41:46-07:00",
-        "items": [
-          {
-            "tag": "QUEUED UPDATE",
-            "title": "clarify 1/4-inch vs USB-C wireless guitar guide & enable 5-app Play internal testing",
-            "detail": "Verified in repo (1233308) and queued for the next build & Fly.io wave."
-          }
-        ]
-      },
-      "GUITARFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "89099a8",
-            "dateIso": "2026-12-14T23:41:50-07:00",
-            "subject": "chore(audio-io,play): clarify wireless guitar hardware guide, enable all-5 Play internal testing & update GEMINI.md"
-          }
-        ],
-        "publishedSwBuild": 863,
-        "targetSwBuild": 864,
-        "updatedAt": "2026-12-14T23:41:50-07:00",
-        "items": [
-          {
-            "tag": "QUEUED UPDATE",
-            "title": "clarify wireless guitar hardware guide, enable all-5 Play internal testing & update GEMINI.md",
-            "detail": "Verified in repo (89099a8) and queued for the next build & Fly.io wave."
-          }
-        ]
-      },
-      "PRECISION_STROBE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "8df6771",
-            "dateIso": "2026-12-14T23:41:44-07:00",
-            "subject": "chore(audio-io,play): clarify 1/4-inch vs USB-C wireless guitar guide & enable 5-app Play internal testing"
-          }
-        ],
-        "publishedSwBuild": 131,
-        "targetSwBuild": 132,
-        "updatedAt": "2026-12-14T23:41:44-07:00",
-        "items": [
-          {
-            "tag": "QUEUED UPDATE",
-            "title": "clarify 1/4-inch vs USB-C wireless guitar guide & enable 5-app Play internal testing",
-            "detail": "Verified in repo (8df6771) and queued for the next build & Fly.io wave."
-          }
-        ]
-      },
-      "LLABS_STUDIO": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "449d1ca",
-            "dateIso": "2026-12-14T23:41:41-07:00",
-            "subject": "chore(audio-io,play): clarify 1/4-inch vs USB-C wireless guitar guide & enable 5-app Play internal testing"
-          }
-        ],
-        "publishedSwBuild": 14,
-        "targetSwBuild": 15,
-        "updatedAt": "2026-12-14T23:41:41-07:00",
-        "items": [
-          {
-            "tag": "QUEUED UPDATE",
-            "title": "clarify 1/4-inch vs USB-C wireless guitar guide & enable 5-app Play internal testing",
-            "detail": "Verified in repo (449d1ca) and queued for the next build & Fly.io wave."
-          }
-        ]
-      }
-    }
+    "highlightsTitle": "🎙️ ANDROID BACKGROUND MIC AUTO-RELEASE (ALL 5 APPS) + DIY LUTHIERBUG 3D BLUEPRINT, PART LINKS & 8-STEP BUILD GUIDE",
+    "summary": "Fixes background microphone retention when switching apps or pressing Home across all 5 LuthierLabs Android/Web apps (closing native AAudio streams in MainActivity.onStop() and pausing WebAudio tracks/contexts cleanly), upgrades GuitarForge's DIY LuthierBug studio with direct part buy links, an interactive 3D print/exploded blueprint viewer, and a printable 8-step build manual, and ships clarified Wireless Guitar Hardware Guides across all 5 apps on Google Play Internal Testing.",
+    "latestHighlights": [],
+    "totalItems": 0,
+    "apps": {}
   },
   "plugins": {
     "win": {
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "7bc8119ae728",
+      "sha256": "f4e2d6d29ddd",
       "sizeMb": "0.48",
-      "updatedAt": "2026-12-15T00:58:47Z"
+      "updatedAt": "2026-12-15T09:29:08Z"
     },
     "mac": {
       "version": "2.1.0",

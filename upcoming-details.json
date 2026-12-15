@@ -1,46 +1,7 @@
 {
   "releaseWindow": "Queued for Next Build Wave",
-  "highlightsTitle": "📡 WIRELESS GUITAR HARDWARE GUIDE ACCURACY & FULL 5-APP PLAY INTERNAL TESTING ENROLLMENT",
-  "summary": "Clarifies the in-app Wireless Guitar Hardware Guide across all 5 LuthierLabs apps (distinguishing 1/4\" 5.8G/2.4G guitar bugs paired with compact USB-C Hi-Z interfaces from 1-plug USB-C 2.4G RX kits) and enables automated Google Play Internal Testing builds for all 5 Suite apps.",
-  "latestHighlights": [
-    "📡 Clearer Wireless Guitar Guide (All 5 Apps): Puts 5.8G/2.4G 1/4\" guitar bugs (Lekato WS-50/WS-90, M-VAVE WP-5G, Xvive A58/U2, NUX B-5RC, Boss WL-20, Spark LINK) + compact USB-C Hi-Z interface first, and separates true 1-plug USB-C RX kits (Rode, DJI, Hollyland, Comica + 1/4\"→3.5mm cable).",
-    "🚀 Full 5-App Google Play Internal Testing Automation: GuitarForge, ToneForge, LLabsSTUDIO, FretForge, and Precision Strobe are all enrolled on Play Internal Testing via playInternalTestingApps while preserving WAVE_2_STROBE_FRETFORGE public rollout gating."
-  ],
-  "apps": {
-    "GUITARFORGE": {
-      "headline": "Clarified Wireless Guitar Hardware Guide & Full 5-App Play Internal Testing Config",
-      "highlights": [
-        "Separated 1/4\" 5.8G/2.4G wireless guitar bugs → USB-C Hi-Z interface from 1-plug USB-C RX audio kits in Audio I/O Wireless Guide.",
-        "Added playInternalTestingApps for all 5 Suite apps in store-release.config.json & publish-google-play.js."
-      ]
-    },
-    "TONEFORGE": {
-      "headline": "Clarified Wireless Guitar Guide & Play Internal Testing Enrollment",
-      "highlights": [
-        "Synced updated 1/4\" Guitar Bug vs. 1-Plug USB-C RX Wireless Guide in Audio I/O.",
-        "Enrolled ToneForge in automated 5-app Google Play Internal Testing config."
-      ]
-    },
-    "FRETFORGE": {
-      "headline": "Clarified Wireless Guitar Guide & 5-App Play Internal Testing Config",
-      "highlights": [
-        "Synced updated 1/4\" Guitar Bug vs. 1-Plug USB-C RX Wireless Guide in Audio I/O.",
-        "Synced 5-app playInternalTestingApps config."
-      ]
-    },
-    "PRECISION_STROBE": {
-      "headline": "Clarified Wireless Guitar Guide & 5-App Play Internal Testing Config",
-      "highlights": [
-        "Synced updated 1/4\" Guitar Bug vs. 1-Plug USB-C RX Wireless Guide in Audio I/O.",
-        "Synced 5-app playInternalTestingApps config."
-      ]
-    },
-    "LLABS_STUDIO": {
-      "headline": "Clarified Wireless Guitar Guide & Play Internal Testing Enrollment",
-      "highlights": [
-        "Synced updated 1/4\" Guitar Bug vs. 1-Plug USB-C RX Wireless Guide in Audio I/O.",
-        "Enrolled LLabsSTUDIO in automated 5-app Google Play Internal Testing config."
-      ]
-    }
-  }
+  "highlightsTitle": "🎙️ ANDROID BACKGROUND MIC AUTO-RELEASE (ALL 5 APPS) + DIY LUTHIERBUG 3D BLUEPRINT, PART LINKS & 8-STEP BUILD GUIDE",
+  "summary": "Fixes background microphone retention when switching apps or pressing Home across all 5 LuthierLabs Android/Web apps (closing native AAudio streams in MainActivity.onStop() and pausing WebAudio tracks/contexts cleanly), upgrades GuitarForge's DIY LuthierBug studio with direct part buy links, an interactive 3D print/exploded blueprint viewer, and a printable 8-step build manual, and ships clarified Wireless Guitar Hardware Guides across all 5 apps on Google Play Internal Testing.",
+  "latestHighlights": [],
+  "apps": {}
 }
