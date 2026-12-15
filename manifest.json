@@ -1,28 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-14T12:14:58Z",
+  "updatedAt": "2026-12-15T00:58:47Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "bfdcd67b50f3",
-      "sizeMb": "9.04",
+      "sha256": "208105d5f205",
+      "sizeMb": "9.06",
       "releaseHistory": [
-        {
-          "seq": 27,
-          "androidVersionCode": 2132,
-          "swBuild": 788,
-          "sha256": "02c07479f3e4",
-          "sizeMb": "9.60",
-          "updatedAt": "2026-11-27T00:33:17Z",
-          "notes": [
-            "Added live Build Version badge (v1.1.0 · Build 788) next to the App Title & Windows title bar with 1-click update sync",
-            "Stamped automatic per-build ?v=788 cache-busters on compiled scripts & unregistered stale Service Workers on Windows PC",
-            "Added live in-app PC OTA progress & 1-click 'Build Ready — Click to Reload' banner so open windows update immediately"
-          ]
-        },
         {
           "seq": 28,
           "androidVersionCode": 2133,
@@ -628,35 +615,36 @@
             "Desktop Zero-Delay ASIO/WASAPI, 35-Param Live VST SHM & COOP/COEP",
             "Unified Millimeter Fretboard Solver & LLCAL1 / Audio I/O Fixes"
           ]
+        },
+        {
+          "seq": 77,
+          "androidVersionCode": 2187,
+          "swBuild": 863,
+          "sha256": "208105d5f205",
+          "sizeMb": "9.06",
+          "updatedAt": "2026-12-15T00:58:47Z",
+          "notes": [
+            "LuthierBug ESP32-S3 Zero-Dongle Wi-Fi Guitar Bug Plans",
+            "-6 dBFS Amp-Sim DI Auto-Gain & Wireless TX Auto-Profile"
+          ]
         }
       ],
-      "releaseSeq": 76,
-      "androidVersionCode": 2186,
-      "swBuild": 862,
-      "updatedAt": "2026-12-14T12:14:58Z",
+      "releaseSeq": 77,
+      "androidVersionCode": 2187,
+      "swBuild": 863,
+      "updatedAt": "2026-12-15T00:58:47Z",
       "whatsNew": [
-        "Desktop Zero-Delay ASIO/WASAPI, 35-Param Live VST SHM & COOP/COEP",
-        "Unified Millimeter Fretboard Solver & LLCAL1 / Audio I/O Fixes"
+        "LuthierBug ESP32-S3 Zero-Dongle Wi-Fi Guitar Bug Plans",
+        "-6 dBFS Amp-Sim DI Auto-Gain & Wireless TX Auto-Profile"
       ]
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "e9e66c2cb4d6",
-      "sizeMb": "12.99",
+      "sha256": "e45cc35b039b",
+      "sizeMb": "13.06",
       "releaseHistory": [
-        {
-          "seq": 9,
-          "androidVersionCode": 2051,
-          "swBuild": 460,
-          "sha256": "6e32394ad9fa",
-          "sizeMb": "8.35",
-          "updatedAt": "2026-11-26T09:30:41Z",
-          "notes": [
-            "Fix underwater Live Mic & Live Monitor audio (broadband Cabinet IR passband, soft-knee Worklet gate, OS sample-rate sync"
-          ]
-        },
         {
           "seq": 10,
           "androidVersionCode": 2052,
@@ -1253,36 +1241,38 @@
             "Bit-Accurate .NAM/.NAMB Across Web, WASM SIMD128, Native & VST3/CLAP",
             "Unified Millimeter Fretboard Engine & Spec-Exact GP / MPE MIDI Sync"
           ]
+        },
+        {
+          "seq": 59,
+          "androidVersionCode": 2105,
+          "swBuild": 562,
+          "sha256": "e45cc35b039b",
+          "sizeMb": "13.06",
+          "updatedAt": "2026-12-15T00:58:47Z",
+          "notes": [
+            "Carnivore Modern High-Gain Speaker & 7\" Cab Condenser IR",
+            "Pre-Amp 10-Band EQ, Real Amp FX-Return & Dual-1176 Direct",
+            "Live Mix-Guard HUD, Dial-in-Mix Bed, Scope & 3-Variant .NAM"
+          ]
         }
       ],
-      "releaseSeq": 58,
-      "androidVersionCode": 2104,
-      "swBuild": 561,
-      "updatedAt": "2026-12-14T12:14:58Z",
+      "releaseSeq": 59,
+      "androidVersionCode": 2105,
+      "swBuild": 562,
+      "updatedAt": "2026-12-15T00:58:47Z",
       "whatsNew": [
-        "0-Sample Hybrid Partitioned Cab IR, Coherent Drop-D & ASIO/AAudio Polish",
-        "Bit-Accurate .NAM/.NAMB Across Web, WASM SIMD128, Native & VST3/CLAP",
-        "Unified Millimeter Fretboard Engine & Spec-Exact GP / MPE MIDI Sync"
+        "Carnivore Modern High-Gain Speaker & 7\" Cab Condenser IR",
+        "Pre-Amp 10-Band EQ, Real Amp FX-Return & Dual-1176 Direct",
+        "Live Mix-Guard HUD, Dial-in-Mix Bed, Scope & 3-Variant .NAM"
       ]
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "1632dfd752ed",
-      "sizeMb": "12.64",
+      "sha256": "abd9b0339722",
+      "sizeMb": "12.65",
       "releaseHistory": [
-        {
-          "seq": 11,
-          "androidVersionCode": 2077,
-          "swBuild": 77,
-          "sha256": "828dbc5dd4f7",
-          "sizeMb": "8.14",
-          "updatedAt": "2026-11-26T10:06:48Z",
-          "notes": [
-            "Interactive Thumb + 3-Finger (P-i-m-a) Fingerstyle, Pinch & Travis Coach (6 stages, X-Clearance lanes, Thumb Isolation &"
-          ]
-        },
         {
           "seq": 12,
           "androidVersionCode": 2078,
@@ -1874,36 +1864,36 @@
             "Millimeter Fretboard Viterbi, Auto GPU Sidecar & Spec-Exact GP/MIDI/XML",
             "31-Band Minimum-Phase EQ-Match FIR & Bit-Accurate Live .NAM Amp"
           ]
+        },
+        {
+          "seq": 61,
+          "androidVersionCode": 2130,
+          "swBuild": 169,
+          "sha256": "abd9b0339722",
+          "sizeMb": "12.65",
+          "updatedAt": "2026-12-15T00:58:47Z",
+          "notes": [
+            "LLabsSTUDIO Song Constructor (#gt_song=LLSONG1_) Handoff — Direct import of Song Constructor chords, scales, and anti-mud harmony parts straight into Jam Room loops, Theory neck, and Beat-Timeline 3D Highway.",
+            "-6 dBFS DI Auto-Gain & Wireless Guitar TX Support — 1-click 3s Hard-Strum -6 dBFS DI Auto-Gain, Weak-DI advisory, and 2.4G/5.8G Wireless TX + LuthierBug direct WebSocket receiver support."
+          ]
         }
       ],
-      "releaseSeq": 60,
-      "androidVersionCode": 2129,
-      "swBuild": 168,
-      "updatedAt": "2026-12-14T12:14:58Z",
+      "releaseSeq": 61,
+      "androidVersionCode": 2130,
+      "swBuild": 169,
+      "updatedAt": "2026-12-15T00:58:47Z",
       "whatsNew": [
-        "Continuous Beat-Timeline 3D Highway & 28 Hz 7/8-String Live Pitch Lock",
-        "Millimeter Fretboard Viterbi, Auto GPU Sidecar & Spec-Exact GP/MIDI/XML",
-        "31-Band Minimum-Phase EQ-Match FIR & Bit-Accurate Live .NAM Amp"
+        "LLabsSTUDIO Song Constructor (#gt_song=LLSONG1_) Handoff — Direct import of Song Constructor chords, scales, and anti-mud harmony parts straight into Jam Room loops, Theory neck, and Beat-Timeline 3D Highway.",
+        "-6 dBFS DI Auto-Gain & Wireless Guitar TX Support — 1-click 3s Hard-Strum -6 dBFS DI Auto-Gain, Weak-DI advisory, and 2.4G/5.8G Wireless TX + LuthierBug direct WebSocket receiver support."
       ]
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "0549f7806d89",
-      "sizeMb": "12.48",
+      "sha256": "07959fc1f0f5",
+      "sizeMb": "12.49",
       "releaseHistory": [
-        {
-          "seq": 8,
-          "androidVersionCode": 2059,
-          "swBuild": 59,
-          "sha256": "51e9d67c64c1",
-          "sizeMb": "8.81",
-          "updatedAt": "2026-11-26T00:14:35Z",
-          "notes": [
-            "Tap any What's New box in Suite Hub to see the last 5 updates"
-          ]
-        },
         {
           "seq": 9,
           "androidVersionCode": 2060,
@@ -2494,14 +2484,25 @@
           "notes": [
             "LLCAL1 Calibration Fix, iOS Full-Bandwidth Mic & Shared Native DSP Sync"
           ]
+        },
+        {
+          "seq": 58,
+          "androidVersionCode": 2119,
+          "swBuild": 131,
+          "sha256": "07959fc1f0f5",
+          "sizeMb": "12.49",
+          "updatedAt": "2026-12-15T00:58:47Z",
+          "notes": [
+            "-6 dBFS DI Auto-Gain & Wireless Guitar TX Support"
+          ]
         }
       ],
-      "releaseSeq": 57,
-      "androidVersionCode": 2118,
-      "swBuild": 130,
-      "updatedAt": "2026-12-14T12:14:58Z",
+      "releaseSeq": 58,
+      "androidVersionCode": 2119,
+      "swBuild": 131,
+      "updatedAt": "2026-12-15T00:58:47Z",
       "whatsNew": [
-        "LLCAL1 Calibration Fix, iOS Full-Bandwidth Mic & Shared Native DSP Sync"
+        "-6 dBFS DI Auto-Gain & Wireless Guitar TX Support"
       ]
     },
     "EARFORGE": {
@@ -3030,16 +3031,16 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "ea49a4c16303",
-      "sizeMb": "13.80",
-      "releaseSeq": 11,
-      "androidVersionCode": 2013,
-      "swBuild": 13,
-      "updatedAt": "2026-12-14T12:14:58Z",
+      "sha256": "245a9cf004ec",
+      "sizeMb": "13.88",
+      "releaseSeq": 12,
+      "androidVersionCode": 2014,
+      "swBuild": 14,
+      "updatedAt": "2026-12-15T00:58:47Z",
       "whatsNew": [
-        "Exact LLCAL1 Recording Alignment, 2-Stage PDC & Lock-Free VST SHM",
-        "Sample-Rate-Invariant .NAM, 8x–10x WASM SIMD128 & Clarity Fixes",
-        "Millimeter Fretboard Solver, Drop-C/8-Str Chug Onsets & LLTAB1_ v3"
+        "Docked 3-Mode Song Constructor & FretForge LLSONG1_ Bridge",
+        "Human Feel Guard (40%) & Optional 10s Studio Readiness",
+        "Live Mix-Guard HUD, Peek Full Band & Anti-Fizz Rig Suite"
       ],
       "releaseHistory": [
         {
@@ -3178,6 +3179,19 @@
             "Sample-Rate-Invariant .NAM, 8x–10x WASM SIMD128 & Clarity Fixes",
             "Millimeter Fretboard Solver, Drop-C/8-Str Chug Onsets & LLTAB1_ v3"
           ]
+        },
+        {
+          "seq": 12,
+          "androidVersionCode": 2014,
+          "swBuild": 14,
+          "sha256": "245a9cf004ec",
+          "sizeMb": "13.88",
+          "updatedAt": "2026-12-15T00:58:47Z",
+          "notes": [
+            "Docked 3-Mode Song Constructor & FretForge LLSONG1_ Bridge",
+            "Human Feel Guard (40%) & Optional 10s Studio Readiness",
+            "Live Mix-Guard HUD, Peek Full Band & Anti-Fizz Rig Suite"
+          ]
         }
       ]
     }
@@ -3185,18 +3199,18 @@
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 47,
+      "seq": 48,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "e8d14273f710",
-      "sizeMb": "92.27",
-      "updatedAt": "2026-12-14T12:14:58Z",
+      "sha256": "9c2335bb6321",
+      "sizeMb": "92.50",
+      "updatedAt": "2026-12-15T00:58:47Z",
       "notes": [
-        "Exact LLCAL1 Recording Alignment, 2-Stage PDC & Lock-Free VST SHM",
-        "LLCAL1 Calibration Fix, iOS Full-Bandwidth Mic & Shared Native DSP Sync",
-        "Continuous Beat-Timeline 3D Highway & 28 Hz 7/8-String Live Pitch Lock",
-        "0-Sample Hybrid Partitioned Cab IR, Coherent Drop-D & ASIO/AAudio Polish",
-        "Desktop Zero-Delay ASIO/WASAPI, 35-Param Live VST SHM & COOP/COEP"
+        "Docked 3-Mode Song Constructor & FretForge LLSONG1_ Bridge",
+        "-6 dBFS DI Auto-Gain & Wireless Guitar TX Support",
+        "LLabsSTUDIO Song Constructor (#gt_song=LLSONG1_) Handoff — Direct import of Song Constructor chords, scales, and anti-mud harmony parts straight into Jam Room loops, Theory neck, and Beat-Timeline 3D Highway.",
+        "Carnivore Modern High-Gain Speaker & 7\" Cab Condenser IR",
+        "LuthierBug ESP32-S3 Zero-Dongle Wi-Fi Guitar Bug Plans"
       ],
       "releaseHistory": [
         {
@@ -3725,15 +3739,29 @@
             "0-Sample Hybrid Partitioned Cab IR, Coherent Drop-D & ASIO/AAudio Polish",
             "Desktop Zero-Delay ASIO/WASAPI, 35-Param Live VST SHM & COOP/COEP"
           ]
+        },
+        {
+          "seq": 48,
+          "version": "1.1.0",
+          "sha256": "9c2335bb6321",
+          "sizeMb": "92.50",
+          "updatedAt": "2026-12-15T00:58:47Z",
+          "notes": [
+            "Docked 3-Mode Song Constructor & FretForge LLSONG1_ Bridge",
+            "-6 dBFS DI Auto-Gain & Wireless Guitar TX Support",
+            "LLabsSTUDIO Song Constructor (#gt_song=LLSONG1_) Handoff — Direct import of Song Constructor chords, scales, and anti-mud harmony parts straight into Jam Room loops, Theory neck, and Beat-Timeline 3D Highway.",
+            "Carnivore Modern High-Gain Speaker & 7\" Cab Condenser IR",
+            "LuthierBug ESP32-S3 Zero-Dongle Wi-Fi Guitar Bug Plans"
+          ]
         }
       ]
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-14T12:15:00Z",
+    "updatedAt": "2026-12-15T00:58:48Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "⚡ ZERO-DELAY MONITORING, BIT-ACCURATE .NAM TONE & STUDIO-GRADE TAB ENGINE",
-    "summary": "All 5 LuthierLabs Suite apps upgrade to 0-sample hybrid partitioned Cab IRs, lock-free ASRC/SHM/PDC low-latency audio, sample-rate-invariant .NAM & WASM SIMD128 bit-accurate parity (-107.9 dB), a unified Millimeter Fretboard Viterbi Solver, Drop-C/8-String 28 Hz polyphonic TAB transcription, Continuous Beat-Timeline 3D Highway, and spec-exact GP3/4/5/7/8, Mode-4/MPE MIDI & MusicXML importers.",
+    "highlightsTitle": "🎛️ STUDIO ENGINEER & ANTI-FIZZ TONE PACK + WIRELESS LUTHIERBUG + SONG CONSTRUCTOR",
+    "summary": "All 5 LuthierLabs Suite apps gain -6 dBFS Amp-Sim DI Auto-Gain, off-the-shelf 2.4G/5.8G Wireless Guitar TX & DIY ESP32-S3 LuthierBug CAD/Firmware, ToneForge Anti-Fizz Carnivore Speaker + 7\" Cab Condenser IR + Pre-Amp 10-Band EQ + Real Amp FX-Return Modes + Live Mix-Guard HUD & 3-Variant .NAM Packs, and LLabsSTUDIO's docked Song Constructor + Guitar Wall Human Feel Guard (40%) & 10s Studio Readiness.",
     "latestHighlights": [],
     "totalItems": 0,
     "apps": {}
@@ -3743,9 +3771,9 @@
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "de1f67c8d026",
+      "sha256": "7bc8119ae728",
       "sizeMb": "0.48",
-      "updatedAt": "2026-12-14T12:14:58Z"
+      "updatedAt": "2026-12-15T00:58:47Z"
     },
     "mac": {
       "version": "2.1.0",
