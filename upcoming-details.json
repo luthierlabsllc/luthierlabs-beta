@@ -1,7 +1,7 @@
 {
   "releaseWindow": "Queued for Next Build Wave",
-  "highlightsTitle": "🎙️ ANDROID BACKGROUND MIC AUTO-RELEASE (ALL 5 APPS) + DIY LUTHIERBUG 3D BLUEPRINT, PART LINKS & 8-STEP BUILD GUIDE",
-  "summary": "Fixes background microphone retention when switching apps or pressing Home across all 5 LuthierLabs Android/Web apps (closing native AAudio streams in MainActivity.onStop() and pausing WebAudio tracks/contexts cleanly), upgrades GuitarForge's DIY LuthierBug studio with direct part buy links, an interactive 3D print/exploded blueprint viewer, and a printable 8-step build manual, and ships clarified Wireless Guitar Hardware Guides across all 5 apps on Google Play Internal Testing.",
+  "highlightsTitle": "🧭 PORTRAIT TABLET & MOBILE TOP BEZEL FIT — KEEP TOUR & SETTINGS ON-SCREEN (ALL 5 APPS)",
+  "summary": "Fixes the First-Visit Guided Tour ('Start here!') button and Settings button getting pushed off the right edge of the top bezel on portrait tablets and phones across all 5 LuthierLabs apps, preserving bezel scroll position across boot re-renders.",
   "latestHighlights": [],
   "apps": {}
 }

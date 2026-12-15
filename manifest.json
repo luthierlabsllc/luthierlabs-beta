@@ -1,28 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-15T09:29:08Z",
+  "updatedAt": "2026-12-15T10:10:35Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "99cad932547e",
+      "sha256": "ae8a4bd22b8e",
       "sizeMb": "9.08",
       "releaseHistory": [
-        {
-          "seq": 29,
-          "androidVersionCode": 2134,
-          "swBuild": 790,
-          "sha256": "c175b1df3d06",
-          "sizeMb": "9.62",
-          "updatedAt": "2026-11-27T01:43:06Z",
-          "notes": [
-            "Synced Spatial Bench 1:1 with Schematic & EQ: exact 1–5+ pot count (incl. PTB Bass Cut, Strat Dual Tone & LP 2V+2T), 6-l",
-            "Added live Switch Position + DPDT + Active Flashing Path + loaded Jack Output kΩ strip in Spatial Bench with matching pi",
-            "Fixed React state-sync ordering so knob drags, switch clicks & preset loads update Spatial Bench and Schematic identical"
-          ]
-        },
         {
           "seq": 30,
           "androidVersionCode": 2135,
@@ -625,34 +612,34 @@
           "notes": [
             "Add BOM vendor links, interactive 3D print blueprint, 8-step build guide & Suite background mic auto-release"
           ]
+        },
+        {
+          "seq": 79,
+          "androidVersionCode": 2190,
+          "swBuild": 865,
+          "sha256": "ae8a4bd22b8e",
+          "sizeMb": "9.08",
+          "updatedAt": "2026-12-15T10:10:35Z",
+          "notes": [
+            "Keep Tour & Settings on-screen on portrait tablets and preserve scroll across refreshBezel"
+          ]
         }
       ],
-      "releaseSeq": 78,
-      "androidVersionCode": 2189,
-      "swBuild": 864,
-      "updatedAt": "2026-12-15T09:29:08Z",
+      "releaseSeq": 79,
+      "androidVersionCode": 2190,
+      "swBuild": 865,
+      "updatedAt": "2026-12-15T10:10:35Z",
       "whatsNew": [
-        "Add BOM vendor links, interactive 3D print blueprint, 8-step build guide & Suite background mic auto-release"
+        "Keep Tour & Settings on-screen on portrait tablets and preserve scroll across refreshBezel"
       ]
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "c8cd2c650dc9",
+      "sha256": "ac89dc4b194a",
       "sizeMb": "13.06",
       "releaseHistory": [
-        {
-          "seq": 11,
-          "androidVersionCode": 2053,
-          "swBuild": 462,
-          "sha256": "05fc029f432b",
-          "sizeMb": "8.36",
-          "updatedAt": "2026-11-26T13:23:46Z",
-          "notes": [
-            "Synced Suite Omnibox, Back/Escape modal stack, multi-page PDF export & Vellum contrast fixes"
-          ]
-        },
         {
           "seq": 12,
           "androidVersionCode": 2054,
@@ -1250,34 +1237,34 @@
           "notes": [
             "Auto-release native AAudio & live monitor on Android onStop/background"
           ]
+        },
+        {
+          "seq": 61,
+          "androidVersionCode": 2108,
+          "swBuild": 564,
+          "sha256": "ac89dc4b194a",
+          "sizeMb": "13.06",
+          "updatedAt": "2026-12-15T10:10:35Z",
+          "notes": [
+            "Keep Tour & Settings on-screen on portrait tablets and preserve scroll across refreshBezel"
+          ]
         }
       ],
-      "releaseSeq": 60,
-      "androidVersionCode": 2107,
-      "swBuild": 563,
-      "updatedAt": "2026-12-15T09:29:08Z",
+      "releaseSeq": 61,
+      "androidVersionCode": 2108,
+      "swBuild": 564,
+      "updatedAt": "2026-12-15T10:10:35Z",
       "whatsNew": [
-        "Auto-release native AAudio & live monitor on Android onStop/background"
+        "Keep Tour & Settings on-screen on portrait tablets and preserve scroll across refreshBezel"
       ]
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "217d0e946db7",
+      "sha256": "9c83352a25c0",
       "sizeMb": "12.67",
       "releaseHistory": [
-        {
-          "seq": 14,
-          "androidVersionCode": 2080,
-          "swBuild": 80,
-          "sha256": "c6d798e397ad",
-          "sizeMb": "8.15",
-          "updatedAt": "2026-11-26T14:10:06Z",
-          "notes": [
-            "Synced Guitar Pro ScoreForge button, importer Escape/backdrop close & raw Hi-Z Pocket Strobe widget"
-          ]
-        },
         {
           "seq": 15,
           "androidVersionCode": 2081,
@@ -1869,35 +1856,34 @@
           "notes": [
             "Auto-release mic & amp monitor on Android onStop/background"
           ]
+        },
+        {
+          "seq": 64,
+          "androidVersionCode": 2133,
+          "swBuild": 172,
+          "sha256": "9c83352a25c0",
+          "sizeMb": "12.67",
+          "updatedAt": "2026-12-15T10:10:35Z",
+          "notes": [
+            "Keep Tour & Settings on-screen on portrait tablets and preserve scroll across refreshBezel"
+          ]
         }
       ],
-      "releaseSeq": 63,
-      "androidVersionCode": 2132,
-      "swBuild": 171,
-      "updatedAt": "2026-12-15T09:29:08Z",
+      "releaseSeq": 64,
+      "androidVersionCode": 2133,
+      "swBuild": 172,
+      "updatedAt": "2026-12-15T10:10:35Z",
       "whatsNew": [
-        "Auto-release mic & amp monitor on Android onStop/background"
+        "Keep Tour & Settings on-screen on portrait tablets and preserve scroll across refreshBezel"
       ]
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "f494ab6e4823",
+      "sha256": "90f09269fba5",
       "sizeMb": "12.49",
       "releaseHistory": [
-        {
-          "seq": 10,
-          "androidVersionCode": 2061,
-          "swBuild": 61,
-          "sha256": "fda2d098668a",
-          "sizeMb": "8.83",
-          "updatedAt": "2026-11-26T02:48:59Z",
-          "notes": [
-            "Added labeled Report Issue button & Phone Toolbox flight log entry",
-            "Diagnostics now attach live tuning, slider & String Health state"
-          ]
-        },
         {
           "seq": 11,
           "androidVersionCode": 2062,
@@ -2485,14 +2471,25 @@
           "notes": [
             "Auto-release native AAudio & WebAudio mic on Android onStop/background"
           ]
+        },
+        {
+          "seq": 60,
+          "androidVersionCode": 2121,
+          "swBuild": 133,
+          "sha256": "90f09269fba5",
+          "sizeMb": "12.49",
+          "updatedAt": "2026-12-15T10:10:35Z",
+          "notes": [
+            "Keep Tour & Settings on-screen on portrait tablets and preserve scroll across refreshBezel"
+          ]
         }
       ],
-      "releaseSeq": 59,
-      "androidVersionCode": 2120,
-      "swBuild": 132,
-      "updatedAt": "2026-12-15T09:29:08Z",
+      "releaseSeq": 60,
+      "androidVersionCode": 2121,
+      "swBuild": 133,
+      "updatedAt": "2026-12-15T10:10:35Z",
       "whatsNew": [
-        "Auto-release native AAudio & WebAudio mic on Android onStop/background"
+        "Keep Tour & Settings on-screen on portrait tablets and preserve scroll across refreshBezel"
       ]
     },
     "EARFORGE": {
@@ -3021,14 +3018,14 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "464c3f8ae0c1",
+      "sha256": "363f174a5869",
       "sizeMb": "13.88",
-      "releaseSeq": 13,
-      "androidVersionCode": 2016,
-      "swBuild": 15,
-      "updatedAt": "2026-12-15T09:29:08Z",
+      "releaseSeq": 14,
+      "androidVersionCode": 2017,
+      "swBuild": 16,
+      "updatedAt": "2026-12-15T10:10:35Z",
       "whatsNew": [
-        "Auto-release native AAudio & live monitor on Android onStop/background"
+        "Keep Tour & Settings on-screen on portrait tablets and preserve scroll across refreshBezel"
       ],
       "releaseHistory": [
         {
@@ -3191,6 +3188,17 @@
           "notes": [
             "Auto-release native AAudio & live monitor on Android onStop/background"
           ]
+        },
+        {
+          "seq": 14,
+          "androidVersionCode": 2017,
+          "swBuild": 16,
+          "sha256": "363f174a5869",
+          "sizeMb": "13.88",
+          "updatedAt": "2026-12-15T10:10:35Z",
+          "notes": [
+            "Keep Tour & Settings on-screen on portrait tablets and preserve scroll across refreshBezel"
+          ]
         }
       ]
     }
@@ -3198,17 +3206,14 @@
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 49,
+      "seq": 50,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "0d2a0482d398",
+      "sha256": "80bbea38da2d",
       "sizeMb": "92.53",
-      "updatedAt": "2026-12-15T09:29:08Z",
+      "updatedAt": "2026-12-15T10:10:35Z",
       "notes": [
-        "Auto-release native AAudio & live monitor on Android onStop/background",
-        "Auto-release native AAudio & WebAudio mic on Android onStop/background",
-        "Auto-release mic & amp monitor on Android onStop/background",
-        "Add BOM vendor links, interactive 3D print blueprint, 8-step build guide & Suite background mic auto-release"
+        "Keep Tour & Settings on-screen on portrait tablets and preserve scroll across refreshBezel"
       ],
       "releaseHistory": [
         {
@@ -3764,15 +3769,25 @@
             "Auto-release mic & amp monitor on Android onStop/background",
             "Add BOM vendor links, interactive 3D print blueprint, 8-step build guide & Suite background mic auto-release"
           ]
+        },
+        {
+          "seq": 50,
+          "version": "1.1.0",
+          "sha256": "80bbea38da2d",
+          "sizeMb": "92.53",
+          "updatedAt": "2026-12-15T10:10:35Z",
+          "notes": [
+            "Keep Tour & Settings on-screen on portrait tablets and preserve scroll across refreshBezel"
+          ]
         }
       ]
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-15T09:29:09Z",
+    "updatedAt": "2026-12-15T10:10:36Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "🎙️ ANDROID BACKGROUND MIC AUTO-RELEASE (ALL 5 APPS) + DIY LUTHIERBUG 3D BLUEPRINT, PART LINKS & 8-STEP BUILD GUIDE",
-    "summary": "Fixes background microphone retention when switching apps or pressing Home across all 5 LuthierLabs Android/Web apps (closing native AAudio streams in MainActivity.onStop() and pausing WebAudio tracks/contexts cleanly), upgrades GuitarForge's DIY LuthierBug studio with direct part buy links, an interactive 3D print/exploded blueprint viewer, and a printable 8-step build manual, and ships clarified Wireless Guitar Hardware Guides across all 5 apps on Google Play Internal Testing.",
+    "highlightsTitle": "🧭 PORTRAIT TABLET & MOBILE TOP BEZEL FIT — KEEP TOUR & SETTINGS ON-SCREEN (ALL 5 APPS)",
+    "summary": "Fixes the First-Visit Guided Tour ('Start here!') button and Settings button getting pushed off the right edge of the top bezel on portrait tablets and phones across all 5 LuthierLabs apps, preserving bezel scroll position across boot re-renders.",
     "latestHighlights": [],
     "totalItems": 0,
     "apps": {}
@@ -3782,9 +3797,9 @@
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "f4e2d6d29ddd",
+      "sha256": "dcc386f3f27f",
       "sizeMb": "0.48",
-      "updatedAt": "2026-12-15T09:29:08Z"
+      "updatedAt": "2026-12-15T10:10:35Z"
     },
     "mac": {
       "version": "2.1.0",
