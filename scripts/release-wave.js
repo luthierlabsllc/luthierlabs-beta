@@ -246,7 +246,7 @@ function resolveWavePlayTargets(toBuild, opts, saStatusOverride) {
   }
 
   const queuedIds = new Set((Array.isArray(toBuild) ? toBuild : []).map((t) => (typeof t === 'string' ? t : t.appId)));
-  const enrolled = o.playApps ? Array.from(o.playApps) : PlayPublisher.getReleasedStoreAppIds(PROJECTS_DIR);
+  const enrolled = o.playApps ? Array.from(o.playApps) : PlayPublisher.getReleasedStoreAppIds(PROJECTS_DIR, track);
   const candidates = enrolled.filter((id) => queuedIds.has(id));
 
   if (candidates.length === 0) {

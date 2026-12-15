@@ -1,6 +1,6 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-15T04:39:21Z",
+  "updatedAt": "2026-12-15T06:42:12Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
@@ -3756,13 +3756,117 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-15T04:39:22Z",
+    "updatedAt": "2026-12-15T06:42:12Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "🎶 FRETFORGE SCALE-TO-SOLO MUSICAL PHRASING ACADEMY, LIVE BEND COACH & JAM SPACE/DYNAMICS COACH",
-    "summary": "FretForge adds a 6-lesson Scale-to-Solo Musical Phrasing track (16 Academy lessons total) with toggleable Minor/Major Box-1 3-Root-Octave neck maps, a Reference-First Live Bend Pitch-Match Coach for the 3 primary Box-1 whole-step bends (±15¢ green lock), 6 playable 3D Highway Phrasing Etudes (58 drills) + a new From Scale Shapes to Musical Solos Goal Path, a live Jam Room Phrasing Coach (Listen-First 4-bar count-in, Comma/Period rest classifier, Touch dB & Register arc meters), and a full third-party name scrub with an automated IP-safety guard.",
-    "latestHighlights": [],
-    "totalItems": 0,
-    "apps": {}
+    "highlightsTitle": "📡 WIRELESS GUITAR HARDWARE GUIDE ACCURACY & FULL 5-APP PLAY INTERNAL TESTING ENROLLMENT",
+    "summary": "Clarifies the in-app Wireless Guitar Hardware Guide across all 5 LuthierLabs apps (distinguishing 1/4\" 5.8G/2.4G guitar bugs paired with compact USB-C Hi-Z interfaces from 1-plug USB-C 2.4G RX kits) and enables automated Google Play Internal Testing builds for all 5 Suite apps.",
+    "latestHighlights": [
+      "📡 Clearer Wireless Guitar Guide (All 5 Apps): Puts 5.8G/2.4G 1/4\" guitar bugs (Lekato WS-50/WS-90, M-VAVE WP-5G, Xvive A58/U2, NUX B-5RC, Boss WL-20, Spark LINK) + compact USB-C Hi-Z interface first, and separates true 1-plug USB-C RX kits (Rode, DJI, Hollyland, Comica + 1/4\"→3.5mm cable).",
+      "🚀 Full 5-App Google Play Internal Testing Automation: GuitarForge, ToneForge, LLabsSTUDIO, FretForge, and Precision Strobe are all enrolled on Play Internal Testing via playInternalTestingApps while preserving WAVE_2_STROBE_FRETFORGE public rollout gating."
+    ],
+    "totalItems": 5,
+    "apps": {
+      "TONEFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "b083b7d",
+            "dateIso": "2026-12-14T23:41:48-07:00",
+            "subject": "chore(audio-io,play): clarify 1/4-inch vs USB-C wireless guitar guide & enable 5-app Play internal testing"
+          }
+        ],
+        "publishedSwBuild": 562,
+        "targetSwBuild": 563,
+        "updatedAt": "2026-12-14T23:41:48-07:00",
+        "items": [
+          {
+            "tag": "QUEUED UPDATE",
+            "title": "clarify 1/4-inch vs USB-C wireless guitar guide & enable 5-app Play internal testing",
+            "detail": "Verified in repo (b083b7d) and queued for the next build & Fly.io wave."
+          }
+        ]
+      },
+      "FRETFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "1233308",
+            "dateIso": "2026-12-14T23:41:46-07:00",
+            "subject": "chore(audio-io,play): clarify 1/4-inch vs USB-C wireless guitar guide & enable 5-app Play internal testing"
+          }
+        ],
+        "publishedSwBuild": 170,
+        "targetSwBuild": 171,
+        "updatedAt": "2026-12-14T23:41:46-07:00",
+        "items": [
+          {
+            "tag": "QUEUED UPDATE",
+            "title": "clarify 1/4-inch vs USB-C wireless guitar guide & enable 5-app Play internal testing",
+            "detail": "Verified in repo (1233308) and queued for the next build & Fly.io wave."
+          }
+        ]
+      },
+      "GUITARFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "89099a8",
+            "dateIso": "2026-12-14T23:41:50-07:00",
+            "subject": "chore(audio-io,play): clarify wireless guitar hardware guide, enable all-5 Play internal testing & update GEMINI.md"
+          }
+        ],
+        "publishedSwBuild": 863,
+        "targetSwBuild": 864,
+        "updatedAt": "2026-12-14T23:41:50-07:00",
+        "items": [
+          {
+            "tag": "QUEUED UPDATE",
+            "title": "clarify wireless guitar hardware guide, enable all-5 Play internal testing & update GEMINI.md",
+            "detail": "Verified in repo (89099a8) and queued for the next build & Fly.io wave."
+          }
+        ]
+      },
+      "PRECISION_STROBE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "8df6771",
+            "dateIso": "2026-12-14T23:41:44-07:00",
+            "subject": "chore(audio-io,play): clarify 1/4-inch vs USB-C wireless guitar guide & enable 5-app Play internal testing"
+          }
+        ],
+        "publishedSwBuild": 131,
+        "targetSwBuild": 132,
+        "updatedAt": "2026-12-14T23:41:44-07:00",
+        "items": [
+          {
+            "tag": "QUEUED UPDATE",
+            "title": "clarify 1/4-inch vs USB-C wireless guitar guide & enable 5-app Play internal testing",
+            "detail": "Verified in repo (8df6771) and queued for the next build & Fly.io wave."
+          }
+        ]
+      },
+      "LLABS_STUDIO": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "449d1ca",
+            "dateIso": "2026-12-14T23:41:41-07:00",
+            "subject": "chore(audio-io,play): clarify 1/4-inch vs USB-C wireless guitar guide & enable 5-app Play internal testing"
+          }
+        ],
+        "publishedSwBuild": 14,
+        "targetSwBuild": 15,
+        "updatedAt": "2026-12-14T23:41:41-07:00",
+        "items": [
+          {
+            "tag": "QUEUED UPDATE",
+            "title": "clarify 1/4-inch vs USB-C wireless guitar guide & enable 5-app Play internal testing",
+            "detail": "Verified in repo (449d1ca) and queued for the next build & Fly.io wave."
+          }
+        ]
+      }
+    }
   },
   "plugins": {
     "win": {
