@@ -1,6 +1,6 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-15T10:10:35Z",
+  "updatedAt": "2026-12-15T10:52:02Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
@@ -3784,13 +3784,99 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-15T10:10:36Z",
+    "updatedAt": "2026-12-15T10:52:02Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "🧭 PORTRAIT TABLET & MOBILE TOP BEZEL FIT — KEEP TOUR & SETTINGS ON-SCREEN (ALL 5 APPS)",
-    "summary": "Fixes the First-Visit Guided Tour ('Start here!') button and Settings button getting pushed off the right edge of the top bezel on portrait tablets and phones across all 5 LuthierLabs apps, preserving bezel scroll position across boot re-renders.",
-    "latestHighlights": [],
-    "totalItems": 0,
-    "apps": {}
+    "highlightsTitle": "📱 MULTI-APP GOOGLE PLAY STORE COEXISTENCE FIX & SUITE SYNC HARDENING (ALL 5 APPS)",
+    "summary": "Removes the colliding global SUITE_PREFS_SYNC Android manifest permission that caused INSTALL_FAILED_DUPLICATE_PERMISSION when installing multiple LuthierLabs apps from Google Play App Signing, replacing it with kernel-enforced Binder UID package allowlisting in SuiteSharedPrefsProvider across all 5 apps.",
+    "latestHighlights": [
+      "Fix multi-app Google Play Store install failure (INSTALL_FAILED_DUPLICATE_PERMISSION) so all 5 LuthierLabs apps install side-by-side cleanly",
+      "Enforce Binder UID + LuthierLabs package allowlist & JSON payload validation inside SuiteSharedPrefsProvider across all 5 Android apps",
+      "Add automated .AAB manifest guard in publish-google-play.js and local-build-pipeline.test.js to prevent shared manifest permission regressions"
+    ],
+    "totalItems": 6,
+    "apps": {
+      "TONEFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "e79161f",
+            "dateIso": "2026-12-15T03:51:38-07:00",
+            "subject": "fix(android): remove colliding SUITE_PREFS_SYNC manifest permission & enforce Binder UID allowlist in SuiteSharedPrefsProvider"
+          }
+        ],
+        "publishedSwBuild": 564,
+        "targetSwBuild": 565,
+        "updatedAt": "2026-12-15T03:51:38-07:00",
+        "items": [
+          "Fix Google Play multi-app install conflict by removing shared SUITE_PREFS_SYNC manifest permission and enforcing Binder UID allowlist in SuiteSharedPrefsProvider"
+        ]
+      },
+      "FRETFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "d98d03a",
+            "dateIso": "2026-12-15T03:51:36-07:00",
+            "subject": "fix(android): remove colliding SUITE_PREFS_SYNC manifest permission & enforce Binder UID allowlist in SuiteSharedPrefsProvider"
+          }
+        ],
+        "publishedSwBuild": 172,
+        "targetSwBuild": 173,
+        "updatedAt": "2026-12-15T03:51:36-07:00",
+        "items": [
+          "Fix Google Play multi-app install conflict by removing shared SUITE_PREFS_SYNC manifest permission and enforcing Binder UID allowlist in SuiteSharedPrefsProvider"
+        ]
+      },
+      "GUITARFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "ed4789b",
+            "dateIso": "2026-12-15T03:51:40-07:00",
+            "subject": "fix(android,play): fix multi-app Play Store INSTALL_FAILED_DUPLICATE_PERMISSION across all 5 apps, add AAB guard & update GEMINI.md"
+          }
+        ],
+        "publishedSwBuild": 865,
+        "targetSwBuild": 866,
+        "updatedAt": "2026-12-15T03:51:40-07:00",
+        "items": [
+          "Fix Google Play multi-app install conflict by removing shared SUITE_PREFS_SYNC manifest permission and enforcing Binder UID allowlist in SuiteSharedPrefsProvider",
+          "Add automated Play .AAB safety guard & pipeline regression test blocking duplicate cross-app manifest permissions"
+        ]
+      },
+      "PRECISION_STROBE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "66ba913",
+            "dateIso": "2026-12-15T03:51:34-07:00",
+            "subject": "fix(android): remove colliding SUITE_PREFS_SYNC manifest permission & enforce Binder UID allowlist in SuiteSharedPrefsProvider"
+          }
+        ],
+        "publishedSwBuild": 133,
+        "targetSwBuild": 134,
+        "updatedAt": "2026-12-15T03:51:34-07:00",
+        "items": [
+          "Fix Google Play multi-app install conflict by removing shared SUITE_PREFS_SYNC manifest permission and enforcing Binder UID allowlist in SuiteSharedPrefsProvider"
+        ]
+      },
+      "LLABS_STUDIO": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "fa54baa",
+            "dateIso": "2026-12-15T03:51:32-07:00",
+            "subject": "fix(android): remove colliding SUITE_PREFS_SYNC manifest permission & enforce Binder UID allowlist in SuiteSharedPrefsProvider"
+          }
+        ],
+        "publishedSwBuild": 16,
+        "targetSwBuild": 17,
+        "updatedAt": "2026-12-15T03:51:32-07:00",
+        "items": [
+          "Fix Google Play multi-app install conflict by removing shared SUITE_PREFS_SYNC manifest permission and enforcing Binder UID allowlist in SuiteSharedPrefsProvider"
+        ]
+      }
+    }
   },
   "plugins": {
     "win": {
