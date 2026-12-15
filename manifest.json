@@ -1,28 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-15T10:52:02Z",
+  "updatedAt": "2026-12-15T12:00:15Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "ae8a4bd22b8e",
+      "sha256": "6e57b3f6804b",
       "sizeMb": "9.08",
       "releaseHistory": [
-        {
-          "seq": 30,
-          "androidVersionCode": 2135,
-          "swBuild": 791,
-          "sha256": "9b9c897ee413",
-          "sizeMb": "9.63",
-          "updatedAt": "2026-11-27T02:09:38Z",
-          "notes": [
-            "Added scale-length Natural Harmonics on all 6 strings (⟨12⟩, ⟨7⟩, ⟨5⟩, ⟨3.9⟩, ⟨19⟩, ⟨24⟩ + H2–H7 Pinch Zones) with exact",
-            "Auto-synced Spatial Bench scale length to the selected guitar model (24.00\" Jaguar, 24.75\" Gibson LP/SG/335, 25.00\" PRS,",
-            "Added clickable bell-chime harmonic auditioning on every string diamond with pickup magnetic node-scoop physics & live p"
-          ]
-        },
         {
           "seq": 31,
           "androidVersionCode": 2136,
@@ -623,36 +610,44 @@
           "notes": [
             "Keep Tour & Settings on-screen on portrait tablets and preserve scroll across refreshBezel"
           ]
+        },
+        {
+          "seq": 80,
+          "androidVersionCode": 2192,
+          "swBuild": 866,
+          "sha256": "6e57b3f6804b",
+          "sizeMb": "9.08",
+          "updatedAt": "2026-12-15T12:00:15Z",
+          "notes": [
+            "Fix multi-app Play Store INSTALL_FAILED_DUPLICATE_PERMISSION across all 5 apps, add AAB guard & update GEMINI.md",
+            "Keep Tour & Settings on-screen on portrait tablets and preserve scroll across refreshBezel",
+            "Add BOM vendor links, interactive 3D print blueprint, 8-step build guide & Suite background mic auto-release",
+            "Clarify wireless guitar hardware guide, enable all-5 Play internal testing & update GEMINI.md",
+            "Add LuthierBug ESP32-S3 wireless CAD/firmware, -6 dBFS DI Auto-Gain & Engineer Tone Pack sync",
+            "Harden lazy-boot CDP static server keep-alive & SW bypass"
+          ]
         }
       ],
-      "releaseSeq": 79,
-      "androidVersionCode": 2190,
-      "swBuild": 865,
-      "updatedAt": "2026-12-15T10:10:35Z",
+      "releaseSeq": 80,
+      "androidVersionCode": 2192,
+      "swBuild": 866,
+      "updatedAt": "2026-12-15T12:00:15Z",
       "whatsNew": [
-        "Keep Tour & Settings on-screen on portrait tablets and preserve scroll across refreshBezel"
+        "Fix multi-app Play Store INSTALL_FAILED_DUPLICATE_PERMISSION across all 5 apps, add AAB guard & update GEMINI.md",
+        "Keep Tour & Settings on-screen on portrait tablets and preserve scroll across refreshBezel",
+        "Add BOM vendor links, interactive 3D print blueprint, 8-step build guide & Suite background mic auto-release",
+        "Clarify wireless guitar hardware guide, enable all-5 Play internal testing & update GEMINI.md",
+        "Add LuthierBug ESP32-S3 wireless CAD/firmware, -6 dBFS DI Auto-Gain & Engineer Tone Pack sync",
+        "Harden lazy-boot CDP static server keep-alive & SW bypass"
       ]
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "ac89dc4b194a",
+      "sha256": "494b1f6087f6",
       "sizeMb": "13.06",
       "releaseHistory": [
-        {
-          "seq": 12,
-          "androidVersionCode": 2054,
-          "swBuild": 463,
-          "sha256": "ac634f02141d",
-          "sizeMb": "8.37",
-          "updatedAt": "2026-11-26T14:10:06Z",
-          "notes": [
-            "Fixed 7/8-string ERG & Baritone/Banjo/Uke presets plus Presence, Klon Treble, Muff Tilt & Fluence -6 dB DSP",
-            "Fixed Silent Tuner screen unmute, custom .NAM/IR live monitor, Stereo ADT custom amps & HoloRoom LUFS",
-            "Fixed .tfproj/.llbundle full session restore, GP->ScoreForge button, modal Back/Escape & Daylight Vellum contrast"
-          ]
-        },
         {
           "seq": 13,
           "androidVersionCode": 2055,
@@ -1248,36 +1243,44 @@
           "notes": [
             "Keep Tour & Settings on-screen on portrait tablets and preserve scroll across refreshBezel"
           ]
+        },
+        {
+          "seq": 62,
+          "androidVersionCode": 2110,
+          "swBuild": 565,
+          "sha256": "494b1f6087f6",
+          "sizeMb": "13.06",
+          "updatedAt": "2026-12-15T12:00:15Z",
+          "notes": [
+            "Remove colliding SUITE_PREFS_SYNC manifest permission & enforce Binder UID allowlist in SuiteSharedPrefsProvider",
+            "Keep Tour & Settings on-screen on portrait tablets and preserve scroll across refreshBezel",
+            "Auto-release native AAudio & live monitor on Android onStop/background",
+            "Clarify 1/4-inch vs USB-C wireless guitar guide & enable 5-app Play internal testing",
+            "Add Studio Engineer Anti-Fizz Tone Pack, Mix-Guard HUD, Pre-EQ10, FX-Return & Wireless TX",
+            "Prioritize host automation & MIDI CC over live SHM resync"
+          ]
         }
       ],
-      "releaseSeq": 61,
-      "androidVersionCode": 2108,
-      "swBuild": 564,
-      "updatedAt": "2026-12-15T10:10:35Z",
+      "releaseSeq": 62,
+      "androidVersionCode": 2110,
+      "swBuild": 565,
+      "updatedAt": "2026-12-15T12:00:15Z",
       "whatsNew": [
-        "Keep Tour & Settings on-screen on portrait tablets and preserve scroll across refreshBezel"
+        "Remove colliding SUITE_PREFS_SYNC manifest permission & enforce Binder UID allowlist in SuiteSharedPrefsProvider",
+        "Keep Tour & Settings on-screen on portrait tablets and preserve scroll across refreshBezel",
+        "Auto-release native AAudio & live monitor on Android onStop/background",
+        "Clarify 1/4-inch vs USB-C wireless guitar guide & enable 5-app Play internal testing",
+        "Add Studio Engineer Anti-Fizz Tone Pack, Mix-Guard HUD, Pre-EQ10, FX-Return & Wireless TX",
+        "Prioritize host automation & MIDI CC over live SHM resync"
       ]
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "9c83352a25c0",
+      "sha256": "434cc9248503",
       "sizeMb": "12.67",
       "releaseHistory": [
-        {
-          "seq": 15,
-          "androidVersionCode": 2081,
-          "swBuild": 81,
-          "sha256": "e81216d4504c",
-          "sizeMb": "8.16",
-          "updatedAt": "2026-11-26T15:24:02Z",
-          "notes": [
-            "Added full 7-string & 8-string ERG drills, verified 7/8-line tabs, Goal Paths & non-clipping Highway lanes",
-            "Wired live Bluetooth Footswitch transport/looper/scenes, Tab 7 .GP/.GP5 binary upload & accurate .NAM->ToneForge rig bea",
-            "Fixed standalone exercise SVG XML escaping, groove tab safety, modal Back/Escape & Daylight Vellum contrast"
-          ]
-        },
         {
           "seq": 16,
           "androidVersionCode": 2082,
@@ -1867,34 +1870,44 @@
           "notes": [
             "Keep Tour & Settings on-screen on portrait tablets and preserve scroll across refreshBezel"
           ]
+        },
+        {
+          "seq": 65,
+          "androidVersionCode": 2135,
+          "swBuild": 173,
+          "sha256": "434cc9248503",
+          "sizeMb": "12.67",
+          "updatedAt": "2026-12-15T12:00:15Z",
+          "notes": [
+            "Remove colliding SUITE_PREFS_SYNC manifest permission & enforce Binder UID allowlist in SuiteSharedPrefsProvider",
+            "Keep Tour & Settings on-screen on portrait tablets and preserve scroll across refreshBezel",
+            "Auto-release mic & amp monitor on Android onStop/background",
+            "Clarify 1/4-inch vs USB-C wireless guitar guide & enable 5-app Play internal testing",
+            "Add Scale-to-Solo Phrasing Academy, Live Bend Coach, 6 Highway Etudes, Jam Phrasing Coach & IP-safe pedagogy scrub",
+            "Add Song Constructor LLSONG1_ handoff, -6 dBFS DI Auto-Gain & Wireless TX support"
+          ]
         }
       ],
-      "releaseSeq": 64,
-      "androidVersionCode": 2133,
-      "swBuild": 172,
-      "updatedAt": "2026-12-15T10:10:35Z",
+      "releaseSeq": 65,
+      "androidVersionCode": 2135,
+      "swBuild": 173,
+      "updatedAt": "2026-12-15T12:00:15Z",
       "whatsNew": [
-        "Keep Tour & Settings on-screen on portrait tablets and preserve scroll across refreshBezel"
+        "Remove colliding SUITE_PREFS_SYNC manifest permission & enforce Binder UID allowlist in SuiteSharedPrefsProvider",
+        "Keep Tour & Settings on-screen on portrait tablets and preserve scroll across refreshBezel",
+        "Auto-release mic & amp monitor on Android onStop/background",
+        "Clarify 1/4-inch vs USB-C wireless guitar guide & enable 5-app Play internal testing",
+        "Add Scale-to-Solo Phrasing Academy, Live Bend Coach, 6 Highway Etudes, Jam Phrasing Coach & IP-safe pedagogy scrub",
+        "Add Song Constructor LLSONG1_ handoff, -6 dBFS DI Auto-Gain & Wireless TX support"
       ]
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "90f09269fba5",
+      "sha256": "e5942a8a2487",
       "sizeMb": "12.49",
       "releaseHistory": [
-        {
-          "seq": 11,
-          "androidVersionCode": 2062,
-          "swBuild": 62,
-          "sha256": "752700f5d86f",
-          "sizeMb": "8.84",
-          "updatedAt": "2026-11-26T10:50:40Z",
-          "notes": [
-            "Guided Open-Strum, First-Fret Nut & Floating Tremolo Wizard (real-time mic auto-capture, Frets 0-3 single-string walkthr"
-          ]
-        },
         {
           "seq": 12,
           "androidVersionCode": 2063,
@@ -2482,14 +2495,35 @@
           "notes": [
             "Keep Tour & Settings on-screen on portrait tablets and preserve scroll across refreshBezel"
           ]
+        },
+        {
+          "seq": 61,
+          "androidVersionCode": 2123,
+          "swBuild": 134,
+          "sha256": "e5942a8a2487",
+          "sizeMb": "12.49",
+          "updatedAt": "2026-12-15T12:00:15Z",
+          "notes": [
+            "Remove colliding SUITE_PREFS_SYNC manifest permission & enforce Binder UID allowlist in SuiteSharedPrefsProvider",
+            "Keep Tour & Settings on-screen on portrait tablets and preserve scroll across refreshBezel",
+            "Auto-release native AAudio & WebAudio mic on Android onStop/background",
+            "Clarify 1/4-inch vs USB-C wireless guitar guide & enable 5-app Play internal testing",
+            "Add -6 dBFS DI Auto-Gain, Weak-DI guard & Wireless TX / LuthierBug bridge",
+            "Zero-delay LLCAL1 storage fix, iOS full-bandwidth mic & shared native DSP sync"
+          ]
         }
       ],
-      "releaseSeq": 60,
-      "androidVersionCode": 2121,
-      "swBuild": 133,
-      "updatedAt": "2026-12-15T10:10:35Z",
+      "releaseSeq": 61,
+      "androidVersionCode": 2123,
+      "swBuild": 134,
+      "updatedAt": "2026-12-15T12:00:15Z",
       "whatsNew": [
-        "Keep Tour & Settings on-screen on portrait tablets and preserve scroll across refreshBezel"
+        "Remove colliding SUITE_PREFS_SYNC manifest permission & enforce Binder UID allowlist in SuiteSharedPrefsProvider",
+        "Keep Tour & Settings on-screen on portrait tablets and preserve scroll across refreshBezel",
+        "Auto-release native AAudio & WebAudio mic on Android onStop/background",
+        "Clarify 1/4-inch vs USB-C wireless guitar guide & enable 5-app Play internal testing",
+        "Add -6 dBFS DI Auto-Gain, Weak-DI guard & Wireless TX / LuthierBug bridge",
+        "Zero-delay LLCAL1 storage fix, iOS full-bandwidth mic & shared native DSP sync"
       ]
     },
     "EARFORGE": {
@@ -3018,14 +3052,19 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "363f174a5869",
+      "sha256": "27c783f33577",
       "sizeMb": "13.88",
-      "releaseSeq": 14,
-      "androidVersionCode": 2017,
-      "swBuild": 16,
-      "updatedAt": "2026-12-15T10:10:35Z",
+      "releaseSeq": 15,
+      "androidVersionCode": 2019,
+      "swBuild": 17,
+      "updatedAt": "2026-12-15T12:00:15Z",
       "whatsNew": [
-        "Keep Tour & Settings on-screen on portrait tablets and preserve scroll across refreshBezel"
+        "Remove colliding SUITE_PREFS_SYNC manifest permission & enforce Binder UID allowlist in SuiteSharedPrefsProvider",
+        "Keep Tour & Settings on-screen on portrait tablets and preserve scroll across refreshBezel",
+        "Auto-release native AAudio & live monitor on Android onStop/background",
+        "Clarify 1/4-inch vs USB-C wireless guitar guide & enable 5-app Play internal testing",
+        "Add Song Constructor, Engineer Mix-Guard, Anti-Fizz DSP, Human Feel 40% & 10s Readiness",
+        "Phase 0-3: Zero-delay PDC/ASRC/SHM DAW, bit-accurate .NAM parity, mm Fretboard Solver & TAB corpus"
       ],
       "releaseHistory": [
         {
@@ -3199,6 +3238,22 @@
           "notes": [
             "Keep Tour & Settings on-screen on portrait tablets and preserve scroll across refreshBezel"
           ]
+        },
+        {
+          "seq": 15,
+          "androidVersionCode": 2019,
+          "swBuild": 17,
+          "sha256": "27c783f33577",
+          "sizeMb": "13.88",
+          "updatedAt": "2026-12-15T12:00:15Z",
+          "notes": [
+            "Remove colliding SUITE_PREFS_SYNC manifest permission & enforce Binder UID allowlist in SuiteSharedPrefsProvider",
+            "Keep Tour & Settings on-screen on portrait tablets and preserve scroll across refreshBezel",
+            "Auto-release native AAudio & live monitor on Android onStop/background",
+            "Clarify 1/4-inch vs USB-C wireless guitar guide & enable 5-app Play internal testing",
+            "Add Song Constructor, Engineer Mix-Guard, Anti-Fizz DSP, Human Feel 40% & 10s Readiness",
+            "Phase 0-3: Zero-delay PDC/ASRC/SHM DAW, bit-accurate .NAM parity, mm Fretboard Solver & TAB corpus"
+          ]
         }
       ]
     }
@@ -3206,28 +3261,17 @@
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 50,
+      "seq": 51,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "80bbea38da2d",
+      "sha256": "88ac02be5ed3",
       "sizeMb": "92.53",
-      "updatedAt": "2026-12-15T10:10:35Z",
+      "updatedAt": "2026-12-15T12:00:15Z",
       "notes": [
-        "Keep Tour & Settings on-screen on portrait tablets and preserve scroll across refreshBezel"
+        "Remove colliding SUITE_PREFS_SYNC manifest permission & enforce Binder UID allowlist in SuiteSharedPrefsProvider",
+        "Fix multi-app Play Store INSTALL_FAILED_DUPLICATE_PERMISSION across all 5 apps, add AAB guard & update GEMINI.md"
       ],
       "releaseHistory": [
-        {
-          "seq": 1,
-          "version": "1.1.0",
-          "sha256": "b4fa15966609",
-          "sizeMb": "87.98",
-          "updatedAt": "2026-11-26T01:56:36Z",
-          "notes": [
-            "Initial 5-app Windows 10/11 PC Workstation (Open Beta)",
-            "Auto-syncs individual app updates in ~2s from Beta Hub",
-            "Start Menu shortcuts for all 5 apps + Quartet Split Hub"
-          ]
-        },
         {
           "seq": 2,
           "version": "1.1.0",
@@ -3779,113 +3823,38 @@
           "notes": [
             "Keep Tour & Settings on-screen on portrait tablets and preserve scroll across refreshBezel"
           ]
+        },
+        {
+          "seq": 51,
+          "version": "1.1.0",
+          "sha256": "88ac02be5ed3",
+          "sizeMb": "92.53",
+          "updatedAt": "2026-12-15T12:00:15Z",
+          "notes": [
+            "Remove colliding SUITE_PREFS_SYNC manifest permission & enforce Binder UID allowlist in SuiteSharedPrefsProvider",
+            "Fix multi-app Play Store INSTALL_FAILED_DUPLICATE_PERMISSION across all 5 apps, add AAB guard & update GEMINI.md"
+          ]
         }
       ]
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-15T10:52:02Z",
+    "updatedAt": "2026-12-15T12:00:16Z",
     "releaseWindow": "Queued for Next Build Wave",
     "highlightsTitle": "📱 MULTI-APP GOOGLE PLAY STORE COEXISTENCE FIX & SUITE SYNC HARDENING (ALL 5 APPS)",
     "summary": "Removes the colliding global SUITE_PREFS_SYNC Android manifest permission that caused INSTALL_FAILED_DUPLICATE_PERMISSION when installing multiple LuthierLabs apps from Google Play App Signing, replacing it with kernel-enforced Binder UID package allowlisting in SuiteSharedPrefsProvider across all 5 apps.",
-    "latestHighlights": [
-      "Fix multi-app Google Play Store install failure (INSTALL_FAILED_DUPLICATE_PERMISSION) so all 5 LuthierLabs apps install side-by-side cleanly",
-      "Enforce Binder UID + LuthierLabs package allowlist & JSON payload validation inside SuiteSharedPrefsProvider across all 5 Android apps",
-      "Add automated .AAB manifest guard in publish-google-play.js and local-build-pipeline.test.js to prevent shared manifest permission regressions"
-    ],
-    "totalItems": 6,
-    "apps": {
-      "TONEFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "e79161f",
-            "dateIso": "2026-12-15T03:51:38-07:00",
-            "subject": "fix(android): remove colliding SUITE_PREFS_SYNC manifest permission & enforce Binder UID allowlist in SuiteSharedPrefsProvider"
-          }
-        ],
-        "publishedSwBuild": 564,
-        "targetSwBuild": 565,
-        "updatedAt": "2026-12-15T03:51:38-07:00",
-        "items": [
-          "Fix Google Play multi-app install conflict by removing shared SUITE_PREFS_SYNC manifest permission and enforcing Binder UID allowlist in SuiteSharedPrefsProvider"
-        ]
-      },
-      "FRETFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "d98d03a",
-            "dateIso": "2026-12-15T03:51:36-07:00",
-            "subject": "fix(android): remove colliding SUITE_PREFS_SYNC manifest permission & enforce Binder UID allowlist in SuiteSharedPrefsProvider"
-          }
-        ],
-        "publishedSwBuild": 172,
-        "targetSwBuild": 173,
-        "updatedAt": "2026-12-15T03:51:36-07:00",
-        "items": [
-          "Fix Google Play multi-app install conflict by removing shared SUITE_PREFS_SYNC manifest permission and enforcing Binder UID allowlist in SuiteSharedPrefsProvider"
-        ]
-      },
-      "GUITARFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "ed4789b",
-            "dateIso": "2026-12-15T03:51:40-07:00",
-            "subject": "fix(android,play): fix multi-app Play Store INSTALL_FAILED_DUPLICATE_PERMISSION across all 5 apps, add AAB guard & update GEMINI.md"
-          }
-        ],
-        "publishedSwBuild": 865,
-        "targetSwBuild": 866,
-        "updatedAt": "2026-12-15T03:51:40-07:00",
-        "items": [
-          "Fix Google Play multi-app install conflict by removing shared SUITE_PREFS_SYNC manifest permission and enforcing Binder UID allowlist in SuiteSharedPrefsProvider",
-          "Add automated Play .AAB safety guard & pipeline regression test blocking duplicate cross-app manifest permissions"
-        ]
-      },
-      "PRECISION_STROBE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "66ba913",
-            "dateIso": "2026-12-15T03:51:34-07:00",
-            "subject": "fix(android): remove colliding SUITE_PREFS_SYNC manifest permission & enforce Binder UID allowlist in SuiteSharedPrefsProvider"
-          }
-        ],
-        "publishedSwBuild": 133,
-        "targetSwBuild": 134,
-        "updatedAt": "2026-12-15T03:51:34-07:00",
-        "items": [
-          "Fix Google Play multi-app install conflict by removing shared SUITE_PREFS_SYNC manifest permission and enforcing Binder UID allowlist in SuiteSharedPrefsProvider"
-        ]
-      },
-      "LLABS_STUDIO": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "fa54baa",
-            "dateIso": "2026-12-15T03:51:32-07:00",
-            "subject": "fix(android): remove colliding SUITE_PREFS_SYNC manifest permission & enforce Binder UID allowlist in SuiteSharedPrefsProvider"
-          }
-        ],
-        "publishedSwBuild": 16,
-        "targetSwBuild": 17,
-        "updatedAt": "2026-12-15T03:51:32-07:00",
-        "items": [
-          "Fix Google Play multi-app install conflict by removing shared SUITE_PREFS_SYNC manifest permission and enforcing Binder UID allowlist in SuiteSharedPrefsProvider"
-        ]
-      }
-    }
+    "latestHighlights": [],
+    "totalItems": 0,
+    "apps": {}
   },
   "plugins": {
     "win": {
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "dcc386f3f27f",
+      "sha256": "18ef77c5cb76",
       "sizeMb": "0.48",
-      "updatedAt": "2026-12-15T10:10:35Z"
+      "updatedAt": "2026-12-15T12:00:15Z"
     },
     "mac": {
       "version": "2.1.0",

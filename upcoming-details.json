@@ -2,27 +2,6 @@
   "releaseWindow": "Queued for Next Build Wave",
   "highlightsTitle": "📱 MULTI-APP GOOGLE PLAY STORE COEXISTENCE FIX & SUITE SYNC HARDENING (ALL 5 APPS)",
   "summary": "Removes the colliding global SUITE_PREFS_SYNC Android manifest permission that caused INSTALL_FAILED_DUPLICATE_PERMISSION when installing multiple LuthierLabs apps from Google Play App Signing, replacing it with kernel-enforced Binder UID package allowlisting in SuiteSharedPrefsProvider across all 5 apps.",
-  "latestHighlights": [
-    "Fix multi-app Google Play Store install failure (INSTALL_FAILED_DUPLICATE_PERMISSION) so all 5 LuthierLabs apps install side-by-side cleanly",
-    "Enforce Binder UID + LuthierLabs package allowlist & JSON payload validation inside SuiteSharedPrefsProvider across all 5 Android apps",
-    "Add automated .AAB manifest guard in publish-google-play.js and local-build-pipeline.test.js to prevent shared manifest permission regressions"
-  ],
-  "apps": {
-    "GUITARFORGE": [
-      "Fix Google Play multi-app install conflict by removing shared SUITE_PREFS_SYNC manifest permission and enforcing Binder UID allowlist in SuiteSharedPrefsProvider",
-      "Add automated Play .AAB safety guard & pipeline regression test blocking duplicate cross-app manifest permissions"
-    ],
-    "TONEFORGE": [
-      "Fix Google Play multi-app install conflict by removing shared SUITE_PREFS_SYNC manifest permission and enforcing Binder UID allowlist in SuiteSharedPrefsProvider"
-    ],
-    "FRETFORGE": [
-      "Fix Google Play multi-app install conflict by removing shared SUITE_PREFS_SYNC manifest permission and enforcing Binder UID allowlist in SuiteSharedPrefsProvider"
-    ],
-    "PRECISION_STROBE": [
-      "Fix Google Play multi-app install conflict by removing shared SUITE_PREFS_SYNC manifest permission and enforcing Binder UID allowlist in SuiteSharedPrefsProvider"
-    ],
-    "LLABS_STUDIO": [
-      "Fix Google Play multi-app install conflict by removing shared SUITE_PREFS_SYNC manifest permission and enforcing Binder UID allowlist in SuiteSharedPrefsProvider"
-    ]
-  }
+  "latestHighlights": [],
+  "apps": {}
 }
