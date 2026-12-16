@@ -23,8 +23,13 @@ const { pipeline } = require('stream');
 
 const WS_MAGIC_GUID = '258EAFA5-E914-47DA-95CA-C5AB0DC85B11';
 const SAFE_SEGMENT_RE = /^[A-Za-z0-9._-]+$/;
+const HANDOFF_SLOT_RE = /^[0-9a-f]{24}$/;
+const HANDOFF_B64_RE = /^[A-Za-z0-9+/=_-]+$/;
 const DEFAULT_MAX_UPLOAD_BYTES = 300 * 1024 * 1024; // 300 MB
 const DEFAULT_MAX_MANIFEST_BYTES = 5 * 1024 * 1024; // 5 MB
+const DEFAULT_MAX_HANDOFF_BYTES = 2 * 1024 * 1024;  // 2 MB encrypted drop cap
+const DEFAULT_HANDOFF_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
+const DEFAULT_HANDOFF_MAX_FILES = 500;
 const DEFAULT_MAX_WS_PAYLOAD_BYTES = 256 * 1024;    // 256 KB
 const GZIP_MIN_BYTES = 1024;
 
@@ -343,10 +348,18 @@ function createFlyEdgeServer(opts) {
   const o = opts || {};
   const publicDir = path.resolve(o.publicDir || path.join(__dirname, '..', 'public'));
   const releasesDir = path.resolve(o.releasesDir || process.env.LL_RELEASES_DIR || '/data/releases');
+  const handoffsDir = path.resolve(o.handoffsDir || process.env.LL_HANDOFFS_DIR || path.join(path.dirname(releasesDir), 'handoffs'));
   const maxUploadBytes = Math.max(1024, Number(o.maxUploadBytes) || DEFAULT_MAX_UPLOAD_BYTES);
   const maxManifestBytes = Math.max(1024, Number(o.maxManifestBytes) || DEFAULT_MAX_MANIFEST_BYTES);
+  const maxHandoffBytes = Math.max(1024, Number(o.maxHandoffBytes) || DEFAULT_MAX_HANDOFF_BYTES);
+  const handoffMaxFiles = Math.max(10, Number(o.handoffMaxFiles) || DEFAULT_HANDOFF_MAX_FILES);
+  const handoffDefaultTtlMs = Math.max(100, Number(o.handoffDefaultTtlMs) || DEFAULT_HANDOFF_TTL_MS);
+  const handoffRateWindowMs = Math.max(1000, Number(o.handoffRateWindowMs) || (10 * 60 * 1000));
+  const handoffRateLimits = Object.assign({ POST: 15, GET: 30, DELETE: 30 }, o.handoffRateLimits || {});
   const maxWsPayloadBytes = Math.max(1024, Number(o.maxWsPayloadBytes) || DEFAULT_MAX_WS_PAYLOAD_BYTES);
   const wsCleanupIntervalMs = Math.max(250, Number(o.wsCleanupIntervalMs) || 30000);
+  const handoffCleanupIntervalMs = Math.max(1000, Number(o.handoffCleanupIntervalMs) || (15 * 60 * 1000));
+  const handoffRateBuckets = new Map();
 
   function getPublishToken() {
     if (o.publishToken !== undefined) return String(o.publishToken || '');
@@ -660,6 +673,240 @@ function createFlyEdgeServer(opts) {
     });
   }
 
+  function resolveClientIp(req) {
+    const flyIp = req.headers['fly-client-ip'];
+    if (typeof flyIp === 'string' && flyIp.trim()) return flyIp.trim();
+    const xff = req.headers['x-forwarded-for'];
+    if (typeof xff === 'string' && xff.trim()) return xff.split(',')[0].trim();
+    return String((req.socket && req.socket.remoteAddress) || 'unknown');
+  }
+
+  function checkHandoffRateLimit(req, action) {
+    const limit = Number(handoffRateLimits[action]) || 20;
+    const key = action + ':' + resolveClientIp(req);
+    const now = Date.now();
+    let arr = handoffRateBuckets.get(key) || [];
+    arr = arr.filter((ts) => (now - ts) < handoffRateWindowMs);
+    if (arr.length >= limit) {
+      const retrySec = Math.max(1, Math.ceil((handoffRateWindowMs - (now - arr[0])) / 1000));
+      handoffRateBuckets.set(key, arr);
+      return { allowed: false, retryAfterSec: retrySec };
+    }
+    arr.push(now);
+    handoffRateBuckets.set(key, arr);
+    if (handoffRateBuckets.size > 4000) {
+      for (const [k, v] of handoffRateBuckets.entries()) {
+        if (!v.length || (now - v[v.length - 1]) >= handoffRateWindowMs) handoffRateBuckets.delete(k);
+      }
+    }
+    return { allowed: true, retryAfterSec: 0 };
+  }
+
+  function sweepExpiredHandoffs(enforceMaxCount) {
+    if (!fs.existsSync(handoffsDir)) return 0;
+    const now = Date.now();
+    let removed = 0;
+    const survivors = [];
+    let files;
+    try {
+      files = fs.readdirSync(handoffsDir);
+    } catch (_) {
+      return 0;
+    }
+    for (const f of files) {
+      if (!f.endsWith('.json')) continue;
+      const fp = path.join(handoffsDir, f);
+      try {
+        const raw = fs.readFileSync(fp, 'utf8');
+        const obj = JSON.parse(raw);
+        if (!obj || typeof obj.expiresAt !== 'number' || obj.expiresAt <= now) {
+          safeUnlinkSync(fp);
+          removed++;
+        } else {
+          survivors.push({ fp, createdAt: Number(obj.createdAt) || 0 });
+        }
+      } catch (_) {
+        safeUnlinkSync(fp);
+        removed++;
+      }
+    }
+    if (enforceMaxCount && survivors.length >= handoffMaxFiles) {
+      survivors.sort((a, b) => a.createdAt - b.createdAt);
+      const toDrop = (survivors.length - handoffMaxFiles) + 1;
+      for (let i = 0; i < toDrop && i < survivors.length; i++) {
+        safeUnlinkSync(survivors[i].fp);
+        removed++;
+      }
+    }
+    return removed;
+  }
+
+  function handlePostHandoff(req, res) {
+    const cors = { 'Access-Control-Allow-Origin': '*' };
+    const rl = checkHandoffRateLimit(req, 'POST');
+    if (!rl.allowed) {
+      return sendJson(res, 429, { ok: false, error: 'Too many handoff uploads; please retry shortly.' }, Object.assign({ 'Retry-After': String(rl.retryAfterSec) }, cors));
+    }
+
+    const declaredLen = req.headers['content-length'] !== undefined ? Number(req.headers['content-length']) : null;
+    if (declaredLen !== null && declaredLen > maxHandoffBytes) {
+      req.resume();
+      return sendJson(res, 413, { ok: false, error: 'Encrypted handoff exceeds 2 MB limit' }, cors);
+    }
+
+    const chunks = [];
+    let totalBytes = 0;
+    let aborted = false;
+
+    req.on('data', (chunk) => {
+      if (aborted) return;
+      totalBytes += chunk.length;
+      if (totalBytes > maxHandoffBytes) {
+        aborted = true;
+        sendJson(res, 413, { ok: false, error: 'Encrypted handoff exceeds 2 MB limit' }, cors);
+        req.resume();
+        return;
+      }
+      chunks.push(chunk);
+    });
+
+    req.on('error', () => {
+      if (!aborted) {
+        aborted = true;
+        sendJson(res, 400, { ok: false, error: 'Handoff stream error' }, cors);
+      }
+    });
+
+    req.on('end', () => {
+      if (aborted) return;
+      if (!req.complete) {
+        return sendJson(res, 400, { ok: false, error: 'Incomplete handoff upload' }, cors);
+      }
+      let body;
+      try {
+        body = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+      } catch (_) {
+        return sendJson(res, 400, { ok: false, error: 'Malformed JSON body' }, cors);
+      }
+
+      if (!body || typeof body !== 'object' || Array.isArray(body)) {
+        return sendJson(res, 400, { ok: false, error: 'Expected JSON object' }, cors);
+      }
+
+      const slotId = String(body.slotId || '').trim().toLowerCase();
+      const saltB64 = String(body.saltB64 || '').trim();
+      const ivB64 = String(body.ivB64 || '').trim();
+      const ciphertextB64 = String(body.ciphertextB64 || '').trim();
+      if (!HANDOFF_SLOT_RE.test(slotId)) {
+        return sendJson(res, 400, { ok: false, error: 'Invalid slotId (expected 24 lowercase hex chars)' }, cors);
+      }
+      if (!saltB64 || saltB64.length > 64 || !HANDOFF_B64_RE.test(saltB64) ||
+          !ivB64 || ivB64.length > 64 || !HANDOFF_B64_RE.test(ivB64) ||
+          !ciphertextB64 || !HANDOFF_B64_RE.test(ciphertextB64)) {
+        return sendJson(res, 400, { ok: false, error: 'Invalid encrypted handoff envelope fields' }, cors);
+      }
+
+      const appId = String(body.appId || 'SUITE').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 32) || 'SUITE';
+      const label = String(body.label || '').replace(/[\r\n\0]/g, ' ').trim().slice(0, 100);
+      const enc = String(body.enc || 'AES-256-GCM+PBKDF2-120K').replace(/[\r\n\0]/g, '').slice(0, 48);
+      const reqTtlHours = Number(body.ttlHours);
+      const ttlMs = (Number.isFinite(reqTtlHours) && reqTtlHours > 0)
+        ? Math.min(48 * 60 * 60 * 1000, Math.max(60 * 1000, Math.round(reqTtlHours * 60 * 60 * 1000)))
+        : handoffDefaultTtlMs;
+      const now = Date.now();
+      const expiresAt = now + ttlMs;
+
+      fs.mkdirSync(handoffsDir, { recursive: true });
+      sweepExpiredHandoffs(true);
+
+      const record = {
+        schema: 'luthierlabs-e2ee-handoff/v1',
+        slotId,
+        enc,
+        saltB64,
+        ivB64,
+        ciphertextB64,
+        appId,
+        label,
+        createdAt: now,
+        expiresAt
+      };
+      const destPath = path.join(handoffsDir, `${slotId}.json`);
+      const tempPath = `${destPath}.part-${process.pid}-${now}-${crypto.randomBytes(4).toString('hex')}`;
+      try {
+        fs.writeFileSync(tempPath, JSON.stringify(record), 'utf8');
+        atomicRenameSync(tempPath, destPath);
+      } catch (_) {
+        safeUnlinkSync(tempPath);
+        return sendJson(res, 500, { ok: false, error: 'Failed to store encrypted handoff' }, cors);
+      }
+
+      return sendJson(res, 200, {
+        ok: true,
+        slotId,
+        createdAt: now,
+        expiresAt
+      }, cors);
+    });
+  }
+
+  function handleGetHandoff(req, res, rawSlotId) {
+    const cors = { 'Access-Control-Allow-Origin': '*' };
+    const rl = checkHandoffRateLimit(req, 'GET');
+    if (!rl.allowed) {
+      return sendJson(res, 429, { ok: false, error: 'Too many handoff lookups; please retry shortly.' }, Object.assign({ 'Retry-After': String(rl.retryAfterSec) }, cors));
+    }
+
+    const slotId = String(rawSlotId || '').trim().toLowerCase();
+    if (!HANDOFF_SLOT_RE.test(slotId)) {
+      return sendJson(res, 400, { ok: false, error: 'Invalid slotId' }, cors);
+    }
+
+    const fp = path.join(handoffsDir, `${slotId}.json`);
+    let obj = null;
+    try {
+      obj = JSON.parse(fs.readFileSync(fp, 'utf8'));
+    } catch (_) {
+      return sendJson(res, 404, { ok: false, error: 'Pickup code not found or expired' }, cors);
+    }
+
+    if (!obj || typeof obj.expiresAt !== 'number' || obj.expiresAt <= Date.now()) {
+      safeUnlinkSync(fp);
+      return sendJson(res, 404, { ok: false, error: 'Pickup code expired' }, cors);
+    }
+
+    return sendJson(res, 200, {
+      ok: true,
+      schema: obj.schema || 'luthierlabs-e2ee-handoff/v1',
+      enc: obj.enc || 'AES-256-GCM+PBKDF2-120K',
+      saltB64: obj.saltB64,
+      ivB64: obj.ivB64,
+      ciphertextB64: obj.ciphertextB64,
+      appId: obj.appId || 'SUITE',
+      label: obj.label || '',
+      createdAt: obj.createdAt,
+      expiresAt: obj.expiresAt
+    }, cors);
+  }
+
+  function handleDeleteHandoff(req, res, rawSlotId) {
+    const cors = { 'Access-Control-Allow-Origin': '*' };
+    const rl = checkHandoffRateLimit(req, 'DELETE');
+    if (!rl.allowed) {
+      return sendJson(res, 429, { ok: false, error: 'Too many requests; please retry shortly.' }, Object.assign({ 'Retry-After': String(rl.retryAfterSec) }, cors));
+    }
+
+    const slotId = String(rawSlotId || '').trim().toLowerCase();
+    if (!HANDOFF_SLOT_RE.test(slotId)) {
+      return sendJson(res, 400, { ok: false, error: 'Invalid slotId' }, cors);
+    }
+
+    const fp = path.join(handoffsDir, `${slotId}.json`);
+    const existed = fs.existsSync(fp);
+    safeUnlinkSync(fp);
+    return sendJson(res, 200, { ok: true, deleted: existed }, cors);
+  }
+
   const server = http.createServer((req, res) => {
     applySecurityHeaders(res);
 
@@ -687,7 +934,7 @@ function createFlyEdgeServer(opts) {
 
     if (method === 'OPTIONS') {
       res.setHeader('Access-Control-Allow-Origin', '*');
-      res.setHeader('Access-Control-Allow-Methods', 'GET, HEAD, PUT, OPTIONS');
+      res.setHeader('Access-Control-Allow-Methods', 'GET, HEAD, POST, PUT, DELETE, OPTIONS');
       res.setHeader('Access-Control-Allow-Headers', 'Authorization, Content-Type, Range, X-Expected-SHA256');
       res.writeHead(204);
       res.end();
@@ -769,6 +1016,28 @@ function createFlyEdgeServer(opts) {
         return sendJson(res, 400, { ok: false, error: 'Expected /api/admin/releases/<tag>/<filename>' });
       }
       return handlePutAdminRelease(req, res, parts[0], parts[1]);
+    }
+
+    // 3B. Zero-account client-side encrypted Phone <-> PC handoff drops (/api/handoff)
+    if (pathname === '/api/handoff') {
+      if (method !== 'POST') {
+        return sendJson(res, 405, { ok: false, error: 'Method not allowed' }, { 'Access-Control-Allow-Origin': '*' });
+      }
+      return handlePostHandoff(req, res);
+    }
+
+    if (rawPathname.startsWith('/api/handoff/')) {
+      const slotPart = rawPathname.slice('/api/handoff/'.length);
+      if (slotPart.includes('/')) {
+        return sendJson(res, 400, { ok: false, error: 'Expected /api/handoff/<slotId>' }, { 'Access-Control-Allow-Origin': '*' });
+      }
+      if (method === 'GET') {
+        return handleGetHandoff(req, res, slotPart);
+      }
+      if (method === 'DELETE') {
+        return handleDeleteHandoff(req, res, slotPart);
+      }
+      return sendJson(res, 405, { ok: false, error: 'Method not allowed' }, { 'Access-Control-Allow-Origin': '*' });
     }
 
     // 4. Streaming release downloads (w/ HTTP 206 Range support)
@@ -1190,8 +1459,14 @@ function createFlyEdgeServer(opts) {
   }, wsCleanupIntervalMs);
   if (typeof wsSweepTimer.unref === 'function') wsSweepTimer.unref();
 
+  const handoffSweepTimer = setInterval(() => {
+    sweepExpiredHandoffs(false);
+  }, handoffCleanupIntervalMs);
+  if (typeof handoffSweepTimer.unref === 'function') handoffSweepTimer.unref();
+
   server.on('close', () => {
     clearInterval(wsSweepTimer);
+    clearInterval(handoffSweepTimer);
     for (const peers of wsRooms.values()) {
       for (const peer of peers) {
         try { peer.socket.destroy(); } catch (_) {}
@@ -1200,7 +1475,7 @@ function createFlyEdgeServer(opts) {
     wsRooms.clear();
   });
 
-  server.flyConfig = { publicDir, releasesDir };
+  server.flyConfig = { publicDir, releasesDir, handoffsDir };
   server.wsRooms = wsRooms;
   return server;
 }

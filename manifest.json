@@ -1,6 +1,6 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-15T23:51:45Z",
+  "updatedAt": "2026-12-16T08:18:17Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
@@ -3831,13 +3831,129 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-15T23:51:46Z",
+    "updatedAt": "2026-12-16T08:18:17Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "🎸 GUITARFORGE 1:1 CAD & PHOTO TRACER PRO UPGRADE + BRAND-FREE CARVED TOPS",
-    "summary": "Major GuitarForge 1:1 Guitar Body CAD & Photo Tracer upgrade: Ctrl+Z/Ctrl+Y modal Undo, neck-pocket-safe Auto-Align, object twist & X/Y inversion + mirrored ES-335 F-holes, 8 brand-free carved-top & 14 contour presets, multi-point Ctrl+Click & marquee box editing with forgiving grab halos, double-tap area zoom + stylus palm guard/eraser, Photo Tracer Box Round-Off + Push/Pull + 4x Loupe ported into regular CAD, and automatic angled-photo centerline & level compensation.",
-    "latestHighlights": [],
-    "totalItems": 0,
-    "apps": {}
+    "highlightsTitle": "📲 ENCRYPTED PHONE-TO-PC HANDOFF, TABLET/PC PHONE GUIDANCE & 5-APP SUITE TOUR",
+    "summary": "Zero-account AES-256-GCM encrypted Phone-to-PC project handoff (8-char pickup code + QR, 24h Fly.io relay, live GuitarForge Body CAD & Wiring restore), Play-Store-safe Tablet & Windows PC screen guidance for phone users, and an interactive 5-App Suite Tour & 1-Tap Beta Feedback checklist across all 5 apps.",
+    "latestHighlights": [
+      "📲 Zero-Account AES-256-GCM Phone ↔ PC Project Handoff: Beam active GuitarForge Body CAD, wiring harnesses, amp rigs, TABs, or full 5-app snapshots from phone to PC/tablet with an 8-char pickup code or #ll_pull= QR (24h auto-purge).",
+      "💻 Tablet & Windows PC Screen Guidance: 1-time dismissible phone tip on dense studio apps, neutral Windows PC Info sheet, Phone Toolbox callouts, and updated Play/App Store descriptions.",
+      "🧪 5-App Suite Tour, Beta Checklist & 1-Tap Feedback: Interactive cross-app exploration tracker (#ll_bchk= sync), Next-App shortcuts, mood picker, screenshot bug reporter, Beta Group & pre-filled email feedback."
+    ],
+    "totalItems": 9,
+    "apps": {
+      "TONEFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "c25653d",
+            "dateIso": "2026-12-16T01:17:29-07:00",
+            "subject": "feat(suite): add 5-App Tour/Beta Feedback, Tablet/PC phone guidance & AES-256-GCM Phone-to-PC Handoff"
+          }
+        ],
+        "publishedSwBuild": 567,
+        "targetSwBuild": 568,
+        "updatedAt": "2026-12-16T01:17:29-07:00",
+        "items": [
+          {
+            "title": "Encrypted Phone ↔ PC Rig Handoff (/sendtopc, /pull)",
+            "detail": "Transfer ToneForge rigs, Guitar Garage Twins, and backing sessions between phone and Windows PC/tablet using a zero-account AES-256-GCM encrypted 8-char pickup code."
+          },
+          {
+            "title": "Tablet & Windows PC Phone Guidance + 5-App Beta Tour",
+            "detail": "Adds 1-time dismissible phone screen tip, Windows PC Info sheet (/pc), and 5-App Suite Tour & 1-Tap Feedback panel in the Suite Switcher."
+          }
+        ]
+      },
+      "FRETFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "8b2d00f",
+            "dateIso": "2026-12-16T01:17:28-07:00",
+            "subject": "feat(suite): add 5-App Tour/Beta Feedback, Tablet/PC phone guidance & AES-256-GCM Phone-to-PC Handoff"
+          }
+        ],
+        "publishedSwBuild": 175,
+        "targetSwBuild": 176,
+        "updatedAt": "2026-12-16T01:17:28-07:00",
+        "items": [
+          {
+            "title": "Encrypted Phone ↔ PC TAB & Practice Handoff (/sendtopc, /pull)",
+            "detail": "Beam custom TABs, scores, Guitar Garage Twins, and practice vaults between phone and Windows PC/tablet via AES-256-GCM encrypted 8-char pickup code."
+          },
+          {
+            "title": "Tablet & Windows PC Phone Guidance + 5-App Beta Tour",
+            "detail": "Adds 1-time dismissible phone tip for 3D Highway/TAB Lab, Windows PC Info sheet (/pc), and 5-App Suite Tour & 1-Tap Feedback panel."
+          }
+        ]
+      },
+      "GUITARFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "3734f0c",
+            "dateIso": "2026-12-16T01:17:29-07:00",
+            "subject": "feat(suite): add 5-App Tour/Beta Feedback, Tablet/PC phone guidance & AES-256-GCM Phone-to-PC Handoff"
+          }
+        ],
+        "publishedSwBuild": 868,
+        "targetSwBuild": 869,
+        "updatedAt": "2026-12-16T01:17:29-07:00",
+        "items": [
+          {
+            "title": "Encrypted Phone ↔ PC CAD & Wiring Handoff",
+            "detail": "Captures saved and live unsaved 1:1 Body CAD outlines + wiring harness state with on-device AES-256-GCM encryption and an 8-char pickup code (/sendtopc, /pull) to pull onto PC or tablet later."
+          },
+          {
+            "title": "Tablet & Windows PC Phone Guidance + 5-App Beta Tour",
+            "detail": "Adds 1-time dismissible phone tip banner, neutral Windows PC Info sheet (/pc), Phone Toolbox PC card, and interactive 5-App Suite Tour & 1-Tap Feedback panel."
+          }
+        ]
+      },
+      "PRECISION_STROBE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "95851b4",
+            "dateIso": "2026-12-16T01:17:28-07:00",
+            "subject": "feat(suite): add 5-App Tour/Beta Feedback, Tablet/PC phone guidance & AES-256-GCM Phone-to-PC Handoff"
+          }
+        ],
+        "publishedSwBuild": 136,
+        "targetSwBuild": 137,
+        "updatedAt": "2026-12-16T01:17:28-07:00",
+        "items": [
+          {
+            "title": "Pure Stage 5-App Tour & Encrypted Phone ↔ PC Handoff",
+            "detail": "Adds 1-tap 5-App Tour & Feedback button in Pure Stage Setup drawer, Windows PC Info sheet (/pc) for Luthier Bench labs, and encrypted 8-char Phone ↔ PC handoff."
+          }
+        ]
+      },
+      "LLABS_STUDIO": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "4c3cae6",
+            "dateIso": "2026-12-16T01:17:28-07:00",
+            "subject": "feat(suite): add 5-App Tour/Beta Feedback, Tablet/PC phone guidance & AES-256-GCM Phone-to-PC Handoff"
+          }
+        ],
+        "publishedSwBuild": 19,
+        "targetSwBuild": 20,
+        "updatedAt": "2026-12-16T01:17:28-07:00",
+        "items": [
+          {
+            "title": "Encrypted Phone ↔ PC Session Handoff (/sendtopc, /pull)",
+            "detail": "Capture ideas on phone and beam sessions safely to Windows PC or tablet with a zero-account AES-256-GCM encrypted 8-char pickup code."
+          },
+          {
+            "title": "Tablet & Windows PC Phone Guidance + 5-App Beta Tour",
+            "detail": "Adds 1-time dismissible phone screen tip, Windows PC Info sheet (/pc), and 5-App Suite Tour & 1-Tap Feedback panel."
+          }
+        ]
+      }
+    }
   },
   "plugins": {
     "win": {

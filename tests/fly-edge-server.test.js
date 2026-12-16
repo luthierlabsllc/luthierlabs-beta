@@ -690,8 +690,13 @@ async function runTests() {
     fs.rmSync(waveTmp, { recursive: true, force: true });
     ok('publish-fly-wave.js: streaming upload, --backfill-from-current SHA-256 verification, Fly manifest rewrite & AWS SigV4');
   } finally {
-    if (typeof server.closeAllConnections === 'function') server.closeAllConnections();
-    await new Promise((resolve) => server.close(resolve));
+    await new Promise((resolve) => {
+      let settled = false;
+      const done = () => { if (!settled) { settled = true; resolve(); } };
+      server.close(done);
+      if (typeof server.closeAllConnections === 'function') server.closeAllConnections();
+      setTimeout(done, 400);
+    });
     fs.rmSync(tmpRoot, { recursive: true, force: true });
   }
 
@@ -838,6 +843,128 @@ async function runTests() {
       );
     }
     ok('Specific release notes auto-resolver & zero-generic-notes manifest guard');
+  }
+
+  // -------------------------------------------------------------------------
+  // 7. Zero-Account Encrypted Phone <-> PC Handoff Relay (/api/handoff)
+  // -------------------------------------------------------------------------
+  {
+    const hoTmp = fs.mkdtempSync(path.join(os.tmpdir(), 'll-fly-handoff-'));
+    const hoSrv = createFlyEdgeServer({
+      publicDir: hoTmp,
+      releasesDir: path.join(hoTmp, 'releases'),
+      handoffsDir: path.join(hoTmp, 'handoffs'),
+      maxHandoffBytes: 4096,
+      handoffRateLimits: { POST: 4, GET: 6, DELETE: 6 },
+      handoffRateWindowMs: 60000
+    });
+    await new Promise((r) => hoSrv.listen(0, '127.0.0.1', r));
+    const hoPort = hoSrv.address().port;
+    try {
+      // CORS preflight allows POST & DELETE
+      const optRes = await httpRequestRaw(hoPort, { method: 'OPTIONS', reqPath: '/api/handoff' });
+      assert.strictEqual(optRes.statusCode, 204);
+      assert(String(optRes.headers['access-control-allow-methods'] || '').includes('POST'));
+      assert(String(optRes.headers['access-control-allow-methods'] || '').includes('DELETE'));
+
+      // Reject malformed slotId
+      const badSlot = await httpRequestRaw(hoPort, {
+        method: 'POST',
+        reqPath: '/api/handoff',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ slotId: 'not-hex', saltB64: 'AAAA', ivB64: 'BBBB', ciphertextB64: 'CCCC' })
+      });
+      assert.strictEqual(badSlot.statusCode, 400);
+
+      // Reject oversized body (> maxHandoffBytes)
+      const slotA = crypto.randomBytes(12).toString('hex');
+      const tooBig = await httpRequestRaw(hoPort, {
+        method: 'POST',
+        reqPath: '/api/handoff',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ slotId: slotA, saltB64: 'AAAA', ivB64: 'BBBB', ciphertextB64: 'A'.repeat(5000) })
+      });
+      assert.strictEqual(tooBig.statusCode, 413);
+
+      // Valid POST -> GET -> DELETE lifecycle
+      const postOk = await httpRequestRaw(hoPort, {
+        method: 'POST',
+        reqPath: '/api/handoff',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          slotId: slotA,
+          saltB64: 'c2FsdDEyMzQ1Njc4OTAxMg==',
+          ivB64: 'aXYxMjM0NTY3ODkw',
+          ciphertextB64: 'Y2lwaGVydGV4dA==',
+          appId: 'GUITARFORGE',
+          label: 'Custom Strat CAD'
+        })
+      });
+      assert.strictEqual(postOk.statusCode, 200);
+      assert.strictEqual(postOk.headers['access-control-allow-origin'], '*');
+      const postData = postOk.json();
+      assert.strictEqual(postData.ok, true);
+      assert.strictEqual(postData.slotId, slotA);
+      assert(postData.expiresAt > Date.now());
+
+      const getOk = await httpRequestRaw(hoPort, { method: 'GET', reqPath: `/api/handoff/${slotA}` });
+      assert.strictEqual(getOk.statusCode, 200);
+      const getData = getOk.json();
+      assert.strictEqual(getData.ciphertextB64, 'Y2lwaGVydGV4dA==');
+      assert.strictEqual(getData.appId, 'GUITARFORGE');
+      assert.strictEqual(getData.label, 'Custom Strat CAD');
+
+      // Delete immediately purges drop
+      const delOk = await httpRequestRaw(hoPort, { method: 'DELETE', reqPath: `/api/handoff/${slotA}` });
+      assert.strictEqual(delOk.statusCode, 200);
+      assert.strictEqual(delOk.json().deleted, true);
+
+      const getGone = await httpRequestRaw(hoPort, { method: 'GET', reqPath: `/api/handoff/${slotA}` });
+      assert.strictEqual(getGone.statusCode, 404);
+
+      // Expired file returns 404 and auto-unlinks
+      const slotExp = crypto.randomBytes(12).toString('hex');
+      const expFp = path.join(hoTmp, 'handoffs', `${slotExp}.json`);
+      fs.writeFileSync(expFp, JSON.stringify({
+        slotId: slotExp,
+        saltB64: 'AAAA',
+        ivB64: 'BBBB',
+        ciphertextB64: 'CCCC',
+        createdAt: Date.now() - 10000,
+        expiresAt: Date.now() - 1000
+      }));
+      const getExp = await httpRequestRaw(hoPort, { method: 'GET', reqPath: `/api/handoff/${slotExp}` });
+      assert.strictEqual(getExp.statusCode, 404);
+      assert.strictEqual(fs.existsSync(expFp), false, 'Expired handoff must be auto-unlinked on read');
+
+      // Rate-limit enforcement (limit=4, 3 POSTs already consumed above -> 4th succeeds, 5th returns 429)
+      const slotB = crypto.randomBytes(12).toString('hex');
+      const post4 = await httpRequestRaw(hoPort, {
+        method: 'POST',
+        reqPath: '/api/handoff',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ slotId: slotB, saltB64: 'AAAA', ivB64: 'BBBB', ciphertextB64: 'CCCC' })
+      });
+      assert.strictEqual(post4.statusCode, 200);
+      const post5 = await httpRequestRaw(hoPort, {
+        method: 'POST',
+        reqPath: '/api/handoff',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ slotId: slotB, saltB64: 'AAAA', ivB64: 'BBBB', ciphertextB64: 'CCCC' })
+      });
+      assert.strictEqual(post5.statusCode, 429);
+      assert(Number(post5.headers['retry-after']) >= 1);
+      ok('Fly.io /api/handoff E2EE relay (POST/GET/DELETE, validation, 413 cap, TTL purge & 429 rate-limit)');
+    } finally {
+      await new Promise((resolve) => {
+        let settled = false;
+        const done = () => { if (!settled) { settled = true; resolve(); } };
+        hoSrv.close(done);
+        if (typeof hoSrv.closeAllConnections === 'function') hoSrv.closeAllConnections();
+        setTimeout(done, 400);
+      });
+      fs.rmSync(hoTmp, { recursive: true, force: true });
+    }
   }
 
   console.log(`\n[fly-edge-server.test] ALL ${passed} TEST GROUPS PASSED!`);
