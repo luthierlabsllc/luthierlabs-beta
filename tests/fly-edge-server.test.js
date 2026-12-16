@@ -967,6 +967,78 @@ async function runTests() {
     }
   }
 
+  // -------------------------------------------------------------------------
+  // 8. EXT-DEBUG Hardening: Framing Headers (CRIT-04), Persistent .handoffs
+  //    Isolation (CRIT-06) & StudioMesh MESH_HELLO -> MESH_PEERS (HIGH-14)
+  // -------------------------------------------------------------------------
+  {
+    const extTmp = fs.mkdtempSync(path.join(os.tmpdir(), 'll-fly-extdebug-'));
+    const extPublic = path.join(extTmp, 'public');
+    const extRel = path.join(extTmp, 'releases');
+    fs.mkdirSync(extPublic, { recursive: true });
+    fs.mkdirSync(extRel, { recursive: true });
+    fs.writeFileSync(path.join(extPublic, 'index.html'), '<html><body>Hub</body></html>');
+    // Omit handoffsDir so default places it inside extRel/.handoffs
+    const extSrv = createFlyEdgeServer({ publicDir: extPublic, releasesDir: extRel });
+    await new Promise((r) => extSrv.listen(0, '127.0.0.1', r));
+    const extPort = extSrv.address().port;
+    try {
+      // CRIT-04: X-Frame-Options & CSP frame-ancestors 'self'
+      const rootRes = await httpRequestRaw(extPort, { reqPath: '/' });
+      assert.strictEqual(rootRes.statusCode, 200);
+      assert.strictEqual(rootRes.headers['x-frame-options'], 'SAMEORIGIN', 'Expected X-Frame-Options: SAMEORIGIN');
+      assert(String(rootRes.headers['content-security-policy'] || '').includes("frame-ancestors 'self'"),
+        'Expected CSP frame-ancestors self');
+
+      // CRIT-06: Default handoffsDir is inside releasesDir/.handoffs AND /releases/.handoffs/... is blocked (404)
+      const slotH = crypto.randomBytes(12).toString('hex');
+      const postH = await httpRequestRaw(extPort, {
+        method: 'POST',
+        reqPath: '/api/handoff',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ slotId: slotH, saltB64: 'AAAA', ivB64: 'BBBB', ciphertextB64: 'CCCC' })
+      });
+      assert.strictEqual(postH.statusCode, 200);
+      assert.strictEqual(fs.existsSync(path.join(extRel, '.handoffs', `${slotH}.json`)), true,
+        'Default handoffsDir must persist inside mounted releasesDir/.handoffs');
+      const leakTry = await httpRequestRaw(extPort, { reqPath: `/releases/.handoffs/${slotH}.json` });
+      assert.strictEqual(leakTry.statusCode, 400, '/releases/.handoffs/* must be rejected (400 invalid segment) and NOT publicly downloadable');
+
+      // HIGH-14: StudioMesh MESH_HELLO synthesizes MESH_PEERS with joined peers
+      const wsA = await connectTestWsClient(extPort, '/studiomesh-ws?pin=7712');
+      const wsB = await connectTestWsClient(extPort, '/studiomesh-ws?pin=7712');
+      wsA.sendFrame(0x1, JSON.stringify({ type: 'MESH_HELLO', payload: { clientId: 'C_HOST', appId: 'TONEFORGE', role: 'HOST' } }));
+      const fA = await wsA.nextFrame();
+      const msgA = JSON.parse(fA.payload.toString('utf8'));
+      assert.strictEqual(msgA.type, 'MESH_PEERS');
+      assert.strictEqual(msgA.peers.length, 1);
+      wsB.sendFrame(0x1, JSON.stringify({ type: 'MESH_HELLO', payload: { clientId: 'C_TAB', appId: 'QUARTET_HUB', role: 'STAGE_FLOORBOARD' } }));
+      // wsB first receives wsA's MESH_HELLO relay or MESH_PEERS; read until MESH_PEERS with 2 peers
+      let msgB = null;
+      for (let i = 0; i < 4; i++) {
+        const fr = await wsB.nextFrame();
+        const parsed = JSON.parse(fr.payload.toString('utf8'));
+        if (parsed.type === 'MESH_PEERS' && Array.isArray(parsed.peers) && parsed.peers.length === 2) {
+          msgB = parsed;
+          break;
+        }
+      }
+      assert(msgB && msgB.peers.length === 2, 'Expected MESH_PEERS with 2 joined peers');
+      wsA.close();
+      wsB.close();
+      ok('EXT-DEBUG Fly.io hardening: SAMEORIGIN/CSP frame-ancestors, persistent .handoffs isolation & MESH_PEERS synthesis');
+    } finally {
+      await new Promise((resolve) => {
+        let settled = false;
+        const done = () => { if (!settled) { settled = true; resolve(); } };
+        extSrv.close(done);
+        if (typeof extSrv.closeAllConnections === 'function') extSrv.closeAllConnections();
+        setTimeout(done, 400);
+      });
+      fs.rmSync(extTmp, { recursive: true, force: true });
+    }
+  }
+
   console.log(`\n[fly-edge-server.test] ALL ${passed} TEST GROUPS PASSED!`);
 }
 

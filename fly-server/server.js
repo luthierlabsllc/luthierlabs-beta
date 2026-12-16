@@ -149,7 +149,7 @@ const RELEASE_MIME_TYPES = {
 
 function isValidSegment(seg) {
   if (typeof seg !== 'string' || !seg.length || seg.length > 200) return false;
-  if (seg === '.' || seg === '..' || seg.includes('..')) return false;
+  if (seg === '.' || seg === '..' || seg.includes('..') || seg.startsWith('.')) return false;
   return SAFE_SEGMENT_RE.test(seg);
 }
 
@@ -218,6 +218,8 @@ function applySecurityHeaders(res) {
   res.setHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+  res.setHeader('Content-Security-Policy', "frame-ancestors 'self'");
 }
 
 function sendJson(res, statusCode, payload, extraHeaders) {
@@ -339,7 +341,9 @@ function tryConsumeWsFrames(recvBuf, maxPayloadBytes, onFrame) {
     }
 
     buf = buf.subarray(offset + payloadLen);
-    onFrame(opcode, payload, fin, masked);
+    if (onFrame(opcode, payload, fin, masked) === false) {
+      return Buffer.alloc(0);
+    }
   }
   return buf;
 }
@@ -348,7 +352,7 @@ function createFlyEdgeServer(opts) {
   const o = opts || {};
   const publicDir = path.resolve(o.publicDir || path.join(__dirname, '..', 'public'));
   const releasesDir = path.resolve(o.releasesDir || process.env.LL_RELEASES_DIR || '/data/releases');
-  const handoffsDir = path.resolve(o.handoffsDir || process.env.LL_HANDOFFS_DIR || path.join(path.dirname(releasesDir), 'handoffs'));
+  const handoffsDir = path.resolve(o.handoffsDir || process.env.LL_HANDOFFS_DIR || path.join(releasesDir, '.handoffs'));
   const maxUploadBytes = Math.max(1024, Number(o.maxUploadBytes) || DEFAULT_MAX_UPLOAD_BYTES);
   const maxManifestBytes = Math.max(1024, Number(o.maxManifestBytes) || DEFAULT_MAX_MANIFEST_BYTES);
   const maxHandoffBytes = Math.max(1024, Number(o.maxHandoffBytes) || DEFAULT_MAX_HANDOFF_BYTES);
@@ -358,8 +362,12 @@ function createFlyEdgeServer(opts) {
   const handoffRateLimits = Object.assign({ POST: 15, GET: 30, DELETE: 30 }, o.handoffRateLimits || {});
   const maxWsPayloadBytes = Math.max(1024, Number(o.maxWsPayloadBytes) || DEFAULT_MAX_WS_PAYLOAD_BYTES);
   const wsCleanupIntervalMs = Math.max(250, Number(o.wsCleanupIntervalMs) || 30000);
+  const wsIdleTimeoutMs = Math.max(5000, Number(o.wsIdleTimeoutMs) || 120000);
   const handoffCleanupIntervalMs = Math.max(1000, Number(o.handoffCleanupIntervalMs) || (15 * 60 * 1000));
+  const maxRateBuckets = Math.max(64, Number(o.maxRateBuckets) || 4000);
   const handoffRateBuckets = new Map();
+  const handoffIndex = new Map(); // slotId -> { fp, createdAt, expiresAt }
+  let handoffIndexHydrated = false;
 
   function getPublishToken() {
     if (o.publishToken !== undefined) return String(o.publishToken || '');
@@ -694,47 +702,91 @@ function createFlyEdgeServer(opts) {
     }
     arr.push(now);
     handoffRateBuckets.set(key, arr);
-    if (handoffRateBuckets.size > 4000) {
+    if (handoffRateBuckets.size > maxRateBuckets) {
       for (const [k, v] of handoffRateBuckets.entries()) {
         if (!v.length || (now - v[v.length - 1]) >= handoffRateWindowMs) handoffRateBuckets.delete(k);
+      }
+      while (handoffRateBuckets.size > maxRateBuckets) {
+        const oldestKey = handoffRateBuckets.keys().next().value;
+        if (oldestKey === undefined) break;
+        handoffRateBuckets.delete(oldestKey);
       }
     }
     return { allowed: true, retryAfterSec: 0 };
   }
 
-  function sweepExpiredHandoffs(enforceMaxCount) {
-    if (!fs.existsSync(handoffsDir)) return 0;
-    const now = Date.now();
-    let removed = 0;
-    const survivors = [];
+  function hydrateHandoffIndexOnce() {
+    if (handoffIndexHydrated) return;
+    handoffIndexHydrated = true;
+    if (!fs.existsSync(handoffsDir)) return;
     let files;
     try {
       files = fs.readdirSync(handoffsDir);
     } catch (_) {
-      return 0;
+      return;
     }
+    const now = Date.now();
     for (const f of files) {
       if (!f.endsWith('.json')) continue;
+      const slotId = f.slice(0, -5);
       const fp = path.join(handoffsDir, f);
       try {
-        const raw = fs.readFileSync(fp, 'utf8');
-        const obj = JSON.parse(raw);
-        if (!obj || typeof obj.expiresAt !== 'number' || obj.expiresAt <= now) {
-          safeUnlinkSync(fp);
-          removed++;
+        const st = fs.statSync(fp);
+        let createdAt = Number(st.birthtimeMs) || Number(st.mtimeMs) || now;
+        // Read only tail/header metadata without holding full ciphertext in memory
+        let expiresAt = createdAt + handoffDefaultTtlMs;
+        if (st.size <= 4096) {
+          const obj = JSON.parse(fs.readFileSync(fp, 'utf8'));
+          if (obj && typeof obj.createdAt === 'number') createdAt = obj.createdAt;
+          if (obj && typeof obj.expiresAt === 'number') expiresAt = obj.expiresAt;
         } else {
-          survivors.push({ fp, createdAt: Number(obj.createdAt) || 0 });
+          const fd = fs.openSync(fp, 'r');
+          try {
+            const tailLen = Math.min(512, st.size);
+            const buf = Buffer.allocUnsafe(tailLen);
+            fs.readSync(fd, buf, 0, tailLen, st.size - tailLen);
+            const tailStr = buf.toString('utf8');
+            const mCre = tailStr.match(/"createdAt"\s*:\s*(\d+)/);
+            const mExp = tailStr.match(/"expiresAt"\s*:\s*(\d+)/);
+            if (mCre && mCre[1]) createdAt = Number(mCre[1]);
+            if (mExp && mExp[1]) expiresAt = Number(mExp[1]);
+          } finally {
+            fs.closeSync(fd);
+          }
+        }
+        if (expiresAt <= now) {
+          safeUnlinkSync(fp);
+        } else {
+          handoffIndex.set(slotId, { fp, createdAt, expiresAt });
         }
       } catch (_) {
         safeUnlinkSync(fp);
+      }
+    }
+  }
+
+  function sweepExpiredHandoffs(enforceMaxCount) {
+    hydrateHandoffIndexOnce();
+    const now = Date.now();
+    let removed = 0;
+    for (const [slotId, meta] of handoffIndex.entries()) {
+      if (!meta || typeof meta.expiresAt !== 'number' || meta.expiresAt <= now) {
+        safeUnlinkSync(meta && meta.fp);
+        handoffIndex.delete(slotId);
         removed++;
       }
     }
-    if (enforceMaxCount && survivors.length >= handoffMaxFiles) {
+    if (enforceMaxCount && handoffIndex.size >= handoffMaxFiles) {
+      const survivors = Array.from(handoffIndex.entries()).map(([slotId, meta]) => ({
+        slotId,
+        fp: meta.fp,
+        createdAt: Number(meta.createdAt) || 0
+      }));
       survivors.sort((a, b) => a.createdAt - b.createdAt);
       const toDrop = (survivors.length - handoffMaxFiles) + 1;
       for (let i = 0; i < toDrop && i < survivors.length; i++) {
         safeUnlinkSync(survivors[i].fp);
+        handoffIndex.delete(survivors[i].slotId);
         removed++;
       }
     }
@@ -836,6 +888,7 @@ function createFlyEdgeServer(opts) {
       try {
         fs.writeFileSync(tempPath, JSON.stringify(record), 'utf8');
         atomicRenameSync(tempPath, destPath);
+        handoffIndex.set(slotId, { fp: destPath, createdAt: now, expiresAt });
       } catch (_) {
         safeUnlinkSync(tempPath);
         return sendJson(res, 500, { ok: false, error: 'Failed to store encrypted handoff' }, cors);
@@ -872,6 +925,7 @@ function createFlyEdgeServer(opts) {
 
     if (!obj || typeof obj.expiresAt !== 'number' || obj.expiresAt <= Date.now()) {
       safeUnlinkSync(fp);
+      handoffIndex.delete(slotId);
       return sendJson(res, 404, { ok: false, error: 'Pickup code expired' }, cors);
     }
 
@@ -904,6 +958,7 @@ function createFlyEdgeServer(opts) {
     const fp = path.join(handoffsDir, `${slotId}.json`);
     const existed = fs.existsSync(fp);
     safeUnlinkSync(fp);
+    handoffIndex.delete(slotId);
     return sendJson(res, 200, { ok: true, deleted: existed }, cors);
   }
 
@@ -1258,11 +1313,41 @@ function createFlyEdgeServer(opts) {
   // =========================================================================
   const wsRooms = new Map(); // roomKey -> Set<client>
 
+  function broadcastStudioMeshPeers(roomKey) {
+    if (!roomKey || !roomKey.startsWith('/studiomesh-ws:')) return;
+    const peers = wsRooms.get(roomKey);
+    if (!peers || peers.size === 0) return;
+    let hasMeshClient = false;
+    const peerList = [];
+    for (const p of peers) {
+      if (p.peerInfo) {
+        hasMeshClient = true;
+        peerList.push(p.peerInfo);
+      }
+    }
+    if (!hasMeshClient) return;
+    const frame = encodeWsFrame(0x1, Buffer.from(JSON.stringify({
+      type: 'MESH_PEERS',
+      peers: peerList,
+      count: peerList.length,
+      ts: Date.now()
+    }), 'utf8'));
+    for (const p of peers) {
+      if (!p.socket || p.socket.destroyed || !p.socket.writable) continue;
+      try { p.socket.write(frame); } catch (_) {}
+    }
+  }
+
   function removeWsClient(client) {
+    const hadPeerInfo = Boolean(client && client.peerInfo);
     const set = wsRooms.get(client.roomKey);
     if (set) {
       set.delete(client);
-      if (set.size === 0) wsRooms.delete(client.roomKey);
+      if (set.size === 0) {
+        wsRooms.delete(client.roomKey);
+      } else if (hadPeerInfo) {
+        broadcastStudioMeshPeers(client.roomKey);
+      }
     }
   }
 
@@ -1270,7 +1355,7 @@ function createFlyEdgeServer(opts) {
     const peers = wsRooms.get(sender.roomKey);
     if (!peers || peers.size <= 1) return;
     const frame = encodeWsFrame(opcode, payloadBuf);
-    for (const peer of peers) {
+    for (const peer of Array.from(peers)) {
       if (peer === sender) continue;
       if (!peer.socket || peer.socket.destroyed || !peer.socket.writable) {
         removeWsClient(peer);
@@ -1337,6 +1422,10 @@ function createFlyEdgeServer(opts) {
     const client = {
       socket,
       roomKey,
+      pathname: parsedUrl.pathname,
+      closed: false,
+      peerInfo: null,
+      connectedAt: Date.now(),
       recvBuf: Buffer.alloc(0),
       fragOpcode: 0,
       fragChunks: [],
@@ -1348,6 +1437,9 @@ function createFlyEdgeServer(opts) {
     wsRooms.get(roomKey).add(client);
 
     function closeAndRemove(closeCode) {
+      if (client.closed) return;
+      client.closed = true;
+      client.recvBuf = Buffer.alloc(0);
       removeWsClient(client);
       if (!socket.destroyed && socket.writable && closeCode) {
         try {
@@ -1358,8 +1450,30 @@ function createFlyEdgeServer(opts) {
       try { socket.destroy(); } catch (_) {}
     }
 
+    function dispatchRoomPayload(opcode, payloadBuf) {
+      if (client.closed) return;
+      if (opcode === 0x1 && client.pathname === '/studiomesh-ws') {
+        try {
+          const parsed = JSON.parse(payloadBuf.toString('utf8'));
+          if (parsed && String(parsed.type || '').toUpperCase() === 'MESH_HELLO') {
+            const hp = (parsed.payload && typeof parsed.payload === 'object') ? parsed.payload : parsed;
+            client.peerInfo = {
+              clientId: String(hp.clientId || parsedUrl.searchParams.get('clientId') || ('peer_' + client.connectedAt)).slice(0, 64),
+              appId: String(hp.appId || parsedUrl.searchParams.get('appId') || 'QUARTET').slice(0, 32),
+              role: String(hp.role || parsedUrl.searchParams.get('role') || 'PEER').slice(0, 32),
+              name: String(hp.name || parsedUrl.searchParams.get('name') || 'Device').slice(0, 64),
+              connectedAt: client.connectedAt
+            };
+            broadcastStudioMeshPeers(client.roomKey);
+            return;
+          }
+        } catch (_) {}
+      }
+      broadcastToRoom(client, opcode, payloadBuf);
+    }
+
     function onSocketChunk(chunk) {
-      if (!chunk || !chunk.length) return;
+      if (client.closed || !chunk || !chunk.length) return;
       client.lastSeenAt = Date.now();
       if (client.recvBuf.length + chunk.length > maxWsPayloadBytes * 2) {
         closeAndRemove(1009);
@@ -1369,15 +1483,16 @@ function createFlyEdgeServer(opts) {
 
       try {
         client.recvBuf = tryConsumeWsFrames(client.recvBuf, maxWsPayloadBytes, (opcode, payload, fin) => {
+          if (client.closed) return false;
           if ((opcode & 0x08) !== 0 && !fin) {
             closeAndRemove(1002);
-            return;
+            return false;
           }
           if (opcode === 0x9) {
             // Ping -> Pong (RFC 6455 control frames must be <= 125 bytes)
             if (payload.length > 125) {
               closeAndRemove(1002);
-              return;
+              return false;
             }
             if (!socket.destroyed && socket.writable) {
               socket.write(encodeWsFrame(0xA, payload));
@@ -1392,15 +1507,15 @@ function createFlyEdgeServer(opts) {
             // Close
             const echoCode = payload.length >= 2 ? payload.readUInt16BE(0) : 1000;
             closeAndRemove(echoCode);
-            return;
+            return false;
           }
           if (opcode === 0x1 || opcode === 0x2) {
             if (client.fragOpcode !== 0) {
               closeAndRemove(1002);
-              return;
+              return false;
             }
             if (fin) {
-              broadcastToRoom(client, opcode, payload);
+              dispatchRoomPayload(opcode, payload);
             } else {
               client.fragOpcode = opcode;
               client.fragChunks = [payload];
@@ -1411,12 +1526,12 @@ function createFlyEdgeServer(opts) {
           if (opcode === 0x0) {
             if (client.fragOpcode === 0) {
               closeAndRemove(1002);
-              return;
+              return false;
             }
             client.fragBytes += payload.length;
             if (client.fragBytes > maxWsPayloadBytes) {
               closeAndRemove(1009);
-              return;
+              return false;
             }
             client.fragChunks.push(payload);
             if (fin) {
@@ -1425,12 +1540,13 @@ function createFlyEdgeServer(opts) {
               client.fragOpcode = 0;
               client.fragChunks = [];
               client.fragBytes = 0;
-              broadcastToRoom(client, origOp, full);
+              dispatchRoomPayload(origOp, full);
             }
             return;
           }
           // Unknown opcode
           closeAndRemove(1002);
+          return false;
         });
       } catch (err) {
         closeAndRemove((err && err.wsCloseCode) || 1002);
@@ -1438,9 +1554,9 @@ function createFlyEdgeServer(opts) {
     }
 
     socket.on('data', onSocketChunk);
-    socket.on('close', () => removeWsClient(client));
-    socket.on('end', () => removeWsClient(client));
-    socket.on('error', () => removeWsClient(client));
+    socket.on('close', () => { client.closed = true; removeWsClient(client); });
+    socket.on('end', () => { client.closed = true; removeWsClient(client); });
+    socket.on('error', () => { client.closed = true; removeWsClient(client); });
 
     if (head && head.length > 0) {
       onSocketChunk(head);
@@ -1448,13 +1564,24 @@ function createFlyEdgeServer(opts) {
   });
 
   const wsSweepTimer = setInterval(() => {
+    const now = Date.now();
+    const pingHalf = Math.floor(wsIdleTimeoutMs / 2);
     for (const [roomKey, peers] of wsRooms.entries()) {
-      for (const peer of peers) {
-        if (!peer.socket || peer.socket.destroyed || !peer.socket.writable) {
-          peers.delete(peer);
+      for (const peer of Array.from(peers)) {
+        const idleMs = now - (peer.lastSeenAt || 0);
+        if (!peer.socket || peer.socket.destroyed || !peer.socket.writable || idleMs > wsIdleTimeoutMs) {
+          peer.closed = true;
+          try { peer.socket && peer.socket.destroy(); } catch (_) {}
+          removeWsClient(peer);
+        } else if (idleMs > pingHalf) {
+          try { peer.socket.write(encodeWsFrame(0x9, Buffer.alloc(0))); } catch (_) {
+            peer.closed = true;
+            removeWsClient(peer);
+          }
         }
       }
-      if (peers.size === 0) wsRooms.delete(roomKey);
+      const curPeers = wsRooms.get(roomKey);
+      if (curPeers && curPeers.size === 0) wsRooms.delete(roomKey);
     }
   }, wsCleanupIntervalMs);
   if (typeof wsSweepTimer.unref === 'function') wsSweepTimer.unref();
@@ -1468,7 +1595,7 @@ function createFlyEdgeServer(opts) {
     clearInterval(wsSweepTimer);
     clearInterval(handoffSweepTimer);
     for (const peers of wsRooms.values()) {
-      for (const peer of peers) {
+      for (const peer of Array.from(peers)) {
         try { peer.socket.destroy(); } catch (_) {}
       }
     }

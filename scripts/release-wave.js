@@ -406,6 +406,12 @@ function bumpSwBuildInRepo(target, manifest, opts) {
           fs.writeFileSync(preloadPath, nextPre, 'utf8');
           bumpedShellSeq = nextSeq;
         }
+        const updaterPath = path.join(target.repoPath, 'desktop', 'live-pillar-updater.js');
+        if (fs.existsSync(updaterPath)) {
+          const upSrc = fs.readFileSync(updaterPath, 'utf8');
+          const nextUp = upSrc.replace(/const DESKTOP_SHELL_SEQ_FALLBACK\s*=\s*\d+;/, `const DESKTOP_SHELL_SEQ_FALLBACK = ${nextSeq};`);
+          if (nextUp !== upSrc) fs.writeFileSync(updaterPath, nextUp, 'utf8');
+        }
       }
     }
   }
