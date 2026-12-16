@@ -802,6 +802,10 @@
         <a class="jump-pill" href="#studio">🎚️ LLabsSTUDIO</a>
       </nav>
       <div class="status-summary" id="suite-status-summary" hidden aria-live="polite"></div>
+      <div id="polar-success-banner" hidden style="margin-top:12px; padding:13px 16px; border-radius:12px; background:linear-gradient(135deg, rgba(6,95,70,0.48), rgba(11,17,32,0.96)); border:1.5px solid #34d399; color:#ecfdf5; font-size:12.5px; line-height:1.5;">
+        <div style="font-size:14.5px; font-weight:900; color:#6ee7b7; margin-bottom:4px;">🎉 Thank You for Upgrading to LuthierLabs Pro!</div>
+        <div>Your <strong>5-device License Key</strong> (e.g. <code>LLSUITE-...</code>) has been emailed to you by Polar (and is shown on your Polar receipt page). Open any LuthierLabs app on Windows PC, Web, or Mobile, tap <strong>Suite → 👑 Pro License</strong>, and paste your key once to unlock offline across up to 5 devices. Manage your devices anytime at <a href="https://polar.sh/luthierlabs/portal" target="_blank" rel="noopener noreferrer" style="color:#fde68a; font-weight:800; text-decoration:underline;">polar.sh/luthierlabs/portal ↗</a>.</div>
+      </div>
     </header>
 
     <details class="upgrade-note" open aria-label="Upgrade and cleanup notice">
@@ -2119,6 +2123,11 @@
             }
           })
           .catch(function () {});
+      }
+
+      if (/(?:^|[?&#])polar_success=1(?:[&#]|$)/i.test((window.location.search || '') + '&' + (window.location.hash || ''))) {
+        var polarBanner = document.getElementById('polar-success-banner');
+        if (polarBanner) polarBanner.hidden = false;
       }
 
       loadManifestNow(false);

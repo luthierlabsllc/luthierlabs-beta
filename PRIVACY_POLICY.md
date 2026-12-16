@@ -20,8 +20,9 @@ All microphone input, USB audio interface capture, sub-cent pitch detection (Qua
 - **No Account Required & Zero Tracking:** LuthierLabs Suite apps do not require an account, do not include third-party advertising SDKs, and do not track you across apps or websites.
 - **Local Vault & Same-Device Suite Sync:** Custom tunings, wiring looms, Guitar Build Passports, setup diagnostics, `.nam` rigs, and sessions remain stored locally on your device (`localStorage`, `IndexedDB`, and Android signature-protected local preferences `SuiteSharedPrefsProvider` shared only between LuthierLabs apps installed on the same device) unless you explicitly export or share a file.
 
-## 3. In-App Purchases & Offline Universal Claim Keys
-- **Store Billing:** Optional one-time Pro upgrades (such as `io.precisionstrobe.tuner.pro_unlock`) are processed directly by **Google Play Billing** (Google LLC) or **Apple StoreKit 2** (Apple Inc.). LuthierLabs never receives or stores your payment card or billing details.
+## 3. In-App Purchases, Direct Desktop Licenses & Offline Universal Claim Keys
+- **Store Billing:** Optional one-time Pro upgrades inside mobile app store builds (such as `io.precisionstrobe.tuner.pro_unlock`) are processed directly by **Google Play Billing** (Google LLC) or **Apple StoreKit 2** (Apple Inc.). LuthierLabs never receives or stores your payment card or billing details.
+- **Direct Desktop / Web Purchases & License Keys (Polar):** Optional one-time direct purchases on Windows PC or Web are processed by **Polar (Polar Software Inc.)** as Merchant of Record. When you explicitly enter a Polar License Key to activate or release one of your 5 device seats, the app sends only the license key, LuthierLabs' public organization ID, and a generic app/OS device label (no personal data or audio) to `https://api.polar.sh/v1/customer-portal/license-keys/{activate,validate,deactivate}`. Once activated, Pro features work 100% offline on that device.
 - **Universal Claim Keys (`LLPRO-...`):** Purchased mobile upgrades generate a deterministic, offline-verifiable claim key so you can unlock the companion Windows, macOS, or Web Desktop editions without creating an account or uploading personal data.
 
 ## 4. Optional User-Initiated Network Features

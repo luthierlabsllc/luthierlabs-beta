@@ -1,57 +1,78 @@
 {
   "releaseWindow": "Queued for Next Build Wave",
-  "highlightsTitle": "📲 ENCRYPTED PHONE-TO-PC HANDOFF, TABLET/PC PHONE GUIDANCE & 5-APP SUITE TOUR",
-  "summary": "Zero-account AES-256-GCM encrypted Phone-to-PC project handoff (8-char pickup code + QR, 24h Fly.io relay, live GuitarForge Body CAD & Wiring restore), Play-Store-safe Tablet & Windows PC screen guidance for phone users, and an interactive 5-App Suite Tour & 1-Tap Beta Feedback checklist across all 5 apps.",
+  "highlightsTitle": "🔑 POLAR 5-DEVICE PRO LICENSING, ENCRYPTED PHONE-TO-PC HANDOFF & 5-APP SUITE TOUR",
+  "summary": "Live Polar 5-device universal Pro licensing & Desktop/Web checkout (strictly Play-Store compliant on mobile), zero-account AES-256-GCM encrypted Phone-to-PC project handoff (8-char pickup code + QR, 24h Fly.io relay), Tablet & Windows PC screen guidance for phone users, and an interactive 5-App Suite Tour & 1-Tap Beta Feedback checklist across all 5 apps.",
   "latestHighlights": [
-    "📲 Zero-Account AES-256-GCM Phone ↔ PC Project Handoff: Beam active GuitarForge Body CAD, wiring harnesses, amp rigs, TABs, or full 5-app snapshots from phone to PC/tablet with an 8-char pickup code or #ll_pull= QR (24h auto-purge).",
-    "💻 Tablet & Windows PC Screen Guidance: 1-time dismissible phone tip on dense studio apps, neutral Windows PC Info sheet, Phone Toolbox callouts, and updated Play/App Store descriptions.",
+    "🔑 Polar 5-Device Universal Pro Licensing: Direct Windows PC & Web one-time upgrades (all 5 apps + $39.99 All-5 Master Suite) with 5-device offline-capable license key activation, self-service device deactivation, and strict Google Play / App Store compliance.",
+    "📲 Zero-Account AES-256-GCM Phone ↔ PC Project Handoff: Beam active GuitarForge Body CAD, wiring harnesses, amp rigs, TABs, or full 5-app snapshots from phone to PC/tablet with a zero-bias 8-char pickup code or #ll_pull= QR (24h auto-purge).",
+    "💻 Tablet & Windows PC Screen Guidance: 1-time dismissible phone tip on dense studio apps, neutral Windows PC Info sheet, Phone Toolbox callouts, and updated Play/App Store descriptions & Privacy Policy.",
     "🧪 5-App Suite Tour, Beta Checklist & 1-Tap Feedback: Interactive cross-app exploration tracker (#ll_bchk= sync), Next-App shortcuts, mood picker, screenshot bug reporter, Beta Group & pre-filled email feedback."
   ],
   "apps": {
     "GUITARFORGE": [
       {
+        "title": "Polar 5-Device Pro Licensing & Universal Key Activation",
+        "detail": "Direct PC/Web Polar checkout ($24.99 GuitarForge / $39.99 All-5 Suite), 5-device offline-capable activation & seat deactivation, plus neutral cross-platform key activation on Store builds."
+      },
+      {
         "title": "Encrypted Phone ↔ PC CAD & Wiring Handoff",
-        "detail": "Captures saved and live unsaved 1:1 Body CAD outlines + wiring harness state with on-device AES-256-GCM encryption and an 8-char pickup code (/sendtopc, /pull) to pull onto PC or tablet later."
+        "detail": "Captures saved and live unsaved 1:1 Body CAD outlines + wiring harness state with on-device AES-256-GCM encryption and a zero-bias 8-char pickup code (/sendtopc, /pull) to pull onto PC or tablet later."
       },
       {
         "title": "Tablet & Windows PC Phone Guidance + 5-App Beta Tour",
-        "detail": "Adds 1-time dismissible phone tip banner, neutral Windows PC Info sheet (/pc), Phone Toolbox PC card, and interactive 5-App Suite Tour & 1-Tap Feedback panel."
+        "detail": "Adds 1-time dismissible phone tip banner, neutral Windows PC Info sheet (/pc), Phone Toolbox PC card, updated Privacy Policy, and interactive 5-App Suite Tour & 1-Tap Feedback panel."
       }
     ],
     "TONEFORGE": [
+      {
+        "title": "Polar 5-Device Pro Licensing & Universal Key Activation",
+        "detail": "Direct PC/Web Polar checkout ($19.99 ToneForge + VST3 / $39.99 All-5 Suite), 5-device offline-capable activation & seat deactivation, plus Store-compliant key activation on mobile."
+      },
       {
         "title": "Encrypted Phone ↔ PC Rig Handoff (/sendtopc, /pull)",
         "detail": "Transfer ToneForge rigs, Guitar Garage Twins, and backing sessions between phone and Windows PC/tablet using a zero-account AES-256-GCM encrypted 8-char pickup code."
       },
       {
         "title": "Tablet & Windows PC Phone Guidance + 5-App Beta Tour",
-        "detail": "Adds 1-time dismissible phone screen tip, Windows PC Info sheet (/pc), and 5-App Suite Tour & 1-Tap Feedback panel in the Suite Switcher."
+        "detail": "Adds 1-time dismissible phone screen tip, Windows PC Info sheet (/pc), updated Privacy Policy, and 5-App Suite Tour & 1-Tap Feedback panel in the Suite Switcher."
       }
     ],
     "FRETFORGE": [
+      {
+        "title": "Polar 5-Device Pro Licensing & Universal Key Activation",
+        "detail": "Direct PC/Web Polar checkout ($14.99 FretForge / $39.99 All-5 Suite), 5-device offline-capable activation & seat deactivation, plus Store-compliant key activation on mobile."
+      },
       {
         "title": "Encrypted Phone ↔ PC TAB & Practice Handoff (/sendtopc, /pull)",
         "detail": "Beam custom TABs, scores, Guitar Garage Twins, and practice vaults between phone and Windows PC/tablet via AES-256-GCM encrypted 8-char pickup code."
       },
       {
         "title": "Tablet & Windows PC Phone Guidance + 5-App Beta Tour",
-        "detail": "Adds 1-time dismissible phone tip for 3D Highway/TAB Lab, Windows PC Info sheet (/pc), and 5-App Suite Tour & 1-Tap Feedback panel."
+        "detail": "Adds 1-time dismissible phone tip for 3D Highway/TAB Lab, Windows PC Info sheet (/pc), updated Privacy Policy, and 5-App Suite Tour & 1-Tap Feedback panel."
       }
     ],
     "PRECISION_STROBE": [
       {
+        "title": "Polar 5-Device Pro Licensing ($6.99 Launch) & Universal Key",
+        "detail": "Direct PC/Web Polar checkout ($6.99 Precision Strobe / $39.99 All-5 Suite), 5-device offline-capable activation & seat deactivation, aligned $6.99 launch price, and Store-compliant mobile activation."
+      },
+      {
         "title": "Pure Stage 5-App Tour & Encrypted Phone ↔ PC Handoff",
-        "detail": "Adds 1-tap 5-App Tour & Feedback button in Pure Stage Setup drawer, Windows PC Info sheet (/pc) for Luthier Bench labs, and encrypted 8-char Phone ↔ PC handoff."
+        "detail": "Adds 1-tap 5-App Tour & Feedback button in Pure Stage Setup drawer, Windows PC Info sheet (/pc) for Luthier Bench labs, updated Privacy Policy, and encrypted 8-char Phone ↔ PC handoff."
       }
     ],
     "LLABS_STUDIO": [
+      {
+        "title": "Polar 5-Device Pro Licensing & Universal Key Activation",
+        "detail": "Direct PC/Web Polar checkout ($19.99 LLabsSTUDIO / $39.99 All-5 Suite), 5-device offline-capable activation & seat deactivation, plus Store-compliant key activation on mobile."
+      },
       {
         "title": "Encrypted Phone ↔ PC Session Handoff (/sendtopc, /pull)",
         "detail": "Capture ideas on phone and beam sessions safely to Windows PC or tablet with a zero-account AES-256-GCM encrypted 8-char pickup code."
       },
       {
         "title": "Tablet & Windows PC Phone Guidance + 5-App Beta Tour",
-        "detail": "Adds 1-time dismissible phone screen tip, Windows PC Info sheet (/pc), and 5-App Suite Tour & 1-Tap Feedback panel."
+        "detail": "Adds 1-time dismissible phone screen tip, Windows PC Info sheet (/pc), updated Privacy Policy, and 5-App Suite Tour & 1-Tap Feedback panel."
       }
     ]
   }
