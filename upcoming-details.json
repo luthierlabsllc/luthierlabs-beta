@@ -1,7 +1,7 @@
 {
   "releaseWindow": "Queued for Next Build Wave",
-  "highlightsTitle": "🔑 POLAR 5-DEVICE PRO LICENSING, ENCRYPTED PHONE-TO-PC HANDOFF & 5-APP SUITE TOUR",
-  "summary": "Live Polar 5-device universal Pro licensing & Desktop/Web checkout (strictly Play-Store compliant on mobile), zero-account AES-256-GCM encrypted Phone-to-PC project handoff (8-char pickup code + QR, 24h Fly.io relay), Tablet & Windows PC screen guidance for phone users, and an interactive 5-App Suite Tour & 1-Tap Beta Feedback checklist across all 5 apps.",
+  "highlightsTitle": "⚡ INDEPENDENT DUAL BI-AMP POWER, LIVE SONG-SKETCHER MIXER, RVB ’63 SPRING SYNC & DAW BPM/SINGLE-INSTANCE FIXES",
+  "summary": "Independent Amp A / Amp B Mains Power & Tube Standby controls in Dual Bi-Amp rigs (UI, offline DSP & live AudioWorklet), live real-time 3-stem mixer & BPM controls in 1-Button Song-Sketcher, instant Play Console RVB ’63 Spring toggle/slider parity (<2 ms), DAW tempo-change clip sync, and Desktop single-instance + cross-window audio exclusivity.",
   "latestHighlights": [],
   "apps": {}
 }

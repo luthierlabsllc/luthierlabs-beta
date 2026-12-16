@@ -1,29 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-16T09:19:32Z",
+  "updatedAt": "2026-12-16T14:38:35Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "a1a96411c00b",
+      "sha256": "b2ef13a88f48",
       "sizeMb": "9.13",
       "releaseHistory": [
-        {
-          "seq": 34,
-          "androidVersionCode": 2139,
-          "swBuild": 801,
-          "sha256": "9e1b2e74d642",
-          "sizeMb": "9.81",
-          "updatedAt": "2026-12-01T01:22:59Z",
-          "notes": [
-            "Decluttered Desktop Console & Searchable 2-Column Sub-Categorized Cockpit Drawers",
-            "Curvature-Adaptive Spline Density, Zero-Drift Local Curve Lock & Bézier Cusp Arms",
-            "Freehand Body & Custom Cavity Studio + Z-Axis Bevels, Slopes & 2-Manifold 3D .STL",
-            "OneOdio SoloCaster & USB-C Creator Mixer Auto-Detect + Hardware Switch Checklist"
-          ]
-        },
         {
           "seq": 35,
           "androidVersionCode": 2141,
@@ -621,39 +607,34 @@
             "Encrypted Phone ↔ PC CAD & Wiring Handoff",
             "Tablet & Windows PC Phone Guidance + 5-App Beta Tour"
           ]
+        },
+        {
+          "seq": 84,
+          "androidVersionCode": 2196,
+          "swBuild": 870,
+          "sha256": "b2ef13a88f48",
+          "sizeMb": "9.13",
+          "updatedAt": "2026-12-16T14:38:35Z",
+          "notes": [
+            "Single-Instance Window Lock Prevents Duplicate Audio Windows"
+          ]
         }
       ],
-      "releaseSeq": 83,
-      "androidVersionCode": 2195,
-      "swBuild": 869,
-      "updatedAt": "2026-12-16T09:19:32Z",
+      "releaseSeq": 84,
+      "androidVersionCode": 2196,
+      "swBuild": 870,
+      "updatedAt": "2026-12-16T14:38:35Z",
       "whatsNew": [
-        "Polar 5-Device Pro Licensing & Universal Key Activation",
-        "Encrypted Phone ↔ PC CAD & Wiring Handoff",
-        "Tablet & Windows PC Phone Guidance + 5-App Beta Tour"
+        "Single-Instance Window Lock Prevents Duplicate Audio Windows"
       ]
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "74ba1ed9659d",
-      "sizeMb": "13.09",
+      "sha256": "6406b4bcc4a7",
+      "sizeMb": "13.10",
       "releaseHistory": [
-        {
-          "seq": 16,
-          "androidVersionCode": 2058,
-          "swBuild": 482,
-          "sha256": "e41c1375f470",
-          "sizeMb": "8.53",
-          "updatedAt": "2026-12-01T01:22:59Z",
-          "notes": [
-            "Categorized Mobile Toolbox Sheet & Unified 65-Command '/' Omnibox Sync",
-            "Live LLTF1_ Tone Cracker Mystery-Rig Hydration & LLEAR1_ Blind-Spot EQ Rx",
-            "18 Iconic .NAM Amp Archetypes, 16 Stack Loadouts, 15 Legends Rigs & Exact 2D Dual-Mic Placement",
-            "Custom Visual Tour Pedalboard with Pre / FX Loop / Post Routing"
-          ]
-        },
         {
           "seq": 17,
           "androidVersionCode": 2059,
@@ -1253,37 +1234,40 @@
             "Encrypted Phone ↔ PC Rig Handoff (/sendtopc, /pull)",
             "Tablet & Windows PC Phone Guidance + 5-App Beta Tour"
           ]
+        },
+        {
+          "seq": 66,
+          "androidVersionCode": 2114,
+          "swBuild": 569,
+          "sha256": "6406b4bcc4a7",
+          "sizeMb": "13.10",
+          "updatedAt": "2026-12-16T14:38:35Z",
+          "notes": [
+            "Independent Amp A & Amp B Power + Tube Standby",
+            "RVB ’63 Spring Live Sync & Instant <2 ms Toggle Response",
+            "Real-Time 3-Stem Mixer, Live Tempo & Fixed Chord Grid",
+            "Cross-Window Audio Mutex & DAW BPM Clip Sync — Prevents simultaneous playback across duplicate windows and keeps multi-track clips aligned cleanly when changing project BPM."
+          ]
         }
       ],
-      "releaseSeq": 65,
-      "androidVersionCode": 2113,
-      "swBuild": 568,
-      "updatedAt": "2026-12-16T09:19:32Z",
+      "releaseSeq": 66,
+      "androidVersionCode": 2114,
+      "swBuild": 569,
+      "updatedAt": "2026-12-16T14:38:35Z",
       "whatsNew": [
-        "Polar 5-Device Pro Licensing & Universal Key Activation",
-        "Encrypted Phone ↔ PC Rig Handoff (/sendtopc, /pull)",
-        "Tablet & Windows PC Phone Guidance + 5-App Beta Tour"
+        "Independent Amp A & Amp B Power + Tube Standby",
+        "RVB ’63 Spring Live Sync & Instant <2 ms Toggle Response",
+        "Real-Time 3-Stem Mixer, Live Tempo & Fixed Chord Grid",
+        "Cross-Window Audio Mutex & DAW BPM Clip Sync — Prevents simultaneous playback across duplicate windows and keeps multi-track clips aligned cleanly when changing project BPM."
       ]
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "cb683b846dbc",
+      "sha256": "a2d3c0018143",
       "sizeMb": "12.70",
       "releaseHistory": [
-        {
-          "seq": 19,
-          "androidVersionCode": 2085,
-          "swBuild": 111,
-          "sha256": "8cb74aa55f27",
-          "sizeMb": "8.38",
-          "updatedAt": "2026-12-03T06:19:37Z",
-          "notes": [
-            "Studio Brass Live-Play Consoles, 66-Slot Famous Group/Legend/User Rig Bank & /wiringdoctor Omnibox sync",
-            "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
-          ]
-        },
         {
           "seq": 20,
           "androidVersionCode": 2086,
@@ -1877,16 +1861,25 @@
             "Encrypted Phone ↔ PC TAB & Practice Handoff (/sendtopc, /pull) — Beam custom TABs, scores, Guitar Garage Twins, and practice vaults between phone and Windows PC/tablet via AES-256-GCM encrypted 8-char pickup code.",
             "Tablet & Windows PC Phone Guidance + 5-App Beta Tour — Adds 1-time dismissible phone tip for 3D Highway/TAB Lab, Windows PC Info sheet (/pc), updated Privacy Policy, and 5-App Suite Tour & 1-Tap Feedback panel."
           ]
+        },
+        {
+          "seq": 69,
+          "androidVersionCode": 2139,
+          "swBuild": 177,
+          "sha256": "a2d3c0018143",
+          "sizeMb": "12.70",
+          "updatedAt": "2026-12-16T14:38:35Z",
+          "notes": [
+            "Real-Time 3-Stem Audition Mixer, Live Tempo & Fixed Chord Layout"
+          ]
         }
       ],
-      "releaseSeq": 68,
-      "androidVersionCode": 2138,
-      "swBuild": 176,
-      "updatedAt": "2026-12-16T09:19:32Z",
+      "releaseSeq": 69,
+      "androidVersionCode": 2139,
+      "swBuild": 177,
+      "updatedAt": "2026-12-16T14:38:35Z",
       "whatsNew": [
-        "Polar 5-Device Pro Licensing & Universal Key Activation",
-        "Encrypted Phone ↔ PC TAB & Practice Handoff (/sendtopc, /pull) — Beam custom TABs, scores, Guitar Garage Twins, and practice vaults between phone and Windows PC/tablet via AES-256-GCM encrypted 8-char pickup code.",
-        "Tablet & Windows PC Phone Guidance + 5-App Beta Tour — Adds 1-time dismissible phone tip for 3D Highway/TAB Lab, Windows PC Info sheet (/pc), updated Privacy Policy, and 5-App Suite Tour & 1-Tap Feedback panel."
+        "Real-Time 3-Stem Audition Mixer, Live Tempo & Fixed Chord Layout"
       ]
     },
     "PRECISION_STROBE": {
@@ -3036,16 +3029,16 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "7d65ab410a0f",
-      "sizeMb": "13.90",
-      "releaseSeq": 18,
-      "androidVersionCode": 2022,
-      "swBuild": 20,
-      "updatedAt": "2026-12-16T09:19:32Z",
+      "sha256": "9c4e825ac435",
+      "sizeMb": "13.91",
+      "releaseSeq": 19,
+      "androidVersionCode": 2023,
+      "swBuild": 21,
+      "updatedAt": "2026-12-16T14:38:35Z",
       "whatsNew": [
-        "Polar 5-Device Pro Licensing & Universal Key Activation",
-        "Encrypted Phone ↔ PC Session Handoff (/sendtopc, /pull) — Capture ideas on phone and beam sessions safely to Windows PC or tablet with a zero-account AES-256-GCM encrypted 8-char pickup code.",
-        "Tablet & Windows PC Phone Guidance + 5-App Beta Tour — Adds 1-time dismissible phone screen tip, Windows PC Info sheet (/pc), updated Privacy Policy, and 5-App Suite Tour & 1-Tap Feedback panel."
+        "Multi-Track Clip Alignment Across BPM Changes — Changing BPM (e.g., 112 → 220 → 112) and moving clips back into alignment now stays tightly synchronized across all tracks and the real-time AudioWorklet engine.",
+        "Independent Amp A & Amp B Power + Tube Standby",
+        "RVB ’63 Spring Live Sync, Live Song-Sketcher Mixer & Audio Mutex"
       ],
       "releaseHistory": [
         {
@@ -3270,6 +3263,19 @@
             "Encrypted Phone ↔ PC Session Handoff (/sendtopc, /pull) — Capture ideas on phone and beam sessions safely to Windows PC or tablet with a zero-account AES-256-GCM encrypted 8-char pickup code.",
             "Tablet & Windows PC Phone Guidance + 5-App Beta Tour — Adds 1-time dismissible phone screen tip, Windows PC Info sheet (/pc), updated Privacy Policy, and 5-App Suite Tour & 1-Tap Feedback panel."
           ]
+        },
+        {
+          "seq": 19,
+          "androidVersionCode": 2023,
+          "swBuild": 21,
+          "sha256": "9c4e825ac435",
+          "sizeMb": "13.91",
+          "updatedAt": "2026-12-16T14:38:35Z",
+          "notes": [
+            "Multi-Track Clip Alignment Across BPM Changes — Changing BPM (e.g., 112 → 220 → 112) and moving clips back into alignment now stays tightly synchronized across all tracks and the real-time AudioWorklet engine.",
+            "Independent Amp A & Amp B Power + Tube Standby",
+            "RVB ’63 Spring Live Sync, Live Song-Sketcher Mixer & Audio Mutex"
+          ]
         }
       ]
     }
@@ -3277,27 +3283,20 @@
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 54,
+      "seq": 55,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "af6fc087c7b7",
-      "sizeMb": "92.61",
-      "updatedAt": "2026-12-16T09:19:32Z",
+      "sha256": "c591b29613a9",
+      "sizeMb": "92.63",
+      "updatedAt": "2026-12-16T14:38:35Z",
       "notes": [
-        "Polar 5-Device Pro Licensing & Universal Key Activation",
-        "Polar 5-Device Pro Licensing ($6.99 Launch) & Universal Key"
+        "Multi-Track Clip Alignment Across BPM Changes — Changing BPM (e.g., 112 → 220 → 112) and moving clips back into alignment now stays tightly synchronized across all tracks and the real-time AudioWorklet engine.",
+        "Wire Polar 5-device Pro keys, Desktop/Web checkout, Store compliance, Privacy Policy & zero-bias handoff codes",
+        "Real-Time 3-Stem Audition Mixer, Live Tempo & Fixed Chord Layout",
+        "Independent Amp A & Amp B Power + Tube Standby",
+        "Single-Instance Window Lock Prevents Duplicate Audio Windows"
       ],
       "releaseHistory": [
-        {
-          "seq": 5,
-          "version": "1.1.0",
-          "sha256": "c3d5917aead3",
-          "sizeMb": "88.23",
-          "updatedAt": "2026-11-27T17:53:49Z",
-          "notes": [
-            "Bundled GuitarForge Build 795: Strat control route, cavity rotation, Neck-Plate harmonic align, 90° splines & Weight Rel"
-          ]
-        },
         {
           "seq": 6,
           "version": "1.1.0",
@@ -3849,15 +3848,29 @@
             "Polar 5-Device Pro Licensing & Universal Key Activation",
             "Polar 5-Device Pro Licensing ($6.99 Launch) & Universal Key"
           ]
+        },
+        {
+          "seq": 55,
+          "version": "1.1.0",
+          "sha256": "c591b29613a9",
+          "sizeMb": "92.63",
+          "updatedAt": "2026-12-16T14:38:35Z",
+          "notes": [
+            "Multi-Track Clip Alignment Across BPM Changes — Changing BPM (e.g., 112 → 220 → 112) and moving clips back into alignment now stays tightly synchronized across all tracks and the real-time AudioWorklet engine.",
+            "Wire Polar 5-device Pro keys, Desktop/Web checkout, Store compliance, Privacy Policy & zero-bias handoff codes",
+            "Real-Time 3-Stem Audition Mixer, Live Tempo & Fixed Chord Layout",
+            "Independent Amp A & Amp B Power + Tube Standby",
+            "Single-Instance Window Lock Prevents Duplicate Audio Windows"
+          ]
         }
       ]
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-16T09:19:34Z",
+    "updatedAt": "2026-12-16T14:38:36Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "🔑 POLAR 5-DEVICE PRO LICENSING, ENCRYPTED PHONE-TO-PC HANDOFF & 5-APP SUITE TOUR",
-    "summary": "Live Polar 5-device universal Pro licensing & Desktop/Web checkout (strictly Play-Store compliant on mobile), zero-account AES-256-GCM encrypted Phone-to-PC project handoff (8-char pickup code + QR, 24h Fly.io relay), Tablet & Windows PC screen guidance for phone users, and an interactive 5-App Suite Tour & 1-Tap Beta Feedback checklist across all 5 apps.",
+    "highlightsTitle": "⚡ INDEPENDENT DUAL BI-AMP POWER, LIVE SONG-SKETCHER MIXER, RVB ’63 SPRING SYNC & DAW BPM/SINGLE-INSTANCE FIXES",
+    "summary": "Independent Amp A / Amp B Mains Power & Tube Standby controls in Dual Bi-Amp rigs (UI, offline DSP & live AudioWorklet), live real-time 3-stem mixer & BPM controls in 1-Button Song-Sketcher, instant Play Console RVB ’63 Spring toggle/slider parity (<2 ms), DAW tempo-change clip sync, and Desktop single-instance + cross-window audio exclusivity.",
     "latestHighlights": [],
     "totalItems": 0,
     "apps": {}
@@ -3867,9 +3880,9 @@
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "40e6fd328c44",
+      "sha256": "fba6612b64e6",
       "sizeMb": "0.48",
-      "updatedAt": "2026-12-16T09:19:32Z"
+      "updatedAt": "2026-12-16T14:38:35Z"
     },
     "mac": {
       "version": "2.1.0",
