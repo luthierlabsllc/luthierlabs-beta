@@ -1,29 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-16T08:18:17Z",
+  "updatedAt": "2026-12-16T09:19:32Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "620b86af84e1",
-      "sizeMb": "9.10",
+      "sha256": "a1a96411c00b",
+      "sizeMb": "9.13",
       "releaseHistory": [
-        {
-          "seq": 33,
-          "androidVersionCode": 2138,
-          "swBuild": 795,
-          "sha256": "bf7f188eecfa",
-          "sizeMb": "9.73",
-          "updatedAt": "2026-11-27T17:53:49Z",
-          "notes": [
-            "CAD-verified Strat front angled control cavity, cavity rotation stem & Delete key removal",
-            "Auto-align pickups & bridge with Neck Plate + natural harmonics (H4–H8) & 35 drop-in templates",
-            "Dense body/cavity splines (up to 180+ pts) with 90° sharp corner snap, Lock-In & Sync to Schematic",
-            "Interactive Weight Relief customizer: drag/resize boxes & combine wings into safe larger chambers"
-          ]
-        },
         {
           "seq": 34,
           "androidVersionCode": 2139,
@@ -622,34 +608,38 @@
           "notes": [
             "GuitarForge CAD & Photo Tracer: Undo/Auto-Align/F-Hole Mirror, Brand-Free Carved Tops, Multi-Point Marquee, Mouse/Pen Gestures, Box Round-Off + 4x Loupe & Auto-Center Photo Leveling"
           ]
+        },
+        {
+          "seq": 83,
+          "androidVersionCode": 2195,
+          "swBuild": 869,
+          "sha256": "a1a96411c00b",
+          "sizeMb": "9.13",
+          "updatedAt": "2026-12-16T09:19:32Z",
+          "notes": [
+            "Polar 5-Device Pro Licensing & Universal Key Activation",
+            "Encrypted Phone ↔ PC CAD & Wiring Handoff",
+            "Tablet & Windows PC Phone Guidance + 5-App Beta Tour"
+          ]
         }
       ],
-      "releaseSeq": 82,
-      "androidVersionCode": 2194,
-      "swBuild": 868,
-      "updatedAt": "2026-12-15T23:51:45Z",
+      "releaseSeq": 83,
+      "androidVersionCode": 2195,
+      "swBuild": 869,
+      "updatedAt": "2026-12-16T09:19:32Z",
       "whatsNew": [
-        "GuitarForge CAD & Photo Tracer: Undo/Auto-Align/F-Hole Mirror, Brand-Free Carved Tops, Multi-Point Marquee, Mouse/Pen Gestures, Box Round-Off + 4x Loupe & Auto-Center Photo Leveling"
+        "Polar 5-Device Pro Licensing & Universal Key Activation",
+        "Encrypted Phone ↔ PC CAD & Wiring Handoff",
+        "Tablet & Windows PC Phone Guidance + 5-App Beta Tour"
       ]
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "a5223707e70c",
-      "sizeMb": "13.06",
+      "sha256": "74ba1ed9659d",
+      "sizeMb": "13.09",
       "releaseHistory": [
-        {
-          "seq": 15,
-          "androidVersionCode": 2057,
-          "swBuild": 466,
-          "sha256": "f61cf6bf6910",
-          "sizeMb": "8.37",
-          "updatedAt": "2026-11-26T21:37:38Z",
-          "notes": [
-            "Synced shared Quartet DesignSystem EarForge Lab Drawer, Vellum daylight rules & BT footswitch guards"
-          ]
-        },
         {
           "seq": 16,
           "androidVersionCode": 2058,
@@ -1250,37 +1240,38 @@
           "notes": [
             "Sync shared quartet-design-system brand-free carved-top preset labels"
           ]
+        },
+        {
+          "seq": 65,
+          "androidVersionCode": 2113,
+          "swBuild": 568,
+          "sha256": "74ba1ed9659d",
+          "sizeMb": "13.09",
+          "updatedAt": "2026-12-16T09:19:32Z",
+          "notes": [
+            "Polar 5-Device Pro Licensing & Universal Key Activation",
+            "Encrypted Phone ↔ PC Rig Handoff (/sendtopc, /pull)",
+            "Tablet & Windows PC Phone Guidance + 5-App Beta Tour"
+          ]
         }
       ],
-      "releaseSeq": 64,
-      "androidVersionCode": 2112,
-      "swBuild": 567,
-      "updatedAt": "2026-12-15T23:51:45Z",
+      "releaseSeq": 65,
+      "androidVersionCode": 2113,
+      "swBuild": 568,
+      "updatedAt": "2026-12-16T09:19:32Z",
       "whatsNew": [
-        "Sync shared quartet-design-system brand-free carved-top preset labels"
+        "Polar 5-Device Pro Licensing & Universal Key Activation",
+        "Encrypted Phone ↔ PC Rig Handoff (/sendtopc, /pull)",
+        "Tablet & Windows PC Phone Guidance + 5-App Beta Tour"
       ]
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "d54e4096e6d1",
-      "sizeMb": "12.67",
+      "sha256": "cb683b846dbc",
+      "sizeMb": "12.70",
       "releaseHistory": [
-        {
-          "seq": 18,
-          "androidVersionCode": 2084,
-          "swBuild": 101,
-          "sha256": "eb8674caafbf",
-          "sizeMb": "8.33",
-          "updatedAt": "2026-12-01T01:22:59Z",
-          "notes": [
-            "Categorized Mobile Toolbox Sheet & Unified 65-Command '/' Omnibox Sync",
-            "Live LLEAR1_ Weak-Degree Call & Response 3D Highway .TAB Generator",
-            "Streamlined Sub-Categorized Feature Hub, Guitar Setup & Instant Search",
-            "Session-Start Live Skill Radar, Quick Tuner & Options Popover Windows"
-          ]
-        },
         {
           "seq": 19,
           "androidVersionCode": 2085,
@@ -1873,34 +1864,38 @@
           "notes": [
             "Sync shared quartet-design-system brand-free carved-top preset labels"
           ]
+        },
+        {
+          "seq": 68,
+          "androidVersionCode": 2138,
+          "swBuild": 176,
+          "sha256": "cb683b846dbc",
+          "sizeMb": "12.70",
+          "updatedAt": "2026-12-16T09:19:32Z",
+          "notes": [
+            "Polar 5-Device Pro Licensing & Universal Key Activation",
+            "Encrypted Phone ↔ PC TAB & Practice Handoff (/sendtopc, /pull) — Beam custom TABs, scores, Guitar Garage Twins, and practice vaults between phone and Windows PC/tablet via AES-256-GCM encrypted 8-char pickup code.",
+            "Tablet & Windows PC Phone Guidance + 5-App Beta Tour — Adds 1-time dismissible phone tip for 3D Highway/TAB Lab, Windows PC Info sheet (/pc), updated Privacy Policy, and 5-App Suite Tour & 1-Tap Feedback panel."
+          ]
         }
       ],
-      "releaseSeq": 67,
-      "androidVersionCode": 2137,
-      "swBuild": 175,
-      "updatedAt": "2026-12-15T23:51:45Z",
+      "releaseSeq": 68,
+      "androidVersionCode": 2138,
+      "swBuild": 176,
+      "updatedAt": "2026-12-16T09:19:32Z",
       "whatsNew": [
-        "Sync shared quartet-design-system brand-free carved-top preset labels"
+        "Polar 5-Device Pro Licensing & Universal Key Activation",
+        "Encrypted Phone ↔ PC TAB & Practice Handoff (/sendtopc, /pull) — Beam custom TABs, scores, Guitar Garage Twins, and practice vaults between phone and Windows PC/tablet via AES-256-GCM encrypted 8-char pickup code.",
+        "Tablet & Windows PC Phone Guidance + 5-App Beta Tour — Adds 1-time dismissible phone tip for 3D Highway/TAB Lab, Windows PC Info sheet (/pc), updated Privacy Policy, and 5-App Suite Tour & 1-Tap Feedback panel."
       ]
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "9ccb331ab030",
-      "sizeMb": "12.49",
+      "sha256": "4e48835d4fa8",
+      "sizeMb": "12.52",
       "releaseHistory": [
-        {
-          "seq": 14,
-          "androidVersionCode": 2065,
-          "swBuild": 65,
-          "sha256": "12f8cee10fdc",
-          "sizeMb": "8.85",
-          "updatedAt": "2026-11-26T14:10:06Z",
-          "notes": [
-            "Synced Suite Back/Escape stack, Daylight Vellum styles & raw Hi-Z Pocket Strobe widget constraints"
-          ]
-        },
         {
           "seq": 15,
           "androidVersionCode": 2066,
@@ -2492,14 +2487,27 @@
           "notes": [
             "Sync shared quartet-design-system brand-free carved-top preset labels"
           ]
+        },
+        {
+          "seq": 64,
+          "androidVersionCode": 2126,
+          "swBuild": 137,
+          "sha256": "4e48835d4fa8",
+          "sizeMb": "12.52",
+          "updatedAt": "2026-12-16T09:19:32Z",
+          "notes": [
+            "Polar 5-Device Pro Licensing ($6.99 Launch) & Universal Key",
+            "Pure Stage 5-App Tour & Encrypted Phone ↔ PC Handoff"
+          ]
         }
       ],
-      "releaseSeq": 63,
-      "androidVersionCode": 2125,
-      "swBuild": 136,
-      "updatedAt": "2026-12-15T23:51:45Z",
+      "releaseSeq": 64,
+      "androidVersionCode": 2126,
+      "swBuild": 137,
+      "updatedAt": "2026-12-16T09:19:32Z",
       "whatsNew": [
-        "Sync shared quartet-design-system brand-free carved-top preset labels"
+        "Polar 5-Device Pro Licensing ($6.99 Launch) & Universal Key",
+        "Pure Stage 5-App Tour & Encrypted Phone ↔ PC Handoff"
       ]
     },
     "EARFORGE": {
@@ -3028,14 +3036,16 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "21fac229f395",
-      "sizeMb": "13.88",
-      "releaseSeq": 17,
-      "androidVersionCode": 2021,
-      "swBuild": 19,
-      "updatedAt": "2026-12-15T23:51:45Z",
+      "sha256": "7d65ab410a0f",
+      "sizeMb": "13.90",
+      "releaseSeq": 18,
+      "androidVersionCode": 2022,
+      "swBuild": 20,
+      "updatedAt": "2026-12-16T09:19:32Z",
       "whatsNew": [
-        "Sync shared quartet-design-system brand-free carved-top preset labels"
+        "Polar 5-Device Pro Licensing & Universal Key Activation",
+        "Encrypted Phone ↔ PC Session Handoff (/sendtopc, /pull) — Capture ideas on phone and beam sessions safely to Windows PC or tablet with a zero-account AES-256-GCM encrypted 8-char pickup code.",
+        "Tablet & Windows PC Phone Guidance + 5-App Beta Tour — Adds 1-time dismissible phone screen tip, Windows PC Info sheet (/pc), updated Privacy Policy, and 5-App Suite Tour & 1-Tap Feedback panel."
       ],
       "releaseHistory": [
         {
@@ -3247,6 +3257,19 @@
           "notes": [
             "Sync shared quartet-design-system brand-free carved-top preset labels"
           ]
+        },
+        {
+          "seq": 18,
+          "androidVersionCode": 2022,
+          "swBuild": 20,
+          "sha256": "7d65ab410a0f",
+          "sizeMb": "13.90",
+          "updatedAt": "2026-12-16T09:19:32Z",
+          "notes": [
+            "Polar 5-Device Pro Licensing & Universal Key Activation",
+            "Encrypted Phone ↔ PC Session Handoff (/sendtopc, /pull) — Capture ideas on phone and beam sessions safely to Windows PC or tablet with a zero-account AES-256-GCM encrypted 8-char pickup code.",
+            "Tablet & Windows PC Phone Guidance + 5-App Beta Tour — Adds 1-time dismissible phone screen tip, Windows PC Info sheet (/pc), updated Privacy Policy, and 5-App Suite Tour & 1-Tap Feedback panel."
+          ]
         }
       ]
     }
@@ -3254,28 +3277,17 @@
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 53,
+      "seq": 54,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "79e09eb011ec",
-      "sizeMb": "92.56",
-      "updatedAt": "2026-12-15T23:51:45Z",
+      "sha256": "af6fc087c7b7",
+      "sizeMb": "92.61",
+      "updatedAt": "2026-12-16T09:19:32Z",
       "notes": [
-        "Sync shared quartet-design-system brand-free carved-top preset labels",
-        "GuitarForge CAD & Photo Tracer: Undo/Auto-Align/F-Hole Mirror, Brand-Free Carved Tops, Multi-Point Marquee, Mouse/Pen Gestures, Box Round-Off + 4x Loupe & Auto-Center Photo Leveling"
+        "Polar 5-Device Pro Licensing & Universal Key Activation",
+        "Polar 5-Device Pro Licensing ($6.99 Launch) & Universal Key"
       ],
       "releaseHistory": [
-        {
-          "seq": 4,
-          "version": "1.1.0",
-          "sha256": "323324ac4ff4",
-          "sizeMb": "88.15",
-          "updatedAt": "2026-11-27T01:10:56Z",
-          "notes": [
-            "Synced Windows PC Workstation (Seq 4) to full monitor resolution (auto-maximized workArea + live resolution readout)",
-            "Added native Electron GPU UI Zoom (50%-220%, Ctrl+Plus/Minus/0, F11 Fullscreen) & ultrawide CSS across all 5 Suite apps"
-          ]
-        },
         {
           "seq": 5,
           "version": "1.1.0",
@@ -3826,143 +3838,38 @@
             "Sync shared quartet-design-system brand-free carved-top preset labels",
             "GuitarForge CAD & Photo Tracer: Undo/Auto-Align/F-Hole Mirror, Brand-Free Carved Tops, Multi-Point Marquee, Mouse/Pen Gestures, Box Round-Off + 4x Loupe & Auto-Center Photo Leveling"
           ]
+        },
+        {
+          "seq": 54,
+          "version": "1.1.0",
+          "sha256": "af6fc087c7b7",
+          "sizeMb": "92.61",
+          "updatedAt": "2026-12-16T09:19:32Z",
+          "notes": [
+            "Polar 5-Device Pro Licensing & Universal Key Activation",
+            "Polar 5-Device Pro Licensing ($6.99 Launch) & Universal Key"
+          ]
         }
       ]
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-16T08:18:17Z",
+    "updatedAt": "2026-12-16T09:19:34Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "📲 ENCRYPTED PHONE-TO-PC HANDOFF, TABLET/PC PHONE GUIDANCE & 5-APP SUITE TOUR",
-    "summary": "Zero-account AES-256-GCM encrypted Phone-to-PC project handoff (8-char pickup code + QR, 24h Fly.io relay, live GuitarForge Body CAD & Wiring restore), Play-Store-safe Tablet & Windows PC screen guidance for phone users, and an interactive 5-App Suite Tour & 1-Tap Beta Feedback checklist across all 5 apps.",
-    "latestHighlights": [
-      "📲 Zero-Account AES-256-GCM Phone ↔ PC Project Handoff: Beam active GuitarForge Body CAD, wiring harnesses, amp rigs, TABs, or full 5-app snapshots from phone to PC/tablet with an 8-char pickup code or #ll_pull= QR (24h auto-purge).",
-      "💻 Tablet & Windows PC Screen Guidance: 1-time dismissible phone tip on dense studio apps, neutral Windows PC Info sheet, Phone Toolbox callouts, and updated Play/App Store descriptions.",
-      "🧪 5-App Suite Tour, Beta Checklist & 1-Tap Feedback: Interactive cross-app exploration tracker (#ll_bchk= sync), Next-App shortcuts, mood picker, screenshot bug reporter, Beta Group & pre-filled email feedback."
-    ],
-    "totalItems": 9,
-    "apps": {
-      "TONEFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "c25653d",
-            "dateIso": "2026-12-16T01:17:29-07:00",
-            "subject": "feat(suite): add 5-App Tour/Beta Feedback, Tablet/PC phone guidance & AES-256-GCM Phone-to-PC Handoff"
-          }
-        ],
-        "publishedSwBuild": 567,
-        "targetSwBuild": 568,
-        "updatedAt": "2026-12-16T01:17:29-07:00",
-        "items": [
-          {
-            "title": "Encrypted Phone ↔ PC Rig Handoff (/sendtopc, /pull)",
-            "detail": "Transfer ToneForge rigs, Guitar Garage Twins, and backing sessions between phone and Windows PC/tablet using a zero-account AES-256-GCM encrypted 8-char pickup code."
-          },
-          {
-            "title": "Tablet & Windows PC Phone Guidance + 5-App Beta Tour",
-            "detail": "Adds 1-time dismissible phone screen tip, Windows PC Info sheet (/pc), and 5-App Suite Tour & 1-Tap Feedback panel in the Suite Switcher."
-          }
-        ]
-      },
-      "FRETFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "8b2d00f",
-            "dateIso": "2026-12-16T01:17:28-07:00",
-            "subject": "feat(suite): add 5-App Tour/Beta Feedback, Tablet/PC phone guidance & AES-256-GCM Phone-to-PC Handoff"
-          }
-        ],
-        "publishedSwBuild": 175,
-        "targetSwBuild": 176,
-        "updatedAt": "2026-12-16T01:17:28-07:00",
-        "items": [
-          {
-            "title": "Encrypted Phone ↔ PC TAB & Practice Handoff (/sendtopc, /pull)",
-            "detail": "Beam custom TABs, scores, Guitar Garage Twins, and practice vaults between phone and Windows PC/tablet via AES-256-GCM encrypted 8-char pickup code."
-          },
-          {
-            "title": "Tablet & Windows PC Phone Guidance + 5-App Beta Tour",
-            "detail": "Adds 1-time dismissible phone tip for 3D Highway/TAB Lab, Windows PC Info sheet (/pc), and 5-App Suite Tour & 1-Tap Feedback panel."
-          }
-        ]
-      },
-      "GUITARFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "3734f0c",
-            "dateIso": "2026-12-16T01:17:29-07:00",
-            "subject": "feat(suite): add 5-App Tour/Beta Feedback, Tablet/PC phone guidance & AES-256-GCM Phone-to-PC Handoff"
-          }
-        ],
-        "publishedSwBuild": 868,
-        "targetSwBuild": 869,
-        "updatedAt": "2026-12-16T01:17:29-07:00",
-        "items": [
-          {
-            "title": "Encrypted Phone ↔ PC CAD & Wiring Handoff",
-            "detail": "Captures saved and live unsaved 1:1 Body CAD outlines + wiring harness state with on-device AES-256-GCM encryption and an 8-char pickup code (/sendtopc, /pull) to pull onto PC or tablet later."
-          },
-          {
-            "title": "Tablet & Windows PC Phone Guidance + 5-App Beta Tour",
-            "detail": "Adds 1-time dismissible phone tip banner, neutral Windows PC Info sheet (/pc), Phone Toolbox PC card, and interactive 5-App Suite Tour & 1-Tap Feedback panel."
-          }
-        ]
-      },
-      "PRECISION_STROBE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "95851b4",
-            "dateIso": "2026-12-16T01:17:28-07:00",
-            "subject": "feat(suite): add 5-App Tour/Beta Feedback, Tablet/PC phone guidance & AES-256-GCM Phone-to-PC Handoff"
-          }
-        ],
-        "publishedSwBuild": 136,
-        "targetSwBuild": 137,
-        "updatedAt": "2026-12-16T01:17:28-07:00",
-        "items": [
-          {
-            "title": "Pure Stage 5-App Tour & Encrypted Phone ↔ PC Handoff",
-            "detail": "Adds 1-tap 5-App Tour & Feedback button in Pure Stage Setup drawer, Windows PC Info sheet (/pc) for Luthier Bench labs, and encrypted 8-char Phone ↔ PC handoff."
-          }
-        ]
-      },
-      "LLABS_STUDIO": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "4c3cae6",
-            "dateIso": "2026-12-16T01:17:28-07:00",
-            "subject": "feat(suite): add 5-App Tour/Beta Feedback, Tablet/PC phone guidance & AES-256-GCM Phone-to-PC Handoff"
-          }
-        ],
-        "publishedSwBuild": 19,
-        "targetSwBuild": 20,
-        "updatedAt": "2026-12-16T01:17:28-07:00",
-        "items": [
-          {
-            "title": "Encrypted Phone ↔ PC Session Handoff (/sendtopc, /pull)",
-            "detail": "Capture ideas on phone and beam sessions safely to Windows PC or tablet with a zero-account AES-256-GCM encrypted 8-char pickup code."
-          },
-          {
-            "title": "Tablet & Windows PC Phone Guidance + 5-App Beta Tour",
-            "detail": "Adds 1-time dismissible phone screen tip, Windows PC Info sheet (/pc), and 5-App Suite Tour & 1-Tap Feedback panel."
-          }
-        ]
-      }
-    }
+    "highlightsTitle": "🔑 POLAR 5-DEVICE PRO LICENSING, ENCRYPTED PHONE-TO-PC HANDOFF & 5-APP SUITE TOUR",
+    "summary": "Live Polar 5-device universal Pro licensing & Desktop/Web checkout (strictly Play-Store compliant on mobile), zero-account AES-256-GCM encrypted Phone-to-PC project handoff (8-char pickup code + QR, 24h Fly.io relay), Tablet & Windows PC screen guidance for phone users, and an interactive 5-App Suite Tour & 1-Tap Beta Feedback checklist across all 5 apps.",
+    "latestHighlights": [],
+    "totalItems": 0,
+    "apps": {}
   },
   "plugins": {
     "win": {
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "668a26ea8d80",
+      "sha256": "40e6fd328c44",
       "sizeMb": "0.48",
-      "updatedAt": "2026-12-15T23:51:45Z"
+      "updatedAt": "2026-12-16T09:19:32Z"
     },
     "mac": {
       "version": "2.1.0",
