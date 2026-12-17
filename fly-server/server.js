@@ -357,17 +357,41 @@ function createFlyEdgeServer(opts) {
   const maxManifestBytes = Math.max(1024, Number(o.maxManifestBytes) || DEFAULT_MAX_MANIFEST_BYTES);
   const maxHandoffBytes = Math.max(1024, Number(o.maxHandoffBytes) || DEFAULT_MAX_HANDOFF_BYTES);
   const handoffMaxFiles = Math.max(10, Number(o.handoffMaxFiles) || DEFAULT_HANDOFF_MAX_FILES);
+  const handoffMaxPerIp = Math.max(1, Number(o.handoffMaxPerIp) || 10);
   const handoffDefaultTtlMs = Math.max(100, Number(o.handoffDefaultTtlMs) || DEFAULT_HANDOFF_TTL_MS);
   const handoffRateWindowMs = Math.max(1000, Number(o.handoffRateWindowMs) || (10 * 60 * 1000));
   const handoffRateLimits = Object.assign({ POST: 15, GET: 30, DELETE: 30 }, o.handoffRateLimits || {});
   const maxWsPayloadBytes = Math.max(1024, Number(o.maxWsPayloadBytes) || DEFAULT_MAX_WS_PAYLOAD_BYTES);
+  const maxWsTotalSockets = Math.max(8, Number(o.maxWsTotalSockets) || 1024);
+  const maxWsRooms = Math.max(4, Number(o.maxWsRooms) || 512);
+  const maxWsPeersPerRoom = Math.max(2, Number(o.maxWsPeersPerRoom) || 16);
+  const maxWsPerIp = Math.max(2, Number(o.maxWsPerIp) || 24);
   const wsCleanupIntervalMs = Math.max(250, Number(o.wsCleanupIntervalMs) || 30000);
   const wsIdleTimeoutMs = Math.max(5000, Number(o.wsIdleTimeoutMs) || 120000);
   const handoffCleanupIntervalMs = Math.max(1000, Number(o.handoffCleanupIntervalMs) || (15 * 60 * 1000));
   const maxRateBuckets = Math.max(64, Number(o.maxRateBuckets) || 4000);
   const handoffRateBuckets = new Map();
-  const handoffIndex = new Map(); // slotId -> { fp, createdAt, expiresAt }
+  const handoffIndex = new Map(); // slotId -> { fp, createdAt, expiresAt, ownerIp, deleteTokenHash }
   let handoffIndexHydrated = false;
+  const wsSocketsByIp = new Map(); // ip -> Set<client>
+
+  function isTrustedWsOrigin(originHeader) {
+    if (!originHeader || typeof originHeader !== 'string') return false;
+    const orig = originHeader.trim();
+    if (/^capacitor:\/\/localhost$/i.test(orig)) return true;
+    return /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\]|192\.168\.\d{1,3}\.\d{1,3}|10\.\d{1,3}\.\d{1,3}\.\d{1,3}|172\.(1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3}|luthierlabs-suite\.fly\.dev|luthierlabsllc\.github\.io|(?:[a-z0-9-]+\.)?luthierlabs\.app)(:\d+)?$/i.test(orig);
+  }
+
+  function sha256Hex(str) {
+    return crypto.createHash('sha256').update(String(str || ''), 'utf8').digest('hex');
+  }
+
+  function timingSafeHexEqual(a, b) {
+    if (typeof a !== 'string' || typeof b !== 'string' || a.length !== 64 || b.length !== 64) return false;
+    const ba = Buffer.from(a, 'utf8');
+    const bb = Buffer.from(b, 'utf8');
+    return ba.length === bb.length && crypto.timingSafeEqual(ba, bb);
+  }
 
   function getPublishToken() {
     if (o.publishToken !== undefined) return String(o.publishToken || '');
@@ -735,21 +759,33 @@ function createFlyEdgeServer(opts) {
         let createdAt = Number(st.birthtimeMs) || Number(st.mtimeMs) || now;
         // Read only tail/header metadata without holding full ciphertext in memory
         let expiresAt = createdAt + handoffDefaultTtlMs;
+        let ownerIp = '';
+        let deleteTokenHash = '';
+        let burnTokenHash = '';
         if (st.size <= 4096) {
           const obj = JSON.parse(fs.readFileSync(fp, 'utf8'));
           if (obj && typeof obj.createdAt === 'number') createdAt = obj.createdAt;
           if (obj && typeof obj.expiresAt === 'number') expiresAt = obj.expiresAt;
+          if (obj && typeof obj.ownerIp === 'string') ownerIp = obj.ownerIp;
+          if (obj && typeof obj.deleteTokenHash === 'string') deleteTokenHash = obj.deleteTokenHash;
+          if (obj && typeof obj.burnTokenHash === 'string') burnTokenHash = obj.burnTokenHash;
         } else {
           const fd = fs.openSync(fp, 'r');
           try {
-            const tailLen = Math.min(512, st.size);
+            const tailLen = Math.min(1024, st.size);
             const buf = Buffer.allocUnsafe(tailLen);
             fs.readSync(fd, buf, 0, tailLen, st.size - tailLen);
             const tailStr = buf.toString('utf8');
             const mCre = tailStr.match(/"createdAt"\s*:\s*(\d+)/);
             const mExp = tailStr.match(/"expiresAt"\s*:\s*(\d+)/);
+            const mIp = tailStr.match(/"ownerIp"\s*:\s*"([^"]*)"/);
+            const mDel = tailStr.match(/"deleteTokenHash"\s*:\s*"([0-9a-fA-F]{64})"/);
+            const mBurn = tailStr.match(/"burnTokenHash"\s*:\s*"([0-9a-fA-F]{64})"/);
             if (mCre && mCre[1]) createdAt = Number(mCre[1]);
             if (mExp && mExp[1]) expiresAt = Number(mExp[1]);
+            if (mIp && mIp[1]) ownerIp = mIp[1];
+            if (mDel && mDel[1]) deleteTokenHash = mDel[1].toLowerCase();
+            if (mBurn && mBurn[1]) burnTokenHash = mBurn[1].toLowerCase();
           } finally {
             fs.closeSync(fd);
           }
@@ -757,7 +793,7 @@ function createFlyEdgeServer(opts) {
         if (expiresAt <= now) {
           safeUnlinkSync(fp);
         } else {
-          handoffIndex.set(slotId, { fp, createdAt, expiresAt });
+          handoffIndex.set(slotId, { fp, createdAt, expiresAt, ownerIp, deleteTokenHash, burnTokenHash });
         }
       } catch (_) {
         safeUnlinkSync(fp);
@@ -765,7 +801,7 @@ function createFlyEdgeServer(opts) {
     }
   }
 
-  function sweepExpiredHandoffs(enforceMaxCount) {
+  function sweepExpiredHandoffs() {
     hydrateHandoffIndexOnce();
     const now = Date.now();
     let removed = 0;
@@ -776,21 +812,15 @@ function createFlyEdgeServer(opts) {
         removed++;
       }
     }
-    if (enforceMaxCount && handoffIndex.size >= handoffMaxFiles) {
-      const survivors = Array.from(handoffIndex.entries()).map(([slotId, meta]) => ({
-        slotId,
-        fp: meta.fp,
-        createdAt: Number(meta.createdAt) || 0
-      }));
-      survivors.sort((a, b) => a.createdAt - b.createdAt);
-      const toDrop = (survivors.length - handoffMaxFiles) + 1;
-      for (let i = 0; i < toDrop && i < survivors.length; i++) {
-        safeUnlinkSync(survivors[i].fp);
-        handoffIndex.delete(survivors[i].slotId);
-        removed++;
-      }
-    }
     return removed;
+  }
+
+  function countActiveHandoffsForIp(clientIp) {
+    let count = 0;
+    for (const meta of handoffIndex.values()) {
+      if (meta && meta.ownerIp === clientIp) count++;
+    }
+    return count;
   }
 
   function handlePostHandoff(req, res) {
@@ -869,8 +899,34 @@ function createFlyEdgeServer(opts) {
       const expiresAt = now + ttlMs;
 
       fs.mkdirSync(handoffsDir, { recursive: true });
-      sweepExpiredHandoffs(true);
+      sweepExpiredHandoffs();
 
+      const destPath = path.join(handoffsDir, `${slotId}.json`);
+      const existingMeta = handoffIndex.get(slotId);
+      if (existingMeta && existingMeta.expiresAt > now) {
+        return sendJson(res, 409, { ok: false, error: 'Handoff slot already occupied; generate a new pickup code.' }, cors);
+      }
+      if (fs.existsSync(destPath)) {
+        try {
+          const exObj = JSON.parse(fs.readFileSync(destPath, 'utf8'));
+          if (exObj && typeof exObj.expiresAt === 'number' && exObj.expiresAt > now) {
+            return sendJson(res, 409, { ok: false, error: 'Handoff slot already occupied; generate a new pickup code.' }, cors);
+          }
+        } catch (_) {}
+      }
+
+      const clientIp = resolveClientIp(req);
+      if (countActiveHandoffsForIp(clientIp) >= handoffMaxPerIp) {
+        return sendJson(res, 429, { ok: false, error: 'Active handoff quota reached for this IP; delete or wait for an existing drop to expire.' }, cors);
+      }
+      if (handoffIndex.size >= handoffMaxFiles) {
+        return sendJson(res, 503, { ok: false, error: 'Handoff relay temporarily at capacity; please retry shortly.' }, cors);
+      }
+
+      const deleteToken = crypto.randomBytes(16).toString('hex');
+      const deleteTokenHash = sha256Hex(deleteToken);
+      const rawBurnHash = String(body.burnTokenHash || '').trim().toLowerCase();
+      const burnTokenHash = /^[0-9a-f]{64}$/.test(rawBurnHash) ? rawBurnHash : '';
       const record = {
         schema: 'luthierlabs-e2ee-handoff/v1',
         slotId,
@@ -880,15 +936,17 @@ function createFlyEdgeServer(opts) {
         ciphertextB64,
         appId,
         label,
+        deleteTokenHash,
+        burnTokenHash,
+        ownerIp: clientIp,
         createdAt: now,
         expiresAt
       };
-      const destPath = path.join(handoffsDir, `${slotId}.json`);
       const tempPath = `${destPath}.part-${process.pid}-${now}-${crypto.randomBytes(4).toString('hex')}`;
       try {
         fs.writeFileSync(tempPath, JSON.stringify(record), 'utf8');
         atomicRenameSync(tempPath, destPath);
-        handoffIndex.set(slotId, { fp: destPath, createdAt: now, expiresAt });
+        handoffIndex.set(slotId, { fp: destPath, createdAt: now, expiresAt, ownerIp: clientIp, deleteTokenHash, burnTokenHash });
       } catch (_) {
         safeUnlinkSync(tempPath);
         return sendJson(res, 500, { ok: false, error: 'Failed to store encrypted handoff' }, cors);
@@ -897,6 +955,7 @@ function createFlyEdgeServer(opts) {
       return sendJson(res, 200, {
         ok: true,
         slotId,
+        deleteToken,
         createdAt: now,
         expiresAt
       }, cors);
@@ -957,9 +1016,39 @@ function createFlyEdgeServer(opts) {
 
     const fp = path.join(handoffsDir, `${slotId}.json`);
     const existed = fs.existsSync(fp);
+    if (!existed) {
+      handoffIndex.delete(slotId);
+      return sendJson(res, 200, { ok: true, deleted: false }, cors);
+    }
+    let storedHash = '';
+    let storedBurnHash = '';
+    const idxMeta = handoffIndex.get(slotId);
+    if (idxMeta && (idxMeta.deleteTokenHash || idxMeta.burnTokenHash)) {
+      storedHash = String(idxMeta.deleteTokenHash || '');
+      storedBurnHash = String(idxMeta.burnTokenHash || '');
+    } else {
+      try {
+        const diskObj = JSON.parse(fs.readFileSync(fp, 'utf8'));
+        if (diskObj && typeof diskObj.deleteTokenHash === 'string') storedHash = diskObj.deleteTokenHash;
+        if (diskObj && typeof diskObj.burnTokenHash === 'string') storedBurnHash = diskObj.burnTokenHash;
+      } catch (_) {}
+    }
+    let suppliedToken = String(req.headers['x-handoff-delete-token'] || '').trim();
+    if (!suppliedToken) {
+      try {
+        const u = new URL(String(req.url || '/'), 'http://localhost');
+        suppliedToken = String(u.searchParams.get('deleteToken') || '').trim();
+      } catch (_) {}
+    }
+    const suppliedHash = suppliedToken ? sha256Hex(suppliedToken) : '';
+    const validDel = !!(storedHash && suppliedHash && timingSafeHexEqual(suppliedHash, storedHash));
+    const validBurn = !!(storedBurnHash && suppliedHash && timingSafeHexEqual(suppliedHash, storedBurnHash));
+    if (!validDel && !validBurn) {
+      return sendJson(res, 403, { ok: false, error: 'Valid X-Handoff-Delete-Token header required to delete handoff drop' }, cors);
+    }
     safeUnlinkSync(fp);
     handoffIndex.delete(slotId);
-    return sendJson(res, 200, { ok: true, deleted: existed }, cors);
+    return sendJson(res, 200, { ok: true, deleted: true }, cors);
   }
 
   const server = http.createServer((req, res) => {
@@ -990,7 +1079,7 @@ function createFlyEdgeServer(opts) {
     if (method === 'OPTIONS') {
       res.setHeader('Access-Control-Allow-Origin', '*');
       res.setHeader('Access-Control-Allow-Methods', 'GET, HEAD, POST, PUT, DELETE, OPTIONS');
-      res.setHeader('Access-Control-Allow-Headers', 'Authorization, Content-Type, Range, X-Expected-SHA256');
+      res.setHeader('Access-Control-Allow-Headers', 'Authorization, Content-Type, Range, X-Expected-SHA256, X-Handoff-Delete-Token');
       res.writeHead(204);
       res.end();
       return;
@@ -1385,6 +1474,13 @@ function createFlyEdgeServer(opts) {
       return;
     }
 
+    const originHdr = String(req.headers.origin || '').trim();
+    if (originHdr && !isTrustedWsOrigin(originHdr)) {
+      socket.write('HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n');
+      socket.destroy();
+      return;
+    }
+
     const upgradeHdr = String(req.headers.upgrade || '').toLowerCase();
     const wsKey = String(req.headers['sec-websocket-key'] || '').trim();
     if (upgradeHdr !== 'websocket' || !wsKey) {
@@ -1393,17 +1489,37 @@ function createFlyEdgeServer(opts) {
       return;
     }
 
+    const rawRoomToken = String(
+      parsedUrl.searchParams.get('pin') ||
+      parsedUrl.searchParams.get('room') ||
+      ''
+    ).trim();
+    if (!rawRoomToken || rawRoomToken.toLowerCase() === 'default' || rawRoomToken.length < 4 || rawRoomToken.length > 128 || !/^[A-Za-z0-9._:-]+$/.test(rawRoomToken)) {
+      socket.write('HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n');
+      socket.destroy();
+      return;
+    }
+    const roomKey = `${parsedUrl.pathname}:${rawRoomToken}`;
+
+    const clientIp = resolveClientIp(req);
+    let totalSockets = 0;
+    for (const s of wsRooms.values()) totalSockets += s.size;
+    const ipSet = wsSocketsByIp.get(clientIp);
+    if (totalSockets >= maxWsTotalSockets || (!wsRooms.has(roomKey) && wsRooms.size >= maxWsRooms)) {
+      socket.write('HTTP/1.1 503 Service Unavailable\r\nConnection: close\r\n\r\n');
+      socket.destroy();
+      return;
+    }
+    if ((ipSet && ipSet.size >= maxWsPerIp) || (wsRooms.has(roomKey) && wsRooms.get(roomKey).size >= maxWsPeersPerRoom)) {
+      socket.write('HTTP/1.1 429 Too Many Requests\r\nConnection: close\r\n\r\n');
+      socket.destroy();
+      return;
+    }
+
     const acceptKey = crypto
       .createHash('sha1')
       .update(wsKey + WS_MAGIC_GUID)
       .digest('base64');
-
-    const roomToken = String(
-      parsedUrl.searchParams.get('pin') ||
-      parsedUrl.searchParams.get('room') ||
-      'default'
-    ).slice(0, 128);
-    const roomKey = `${parsedUrl.pathname}:${roomToken}`;
 
     try {
       socket.setNoDelay(true);
@@ -1422,6 +1538,7 @@ function createFlyEdgeServer(opts) {
     const client = {
       socket,
       roomKey,
+      clientIp,
       pathname: parsedUrl.pathname,
       closed: false,
       peerInfo: null,
@@ -1435,11 +1552,18 @@ function createFlyEdgeServer(opts) {
 
     if (!wsRooms.has(roomKey)) wsRooms.set(roomKey, new Set());
     wsRooms.get(roomKey).add(client);
+    if (!wsSocketsByIp.has(clientIp)) wsSocketsByIp.set(clientIp, new Set());
+    wsSocketsByIp.get(clientIp).add(client);
 
     function closeAndRemove(closeCode) {
       if (client.closed) return;
       client.closed = true;
       client.recvBuf = Buffer.alloc(0);
+      const ipBucket = wsSocketsByIp.get(clientIp);
+      if (ipBucket) {
+        ipBucket.delete(client);
+        if (ipBucket.size === 0) wsSocketsByIp.delete(clientIp);
+      }
       removeWsClient(client);
       if (!socket.destroyed && socket.writable && closeCode) {
         try {

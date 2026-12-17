@@ -905,6 +905,7 @@ async function runTests() {
       const postData = postOk.json();
       assert.strictEqual(postData.ok, true);
       assert.strictEqual(postData.slotId, slotA);
+      assert(typeof postData.deleteToken === 'string' && postData.deleteToken.length >= 16, 'POST /api/handoff must issue a per-drop deleteToken');
       assert(postData.expiresAt > Date.now());
 
       const getOk = await httpRequestRaw(hoPort, { method: 'GET', reqPath: `/api/handoff/${slotA}` });
@@ -913,9 +914,18 @@ async function runTests() {
       assert.strictEqual(getData.ciphertextB64, 'Y2lwaGVydGV4dA==');
       assert.strictEqual(getData.appId, 'GUITARFORGE');
       assert.strictEqual(getData.label, 'Custom Strat CAD');
+      assert.strictEqual(getData.deleteToken, undefined, 'GET must never leak deleteToken');
 
-      // Delete immediately purges drop
-      const delOk = await httpRequestRaw(hoPort, { method: 'DELETE', reqPath: `/api/handoff/${slotA}` });
+      // Delete without valid X-Handoff-Delete-Token must be rejected with 403
+      const delNoTok = await httpRequestRaw(hoPort, { method: 'DELETE', reqPath: `/api/handoff/${slotA}` });
+      assert.strictEqual(delNoTok.statusCode, 403);
+
+      // Delete with matching X-Handoff-Delete-Token immediately purges drop
+      const delOk = await httpRequestRaw(hoPort, {
+        method: 'DELETE',
+        reqPath: `/api/handoff/${slotA}`,
+        headers: { 'X-Handoff-Delete-Token': postData.deleteToken }
+      });
       assert.strictEqual(delOk.statusCode, 200);
       assert.strictEqual(delOk.json().deleted, true);
 
@@ -1003,6 +1013,54 @@ async function runTests() {
         'Default handoffsDir must persist inside mounted releasesDir/.handoffs');
       const leakTry = await httpRequestRaw(extPort, { reqPath: `/releases/.handoffs/${slotH}.json` });
       assert.strictEqual(leakTry.statusCode, 400, '/releases/.handoffs/* must be rejected (400 invalid segment) and NOT publicly downloadable');
+
+      // Pass-7 Handoff: 409 slot-overwrite guard, receiver burnTokenHash auth, & restart hydration
+      const slotBurn = crypto.randomBytes(12).toString('hex');
+      const receiverBurnTok = crypto.createHash('sha256').update('LL_HANDOFF_BURN_V1|TESTCODE123|AAAA').digest('hex');
+      const receiverBurnHash = crypto.createHash('sha256').update(receiverBurnTok).digest('hex');
+      const postBurn = await httpRequestRaw(extPort, {
+        method: 'POST',
+        reqPath: '/api/handoff',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          slotId: slotBurn,
+          saltB64: 'AAAA',
+          ivB64: 'BBBB',
+          ciphertextB64: 'CCCC',
+          burnTokenHash: receiverBurnHash
+        })
+      });
+      assert.strictEqual(postBurn.statusCode, 200);
+      const postConflict = await httpRequestRaw(extPort, {
+        method: 'POST',
+        reqPath: '/api/handoff',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ slotId: slotBurn, saltB64: 'AAAA', ivB64: 'BBBB', ciphertextB64: 'DDDD' })
+      });
+      assert.strictEqual(postConflict.statusCode, 409, 'Unexpired slot must reject overwrite with 409 Conflict');
+      const getBurn = await httpRequestRaw(extPort, { reqPath: `/api/handoff/${slotBurn}` });
+      assert.strictEqual(getBurn.statusCode, 200);
+      assert.strictEqual(getBurn.json().burnTokenHash, undefined, 'GET must never leak burnTokenHash');
+      // Simulate Fly restart with a fresh server instance against the same extRel/.handoffs directory
+      const extSrv2 = createFlyEdgeServer({ publicDir: extPublic, releasesDir: extRel });
+      await new Promise((r) => extSrv2.listen(0, '127.0.0.1', r));
+      const extPort2 = extSrv2.address().port;
+      try {
+        const delWrongRestart = await httpRequestRaw(extPort2, {
+          method: 'DELETE',
+          reqPath: `/api/handoff/${slotBurn}`,
+          headers: { 'X-Handoff-Delete-Token': 'wrong_token_0000' }
+        });
+        assert.strictEqual(delWrongRestart.statusCode, 403, 'Hydrated slot must still enforce delete auth after restart');
+        const delBurnRestart = await httpRequestRaw(extPort2, {
+          method: 'DELETE',
+          reqPath: `/api/handoff/${slotBurn}`,
+          headers: { 'X-Handoff-Delete-Token': receiverBurnTok }
+        });
+        assert.strictEqual(delBurnRestart.statusCode, 200, 'Receiver-derived burnToken must authorize DELETE after restart');
+      } finally {
+        await new Promise((r) => { extSrv2.close(r); if (typeof extSrv2.closeAllConnections === 'function') extSrv2.closeAllConnections(); });
+      }
 
       // HIGH-14: StudioMesh MESH_HELLO synthesizes MESH_PEERS with joined peers
       const wsA = await connectTestWsClient(extPort, '/studiomesh-ws?pin=7712');

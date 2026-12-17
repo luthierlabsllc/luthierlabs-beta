@@ -1,7 +1,63 @@
 {
   "releaseWindow": "Queued for Next Build Wave",
-  "highlightsTitle": "🛡️ SUITE-WIDE EXT-DEBUG PASS 6: 64-HEX HTTPS DESKTOP OTA, PHYSICAL GRBL CNC SAFETY, OFFICIAL NAM/NAMB LSTM PARITY, ANDROID STEREO USB-C AAUDIO & DAW/SYNTH/CAM PRECISION",
-  "summary": "68 verified Pass-6 root-cause fixes across all 5 LuthierLabs apps + Native C++/ASIO/WASAPI/VST3/CLAP: 64-hex SHA-256 HTTPS-only Desktop OTA allowlist, Android stereo 2-ch AAudio USB-C Input-2 capture, official NAM v0.5.4 & .NAMB v1 LSTM weight unpacking across all 3 JS engines, .tfproj multi-clip/master/routing parity + MIDI dedupe, symmetric .llbundle LLabsSTUDIO backup + 25 user vaults, physical GRBL CNC safety lockouts/M5 Z-probe/FEED_HOLD, PCB/Acoustic/2-Sided rabbet CAM & Weight Relief/WideBody/CAD/Photo/STEP fixes, native C++ ampBypass + 11 DSP params + 2x OS & 96/192 kHz scaling + ASIO 24-bit sign & VST3 mono bus, standalone LLPEDAL2 DK runtime, Beat-Synth/ScoreForge/RiffShed/TabForge upgrades, FretForge sub-beat Guide playback + LAN Rig Bank auth + Ear Gym CAGED/WakeLock/Harmony/TMR fixes, and Precision Strobe sweetener persistence & seamless Pitch Pipe.",
+  "highlightsTitle": "🛡️ SUITE-WIDE EXT-DEBUG PASS 7: PHYSICAL CNC/FDM/STL SAFETY, SIDECAR & FLY.IO EDGE SECURITY, C++ SRC/WASAPI/SLIMMABLE NAM PARITY, RT AUX BUSES & COACHING/PIANO-STRETCH PRECISION",
+  "summary": "61 verified Pass-7 root-cause & adversarial-review fixes across all 5 LuthierLabs apps, Native C++/VST3/CLAP/AUv2/WASAPI/AAudio & Fly.io Edge: GuitarForge Inlay 90°/bay/multi-pass CAM, Bridge helical bores & interior clearing, 2-Sided Neck/Body & Headstock arc-length tab CAM, boolean-clipped FDM infill + 117/117 watertight STLs + imported-CAD hardening, AmpForge Koren grid/bPlusPreampV/turret & Wiring Doctor fixes, VST sidecar UNC DLL block + GPU sidecar pipe/semaphore/WAV/NAM-LSTM fixes, Fly.io WS Origin/CSPRNG PIN/Handoff 409 + receiver burn token + restart hydration, C++ WASAPI disconnect/multi-ch Exclusive + capture/streaming SRC + Dekker seq_cst & continuous PickupVoicingFir256 pin + SlimmableWavenet & .namb ConvNet K=2/rsv0 parity across C++ & all 3 JS engines, Android 8192-sample high-SR pull cap, DAW RT auxBuses/FDN/seek clear + Handoff ZIP PDC + Folder-Solo aux + lazy beatSynthState + .llproj.zip/PianoRoll/Worklet/WebMIDI fixes, FretForge Highway/TabLib/JamRoom/Phase5C-7B/GP/MusicXML/DrumForge fixes, and Precision Strobe 8192-sample Piano Stretch A1 capture.",
   "latestHighlights": [],
-  "apps": {}
+  "apps": {
+    "LLABS_STUDIO": [
+      {
+        "tag": "DAW RT/OFFLINE & HANDOFF",
+        "title": "RT Aux Reverb/Delay Buses, Handoff ZIP PDC Alignment, Folder-Solo Aux Parity & Lazy BeatSynth Import",
+        "detail": "Added full stereo FDN Reverb/Delay auxBuses processing & seek/stop tail clear in TF_RtEngine, aligned 00_Rough_Mix_Ref.wav to final PDC unifiedSrcLen in Studio Handoff ZIPs, fixed Folder Bus solo-safe PDC/descendant aux routing & -59.5 dB mute floor, preserved lazy beatSynthState across cold .tfproj imports, hardened .llproj.zip PKZIP/WAV decoding, fixed Piano Roll velocity-1 scaling & lengthBeats, and deduplicated WebMIDI addEventListener + Worklet DISPOSE guards."
+      },
+      {
+        "tag": "NATIVE C++, NAM & SIDECAR SECURITY",
+        "title": "SlimmableWavenet & .namb ConvNet Parity, C++ SRC/WASAPI/Lock-Free DSP & Sidecar Hardening",
+        "detail": "Fixed SlimmableWavenet gated/4-quadrant FiLM/multi-array slicing & .namb v1 ConvNet K=2/rsv0 + isSlimmable preservation across C++ & JS, eliminated 44.1/48 kHz capture resampler boundary spikes & strengthened streaming SRC anti-aliasing, added WASAPI disconnect/reopen & multi-channel Exclusive probing, fixed C++ Dekker seq_cst neural bank swaps & continuous PickupVoicingFir256 pinning, blocked UNC DLL loads in vst-sidecar-server, and hardened GPU sidecar pipe/semaphore/float32 WAV/NAM v0.5.4 LSTM export."
+      }
+    ],
+    "PRECISION_STROBE": [
+      {
+        "tag": "88-KEY PIANO STRETCH & HIGH-SR AUDIO",
+        "title": "8192-Sample Piano Stretch A1 Lock, 192 kHz Native Pitch Drain & C++ Lock-Free DSP",
+        "detail": "Extended Piano Stretch Goertzel analysis to full 8192-sample windows (automatically engaging extended low-range mode on modal open) so low A1 (55 Hz) locks cleanly without self-rejection, applied acoustic preamp gain before RMS gating, persisted fitted Railsback B across reloads & cleared stale locks on 88-Key select, raised Android NativeLowLatencyAmp dry pull cap to 8192 for 96/192 kHz streaming, deduplicated WebMIDI listeners, and synced C++ SRC/Dekker/Slimmable DSP + hardened Fly.io StudioMesh/Handoff pairing."
+      }
+    ],
+    "FRETFORGE": [
+      {
+        "tag": "HIGHWAY, TAB LAB & JAM ROOM",
+        "title": "Highway Slide/Bend/Poly-X-Ray Grading, Stave-Safe TAB Cleaner, 4–8 Str Tunings & Jam Room Theory",
+        "detail": "Fixed chronological slide/bend token mapping, Poly X-Ray pass gating & deferred articulation grading in Play Highway, preserved h/p/\\/b articulations across stave boundaries in smartConvertAsciiTab, enabled 4/5/7/8-string & parenthetical tuning headers + aligned pmOverlay, upgraded Jam Room chord parsing, custom loops, 144 Hz timers, 7/8-str/high-fret heatmaps & Trading 4s scoring, and fixed GP/MusicXML/DrumForge importers & Worklet/WebMIDI lifecycle."
+      },
+      {
+        "tag": "PHASE 5C/6D/7B & NEURAL PARITY",
+        "title": "6/6 Chord Fret-Buzz X-Ray, Ergonomic 1–4 Open/Chord Solver, Swing Pocket & Slimmable/.namb Parity",
+        "detail": "Aligned Phase 7B fret-buzz probe frequencies (fixing 0/6 -> 6/6 chord buzz detection) & loop bounds, fixed Phase 6D open-top chord collapse & impossible duplicate finger assignments + unlisted chord parsing, fixed Phase 5C swing pocket tracker, autoChart phase/key detection & bent-vibrato X-ray, synced SlimmableWavenet & .namb ConvNet K=2/isSlimmable parity in nam-engine.js + Android 8192 high-SR native audio pull."
+      }
+    ],
+    "TONEFORGE": [
+      {
+        "tag": "C++ PLUGINS, SRC & NAM PARITY",
+        "title": "WASAPI Disconnect/Multi-Ch, Clean 44.1/48 SRC, Lock-Free Fir256/Neural & AUv2/CLAP Upgrades",
+        "detail": "Fixed WASAPI device-disconnect recovery & multi-channel Exclusive probing, eliminated FullDuplexRingBuffer capture-resampler boundary spikes, upgraded streaming SRC anti-aliasing, added Dekker seq_cst neural-swap ordering & continuous PickupVoicingFir256 audio pinning, fixed SlimmableWavenet gated/FiLM/multi-array slicing & .namb ConvNet K=2/rsv0/isSlimmable parity across C++ & JS, and upgraded AUv2 (ClassInfo/MakeConnection/{1,2} render) & CLAP (symmetric in_place_pair, clap.tail, mono-in)."
+      },
+      {
+        "tag": "DAW, SIDECARS & WORKLETS",
+        "title": "RT Aux Reverb/Delay, Handoff ZIP PDC, Folder-Solo Aux, Sidecar UNC/Pipe Hardening & WebMIDI",
+        "detail": "Added real-time auxBuses FDN Reverb/Delay & seek/stop flush in TF_RtEngine, fixed Handoff ZIP 00_Rough_Mix_Ref.wav PDC alignment, honored Folder-Solo descendants & -59.5 dB mute floor in offline mixer, preserved lazy beatSynthState on cold .tfproj import, hardened .llproj.zip & Piano Roll, blocked arbitrary/UNC DLL paths in vst-sidecar-server, fixed GPU sidecar pipe deadlock/semaphore/WAV/NAM-LSTM export, and hardened Worklet DISPOSE & deduplicated WebMIDI listeners."
+      }
+    ],
+    "GUITARFORGE": [
+      {
+        "tag": "PHYSICAL CNC CAM SAFETY",
+        "title": "Inlay 90° Orientation & Bay Clamp, Bridge Helical Bores, 2-Sided Neck/Body & Headstock Arc Tabs",
+        "detail": "Fixed Inlay CAM X/Y swap (preventing Fret 20/21 slot cuts), added multi-pass Z-stepdowns & center-ridge clearing, upgraded Bridge CAM to helical G2/G3 bores, pilot M0 tool changes & interior pocket clearing, fixed 2-Sided Neck inlay pocketing, heel-bolt tool change, dynamic roughing & multi-pass Spoke/Nut/Cheek cuts, switched Headstock holding tabs to physical arc-length spans with multi-ring tuner bores, and added terrace/waterline roughing across CarveTop, SplineZ, 2-Sided Body, Microtonal & Acoustic Mold CAM."
+      },
+      {
+        "tag": "FDM SLICER, WATERTIGHT STLS & BENCH LABS",
+        "title": "Boolean-Clipped FDM Infill, 117/117 Watertight STLs, Imported CAD, AmpForge & Wiring Doctor",
+        "detail": "Clipped FDM infill against part/hole polygons, pruned miter bowties, added bed/prime-line clearance & retraction safety, eliminated unpaired/inverted triangles across all 117 catalog STLs & 6 Custom Pickguards (incl. TELE/TELE_CUSTOM & LP_UPPER_TOGGLE), fixed 4 imported-CAD SVG/DXF/cutout bugs, fixed AmpForge Koren grid foldback, bPlusPreampV decoupling, quad sag, turret cascades & Slimmable/.namb ConvNet parity, resolved 8 Wiring Doctor diagnostic/teardown bugs, and hardened Desktop VST/GPU sidecars & Fly.io Handoff/StudioMesh."
+      }
+    ]
+  }
 }
