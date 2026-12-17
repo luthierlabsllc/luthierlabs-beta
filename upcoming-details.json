@@ -1,7 +1,58 @@
 {
   "releaseWindow": "Queued for Next Build Wave",
-  "highlightsTitle": "🛡️ SUITE-WIDE EXT-DEBUG PASS 4: VST SIDECAR & ELECTRON OAUTH/SHM HARDENING, HARNESS/NECK-THROUGH CNC SAFETY, DAW TEMPO-MAP/4×8 DAG/LP2 SRC & INTONATION/PIANO-STRETCH PRECISION",
-  "summary": "47 verified Pass-4 root-cause fixes plus 12 deep-review edge-case fixes across all 5 LuthierLabs apps: Desktop VST sidecar connect crash & loopback token handshake, Split-Studio Electron TONE3000 OAuth/SHM/StudioMesh LAN isolation, 64-hex SHA-256 Android OTA & unconditional Desktop shellSeq sync, GuitarForge Phase DPDT short removal, Neck-Through 0mm reference filter, 2V/3V schematics & coupled mute, Pos 1=Bridge 5-way standardization, FLAT_DATUM binding CNC & 4096-pt Coach mic, ToneForge & LLabsSTUDIO tempoMap BPM sync, 4×8 Quad DAG live/RT routing, .NAM LP2 anti-alias SRC, warped clip split anchor, sidechain PDC, Undo/ZIP fidelity & Dual-Amp SHM Cab IR, plus Precision Strobe extended YIN piano stretch & FretForge sharp/flat intonation Rx, Ear Gym Escape precedence & flat-key Nashville charts.",
+  "highlightsTitle": "🛡️ SUITE-WIDE EXT-DEBUG PASS 5: VOCAL/MASTER/FX-CACHE/96-192KHZ AUDIO ENGINE, PCB/LUTHIERBUG/1:1 CAD & 2-SIDED Z-CARVE SAFETY, WORKLET DISPOSE & AUTO-SWEETENER PRECISION",
+  "summary": "51 verified Pass-5 root-cause fixes across all 5 LuthierLabs apps: Universal Search Omnibox tfrig/gpsong/amp actions, Electron will-navigate & LAN :9482 PIN/worker_threads + Python CORS/413 hardening, GuitarForge Sheet-4 Phase DPDT & 2V+PTB pre-switch parity, arc-segmented auto-mirrored PCB isolation CAM, LuthierBug 3.3V LDO/SCKI/4-port manifold STL, true 1:1 Jazzmaster/multiscale Bridge CAD, cubic Bezier Router Templates, live 2-Sided Body Z-Carve + pure OpenSBP & multiscale Neck Master CAD, ToneForge & LLabsSTUDIO Vocal Harmony parseChord, Master Bus volume fader, docked FX_UI wet-cache/Undo refresh, 1:1 RT insert slot indices, Song Constructor stamped-section harmony & /8 timing, Live Worklet Input-2 silent tuner/spillover/SWELL_AMBIENT/96-192kHz & C++ VST3/CLAP 96-192kHz YIN, plus FretForge AmpWorklet DISPOSE, rolling ×/PM Highway grading, beat-timeline Guide Guitar & Precision Strobe Auto-mode sweeteners/C7 stretch/USB Ch2 capture.",
   "latestHighlights": [],
-  "apps": {}
+  "apps": {
+    "LLABS_STUDIO": [
+      {
+        "tag": "MASTER BUS & FX ENGINE",
+        "title": "Master Bus Fader Audio Scaling, Docked FX_UI Bounce/Undo Sync, 1:1 RT Slot Indexing & Vocal Harmony parseChord",
+        "detail": "Applied Master Bus fader (masterVolumeDb) in both real-time TF_RtEngine and offline mixdownMasterBus, auto-refreshed dirty track wet caches + Undo on docked FX_UI tweaks, preserved 1:1 RT insert slot indices across custom plugins, fixed Vocal Harmony parseChord ReferenceError & dual-processor leak, and wired peak-hold click reset & playrate/count-in playhead tracking."
+      },
+      {
+        "tag": "LIVE WORKLET & SONG CONSTRUCTOR",
+        "title": "Stamped-Section Harmony & /8 Timing, True Delay/Reverb Spillover, 96–192 kHz Worklet & Electron/LAN Hardening",
+        "detail": "Fixed Song Constructor stamped-section harmony commit & LLSONG1_ beaming plus /8 meter durations, added silent-tuner AUTO Input-2 detection, click-free Delay/Reverb spillover, SWELL_AMBIENT treadle, and 96/192 kHz buffer/pole scaling in ToneForgeLiveRigWorklet, fixed Omnibox tfrig:/gpsong: actions & Diagnostics getState() capture, and hardened Electron will-navigate & LAN :9482 PIN/worker_threads."
+      }
+    ],
+    "PRECISION_STROBE": [
+      {
+        "tag": "SWEETENERS, STRETCH & USB CH2",
+        "title": "Auto-Mode Per-String Sweeteners, Treble C7 SNR-Filtered Piano Stretch, USB Input-2 Capture & Preamp Parity",
+        "detail": "Resolved unique per-string targets in default Auto mode so CUSTOM_SWEET sliders and GTR_SWEET curves match Lock/Poly-6 modes, widened treble Piano Stretch cents search (up to +240¢) while filtering failed-SNR partials out of Fletcher B OLS, routed Phase 11 Sustain & Phase 9 Chladni through LL_GuitarInput USB CH2, and applied consistent acoustic preamp boost to 45s Setup Scan & Bench scanners."
+      }
+    ],
+    "FRETFORGE": [
+      {
+        "tag": "AMP WORKLET & 3D HIGHWAY",
+        "title": "Zero-Leak AmpWorklet DISPOSE, Rolling ×/PM Dead-Note Grading, Beat-Timeline Guide Guitar & ScoreForge/P–i–m–a Export",
+        "detail": "Added Worklet DISPOSE & upstream source disconnect in Amp Studio to eliminate orphaned WaveNet/IR audio-thread leaks, parsed 'x'/'X' dead notes & fixed post-onset rolling-window ×/PM Highway grading, aligned Guide Guitar with continuous beat-timeline startBeat/durBeats, preserved rests/durations/articulations in ScoreForge & P–i–m–a 3D Highway exports, and eliminated flat-intonation NaN¢ badges."
+      }
+    ],
+    "TONEFORGE": [
+      {
+        "tag": "DSP, LIVE RIG & VST3/CLAP",
+        "title": "Vocal Harmony parseChord, True Scene Spillover, 96–192 kHz Worklet & Native C++ VST3/CLAP YIN/Mute/Comb Fixes",
+        "detail": "Implemented parseChord() & clean fallback teardown in Vocal Harmony Rig, enabled AUTO Input-2 silent tuning, true Delay/Reverb scene spillover, SWELL_AMBIENT treadle & 96/192 kHz comb/delay/pole invariance in ToneForgeLiveRigWorklet, and upgraded native C++17 VST3/CLAP with decimated 96/192 kHz YIN down to 26.5 Hz, click-free Tuner Mute ramp & corrected Plate Reverb comb damping."
+      },
+      {
+        "tag": "DAW, MIXER & DESKTOP",
+        "title": "Master Bus Volume Fader, Docked FX_UI Bounce/Undo Refresh, 1:1 RT Slots, Omnibox tfrig: & Electron/LAN Hardening",
+        "detail": "Wired st.masterVolumeDb into RT playback & offline mixdown, auto-refreshed cached track wet buffers + Undo on docked FX_UI edits, preserved 1:1 RT insert indices & mid-bar SET_BPM safety, removed 12s .tfproj.json truncation, fixed FORGE_PITCH latency & iOS ToneReel MP4 fallback, fixed Omnibox tfrig:/gpsong:, and hardened standalone Electron will-navigate & LAN :9482 auth."
+      }
+    ],
+    "GUITARFORGE": [
+      {
+        "tag": "WIRING, PCB CAM & LUTHIERBUG",
+        "title": "Sheet-4 Phase DPDT & 2V+PTB Pre-Switch Parity, Arc-Segmented PCB Milling & LuthierBug 3.3V LDO / 4-Port STL",
+        "detail": "Fixed Sheet-4 Phase DPDT crossover & Sheet-1 pickup break, connected floating 2V+PTB selector common + aligned secondary packet pages/Steps/base3/MV pot specs & splitJackK load, added arc-segmented same-net PCB isolation & auto-mirrored BOTTOM milling, separated LuthierBug VBUS/VBAT/3.3V LDO + 12.288 MHz SCKI + 4 manifold enclosure ports, and aligned all 13 Wiring Doctor Solder Wizard fault links."
+      },
+      {
+        "tag": "1:1 CAD & 2-SIDED CNC",
+        "title": "True 1:1 Jazzmaster/Multiscale Bridge CAD, Cubic Bezier Templates, Live 2-Sided Z-Carve & Multiscale Neck Master",
+        "detail": "Removed 0.45× Jazzmaster scale error & fixed multiscale ferrule setback/fan/Stopbar holes/bodyThickMm in Bridge CAD, added cubic Bezier 'C' sampling to Router Templates, restored live evaluateBodyZAtPoint 2-Sided Body Z-Carve + pure OpenSBP .sbp output, added neutral-fret multiscale shift & curved/spoke truss CAM in Neck Master, uncovered 1.000\" CAL BOX in Plek/Archtop sheets, and fixed PedalForge 2.35\" side-jack datum."
+      }
+    ]
+  }
 }

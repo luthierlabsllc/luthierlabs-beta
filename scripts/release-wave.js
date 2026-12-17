@@ -728,7 +728,8 @@ async function main() {
     }
   }
   // Ensure Desktop preload.js shellSeq stays aligned with manifest.desktop.win.seq even if sw.js was pre-bumped or --no-bump-sw was passed
-  if (!opts.skipDesktop && !desktopSeqAlreadyBumped) {
+  const gfTarget = toBuild.find((t) => t.appId === 'GUITARFORGE');
+  if (gfTarget && !opts.skipDesktop && !desktopSeqAlreadyBumped) {
     const gfRepoPath = path.join(PROJECTS_DIR, 'LuthierLab-Architect');
     const seqRes = bumpDesktopShellSeqIfNeeded(gfRepoPath, manifest, opts);
     if (seqRes && seqRes.changed) {
@@ -736,6 +737,9 @@ async function main() {
       try {
         runCmd('git', ['add', 'desktop/preload.js', 'desktop/live-pillar-updater.js'], gfRepoPath);
         runCmd('git', ['commit', '-m', `chore(desktop): bump Desktop shellSeq to ${seqRes.nextSeq}`], gfRepoPath);
+        gfTarget.commitsAhead = (gfTarget.commitsAhead || 0) + 1;
+        gfTarget.headSha = runCmd('git', ['rev-parse', 'HEAD'], gfRepoPath);
+        gfTarget.shortSha = gfTarget.headSha.slice(0, 7);
       } catch (_eCommitSeq) {}
     }
   }
