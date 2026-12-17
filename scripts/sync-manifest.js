@@ -115,8 +115,10 @@ function parseSwBuild(swSrc) {
 function inspectApk(apkPath) {
   const buf = fs.readFileSync(apkPath);
   const sw = readZipEntry(buf, 'assets/public/sw.js');
+  const fullSha = crypto.createHash('sha256').update(buf).digest('hex');
   return {
-    sha256: crypto.createHash('sha256').update(buf).digest('hex').slice(0, 12),
+    sha256: fullSha.slice(0, 12),
+    sha256Full: fullSha,
     sizeMb: (buf.length / 1048576).toFixed(2),
     androidVersionCode: parseAxmlVersionCode(readZipEntry(buf, 'AndroidManifest.xml')),
     swBuild: sw ? parseSwBuild(sw.toString('utf8')) : null
@@ -304,8 +306,10 @@ function detectPluginVersion() {
 
 function inspectPluginZip(zipPath) {
   const buf = fs.readFileSync(zipPath);
+  const fullSha = crypto.createHash('sha256').update(buf).digest('hex');
   return {
-    sha256: crypto.createHash('sha256').update(buf).digest('hex').slice(0, 12),
+    sha256: fullSha.slice(0, 12),
+    sha256Full: fullSha,
     sizeMb: (buf.length / 1048576).toFixed(2),
     version: detectPluginVersion()
   };
@@ -314,12 +318,13 @@ function inspectPluginZip(zipPath) {
 function applyPluginZipInfo(manifest, osKey, meta, info, stampIso) {
   if (!manifest.plugins || typeof manifest.plugins !== 'object') manifest.plugins = {};
   const existing = (manifest.plugins[osKey] && typeof manifest.plugins[osKey] === 'object') ? manifest.plugins[osKey] : {};
-  if (existing.sha256 === info.sha256) return false;
+  if (existing.sha256 === info.sha256 && (!info.sha256Full || existing.sha256Full === info.sha256Full)) return false;
   manifest.plugins[osKey] = {
     version: info.version,
     label: meta.label,
     zipUrl: existing.zipUrl || (DEFAULT_PLUGIN_BASE_URL + meta.fileName),
     sha256: info.sha256,
+    sha256Full: info.sha256Full || existing.sha256Full || '',
     sizeMb: info.sizeMb,
     updatedAt: stampIso
   };
@@ -329,8 +334,10 @@ function applyPluginZipInfo(manifest, osKey, meta, info, stampIso) {
 function inspectDesktopExe(exePath) {
   const buf = fs.readFileSync(exePath);
   const verMatch = path.basename(exePath).match(/-v(\d+\.\d+\.\d+)/);
+  const fullSha = crypto.createHash('sha256').update(buf).digest('hex');
   return {
-    sha256: crypto.createHash('sha256').update(buf).digest('hex').slice(0, 12),
+    sha256: fullSha.slice(0, 12),
+    sha256Full: fullSha,
     sizeMb: (buf.length / 1048576).toFixed(2),
     version: verMatch ? verMatch[1] : '1.1.0'
   };
@@ -341,12 +348,21 @@ function applyDesktopExeInfo(manifest, info, notes, stampIso, exeUrl) {
   const win = (manifest.desktop.win && typeof manifest.desktop.win === 'object') ? manifest.desktop.win : {};
   const history = Array.isArray(win.releaseHistory) ? win.releaseHistory.slice() : [];
   const last = history[history.length - 1];
-  if (last && last.sha256 === info.sha256) return false;
+  if (last && last.sha256 === info.sha256) {
+    if (info.sha256Full && win.sha256Full !== info.sha256Full) {
+      win.sha256Full = info.sha256Full;
+      last.sha256Full = info.sha256Full;
+      manifest.desktop.win = win;
+      return true;
+    }
+    return false;
+  }
   const seq = (last && Number.isFinite(+last.seq)) ? (+last.seq + 1) : (Number.isFinite(+win.seq) ? (+win.seq + 1) : 1);
   history.push({
     seq,
     version: info.version,
     sha256: info.sha256,
+    sha256Full: info.sha256Full || '',
     sizeMb: info.sizeMb,
     updatedAt: stampIso,
     notes
@@ -355,6 +371,7 @@ function applyDesktopExeInfo(manifest, info, notes, stampIso, exeUrl) {
   win.version = info.version;
   win.exeUrl = exeUrl || win.exeUrl || DEFAULT_WIN_EXE_URL;
   win.sha256 = info.sha256;
+  win.sha256Full = info.sha256Full || '';
   win.sizeMb = info.sizeMb;
   win.updatedAt = stampIso;
   win.notes = notes;
@@ -366,19 +383,28 @@ function applyDesktopExeInfo(manifest, info, notes, stampIso, exeUrl) {
 function applyApkInfoToApp(app, info, notes, stampIso) {
   const history = Array.isArray(app.releaseHistory) ? app.releaseHistory.slice() : [];
   const last = history[history.length - 1];
-  if (last && last.sha256 === info.sha256) return false;
+  if (last && last.sha256 === info.sha256) {
+    if (info.sha256Full && app.sha256Full !== info.sha256Full) {
+      app.sha256Full = info.sha256Full;
+      last.sha256Full = info.sha256Full;
+      return true;
+    }
+    return false;
+  }
   const seq = (last && Number.isFinite(+last.seq)) ? (+last.seq + 1) : 1;
   history.push({
     seq,
     androidVersionCode: info.androidVersionCode,
     swBuild: info.swBuild,
     sha256: info.sha256,
+    sha256Full: info.sha256Full || '',
     sizeMb: info.sizeMb,
     updatedAt: stampIso,
     notes
   });
   app.releaseHistory = history.slice(-HISTORY_CAP);
   app.sha256 = info.sha256;
+  app.sha256Full = info.sha256Full || '';
   app.sizeMb = info.sizeMb;
   app.androidVersionCode = info.androidVersionCode;
   app.swBuild = info.swBuild;

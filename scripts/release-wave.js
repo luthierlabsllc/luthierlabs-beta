@@ -368,6 +368,37 @@ function readUnbuiltCommitsSincePublished(repoPath, pubUpdatedAtIso) {
   return out;
 }
 
+function bumpDesktopShellSeqIfNeeded(guitarForgeRepoPath, manifest, opts) {
+  if (opts && opts.skipDesktop) return null;
+  if (!guitarForgeRepoPath || !fs.existsSync(guitarForgeRepoPath)) return null;
+  const preloadPath = path.join(guitarForgeRepoPath, 'desktop', 'preload.js');
+  if (!fs.existsSync(preloadPath)) return null;
+  const preSrc = fs.readFileSync(preloadPath, 'utf8');
+  const curDeskSeq = Number(manifest && manifest.desktop && manifest.desktop.win && manifest.desktop.win.seq) || 0;
+  const mPre = preSrc.match(/shellSeq:\s*(\d+)/);
+  const localSeq = mPre ? parseInt(mPre[1], 10) : 0;
+  if (localSeq > curDeskSeq) {
+    return { alreadyBumped: true, prevSeq: localSeq, nextSeq: localSeq, changed: false };
+  }
+  const nextSeq = curDeskSeq + 1;
+  const nextPre = preSrc.replace(/shellSeq:\s*\d+/, `shellSeq: ${nextSeq}`);
+  let changed = false;
+  if (nextPre !== preSrc) {
+    fs.writeFileSync(preloadPath, nextPre, 'utf8');
+    changed = true;
+  }
+  const updaterPath = path.join(guitarForgeRepoPath, 'desktop', 'live-pillar-updater.js');
+  if (fs.existsSync(updaterPath)) {
+    const upSrc = fs.readFileSync(updaterPath, 'utf8');
+    const nextUp = upSrc.replace(/const DESKTOP_SHELL_SEQ_FALLBACK\s*=\s*\d+;/, `const DESKTOP_SHELL_SEQ_FALLBACK = ${nextSeq};`);
+    if (nextUp !== upSrc) {
+      fs.writeFileSync(updaterPath, nextUp, 'utf8');
+      changed = true;
+    }
+  }
+  return { alreadyBumped: false, prevSeq: localSeq, nextSeq, changed };
+}
+
 function bumpSwBuildInRepo(target, manifest, opts) {
   if (!target || target.localSwBuild == null || target.pubSwBuild == null) return null;
   if (target.localSwBuild > target.pubSwBuild) return null;
@@ -393,27 +424,8 @@ function bumpSwBuildInRepo(target, manifest, opts) {
         .replace(new RegExp(`Build ${oldSw}(?=<)`, 'g'), `Build ${nextSw}`);
       fs.writeFileSync(hp, html, 'utf8');
     }
-    if (!opts || !opts.skipDesktop) {
-      const preloadPath = path.join(target.repoPath, 'desktop', 'preload.js');
-      if (fs.existsSync(preloadPath)) {
-        const preSrc = fs.readFileSync(preloadPath, 'utf8');
-        const curDeskSeq = Number(manifest && manifest.desktop && manifest.desktop.win && manifest.desktop.win.seq) || 0;
-        const mPre = preSrc.match(/shellSeq:\s*(\d+)/);
-        const localSeq = mPre ? parseInt(mPre[1], 10) : 0;
-        const nextSeq = Math.max(curDeskSeq, localSeq) + 1;
-        const nextPre = preSrc.replace(/shellSeq:\s*\d+/, `shellSeq: ${nextSeq}`);
-        if (nextPre !== preSrc) {
-          fs.writeFileSync(preloadPath, nextPre, 'utf8');
-          bumpedShellSeq = nextSeq;
-        }
-        const updaterPath = path.join(target.repoPath, 'desktop', 'live-pillar-updater.js');
-        if (fs.existsSync(updaterPath)) {
-          const upSrc = fs.readFileSync(updaterPath, 'utf8');
-          const nextUp = upSrc.replace(/const DESKTOP_SHELL_SEQ_FALLBACK\s*=\s*\d+;/, `const DESKTOP_SHELL_SEQ_FALLBACK = ${nextSeq};`);
-          if (nextUp !== upSrc) fs.writeFileSync(updaterPath, nextUp, 'utf8');
-        }
-      }
-    }
+    const seqRes = bumpDesktopShellSeqIfNeeded(target.repoPath, manifest, opts);
+    if (seqRes && seqRes.changed) bumpedShellSeq = seqRes.nextSeq;
   }
 
   const syncScript = target.appId === 'GUITARFORGE' ? 'build:offline' : 'sync:www';
@@ -704,13 +716,27 @@ async function main() {
   }
 
   // Auto-bump sw.js (and GuitarForge HTML/preload shellSeq) when queued apps still match published swBuild
+  let desktopSeqAlreadyBumped = false;
   if (opts.autoBumpSw) {
     console.log('\n=== Step 0: Auto-Bumping SW Cache & Desktop Shell Build Numbers ===');
     for (const t of toBuild) {
       const bumped = bumpSwBuildInRepo(t, manifest, opts);
       if (bumped) {
+        if (bumped.bumpedShellSeq != null) desktopSeqAlreadyBumped = true;
         console.log(`  [${t.appId}] Bumped sw.js v${bumped.oldSw} -> v${bumped.nextSw}${bumped.bumpedShellSeq != null ? ` (Desktop shellSeq ${bumped.bumpedShellSeq})` : ''} & committed mirror.`);
       }
+    }
+  }
+  // Ensure Desktop preload.js shellSeq stays aligned with manifest.desktop.win.seq even if sw.js was pre-bumped or --no-bump-sw was passed
+  if (!opts.skipDesktop && !desktopSeqAlreadyBumped) {
+    const gfRepoPath = path.join(PROJECTS_DIR, 'LuthierLab-Architect');
+    const seqRes = bumpDesktopShellSeqIfNeeded(gfRepoPath, manifest, opts);
+    if (seqRes && seqRes.changed) {
+      console.log(`  [DESKTOP_WIN] Bumped Desktop preload.js / live-pillar-updater.js shellSeq ${seqRes.prevSeq} -> ${seqRes.nextSeq}.`);
+      try {
+        runCmd('git', ['add', 'desktop/preload.js', 'desktop/live-pillar-updater.js'], gfRepoPath);
+        runCmd('git', ['commit', '-m', `chore(desktop): bump Desktop shellSeq to ${seqRes.nextSeq}`], gfRepoPath);
+      } catch (_eCommitSeq) {}
     }
   }
 
