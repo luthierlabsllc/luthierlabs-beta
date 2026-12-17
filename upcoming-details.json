@@ -1,7 +1,63 @@
 {
   "releaseWindow": "Queued for Next Build Wave",
-  "highlightsTitle": "🛡️ SUITE-WIDE EXT-DEBUG PASS 5: VOCAL/MASTER/FX-CACHE/96-192KHZ AUDIO ENGINE, PCB/LUTHIERBUG/1:1 CAD & 2-SIDED Z-CARVE SAFETY, WORKLET DISPOSE & AUTO-SWEETENER PRECISION",
-  "summary": "51 verified Pass-5 root-cause fixes across all 5 LuthierLabs apps: Universal Search Omnibox tfrig/gpsong/amp actions, Electron will-navigate & LAN :9482 PIN/worker_threads + Python CORS/413 hardening, GuitarForge Sheet-4 Phase DPDT & 2V+PTB pre-switch parity, arc-segmented auto-mirrored PCB isolation CAM, LuthierBug 3.3V LDO/SCKI/4-port manifold STL, true 1:1 Jazzmaster/multiscale Bridge CAD, cubic Bezier Router Templates, live 2-Sided Body Z-Carve + pure OpenSBP & multiscale Neck Master CAD, ToneForge & LLabsSTUDIO Vocal Harmony parseChord, Master Bus volume fader, docked FX_UI wet-cache/Undo refresh, 1:1 RT insert slot indices, Song Constructor stamped-section harmony & /8 timing, Live Worklet Input-2 silent tuner/spillover/SWELL_AMBIENT/96-192kHz & C++ VST3/CLAP 96-192kHz YIN, plus FretForge AmpWorklet DISPOSE, rolling ×/PM Highway grading, beat-timeline Guide Guitar & Precision Strobe Auto-mode sweeteners/C7 stretch/USB Ch2 capture.",
+  "highlightsTitle": "🛡️ SUITE-WIDE EXT-DEBUG PASS 6: 64-HEX HTTPS DESKTOP OTA, PHYSICAL GRBL CNC SAFETY, OFFICIAL NAM/NAMB LSTM PARITY, ANDROID STEREO USB-C AAUDIO & DAW/SYNTH/CAM PRECISION",
+  "summary": "68 verified Pass-6 root-cause fixes across all 5 LuthierLabs apps + Native C++/ASIO/WASAPI/VST3/CLAP: 64-hex SHA-256 HTTPS-only Desktop OTA allowlist, Android stereo 2-ch AAudio USB-C Input-2 capture, official NAM v0.5.4 & .NAMB v1 LSTM weight unpacking across all 3 JS engines, .tfproj multi-clip/master/routing parity + MIDI dedupe, symmetric .llbundle LLabsSTUDIO backup + 25 user vaults, physical GRBL CNC safety lockouts/M5 Z-probe/FEED_HOLD, PCB/Acoustic/2-Sided rabbet CAM & Weight Relief/WideBody/CAD/Photo/STEP fixes, native C++ ampBypass + 11 DSP params + 2x OS & 96/192 kHz scaling + ASIO 24-bit sign & VST3 mono bus, standalone LLPEDAL2 DK runtime, Beat-Synth/ScoreForge/RiffShed/TabForge upgrades, FretForge sub-beat Guide playback + LAN Rig Bank auth + Ear Gym CAGED/WakeLock/Harmony/TMR fixes, and Precision Strobe sweetener persistence & seamless Pitch Pipe.",
   "latestHighlights": [],
-  "apps": {}
+  "apps": {
+    "LLABS_STUDIO": [
+      {
+        "tag": "DAW PROJECTS & NEURAL LSTM",
+        "title": ".tfproj Multi-Clip/Master/Routing Parity, MIDI Dedupe, Official NAM/NAMB LSTM & .llbundle Backup",
+        "detail": "Preserved masterVolumeDb, masterInserts, playrate, time signatures, folder/bus routing, and multi-clip decoded audio/fades/warp across .tfproj.json round-trips while eliminating 2x MIDI/drum clip duplication, ported official NAM/NAMB row-major LSTM unpacking + h0/c0 init, enabled Android stereo AAudio USB-C Input-2 capture, and wired symmetric LLabsSTUDIO <-> ToneForge .llbundle live-state backup across 25 added user vaults."
+      },
+      {
+        "tag": "BEAT-SYNTH, SCORE & LIVE FX",
+        "title": "Standalone LLPEDAL2 DK Runtime, Beat-Synth /8 & Worklet Teardown, ScoreForge MusicXML & 7/8-Str TabForge",
+        "detail": "Embedded standalone 4x DK nodal runtime for cold-boot LLPEDAL2 tokens with click-free IIR filter hoisting, fixed Beat-Synth /8 timeline/barlines, loop-recording durations, Piano Roll snap/clip expansion, QWERTY release, and worklet DISPOSE teardown, ported ScoreForge MusicXML triplets/VIBRATO/PALM_MUTE & /8 bars, added 7/8-string auto-detection + frets 23-24 across all 6 TabForge call sites, fixed Riff Shed FretForge bridge, and froze Delay/Reverb spillover params with 96/192 kHz scaling and linear modulated delay interpolation."
+      }
+    ],
+    "PRECISION_STROBE": [
+      {
+        "tag": "SWEETENERS, PITCH PIPE & USB CH2",
+        "title": "Android Stereo AAudio USB-C Input-2, Persistent Sweeteners, Chromatic Offsets & Seamless Reference Tone",
+        "detail": "Requested stereo 2-channel Android AAudio capture (with mono fallback) so USB-C Hi-Z Input 2 reaches the strobe engine cleanly, persisted temperamentId and CUSTOM_SWEET offsets across reloads, enabled per-octave GTR_SWEET/BASS_SWEET/UKE_SWEET offsets in chromatic & unison tunings, replaced the decaying Reference Pitch Pipe loop with a click-free integer-cycle harmonic wavetable, and included Precision Strobe vaults in .llbundle backups."
+      }
+    ],
+    "FRETFORGE": [
+      {
+        "tag": "LSTM, LAN SYNC & GUIDE ENGINE",
+        "title": "Official NAM/NAMB LSTM Parity, Authenticated LAN Rig Bank, Native ampBypass+11 Params & Sub-Beat Guide Audio",
+        "detail": "Ported official NAM/NAMB row-major LSTM unpacking + h0/c0 init to FretForge Amp Studio & Ear Gym, enabled Android stereo 2-ch AAudio capture, fixed LAN /rig-bank PIN/token authentication & ?pin= URL parsing, decoupled native ampBypass from master enable while forwarding all 11 C++ DSP params, eliminated dropped 16th/triplet notes in Guide audio across GP/ScoreForge/MIDI songs, and hydrated cold-launched Riff Shed drills on boot."
+      },
+      {
+        "tag": "EAR GYM & NEUROFORGE",
+        "title": "Low-Register Vocal/Guitar Hold, 4–8 String & Polyphonic CAGED Box Guard, WakeLock Race & Harmony/TMR Fixes",
+        "detail": "Fixed <=140 Hz sung/played degree holds (guitar E2-C#3 & male baritone/bass), scaled CAGED voice-leading string sets for 4/5/7/8-string instruments with polyphonic register verification, forwarded opts in evaluateMusicianAnswer, added WakeLock generation guards on Sleep TMR/NSDR close, normalized ASCII flat Romans with 3-frame hold in Harmony Duet, purified NeuroForge TMR control pools + morning quiz shuffle + balanced Tritone check, and synced Ear Gym CACHE_VER."
+      }
+    ],
+    "TONEFORGE": [
+      {
+        "tag": "NATIVE C++, VST3/CLAP & LSTM",
+        "title": "Official NAM/NAMB LSTM Parity, Android Stereo AAudio, C++ ampBypass/2xOS/96-192kHz, ASIO 24-Bit & VST3 Mono",
+        "detail": "Ported official NAM/NAMB row-major LSTM unpacking + h0/c0 init, enabled Android stereo 2-ch AAudio capture, added native C++ ampBypass + 11 DSP params + 2x OS & 96/192 kHz filter/gate/delay scaling (2.5s @ 192 kHz), fixed ASIO Int32LSB24/MSB24 sign-bit handling & stereo buffer allocation, added 96/192 kHz WASAPI Exclusive negotiation, enabled VST3 mono guitar bus arrangements + dynamic getTailSamples(), and hardened VST/CLAP host daemon SET_STATE bounds & 0-input CLAP synths."
+      },
+      {
+        "tag": "PLUGIN HOST, DAW & LIVE FX",
+        "title": "Standalone LLPEDAL2 DK Runtime, .tfproj Multi-Clip/MIDI Dedupe, Async LAN /train-nam & Beat-Synth/Live FX",
+        "detail": "Added standalone 4x DK runtime + click-free filter hoisting & JSON-escaped names in tf-plugin-host, fixed .tfproj.json multi-clip audio/master/routing & 2x MIDI duplication, fixed LAN /train-nam PIN/token headers & async 202 polling, upgraded Beat-Synth /8 timing/loop rec/Piano Roll/worklet teardown, ScoreForge MusicXML, Riff Shed FretForge bridge, 7/8-str TabForge, and Live FX spillover freeze + 96/192 kHz scaling + linear modulated delay interpolation."
+      }
+    ],
+    "GUITARFORGE": [
+      {
+        "tag": "PHYSICAL CNC SAFETY & DESKTOP OTA",
+        "title": "64-Hex HTTPS Desktop OTA Hardening, GRBL CNC Safety Lockouts/M5/FEED_HOLD & Multi-Pass Binding Rabbets",
+        "detail": "Hardened Desktop OTA to require 64-hex sha256Full and HTTPS-only Fly/GitHub/Tigris allowlisted URLs across redirects, fixed GRBL CNC Sender to disconnect live USB before Virtual CNC mode, prepend M5 Spindle OFF to Z-Probe, lock out motion commands during streaming/alarms, transmit 0x21 FEED_HOLD on error:, and preserve DRO polling/WCO, fixed 2-sided binding rabbet crashes with multi-pass step-downs, and made Desktop sidecar POST /train-nam return 202 asynchronously."
+      },
+      {
+        "tag": "CAM, CAD, PHOTO TRACER & PEDALFORGE",
+        "title": "Zero-Sever PCB Rails + Bottom UI, Separate 1:1 Acoustic Ribs, Rosette Tool-Radius, Weight Relief & STEP Assemblies",
+        "detail": "Clipped PCB isolation rails against same-layer traces with TOP/BOTTOM selector, separated 1:1 Treble/Bass tiled acoustic ribs at exact dome heights, added tool-radius compensation to rosette/soundhole G-code, hardened Weight Relief keepouts/contours/spline cache/nested-web checks, fixed WideBody spline clear + raster overlay rendering/cropping + closed-loop dedupe, preserved CAD Viewer calibration & multi-solid .STEP transforms, fixed dark-finish/tight-box Photo Tracer cavities & G20 M6 voxel diameter, and embedded LLPEDAL2 topologyId + DK spec."
+      }
+    ]
+  }
 }
