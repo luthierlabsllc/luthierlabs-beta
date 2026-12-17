@@ -1,7 +1,7 @@
 {
   "releaseWindow": "Queued for Next Build Wave",
-  "highlightsTitle": "🛡️ SUITE-WIDE EXT-DEBUG PASS 2: CNC SDF POCKETING, PEDALFORGE DK SOLVER, DAW LOOP/UNDO/MIDI, FRETFORGE 192 kHz & STROBE PHYSICS",
-  "summary": "62 verified root-cause fixes across all 5 LuthierLabs apps: SDF Marching-Squares CNC cavity pocketing & dogbone gouge elimination, zero-pop Klon DK-Method circuit solver, DAW mid-block loop wrap, full session Undo/Redo & /8 tempo-map MIDI alignment, 24/32-bit WAV stem decoding, FretForge 192 kHz .NAM SRC, Ear Gym & Highway articulation/MusicXML fixes, Precision Strobe 2× saddle-travel physics & cross-app bus sync, plus iOS cold-boot & exact-first offline caches.",
+  "highlightsTitle": "🛡️ SUITE-WIDE EXT-DEBUG PASS 3: SCANNABLE QR & BLE-MIDI FIXES, WINDOWS VST3/CLAP ABI + LOCK-FREE CAB IR, HARDWARE CNC SAFETY & UNIVERSAL ♩=BPM /8 DAW TIMING",
+  "summary": "77 verified Pass-3 root-cause fixes plus 17 deep-review hardening updates across all 5 LuthierLabs apps: scannable ISO/IEC 18004 QR codes & BLE-MIDI/iOS CoreBluetooth state-machine fixes, hardened Desktop sidecars/Electron IPC, Windows VST3/CLAP COM & Event ABI + lock-free seq_cst Cab IR + Android -899 AAudio hotplug recovery, GuitarForge GRBL E-Stop, SplineZ 0-gouge, Assembly STEP, AmpForge A2, Neck/Headstock CNC & LCR latency alignment, ToneForge & LLabsSTUDIO fresh 55.7 KB WASM SIMD128, universal ♩=BPM /8 timing & hierarchical Folder+Aux PDC, plus FretForge/Precision Strobe saddle setback, V14-L Certificate QR, Drop C#/D#/A-1/Banjo parsing & Ear Gym ABX rig handoff.",
   "latestHighlights": [],
   "apps": {}
 }
