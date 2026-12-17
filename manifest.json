@@ -1,29 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-17T10:28:18Z",
+  "updatedAt": "2026-12-17T12:03:48Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "a145cbffec56",
-      "sizeMb": "9.15",
+      "sha256": "bd1bc221c60c",
+      "sizeMb": "9.16",
       "releaseHistory": [
-        {
-          "seq": 39,
-          "androidVersionCode": 2145,
-          "swBuild": 812,
-          "sha256": "7bb676f60d1f",
-          "sizeMb": "9.91",
-          "updatedAt": "2026-12-04T12:45:27Z",
-          "notes": [
-            "Always-On-Top CAD Zoom & Pan Dock (Wheel, Box, Fit, 1:1)",
-            "Wire Channel Router: Connect Cavities on X / Y / L / Direct",
-            "1-Click Auto-Route Harness + Wire Channel DXF Layers",
-            "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
-          ]
-        },
         {
           "seq": 40,
           "androidVersionCode": 2146,
@@ -615,39 +601,38 @@
             "Phase DPDT Short Fix, 2-Vol/3-Vol Harness & Coupled Mute, Pos 1 = Bridge 5-Way & Coach Mic",
             "Neck-Through 0mm Core Protection, FLAT_DATUM Binding CNC, AmpForge Turret & CAD Scale"
           ]
+        },
+        {
+          "seq": 89,
+          "androidVersionCode": 2202,
+          "swBuild": 875,
+          "sha256": "bd1bc221c60c",
+          "sha256Full": "bd1bc221c60c38c16045647759c6f0bd5a939551fc26b74f335e216428e637a0",
+          "sizeMb": "9.16",
+          "updatedAt": "2026-12-17T12:03:48Z",
+          "notes": [
+            "Sheet-4 Phase DPDT & 2V+PTB Pre-Switch Parity, Arc-Segmented PCB Milling & LuthierBug 3.3V LDO / 4-Port STL",
+            "True 1:1 Jazzmaster/Multiscale Bridge CAD, Cubic Bezier Templates, Live 2-Sided Z-Carve & Multiscale Neck Master"
+          ]
         }
       ],
-      "releaseSeq": 88,
-      "androidVersionCode": 2201,
-      "swBuild": 874,
-      "updatedAt": "2026-12-17T10:28:18Z",
+      "releaseSeq": 89,
+      "androidVersionCode": 2202,
+      "swBuild": 875,
+      "updatedAt": "2026-12-17T12:03:48Z",
       "whatsNew": [
-        "Phase DPDT Short Fix, 2-Vol/3-Vol Harness & Coupled Mute, Pos 1 = Bridge 5-Way & Coach Mic",
-        "Neck-Through 0mm Core Protection, FLAT_DATUM Binding CNC, AmpForge Turret & CAD Scale"
+        "Sheet-4 Phase DPDT & 2V+PTB Pre-Switch Parity, Arc-Segmented PCB Milling & LuthierBug 3.3V LDO / 4-Port STL",
+        "True 1:1 Jazzmaster/Multiscale Bridge CAD, Cubic Bezier Templates, Live 2-Sided Z-Carve & Multiscale Neck Master"
       ],
-      "sha256Full": "a145cbffec56057a7f721a03353c3e4b6fd96e25f720652b22e157cfe071ec29"
+      "sha256Full": "bd1bc221c60c38c16045647759c6f0bd5a939551fc26b74f335e216428e637a0"
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "12c8abd3b172",
-      "sizeMb": "13.14",
+      "sha256": "cd8d3bbc0b8d",
+      "sizeMb": "13.15",
       "releaseHistory": [
-        {
-          "seq": 21,
-          "androidVersionCode": 2064,
-          "swBuild": 517,
-          "sha256": "958da46d9be9",
-          "sizeMb": "12.58",
-          "updatedAt": "2026-12-05T21:07:54Z",
-          "notes": [
-            "60fps Parallel Blend, Caret/PointerCancel/Leak Fixes & Tone3000 Live Preview",
-            "<10ms C++17 WaveNet/LSTM .NAM Inference, 68% Watchdog & 44px I/O Pills",
-            "Tone3000 NAM A2 Publisher ('LLabs -' / NAM A2 Trainer)",
-            "3-Way Speakers / Headphones / Both, Dual AAudio & Wake Recovery"
-          ]
-        },
         {
           "seq": 22,
           "androidVersionCode": 2066,
@@ -1245,39 +1230,38 @@
             "VST Sidecar/SHM Sync, .NAM LP2 Anti-Alias SRC, 4×8 Quad DAG & Dual-Amp Native Cab IR",
             "Template/Worklet Tempo-Map BPM Sync, Warped Split Anchor, Sidechain PDC & Undo Fidelity"
           ]
+        },
+        {
+          "seq": 71,
+          "androidVersionCode": 2120,
+          "swBuild": 574,
+          "sha256": "cd8d3bbc0b8d",
+          "sha256Full": "cd8d3bbc0b8d4371a281a1da70bf83690e05a1ade8b579f3dbd47d51d06f6813",
+          "sizeMb": "13.15",
+          "updatedAt": "2026-12-17T12:03:48Z",
+          "notes": [
+            "Vocal Harmony parseChord, True Scene Spillover, 96–192 kHz Worklet & Native C++ VST3/CLAP YIN/Mute/Comb Fixes",
+            "Master Bus Volume Fader, Docked FX_UI Bounce/Undo Refresh, 1:1 RT Slots, Omnibox tfrig: & Electron/LAN Hardening"
+          ]
         }
       ],
-      "releaseSeq": 70,
-      "androidVersionCode": 2119,
-      "swBuild": 573,
-      "updatedAt": "2026-12-17T10:28:18Z",
+      "releaseSeq": 71,
+      "androidVersionCode": 2120,
+      "swBuild": 574,
+      "updatedAt": "2026-12-17T12:03:48Z",
       "whatsNew": [
-        "VST Sidecar/SHM Sync, .NAM LP2 Anti-Alias SRC, 4×8 Quad DAG & Dual-Amp Native Cab IR",
-        "Template/Worklet Tempo-Map BPM Sync, Warped Split Anchor, Sidechain PDC & Undo Fidelity"
+        "Vocal Harmony parseChord, True Scene Spillover, 96–192 kHz Worklet & Native C++ VST3/CLAP YIN/Mute/Comb Fixes",
+        "Master Bus Volume Fader, Docked FX_UI Bounce/Undo Refresh, 1:1 RT Slots, Omnibox tfrig: & Electron/LAN Hardening"
       ],
-      "sha256Full": "12c8abd3b172162f45832077ca662af9f3f3b05769bb23be81b523d057d05b66"
+      "sha256Full": "cd8d3bbc0b8d4371a281a1da70bf83690e05a1ade8b579f3dbd47d51d06f6813"
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "8583f3349429",
+      "sha256": "67965464d83d",
       "sizeMb": "12.72",
       "releaseHistory": [
-        {
-          "seq": 24,
-          "androidVersionCode": 2090,
-          "swBuild": 133,
-          "sha256": "b1e6b9e28ec2",
-          "sizeMb": "12.36",
-          "updatedAt": "2026-12-06T12:21:21Z",
-          "notes": [
-            "Live StudioMesh Stage Controls, Native DSP Dry-Tap Sync & Store Billing LLPRO",
-            "3D Expressive Articulation Highway & Trading-4s AI Soloist",
-            "LLSKETCH1_ JamRoom & 3D Highway Practice Ingest",
-            "Ad-Free Launch Lock, PrivacyInfo.xcprivacy & Fastlane 1.1.0"
-          ]
-        },
         {
           "seq": 25,
           "androidVersionCode": 2091,
@@ -1863,36 +1847,36 @@
           "notes": [
             "Net-Flat vs Sharp High-Fret Intonation Rx, Ear Gym Escape Precedence & Public Boss QR"
           ]
+        },
+        {
+          "seq": 74,
+          "androidVersionCode": 2145,
+          "swBuild": 182,
+          "sha256": "67965464d83d",
+          "sha256Full": "67965464d83d67932071974edc401e130c1f9de3caea6857934cb8948d1ff1d0",
+          "sizeMb": "12.72",
+          "updatedAt": "2026-12-17T12:03:48Z",
+          "notes": [
+            "Zero-Leak AmpWorklet DISPOSE, Rolling ×/PM Dead-Note Grading, Beat-Timeline Guide Guitar & ScoreForge/P–i–m–a Export"
+          ]
         }
       ],
-      "releaseSeq": 73,
-      "androidVersionCode": 2144,
-      "swBuild": 181,
-      "updatedAt": "2026-12-17T10:28:18Z",
+      "releaseSeq": 74,
+      "androidVersionCode": 2145,
+      "swBuild": 182,
+      "updatedAt": "2026-12-17T12:03:48Z",
       "whatsNew": [
-        "Net-Flat vs Sharp High-Fret Intonation Rx, Ear Gym Escape Precedence & Public Boss QR"
+        "Zero-Leak AmpWorklet DISPOSE, Rolling ×/PM Dead-Note Grading, Beat-Timeline Guide Guitar & ScoreForge/P–i–m–a Export"
       ],
-      "sha256Full": "8583f33494291578dbf4492ecdd6b6e0c5d1e89a5051c45a2eadb25026a07503"
+      "sha256Full": "67965464d83d67932071974edc401e130c1f9de3caea6857934cb8948d1ff1d0"
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "3f2512a3d9ce",
+      "sha256": "b0a81ee32b5b",
       "sizeMb": "12.59",
       "releaseHistory": [
-        {
-          "seq": 19,
-          "androidVersionCode": 2070,
-          "swBuild": 81,
-          "sha256": "1d67ee34ac3f",
-          "sizeMb": "8.90",
-          "updatedAt": "2026-12-03T06:19:37Z",
-          "notes": [
-            "Auto-arm Sidecar Strobe mic, native AudioContext sample-rate lock & Studio Brass Stage Tune console",
-            "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
-          ]
-        },
         {
           "seq": 20,
           "androidVersionCode": 2071,
@@ -2483,16 +2467,28 @@
           "notes": [
             "Authentic Mic-Validated 88-Key Piano Stretch, Extended YIN Keys & Virtual Plek Relief"
           ]
+        },
+        {
+          "seq": 69,
+          "androidVersionCode": 2132,
+          "swBuild": 142,
+          "sha256": "b0a81ee32b5b",
+          "sha256Full": "b0a81ee32b5bc9c9bf3670904c29b4a3e39539aa402f98d8b6a5f5e10ed94efe",
+          "sizeMb": "12.59",
+          "updatedAt": "2026-12-17T12:03:48Z",
+          "notes": [
+            "Auto-Mode Per-String Sweeteners, Treble C7 SNR-Filtered Piano Stretch, USB Input-2 Capture & Preamp Parity"
+          ]
         }
       ],
-      "releaseSeq": 68,
-      "androidVersionCode": 2131,
-      "swBuild": 141,
-      "updatedAt": "2026-12-17T10:28:18Z",
+      "releaseSeq": 69,
+      "androidVersionCode": 2132,
+      "swBuild": 142,
+      "updatedAt": "2026-12-17T12:03:48Z",
       "whatsNew": [
-        "Authentic Mic-Validated 88-Key Piano Stretch, Extended YIN Keys & Virtual Plek Relief"
+        "Auto-Mode Per-String Sweeteners, Treble C7 SNR-Filtered Piano Stretch, USB Input-2 Capture & Preamp Parity"
       ],
-      "sha256Full": "3f2512a3d9ce97c486571a28070203c581c965b57860b32085a0c2b2c10ad8b9"
+      "sha256Full": "b0a81ee32b5bc9c9bf3670904c29b4a3e39539aa402f98d8b6a5f5e10ed94efe"
     },
     "EARFORGE": {
       "version": "1.1.0",
@@ -3020,15 +3016,15 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "34fb42566ba9",
-      "sizeMb": "13.96",
-      "releaseSeq": 23,
-      "androidVersionCode": 2028,
-      "swBuild": 25,
-      "updatedAt": "2026-12-17T10:28:18Z",
+      "sha256": "0ffe277e2db4",
+      "sizeMb": "13.97",
+      "releaseSeq": 24,
+      "androidVersionCode": 2029,
+      "swBuild": 26,
+      "updatedAt": "2026-12-17T12:03:48Z",
       "whatsNew": [
-        "Live Tempo-Map BPM Sync, Mid-Bar Meter Math, Warped Split Anchor & Sidechain PDC",
-        "VST Sidecar Handshake, 4×8 Quad DAG Live/RT Routing, .NAM LP2 SRC & Option 2 /8 Sweep"
+        "Master Bus Fader Audio Scaling, Docked FX_UI Bounce/Undo Sync, 1:1 RT Slot Indexing & Vocal Harmony parseChord",
+        "Stamped-Section Harmony & /8 Timing, True Delay/Reverb Spillover, 96–192 kHz Worklet & Electron/LAN Hardening"
       ],
       "releaseHistory": [
         {
@@ -3315,41 +3311,41 @@
             "Live Tempo-Map BPM Sync, Mid-Bar Meter Math, Warped Split Anchor & Sidechain PDC",
             "VST Sidecar Handshake, 4×8 Quad DAG Live/RT Routing, .NAM LP2 SRC & Option 2 /8 Sweep"
           ]
+        },
+        {
+          "seq": 24,
+          "androidVersionCode": 2029,
+          "swBuild": 26,
+          "sha256": "0ffe277e2db4",
+          "sha256Full": "0ffe277e2db498079b3a0f553ab3710c9ddbcf31f77740ed8320748a57487b83",
+          "sizeMb": "13.97",
+          "updatedAt": "2026-12-17T12:03:48Z",
+          "notes": [
+            "Master Bus Fader Audio Scaling, Docked FX_UI Bounce/Undo Sync, 1:1 RT Slot Indexing & Vocal Harmony parseChord",
+            "Stamped-Section Harmony & /8 Timing, True Delay/Reverb Spillover, 96–192 kHz Worklet & Electron/LAN Hardening"
+          ]
         }
       ],
-      "sha256Full": "34fb42566ba9e4d18e19a043ee70a88aa664ab75704c186c5b6424b6252da673"
+      "sha256Full": "0ffe277e2db498079b3a0f553ab3710c9ddbcf31f77740ed8320748a57487b83"
     }
   },
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 59,
+      "seq": 60,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "9cb73697ace2",
-      "sizeMb": "92.76",
-      "updatedAt": "2026-12-17T10:28:18Z",
+      "sha256": "0f9a365f95af",
+      "sizeMb": "92.78",
+      "updatedAt": "2026-12-17T12:03:48Z",
       "notes": [
-        "Live Tempo-Map BPM Sync, Mid-Bar Meter Math, Warped Split Anchor & Sidechain PDC",
-        "Authentic Mic-Validated 88-Key Piano Stretch, Extended YIN Keys & Virtual Plek Relief",
-        "Net-Flat vs Sharp High-Fret Intonation Rx, Ear Gym Escape Precedence & Public Boss QR",
-        "VST Sidecar/SHM Sync, .NAM LP2 Anti-Alias SRC, 4×8 Quad DAG & Dual-Amp Native Cab IR",
-        "Phase DPDT Short Fix, 2-Vol/3-Vol Harness & Coupled Mute, Pos 1 = Bridge 5-Way & Coach Mic"
+        "Master Bus Fader Audio Scaling, Docked FX_UI Bounce/Undo Sync, 1:1 RT Slot Indexing & Vocal Harmony parseChord",
+        "Auto-Mode Per-String Sweeteners, Treble C7 SNR-Filtered Piano Stretch, USB Input-2 Capture & Preamp Parity",
+        "Zero-Leak AmpWorklet DISPOSE, Rolling ×/PM Dead-Note Grading, Beat-Timeline Guide Guitar & ScoreForge/P–i–m–a Export",
+        "Vocal Harmony parseChord, True Scene Spillover, 96–192 kHz Worklet & Native C++ VST3/CLAP YIN/Mute/Comb Fixes",
+        "Sheet-4 Phase DPDT & 2V+PTB Pre-Switch Parity, Arc-Segmented PCB Milling & LuthierBug 3.3V LDO / 4-Port STL"
       ],
       "releaseHistory": [
-        {
-          "seq": 10,
-          "version": "1.1.0",
-          "sha256": "0abb7668e806",
-          "sizeMb": "89.00",
-          "updatedAt": "2026-12-04T12:47:58Z",
-          "notes": [
-            "Updated 5-App Quartet Desktop Workstation with GuitarForge build 812",
-            "Always-on-top CAD zoom & pan dock (wheel, box zoom, Fit, 1:1 real size)",
-            "Wire Channel Router: connect cavities on X / Y / L / Direct + 1-click auto-route harness",
-            "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
-          ]
-        },
         {
           "seq": 11,
           "version": "1.1.0",
@@ -3915,16 +3911,31 @@
             "VST Sidecar/SHM Sync, .NAM LP2 Anti-Alias SRC, 4×8 Quad DAG & Dual-Amp Native Cab IR",
             "Phase DPDT Short Fix, 2-Vol/3-Vol Harness & Coupled Mute, Pos 1 = Bridge 5-Way & Coach Mic"
           ]
+        },
+        {
+          "seq": 60,
+          "version": "1.1.0",
+          "sha256": "0f9a365f95af",
+          "sha256Full": "0f9a365f95af540f81f866d913dc2e59895204476aed1bfdb4639a611fce0143",
+          "sizeMb": "92.78",
+          "updatedAt": "2026-12-17T12:03:48Z",
+          "notes": [
+            "Master Bus Fader Audio Scaling, Docked FX_UI Bounce/Undo Sync, 1:1 RT Slot Indexing & Vocal Harmony parseChord",
+            "Auto-Mode Per-String Sweeteners, Treble C7 SNR-Filtered Piano Stretch, USB Input-2 Capture & Preamp Parity",
+            "Zero-Leak AmpWorklet DISPOSE, Rolling ×/PM Dead-Note Grading, Beat-Timeline Guide Guitar & ScoreForge/P–i–m–a Export",
+            "Vocal Harmony parseChord, True Scene Spillover, 96–192 kHz Worklet & Native C++ VST3/CLAP YIN/Mute/Comb Fixes",
+            "Sheet-4 Phase DPDT & 2V+PTB Pre-Switch Parity, Arc-Segmented PCB Milling & LuthierBug 3.3V LDO / 4-Port STL"
+          ]
         }
       ],
-      "sha256Full": "9cb73697ace2075e3384826dad50099d398e91c759312b55c2d7fd2672a9904f"
+      "sha256Full": "0f9a365f95af540f81f866d913dc2e59895204476aed1bfdb4639a611fce0143"
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-17T10:28:19Z",
+    "updatedAt": "2026-12-17T12:03:50Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "🛡️ SUITE-WIDE EXT-DEBUG PASS 4: VST SIDECAR & ELECTRON OAUTH/SHM HARDENING, HARNESS/NECK-THROUGH CNC SAFETY, DAW TEMPO-MAP/4×8 DAG/LP2 SRC & INTONATION/PIANO-STRETCH PRECISION",
-    "summary": "47 verified Pass-4 root-cause fixes plus 12 deep-review edge-case fixes across all 5 LuthierLabs apps: Desktop VST sidecar connect crash & loopback token handshake, Split-Studio Electron TONE3000 OAuth/SHM/StudioMesh LAN isolation, 64-hex SHA-256 Android OTA & unconditional Desktop shellSeq sync, GuitarForge Phase DPDT short removal, Neck-Through 0mm reference filter, 2V/3V schematics & coupled mute, Pos 1=Bridge 5-way standardization, FLAT_DATUM binding CNC & 4096-pt Coach mic, ToneForge & LLabsSTUDIO tempoMap BPM sync, 4×8 Quad DAG live/RT routing, .NAM LP2 anti-alias SRC, warped clip split anchor, sidechain PDC, Undo/ZIP fidelity & Dual-Amp SHM Cab IR, plus Precision Strobe extended YIN piano stretch & FretForge sharp/flat intonation Rx, Ear Gym Escape precedence & flat-key Nashville charts.",
+    "highlightsTitle": "🛡️ SUITE-WIDE EXT-DEBUG PASS 5: VOCAL/MASTER/FX-CACHE/96-192KHZ AUDIO ENGINE, PCB/LUTHIERBUG/1:1 CAD & 2-SIDED Z-CARVE SAFETY, WORKLET DISPOSE & AUTO-SWEETENER PRECISION",
+    "summary": "51 verified Pass-5 root-cause fixes across all 5 LuthierLabs apps: Universal Search Omnibox tfrig/gpsong/amp actions, Electron will-navigate & LAN :9482 PIN/worker_threads + Python CORS/413 hardening, GuitarForge Sheet-4 Phase DPDT & 2V+PTB pre-switch parity, arc-segmented auto-mirrored PCB isolation CAM, LuthierBug 3.3V LDO/SCKI/4-port manifold STL, true 1:1 Jazzmaster/multiscale Bridge CAD, cubic Bezier Router Templates, live 2-Sided Body Z-Carve + pure OpenSBP & multiscale Neck Master CAD, ToneForge & LLabsSTUDIO Vocal Harmony parseChord, Master Bus volume fader, docked FX_UI wet-cache/Undo refresh, 1:1 RT insert slot indices, Song Constructor stamped-section harmony & /8 timing, Live Worklet Input-2 silent tuner/spillover/SWELL_AMBIENT/96-192kHz & C++ VST3/CLAP 96-192kHz YIN, plus FretForge AmpWorklet DISPOSE, rolling ×/PM Highway grading, beat-timeline Guide Guitar & Precision Strobe Auto-mode sweeteners/C7 stretch/USB Ch2 capture.",
     "latestHighlights": [],
     "totalItems": 0,
     "apps": {}
@@ -3934,10 +3945,10 @@
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "eb166e2ffc97",
-      "sha256Full": "eb166e2ffc97920120e12429932734313a830a0473ee858c266d3ccdcdb3de6c",
+      "sha256": "00b9077cc96c",
+      "sha256Full": "00b9077cc96c8e4cdc8338c4b43efca3648403fe81ccce5f157dc61eda8aa55b",
       "sizeMb": "0.48",
-      "updatedAt": "2026-12-17T10:28:18Z"
+      "updatedAt": "2026-12-17T12:03:48Z"
     },
     "mac": {
       "version": "2.1.0",
