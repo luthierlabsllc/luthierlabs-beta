@@ -1,29 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-17T07:19:28Z",
+  "updatedAt": "2026-12-17T10:28:18Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "1e45c31c8e28",
+      "sha256": "a145cbffec56",
       "sizeMb": "9.15",
       "releaseHistory": [
-        {
-          "seq": 38,
-          "androidVersionCode": 2144,
-          "swBuild": 811,
-          "sha256": "b0d66093f1c3",
-          "sizeMb": "9.89",
-          "updatedAt": "2026-12-04T07:10:46Z",
-          "notes": [
-            "AudioWorklet Audition, Fixed Gain & Real Loopback Meter",
-            "LAN HTTPS Tablet Wi-Fi QR & 720-1023px Rig Drawer",
-            "Unified / Omnibox, /stage Route & 18-Module Sync",
-            "Google Play Readiness Preflight (npm run audit:store)"
-          ]
-        },
         {
           "seq": 39,
           "androidVersionCode": 2145,
@@ -616,39 +602,38 @@
             "AmpForge A2 head_scale & Net-Matched Turret Board, Latency-Aligned LCR Meter & Winder Firmware Fixes",
             "Scannable 0x77C4 QRs, Hardened Sidecars/Electron IPC, Desktop<->LAN StudioMesh & BLE-MIDI/Widgets Fixes"
           ]
+        },
+        {
+          "seq": 88,
+          "androidVersionCode": 2201,
+          "swBuild": 874,
+          "sha256": "a145cbffec56",
+          "sha256Full": "a145cbffec56057a7f721a03353c3e4b6fd96e25f720652b22e157cfe071ec29",
+          "sizeMb": "9.15",
+          "updatedAt": "2026-12-17T10:28:18Z",
+          "notes": [
+            "Phase DPDT Short Fix, 2-Vol/3-Vol Harness & Coupled Mute, Pos 1 = Bridge 5-Way & Coach Mic",
+            "Neck-Through 0mm Core Protection, FLAT_DATUM Binding CNC, AmpForge Turret & CAD Scale"
+          ]
         }
       ],
-      "releaseSeq": 87,
-      "androidVersionCode": 2200,
-      "swBuild": 873,
-      "updatedAt": "2026-12-17T07:19:28Z",
+      "releaseSeq": 88,
+      "androidVersionCode": 2201,
+      "swBuild": 874,
+      "updatedAt": "2026-12-17T10:28:18Z",
       "whatsNew": [
-        "GRBL USB E-Stop/ALARM Abort, SplineZ 0-Gouge Z-Retracts, Assembly STEP Pockets & 0-Collet-Crash Neck CNC",
-        "AmpForge A2 head_scale & Net-Matched Turret Board, Latency-Aligned LCR Meter & Winder Firmware Fixes",
-        "Scannable 0x77C4 QRs, Hardened Sidecars/Electron IPC, Desktop<->LAN StudioMesh & BLE-MIDI/Widgets Fixes"
-      ]
+        "Phase DPDT Short Fix, 2-Vol/3-Vol Harness & Coupled Mute, Pos 1 = Bridge 5-Way & Coach Mic",
+        "Neck-Through 0mm Core Protection, FLAT_DATUM Binding CNC, AmpForge Turret & CAD Scale"
+      ],
+      "sha256Full": "a145cbffec56057a7f721a03353c3e4b6fd96e25f720652b22e157cfe071ec29"
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "832e22ff54a8",
-      "sizeMb": "13.13",
+      "sha256": "12c8abd3b172",
+      "sizeMb": "13.14",
       "releaseHistory": [
-        {
-          "seq": 20,
-          "androidVersionCode": 2062,
-          "swBuild": 510,
-          "sha256": "6a6f2092d8ca",
-          "sizeMb": "8.78",
-          "updatedAt": "2026-12-04T07:10:46Z",
-          "notes": [
-            "Polyphase 2x/4x FIR Oversampling & CPU Watchdog",
-            "Reference A/B Audition & 7-Band ±6 dB Match EQ",
-            "Distraction-Free Fullscreen Gig Overlay (/stage)",
-            "Worklet Live Capture, Real Loopback Latency & Play UX"
-          ]
-        },
         {
           "seq": 21,
           "androidVersionCode": 2064,
@@ -1247,39 +1232,38 @@
             "Option 2 Universal ♩=BPM /8 Timing, Hierarchical Folder+Aux PDC, Zero-Click Warp/Split & Synth CC10/Bend",
             "Ear Gym ABX Rig Hydration, Scannable QRs, BLE-MIDI/iOS Hardening & DAG Grid Single-Click Select"
           ]
+        },
+        {
+          "seq": 70,
+          "androidVersionCode": 2119,
+          "swBuild": 573,
+          "sha256": "12c8abd3b172",
+          "sha256Full": "12c8abd3b172162f45832077ca662af9f3f3b05769bb23be81b523d057d05b66",
+          "sizeMb": "13.14",
+          "updatedAt": "2026-12-17T10:28:18Z",
+          "notes": [
+            "VST Sidecar/SHM Sync, .NAM LP2 Anti-Alias SRC, 4×8 Quad DAG & Dual-Amp Native Cab IR",
+            "Template/Worklet Tempo-Map BPM Sync, Warped Split Anchor, Sidechain PDC & Undo Fidelity"
+          ]
         }
       ],
-      "releaseSeq": 69,
-      "androidVersionCode": 2118,
-      "swBuild": 572,
-      "updatedAt": "2026-12-17T07:19:28Z",
+      "releaseSeq": 70,
+      "androidVersionCode": 2119,
+      "swBuild": 573,
+      "updatedAt": "2026-12-17T10:28:18Z",
       "whatsNew": [
-        "Fresh 55.7 KB WASM SIMD128 Kernel, Windows VST3/CLAP ABI Fixes, Lock-Free seq_cst Cab IR & Android -899 Hotplug",
-        "Option 2 Universal ♩=BPM /8 Timing, Hierarchical Folder+Aux PDC, Zero-Click Warp/Split & Synth CC10/Bend",
-        "Ear Gym ABX Rig Hydration, Scannable QRs, BLE-MIDI/iOS Hardening & DAG Grid Single-Click Select"
-      ]
+        "VST Sidecar/SHM Sync, .NAM LP2 Anti-Alias SRC, 4×8 Quad DAG & Dual-Amp Native Cab IR",
+        "Template/Worklet Tempo-Map BPM Sync, Warped Split Anchor, Sidechain PDC & Undo Fidelity"
+      ],
+      "sha256Full": "12c8abd3b172162f45832077ca662af9f3f3b05769bb23be81b523d057d05b66"
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "d0edab8b2a68",
+      "sha256": "8583f3349429",
       "sizeMb": "12.72",
       "releaseHistory": [
-        {
-          "seq": 23,
-          "androidVersionCode": 2089,
-          "swBuild": 127,
-          "sha256": "3f2b5ac2d7ca",
-          "sizeMb": "12.26",
-          "updatedAt": "2026-12-05T21:07:54Z",
-          "notes": [
-            "Smooth P-i-m-a / Bandmate Sliders, Tone3000 Live Preview & Synced Output Route",
-            "Native C++17 WaveNet/LSTM .NAM, Simultaneous Dry-DI Tap & 44px Route Pills",
-            "Simple Play Amp Tone3000 Publisher ('LLabs -')",
-            "Simple Amp I/O Bar, Dual AAudio Speaker Route & Wake Recovery"
-          ]
-        },
         {
           "seq": 24,
           "androidVersionCode": 2090,
@@ -1867,38 +1851,36 @@
             "EARFORGE_NAM_ABX -> ToneForge Handoff, Accurate Schmitt Vibrato Scope, Mic Teardown & Theory/Drop-2 Fixes",
             "Fresh WASM SIMD128, AUTO Output Route, Android -899 Hotplug, Scannable QRs, BLE-MIDI & BS.1770 LUFS"
           ]
+        },
+        {
+          "seq": 73,
+          "androidVersionCode": 2144,
+          "swBuild": 181,
+          "sha256": "8583f3349429",
+          "sha256Full": "8583f33494291578dbf4492ecdd6b6e0c5d1e89a5051c45a2eadb25026a07503",
+          "sizeMb": "12.72",
+          "updatedAt": "2026-12-17T10:28:18Z",
+          "notes": [
+            "Net-Flat vs Sharp High-Fret Intonation Rx, Ear Gym Escape Precedence & Public Boss QR"
+          ]
         }
       ],
-      "releaseSeq": 72,
-      "androidVersionCode": 2143,
-      "swBuild": 180,
-      "updatedAt": "2026-12-17T07:19:28Z",
+      "releaseSeq": 73,
+      "androidVersionCode": 2144,
+      "swBuild": 181,
+      "updatedAt": "2026-12-17T10:28:18Z",
       "whatsNew": [
-        "EARFORGE_NAM_ABX -> ToneForge Handoff, Accurate Schmitt Vibrato Scope, Mic Teardown & Theory/Drop-2 Fixes",
-        "Fresh WASM SIMD128, AUTO Output Route, Android -899 Hotplug, Scannable QRs, BLE-MIDI & BS.1770 LUFS"
-      ]
+        "Net-Flat vs Sharp High-Fret Intonation Rx, Ear Gym Escape Precedence & Public Boss QR"
+      ],
+      "sha256Full": "8583f33494291578dbf4492ecdd6b6e0c5d1e89a5051c45a2eadb25026a07503"
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "b50055db66c3",
+      "sha256": "3f2512a3d9ce",
       "sizeMb": "12.59",
       "releaseHistory": [
-        {
-          "seq": 18,
-          "androidVersionCode": 2069,
-          "swBuild": 77,
-          "sha256": "525969ca7eac",
-          "sizeMb": "8.89",
-          "updatedAt": "2026-12-01T01:22:59Z",
-          "notes": [
-            "Single-Line Primary Tuning Console, 3-Group Setup & 4 Plain-English Bench Drawers",
-            "Before/After Sustain T60 Ring-Out Scanner, Railsback Stretch Solver & Peg-Turn Coach",
-            "OneOdio SoloCaster & USB-C Mixer Auto-Detect + Pure Pitch Input Checklist",
-            "Live TAP Metronome Rescheduling, Vellum Parity & Full Update History"
-          ]
-        },
         {
           "seq": 19,
           "androidVersionCode": 2070,
@@ -2489,16 +2471,28 @@
             "Continuous Monotonic Saddle Setback, V14-L Scannable 354B Certificate QR & Smart Custom Tuning Fixes",
             "Android -899 AAudio Hotplug, Native Pitch Prefs Merge, Modal Mic Cleanup, BLE-MIDI & Scannable Suite QRs"
           ]
+        },
+        {
+          "seq": 68,
+          "androidVersionCode": 2131,
+          "swBuild": 141,
+          "sha256": "3f2512a3d9ce",
+          "sha256Full": "3f2512a3d9ce97c486571a28070203c581c965b57860b32085a0c2b2c10ad8b9",
+          "sizeMb": "12.59",
+          "updatedAt": "2026-12-17T10:28:18Z",
+          "notes": [
+            "Authentic Mic-Validated 88-Key Piano Stretch, Extended YIN Keys & Virtual Plek Relief"
+          ]
         }
       ],
-      "releaseSeq": 67,
-      "androidVersionCode": 2130,
-      "swBuild": 140,
-      "updatedAt": "2026-12-17T07:19:28Z",
+      "releaseSeq": 68,
+      "androidVersionCode": 2131,
+      "swBuild": 141,
+      "updatedAt": "2026-12-17T10:28:18Z",
       "whatsNew": [
-        "Continuous Monotonic Saddle Setback, V14-L Scannable 354B Certificate QR & Smart Custom Tuning Fixes",
-        "Android -899 AAudio Hotplug, Native Pitch Prefs Merge, Modal Mic Cleanup, BLE-MIDI & Scannable Suite QRs"
-      ]
+        "Authentic Mic-Validated 88-Key Piano Stretch, Extended YIN Keys & Virtual Plek Relief"
+      ],
+      "sha256Full": "3f2512a3d9ce97c486571a28070203c581c965b57860b32085a0c2b2c10ad8b9"
     },
     "EARFORGE": {
       "version": "1.1.0",
@@ -3026,15 +3020,15 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "e65bf30997bf",
-      "sizeMb": "13.95",
-      "releaseSeq": 22,
-      "androidVersionCode": 2027,
-      "swBuild": 24,
-      "updatedAt": "2026-12-17T07:19:28Z",
+      "sha256": "34fb42566ba9",
+      "sizeMb": "13.96",
+      "releaseSeq": 23,
+      "androidVersionCode": 2028,
+      "swBuild": 25,
+      "updatedAt": "2026-12-17T10:28:18Z",
       "whatsNew": [
-        "Universal ♩=BPM /8 Timing, Hierarchical Folder+Aux PDC, Zero-Click Warp/Split & Frozen Lead-In Sync",
-        "Fresh WASM SIMD128 Kernel, Windows VST3/CLAP ABI + Lock-Free Cab IR, Play Console CSS & Android/iOS Bridges"
+        "Live Tempo-Map BPM Sync, Mid-Bar Meter Math, Warped Split Anchor & Sidechain PDC",
+        "VST Sidecar Handshake, 4×8 Quad DAG Live/RT Routing, .NAM LP2 SRC & Option 2 /8 Sweep"
       ],
       "releaseHistory": [
         {
@@ -3308,38 +3302,41 @@
             "Universal ♩=BPM /8 Timing, Hierarchical Folder+Aux PDC, Zero-Click Warp/Split & Frozen Lead-In Sync",
             "Fresh WASM SIMD128 Kernel, Windows VST3/CLAP ABI + Lock-Free Cab IR, Play Console CSS & Android/iOS Bridges"
           ]
+        },
+        {
+          "seq": 23,
+          "androidVersionCode": 2028,
+          "swBuild": 25,
+          "sha256": "34fb42566ba9",
+          "sha256Full": "34fb42566ba9e4d18e19a043ee70a88aa664ab75704c186c5b6424b6252da673",
+          "sizeMb": "13.96",
+          "updatedAt": "2026-12-17T10:28:18Z",
+          "notes": [
+            "Live Tempo-Map BPM Sync, Mid-Bar Meter Math, Warped Split Anchor & Sidechain PDC",
+            "VST Sidecar Handshake, 4×8 Quad DAG Live/RT Routing, .NAM LP2 SRC & Option 2 /8 Sweep"
+          ]
         }
-      ]
+      ],
+      "sha256Full": "34fb42566ba9e4d18e19a043ee70a88aa664ab75704c186c5b6424b6252da673"
     }
   },
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 58,
+      "seq": 59,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "f1e9abb5d254",
-      "sizeMb": "92.73",
-      "updatedAt": "2026-12-17T07:19:28Z",
+      "sha256": "9cb73697ace2",
+      "sizeMb": "92.76",
+      "updatedAt": "2026-12-17T10:28:18Z",
       "notes": [
-        "Universal ♩=BPM /8 Timing, Hierarchical Folder+Aux PDC, Zero-Click Warp/Split & Frozen Lead-In Sync",
-        "Continuous Monotonic Saddle Setback, V14-L Scannable 354B Certificate QR & Smart Custom Tuning Fixes",
-        "EARFORGE_NAM_ABX -> ToneForge Handoff, Accurate Schmitt Vibrato Scope, Mic Teardown & Theory/Drop-2 Fixes",
-        "Fresh 55.7 KB WASM SIMD128 Kernel, Windows VST3/CLAP ABI Fixes, Lock-Free seq_cst Cab IR & Android -899 Hotplug",
-        "GRBL USB E-Stop/ALARM Abort, SplineZ 0-Gouge Z-Retracts, Assembly STEP Pockets & 0-Collet-Crash Neck CNC"
+        "Live Tempo-Map BPM Sync, Mid-Bar Meter Math, Warped Split Anchor & Sidechain PDC",
+        "Authentic Mic-Validated 88-Key Piano Stretch, Extended YIN Keys & Virtual Plek Relief",
+        "Net-Flat vs Sharp High-Fret Intonation Rx, Ear Gym Escape Precedence & Public Boss QR",
+        "VST Sidecar/SHM Sync, .NAM LP2 Anti-Alias SRC, 4×8 Quad DAG & Dual-Amp Native Cab IR",
+        "Phase DPDT Short Fix, 2-Vol/3-Vol Harness & Coupled Mute, Pos 1 = Bridge 5-Way & Coach Mic"
       ],
       "releaseHistory": [
-        {
-          "seq": 9,
-          "version": "1.1.0",
-          "sha256": "d0916e003d63",
-          "sizeMb": "88.96",
-          "updatedAt": "2026-12-04T07:10:46Z",
-          "notes": [
-            "Updated 5-App Quartet Desktop Workstation with latest Suite web bundles & low-latency bridge",
-            "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
-          ]
-        },
         {
           "seq": 10,
           "version": "1.1.0",
@@ -3903,15 +3900,31 @@
             "Fresh 55.7 KB WASM SIMD128 Kernel, Windows VST3/CLAP ABI Fixes, Lock-Free seq_cst Cab IR & Android -899 Hotplug",
             "GRBL USB E-Stop/ALARM Abort, SplineZ 0-Gouge Z-Retracts, Assembly STEP Pockets & 0-Collet-Crash Neck CNC"
           ]
+        },
+        {
+          "seq": 59,
+          "version": "1.1.0",
+          "sha256": "9cb73697ace2",
+          "sha256Full": "9cb73697ace2075e3384826dad50099d398e91c759312b55c2d7fd2672a9904f",
+          "sizeMb": "92.76",
+          "updatedAt": "2026-12-17T10:28:18Z",
+          "notes": [
+            "Live Tempo-Map BPM Sync, Mid-Bar Meter Math, Warped Split Anchor & Sidechain PDC",
+            "Authentic Mic-Validated 88-Key Piano Stretch, Extended YIN Keys & Virtual Plek Relief",
+            "Net-Flat vs Sharp High-Fret Intonation Rx, Ear Gym Escape Precedence & Public Boss QR",
+            "VST Sidecar/SHM Sync, .NAM LP2 Anti-Alias SRC, 4×8 Quad DAG & Dual-Amp Native Cab IR",
+            "Phase DPDT Short Fix, 2-Vol/3-Vol Harness & Coupled Mute, Pos 1 = Bridge 5-Way & Coach Mic"
+          ]
         }
-      ]
+      ],
+      "sha256Full": "9cb73697ace2075e3384826dad50099d398e91c759312b55c2d7fd2672a9904f"
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-17T07:19:30Z",
+    "updatedAt": "2026-12-17T10:28:19Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "🛡️ SUITE-WIDE EXT-DEBUG PASS 3: SCANNABLE QR & BLE-MIDI FIXES, WINDOWS VST3/CLAP ABI + LOCK-FREE CAB IR, HARDWARE CNC SAFETY & UNIVERSAL ♩=BPM /8 DAW TIMING",
-    "summary": "77 verified Pass-3 root-cause fixes plus 17 deep-review hardening updates across all 5 LuthierLabs apps: scannable ISO/IEC 18004 QR codes & BLE-MIDI/iOS CoreBluetooth state-machine fixes, hardened Desktop sidecars/Electron IPC, Windows VST3/CLAP COM & Event ABI + lock-free seq_cst Cab IR + Android -899 AAudio hotplug recovery, GuitarForge GRBL E-Stop, SplineZ 0-gouge, Assembly STEP, AmpForge A2, Neck/Headstock CNC & LCR latency alignment, ToneForge & LLabsSTUDIO fresh 55.7 KB WASM SIMD128, universal ♩=BPM /8 timing & hierarchical Folder+Aux PDC, plus FretForge/Precision Strobe saddle setback, V14-L Certificate QR, Drop C#/D#/A-1/Banjo parsing & Ear Gym ABX rig handoff.",
+    "highlightsTitle": "🛡️ SUITE-WIDE EXT-DEBUG PASS 4: VST SIDECAR & ELECTRON OAUTH/SHM HARDENING, HARNESS/NECK-THROUGH CNC SAFETY, DAW TEMPO-MAP/4×8 DAG/LP2 SRC & INTONATION/PIANO-STRETCH PRECISION",
+    "summary": "47 verified Pass-4 root-cause fixes plus 12 deep-review edge-case fixes across all 5 LuthierLabs apps: Desktop VST sidecar connect crash & loopback token handshake, Split-Studio Electron TONE3000 OAuth/SHM/StudioMesh LAN isolation, 64-hex SHA-256 Android OTA & unconditional Desktop shellSeq sync, GuitarForge Phase DPDT short removal, Neck-Through 0mm reference filter, 2V/3V schematics & coupled mute, Pos 1=Bridge 5-way standardization, FLAT_DATUM binding CNC & 4096-pt Coach mic, ToneForge & LLabsSTUDIO tempoMap BPM sync, 4×8 Quad DAG live/RT routing, .NAM LP2 anti-alias SRC, warped clip split anchor, sidechain PDC, Undo/ZIP fidelity & Dual-Amp SHM Cab IR, plus Precision Strobe extended YIN piano stretch & FretForge sharp/flat intonation Rx, Ear Gym Escape precedence & flat-key Nashville charts.",
     "latestHighlights": [],
     "totalItems": 0,
     "apps": {}
@@ -3921,9 +3934,10 @@
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "fc7a56b6082d",
+      "sha256": "eb166e2ffc97",
+      "sha256Full": "eb166e2ffc97920120e12429932734313a830a0473ee858c266d3ccdcdb3de6c",
       "sizeMb": "0.48",
-      "updatedAt": "2026-12-17T07:19:28Z"
+      "updatedAt": "2026-12-17T10:28:18Z"
     },
     "mac": {
       "version": "2.1.0",

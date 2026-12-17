@@ -3,56 +3,5 @@
   "highlightsTitle": "🛡️ SUITE-WIDE EXT-DEBUG PASS 4: VST SIDECAR & ELECTRON OAUTH/SHM HARDENING, HARNESS/NECK-THROUGH CNC SAFETY, DAW TEMPO-MAP/4×8 DAG/LP2 SRC & INTONATION/PIANO-STRETCH PRECISION",
   "summary": "47 verified Pass-4 root-cause fixes plus 12 deep-review edge-case fixes across all 5 LuthierLabs apps: Desktop VST sidecar connect crash & loopback token handshake, Split-Studio Electron TONE3000 OAuth/SHM/StudioMesh LAN isolation, 64-hex SHA-256 Android OTA & unconditional Desktop shellSeq sync, GuitarForge Phase DPDT short removal, Neck-Through 0mm reference filter, 2V/3V schematics & coupled mute, Pos 1=Bridge 5-way standardization, FLAT_DATUM binding CNC & 4096-pt Coach mic, ToneForge & LLabsSTUDIO tempoMap BPM sync, 4×8 Quad DAG live/RT routing, .NAM LP2 anti-alias SRC, warped clip split anchor, sidechain PDC, Undo/ZIP fidelity & Dual-Amp SHM Cab IR, plus Precision Strobe extended YIN piano stretch & FretForge sharp/flat intonation Rx, Ear Gym Escape precedence & flat-key Nashville charts.",
   "latestHighlights": [],
-  "apps": {
-    "LLABS_STUDIO": [
-      {
-        "tag": "DAW & TEMPO MAP",
-        "title": "Live Tempo-Map BPM Sync, Mid-Bar Meter Math, Warped Split Anchor & Sidechain PDC",
-        "detail": "Synced tempoMap[0].bpm across project templates, actions, and Worklet SET_BPM; fixed mid-bar meter sample collisions, sampleToBarBeat clamping, warped clip split boundary anchors, shifted clip startBeat updates, Folder/Aux sidechain PDC alignment, and Undo/.llproj.zip auxSends/pitchBendCurve/frozen persistence."
-      },
-      {
-        "tag": "RIG, MIDI & DESKTOP",
-        "title": "VST Sidecar Handshake, 4×8 Quad DAG Live/RT Routing, .NAM LP2 SRC & Option 2 /8 Sweep",
-        "detail": "Fixed connectSidecar ReferenceError and Split-Studio Electron OAuth/SHM bridge traversal, enabled LP2 anti-aliasing in resampleNamBufferHermite, wired 4×8 Quad DAG across live/RT/multi-clip renders, invalidated Drum Workstation variation caches, and fixed normalized synth pitch-bend & multi-stanza flat-key TAB parsing."
-      }
-    ],
-    "PRECISION_STROBE": [
-      {
-        "tag": "PIANO STRETCH & PLEK",
-        "title": "Authentic Mic-Validated 88-Key Piano Stretch, Extended YIN Keys & Virtual Plek Relief",
-        "detail": "Eliminated mic-off synthetic partial fabrication in Guided Piano Stretch, passed extended minFreqHz/maxFreqHz YIN options with RMS-scaled Goertzel validation (locking F#7 2960 Hz cleanly), wired targetReliefMm into Virtual Plek solver, routed live sustain pluck via LL_GuitarInput, and exported playbackMasterGain."
-      }
-    ],
-    "FRETFORGE": [
-      {
-        "tag": "SETUP RX & EAR GYM",
-        "title": "Net-Flat vs Sharp High-Fret Intonation Rx, Ear Gym Escape Precedence & Public Boss QR",
-        "detail": "Fixed high-fret intonation diagnostics sign/property mapping and added HIGH_FRET_FLAT_INTONATION saddle-shortening route, prioritized Sleep/NSDR curtain & sub-modal Escape handling inside Ear Gym, pointed Phase 5C Boss Share QR to live Fly.io FretForge URLs, and fixed Spaced-Repetition refresh & flat-key Nashville spellings."
-      }
-    ],
-    "TONEFORGE": [
-      {
-        "tag": "NEURAL DSP & VST3/CLAP",
-        "title": "VST Sidecar/SHM Sync, .NAM LP2 Anti-Alias SRC, 4×8 Quad DAG & Dual-Amp Native Cab IR",
-        "detail": "Resolved connectSidecar ReferenceError, nativeAmpShmPublish Electron IPC & Split-Studio OAuth popup routing; enabled LP2 biquad anti-aliasing in .NAM Hermite SRC; loaded Dual-Amp SHM Cab IRs into dspB_ with zeroed 0-input VST3/CLAP buffers; fixed Match EQ profiler lookup, StudioMesh Wireless Remote commands, and polyphonic SMF/flat-TAB parsing."
-      },
-      {
-        "tag": "DAW & /8 TIMING",
-        "title": "Template/Worklet Tempo-Map BPM Sync, Warped Split Anchor, Sidechain PDC & Undo Fidelity",
-        "detail": "Kept tempoMap[0].bpm synchronized with template/transport/Worklet BPM updates, preserved warped clip split boundary length, aligned sidechain bus PDC, persisted auxSends/pitchBendCurve/frozen across Undo & .llproj.zip, and completed Option 2 ♩=BPM /8 scaling across Riff Shed, Beat-Synth, Song Constructor, Drum Workstation & Piano Roll."
-      }
-    ],
-    "GUITARFORGE": [
-      {
-        "tag": "WIRING & WORKBENCH",
-        "title": "Phase DPDT Short Fix, 2-Vol/3-Vol Harness & Coupled Mute, Pos 1 = Bridge 5-Way & Coach Mic",
-        "detail": "Removed shorted Phase DPDT lug instructions in Steps tab, fixed 2-Vol switched Bridge Hot & 3-Vol Master Volume ground lug + coupled 0/10 mute math (LP & Jaguar), standardized 5-way Pos 1=Bridge..Pos 5=Neck across Workbench/Spatial Bench/Legends + LLRIG1_ multi-pot fields, fixed 4096-pt FretForge Coach live mic, and corrected Bass/Ukulele string tension."
-      },
-      {
-        "tag": "CNC & 1:1 CAD",
-        "title": "Neck-Through 0mm Core Protection, FLAT_DATUM Binding CNC, AmpForge Turret & CAD Scale",
-        "detail": "Excluded 0mm NECK_THROUGH_CENTER reference joinery from CNC/STEP cavity milling and booted 24-fret Soloist/Headless templates at 24 frets, separated local wood entry height from FLAT_DATUM binding depth + rotated angled pickup ear wells, fixed AmpForge Turret Board slot layout & JMP_TS jumpers, and honored .SVG unitOverride & .DXF CM scaling."
-      }
-    ]
-  }
+  "apps": {}
 }
