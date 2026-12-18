@@ -1,27 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-18T14:38:53Z",
+  "updatedAt": "2026-12-18T19:01:29Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "8f50e04e49b5",
-      "sizeMb": "9.22",
+      "sha256": "5a9cb2e0fbb5",
+      "sizeMb": "9.23",
       "releaseHistory": [
-        {
-          "seq": 48,
-          "androidVersionCode": 2156,
-          "swBuild": 835,
-          "sha256": "6528d9beac94",
-          "sizeMb": "8.28",
-          "updatedAt": "2026-12-07T09:54:43Z",
-          "notes": [
-            "Migrated Web Hub, 5 PWAs, OTA manifest, resumable APK/EXE downloads & StudioMesh/JamLink WebSockets to https://luthierla",
-            "Upgraded Android BetaApkUpdater & Desktop live-pillar-updater to Fly.io primary with seamless fallback"
-          ]
-        },
         {
           "seq": 49,
           "androidVersionCode": 2157,
@@ -616,37 +604,38 @@
           "notes": [
             "Shared Quartet Design System Sync & CALM Open-Drawer Exemption"
           ]
+        },
+        {
+          "seq": 98,
+          "androidVersionCode": 2212,
+          "swBuild": 884,
+          "sha256": "5a9cb2e0fbb5",
+          "sha256Full": "5a9cb2e0fbb5171a27b3949f93232999058e51e4f09a8dda6c1c70fb4af6277e",
+          "sizeMb": "9.23",
+          "updatedAt": "2026-12-18T19:01:29Z",
+          "notes": [
+            "Safe OP1/OP2 Bridge Ferrule G-Code & GRBL Pause Ack Drain",
+            "Suite-Wide Guided Tour Engine, TourAcademy Fixes & Electronics Hardening"
+          ]
         }
       ],
-      "releaseSeq": 97,
-      "androidVersionCode": 2210,
-      "swBuild": 883,
-      "updatedAt": "2026-12-18T14:38:53Z",
+      "releaseSeq": 98,
+      "androidVersionCode": 2212,
+      "swBuild": 884,
+      "updatedAt": "2026-12-18T19:01:29Z",
       "whatsNew": [
-        "Shared Quartet Design System Sync & CALM Open-Drawer Exemption"
+        "Safe OP1/OP2 Bridge Ferrule G-Code & GRBL Pause Ack Drain",
+        "Suite-Wide Guided Tour Engine, TourAcademy Fixes & Electronics Hardening"
       ],
-      "sha256Full": "8f50e04e49b5c1af6e9c067c6a7f2dea06f187a99ec317cefdf5278a361c6d88"
+      "sha256Full": "5a9cb2e0fbb5171a27b3949f93232999058e51e4f09a8dda6c1c70fb4af6277e"
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "9cfe33150f19",
-      "sizeMb": "13.27",
+      "sha256": "5d2e48ac36a1",
+      "sizeMb": "13.28",
       "releaseHistory": [
-        {
-          "seq": 30,
-          "androidVersionCode": 2074,
-          "swBuild": 531,
-          "sha256": "9da6030eac7b",
-          "sizeMb": "11.04",
-          "updatedAt": "2026-12-07T10:54:52Z",
-          "notes": [
-            "Upgraded to Official TONE3000 API v1 with OAuth 2.0 PKCE, RFC 8628 Device Auth, 7 Design Requirements & VST3/CLAP v3.8.0 calibrated dBu trim",
-            "Fixed LL_RIG_BANK_SYNC broadcast echo freeze & added live Upgrade Bank progress bar",
-            "Cut over Web & Android BetaApkUpdater primary endpoints to Fly.io edge with GitHub Pages fallback"
-          ]
-        },
         {
           "seq": 31,
           "androidVersionCode": 2075,
@@ -1248,36 +1237,40 @@
             "Focused / Pro / Advanced Modes, Studio Brass Default & New Slate/Cyan Obsidian",
             "Per-Block Advanced DSP Drawers (13 Physics Controls), TONE3000 SVGs & 6 Fixes"
           ]
+        },
+        {
+          "seq": 80,
+          "androidVersionCode": 2130,
+          "swBuild": 583,
+          "sha256": "5d2e48ac36a1",
+          "sha256Full": "5d2e48ac36a1234ca424a7988ed5e573ccd8d1369fa988d9dc511dcd76b75ec3",
+          "sizeMb": "13.28",
+          "updatedAt": "2026-12-18T19:01:29Z",
+          "notes": [
+            "Tactile Pro Console, Deep DSP Drawer & Real Power-Amp/Bright-Cap Physics",
+            "Daylight Vellum Contrast, Narrow Popover Clamp & Focused/Pro/Advanced Guided Tours",
+            "RFC 8628 AbortController & Mobile Full-Page OAuth Redirect Recovery"
+          ]
         }
       ],
-      "releaseSeq": 79,
-      "androidVersionCode": 2128,
-      "swBuild": 582,
-      "updatedAt": "2026-12-18T14:38:53Z",
+      "releaseSeq": 80,
+      "androidVersionCode": 2130,
+      "swBuild": 583,
+      "updatedAt": "2026-12-18T19:01:29Z",
       "whatsNew": [
-        "Focused / Pro / Advanced Modes, Studio Brass Default & New Slate/Cyan Obsidian",
-        "Per-Block Advanced DSP Drawers (13 Physics Controls), TONE3000 SVGs & 6 Fixes"
+        "Tactile Pro Console, Deep DSP Drawer & Real Power-Amp/Bright-Cap Physics",
+        "Daylight Vellum Contrast, Narrow Popover Clamp & Focused/Pro/Advanced Guided Tours",
+        "RFC 8628 AbortController & Mobile Full-Page OAuth Redirect Recovery"
       ],
-      "sha256Full": "9cfe33150f198365de885560a7fcf2b43fb59faf59db8601fca4cc7cf2e0854e"
+      "sha256Full": "5d2e48ac36a1234ca424a7988ed5e573ccd8d1369fa988d9dc511dcd76b75ec3"
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "d214a00f1f9f",
-      "sizeMb": "12.81",
+      "sha256": "6bd4924f9662",
+      "sizeMb": "12.83",
       "releaseHistory": [
-        {
-          "seq": 33,
-          "androidVersionCode": 2099,
-          "swBuild": 142,
-          "sha256": "57cf002e4b63",
-          "sizeMb": "10.78",
-          "updatedAt": "2026-12-07T12:31:22Z",
-          "notes": [
-            "Audio I/O fix: shared WASAPI default output, Strum Check mic stream release & 1-click Live Guitar + SoloCaster input boost"
-          ]
-        },
         {
           "seq": 34,
           "androidVersionCode": 2100,
@@ -1869,36 +1862,38 @@
           "notes": [
             "Shared Quartet Design System Sync & CALM Open-Drawer Exemption"
           ]
+        },
+        {
+          "seq": 83,
+          "androidVersionCode": 2155,
+          "swBuild": 191,
+          "sha256": "6bd4924f9662",
+          "sha256Full": "6bd4924f9662a84b82bab626b3de509ee36a2062214922762642ef4c03943221",
+          "sizeMb": "12.83",
+          "updatedAt": "2026-12-18T19:01:29Z",
+          "notes": [
+            "Ear Gym Tour Protection, Clean Selectors & Hotkey Guards",
+            "FretForge TONE3000 Compliance, PIMA Crosstalk Guard & Omnibox Host Hooks"
+          ]
         }
       ],
-      "releaseSeq": 82,
-      "androidVersionCode": 2153,
-      "swBuild": 190,
-      "updatedAt": "2026-12-18T14:38:53Z",
+      "releaseSeq": 83,
+      "androidVersionCode": 2155,
+      "swBuild": 191,
+      "updatedAt": "2026-12-18T19:01:29Z",
       "whatsNew": [
-        "Shared Quartet Design System Sync & CALM Open-Drawer Exemption"
+        "Ear Gym Tour Protection, Clean Selectors & Hotkey Guards",
+        "FretForge TONE3000 Compliance, PIMA Crosstalk Guard & Omnibox Host Hooks"
       ],
-      "sha256Full": "d214a00f1f9fd908972fee044045f910f65e10dd6cc69ae653587ddbf2c239af"
+      "sha256Full": "6bd4924f9662a84b82bab626b3de509ee36a2062214922762642ef4c03943221"
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "4f207f9f0dae",
+      "sha256": "14fee9d50c3a",
       "sizeMb": "12.66",
       "releaseHistory": [
-        {
-          "seq": 28,
-          "androidVersionCode": 2079,
-          "swBuild": 102,
-          "sha256": "a2fe48d78055",
-          "sizeMb": "10.92",
-          "updatedAt": "2026-12-07T04:18:15Z",
-          "notes": [
-            "Upgraded Shared C++17 Native Audio Header (AVX2 / ARM64 NEON SIMD & TPT Smoothing)",
-            "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
-          ]
-        },
         {
           "seq": 29,
           "androidVersionCode": 2080,
@@ -2485,16 +2480,28 @@
           "notes": [
             "Shared Quartet Design System Sync & CALM Open-Drawer Exemption"
           ]
+        },
+        {
+          "seq": 78,
+          "androidVersionCode": 2142,
+          "swBuild": 151,
+          "sha256": "14fee9d50c3a",
+          "sha256Full": "14fee9d50c3a1aee370cdc70cdf3a732365242360c26a3cf360744a65af1730f",
+          "sizeMb": "12.66",
+          "updatedAt": "2026-12-18T19:01:29Z",
+          "notes": [
+            "Instant Chladni Cold Boot, Pure Stage Tour Polish & Sustain11 Modal Stack"
+          ]
         }
       ],
-      "releaseSeq": 77,
-      "androidVersionCode": 2140,
-      "swBuild": 150,
-      "updatedAt": "2026-12-18T14:38:53Z",
+      "releaseSeq": 78,
+      "androidVersionCode": 2142,
+      "swBuild": 151,
+      "updatedAt": "2026-12-18T19:01:29Z",
       "whatsNew": [
-        "Shared Quartet Design System Sync & CALM Open-Drawer Exemption"
+        "Instant Chladni Cold Boot, Pure Stage Tour Polish & Sustain11 Modal Stack"
       ],
-      "sha256Full": "4f207f9f0dae7a5ccc2b610c7ec0a49951b4ff968db4e6adfc26d0cb50858285"
+      "sha256Full": "14fee9d50c3a1aee370cdc70cdf3a732365242360c26a3cf360744a65af1730f"
     },
     "EARFORGE": {
       "version": "1.1.0",
@@ -3022,14 +3029,14 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "06f6b7461e31",
-      "sizeMb": "14.09",
-      "releaseSeq": 32,
-      "androidVersionCode": 2037,
-      "swBuild": 34,
-      "updatedAt": "2026-12-18T14:38:53Z",
+      "sha256": "d36642fcedf1",
+      "sizeMb": "14.10",
+      "releaseSeq": 33,
+      "androidVersionCode": 2039,
+      "swBuild": 35,
+      "updatedAt": "2026-12-18T19:01:29Z",
       "whatsNew": [
-        "Shared ToneForge Source Parity, Live Polarity Fix & Zero DAW Regression"
+        "Piano Roll WebMIDI/+Clip Fix, Video Blob Cleanup, Calibration Sync & T3K CSS"
       ],
       "releaseHistory": [
         {
@@ -3432,37 +3439,40 @@
           "notes": [
             "Shared ToneForge Source Parity, Live Polarity Fix & Zero DAW Regression"
           ]
+        },
+        {
+          "seq": 33,
+          "androidVersionCode": 2039,
+          "swBuild": 35,
+          "sha256": "d36642fcedf1",
+          "sha256Full": "d36642fcedf1859bb19530b67c1e78fa34606f7125fd035ff7a3d9ec01ba04fc",
+          "sizeMb": "14.10",
+          "updatedAt": "2026-12-18T19:01:29Z",
+          "notes": [
+            "Piano Roll WebMIDI/+Clip Fix, Video Blob Cleanup, Calibration Sync & T3K CSS"
+          ]
         }
       ],
-      "sha256Full": "06f6b7461e314b25839190c0a52078c600b094342ac281c8b8206ac1b38debaf"
+      "sha256Full": "d36642fcedf1859bb19530b67c1e78fa34606f7125fd035ff7a3d9ec01ba04fc"
     }
   },
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 68,
+      "seq": 69,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "85fce9167a62",
-      "sizeMb": "93.01",
-      "updatedAt": "2026-12-18T14:38:53Z",
+      "sha256": "0f00eac2edba",
+      "sizeMb": "93.04",
+      "updatedAt": "2026-12-18T19:01:29Z",
       "notes": [
-        "Focused / Pro / Advanced Modes, Studio Brass Default & New Obsidian Palette",
-        "Per-Block Advanced DSP Drawers, 13 Physics Controls & Secondary Tabs",
-        "Official Cold-Boot TONE3000 Vector Branding, 9/9 Attribution & 6 Live Fixes"
+        "Deep DSP & Tactile Pro Console Unlocked + Daylight Vellum Contrast",
+        "Guided Tour Engine Overhaul + Safe OP1/OP2 Bridge Ferrule CNC & GRBL Pause",
+        "Ear Gym Tour Protection, TONE3000 Compliance & PIMA Pinch Precision",
+        "Instant Chladni Cold Boot, Pure Stage Beacon Guard & Sustain11 Escape",
+        "Piano Roll WebMIDI & +Clip Persistence, Video Blob Cleanup & Calibration Sync"
       ],
       "releaseHistory": [
-        {
-          "seq": 19,
-          "version": "1.1.0",
-          "sha256": "941b66b1fa46",
-          "sizeMb": "89.74",
-          "updatedAt": "2026-12-07T09:54:43Z",
-          "notes": [
-            "Migrated Web Hub, 5 PWAs, OTA manifest, resumable APK/EXE downloads & StudioMesh/JamLink WebSockets to https://luthierla",
-            "Upgraded Android BetaApkUpdater & Desktop live-pillar-updater to Fly.io primary with seamless fallback"
-          ]
-        },
         {
           "seq": 20,
           "version": "1.1.0",
@@ -4060,16 +4070,31 @@
             "Per-Block Advanced DSP Drawers, 13 Physics Controls & Secondary Tabs",
             "Official Cold-Boot TONE3000 Vector Branding, 9/9 Attribution & 6 Live Fixes"
           ]
+        },
+        {
+          "seq": 69,
+          "version": "1.1.0",
+          "sha256": "0f00eac2edba",
+          "sha256Full": "0f00eac2edba0a05b35f84f3e21443ec56efd904ba153fc6b012313720b9f5af",
+          "sizeMb": "93.04",
+          "updatedAt": "2026-12-18T19:01:29Z",
+          "notes": [
+            "Deep DSP & Tactile Pro Console Unlocked + Daylight Vellum Contrast",
+            "Guided Tour Engine Overhaul + Safe OP1/OP2 Bridge Ferrule CNC & GRBL Pause",
+            "Ear Gym Tour Protection, TONE3000 Compliance & PIMA Pinch Precision",
+            "Instant Chladni Cold Boot, Pure Stage Beacon Guard & Sustain11 Escape",
+            "Piano Roll WebMIDI & +Clip Persistence, Video Blob Cleanup & Calibration Sync"
+          ]
         }
       ],
-      "sha256Full": "85fce9167a6294e05c7c40df18c383cb01ac8dee8457920e0819bf9fd276752e"
+      "sha256Full": "0f00eac2edba0a05b35f84f3e21443ec56efd904ba153fc6b012313720b9f5af"
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-18T14:38:55Z",
+    "updatedAt": "2026-12-18T19:01:31Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "🎛️ TONEFORGE PROGRESSIVE-DISCLOSURE UI REDESIGN: FOCUSED / PRO / ADVANCED MODES, STUDIO BRASS DEFAULT, NEW OBSIDIAN SLATE/CYAN PALETTE & FULL TONE3000 COMPLIANCE",
-    "summary": "ToneForge introduces 3 selectable visual configurations (Focused, Pro, and Advanced, persisted in tf_visual_config_v1): Phone mode cold-boots into clean minimalist Focused mode with the color-scheme pill tucked off the main screen, while Desktop and Tablet cold-boot into Advanced with full hardware stack visuals. Studio Brass is now the default ToneForge theme alongside a redesigned crisp architectural Slate/Cyan Obsidian palette (plus Vellum, OLED, and Neon) selectable via a dedicated theme pill in Pro and Advanced. Added contextual per-block collapsible Advanced DSP drawers exposing 13 deep physics controls (input impedance, reactive tube speaker load, transformer drive, NFB, Bright Cap pF, secondary IR mix, parametric EQ Q/Hz, Virtual Capo crossover), clean Secondary Tabs (Rig | Jam & Spatial | Capture & Clone), official cold-boot TONE3000 vector SVG branding & signal-block attribution across AMP/CAB/DRIVE in all 3 modes, and 6 live UI/DSP bug fixes (AMP cold-boot focus, CALM Audio I/O drawer, 4-scene phone strip, single amp meter, drive/EQ chain LEDs, duplicate 4x8 DAG ID, and live worklet polarityFlipB). Synced cleanly with LLabsSTUDIO and shared Design System across all 5 Suite apps.",
+    "highlightsTitle": "🛠️ PASS-13 SUITE HARDENING: TONEFORGE DEEP DSP & VELLUM POLISH, INTERACTIVE GUIDED TOURS, TONE3000 MOBILE AUTH & BRIDGE CNC SAFETY",
+    "summary": "Pass-13 suite-wide audit & hardening wave resolving 50 findings plus 7 adversarial-review defects across all 5 LuthierLabs apps: unlocked ToneForge tactile Pro Amp Faceplate, Deep DSP controls (wired NFB, pre-NAM Bright Cap pF, Virtual Capo crossover, polarity flip, dual-cab LLTF1_ persistence, NaN guard), Vellum daylight contrast & narrow-viewport theme popover; repaired Start Here Guided Tours & TourAcademy across Focused/Pro/Advanced, FretForge Ear Gym, Store-Free Pro previews, and Pure Stage; hardened TONE3000 RFC 8628 Device Auth AbortController, mobile full-page OAuth redirect recovery, and FretForge T3K compliance; split GuitarForge Bridge CNC string-thru ferrule G-code into safe OP1/OP2 with GRBL pause-ack drain; and resolved FretForge PIMA crosstalk, Precision Strobe instant Chladni load & Sustain11 modal controls, and LLabsSTUDIO Piano Roll WebMIDI, video blob cleanup & calibration hydration.",
     "latestHighlights": [],
     "totalItems": 0,
     "apps": {}
@@ -4079,10 +4104,10 @@
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "2f64f7319ed1",
-      "sha256Full": "2f64f7319ed1c69adea9d3bb33d9554fd51f0fd3a5cdf3463d2dd63528c0719e",
+      "sha256": "f26df73e0a72",
+      "sha256Full": "f26df73e0a7252705946cb995ec1c1def34b6568cf4f4d98013835df8f117d03",
       "sizeMb": "0.49",
-      "updatedAt": "2026-12-18T14:38:53Z"
+      "updatedAt": "2026-12-18T19:01:29Z"
     },
     "mac": {
       "version": "2.1.0",
