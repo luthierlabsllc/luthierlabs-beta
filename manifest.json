@@ -1,27 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-18T12:02:44Z",
+  "updatedAt": "2026-12-18T14:38:53Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "109bdcd72811",
+      "sha256": "8f50e04e49b5",
       "sizeMb": "9.22",
       "releaseHistory": [
-        {
-          "seq": 47,
-          "androidVersionCode": 2155,
-          "swBuild": 834,
-          "sha256": "ac3d645594ae",
-          "sizeMb": "8.28",
-          "updatedAt": "2026-12-07T09:08:11Z",
-          "notes": [
-            "LuthierLabs Studio Desktop Electron persistent sandboxed TONE3000 OAuth PKCE popup (persist:tone3000) & loopback/deep-li",
-            "Bundled ToneForge .VST3 / .CLAP v3.8.0 plugins with calibrated TONE3000 dBu pre-NAM input trim sidecar support"
-          ]
-        },
         {
           "seq": 48,
           "androidVersionCode": 2156,
@@ -616,37 +604,36 @@
             "Widebody Lean Undo Snapshots, Single-rAF AR BenchLab & Spatial-Grid Tiler",
             "Desktop/Phone Mode Drawer Unlock, .llbundle MERGE_SAFE & Offline SW 5xx Fallback"
           ]
+        },
+        {
+          "seq": 97,
+          "androidVersionCode": 2210,
+          "swBuild": 883,
+          "sha256": "8f50e04e49b5",
+          "sha256Full": "8f50e04e49b5c1af6e9c067c6a7f2dea06f187a99ec317cefdf5278a361c6d88",
+          "sizeMb": "9.22",
+          "updatedAt": "2026-12-18T14:38:53Z",
+          "notes": [
+            "Shared Quartet Design System Sync & CALM Open-Drawer Exemption"
+          ]
         }
       ],
-      "releaseSeq": 96,
-      "androidVersionCode": 2209,
-      "swBuild": 882,
-      "updatedAt": "2026-12-18T12:02:44Z",
+      "releaseSeq": 97,
+      "androidVersionCode": 2210,
+      "swBuild": 883,
+      "updatedAt": "2026-12-18T14:38:53Z",
       "whatsNew": [
-        "Widebody Lean Undo Snapshots, Single-rAF AR BenchLab & Spatial-Grid Tiler",
-        "Desktop/Phone Mode Drawer Unlock, .llbundle MERGE_SAFE & Offline SW 5xx Fallback"
+        "Shared Quartet Design System Sync & CALM Open-Drawer Exemption"
       ],
-      "sha256Full": "109bdcd72811274d319edc38ed4019ed90297af68aa6abdf2155e7a430900220"
+      "sha256Full": "8f50e04e49b5c1af6e9c067c6a7f2dea06f187a99ec317cefdf5278a361c6d88"
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "44b0fffa6d46",
-      "sizeMb": "13.24",
+      "sha256": "9cfe33150f19",
+      "sizeMb": "13.27",
       "releaseHistory": [
-        {
-          "seq": 29,
-          "androidVersionCode": 2073,
-          "swBuild": 530,
-          "sha256": "c77b1cb979d1",
-          "sizeMb": "11.04",
-          "updatedAt": "2026-12-07T09:54:43Z",
-          "notes": [
-            "Migrated Web Hub, 5 PWAs, OTA manifest, resumable APK/EXE downloads & StudioMesh/JamLink WebSockets to https://luthierla",
-            "Upgraded Android BetaApkUpdater & Desktop live-pillar-updater to Fly.io primary with seamless fallback"
-          ]
-        },
         {
           "seq": 30,
           "androidVersionCode": 2074,
@@ -1248,38 +1235,38 @@
             "O(1) MIDI CC Synthesis, macOS AUv2 Render Safety & Linux VST3 IRunLoop",
             "Shared Rig Bank ffPatch Preservation, Phone/Calm Drawers & .llproj.zip Hardening"
           ]
+        },
+        {
+          "seq": 79,
+          "androidVersionCode": 2128,
+          "swBuild": 582,
+          "sha256": "9cfe33150f19",
+          "sha256Full": "9cfe33150f198365de885560a7fcf2b43fb59faf59db8601fca4cc7cf2e0854e",
+          "sizeMb": "13.27",
+          "updatedAt": "2026-12-18T14:38:53Z",
+          "notes": [
+            "Focused / Pro / Advanced Modes, Studio Brass Default & New Slate/Cyan Obsidian",
+            "Per-Block Advanced DSP Drawers (13 Physics Controls), TONE3000 SVGs & 6 Fixes"
+          ]
         }
       ],
-      "releaseSeq": 78,
-      "androidVersionCode": 2127,
-      "swBuild": 581,
-      "updatedAt": "2026-12-18T12:02:44Z",
+      "releaseSeq": 79,
+      "androidVersionCode": 2128,
+      "swBuild": 582,
+      "updatedAt": "2026-12-18T14:38:53Z",
       "whatsNew": [
-        "O(1) MIDI CC Synthesis, macOS AUv2 Render Safety & Linux VST3 IRunLoop",
-        "Shared Rig Bank ffPatch Preservation, Phone/Calm Drawers & .llproj.zip Hardening"
+        "Focused / Pro / Advanced Modes, Studio Brass Default & New Slate/Cyan Obsidian",
+        "Per-Block Advanced DSP Drawers (13 Physics Controls), TONE3000 SVGs & 6 Fixes"
       ],
-      "sha256Full": "44b0fffa6d46901391813b27bdbc9492d164c952d3bd1ccd6e06f70a9c2ca971"
+      "sha256Full": "9cfe33150f198365de885560a7fcf2b43fb59faf59db8601fca4cc7cf2e0854e"
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "3743b010fa67",
+      "sha256": "d214a00f1f9f",
       "sizeMb": "12.81",
       "releaseHistory": [
-        {
-          "seq": 32,
-          "androidVersionCode": 2098,
-          "swBuild": 141,
-          "sha256": "3bedbd01e900",
-          "sizeMb": "10.78",
-          "updatedAt": "2026-12-07T10:54:52Z",
-          "notes": [
-            "Upgraded to Official TONE3000 API v1 with OAuth 2.0 PKCE, Device Auth, 7 Design Requirements & calibrated dBu gain staging",
-            "Fixed LL_RIG_BANK_SYNC broadcast echo freeze & added live Upgrade Bank progress bar",
-            "Cut over Web & Android BetaApkUpdater primary endpoints to Fly.io edge with GitHub Pages fallback"
-          ]
-        },
         {
           "seq": 33,
           "androidVersionCode": 2099,
@@ -1870,37 +1857,36 @@
             "Theater Mode Escape Fix, Compact Nav Preservation & Hidden-Tab rAF Pause",
             "Shared Rig Bank Null Guard, Vault Cold-Boot Resilience & Offline SW 5xx Fallback"
           ]
+        },
+        {
+          "seq": 82,
+          "androidVersionCode": 2153,
+          "swBuild": 190,
+          "sha256": "d214a00f1f9f",
+          "sha256Full": "d214a00f1f9fd908972fee044045f910f65e10dd6cc69ae653587ddbf2c239af",
+          "sizeMb": "12.81",
+          "updatedAt": "2026-12-18T14:38:53Z",
+          "notes": [
+            "Shared Quartet Design System Sync & CALM Open-Drawer Exemption"
+          ]
         }
       ],
-      "releaseSeq": 81,
-      "androidVersionCode": 2152,
-      "swBuild": 189,
-      "updatedAt": "2026-12-18T12:02:44Z",
+      "releaseSeq": 82,
+      "androidVersionCode": 2153,
+      "swBuild": 190,
+      "updatedAt": "2026-12-18T14:38:53Z",
       "whatsNew": [
-        "Theater Mode Escape Fix, Compact Nav Preservation & Hidden-Tab rAF Pause",
-        "Shared Rig Bank Null Guard, Vault Cold-Boot Resilience & Offline SW 5xx Fallback"
+        "Shared Quartet Design System Sync & CALM Open-Drawer Exemption"
       ],
-      "sha256Full": "3743b010fa677e1bd7d8403c977db49d67f71adf12679d2a5839681bf58efb28"
+      "sha256Full": "d214a00f1f9fd908972fee044045f910f65e10dd6cc69ae653587ddbf2c239af"
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "5aff259ccd04",
+      "sha256": "4f207f9f0dae",
       "sizeMb": "12.66",
       "releaseHistory": [
-        {
-          "seq": 27,
-          "androidVersionCode": 2078,
-          "swBuild": 101,
-          "sha256": "0616f4d17f30",
-          "sizeMb": "10.83",
-          "updatedAt": "2026-12-06T23:50:27Z",
-          "notes": [
-            "7-Station Neck Twist/Ski-Jump Profiler & Live Acoustic Saddle Filing Jig (LLSADDLE1_)",
-            "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
-          ]
-        },
         {
           "seq": 28,
           "androidVersionCode": 2079,
@@ -2487,17 +2473,28 @@
             "Reliable Setup Certificate afterprint Cleanup, Blob/AudioContext Teardown & Health Caps",
             "Safe .llbundle Setlist Merging, Cold-Boot Vault Guards & SW 5xx Offline Fallback"
           ]
+        },
+        {
+          "seq": 77,
+          "androidVersionCode": 2140,
+          "swBuild": 150,
+          "sha256": "4f207f9f0dae",
+          "sha256Full": "4f207f9f0dae7a5ccc2b610c7ec0a49951b4ff968db4e6adfc26d0cb50858285",
+          "sizeMb": "12.66",
+          "updatedAt": "2026-12-18T14:38:53Z",
+          "notes": [
+            "Shared Quartet Design System Sync & CALM Open-Drawer Exemption"
+          ]
         }
       ],
-      "releaseSeq": 76,
-      "androidVersionCode": 2139,
-      "swBuild": 149,
-      "updatedAt": "2026-12-18T12:02:44Z",
+      "releaseSeq": 77,
+      "androidVersionCode": 2140,
+      "swBuild": 150,
+      "updatedAt": "2026-12-18T14:38:53Z",
       "whatsNew": [
-        "Reliable Setup Certificate afterprint Cleanup, Blob/AudioContext Teardown & Health Caps",
-        "Safe .llbundle Setlist Merging, Cold-Boot Vault Guards & SW 5xx Offline Fallback"
+        "Shared Quartet Design System Sync & CALM Open-Drawer Exemption"
       ],
-      "sha256Full": "5aff259ccd043a1a5ffe6a53fdaf31db56425a45ca79dfbcb796f5cd83d6dce2"
+      "sha256Full": "4f207f9f0dae7a5ccc2b610c7ec0a49951b4ff968db4e6adfc26d0cb50858285"
     },
     "EARFORGE": {
       "version": "1.1.0",
@@ -3025,15 +3022,14 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "00b18ddd9c38",
-      "sizeMb": "14.06",
-      "releaseSeq": 31,
-      "androidVersionCode": 2036,
-      "swBuild": 33,
-      "updatedAt": "2026-12-18T12:02:44Z",
+      "sha256": "06f6b7461e31",
+      "sizeMb": "14.09",
+      "releaseSeq": 32,
+      "androidVersionCode": 2037,
+      "swBuild": 34,
+      "updatedAt": "2026-12-18T14:38:53Z",
       "whatsNew": [
-        "O(1) MIDI CC Render, Crash-Safe DraftVault Recovery & Bounded AudioPool GC",
-        "PRO_DAW Lens Visibility in Just-Jam, Responsive Resize & Unified Modal/Escape"
+        "Shared ToneForge Source Parity, Live Polarity Fix & Zero DAW Regression"
       ],
       "releaseHistory": [
         {
@@ -3424,37 +3420,38 @@
             "O(1) MIDI CC Render, Crash-Safe DraftVault Recovery & Bounded AudioPool GC",
             "PRO_DAW Lens Visibility in Just-Jam, Responsive Resize & Unified Modal/Escape"
           ]
+        },
+        {
+          "seq": 32,
+          "androidVersionCode": 2037,
+          "swBuild": 34,
+          "sha256": "06f6b7461e31",
+          "sha256Full": "06f6b7461e314b25839190c0a52078c600b094342ac281c8b8206ac1b38debaf",
+          "sizeMb": "14.09",
+          "updatedAt": "2026-12-18T14:38:53Z",
+          "notes": [
+            "Shared ToneForge Source Parity, Live Polarity Fix & Zero DAW Regression"
+          ]
         }
       ],
-      "sha256Full": "00b18ddd9c38dd21b49c16f73b7d42e10208c43d266df86a2d03638c3bc17ffb"
+      "sha256Full": "06f6b7461e314b25839190c0a52078c600b094342ac281c8b8206ac1b38debaf"
     }
   },
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 67,
+      "seq": 68,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "4d0c1c97cc88",
-      "sizeMb": "92.97",
-      "updatedAt": "2026-12-18T12:02:44Z",
+      "sha256": "85fce9167a62",
+      "sizeMb": "93.01",
+      "updatedAt": "2026-12-18T14:38:53Z",
       "notes": [
-        "macOS AUv2, Linux VST3, iOS StoreKit 2 & Android Beta Updater Hardening",
-        "O(1) MIDI CC Synthesis, Bounded AudioPool/Undo & Zero IDLE Broadcast Storms",
-        "Unified ModalStack/Focus/Escape, Safe .llbundle Merge & SW 5xx Offline Fallback"
+        "Focused / Pro / Advanced Modes, Studio Brass Default & New Obsidian Palette",
+        "Per-Block Advanced DSP Drawers, 13 Physics Controls & Secondary Tabs",
+        "Official Cold-Boot TONE3000 Vector Branding, 9/9 Attribution & 6 Live Fixes"
       ],
       "releaseHistory": [
-        {
-          "seq": 18,
-          "version": "1.1.0",
-          "sha256": "0de2b246337a",
-          "sizeMb": "89.74",
-          "updatedAt": "2026-12-07T09:08:11Z",
-          "notes": [
-            "Persistent sandboxed TONE3000 OAuth 2.0 PKCE popup (persist:tone3000) across ToneForge & FretForge windows + Split Studi",
-            "Bundled ToneForge Studio .VST3 / .CLAP v3.8.0 plugins with calibrated TONE3000 dBu sidecar input trim + official TONE300"
-          ]
-        },
         {
           "seq": 19,
           "version": "1.1.0",
@@ -4050,16 +4047,29 @@
             "O(1) MIDI CC Synthesis, Bounded AudioPool/Undo & Zero IDLE Broadcast Storms",
             "Unified ModalStack/Focus/Escape, Safe .llbundle Merge & SW 5xx Offline Fallback"
           ]
+        },
+        {
+          "seq": 68,
+          "version": "1.1.0",
+          "sha256": "85fce9167a62",
+          "sha256Full": "85fce9167a6294e05c7c40df18c383cb01ac8dee8457920e0819bf9fd276752e",
+          "sizeMb": "93.01",
+          "updatedAt": "2026-12-18T14:38:53Z",
+          "notes": [
+            "Focused / Pro / Advanced Modes, Studio Brass Default & New Obsidian Palette",
+            "Per-Block Advanced DSP Drawers, 13 Physics Controls & Secondary Tabs",
+            "Official Cold-Boot TONE3000 Vector Branding, 9/9 Attribution & 6 Live Fixes"
+          ]
         }
       ],
-      "sha256Full": "4d0c1c97cc884745fad49bb63a2f3ebf69a0c9bdc2ea69468c524a182802d49e"
+      "sha256Full": "85fce9167a6294e05c7c40df18c383cb01ac8dee8457920e0819bf9fd276752e"
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-18T12:02:46Z",
+    "updatedAt": "2026-12-18T14:38:55Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "🛡️ SUITE-WIDE EXT-DEBUG PASS 12: AUv2/VST3/STOREKIT2 NATIVE HARDENING, O(1) MIDI CC RENDER, SAFE .llbundle MERGE, MODAL/FOCUS/ESCAPE ENGINE & OFFLINE SW 5xx RESILIENCE",
-    "summary": "49 verified Pass-12 root-cause fixes across all 5 LuthierLabs apps and native C++/Swift/Java/Electron layers: fixed macOS AUv2 render buffer bounds, null-mData pull buffers, OutputIsSilence tail clearing, ClassInfo 4CC parity ('TfNs'/'LuLb') & property validation; hardened Linux VST3 IRunLoop lifecycle, iOS StoreKit 2 MainActor dispatch & revocation event sync, Android BetaApkUpdater SHA-256/path checks, Desktop .EXE update error recovery, and PWA cache-clean updates; added HTTP 5xx offline fallback and Range bypass across all 5 Service Workers; fixed .llbundle MERGE_SAFE passport/setlist/quote merging, rollback ordering, and 12 missing user keys; fixed ModalStack z-index ordering, Focus Trap, Escape isolation, ToneForge/LLabsSTUDIO Phone/Calm/Just-Jam drawer visibility, and eliminated the 31 Hz IDLE pitch broadcast storm; eliminated the O(N*M) MIDI CC render freeze (7.4x -> 1.27x), .llproj.zip numeric XSS vectors, swapped DraftVault args, AudioPool/punchHistory leaks, shared rig bank ffPatch collision, GuitarForge Widebody undo bloat & BenchLab rAF/camera leaks, FretForge Theater Mode Escape & Boss Ladder Pareto eviction, and Precision Strobe print afterprint/entitlement sync.",
+    "highlightsTitle": "🎛️ TONEFORGE PROGRESSIVE-DISCLOSURE UI REDESIGN: FOCUSED / PRO / ADVANCED MODES, STUDIO BRASS DEFAULT, NEW OBSIDIAN SLATE/CYAN PALETTE & FULL TONE3000 COMPLIANCE",
+    "summary": "ToneForge introduces 3 selectable visual configurations (Focused, Pro, and Advanced, persisted in tf_visual_config_v1): Phone mode cold-boots into clean minimalist Focused mode with the color-scheme pill tucked off the main screen, while Desktop and Tablet cold-boot into Advanced with full hardware stack visuals. Studio Brass is now the default ToneForge theme alongside a redesigned crisp architectural Slate/Cyan Obsidian palette (plus Vellum, OLED, and Neon) selectable via a dedicated theme pill in Pro and Advanced. Added contextual per-block collapsible Advanced DSP drawers exposing 13 deep physics controls (input impedance, reactive tube speaker load, transformer drive, NFB, Bright Cap pF, secondary IR mix, parametric EQ Q/Hz, Virtual Capo crossover), clean Secondary Tabs (Rig | Jam & Spatial | Capture & Clone), official cold-boot TONE3000 vector SVG branding & signal-block attribution across AMP/CAB/DRIVE in all 3 modes, and 6 live UI/DSP bug fixes (AMP cold-boot focus, CALM Audio I/O drawer, 4-scene phone strip, single amp meter, drive/EQ chain LEDs, duplicate 4x8 DAG ID, and live worklet polarityFlipB). Synced cleanly with LLabsSTUDIO and shared Design System across all 5 Suite apps.",
     "latestHighlights": [],
     "totalItems": 0,
     "apps": {}
@@ -4069,10 +4079,10 @@
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "1330a2f90cf8",
-      "sha256Full": "1330a2f90cf8b1804882486cbdfd4770cb3199588f9bc3221704273e4ec552c6",
+      "sha256": "2f64f7319ed1",
+      "sha256Full": "2f64f7319ed1c69adea9d3bb33d9554fd51f0fd3a5cdf3463d2dd63528c0719e",
       "sizeMb": "0.49",
-      "updatedAt": "2026-12-18T12:02:44Z"
+      "updatedAt": "2026-12-18T14:38:53Z"
     },
     "mac": {
       "version": "2.1.0",
