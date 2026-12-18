@@ -1,7 +1,89 @@
 {
   "releaseWindow": "Queued for Next Build Wave",
-  "highlightsTitle": "🛡️ SUITE-WIDE EXT-DEBUG PASS 10: DESKTOP/SIDECAR RCE & PRELOAD LOCKDOWN, PRO ENTITLEMENT & P2P/VAULT XSS HARDENING, GP5 DRUMS, VIRTUAL CAPO +24st, RT PDC, BS.1770-4 LUFS & VST3 AUDIO-THREAD SAFETY",
-  "summary": "61 verified Pass-10 root-cause & adversarial-review fixes across all 5 LuthierLabs apps, Desktop Electron/Sidecars, Native C++ VST3/CLAP, and Fly.io Edge: VST3/CLAP sidecar SCAN_VST3_CLAP root & NTFS-junction lockdown + prototype-pollution fix; tf-plugin-host zero-click raw JS execution gate; Quartet Desktop Electron strict origin enforcement + llabsstudio:// OAuth + read-stream error guards; Stem AI sidecar RFC-1918 CORS lockdown & worker-exit recovery; Fly.io & LAN WS 0-byte continuation frame cap (<=64) + LAN Origin/PIN throttle; Store Pro entitlement signature/Polar prefix hardening & bundle undo guard; JamLink, Trilogy, Bundle Locker, QuartetOS, PassportVault, ProgressVault & StageLuxury6C P2P/stored XSS escaping; GP5 GM drum preservation, >255-byte metadata & zip-bomb cap; #LLHUM1_/#LLJAM1_/Beltpack/JamTrainer hydration & Clone My Guitar Input-2/StudioMesh 10-char relay fixes; GuitarForge full-scale 12th-fret intonation, compact RS-274 G20/G91/G53 parser & GRBL Pn: probe fix; ToneForge/LLabsSTUDIO Virtual Capo +16..+24st port, Native Beat Companion vol-0%/catch-up/AudioContext fix, RT DAW PDC shrink reset, BS.1770-4 stereo LUFS sum, PRO_DAW unmount cleanup & Windows UI-thread VST3 kLatencyChanged dispatch; FretForge/Ear Gym Android background-release deadlock, MusicXML <grace/>, Phase 6D regex, P-i-m-a/CAGED/8-str heatmap; and Precision Strobe live target refresh.",
-  "latestHighlights": [],
-  "apps": {}
+  "highlightsTitle": "🛡️ SUITE-WIDE EXT-DEBUG PASS 11: NATIVE C++/VST3/CLAP/AU/WASM STEREO & UI-THREAD HARDENING, iOS STOREKIT 2 SILENT ENTITLEMENTS, .llproj.zip XSS & PLAYLIST PRESERVATION, CNC SAFETY, ALT-TUNING TAB & SUB-CONTRA STROBE I/Q",
+  "summary": "54 verified Pass-11 root-cause & adversarial-review fixes across all 5 LuthierLabs apps and native C++/Swift/VST3/CLAP/AU/WASM layers: VST3/CLAP Input Trim drag no longer spams DAW latency restarts, synchronized Win32 & Linux Steinberg IRunLoop VST3 latency dispatch, macOS AudioUnit scope-order & mData fixes; eliminated stereo channel crosstalk across all 4 native C++ DSP stages, bounded NAM dilations/WASM packed weights (rebuilt 55.9 KB WASM SIMD128) & atomic rigParamsDirty_ concurrency; split silent iOS StoreKit 2 getEntitlements from explicit restorePurchases (zero unprompted Apple ID dialogs); DraftVault quota loop-prune/debounce/finite PDF, TONE3000 OAuth replay/Device Auth abort, BLE-MIDI SysEx/multi-event/destroy, Pocket Beltpack PLC/drift/88.2kHz, SMF 1.0 MIDI parser, GuitarInput mirror/tie-breaker, Drum SVF SR parity, modal AudioContext teardown & sw.js quota catch; GuitarForge Neck Op 2C tuner bore bit selection, multi-scale truss-rod/nut geometry, 1590BB zero-overlap 1:1 print, AmpForge NaN immunity, String Tension instrument scale snapping & Blueprint/Winding/DXF fixes; ToneForge/LLabsSTUDIO .llproj.zip XSS sanitization across 5 Studio panels, Undo/project playlist preservation + SR closure sync, ReaPlugs ZDF-SVF & Synth NaN recovery; FretForge/Ear Gym DADGAD/Open-G/Drop-C/Name TAB parsing, Fret 18–24 pitch fix, unison bends & PM power-chord grading, 96 kHz Bass YIN, NAM bounds & Boss Ladder hardening; and Precision Strobe 0.06c low-frequency Quadrature I/Q accuracy down to Sub-Contra A-1.",
+  "latestHighlights": [
+    "Native C++, VST3/CLAP/AU & WASM SIMD128: Eliminated Input Trim drag DAW PDC restarts, fixed stereo crosstalk across 4 C++ DSP stages, hardened VST3 Win32/Linux RunLoop + AU format transitions, and rebuilt bounded WASM SIMD128",
+    "iOS StoreKit 2 & Shared Protocols: Split silent getEntitlements from AppStore.sync(), fixed TONE3000 OAuth replay/Device Auth abort, BLE-MIDI SysEx spoofs, Pocket Beltpack 88.2 kHz/drift & SMF MIDI real-time parsing",
+    "ToneForge & LLabsSTUDIO DAW Integrity: Sanitized .llproj.zip XSS across all 5 Studio panels, preserved Track Playlists & closure sample rate across Undo/load, and hardened ReaPlugs/Synth/NAM against NaN poisoning",
+    "GuitarForge CNC & 1:1 Print Safety: Fixed 2-Sided Neck Op 2C tuner bore tool sizing, multi-scale truss-rod/nut clearance, 1590BB North Wall 1:1 overlap, AmpForge NaN immunity & String Tension scale snapping",
+    "FretForge, Ear Gym & Precision Strobe DSP: Fixed DADGAD/Open-G/Drop-C TAB string mapping, Fret 18–24 octave lock, PM power-chord grading, 96 kHz Bass YIN & 0.06c Precision Strobe I/Q down to Piano A0 / A-1"
+  ],
+  "apps": {
+    "GUITARFORGE": [
+      {
+        "tag": "CNC & 1:1 PRINT",
+        "title": "Neck Op 2C tuner bore safety, multi-scale truss-rod clearance & 1590BB zero-overlap print",
+        "detail": "Switched Neck Op 2C tuner bores to detailBitMm (<=6.35mm) for exact 10.0mm holes, anchored multi-scale truss-rod start ahead of the slanted nut, eliminated 1590BB North Wall 1:1 print overlap, fixed AmpForge NaN immunity, String Tension instrument scale snapping, Blueprint multi-view extraction, P90/chuck STL clearances & R12 DXF headers."
+      },
+      {
+        "tag": "DRAFTVAULT & NATIVE",
+        "title": "DraftVault quota loop-prune/finite PDF, iOS silent StoreKit 2 & native C++ stereo DSP",
+        "detail": "Hardened DraftVault localStorage loop-pruning, settled debounced promises, finite PDF /MediaBox & sw.js quota catch; split iOS StoreKit 2 silent getEntitlements from AppStore.sync(); synced stereo-clean ll_realtime_amp_dsp.hpp & rebuilt WASM SIMD128."
+      },
+      {
+        "tag": "SHARED PROTOCOLS",
+        "title": "BLE-MIDI SysEx/double-tap, Pocket Beltpack 88.2kHz/drift & GuitarInput mirror/tie-breaker",
+        "detail": "Fixed BLE-MIDI SysEx spoof & post-destroy timer leak, Beltpack PLC decay, 500ms drift cap & 88.2kHz rate, and GuitarInput mirror cleanup & same-ms tab claim tie-breaker."
+      }
+    ],
+    "TONEFORGE": [
+      {
+        "tag": "VST3 / CLAP / AU & C++",
+        "title": "Stopped Input Trim DAW PDC restarts, fixed 4 stereo C++ DSP stages & rebuilt WASM SIMD128",
+        "detail": "Separated non-latency GUI edits from kLatencyChanged/request_restart(), hardened Win32/Linux VST3 latency dispatch & macOS AudioUnit scope/mData handling, fixed stereo crosstalk in PickupVoicingFir256/VirtualCapo/Stomps/PowerAmp, fixed atomic rigParamsDirty_ concurrency & bounded NAM dilations/WASM packed weights."
+      },
+      {
+        "tag": "DAW SECURITY & UNDO",
+        "title": "Sanitized .llproj.zip XSS across 5 panels, preserved Track Playlists & hardened TONE3000 OAuth",
+        "detail": "Sanitized imported track/clip/section/marker/aux colors & IDs, preserved track.playlists & closure sample rate across Undo/load, hardened TONE3000 PKCE replay/stale-login & Device Auth abort, and made ReaPlugs ZDF-SVF, Synth & .NAMB NaN-safe."
+      },
+      {
+        "tag": "AUDIO & MIDI",
+        "title": "SMF 1.0 MIDI real-time/OOB fixes, Drum SVF SR parity & modal AudioContext cleanup",
+        "detail": "Fixed SMF real-time/unknown-chunk/cross-track OOB/2-1 TimeSig parsing, balanced Drum Machine hi-hat SVF gain across 44.1–96 kHz, closed singleton modal AudioContexts, and synced iOS StoreKit 2 & shared BLE/Beltpack/GuitarInput fixes."
+      }
+    ],
+    "LLABS_STUDIO": [
+      {
+        "tag": "DAW INTEGRITY & XSS",
+        "title": "Preserved Track Playlists across Undo/.llproj.zip, synced SR closure & closed 5-panel XSS",
+        "detail": "Fixed Undo/Redo & .llproj.zip wiping track playlists and desyncing closure sample rate, sanitized all imported colors/IDs across Workstation/Mixer/Song/Media/Beat-Synth panels, and hardened ReaPlugs/Synth/Tempo Map."
+      },
+      {
+        "tag": "NATIVE & ECOSYSTEM",
+        "title": "Mirrored ToneForge stereo C++/WASM SIMD128, TONE3000 OAuth, SMF MIDI & iOS StoreKit 2",
+        "detail": "Full byte-identical ToneForge src/ & native parity including stereo-clean DSP, rebuilt 55.9 KB WASM SIMD128, TONE3000 PKCE/Device Auth hardening, SMF parser, BLE/Beltpack/GuitarInput & silent iOS entitlements."
+      }
+    ],
+    "FRETFORGE": [
+      {
+        "tag": "TAB & HIGHWAY",
+        "title": "Fixed DADGAD/Open-G/Drop-C alt-tuning TAB parsing, unison bends & PM power-chord grading",
+        "detail": "Used full-block slot indices in detectStringIdx(), fixed unison top-string octave in Name tuning, preserved prefix-only tunings in smartConvertAsciiTab, fixed unison bend targets & routed PM power chords through percussive grading."
+      },
+      {
+        "tag": "EAR GYM & 96 kHz DSP",
+        "title": "Fixed Fret 18–24 pitch octave-drop, 96 kHz Bass YIN & FretForge NAM/LSTM bounds",
+        "detail": "Fixed Ear Gym detectFundamentalPitchHz for A#5–E6 (MIDI 82–88), fixed ef-app-ui.js .isActive() native recovery, unlocked 8192-sample 96 kHz Bass/8-str YIN, hardened FretForge nam-engine.js .NAMB/LSTM NaN bounds & Boss Ladder/Curriculum XP."
+      },
+      {
+        "tag": "NATIVE & PROTOCOLS",
+        "title": "Synced stereo C++/WASM SIMD128, TONE3000 OAuth, iOS StoreKit 2 & shared audio fixes",
+        "detail": "Synced rebuilt WASM SIMD128, stereo-clean ll_realtime_amp_dsp.hpp, silent iOS StoreKit 2 getEntitlements, TONE3000 OAuth/Device Auth hardening, shared AudioContext reuse, BLE/Beltpack/SMF & GuitarInput fixes."
+      }
+    ],
+    "PRECISION_STROBE": [
+      {
+        "tag": "STROBE I/Q DSP",
+        "title": "0.06c low-frequency Quadrature I/Q lock across Bass E1/B0, 8-Str F#1 & Piano A0/A-1",
+        "detail": "Scaled Quadrature I/Q LPF cutoff with target frequency (eliminating 1c–71c harmonic-beating wobble below 60 Hz), rejected NaN in LLTUN1_/Railsback, routed Setup Certificate printing via triggerSystemPrintNow + afterprint & generation-guarded WakeLock."
+      },
+      {
+        "tag": "NATIVE & SUITE PARITY",
+        "title": "Synced silent iOS StoreKit 2 getEntitlements, stereo C++ DSP, DraftVault & sw.js quota fix",
+        "detail": "Split iOS StoreKit 2 getEntitlements from AppStore.sync(), fixed sw.js return cache.put(), and synced Pass-11 DraftVault, BLE/Beltpack, GuitarInput & native C++ DSP parity."
+      }
+    ]
+  }
 }
