@@ -366,7 +366,8 @@
       color: var(--muted);
       margin-top: 4px;
     }
-    #wn-history {
+    #wn-history,
+    .wn-hist-backdrop {
       position: fixed;
       inset: 0;
       z-index: 9999;
@@ -1029,9 +1030,9 @@
             <div style="font-size:11.5px; font-weight:900; color:#6ee7b7; margin-bottom:4px;">🧪 Join Google Play Closed Beta (Help Unlock Public Launch!)</div>
             <p style="margin:0 0 8px; font-size:11.5px; color:#cbd5e1; line-height:1.4;">Direct <code>.APK</code> downloads don’t count toward Google Play’s 12-tester gate. Join our reusable group once (covers all 5 apps), then opt in on Play:</p>
             <div style="display:flex; flex-wrap:wrap; gap:7px;">
-              <a class="web-preview-btn" target="_blank" rel="noopener noreferrer" href="https://groups.google.com/g/luthierlabs-beta" style="border-color:#d4a853; background:#1c1204; color:#fde68a;">1. Join Beta Group ↗</a>
-              <a class="web-preview-btn" target="_blank" rel="noopener noreferrer" href="https://play.google.com/apps/testing/io.precisionstrobe.tuner" style="border-color:#10b981; background:#064e3b; color:#d1fae5;">2. Opt In on Google Play ↗</a>
-              <a class="web-preview-btn" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=4Jj8pGnc04M" style="border-color:#38bdf8; background:#082f49; color:#bae6fd;">▶ Live Guitar Demo ↗</a>
+              <a class="web-preview-btn" data-external-link="1" target="_blank" rel="noopener noreferrer" href="https://groups.google.com/g/luthierlabs-beta" style="border-color:#d4a853; background:#1c1204; color:#fde68a;">1. Join Beta Group ↗</a>
+              <a class="web-preview-btn" data-external-link="1" target="_blank" rel="noopener noreferrer" href="https://play.google.com/apps/testing/io.precisionstrobe.tuner" style="border-color:#10b981; background:#064e3b; color:#d1fae5;">2. Opt In on Google Play ↗</a>
+              <a class="web-preview-btn" data-external-link="1" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=4Jj8pGnc04M" style="border-color:#38bdf8; background:#082f49; color:#bae6fd;">▶ Live Guitar Demo ↗</a>
             </div>
           </div>
         </div>
@@ -1133,8 +1134,11 @@
         Object.keys(SAME_ORIGIN_PREVIEW_MAP).forEach(function (cardId) {
           var cardEl = document.getElementById(cardId);
           if (!cardEl) return;
-          Array.prototype.forEach.call(cardEl.querySelectorAll('.web-preview-btn'), function (link) {
+          Array.prototype.forEach.call(cardEl.querySelectorAll('.actions > .web-preview-btn'), function (link) {
             if (link.closest && link.closest('#toneforge-plugins-row')) return;
+            if (link.getAttribute('data-external-link') === '1') return;
+            var rawHref = link.getAttribute('href') || '';
+            if (!/^https:\/\/luthierlabs-suite\.fly\.dev\//i.test(rawHref)) return;
             link.href = SAME_ORIGIN_PREVIEW_MAP[cardId];
           });
         });
@@ -1178,10 +1182,11 @@
         );
       });
 
-      Array.prototype.forEach.call(document.querySelectorAll('.share-app-btn'), function (btn) {
+      Array.prototype.forEach.call(document.querySelectorAll('.share-app-btn[data-app-id]'), function (btn) {
         btn.addEventListener('click', function () {
           var appId = btn.getAttribute('data-app-id');
-          var appName = btn.getAttribute('data-app-name');
+          if (!appId) return;
+          var appName = btn.getAttribute('data-app-name') || 'LuthierLabs App';
           shareLink(
             appName + ' — Android Beta (v1.1.0)',
             'Download the ' + appName + ' Android beta APK:',

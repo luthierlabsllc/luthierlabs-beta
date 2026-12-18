@@ -506,6 +506,7 @@ async function collectReleaseTargets(manifest, opts) {
 
   // 1. 5 Android APKs
   for (const [appId, app] of Object.entries(manifest.apps || {})) {
+    if (!app || app.retired) continue;
     const fileName = path.basename(String((app && app.apkUrl) || ''));
     if (!fileName) continue;
     targets.push({
