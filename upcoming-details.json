@@ -1,7 +1,63 @@
 {
   "releaseWindow": "Queued for Next Build Wave",
-  "highlightsTitle": "🛡️ SUITE-WIDE EXT-DEBUG PASS 7: PHYSICAL CNC/FDM/STL SAFETY, SIDECAR & FLY.IO EDGE SECURITY, C++ SRC/WASAPI/SLIMMABLE NAM PARITY, RT AUX BUSES & COACHING/PIANO-STRETCH PRECISION",
-  "summary": "61 verified Pass-7 root-cause & adversarial-review fixes across all 5 LuthierLabs apps, Native C++/VST3/CLAP/AUv2/WASAPI/AAudio & Fly.io Edge: GuitarForge Inlay 90°/bay/multi-pass CAM, Bridge helical bores & interior clearing, 2-Sided Neck/Body & Headstock arc-length tab CAM, boolean-clipped FDM infill + 117/117 watertight STLs + imported-CAD hardening, AmpForge Koren grid/bPlusPreampV/turret & Wiring Doctor fixes, VST sidecar UNC DLL block + GPU sidecar pipe/semaphore/WAV/NAM-LSTM fixes, Fly.io WS Origin/CSPRNG PIN/Handoff 409 + receiver burn token + restart hydration, C++ WASAPI disconnect/multi-ch Exclusive + capture/streaming SRC + Dekker seq_cst & continuous PickupVoicingFir256 pin + SlimmableWavenet & .namb ConvNet K=2/rsv0 parity across C++ & all 3 JS engines, Android 8192-sample high-SR pull cap, DAW RT auxBuses/FDN/seek clear + Handoff ZIP PDC + Folder-Solo aux + lazy beatSynthState + .llproj.zip/PianoRoll/Worklet/WebMIDI fixes, FretForge Highway/TabLib/JamRoom/Phase5C-7B/GP/MusicXML/DrumForge fixes, and Precision Strobe 8192-sample Piano Stretch A1 capture.",
+  "highlightsTitle": "🛡️ SUITE-WIDE EXT-DEBUG PASS 8: URL-HASH XSS & WS 429 HARDENING, SHOPBOT/OP-1 CAM, MONOTONIC TONE-POT PHYSICS, DAW WARP/FREEZE/PDC, 4×8 DAG & FRETFORGE/EAR GYM/STROBE PRECISION",
+  "summary": "80 verified Pass-8 root-cause & E2E-review fixes across all 5 LuthierLabs apps, Native C++/ASIO/VST3/Desktop Electron & Fly.io Edge: GuitarForge #rig=LLRIG1_ reflected XSS escaping, ShopBot OpenSBP G2/G3 helical bore linearization, 2-Sided OP-1 rear Tool-2 & through helical bores, AC1009 DXF restoration, monotonic Tone-Pot shunt physics on Workbench & SuperSwitch + RWRP windDir + Spatial Bench seriesMode + Solder Wizard is3Pickup/ohm parser + Neck Shim lever arm + 1M pot Q + Print Dispatch/Lazy Boot/DraftVault/Diagnostics/Phase7D/+24dB trim fixes; Fly.io WS removeWsClient IP-lockout fix; Native C++ VST3/CLAP Cab IR -3.52 dB resampler fix, VST3 outputParameterChanges, ASIO atomic races & standalone Electron sidecar/COOP-COEP/LLabsSTUDIO identity; ToneForge & LLabsSTUDIO DI warp cache, Freeze PDC + external VST3 preservation, consolidated bounce PDC, FORGE_PITCH 672-smp PDC, 4x8 DAG amp/preset sync, Float32Array IR clone & 6 distinct TONE3000 cab IRs, DI_RIG mono import, cumulative WSOLA drag, Arrange horizontal scroll/zoom, 6/8 Song Constructor drums, Store-Free Guitar Wall & Looper undo; FretForge DAW backing dsp fix, Academy etude launch, Ear Gym hotkeys/4096-sample CAGED & Bass B0/hotplug/SVG clicks/Micro-Replay, FretboardSolver [1..4] fingers & re-entrant folding, monotonic Broadcast/StemForge limiters, StemForge Gmaj7/tunings, Arrangement Band stop, Song-Sketcher A7 G3, and Precision Strobe 26 Hz Bass E1 Nut/Trem + 7/8-str SVG + live 45s timer.",
   "latestHighlights": [],
-  "apps": {}
+  "apps": {
+    "LLABS_STUDIO": [
+      {
+        "tag": "DAW PDC, WARP, FREEZE & ARRANGE",
+        "title": "DI Warp Cache, Freeze PDC + External VST3 Preservation, FORGE_PITCH 672-Smp PDC & Horizontal Arrange Scroll",
+        "detail": "Included _warpKey in DI_RIG render caching, trimmed baked-in PDC on freezeTrack while preserving external VST3/CLAP wet audio, preserved stemMaxPdc tail on consolidated bounces, declared FORGE_PITCH latencySamples=672, set dryDiSamples on mono DI_RIG WAV import, fixed cumulative Alt+drag WSOLA stretch, wired horizontal Arrange scrolling + zoom-to-hscroll sync, aligned 6/8 Song Constructor drum meter, guarded Store-Free Guitar Wall, and invalidated 1-step Looper undo cleanly."
+      },
+      {
+        "tag": "4×8 DAG, TONE3000 & DESKTOP HOST",
+        "title": "4×8 DAG Amp/Preset Sync, Float32Array IR Clones, 6 Distinct Cab IRs, Desktop Sidecar/COOP-COEP & Shared Engines",
+        "detail": "Cleared customIrSamples when switching back to built-in cabinets, seeded/synced 4x8 DAG AMP/AMP_HI/CAB/CAB_HI nodes & presets from active rig, preserved Float32Array custom IRs across DAG/ADT/TONE3000 clones, restored 6 distinct INSTANT_CLOUD_CAPTURES IRs & valid audition IDs, fixed standalone LLabsSTUDIO Electron identity/Documents folder/COOP-COEP/sidecar teardown, synced monotonic limiters, FretboardSolver [1..4] fingers, StemForge Gmaj7/tunings, Song-Sketcher A7, and unified +24 dB input trim & Print/Lazy/DraftVault fixes."
+      }
+    ],
+    "PRECISION_STROBE": [
+      {
+        "tag": "BENCH PHYSICS, 7/8-STR & SHARED SUITE",
+        "title": "26 Hz Bass E1/B0 Nut & Trem Capture, 7/8-String Nut Bench SVG, Live 45s Timer & Shared +24 dB Trim/Print Fixes",
+        "detail": "Lowered NUT_SOLVER and FLOATING_TREM YIN pitch gates from 45 Hz to 26 Hz so 4/5-string Bass E1/F1/B0 and 8-string Drop E lock reliably, expanded buildNutBenchSvg beyond 6 strings to display 7/8-string instruments, live-patched the 45-Second Setup Scan header elapsed timer every second, and synced shared Print Dispatch snapshot clearing, Lazy Boot backoff, Diagnostics Red-Pen Undo PNG reset, Phase 7D -6 dBFS live calibration, and unified +24 dB bezel input trim."
+      }
+    ],
+    "FRETFORGE": [
+      {
+        "tag": "DAW BACKING, ACADEMY & EAR GYM",
+        "title": "Fixed DAW Backing Players, Academy Phrasing Etude Launch, 4096-Sample Live CAGED & Bass B0 Capture",
+        "detail": "Fixed undeclared dspMod ReferenceError restoring Guitar Wall & Song Constructor DAW backing playback + stop cleanup, fixed Academy Phrasing Etude highwayCtrl launch, blocked FretForge hotkeys while Ear Gym modal is open, fixed 4-string triad NaN, CAGED drop/ERG anchors, <68 Hz percussive floor, and P-i-m-a mic/print-cancel cleanup, and upgraded Ear Gym to 4096@48kHz live capture (12/12 in-box CAGED chords & Bass B0 30.87 Hz pass), embedded USB hotplug guard, SVG click rebinding, 0-pad defaults, Micro-Replay curtain, and toneCracks."
+      },
+      {
+        "tag": "SHARED QUARTET ENGINES & AUDIO",
+        "title": "FretboardSolver [1..4] Fingers, Smooth Limiters, StemForge Tunings/Gmaj7, Arrangement Stop & Song-Sketcher A7",
+        "detail": "Fixed LL_FretboardSolver monophonic finger assignment ([1..4]), re-entrant Ukulele/5-str Banjo octave folding & fretZone support, replaced discontinuous -20%/-23% threshold limiters in Broadcast Stream & StemForge with smooth soft-knee curves, fixed StemForge Gmaj7 natural 5th, Drop-D/Eb-Std & Basic Pitch tunings + Highway handoff, stopped stacked Arrangement Band audition playback on close, fixed Song-Sketcher A7 dominant 7th (G3), and synced shared +24 dB trim & Print/Lazy/Diagnostics fixes."
+      }
+    ],
+    "TONEFORGE": [
+      {
+        "tag": "C++ VST3/CLAP/ASIO & DESKTOP HOST",
+        "title": "Unity-Gain Cab IR Resampler (-3.52 dB Fix), VST3 Output Params, Atomic ASIO & Clean Electron Relaunch",
+        "detail": "Fixed ToneForgeDspCore::resampleIrWindowedSinc normalization (eliminating -3.52 dB attenuation on 96/88.2 kHz Cab IRs), forwarded VST3 audio-thread outputParameterChanges in ll_vst_host_daemon, made ASIO host s_activeInstance_/startSuccess_ atomic & ordered teardown after drv->stop(), and upgraded standalone ToneForge Desktop Electron with clean sidecar disposal on relaunch, COOP/COEP crossOriginIsolated headers, and asioBufferSamples forwarding."
+      },
+      {
+        "tag": "RIG, 4×8 DAG, TONE3000 & DAW ENGINE",
+        "title": "Built-In Cab IR Clear, 4×8 DAG Amp/Preset Sync, 6 Distinct TONE3000 IRs, DI Warp Cache & Freeze PDC",
+        "detail": "Cleared customIrSamples on Play Rig Console built-in cabinet switches, synced 4x8 DAG AMP/AMP_HI/CAB/CAB_HI nodes & presets from active rig, preserved Float32Array custom IRs across DAG/ADT/TONE3000 clones, restored 6 distinct INSTANT_CLOUD_CAPTURES IRs & valid audition IDs, fixed DI warp cache, Freeze PDC + external VST3 preservation, consolidated bounce PDC, FORGE_PITCH 672-sample PDC, Arrange scroll/zoom, 6/8 Song Constructor drums, Store-Free Guitar Wall, and Looper 1-step undo."
+      }
+    ],
+    "GUITARFORGE": [
+      {
+        "tag": "SECURITY, SHOPBOT CAM & WORKBENCH",
+        "title": "Zero-Click #rig XSS Escaping, ShopBot Helical Bores, 2-Sided OP-1 Tool-2/Through Bores & AC1009 DXF",
+        "detail": "Escaped all custom wind/BOM/SVG/print-packet/header strings blocking reflected #rig=LLRIG1_ & Passport XSS, linearized G2/G3 helical bores in ShopBot OpenSBP (576 -> 0 commented arcs), added OP-1 rear Tool-2 change & through helical pot/toggle bores, restored spec-valid AC1009 DXF headers, passed --aab-dir to versionCode resolver, and fixed Fly.io WebSocket removeWsClient IP-lockout leak on abrupt disconnects."
+      },
+      {
+        "tag": "ELECTRICAL PHYSICS & DESIGN SYSTEM",
+        "title": "Monotonic Tone-Pot Bode/SuperSwitch Physics, RWRP WindDir, Solder Ohm Parser, Print Dispatch & +24 dB Trim",
+        "detail": "Fixed inverted Tone-Pot cutoff on Workbench & SuperSwitch (+ DC jack load & 0-slider guard), corrected RWRP hum cancellation to opposite winding direction, wired Spatial Bench seriesMode, fixed Solder Wizard is3Pickup & ohm/kohm/kilohm/megohm parsing, corrected Bench Gauge Foundry neck shim lever arm & Pickup Modeller 1M pot Q, fixed Print Dispatch stale blank-page snapshots + onClose cleanup, Lazy Boot retry backoff, DraftVault bodyCadSpec restore, Red-Pen Undo PNG, Passport V2 diag import, Phase 7D -6 dBFS live cal, and unified +24 dB trim."
+      }
+    ]
+  }
 }

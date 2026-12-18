@@ -1085,6 +1085,22 @@ async function runTests() {
       wsA.close();
       wsB.close();
       ok('EXT-DEBUG Fly.io hardening: SAMEORIGIN/CSP frame-ancestors, persistent .handoffs isolation & MESH_PEERS synthesis');
+
+      // P8-CRIT-02: 30 abrupt TCP socket.destroy() disconnects on /studiomesh-ws must NOT leak wsSocketsByIp or trigger HTTP 429
+      for (let i = 0; i < 30; i++) {
+        const wsTmp = await connectTestWsClient(extPort, `/studiomesh-ws?pin=${5100 + (i % 5)}`);
+        wsTmp.socket.destroy();
+        await new Promise((r) => setTimeout(r, 8));
+      }
+      await new Promise((r) => setTimeout(r, 60));
+      assert.strictEqual(extSrv.wsSocketsByIp.size, 0,
+        `P8-CRIT-02: wsSocketsByIp must be empty after 30 abrupt destroys, got size=${extSrv.wsSocketsByIp.size}`);
+      const wsAfter = await connectTestWsClient(extPort, '/studiomesh-ws?pin=5199');
+      assert.strictEqual(extSrv.wsSocketsByIp.size, 1);
+      wsAfter.socket.destroy();
+      await new Promise((r) => setTimeout(r, 40));
+      assert.strictEqual(extSrv.wsSocketsByIp.size, 0, 'P8-CRIT-02: wsSocketsByIp must return to 0 after final destroy');
+      ok('P8-CRIT-02: 30 abrupt TCP socket destroys on /studiomesh-ws leave 0 leaked IP slots and 0 HTTP 429 lockouts');
     } finally {
       await new Promise((resolve) => {
         let settled = false;

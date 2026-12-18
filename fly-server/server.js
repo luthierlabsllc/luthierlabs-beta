@@ -1428,7 +1428,15 @@ function createFlyEdgeServer(opts) {
   }
 
   function removeWsClient(client) {
-    const hadPeerInfo = Boolean(client && client.peerInfo);
+    if (!client) return;
+    const hadPeerInfo = Boolean(client.peerInfo);
+    if (client.clientIp) {
+      const ipBucket = wsSocketsByIp.get(client.clientIp);
+      if (ipBucket) {
+        ipBucket.delete(client);
+        if (ipBucket.size === 0) wsSocketsByIp.delete(client.clientIp);
+      }
+    }
     const set = wsRooms.get(client.roomKey);
     if (set) {
       set.delete(client);
@@ -1559,11 +1567,6 @@ function createFlyEdgeServer(opts) {
       if (client.closed) return;
       client.closed = true;
       client.recvBuf = Buffer.alloc(0);
-      const ipBucket = wsSocketsByIp.get(clientIp);
-      if (ipBucket) {
-        ipBucket.delete(client);
-        if (ipBucket.size === 0) wsSocketsByIp.delete(clientIp);
-      }
       removeWsClient(client);
       if (!socket.destroyed && socket.writable && closeCode) {
         try {
@@ -1724,10 +1727,12 @@ function createFlyEdgeServer(opts) {
       }
     }
     wsRooms.clear();
+    wsSocketsByIp.clear();
   });
 
   server.flyConfig = { publicDir, releasesDir, handoffsDir };
   server.wsRooms = wsRooms;
+  server.wsSocketsByIp = wsSocketsByIp;
   return server;
 }
 
