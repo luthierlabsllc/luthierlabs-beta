@@ -1655,6 +1655,10 @@ function createFlyEdgeServer(opts) {
               closeAndRemove(1002);
               return false;
             }
+            if (client.fragChunks.length >= 64) {
+              closeAndRemove(1009);
+              return false;
+            }
             client.fragBytes += payload.length;
             if (client.fragBytes > maxWsPayloadBytes) {
               closeAndRemove(1009);
