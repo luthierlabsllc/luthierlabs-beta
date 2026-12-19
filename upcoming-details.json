@@ -1,16 +1,7 @@
 {
   "releaseWindow": "Queued for Next Build Wave",
-  "highlightsTitle": "📱 GUITARFORGE MOBILE PHONE CAD TOUCH, SCULPT TOOLS & 4× LOUPE PRECISION FIX",
-  "summary": "Fixed phone touch editing across GuitarForge 1:1 Guitar Body CAD, Weight Relief, and Pickguard Crafter: scoped Palm Rejection strictly to active Pen/Stylus mode so normal Android finger/thumb contacts never get blocked, stopped spline/handle nodes from swallowing active Box Smooth / Push-Pull / Smooth Brush strokes, made the 4× Precision Loupe assist only during active touch drags and auto-hide on lift, and anchored the compact floating zoom dock cleanly inside the expanded phone CAD stage above the bottom tool rail.",
+  "highlightsTitle": "PASS-19 SUITE AUDIT: 192 kHz DSP & PDC INVARIANCE, MOBILE CAD TOUCH HARDENING, TONE3000 A11Y & LAZY BOOT FIXES",
+  "summary": "Suite-wide Pass-19 root-cause fixes across all 5 LuthierLabs apps: full 44.1/48/96/192 kHz DSP, convolver, and DAW PDC sample-rate invariance; GuitarForge mobile CAD touch/pinch/pointercancel/long-press hardening (plus ea9bd5f phone CAD touch fixes); zero-sync-XHR lazy boot wiring for Trilogy Superpowers & Phase 7D; TONE3000 URL sanitization and keyboard accessibility; and FretForge/PrecisionStrobe Pass-18 regressions.",
   "latestHighlights": [],
-  "apps": {
-    "guitarforge": {
-      "versionTitle": "Phone Touch CAD Tools, Sculpt Brush Unblock, 4× Loupe & Mobile Zoom Dock Fix",
-      "highlights": [
-        "Fixed false Palm Rejection blocking normal Android finger/thumb touches (`45–90px` contact size) across 1:1 Guitar Body CAD, Weight Relief, and Pickguard Crafter.",
-        "Fixed spline, cavity, rotation, tangent, and Z-contour handles swallowing active Box Smooth, Push/Pull Edge, Area Smooth Brush, Freehand, and Pen tool strokes.",
-        "Enforced unconditional `touch-action: none`, `pointercancel` + 2-finger pinch drag abort, touch-scoped 4× Precision Loupe auto-hide on lift, single-row phone toolbar, and non-overlapping floating zoom dock."
-      ]
-    }
-  }
+  "apps": {}
 }
