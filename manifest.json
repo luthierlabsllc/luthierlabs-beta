@@ -1,28 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-18T19:01:29Z",
+  "updatedAt": "2026-12-19T01:05:51Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "5a9cb2e0fbb5",
+      "sha256": "99d20d953708",
       "sizeMb": "9.23",
       "releaseHistory": [
-        {
-          "seq": 49,
-          "androidVersionCode": 2157,
-          "swBuild": 836,
-          "sha256": "d3365e917ff2",
-          "sizeMb": "8.28",
-          "updatedAt": "2026-12-07T10:54:52Z",
-          "notes": [
-            "Fixed LL_RIG_BANK_SYNC broadcast echo freeze & added live Upgrade Bank progress bar",
-            "Cut over Web, Android BetaApkUpdater & Desktop OTA primary endpoints to Fly.io edge with GitHub Pages fallback",
-            "Added Electron persistent sandboxed TONE3000 OAuth PKCE popup (persist:tone3000) & sandboxed CDP test downloads"
-          ]
-        },
         {
           "seq": 50,
           "androidVersionCode": 2158,
@@ -617,36 +604,38 @@
             "Safe OP1/OP2 Bridge Ferrule G-Code & GRBL Pause Ack Drain",
             "Suite-Wide Guided Tour Engine, TourAcademy Fixes & Electronics Hardening"
           ]
+        },
+        {
+          "seq": 99,
+          "androidVersionCode": 2213,
+          "swBuild": 885,
+          "sha256": "99d20d953708",
+          "sha256Full": "99d20d9537085afa3d8fc383210712b67be0406380741b1d04e685da0171636e",
+          "sizeMb": "9.23",
+          "updatedAt": "2026-12-19T01:05:51Z",
+          "notes": [
+            "Exact Router Tabs, Neck/PCB M5+M0 Toolchanges, Flat-Disk Clearance & GRBL Hold Safety",
+            "Unbypassed Tube Gain, 2/3-Vol Loading, Lossless Tokens, Pro Sheet & Shared BLE/WebGPU Cleanup"
+          ]
         }
       ],
-      "releaseSeq": 98,
-      "androidVersionCode": 2212,
-      "swBuild": 884,
-      "updatedAt": "2026-12-18T19:01:29Z",
+      "releaseSeq": 99,
+      "androidVersionCode": 2213,
+      "swBuild": 885,
+      "updatedAt": "2026-12-19T01:05:51Z",
       "whatsNew": [
-        "Safe OP1/OP2 Bridge Ferrule G-Code & GRBL Pause Ack Drain",
-        "Suite-Wide Guided Tour Engine, TourAcademy Fixes & Electronics Hardening"
+        "Exact Router Tabs, Neck/PCB M5+M0 Toolchanges, Flat-Disk Clearance & GRBL Hold Safety",
+        "Unbypassed Tube Gain, 2/3-Vol Loading, Lossless Tokens, Pro Sheet & Shared BLE/WebGPU Cleanup"
       ],
-      "sha256Full": "5a9cb2e0fbb5171a27b3949f93232999058e51e4f09a8dda6c1c70fb4af6277e"
+      "sha256Full": "99d20d9537085afa3d8fc383210712b67be0406380741b1d04e685da0171636e"
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "5d2e48ac36a1",
-      "sizeMb": "13.28",
+      "sha256": "dce5cce1f03d",
+      "sizeMb": "13.29",
       "releaseHistory": [
-        {
-          "seq": 31,
-          "androidVersionCode": 2075,
-          "swBuild": 532,
-          "sha256": "a4ba3428ea9f",
-          "sizeMb": "11.04",
-          "updatedAt": "2026-12-07T12:31:22Z",
-          "notes": [
-            "Audio I/O fix: shared WASAPI default output, Strum Check mic stream release & 1-click Live Guitar + SoloCaster input boost"
-          ]
-        },
         {
           "seq": 32,
           "androidVersionCode": 2076,
@@ -1251,37 +1240,38 @@
             "Daylight Vellum Contrast, Narrow Popover Clamp & Focused/Pro/Advanced Guided Tours",
             "RFC 8628 AbortController & Mobile Full-Page OAuth Redirect Recovery"
           ]
+        },
+        {
+          "seq": 81,
+          "androidVersionCode": 2131,
+          "swBuild": 584,
+          "sha256": "dce5cce1f03d",
+          "sha256Full": "dce5cce1f03dc3f51ace4f49f5ba7c2a287c4363de2f05912be113cb520c4794",
+          "sizeMb": "13.29",
+          "updatedAt": "2026-12-19T01:05:51Z",
+          "notes": [
+            "Left-Trim/Multi-Tempo/Auto-Crossfade Parity, Live VST Undo & Full Session Persistence",
+            "Anti-Phase Polarity Flip, Live ActivePreamp/GuitarTransform, Full LLTF1_ & VELLUM DAG Contrast"
+          ]
         }
       ],
-      "releaseSeq": 80,
-      "androidVersionCode": 2130,
-      "swBuild": 583,
-      "updatedAt": "2026-12-18T19:01:29Z",
+      "releaseSeq": 81,
+      "androidVersionCode": 2131,
+      "swBuild": 584,
+      "updatedAt": "2026-12-19T01:05:51Z",
       "whatsNew": [
-        "Tactile Pro Console, Deep DSP Drawer & Real Power-Amp/Bright-Cap Physics",
-        "Daylight Vellum Contrast, Narrow Popover Clamp & Focused/Pro/Advanced Guided Tours",
-        "RFC 8628 AbortController & Mobile Full-Page OAuth Redirect Recovery"
+        "Left-Trim/Multi-Tempo/Auto-Crossfade Parity, Live VST Undo & Full Session Persistence",
+        "Anti-Phase Polarity Flip, Live ActivePreamp/GuitarTransform, Full LLTF1_ & VELLUM DAG Contrast"
       ],
-      "sha256Full": "5d2e48ac36a1234ca424a7988ed5e573ccd8d1369fa988d9dc511dcd76b75ec3"
+      "sha256Full": "dce5cce1f03dc3f51ace4f49f5ba7c2a287c4363de2f05912be113cb520c4794"
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "6bd4924f9662",
+      "sha256": "d87209aa6eea",
       "sizeMb": "12.83",
       "releaseHistory": [
-        {
-          "seq": 34,
-          "androidVersionCode": 2100,
-          "swBuild": 143,
-          "sha256": "435fadb91e08",
-          "sizeMb": "10.92",
-          "updatedAt": "2026-12-07T13:54:36Z",
-          "notes": [
-            "Bundled 18 owned SPICE-distilled .NAMB WaveNet amp models for zero-download offline Amp Studio playback"
-          ]
-        },
         {
           "seq": 35,
           "androidVersionCode": 2101,
@@ -1875,37 +1865,38 @@
             "Ear Gym Tour Protection, Clean Selectors & Hotkey Guards",
             "FretForge TONE3000 Compliance, PIMA Crosstalk Guard & Omnibox Host Hooks"
           ]
+        },
+        {
+          "seq": 84,
+          "androidVersionCode": 2156,
+          "swBuild": 192,
+          "sha256": "d87209aa6eea",
+          "sha256Full": "d87209aa6eea9b9d1a93ddec0fa0767512ab9c12797f790eec3e204d868c8592",
+          "sizeMb": "12.83",
+          "updatedAt": "2026-12-19T01:05:51Z",
+          "notes": [
+            "Dual-Staff MusicXML, .GP5 Capo/Drums, Single-String PM Grading, 5-Str Bass & Groove Clamp",
+            "Amp Studio Hotkey Occlusion Fix, VELLUM T3K Contrast & Store-Free Pro Routing"
+          ]
         }
       ],
-      "releaseSeq": 83,
-      "androidVersionCode": 2155,
-      "swBuild": 191,
-      "updatedAt": "2026-12-18T19:01:29Z",
+      "releaseSeq": 84,
+      "androidVersionCode": 2156,
+      "swBuild": 192,
+      "updatedAt": "2026-12-19T01:05:51Z",
       "whatsNew": [
-        "Ear Gym Tour Protection, Clean Selectors & Hotkey Guards",
-        "FretForge TONE3000 Compliance, PIMA Crosstalk Guard & Omnibox Host Hooks"
+        "Dual-Staff MusicXML, .GP5 Capo/Drums, Single-String PM Grading, 5-Str Bass & Groove Clamp",
+        "Amp Studio Hotkey Occlusion Fix, VELLUM T3K Contrast & Store-Free Pro Routing"
       ],
-      "sha256Full": "6bd4924f9662a84b82bab626b3de509ee36a2062214922762642ef4c03943221"
+      "sha256Full": "d87209aa6eea9b9d1a93ddec0fa0767512ab9c12797f790eec3e204d868c8592"
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "14fee9d50c3a",
-      "sizeMb": "12.66",
+      "sha256": "9253d974aec4",
+      "sizeMb": "12.67",
       "releaseHistory": [
-        {
-          "seq": 29,
-          "androidVersionCode": 2080,
-          "swBuild": 103,
-          "sha256": "33c24ae8369c",
-          "sizeMb": "11.12",
-          "updatedAt": "2026-12-07T06:55:51Z",
-          "notes": [
-            "Synced C++17 NAM-A2 Native Audio Engine (`AVX2` / `ARM64 NEON`)",
-            "Synced LuthierLabs 5-App Suite ecosystem & Studio Brass 2.0 cross-app bridge"
-          ]
-        },
         {
           "seq": 30,
           "androidVersionCode": 2081,
@@ -2492,16 +2483,28 @@
           "notes": [
             "Instant Chladni Cold Boot, Pure Stage Tour Polish & Sustain11 Modal Stack"
           ]
+        },
+        {
+          "seq": 79,
+          "androidVersionCode": 2143,
+          "swBuild": 152,
+          "sha256": "9253d974aec4",
+          "sha256Full": "9253d974aec488363215b3aa44c65cc2fe112e3a1f65e535d7b631a03bd5e902",
+          "sizeMb": "12.67",
+          "updatedAt": "2026-12-19T01:05:51Z",
+          "notes": [
+            "Sample-Rate Context Teardown, I/Q NaN/SR Recovery, Neck-Curve Sort & Strict LLNUT1_.CRC16"
+          ]
         }
       ],
-      "releaseSeq": 78,
-      "androidVersionCode": 2142,
-      "swBuild": 151,
-      "updatedAt": "2026-12-18T19:01:29Z",
+      "releaseSeq": 79,
+      "androidVersionCode": 2143,
+      "swBuild": 152,
+      "updatedAt": "2026-12-19T01:05:51Z",
       "whatsNew": [
-        "Instant Chladni Cold Boot, Pure Stage Tour Polish & Sustain11 Modal Stack"
+        "Sample-Rate Context Teardown, I/Q NaN/SR Recovery, Neck-Curve Sort & Strict LLNUT1_.CRC16"
       ],
-      "sha256Full": "14fee9d50c3a1aee370cdc70cdf3a732365242360c26a3cf360744a65af1730f"
+      "sha256Full": "9253d974aec488363215b3aa44c65cc2fe112e3a1f65e535d7b631a03bd5e902"
     },
     "EARFORGE": {
       "version": "1.1.0",
@@ -3029,14 +3032,14 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "d36642fcedf1",
-      "sizeMb": "14.10",
-      "releaseSeq": 33,
-      "androidVersionCode": 2039,
-      "swBuild": 35,
-      "updatedAt": "2026-12-18T19:01:29Z",
+      "sha256": "5179cfde7fc1",
+      "sizeMb": "14.11",
+      "releaseSeq": 34,
+      "androidVersionCode": 2040,
+      "swBuild": 36,
+      "updatedAt": "2026-12-19T01:05:51Z",
       "whatsNew": [
-        "Piano Roll WebMIDI/+Clip Fix, Video Blob Cleanup, Calibration Sync & T3K CSS"
+        "Cold-Boot PRO_DAW TONE3000/OAuth, Deep DSP & VELLUM CSS Parity + Store-Free Tour Fixes"
       ],
       "releaseHistory": [
         {
@@ -3451,38 +3454,40 @@
           "notes": [
             "Piano Roll WebMIDI/+Clip Fix, Video Blob Cleanup, Calibration Sync & T3K CSS"
           ]
+        },
+        {
+          "seq": 34,
+          "androidVersionCode": 2040,
+          "swBuild": 36,
+          "sha256": "5179cfde7fc1",
+          "sha256Full": "5179cfde7fc1eb028505c67905db6e8cdb301e655ce2f6aeb6297689bcbb4a79",
+          "sizeMb": "14.11",
+          "updatedAt": "2026-12-19T01:05:51Z",
+          "notes": [
+            "Cold-Boot PRO_DAW TONE3000/OAuth, Deep DSP & VELLUM CSS Parity + Store-Free Tour Fixes"
+          ]
         }
       ],
-      "sha256Full": "d36642fcedf1859bb19530b67c1e78fa34606f7125fd035ff7a3d9ec01ba04fc"
+      "sha256Full": "5179cfde7fc1eb028505c67905db6e8cdb301e655ce2f6aeb6297689bcbb4a79"
     }
   },
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 69,
+      "seq": 70,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "0f00eac2edba",
-      "sizeMb": "93.04",
-      "updatedAt": "2026-12-18T19:01:29Z",
+      "sha256": "0a3252235bcd",
+      "sizeMb": "93.05",
+      "updatedAt": "2026-12-19T01:05:51Z",
       "notes": [
-        "Deep DSP & Tactile Pro Console Unlocked + Daylight Vellum Contrast",
-        "Guided Tour Engine Overhaul + Safe OP1/OP2 Bridge Ferrule CNC & GRBL Pause",
-        "Ear Gym Tour Protection, TONE3000 Compliance & PIMA Pinch Precision",
-        "Instant Chladni Cold Boot, Pure Stage Beacon Guard & Sustain11 Escape",
-        "Piano Roll WebMIDI & +Clip Persistence, Video Blob Cleanup & Calibration Sync"
+        "CNC Physical Safety Overhaul, GRBL Hold Lockout, Tube Gain & Strict LLNUT1_ CRC",
+        "DAW Left-Trim/Multi-Tempo/RT Parity, Live VST Undo Preservation & Full LLTF1_ Sync",
+        "Cold-Boot OAuth/TONE3000 Wiring, Deep DSP & VELLUM CSS Parity + Store-Free Tour Fixes",
+        "MusicXML 4-String & .GP5 Capo/Drum Fixes, Single-String PM Grading & VELLUM T3K Polish",
+        "AudioContext Sample-Rate Teardown, I/Q NaN/SR Recovery & Strict LLNUT1_.CRC16"
       ],
       "releaseHistory": [
-        {
-          "seq": 20,
-          "version": "1.1.0",
-          "sha256": "c74314d7e384",
-          "sizeMb": "89.74",
-          "updatedAt": "2026-12-07T10:54:52Z",
-          "notes": [
-            "Cut over Desktop OTA updater & Quartet Hub to Fly.io edge with persistent TONE3000 OAuth PKCE popup & Upgrade Bank progress bar"
-          ]
-        },
         {
           "seq": 21,
           "version": "1.1.0",
@@ -4085,16 +4090,31 @@
             "Instant Chladni Cold Boot, Pure Stage Beacon Guard & Sustain11 Escape",
             "Piano Roll WebMIDI & +Clip Persistence, Video Blob Cleanup & Calibration Sync"
           ]
+        },
+        {
+          "seq": 70,
+          "version": "1.1.0",
+          "sha256": "0a3252235bcd",
+          "sha256Full": "0a3252235bcd1bb81b018e87a6ba3265614d1dc235ca213a2e5c6e6f27bbb5c0",
+          "sizeMb": "93.05",
+          "updatedAt": "2026-12-19T01:05:51Z",
+          "notes": [
+            "CNC Physical Safety Overhaul, GRBL Hold Lockout, Tube Gain & Strict LLNUT1_ CRC",
+            "DAW Left-Trim/Multi-Tempo/RT Parity, Live VST Undo Preservation & Full LLTF1_ Sync",
+            "Cold-Boot OAuth/TONE3000 Wiring, Deep DSP & VELLUM CSS Parity + Store-Free Tour Fixes",
+            "MusicXML 4-String & .GP5 Capo/Drum Fixes, Single-String PM Grading & VELLUM T3K Polish",
+            "AudioContext Sample-Rate Teardown, I/Q NaN/SR Recovery & Strict LLNUT1_.CRC16"
+          ]
         }
       ],
-      "sha256Full": "0f00eac2edba0a05b35f84f3e21443ec56efd904ba153fc6b012313720b9f5af"
+      "sha256Full": "0a3252235bcd1bb81b018e87a6ba3265614d1dc235ca213a2e5c6e6f27bbb5c0"
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-18T19:01:31Z",
+    "updatedAt": "2026-12-19T01:05:52Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "🛠️ PASS-13 SUITE HARDENING: TONEFORGE DEEP DSP & VELLUM POLISH, INTERACTIVE GUIDED TOURS, TONE3000 MOBILE AUTH & BRIDGE CNC SAFETY",
-    "summary": "Pass-13 suite-wide audit & hardening wave resolving 50 findings plus 7 adversarial-review defects across all 5 LuthierLabs apps: unlocked ToneForge tactile Pro Amp Faceplate, Deep DSP controls (wired NFB, pre-NAM Bright Cap pF, Virtual Capo crossover, polarity flip, dual-cab LLTF1_ persistence, NaN guard), Vellum daylight contrast & narrow-viewport theme popover; repaired Start Here Guided Tours & TourAcademy across Focused/Pro/Advanced, FretForge Ear Gym, Store-Free Pro previews, and Pure Stage; hardened TONE3000 RFC 8628 Device Auth AbortController, mobile full-page OAuth redirect recovery, and FretForge T3K compliance; split GuitarForge Bridge CNC string-thru ferrule G-code into safe OP1/OP2 with GRBL pause-ack drain; and resolved FretForge PIMA crosstalk, Precision Strobe instant Chladni load & Sustain11 modal controls, and LLabsSTUDIO Piano Roll WebMIDI, video blob cleanup & calibration hydration.",
+    "highlightsTitle": "🛡️ PASS-14 SUITE HARDENING: CNC PHYSICAL SAFETY & GRBL FEED-HOLD, DAW TIMELINE/RT/UNDO PARITY, VELLUM CONTRAST, NOTATION & RESOURCE CLEANUP",
+    "summary": "Pass-14 suite-wide audit & hardening wave resolving 48 verified findings plus 15 adversarial-review catches across all 5 LuthierLabs apps: hardened GuitarForge CNC physical safety (exact holding tabs across all 39 templates, toolchange ordering & dogbone pecking, OP 1/OP 3/OP 4B neck flip & exact-depth pecks, PCB V-bit M5/M0 drill pause, flat-endmill 3D disk clearance, GRBL PAUSED/Hold lockout & Idle planner reconciliation, unbypassed tube cathode gain, 2/3-Vol pot loading, lossless CNC share tokens + strict LLNUT1_.CRC16, and sub-0.5ms DK Newton accuracy); fixed ToneForge & LLabsSTUDIO DAW left-trim MIDI/drum/RT parity, multi-tempo automation & clip remapping, undo preservation of HexaForge/Expression/FX/takeLanes & live VST3/CLAP instances, full LLTF1_ & live activePreamp/guitarTransform/polarityFlipB parity, BS.1770-4 LUFS, and LLabsSTUDIO Deep DSP/VELLUM CSS; fixed Store-Free Pro upgrade sheet routing, FretForge hotkey occlusion, MusicXML 4-string/stop-tag & .GP5 capo/drum export, single-string palm-mute grading, 5-string bass TAB, Precision Strobe AudioContext SR teardown & I/Q NaN recovery, and shared BLE/Beltpack/WebGPU/JamLink/Bundle resource lifecycles.",
     "latestHighlights": [],
     "totalItems": 0,
     "apps": {}
@@ -4104,10 +4124,10 @@
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "f26df73e0a72",
-      "sha256Full": "f26df73e0a7252705946cb995ec1c1def34b6568cf4f4d98013835df8f117d03",
+      "sha256": "d838ace7708b",
+      "sha256Full": "d838ace7708bfe5c74d3559c9ec39e8088198b0c3c03d90b1ca8abf9de961baa",
       "sizeMb": "0.49",
-      "updatedAt": "2026-12-18T19:01:29Z"
+      "updatedAt": "2026-12-19T01:05:51Z"
     },
     "mac": {
       "version": "2.1.0",
