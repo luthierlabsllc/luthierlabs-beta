@@ -1,26 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-19T01:05:51Z",
+  "updatedAt": "2026-12-19T05:56:31Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "99d20d953708",
+      "sha256": "1e426f8cdc9f",
       "sizeMb": "9.23",
       "releaseHistory": [
-        {
-          "seq": 50,
-          "androidVersionCode": 2158,
-          "swBuild": 837,
-          "sha256": "6e3538fefc7e",
-          "sizeMb": "8.29",
-          "updatedAt": "2026-12-07T12:31:22Z",
-          "notes": [
-            "Audio I/O fix: shared WASAPI default output, Strum Check mic stream release & 1-click Live Guitar + SoloCaster input boost"
-          ]
-        },
         {
           "seq": 51,
           "androidVersionCode": 2159,
@@ -617,36 +606,42 @@
             "Exact Router Tabs, Neck/PCB M5+M0 Toolchanges, Flat-Disk Clearance & GRBL Hold Safety",
             "Unbypassed Tube Gain, 2/3-Vol Loading, Lossless Tokens, Pro Sheet & Shared BLE/WebGPU Cleanup"
           ]
+        },
+        {
+          "seq": 100,
+          "androidVersionCode": 2214,
+          "swBuild": 886,
+          "sha256": "1e426f8cdc9f",
+          "sha256Full": "1e426f8cdc9f0bbd1294be02dffc60a929ef4a91f77e52d054a05b5cd8cdf293",
+          "sizeMb": "9.23",
+          "updatedAt": "2026-12-19T05:56:31Z",
+          "notes": [
+            "LAN HTTPS StudioMesh PIN Gate & Sensitive Directory Lockdown",
+            "OP 4B Neck Heel Pilot Alignment, GRBL Idle Recovery & Clamped Rod Slots",
+            "Strat Pictorial Wiring, Superswitch Series Pots, Blueprint Tiler & Live Bench Fixes",
+            "Pro Prompt Titles, BLE GATT Race Guard, WebGPU Retry & Minor-Key Nashville Capo"
+          ]
         }
       ],
-      "releaseSeq": 99,
-      "androidVersionCode": 2213,
-      "swBuild": 885,
-      "updatedAt": "2026-12-19T01:05:51Z",
+      "releaseSeq": 100,
+      "androidVersionCode": 2214,
+      "swBuild": 886,
+      "updatedAt": "2026-12-19T05:56:31Z",
       "whatsNew": [
-        "Exact Router Tabs, Neck/PCB M5+M0 Toolchanges, Flat-Disk Clearance & GRBL Hold Safety",
-        "Unbypassed Tube Gain, 2/3-Vol Loading, Lossless Tokens, Pro Sheet & Shared BLE/WebGPU Cleanup"
+        "LAN HTTPS StudioMesh PIN Gate & Sensitive Directory Lockdown",
+        "OP 4B Neck Heel Pilot Alignment, GRBL Idle Recovery & Clamped Rod Slots",
+        "Strat Pictorial Wiring, Superswitch Series Pots, Blueprint Tiler & Live Bench Fixes",
+        "Pro Prompt Titles, BLE GATT Race Guard, WebGPU Retry & Minor-Key Nashville Capo"
       ],
-      "sha256Full": "99d20d9537085afa3d8fc383210712b67be0406380741b1d04e685da0171636e"
+      "sha256Full": "1e426f8cdc9f0bbd1294be02dffc60a929ef4a91f77e52d054a05b5cd8cdf293"
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "dce5cce1f03d",
-      "sizeMb": "13.29",
+      "sha256": "54d396a05a79",
+      "sizeMb": "13.30",
       "releaseHistory": [
-        {
-          "seq": 32,
-          "androidVersionCode": 2076,
-          "swBuild": 533,
-          "sha256": "bf69a0ab3eb6",
-          "sizeMb": "11.18",
-          "updatedAt": "2026-12-07T13:54:36Z",
-          "notes": [
-            "Bundled 18 owned SPICE-distilled .NAMB WaveNet amp models & 2x/4x polyphase oversampling (100% offline from first boot)"
-          ]
-        },
         {
           "seq": 33,
           "androidVersionCode": 2077,
@@ -1253,36 +1248,40 @@
             "Left-Trim/Multi-Tempo/Auto-Crossfade Parity, Live VST Undo & Full Session Persistence",
             "Anti-Phase Polarity Flip, Live ActivePreamp/GuitarTransform, Full LLTF1_ & VELLUM DAG Contrast"
           ]
+        },
+        {
+          "seq": 82,
+          "androidVersionCode": 2132,
+          "swBuild": 585,
+          "sha256": "54d396a05a79",
+          "sha256Full": "54d396a05a79a822c7e6b26720abde8d51378e17ddec966e7c02806b914847da",
+          "sizeMb": "13.30",
+          "updatedAt": "2026-12-19T05:56:31Z",
+          "notes": [
+            "Multi-Bus Sidechain ABI, Sidecar Framing/Param Replay & Clean Disconnect Recovery",
+            "Unified Bus DAG Routing, Leaf Sidechain PDC, Multi-Tempo Parity & Zero-Pop Fade-Out",
+            "Synth MIDI-0/Legato/Unison Fixes, Ch 10 Drum .MID, Odd-Meter Grids & Atomic TONE3000 IDB"
+          ]
         }
       ],
-      "releaseSeq": 81,
-      "androidVersionCode": 2131,
-      "swBuild": 584,
-      "updatedAt": "2026-12-19T01:05:51Z",
+      "releaseSeq": 82,
+      "androidVersionCode": 2132,
+      "swBuild": 585,
+      "updatedAt": "2026-12-19T05:56:31Z",
       "whatsNew": [
-        "Left-Trim/Multi-Tempo/Auto-Crossfade Parity, Live VST Undo & Full Session Persistence",
-        "Anti-Phase Polarity Flip, Live ActivePreamp/GuitarTransform, Full LLTF1_ & VELLUM DAG Contrast"
+        "Multi-Bus Sidechain ABI, Sidecar Framing/Param Replay & Clean Disconnect Recovery",
+        "Unified Bus DAG Routing, Leaf Sidechain PDC, Multi-Tempo Parity & Zero-Pop Fade-Out",
+        "Synth MIDI-0/Legato/Unison Fixes, Ch 10 Drum .MID, Odd-Meter Grids & Atomic TONE3000 IDB"
       ],
-      "sha256Full": "dce5cce1f03dc3f51ace4f49f5ba7c2a287c4363de2f05912be113cb520c4794"
+      "sha256Full": "54d396a05a79a822c7e6b26720abde8d51378e17ddec966e7c02806b914847da"
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "d87209aa6eea",
-      "sizeMb": "12.83",
+      "sha256": "3ba8323e2882",
+      "sizeMb": "12.84",
       "releaseHistory": [
-        {
-          "seq": 35,
-          "androidVersionCode": 2101,
-          "swBuild": 144,
-          "sha256": "2fedba6f186d",
-          "sizeMb": "10.95",
-          "updatedAt": "2026-12-07T14:37:44Z",
-          "notes": [
-            "Added Multi-Track Interactive Spotlight Tours & 60-Feature Critical Feature Academy (/tour, /academy, /features)"
-          ]
-        },
         {
           "seq": 36,
           "androidVersionCode": 2102,
@@ -1878,37 +1877,40 @@
             "Dual-Staff MusicXML, .GP5 Capo/Drums, Single-String PM Grading, 5-Str Bass & Groove Clamp",
             "Amp Studio Hotkey Occlusion Fix, VELLUM T3K Contrast & Store-Free Pro Routing"
           ]
+        },
+        {
+          "seq": 85,
+          "androidVersionCode": 2157,
+          "swBuild": 193,
+          "sha256": "3ba8323e2882",
+          "sha256Full": "3ba8323e2882f6f4a7242117d485bc5f9289e41e98564be2c4c9518d381c8083",
+          "sizeMb": "12.84",
+          "updatedAt": "2026-12-19T05:56:31Z",
+          "notes": [
+            "96 kHz Chroma Auto-Chart, Ear Gym Slicer/Voice-Leading & Stem Isolator Precision",
+            "NaN/Inf Auto-Recovery Across .NAM/Worklet, Klon Cab IR Fix & Atomic TONE3000 Vault",
+            "Dual-Staff 4-Line Bass MusicXML, Vibrato Stop Guard & Shared Suite Hardening"
+          ]
         }
       ],
-      "releaseSeq": 84,
-      "androidVersionCode": 2156,
-      "swBuild": 192,
-      "updatedAt": "2026-12-19T01:05:51Z",
+      "releaseSeq": 85,
+      "androidVersionCode": 2157,
+      "swBuild": 193,
+      "updatedAt": "2026-12-19T05:56:31Z",
       "whatsNew": [
-        "Dual-Staff MusicXML, .GP5 Capo/Drums, Single-String PM Grading, 5-Str Bass & Groove Clamp",
-        "Amp Studio Hotkey Occlusion Fix, VELLUM T3K Contrast & Store-Free Pro Routing"
+        "96 kHz Chroma Auto-Chart, Ear Gym Slicer/Voice-Leading & Stem Isolator Precision",
+        "NaN/Inf Auto-Recovery Across .NAM/Worklet, Klon Cab IR Fix & Atomic TONE3000 Vault",
+        "Dual-Staff 4-Line Bass MusicXML, Vibrato Stop Guard & Shared Suite Hardening"
       ],
-      "sha256Full": "d87209aa6eea9b9d1a93ddec0fa0767512ab9c12797f790eec3e204d868c8592"
+      "sha256Full": "3ba8323e2882f6f4a7242117d485bc5f9289e41e98564be2c4c9518d381c8083"
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "9253d974aec4",
+      "sha256": "7c17ccfa69ef",
       "sizeMb": "12.67",
       "releaseHistory": [
-        {
-          "seq": 30,
-          "androidVersionCode": 2081,
-          "swBuild": 104,
-          "sha256": "16e202b676d2",
-          "sizeMb": "11.14",
-          "updatedAt": "2026-12-07T09:54:43Z",
-          "notes": [
-            "Migrated Web Hub, 5 PWAs, OTA manifest, resumable APK/EXE downloads & StudioMesh/JamLink WebSockets to https://luthierla",
-            "Upgraded Android BetaApkUpdater & Desktop live-pillar-updater to Fly.io primary with seamless fallback"
-          ]
-        },
         {
           "seq": 31,
           "androidVersionCode": 2082,
@@ -2495,16 +2497,30 @@
           "notes": [
             "Sample-Rate Context Teardown, I/Q NaN/SR Recovery, Neck-Curve Sort & Strict LLNUT1_.CRC16"
           ]
+        },
+        {
+          "seq": 80,
+          "androidVersionCode": 2144,
+          "swBuild": 153,
+          "sha256": "7c17ccfa69ef",
+          "sha256Full": "7c17ccfa69ef33b65f25973cc45b22aedc61c798b1fb5835f17aa565a15edd82",
+          "sizeMb": "12.67",
+          "updatedAt": "2026-12-19T05:56:31Z",
+          "notes": [
+            "96 kHz Live Pluck/Neck Ring Capture & Sub-1¢ Harmonic-Protected Polyphonic Rake",
+            "Pro Prompt Feature Titles, BLE GATT Race Guard, WebGPU Retry & Minor-Key Capo"
+          ]
         }
       ],
-      "releaseSeq": 79,
-      "androidVersionCode": 2143,
-      "swBuild": 152,
-      "updatedAt": "2026-12-19T01:05:51Z",
+      "releaseSeq": 80,
+      "androidVersionCode": 2144,
+      "swBuild": 153,
+      "updatedAt": "2026-12-19T05:56:31Z",
       "whatsNew": [
-        "Sample-Rate Context Teardown, I/Q NaN/SR Recovery, Neck-Curve Sort & Strict LLNUT1_.CRC16"
+        "96 kHz Live Pluck/Neck Ring Capture & Sub-1¢ Harmonic-Protected Polyphonic Rake",
+        "Pro Prompt Feature Titles, BLE GATT Race Guard, WebGPU Retry & Minor-Key Capo"
       ],
-      "sha256Full": "9253d974aec488363215b3aa44c65cc2fe112e3a1f65e535d7b631a03bd5e902"
+      "sha256Full": "7c17ccfa69ef33b65f25973cc45b22aedc61c798b1fb5835f17aa565a15edd82"
     },
     "EARFORGE": {
       "version": "1.1.0",
@@ -3032,14 +3048,16 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "5179cfde7fc1",
+      "sha256": "bd151155c2ef",
       "sizeMb": "14.11",
-      "releaseSeq": 34,
-      "androidVersionCode": 2040,
-      "swBuild": 36,
-      "updatedAt": "2026-12-19T01:05:51Z",
+      "releaseSeq": 35,
+      "androidVersionCode": 2041,
+      "swBuild": 37,
+      "updatedAt": "2026-12-19T05:56:31Z",
       "whatsNew": [
-        "Cold-Boot PRO_DAW TONE3000/OAuth, Deep DSP & VELLUM CSS Parity + Store-Free Tour Fixes"
+        "Topological Bus DAG, Sidechain PDC/Freeze, Multi-Tempo Clips & Zero-Pop RT Fades",
+        "Non-Destructive Arrange Trim, Multi-Bus VST3/CLAP Host & Undo Reload",
+        "Synth MIDI-0/Legato/Unison, Ch 10 Drum .MID, 3/4 Grids & Atomic TONE3000 Vault"
       ],
       "releaseHistory": [
         {
@@ -3466,38 +3484,40 @@
           "notes": [
             "Cold-Boot PRO_DAW TONE3000/OAuth, Deep DSP & VELLUM CSS Parity + Store-Free Tour Fixes"
           ]
+        },
+        {
+          "seq": 35,
+          "androidVersionCode": 2041,
+          "swBuild": 37,
+          "sha256": "bd151155c2ef",
+          "sha256Full": "bd151155c2ef6452c09e840c9841c0b42636de11a4dcd5bbd74ce4c8f3fb1dc2",
+          "sizeMb": "14.11",
+          "updatedAt": "2026-12-19T05:56:31Z",
+          "notes": [
+            "Topological Bus DAG, Sidechain PDC/Freeze, Multi-Tempo Clips & Zero-Pop RT Fades",
+            "Non-Destructive Arrange Trim, Multi-Bus VST3/CLAP Host & Undo Reload",
+            "Synth MIDI-0/Legato/Unison, Ch 10 Drum .MID, 3/4 Grids & Atomic TONE3000 Vault"
+          ]
         }
       ],
-      "sha256Full": "5179cfde7fc1eb028505c67905db6e8cdb301e655ce2f6aeb6297689bcbb4a79"
+      "sha256Full": "bd151155c2ef6452c09e840c9841c0b42636de11a4dcd5bbd74ce4c8f3fb1dc2"
     }
   },
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 70,
+      "seq": 71,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "0a3252235bcd",
-      "sizeMb": "93.05",
-      "updatedAt": "2026-12-19T01:05:51Z",
+      "sha256": "246390798a0d",
+      "sizeMb": "93.07",
+      "updatedAt": "2026-12-19T05:56:31Z",
       "notes": [
-        "CNC Physical Safety Overhaul, GRBL Hold Lockout, Tube Gain & Strict LLNUT1_ CRC",
-        "DAW Left-Trim/Multi-Tempo/RT Parity, Live VST Undo Preservation & Full LLTF1_ Sync",
-        "Cold-Boot OAuth/TONE3000 Wiring, Deep DSP & VELLUM CSS Parity + Store-Free Tour Fixes",
-        "MusicXML 4-String & .GP5 Capo/Drum Fixes, Single-String PM Grading & VELLUM T3K Polish",
-        "AudioContext Sample-Rate Teardown, I/Q NaN/SR Recovery & Strict LLNUT1_.CRC16"
+        "LAN HTTPS PIN & Secret Path Lockdown + Neck OP 4B Heel-Wood Alignment",
+        "Multi-Bus Sidechain ABI, Unified Bus DAG, Non-Destructive Trim & Multi-Tempo RT Parity",
+        "96 kHz Chroma/Stem/Poly-Rake Accuracy, .NAM NaN Guards & Klon Cab IR Fix"
       ],
       "releaseHistory": [
-        {
-          "seq": 21,
-          "version": "1.1.0",
-          "sha256": "a0f2cc865d95",
-          "sizeMb": "89.75",
-          "updatedAt": "2026-12-07T12:31:22Z",
-          "notes": [
-            "Desktop Audio I/O fix: shared WASAPI default output, Strum Check stream release & 1-click Live Guitar + SoloCaster input boost"
-          ]
-        },
         {
           "seq": 22,
           "version": "1.1.0",
@@ -4105,16 +4125,29 @@
             "MusicXML 4-String & .GP5 Capo/Drum Fixes, Single-String PM Grading & VELLUM T3K Polish",
             "AudioContext Sample-Rate Teardown, I/Q NaN/SR Recovery & Strict LLNUT1_.CRC16"
           ]
+        },
+        {
+          "seq": 71,
+          "version": "1.1.0",
+          "sha256": "246390798a0d",
+          "sha256Full": "246390798a0d5bfc591cc8b15722cad9ea287832b23dda5c13596d8b96c005cc",
+          "sizeMb": "93.07",
+          "updatedAt": "2026-12-19T05:56:31Z",
+          "notes": [
+            "LAN HTTPS PIN & Secret Path Lockdown + Neck OP 4B Heel-Wood Alignment",
+            "Multi-Bus Sidechain ABI, Unified Bus DAG, Non-Destructive Trim & Multi-Tempo RT Parity",
+            "96 kHz Chroma/Stem/Poly-Rake Accuracy, .NAM NaN Guards & Klon Cab IR Fix"
+          ]
         }
       ],
-      "sha256Full": "0a3252235bcd1bb81b018e87a6ba3265614d1dc235ca213a2e5c6e6f27bbb5c0"
+      "sha256Full": "246390798a0d5bfc591cc8b15722cad9ea287832b23dda5c13596d8b96c005cc"
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-19T01:05:52Z",
+    "updatedAt": "2026-12-19T05:56:33Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "🛡️ PASS-14 SUITE HARDENING: CNC PHYSICAL SAFETY & GRBL FEED-HOLD, DAW TIMELINE/RT/UNDO PARITY, VELLUM CONTRAST, NOTATION & RESOURCE CLEANUP",
-    "summary": "Pass-14 suite-wide audit & hardening wave resolving 48 verified findings plus 15 adversarial-review catches across all 5 LuthierLabs apps: hardened GuitarForge CNC physical safety (exact holding tabs across all 39 templates, toolchange ordering & dogbone pecking, OP 1/OP 3/OP 4B neck flip & exact-depth pecks, PCB V-bit M5/M0 drill pause, flat-endmill 3D disk clearance, GRBL PAUSED/Hold lockout & Idle planner reconciliation, unbypassed tube cathode gain, 2/3-Vol pot loading, lossless CNC share tokens + strict LLNUT1_.CRC16, and sub-0.5ms DK Newton accuracy); fixed ToneForge & LLabsSTUDIO DAW left-trim MIDI/drum/RT parity, multi-tempo automation & clip remapping, undo preservation of HexaForge/Expression/FX/takeLanes & live VST3/CLAP instances, full LLTF1_ & live activePreamp/guitarTransform/polarityFlipB parity, BS.1770-4 LUFS, and LLabsSTUDIO Deep DSP/VELLUM CSS; fixed Store-Free Pro upgrade sheet routing, FretForge hotkey occlusion, MusicXML 4-string/stop-tag & .GP5 capo/drum export, single-string palm-mute grading, 5-string bass TAB, Precision Strobe AudioContext SR teardown & I/Q NaN recovery, and shared BLE/Beltpack/WebGPU/JamLink/Bundle resource lifecycles.",
+    "highlightsTitle": "🛡️ PASS-15 SUITE HARDENING: LAN HTTPS SECURITY, NECK HEEL CNC SAFETY, MULTI-BUS VST3/CLAP, DAW BUS DAG & 96 KHZ DSP PRECISION",
+    "summary": "Pass-15 suite-wide audit & hardening wave resolving 41 verified findings (2 P0, 35 P1, 4 P2) across all 5 LuthierLabs apps: locked down Tablet Wi-Fi LAN HTTPS (loopback/Origin-gated StudioMesh PIN & blocked .git/.signing-local/dev paths); aligned Neck CNC OP 4/OP 4B heel pilots onto solid carved wood plus GRBL error-idle recovery, Assembly Gate 4 heel-wood checks, Neck Master truss/carbon clamping, Strat pictorial wiring & modern tone card fixes, SVG arc/tiler centering, Audition Cab IR resampling & immutable A/B pin, Wiring Doctor scope/mic/Skip fixes, Ukulele/Banjo scale preservation, and Arduino Winder endstop/throttle fixes; upgraded native VST3/CLAP multi-bus sidechain ABI & sidecar RPC/param replay/SR reload, unified DAW topological bus DAG routing & cycle guards, leaf-to-leaf sidechain PDC/tempo-map sync, Synth MIDI-0/legato/unison/mono downmix, non-destructive Arrange trim & pointercancel cleanup, TONE3000 IDB atomic vault commits, Ch 10 drum .MID export & odd-meter 16th-note grids, RT SYNTH zero-pop fade-out, prerendered/multi-tempo clip parity, and VST undo reload; and scaled FretForge & Precision Strobe DSP to 96 kHz (chroma, Ear Gym slicer/voicing, Stem Isolator, live pluck/neck ring capture, polyphonic rake harmonic protection), hardened .NAM/Worklet NaN guards, fixed Klon pedal isFullRig Cab IR bypass, dual-staff Bass MusicXML, Pro prompt feature titles, BLE GATT races, WebGPU retry, and minor-key Nashville Smart Capo.",
     "latestHighlights": [],
     "totalItems": 0,
     "apps": {}
@@ -4124,10 +4157,10 @@
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "d838ace7708b",
-      "sha256Full": "d838ace7708bfe5c74d3559c9ec39e8088198b0c3c03d90b1ca8abf9de961baa",
+      "sha256": "805c64dfc080",
+      "sha256Full": "805c64dfc0800f3abe5dd3c482b54a33fb77b4e0416adf62e633ede7e4892b7b",
       "sizeMb": "0.49",
-      "updatedAt": "2026-12-19T01:05:51Z"
+      "updatedAt": "2026-12-19T05:56:31Z"
     },
     "mac": {
       "version": "2.1.0",
