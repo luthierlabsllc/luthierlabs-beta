@@ -1,26 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-19T12:57:28Z",
+  "updatedAt": "2026-12-19T20:52:35Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "df90f220480c",
-      "sizeMb": "9.24",
+      "sha256": "8cb21699b039",
+      "sizeMb": "9.26",
       "releaseHistory": [
-        {
-          "seq": 53,
-          "androidVersionCode": 2161,
-          "swBuild": 840,
-          "sha256": "a8878efd4781",
-          "sizeMb": "8.32",
-          "updatedAt": "2026-12-07T15:22:13Z",
-          "notes": [
-            "Added first-visit multi-color focusing Tour beacon & Start Here callout on the unified top bezel"
-          ]
-        },
         {
           "seq": 54,
           "androidVersionCode": 2162,
@@ -628,37 +617,36 @@
             "REAR_ONLY_MIRRORED Tile Centering — Fixed REAR_ONLY_MIRRORED 1:1 tiled body poster and tile preview centering across wide-format blueprint sheets (P17-05).",
             "44.1–192 kHz IR & Wood Tap Q Parity — Made AmpForge Cab IR, Live Tone Audition Cab IR, Trilogy CAD/Pickup Voicing IR (44.1–192 kHz), and Wood Tap Q sample-rate invariant (P17-06/11b/12/17a)."
           ]
+        },
+        {
+          "seq": 103,
+          "androidVersionCode": 2217,
+          "swBuild": 889,
+          "sha256": "8cb21699b039",
+          "sha256Full": "8cb21699b03912a3e331ec93bd5758301867023ba14b11e3f654f14fe65f0260",
+          "sizeMb": "9.26",
+          "updatedAt": "2026-12-19T20:52:35Z",
+          "notes": [
+            "Suite Streamlined UI, split USB audio routing, gear setup assistants, Strobe updates & Pass-18 fixes"
+          ]
         }
       ],
-      "releaseSeq": 102,
-      "androidVersionCode": 2216,
-      "swBuild": 888,
-      "updatedAt": "2026-12-19T12:57:28Z",
+      "releaseSeq": 103,
+      "androidVersionCode": 2217,
+      "swBuild": 889,
+      "updatedAt": "2026-12-19T20:52:35Z",
       "whatsNew": [
-        "Clean Offline SW Precache — Unblocked store-release.config.json on Desktop & LAN HTTPS so offline Service Worker precache installs cleanly across all 5 apps (P17-01).",
-        "REAR_ONLY_MIRRORED Tile Centering — Fixed REAR_ONLY_MIRRORED 1:1 tiled body poster and tile preview centering across wide-format blueprint sheets (P17-05).",
-        "44.1–192 kHz IR & Wood Tap Q Parity — Made AmpForge Cab IR, Live Tone Audition Cab IR, Trilogy CAD/Pickup Voicing IR (44.1–192 kHz), and Wood Tap Q sample-rate invariant (P17-06/11b/12/17a)."
+        "Suite Streamlined UI, split USB audio routing, gear setup assistants, Strobe updates & Pass-18 fixes"
       ],
-      "sha256Full": "df90f220480c96fb4cb1bb68aabc65fa1ac63e483d9cbd8e0e1faa650cebb026"
+      "sha256Full": "8cb21699b03912a3e331ec93bd5758301867023ba14b11e3f654f14fe65f0260"
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "3f13290aab24",
-      "sizeMb": "13.31",
+      "sha256": "f3ea42a1b790",
+      "sizeMb": "13.33",
       "releaseHistory": [
-        {
-          "seq": 35,
-          "androidVersionCode": 2079,
-          "swBuild": 536,
-          "sha256": "49e5a09067e7",
-          "sizeMb": "11.23",
-          "updatedAt": "2026-12-07T16:00:16Z",
-          "notes": [
-            "Added 18-step screen-synced ToneForge walkthrough & sub-screen tours with modal occlusion guard"
-          ]
-        },
         {
           "seq": 36,
           "androidVersionCode": 2080,
@@ -1274,37 +1262,36 @@
             "Sample-Rate Invariant C++ & TONE3000 Cab IRs — Resampled native VST3/CLAP/ASIO-WASAPI built-in & custom/TONE3000 .WAV Cab IRs cleanly across non-48 kHz Native OS boot & mid-stream SR switches (P17-02/03).",
             "96/192 kHz HexaForge, Stems, TAB & Metering — Scaled HexaForge Poly-MIDI/Twin Harmony, Stem Isolator, TAB Forge, Engineer Mix Guard, & Master Spectrum windows for 96/192 kHz (P17-04/08/09/14/17b)."
           ]
+        },
+        {
+          "seq": 85,
+          "androidVersionCode": 2136,
+          "swBuild": 588,
+          "sha256": "f3ea42a1b790",
+          "sha256Full": "f3ea42a1b790c545d1d844cbdcfc14376a91026d0c1e40fc33007444601406fe",
+          "sizeMb": "13.33",
+          "updatedAt": "2026-12-19T20:52:35Z",
+          "notes": [
+            "Split USB Focusrite-to-SoloCaster routing, gear assistants, WASAPI ASIO bypass & Pass-18 fixes"
+          ]
         }
       ],
-      "releaseSeq": 84,
-      "androidVersionCode": 2134,
-      "swBuild": 587,
-      "updatedAt": "2026-12-19T12:57:28Z",
+      "releaseSeq": 85,
+      "androidVersionCode": 2136,
+      "swBuild": 588,
+      "updatedAt": "2026-12-19T20:52:35Z",
       "whatsNew": [
-        "Mute-Tuner, JamLink & Low-End YIN Lock — Restored live mute-tuner overlay & JamLink pitch telemetry (det.freqHz/hz) plus Bass E1 & 8-string F#1 YIN lock across 44.1–192 kHz (P17-13).",
-        "Sample-Rate Invariant C++ & TONE3000 Cab IRs — Resampled native VST3/CLAP/ASIO-WASAPI built-in & custom/TONE3000 .WAV Cab IRs cleanly across non-48 kHz Native OS boot & mid-stream SR switches (P17-02/03).",
-        "96/192 kHz HexaForge, Stems, TAB & Metering — Scaled HexaForge Poly-MIDI/Twin Harmony, Stem Isolator, TAB Forge, Engineer Mix Guard, & Master Spectrum windows for 96/192 kHz (P17-04/08/09/14/17b)."
+        "Split USB Focusrite-to-SoloCaster routing, gear assistants, WASAPI ASIO bypass & Pass-18 fixes"
       ],
-      "sha256Full": "3f13290aab24d0ccabc5547e1aff80a98f03c1913835b92ee1d15952465005c3"
+      "sha256Full": "f3ea42a1b790c545d1d844cbdcfc14376a91026d0c1e40fc33007444601406fe"
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "367768f6d1b0",
-      "sizeMb": "12.84",
+      "sha256": "8e77d6e27f4c",
+      "sizeMb": "12.89",
       "releaseHistory": [
-        {
-          "seq": 38,
-          "androidVersionCode": 2104,
-          "swBuild": 147,
-          "sha256": "b45991996ece",
-          "sizeMb": "10.97",
-          "updatedAt": "2026-12-07T16:51:29Z",
-          "notes": [
-            "Fixed Split-Studio audio contention with single-engine mutex, Auto-Gain input staging & zero-stutter DSP"
-          ]
-        },
         {
           "seq": 39,
           "androidVersionCode": 2105,
@@ -1907,36 +1894,36 @@
             "NAM Cab IR Highpass & Live Amp Worklet Scaling — Fixed NAM built-in Cab IR highpass & 96 kHz spectral tilt; scaled Live Amp pedals/Eco-Tube/gate/delay/reverb + non-48 kHz Native OS & TONE3000 IRs (P17-03/07/15).",
             "Ear Gym Live Mic & 96/192 kHz Stem Isolator — Fixed Ear Gym mic buffer/onset EMA, spectral fingerprint, & Cab IR gain plus Stem Isolator accuracy across 44.1–192 kHz (P17-04/12/16)."
           ]
+        },
+        {
+          "seq": 88,
+          "androidVersionCode": 2161,
+          "swBuild": 196,
+          "sha256": "8e77d6e27f4c",
+          "sha256Full": "8e77d6e27f4cb92dba4e7c913ff4c56d468e11f09b774a34b9bfd6f7319b89fa",
+          "sizeMb": "12.89",
+          "updatedAt": "2026-12-19T20:52:35Z",
+          "notes": [
+            "Streamlined UI, Horizontal Fretboard toggle, 5s count-in, Ghost Note/Goal/Chord Grips & Pass-18 fixes"
+          ]
         }
       ],
-      "releaseSeq": 87,
-      "androidVersionCode": 2159,
-      "swBuild": 195,
-      "updatedAt": "2026-12-19T12:57:28Z",
+      "releaseSeq": 88,
+      "androidVersionCode": 2161,
+      "swBuild": 196,
+      "updatedAt": "2026-12-19T20:52:35Z",
       "whatsNew": [
-        "NAM Cab IR Highpass & Live Amp Worklet Scaling — Fixed NAM built-in Cab IR highpass & 96 kHz spectral tilt; scaled Live Amp pedals/Eco-Tube/gate/delay/reverb + non-48 kHz Native OS & TONE3000 IRs (P17-03/07/15).",
-        "Ear Gym Live Mic & 96/192 kHz Stem Isolator — Fixed Ear Gym mic buffer/onset EMA, spectral fingerprint, & Cab IR gain plus Stem Isolator accuracy across 44.1–192 kHz (P17-04/12/16)."
+        "Streamlined UI, Horizontal Fretboard toggle, 5s count-in, Ghost Note/Goal/Chord Grips & Pass-18 fixes"
       ],
-      "sha256Full": "367768f6d1b044a230c1daadcfe7e424f7fd89228b749b44519fc7b21e6c82d2"
+      "sha256Full": "8e77d6e27f4cb92dba4e7c913ff4c56d468e11f09b774a34b9bfd6f7319b89fa"
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "00861e212e96",
-      "sizeMb": "12.67",
+      "sha256": "8a1e848aa8b5",
+      "sizeMb": "12.69",
       "releaseHistory": [
-        {
-          "seq": 33,
-          "androidVersionCode": 2084,
-          "swBuild": 107,
-          "sha256": "9ab672376d23",
-          "sizeMb": "11.17",
-          "updatedAt": "2026-12-07T15:22:13Z",
-          "notes": [
-            "Added first-visit multi-color focusing Tour beacon & Start Here callout on the unified top bezel"
-          ]
-        },
         {
           "seq": 34,
           "androidVersionCode": 2085,
@@ -2528,17 +2515,28 @@
             "96/192 kHz Poly Strum Low E2/A2 Lock — Scaled Poly Strum ring buffer, Hann sideband guard, & partial-ring SR-switch handling so Low E2/A2 lock accurately at 96/192 kHz (P17-10).",
             "Multi-Rate Chladni Q & IR Headers — Scaled Chladni Tap Q analysis and native C++/Trilogy IR headers cleanly across 44.1–192 kHz sample rates (P17-02/11a/12)."
           ]
+        },
+        {
+          "seq": 83,
+          "androidVersionCode": 2148,
+          "swBuild": 156,
+          "sha256": "8a1e848aa8b5",
+          "sha256Full": "8a1e848aa8b5c24512615d26cfc9dd2322b3c20c77ec3c6fe4bb8e5fc2c1fe5c",
+          "sizeMb": "12.69",
+          "updatedAt": "2026-12-19T20:52:35Z",
+          "notes": [
+            "Streamlined UI, pulsing radial beam, log1p rotor, Ring Liveliness slider & Pass-18 fixes"
+          ]
         }
       ],
-      "releaseSeq": 82,
-      "androidVersionCode": 2146,
-      "swBuild": 155,
-      "updatedAt": "2026-12-19T12:57:28Z",
+      "releaseSeq": 83,
+      "androidVersionCode": 2148,
+      "swBuild": 156,
+      "updatedAt": "2026-12-19T20:52:35Z",
       "whatsNew": [
-        "96/192 kHz Poly Strum Low E2/A2 Lock — Scaled Poly Strum ring buffer, Hann sideband guard, & partial-ring SR-switch handling so Low E2/A2 lock accurately at 96/192 kHz (P17-10).",
-        "Multi-Rate Chladni Q & IR Headers — Scaled Chladni Tap Q analysis and native C++/Trilogy IR headers cleanly across 44.1–192 kHz sample rates (P17-02/11a/12)."
+        "Streamlined UI, pulsing radial beam, log1p rotor, Ring Liveliness slider & Pass-18 fixes"
       ],
-      "sha256Full": "00861e212e96254421b517dc3f5f3df66e97dff5057dc03ccba73d49e827fdf7"
+      "sha256Full": "8a1e848aa8b5c24512615d26cfc9dd2322b3c20c77ec3c6fe4bb8e5fc2c1fe5c"
     },
     "EARFORGE": {
       "version": "1.1.0",
@@ -3066,15 +3064,14 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "44ebfbff0710",
-      "sizeMb": "14.12",
-      "releaseSeq": 37,
-      "androidVersionCode": 2043,
-      "swBuild": 39,
-      "updatedAt": "2026-12-19T12:57:28Z",
+      "sha256": "8956512edabd",
+      "sizeMb": "14.15",
+      "releaseSeq": 38,
+      "androidVersionCode": 2045,
+      "swBuild": 40,
+      "updatedAt": "2026-12-19T20:52:35Z",
       "whatsNew": [
-        "ToneForge Pass-17 Tuner & C++/TONE3000 Cab IRs — Synced live mute-tuner/JamLink telemetry, Bass E1/8-str F#1 YIN lock, & sample-rate invariant C++/custom/TONE3000 Cab IRs incl. non-48 kHz OS boot.",
-        "96/192 kHz HexaForge, Stems, TAB & Mix Guard — Synced 44.1–192 kHz DSP window scaling across HexaForge Poly-MIDI/Twin Harmony, Stem Isolator, TAB Forge, Engineer Mix Guard, & Master Spectrum."
+        "Streamlined Focused|Pro|Advanced UI, split USB audio routing & Pass-18 fixes"
       ],
       "releaseHistory": [
         {
@@ -3542,38 +3539,40 @@
             "ToneForge Pass-17 Tuner & C++/TONE3000 Cab IRs — Synced live mute-tuner/JamLink telemetry, Bass E1/8-str F#1 YIN lock, & sample-rate invariant C++/custom/TONE3000 Cab IRs incl. non-48 kHz OS boot.",
             "96/192 kHz HexaForge, Stems, TAB & Mix Guard — Synced 44.1–192 kHz DSP window scaling across HexaForge Poly-MIDI/Twin Harmony, Stem Isolator, TAB Forge, Engineer Mix Guard, & Master Spectrum."
           ]
+        },
+        {
+          "seq": 38,
+          "androidVersionCode": 2045,
+          "swBuild": 40,
+          "sha256": "8956512edabd",
+          "sha256Full": "8956512edabd0203e72e90c51b9ec660915b5ff2285fceee81478b356720615f",
+          "sizeMb": "14.15",
+          "updatedAt": "2026-12-19T20:52:35Z",
+          "notes": [
+            "Streamlined Focused|Pro|Advanced UI, split USB audio routing & Pass-18 fixes"
+          ]
         }
       ],
-      "sha256Full": "44ebfbff0710d6c20727c522ade654ef494e5074aa812ea8124e53df557f5cd1"
+      "sha256Full": "8956512edabd0203e72e90c51b9ec660915b5ff2285fceee81478b356720615f"
     }
   },
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 73,
+      "seq": 74,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "787e49cbccfc",
-      "sizeMb": "93.08",
-      "updatedAt": "2026-12-19T12:57:28Z",
+      "sha256": "8d4d6b056325",
+      "sizeMb": "93.19",
+      "updatedAt": "2026-12-19T20:52:35Z",
       "notes": [
-        "GuitarForge: Unblocked Desktop/LAN store-release.config.json for clean offline SW precache across all 5 apps, centered REAR_ONLY_MIRRORED 1:1 tiles, & made Cab/Voicing IRs + Wood Tap Q sample-rate invariant.",
-        "ToneForge: Restored live mute-tuner & JamLink pitch telemetry + Bass E1/8-str F#1 YIN lock (44.1–192 kHz), sample-rate invariant C++/TONE3000 Cab IRs, & 96/192 kHz HexaForge/Stem/TAB/Mix/Spectrum DSP.",
-        "FretForge: Fixed NAM Cab IR highpass & 96 kHz tilt, scaled Live Amp Worklet & non-48 kHz Native OS/TONE3000 Cab IRs, and fixed Ear Gym mic buffer/onset/fingerprint/Cab IR & 96/192 kHz Stem Isolator.",
-        "Precision Strobe: Scaled Poly Strum ring buffer, Hann sideband guard, & SR-switch reset for Low E2/A2 lock at 96/192 kHz, plus sample-rate invariant Chladni Tap Q & C++/Trilogy IR headers.",
-        "LLabsSTUDIO: Synced all ToneForge Pass-17 live mute-tuner, C++/TONE3000 Cab IR (incl. non-48 kHz Native OS boot), HexaForge Poly-MIDI, Stem Isolator, TAB Forge, Mix Guard, & Master Spectrum DSP fixes."
+        "Streamlined Focused|Pro|Advanced UI, split USB audio routing & Pass-18 fixes",
+        "Streamlined UI, pulsing radial beam, log1p rotor, Ring Liveliness slider & Pass-18 fixes",
+        "Streamlined UI, Horizontal Fretboard toggle, 5s count-in, Ghost Note/Goal/Chord Grips & Pass-18 fixes",
+        "Split USB Focusrite-to-SoloCaster routing, gear assistants, WASAPI ASIO bypass & Pass-18 fixes",
+        "Suite Streamlined UI, split USB audio routing, gear setup assistants, Strobe updates & Pass-18 fixes"
       ],
       "releaseHistory": [
-        {
-          "seq": 24,
-          "version": "1.1.0",
-          "sha256": "4969e00db333",
-          "sizeMb": "90.16",
-          "updatedAt": "2026-12-07T15:22:13Z",
-          "notes": [
-            "Desktop Shell Seq 24: first-visit multi-color focusing Tour beacon & Start Here callout on top bezel"
-          ]
-        },
         {
           "seq": 25,
           "version": "1.1.0",
@@ -4194,16 +4193,31 @@
             "Precision Strobe: Scaled Poly Strum ring buffer, Hann sideband guard, & SR-switch reset for Low E2/A2 lock at 96/192 kHz, plus sample-rate invariant Chladni Tap Q & C++/Trilogy IR headers.",
             "LLabsSTUDIO: Synced all ToneForge Pass-17 live mute-tuner, C++/TONE3000 Cab IR (incl. non-48 kHz Native OS boot), HexaForge Poly-MIDI, Stem Isolator, TAB Forge, Mix Guard, & Master Spectrum DSP fixes."
           ]
+        },
+        {
+          "seq": 74,
+          "version": "1.1.0",
+          "sha256": "8d4d6b056325",
+          "sha256Full": "8d4d6b0563256c489566a0375f440c850cad423089f25976550e8ceafff32049",
+          "sizeMb": "93.19",
+          "updatedAt": "2026-12-19T20:52:35Z",
+          "notes": [
+            "Streamlined Focused|Pro|Advanced UI, split USB audio routing & Pass-18 fixes",
+            "Streamlined UI, pulsing radial beam, log1p rotor, Ring Liveliness slider & Pass-18 fixes",
+            "Streamlined UI, Horizontal Fretboard toggle, 5s count-in, Ghost Note/Goal/Chord Grips & Pass-18 fixes",
+            "Split USB Focusrite-to-SoloCaster routing, gear assistants, WASAPI ASIO bypass & Pass-18 fixes",
+            "Suite Streamlined UI, split USB audio routing, gear setup assistants, Strobe updates & Pass-18 fixes"
+          ]
         }
       ],
-      "sha256Full": "787e49cbccfc6adeb86e6e77a99abadfd4e4cae52573386040780c3f4252e960"
+      "sha256Full": "8d4d6b0563256c489566a0375f440c850cad423089f25976550e8ceafff32049"
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-19T12:57:30Z",
+    "updatedAt": "2026-12-19T20:52:37Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "🛡️ PASS-17 SUITE HARDENING: 44.1–192 KHZ MULTI-RATE DSP PARITY, NATIVE C++/TONE3000 CAB IRs, LIVE MUTE-TUNER & OFFLINE SW PRECACHE",
-    "summary": "Pass-17 suite-wide audit & hardening wave resolving 17 verified findings plus 7 multi-rate and async/SR-switch edge fixes across all 5 LuthierLabs apps: unblocked store-release.config.json on Desktop & LAN HTTPS for clean offline SW precache across all 5 apps; fixed GuitarForge REAR_ONLY_MIRRORED 1:1 poster/preview centering and sample-rate-invariant AmpForge, Live Tone Audition, Trilogy CAD/Pickup Voicing IRs & Wood Tap Q; restored ToneForge & LLabsSTUDIO live mute-tuner overlay, JamLink pitch telemetry, and Bass E1/8-string F#1 low-end YIN lock plus sample-rate-invariant native VST3/CLAP/ASIO-WASAPI & custom/TONE3000 .WAV Cab IRs (incl. non-48 kHz Native OS boot & mid-stream SR changes) and 96/192 kHz HexaForge Poly-MIDI, Stem Isolator, TAB Forge, Engineer Mix Guard & Master Spectrum windows; fixed FretForge NAM Cab IR highpass/96 kHz tilt, Live Amp Worklet & Native OS/TONE3000 IR scaling, and Ear Gym mic buffer/onset EMA/fingerprint/Cab IR gain; and scaled Precision Strobe Poly Strum ring buffer, Hann guard & SR-switch reset plus Chladni Tap Q & C++/Trilogy IR headers for 44.1–192 kHz.",
+    "highlightsTitle": "🎛️ STREAMLINED SUITE UI, FRETFORGE LIVE COACH 2.0, CALM STROBE + LIVELINESS & SPLIT USB AUDIO ROUTING (PASS-18)",
+    "summary": "Major 5-App Suite UX, Strobe DSP, FretForge Live Coach & Split USB Audio wave hardened by Pass-18 ext-debug (16 verified findings + 5 live/race fixes): rolled out unified Focused | Pro | Advanced layouts with Studio Brass default + Slate-Cyan Obsidian palette across all 5 apps; added FretForge Highway Scroll ↔ Horizontal Fretboard toggle, 5-second live-play count-in, accurate Ghost Note nut/fret/chord tracking, finite session goal limits with completion summaries, and full left-hand chord-grip fretboard shapes; upgraded Precision Strobe with a pulsing center-to-note radial beam, sub-linear log1p rotor velocity compression, and Setup Ring Liveliness slider (50% default); and fixed split USB input→output routing (Focusrite Scarlett 2i2 → OneOdio SoloCaster across WebAudio & Windows Native WASAPI/ASIO bypass) with interactive Detected-Hardware Setup Assistants.",
     "latestHighlights": [],
     "totalItems": 0,
     "apps": {}
@@ -4213,10 +4227,10 @@
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "1d2d11749a04",
-      "sha256Full": "1d2d11749a04b7f704364f4f0388d302da33affaf867119480146169677e4595",
+      "sha256": "32f9e67d29bb",
+      "sha256Full": "32f9e67d29bbf7b1cc6b7e1f9b36482765eb8dcb1438f1d8fecfd40db9ee998a",
       "sizeMb": "0.49",
-      "updatedAt": "2026-12-19T12:57:28Z"
+      "updatedAt": "2026-12-19T20:52:35Z"
     },
     "mac": {
       "version": "2.1.0",
