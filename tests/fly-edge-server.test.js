@@ -740,18 +740,20 @@ async function runTests() {
     const pluginRowObj = { id: 'toneforge-plugins-row' };
     ['desktop-win', 'guitarforge', 'toneforge', 'fretforge', 'strobe', 'studio'].forEach((id) => {
       const links = [{
-        href: `https://luthierlabsllc.github.io/${id}/`,
+        href: `https://luthierlabs-suite.fly.dev/${id}/`,
+        getAttribute(attr) { return attr === 'href' ? this.href : null; },
         closest: () => null
       }];
       if (id === 'toneforge') {
         links.push({
           href: 'https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/ToneForgeStudio-Plugins-Windows.zip',
+          getAttribute(attr) { return attr === 'href' ? this.href : null; },
           closest: (sel) => (sel === '#toneforge-plugins-row' ? pluginRowObj : null)
         });
       }
       cards[id] = {
         id,
-        querySelectorAll: (sel) => (sel === '.web-preview-btn' ? links : []),
+        querySelectorAll: (sel) => ((sel === '.web-preview-btn' || sel === '.actions > .web-preview-btn') ? links : []),
         _links: links
       };
     });
@@ -793,7 +795,7 @@ async function runTests() {
 
   const ghSim = simulateFirstScriptForHost('luthierlabsllc.github.io');
   assert.strictEqual(ghSim.baseUrl, 'https://luthierlabsllc.github.io/luthierlabs-beta/');
-  assert.strictEqual(ghSim.cards.guitarforge._links[0].href, 'https://luthierlabsllc.github.io/guitarforge/');
+  assert.strictEqual(ghSim.cards.guitarforge._links[0].href, 'https://luthierlabs-suite.fly.dev/guitarforge/');
   ok('LuthierLabs-Beta/index.html: sync-manifest.js idempotency & Fly.io same-origin preview hydration');
 
   // -------------------------------------------------------------------------
@@ -1111,6 +1113,127 @@ async function runTests() {
       });
       fs.rmSync(extTmp, { recursive: true, force: true });
     }
+  }
+
+  // -------------------------------------------------------------------------
+  // 9. Pass-16 Regressions: B16-01 (If-None-Match before Range + RFC 9110 If-Range)
+  //    and B16-02 (buildFlyNativeManifest retired EARFORGE & uploadedFiles guard)
+  // -------------------------------------------------------------------------
+  {
+    const p16Tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'll-fly-p16-'));
+    const p16Pub = path.join(p16Tmp, 'public');
+    const p16Rel = path.join(p16Tmp, 'releases');
+    fs.mkdirSync(p16Pub, { recursive: true });
+    fs.mkdirSync(path.join(p16Rel, 'v1.1.0'), { recursive: true });
+    const binPayload = Buffer.from('LUTHIERLABS_BINARY_PAYLOAD_0123456789_ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'utf8');
+    fs.writeFileSync(path.join(p16Rel, 'v1.1.0', 'WaveBin.apk'), binPayload);
+
+    const p16Srv = createFlyEdgeServer({ publicDir: p16Pub, releasesDir: p16Rel });
+    await new Promise((r) => p16Srv.listen(0, '127.0.0.1', r));
+    const p16Port = p16Srv.address().port;
+    try {
+      const fullRes = await httpRequestRaw(p16Port, { reqPath: '/releases/v1.1.0/WaveBin.apk' });
+      assert.strictEqual(fullRes.statusCode, 200);
+      const curEtag = fullRes.headers.etag;
+      const curLastMod = fullRes.headers['last-modified'];
+      assert(curEtag && curLastMod, 'B16-01: expected ETag and Last-Modified headers');
+
+      // (a) Matching If-None-Match + Range must return 304 Not Modified (NOT 206)
+      const inmRangeRes = await httpRequestRaw(p16Port, {
+        reqPath: '/releases/v1.1.0/WaveBin.apk',
+        headers: { 'If-None-Match': curEtag, Range: 'bytes=0-15' }
+      });
+      assert.strictEqual(inmRangeRes.statusCode, 304, 'B16-01: matching If-None-Match must preempt Range and return 304');
+
+      // (b) Comma-separated / weak If-None-Match + Range also returns 304
+      const weakInmRes = await httpRequestRaw(p16Port, {
+        reqPath: '/releases/v1.1.0/WaveBin.apk',
+        headers: { 'If-None-Match': `"other", W/${curEtag}`, Range: 'bytes=0-15' }
+      });
+      assert.strictEqual(weakInmRes.statusCode, 304, 'B16-01: weak/comma If-None-Match must return 304');
+
+      // (c) Stale If-Range must ignore Range and return 200 with FULL binary payload
+      const staleIfRange = await httpRequestRaw(p16Port, {
+        reqPath: '/releases/v1.1.0/WaveBin.apk',
+        headers: { Range: 'bytes=10-25', 'If-Range': '"deadbeef00000000-99999"' }
+      });
+      assert.strictEqual(staleIfRange.statusCode, 200, 'B16-01: stale If-Range must fall back to 200 full payload');
+      assert(staleIfRange.buffer.equals(binPayload), 'B16-01: stale If-Range must stream full unmodified payload');
+
+      // (d) Weak If-Range validator (W/...) is forbidden for Range by RFC 9110 §13.1.5 -> 200 full payload
+      const weakIfRange = await httpRequestRaw(p16Port, {
+        reqPath: '/releases/v1.1.0/WaveBin.apk',
+        headers: { Range: 'bytes=10-25', 'If-Range': `W/${curEtag}` }
+      });
+      assert.strictEqual(weakIfRange.statusCode, 200, 'B16-01: weak If-Range must fall back to 200 full payload');
+
+      // (e) Matching strong ETag If-Range -> 206 Partial Content
+      const matchEtagIfRange = await httpRequestRaw(p16Port, {
+        reqPath: '/releases/v1.1.0/WaveBin.apk',
+        headers: { Range: 'bytes=10-25', 'If-Range': curEtag }
+      });
+      assert.strictEqual(matchEtagIfRange.statusCode, 206, 'B16-01: matching strong If-Range must serve 206');
+      assert(matchEtagIfRange.buffer.equals(binPayload.subarray(10, 26)));
+
+      // (f) Matching Last-Modified If-Range -> 206 Partial Content
+      const matchDateIfRange = await httpRequestRaw(p16Port, {
+        reqPath: '/releases/v1.1.0/WaveBin.apk',
+        headers: { Range: 'bytes=0-9', 'If-Range': curLastMod }
+      });
+      assert.strictEqual(matchDateIfRange.statusCode, 206, 'B16-01: matching Last-Modified If-Range must serve 206');
+      assert(matchDateIfRange.buffer.equals(binPayload.subarray(0, 10)));
+    } finally {
+      await new Promise((resolve) => {
+        let settled = false;
+        const done = () => { if (!settled) { settled = true; resolve(); } };
+        p16Srv.close(done);
+        if (typeof p16Srv.closeAllConnections === 'function') p16Srv.closeAllConnections();
+        setTimeout(done, 400);
+      });
+      fs.rmSync(p16Tmp, { recursive: true, force: true });
+    }
+
+    // B16-02: buildFlyNativeManifest retired EARFORGE & partial uploadedFiles guard
+    const srcMan = {
+      schema: 'luthierlabs-beta-manifest/v1',
+      apps: {
+        GUITARFORGE: { version: '1.1.0', apkUrl: 'https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk' },
+        TONEFORGE: { version: '1.1.0', apkUrl: 'https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralAmp-v1.1.0.apk' },
+        FRETFORGE: { version: '1.1.0', apkUrl: 'https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk' },
+        EARFORGE: {
+          version: '1.1.0',
+          retired: true,
+          retiredInto: 'FRETFORGE',
+          apkUrl: 'https://luthierlabs-suite.fly.dev/releases/v1.1.0/EarForge-GoldenEarGym-v1.1.0.apk'
+        }
+      },
+      desktop: {
+        win: { exeUrl: 'https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe' }
+      },
+      plugins: {
+        win: { zipUrl: 'https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip' },
+        mac: { zipUrl: 'https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-macOS.zip' }
+      }
+    };
+    const partialMan = buildFlyNativeManifest(srcMan, {
+      baseUrl: 'https://luthierlabs-suite.fly.dev',
+      tag: 'v1.2.0',
+      uploadedFiles: new Set(['GuitarForge-ToneStudio-v1.1.0.apk'])
+    });
+    assert.strictEqual(partialMan.apps.GUITARFORGE.apkUrl, 'https://luthierlabs-suite.fly.dev/releases/v1.2.0/GuitarForge-ToneStudio-v1.1.0.apk',
+      'B16-02: uploaded APK must rewrite to new tag');
+    assert.strictEqual(partialMan.apps.TONEFORGE.apkUrl, 'https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralAmp-v1.1.0.apk',
+      'B16-02: unuploaded APK must keep previous URL (no dead 404 v1.2.0 URL)');
+    assert.strictEqual(partialMan.desktop.win.exeUrl, 'https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe',
+      'B16-02: unuploaded desktop.win.exeUrl must keep previous URL');
+    assert.strictEqual(partialMan.plugins.win.zipUrl, 'https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip',
+      'B16-02: unuploaded plugins.win.zipUrl must keep previous URL');
+    assert.strictEqual(partialMan.apps.EARFORGE.apkUrl, partialMan.apps.FRETFORGE.apkUrl,
+      'B16-02: retired EARFORGE must mirror active FRETFORGE apkUrl instead of dead EarForge-GoldenEarGym APK');
+    assert(!/EarForge-GoldenEarGym/i.test(partialMan.apps.EARFORGE.apkUrl || ''),
+      'B16-02: retired EARFORGE must never emit dead EarForge-GoldenEarGym release URL');
+
+    ok('Pass-16 B16-01 & B16-02: RFC 9110 If-None-Match/If-Range release streamer & retired/partial-wave manifest guard');
   }
 
   console.log(`\n[fly-edge-server.test] ALL ${passed} TEST GROUPS PASSED!`);

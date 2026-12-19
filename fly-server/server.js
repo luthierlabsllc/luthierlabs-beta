@@ -453,17 +453,38 @@ function createFlyEdgeServer(opts) {
     const mimeType = RELEASE_MIME_TYPES[ext] || 'application/octet-stream';
     const etag = computeFileEtag(filePath, stat);
 
+    const lastModifiedStr = stat.mtime.toUTCString();
     applySecurityHeaders(res);
     res.setHeader('Content-Type', mimeType);
     res.setHeader('Accept-Ranges', 'bytes');
     res.setHeader('ETag', etag);
-    res.setHeader('Last-Modified', stat.mtime.toUTCString());
+    res.setHeader('Last-Modified', lastModifiedStr);
     res.setHeader('Cache-Control', 'public, max-age=300');
     res.setHeader('Access-Control-Allow-Origin', '*');
     res.setHeader('Content-Disposition', `attachment; filename="${fileName}"`);
 
+    const inm = req.headers['if-none-match'];
+    if (inm) {
+      const inmRaw = String(inm).trim();
+      const inmMatched = inmRaw === '*' || inmRaw.split(',').some((tok) => {
+        const cleanTok = tok.trim().replace(/^W\//i, '');
+        return cleanTok === etag;
+      });
+      if (inmMatched) {
+        res.writeHead(304);
+        res.end();
+        return;
+      }
+    }
+
     const rangeHeader = req.headers.range;
-    if (rangeHeader) {
+    const ifRangeRaw = String(req.headers['if-range'] || '').trim();
+    const allowRange = !ifRangeRaw || (
+      !ifRangeRaw.startsWith('W/') &&
+      !ifRangeRaw.startsWith('w/') &&
+      (ifRangeRaw === etag || ifRangeRaw === lastModifiedStr)
+    );
+    if (rangeHeader && allowRange) {
       const range = parseByteRange(rangeHeader, stat.size);
       if (range && range.unsatisfiable) {
         res.setHeader('Content-Range', `bytes */${stat.size}`);
@@ -484,13 +505,6 @@ function createFlyEdgeServer(opts) {
         pipeline(fs.createReadStream(filePath, { start: range.start, end: range.end }), res, () => {});
         return;
       }
-    }
-
-    const inm = req.headers['if-none-match'];
-    if (inm && String(inm).trim() === etag) {
-      res.writeHead(304);
-      res.end();
-      return;
     }
 
     res.setHeader('Content-Length', String(stat.size));

@@ -331,16 +331,28 @@ function buildFlyNativeManifest(sourceManifest, opts) {
       if (cardId) {
         app.hubAnchorUrl = `${cleanBaseUrl}/#${cardId}`;
       }
+      if (app.retired) continue;
       const apkFile = path.basename(String(app.apkUrl || ''));
-      if (apkFile) {
+      if (apkFile && (!uploadedFiles || uploadedFiles.has(apkFile))) {
         app.apkUrl = `${cleanBaseUrl}/releases/${tag}/${apkFile}`;
+      }
+    }
+    for (const [, app] of Object.entries(manifest.apps)) {
+      if (!app || typeof app !== 'object' || !app.retired) continue;
+      const targetApp = app.retiredInto && manifest.apps[app.retiredInto];
+      if (targetApp && targetApp.apkUrl) {
+        app.apkUrl = targetApp.apkUrl;
+      } else {
+        delete app.apkUrl;
       }
     }
   }
 
   if (manifest.desktop && manifest.desktop.win && typeof manifest.desktop.win === 'object') {
     const exeFile = path.basename(String(manifest.desktop.win.exeUrl || DEFAULT_WIN_EXE_NAME));
-    manifest.desktop.win.exeUrl = `${cleanBaseUrl}/releases/${tag}/${exeFile}`;
+    if (exeFile && (!uploadedFiles || uploadedFiles.has(exeFile))) {
+      manifest.desktop.win.exeUrl = `${cleanBaseUrl}/releases/${tag}/${exeFile}`;
+    }
   }
 
   if (manifest.plugins && typeof manifest.plugins === 'object') {
@@ -349,7 +361,7 @@ function buildFlyNativeManifest(sourceManifest, opts) {
       const meta = PLUGIN_ARCHIVES[osKey];
       const zipFile = path.basename(String(pluginObj.zipUrl || (meta && meta.fileName) || ''));
       if (!zipFile) continue;
-      if (osKey === 'win' || !uploadedFiles || uploadedFiles.has(zipFile)) {
+      if (!uploadedFiles || uploadedFiles.has(zipFile)) {
         pluginObj.zipUrl = `${cleanBaseUrl}/releases/${tag}/${zipFile}`;
       }
     }
