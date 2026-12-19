@@ -1,7 +1,16 @@
 {
   "releaseWindow": "Queued for Next Build Wave",
-  "highlightsTitle": "🎛️ STREAMLINED SUITE UI, FRETFORGE LIVE COACH 2.0, CALM STROBE + LIVELINESS & SPLIT USB AUDIO ROUTING (PASS-18)",
-  "summary": "Major 5-App Suite UX, Strobe DSP, FretForge Live Coach & Split USB Audio wave hardened by Pass-18 ext-debug (16 verified findings + 5 live/race fixes): rolled out unified Focused | Pro | Advanced layouts with Studio Brass default + Slate-Cyan Obsidian palette across all 5 apps; added FretForge Highway Scroll ↔ Horizontal Fretboard toggle, 5-second live-play count-in, accurate Ghost Note nut/fret/chord tracking, finite session goal limits with completion summaries, and full left-hand chord-grip fretboard shapes; upgraded Precision Strobe with a pulsing center-to-note radial beam, sub-linear log1p rotor velocity compression, and Setup Ring Liveliness slider (50% default); and fixed split USB input→output routing (Focusrite Scarlett 2i2 → OneOdio SoloCaster across WebAudio & Windows Native WASAPI/ASIO bypass) with interactive Detected-Hardware Setup Assistants.",
+  "highlightsTitle": "📱 GUITARFORGE MOBILE PHONE CAD TOUCH, SCULPT TOOLS & 4× LOUPE PRECISION FIX",
+  "summary": "Fixed phone touch editing across GuitarForge 1:1 Guitar Body CAD, Weight Relief, and Pickguard Crafter: scoped Palm Rejection strictly to active Pen/Stylus mode so normal Android finger/thumb contacts never get blocked, stopped spline/handle nodes from swallowing active Box Smooth / Push-Pull / Smooth Brush strokes, made the 4× Precision Loupe assist only during active touch drags and auto-hide on lift, and anchored the compact floating zoom dock cleanly inside the expanded phone CAD stage above the bottom tool rail.",
   "latestHighlights": [],
-  "apps": {}
+  "apps": {
+    "guitarforge": {
+      "versionTitle": "Phone Touch CAD Tools, Sculpt Brush Unblock, 4× Loupe & Mobile Zoom Dock Fix",
+      "highlights": [
+        "Fixed false Palm Rejection blocking normal Android finger/thumb touches (`45–90px` contact size) across 1:1 Guitar Body CAD, Weight Relief, and Pickguard Crafter.",
+        "Fixed spline, cavity, rotation, tangent, and Z-contour handles swallowing active Box Smooth, Push/Pull Edge, Area Smooth Brush, Freehand, and Pen tool strokes.",
+        "Enforced unconditional `touch-action: none`, `pointercancel` + 2-finger pinch drag abort, touch-scoped 4× Precision Loupe auto-hide on lift, single-row phone toolbar, and non-overlapping floating zoom dock."
+      ]
+    }
+  }
 }

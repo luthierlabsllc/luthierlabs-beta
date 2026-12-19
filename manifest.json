@@ -1,26 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-19T20:52:35Z",
+  "updatedAt": "2026-12-19T21:23:46Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "8cb21699b039",
+      "sha256": "5f630ac0ffdb",
       "sizeMb": "9.26",
       "releaseHistory": [
-        {
-          "seq": 54,
-          "androidVersionCode": 2162,
-          "swBuild": 841,
-          "sha256": "06ab0e0235cb",
-          "sizeMb": "8.33",
-          "updatedAt": "2026-12-07T16:00:16Z",
-          "notes": [
-            "Added 24-step exhaustive screen & sub-screen GuitarForge walkthrough tour with modal occlusion guard"
-          ]
-        },
         {
           "seq": 55,
           "androidVersionCode": 2163,
@@ -629,16 +618,28 @@
           "notes": [
             "Suite Streamlined UI, split USB audio routing, gear setup assistants, Strobe updates & Pass-18 fixes"
           ]
+        },
+        {
+          "seq": 104,
+          "androidVersionCode": 2218,
+          "swBuild": 890,
+          "sha256": "5f630ac0ffdb",
+          "sha256Full": "5f630ac0ffdbeff9277757dea67c31528307ba1ec9de02cbeacf2cbbe1b24f69",
+          "sizeMb": "9.26",
+          "updatedAt": "2026-12-19T21:23:46Z",
+          "notes": [
+            "Enable phone touch CAD tools, scope palm rejection to active pen mode, fix 4x loupe & mobile zoom dock layout"
+          ]
         }
       ],
-      "releaseSeq": 103,
-      "androidVersionCode": 2217,
-      "swBuild": 889,
-      "updatedAt": "2026-12-19T20:52:35Z",
+      "releaseSeq": 104,
+      "androidVersionCode": 2218,
+      "swBuild": 890,
+      "updatedAt": "2026-12-19T21:23:46Z",
       "whatsNew": [
-        "Suite Streamlined UI, split USB audio routing, gear setup assistants, Strobe updates & Pass-18 fixes"
+        "Enable phone touch CAD tools, scope palm rejection to active pen mode, fix 4x loupe & mobile zoom dock layout"
       ],
-      "sha256Full": "8cb21699b03912a3e331ec93bd5758301867023ba14b11e3f654f14fe65f0260"
+      "sha256Full": "5f630ac0ffdbeff9277757dea67c31528307ba1ec9de02cbeacf2cbbe1b24f69"
     },
     "TONEFORGE": {
       "version": "1.1.0",
@@ -3559,30 +3560,20 @@
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 74,
+      "seq": 75,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "8d4d6b056325",
+      "sha256": "211589b5a359",
       "sizeMb": "93.19",
-      "updatedAt": "2026-12-19T20:52:35Z",
+      "updatedAt": "2026-12-19T21:23:46Z",
       "notes": [
         "Streamlined Focused|Pro|Advanced UI, split USB audio routing & Pass-18 fixes",
         "Streamlined UI, pulsing radial beam, log1p rotor, Ring Liveliness slider & Pass-18 fixes",
         "Streamlined UI, Horizontal Fretboard toggle, 5s count-in, Ghost Note/Goal/Chord Grips & Pass-18 fixes",
         "Split USB Focusrite-to-SoloCaster routing, gear assistants, WASAPI ASIO bypass & Pass-18 fixes",
-        "Suite Streamlined UI, split USB audio routing, gear setup assistants, Strobe updates & Pass-18 fixes"
+        "Enable phone touch CAD tools, scope palm rejection to active pen mode, fix 4x loupe & mobile zoom dock layout"
       ],
       "releaseHistory": [
-        {
-          "seq": 25,
-          "version": "1.1.0",
-          "sha256": "1e206b22a57d",
-          "sizeMb": "90.28",
-          "updatedAt": "2026-12-07T16:00:16Z",
-          "notes": [
-            "Desktop Shell Seq 25: exhaustive screen-synced walkthrough tours & occlusion guards across all 5 Suite apps"
-          ]
-        },
         {
           "seq": 26,
           "version": "1.1.0",
@@ -4208,16 +4199,31 @@
             "Split USB Focusrite-to-SoloCaster routing, gear assistants, WASAPI ASIO bypass & Pass-18 fixes",
             "Suite Streamlined UI, split USB audio routing, gear setup assistants, Strobe updates & Pass-18 fixes"
           ]
+        },
+        {
+          "seq": 75,
+          "version": "1.1.0",
+          "sha256": "211589b5a359",
+          "sha256Full": "211589b5a359fff83e9c97f1a7811c910124fae201ccb486c29c96505704c5fd",
+          "sizeMb": "93.19",
+          "updatedAt": "2026-12-19T21:23:46Z",
+          "notes": [
+            "Streamlined Focused|Pro|Advanced UI, split USB audio routing & Pass-18 fixes",
+            "Streamlined UI, pulsing radial beam, log1p rotor, Ring Liveliness slider & Pass-18 fixes",
+            "Streamlined UI, Horizontal Fretboard toggle, 5s count-in, Ghost Note/Goal/Chord Grips & Pass-18 fixes",
+            "Split USB Focusrite-to-SoloCaster routing, gear assistants, WASAPI ASIO bypass & Pass-18 fixes",
+            "Enable phone touch CAD tools, scope palm rejection to active pen mode, fix 4x loupe & mobile zoom dock layout"
+          ]
         }
       ],
-      "sha256Full": "8d4d6b0563256c489566a0375f440c850cad423089f25976550e8ceafff32049"
+      "sha256Full": "211589b5a359fff83e9c97f1a7811c910124fae201ccb486c29c96505704c5fd"
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-19T20:52:37Z",
+    "updatedAt": "2026-12-19T21:23:48Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "🎛️ STREAMLINED SUITE UI, FRETFORGE LIVE COACH 2.0, CALM STROBE + LIVELINESS & SPLIT USB AUDIO ROUTING (PASS-18)",
-    "summary": "Major 5-App Suite UX, Strobe DSP, FretForge Live Coach & Split USB Audio wave hardened by Pass-18 ext-debug (16 verified findings + 5 live/race fixes): rolled out unified Focused | Pro | Advanced layouts with Studio Brass default + Slate-Cyan Obsidian palette across all 5 apps; added FretForge Highway Scroll ↔ Horizontal Fretboard toggle, 5-second live-play count-in, accurate Ghost Note nut/fret/chord tracking, finite session goal limits with completion summaries, and full left-hand chord-grip fretboard shapes; upgraded Precision Strobe with a pulsing center-to-note radial beam, sub-linear log1p rotor velocity compression, and Setup Ring Liveliness slider (50% default); and fixed split USB input→output routing (Focusrite Scarlett 2i2 → OneOdio SoloCaster across WebAudio & Windows Native WASAPI/ASIO bypass) with interactive Detected-Hardware Setup Assistants.",
+    "highlightsTitle": "📱 GUITARFORGE MOBILE PHONE CAD TOUCH, SCULPT TOOLS & 4× LOUPE PRECISION FIX",
+    "summary": "Fixed phone touch editing across GuitarForge 1:1 Guitar Body CAD, Weight Relief, and Pickguard Crafter: scoped Palm Rejection strictly to active Pen/Stylus mode so normal Android finger/thumb contacts never get blocked, stopped spline/handle nodes from swallowing active Box Smooth / Push-Pull / Smooth Brush strokes, made the 4× Precision Loupe assist only during active touch drags and auto-hide on lift, and anchored the compact floating zoom dock cleanly inside the expanded phone CAD stage above the bottom tool rail.",
     "latestHighlights": [],
     "totalItems": 0,
     "apps": {}
