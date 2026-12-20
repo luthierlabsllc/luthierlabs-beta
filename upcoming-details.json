@@ -1,7 +1,7 @@
 {
   "releaseWindow": "Queued for Next Build Wave",
-  "highlightsTitle": "PASS-20 SUITE AUDIT: 192 kHz REAL-TIME DSP & FFT CONVOLUTION, PHOTO TRACER & CAD PINCH HARDENING, NATIVE BUFFER & MODAL STACKING FIXES",
-  "summary": "Suite-wide Pass-20 root-cause audit across all 5 LuthierLabs apps: 192 kHz real-time DSP optimization (FretForge FFT Overlap-Add convolution & YIN decimation, Precision Strobe 192 kHz YIN/Worker decimation & 35% CPU Poly-6 matrix, ToneForge/LLabsSTUDIO dynamic 192 kHz 8192-tap UPOLS, Virtual Capo ring scaling, shimmer damping invariance, and sample-aligned DAW handoff PDC); GuitarForge Photo Tracer & CadViewDock pinch-abort/reconnect hardening; 1024-tap Pickup Voicing FIR & leak fixes; and unified native 32/64-frame buffer sync, Ear Gym z-index stacking, and lazy-boot token alignment.",
+  "highlightsTitle": "FRONTIER GENERATIONS 1 & 2 (26 BREAKTHROUGHS) + PASS-21 SUITE AUDIT",
+  "summary": "Massive Suite-wide launch shipping 26 never-before-seen Gen-1 & Gen-2 Frontier Breakthroughs across all 5 LuthierLabs apps plus 37 Pass-21 root-cause fixes across WASM SIMD128, AudioWorklet/C++17 DSP, CNC/1:1 CAD safety, and Android/iOS native engines.",
   "latestHighlights": [],
   "apps": {}
 }
