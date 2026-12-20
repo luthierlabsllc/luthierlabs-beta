@@ -1,26 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-19T23:09:26Z",
+  "updatedAt": "2026-12-20T03:47:44Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "4a7c4e46d165",
+      "sha256": "570f55acde8a",
       "sizeMb": "9.26",
       "releaseHistory": [
-        {
-          "seq": 56,
-          "androidVersionCode": 2164,
-          "swBuild": 843,
-          "sha256": "12638dc911a2",
-          "sizeMb": "8.33",
-          "updatedAt": "2026-12-07T18:17:59Z",
-          "notes": [
-            "Locked top-bezel pill, input trim & pitch jewel geometry to prevent horizontal jitter during live audio"
-          ]
-        },
         {
           "seq": 57,
           "androidVersionCode": 2165,
@@ -632,36 +621,38 @@
             "Phone Touch CAD Tools, Sculpt Unblock, Pinch Rollback & 4x Loupe Hardening",
             "Truthful Electron Audio Driver Telemetry & Lazy Twin Voicing Sync"
           ]
+        },
+        {
+          "seq": 106,
+          "androidVersionCode": 2220,
+          "swBuild": 892,
+          "sha256": "570f55acde8a",
+          "sha256Full": "570f55acde8af01b49e4d689598c1a957630db85e3f7b1f6d6f03b26c6207d54",
+          "sizeMb": "9.26",
+          "updatedAt": "2026-12-20T03:47:44Z",
+          "notes": [
+            "Photo Tracer & CadViewDock Pinch Hardening",
+            "1024-Tap Pickup Voicing, Native Buffer Parity & Modal Stacking"
+          ]
         }
       ],
-      "releaseSeq": 105,
-      "androidVersionCode": 2219,
-      "swBuild": 891,
-      "updatedAt": "2026-12-19T23:09:26Z",
+      "releaseSeq": 106,
+      "androidVersionCode": 2220,
+      "swBuild": 892,
+      "updatedAt": "2026-12-20T03:47:44Z",
       "whatsNew": [
-        "Phone Touch CAD Tools, Sculpt Unblock, Pinch Rollback & 4x Loupe Hardening",
-        "Truthful Electron Audio Driver Telemetry & Lazy Twin Voicing Sync"
+        "Photo Tracer & CadViewDock Pinch Hardening",
+        "1024-Tap Pickup Voicing, Native Buffer Parity & Modal Stacking"
       ],
-      "sha256Full": "4a7c4e46d1657fff6d52c823d6d2687418babd63da8c1b9b14ba6b53c63e68d4"
+      "sha256Full": "570f55acde8af01b49e4d689598c1a957630db85e3f7b1f6d6f03b26c6207d54"
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "ec90b26e61c5",
+      "sha256": "688131f7fbe2",
       "sizeMb": "13.34",
       "releaseHistory": [
-        {
-          "seq": 37,
-          "androidVersionCode": 2081,
-          "swBuild": 538,
-          "sha256": "94626759876b",
-          "sizeMb": "11.23",
-          "updatedAt": "2026-12-07T18:17:59Z",
-          "notes": [
-            "Eliminated top-bar layout shaking during live .NAM monitoring & DAW playback; locked top-bezel pill geometry"
-          ]
-        },
         {
           "seq": 38,
           "androidVersionCode": 2082,
@@ -1280,36 +1271,38 @@
             "192 kHz Live/Offline Amp Scaling & Sample-Rate-Aware DAW PDC",
             "Zero-Sync-XHR Lazy Wiring, TONE3000 Hardening & 44px Touch Floors"
           ]
+        },
+        {
+          "seq": 87,
+          "androidVersionCode": 2138,
+          "swBuild": 590,
+          "sha256": "688131f7fbe2",
+          "sha256Full": "688131f7fbe28e1ae359227bd0f309e7347c4a02e3c05e34acd85fa9c3c31430",
+          "sizeMb": "13.34",
+          "updatedAt": "2026-12-20T03:47:44Z",
+          "notes": [
+            "Dynamic 8192-Tap UPOLS, Virtual Capo Rings & Shimmer Invariance",
+            "Sample-Aligned Handoff PDC, Native Buffers & Modal Z-Index"
+          ]
         }
       ],
-      "releaseSeq": 86,
-      "androidVersionCode": 2137,
-      "swBuild": 589,
-      "updatedAt": "2026-12-19T23:09:26Z",
+      "releaseSeq": 87,
+      "androidVersionCode": 2138,
+      "swBuild": 590,
+      "updatedAt": "2026-12-20T03:47:44Z",
       "whatsNew": [
-        "192 kHz Live/Offline Amp Scaling & Sample-Rate-Aware DAW PDC",
-        "Zero-Sync-XHR Lazy Wiring, TONE3000 Hardening & 44px Touch Floors"
+        "Dynamic 8192-Tap UPOLS, Virtual Capo Rings & Shimmer Invariance",
+        "Sample-Aligned Handoff PDC, Native Buffers & Modal Z-Index"
       ],
-      "sha256Full": "ec90b26e61c598368aace6697ccff2edd841d99825f508a710cf5e43e6ee365e"
+      "sha256Full": "688131f7fbe28e1ae359227bd0f309e7347c4a02e3c05e34acd85fa9c3c31430"
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "fe2db594fc37",
-      "sizeMb": "12.89",
+      "sha256": "73ea09e4e8ba",
+      "sizeMb": "12.90",
       "releaseHistory": [
-        {
-          "seq": 40,
-          "androidVersionCode": 2106,
-          "swBuild": 149,
-          "sha256": "931c59fc2286",
-          "sizeMb": "11.05",
-          "updatedAt": "2026-12-07T18:52:11Z",
-          "notes": [
-            "Upgraded SPICE-distilled NAM-A2 pack with 6,347-sample RF calibration & clean amp/cab rig pairing"
-          ]
-        },
         {
           "seq": 41,
           "androidVersionCode": 2107,
@@ -1915,36 +1908,38 @@
             "96/192 kHz Chromagram, Two-Epoch Prony, Virtual Capo & 4096/8192-Tap Cab IRs",
             "PASS_1X Phase Reset, Ghost Dot Retention, Nut Pin & TONE3000 A11y"
           ]
+        },
+        {
+          "seq": 90,
+          "androidVersionCode": 2163,
+          "swBuild": 198,
+          "sha256": "73ea09e4e8ba",
+          "sha256Full": "73ea09e4e8ba8d800abe98d8df915c9625a6213891cd434a7bf6a306771da078",
+          "sizeMb": "12.90",
+          "updatedAt": "2026-12-20T03:47:44Z",
+          "notes": [
+            "FFT Overlap-Add Convolution & Decimated 192 kHz Pitch Tracking",
+            "PASS_1X Phase-Sync, 1024-Tap Voicing & Ear Gym Modal Stacking"
+          ]
         }
       ],
-      "releaseSeq": 89,
-      "androidVersionCode": 2162,
-      "swBuild": 197,
-      "updatedAt": "2026-12-19T23:09:26Z",
+      "releaseSeq": 90,
+      "androidVersionCode": 2163,
+      "swBuild": 198,
+      "updatedAt": "2026-12-20T03:47:44Z",
       "whatsNew": [
-        "96/192 kHz Chromagram, Two-Epoch Prony, Virtual Capo & 4096/8192-Tap Cab IRs",
-        "PASS_1X Phase Reset, Ghost Dot Retention, Nut Pin & TONE3000 A11y"
+        "FFT Overlap-Add Convolution & Decimated 192 kHz Pitch Tracking",
+        "PASS_1X Phase-Sync, 1024-Tap Voicing & Ear Gym Modal Stacking"
       ],
-      "sha256Full": "fe2db594fc37fc3d5b1694c63894ad4b7dc04b5407aa97251b63efe6033c958f"
+      "sha256Full": "73ea09e4e8ba8d800abe98d8df915c9625a6213891cd434a7bf6a306771da078"
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "bcef9ff02cc2",
-      "sizeMb": "12.69",
+      "sha256": "9f3306225344",
+      "sizeMb": "12.70",
       "releaseHistory": [
-        {
-          "seq": 35,
-          "androidVersionCode": 2086,
-          "swBuild": 109,
-          "sha256": "5e42688202b7",
-          "sizeMb": "11.18",
-          "updatedAt": "2026-12-07T16:51:29Z",
-          "notes": [
-            "Fixed Split-Studio audio contention with single-engine mutex, Auto-Gain input staging & zero-stutter DSP"
-          ]
-        },
         {
           "seq": 36,
           "androidVersionCode": 2087,
@@ -2538,16 +2533,30 @@
           "notes": [
             "192 kHz Pitch Frame Scaling, Setup Scan Stage 4, Neck Buzz, Poly 6 & Spectrum"
           ]
+        },
+        {
+          "seq": 85,
+          "androidVersionCode": 2150,
+          "swBuild": 158,
+          "sha256": "9f3306225344",
+          "sha256Full": "9f330622534403dd1760ddbea6b5ee44f962f13db5b984d54f57ea46bb29b58e",
+          "sizeMb": "12.70",
+          "updatedAt": "2026-12-20T03:47:44Z",
+          "notes": [
+            "Decimated 192 kHz YIN/Worker & 35% CPU Poly-6 Matrix",
+            "Native Buffer Sync, Voicing Engine & Shared Modal Stacking"
+          ]
         }
       ],
-      "releaseSeq": 84,
-      "androidVersionCode": 2149,
-      "swBuild": 157,
-      "updatedAt": "2026-12-19T23:09:26Z",
+      "releaseSeq": 85,
+      "androidVersionCode": 2150,
+      "swBuild": 158,
+      "updatedAt": "2026-12-20T03:47:44Z",
       "whatsNew": [
-        "192 kHz Pitch Frame Scaling, Setup Scan Stage 4, Neck Buzz, Poly 6 & Spectrum"
+        "Decimated 192 kHz YIN/Worker & 35% CPU Poly-6 Matrix",
+        "Native Buffer Sync, Voicing Engine & Shared Modal Stacking"
       ],
-      "sha256Full": "bcef9ff02cc27bc2747a675c49bc6945dda9f8f807bf544b69b786280f4b2dd7"
+      "sha256Full": "9f330622534403dd1760ddbea6b5ee44f962f13db5b984d54f57ea46bb29b58e"
     },
     "EARFORGE": {
       "version": "1.1.0",
@@ -3075,14 +3084,15 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "23d4a434cfc4",
-      "sizeMb": "14.15",
-      "releaseSeq": 39,
-      "androidVersionCode": 2046,
-      "swBuild": 41,
-      "updatedAt": "2026-12-19T23:09:26Z",
+      "sha256": "cf0f30354718",
+      "sizeMb": "14.16",
+      "releaseSeq": 40,
+      "androidVersionCode": 2047,
+      "swBuild": 42,
+      "updatedAt": "2026-12-20T03:47:44Z",
       "whatsNew": [
-        "192 kHz Engine/PDC Invariance, External VST3/CLAP Round-Trip & Lazy Boot"
+        "192 kHz UPOLS, Virtual Capo, Shimmer & Sample-Aligned Handoff",
+        "Native Buffer Parity, Lazy-Boot Tokens & Modal Stacking"
       ],
       "releaseHistory": [
         {
@@ -3574,38 +3584,41 @@
           "notes": [
             "192 kHz Engine/PDC Invariance, External VST3/CLAP Round-Trip & Lazy Boot"
           ]
+        },
+        {
+          "seq": 40,
+          "androidVersionCode": 2047,
+          "swBuild": 42,
+          "sha256": "cf0f30354718",
+          "sha256Full": "cf0f3035471847e7a63ef7b53afaf310d60143ec4f898ba1ddfa50874614247e",
+          "sizeMb": "14.16",
+          "updatedAt": "2026-12-20T03:47:44Z",
+          "notes": [
+            "192 kHz UPOLS, Virtual Capo, Shimmer & Sample-Aligned Handoff",
+            "Native Buffer Parity, Lazy-Boot Tokens & Modal Stacking"
+          ]
         }
       ],
-      "sha256Full": "23d4a434cfc406480a17baf749c956bc337dbf0d855c147d580fff25287f226a"
+      "sha256Full": "cf0f3035471847e7a63ef7b53afaf310d60143ec4f898ba1ddfa50874614247e"
     }
   },
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 76,
+      "seq": 77,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "f64803d85fe8",
-      "sizeMb": "93.20",
-      "updatedAt": "2026-12-19T23:09:26Z",
+      "sha256": "a0bdef0feded",
+      "sizeMb": "93.21",
+      "updatedAt": "2026-12-20T03:47:44Z",
       "notes": [
-        "192 kHz Engine/PDC Invariance, External VST3/CLAP Round-Trip & Lazy Boot",
-        "192 kHz Pitch Frame Scaling, Setup Scan Stage 4, Neck Buzz, Poly 6 & Spectrum",
-        "96/192 kHz Chromagram, Two-Epoch Prony, Virtual Capo & 4096/8192-Tap Cab IRs",
-        "192 kHz Live/Offline Amp Scaling & Sample-Rate-Aware DAW PDC",
-        "Phone Touch CAD Tools, Sculpt Unblock, Pinch Rollback & 4x Loupe Hardening"
+        "192 kHz UPOLS, Virtual Capo, Shimmer & Sample-Aligned Handoff",
+        "Decimated 192 kHz YIN/Worker & 35% CPU Poly-6 Matrix",
+        "FFT Overlap-Add Convolution & Decimated 192 kHz Pitch Tracking",
+        "Dynamic 8192-Tap UPOLS, Virtual Capo Rings & Shimmer Invariance",
+        "Photo Tracer & CadViewDock Pinch Hardening"
       ],
       "releaseHistory": [
-        {
-          "seq": 27,
-          "version": "1.1.0",
-          "sha256": "d4847d3f45d3",
-          "sizeMb": "90.28",
-          "updatedAt": "2026-12-07T18:17:59Z",
-          "notes": [
-            "Desktop Shell Seq 27: locked top-bezel pill & trim geometry to eliminate bar shaking during live monitoring & DAW playback"
-          ]
-        },
         {
           "seq": 28,
           "version": "1.1.0",
@@ -4241,16 +4254,31 @@
             "192 kHz Live/Offline Amp Scaling & Sample-Rate-Aware DAW PDC",
             "Phone Touch CAD Tools, Sculpt Unblock, Pinch Rollback & 4x Loupe Hardening"
           ]
+        },
+        {
+          "seq": 77,
+          "version": "1.1.0",
+          "sha256": "a0bdef0feded",
+          "sha256Full": "a0bdef0fededec0b0033fe73524e74c5546dc4a92e568819f336b5b033e17a4c",
+          "sizeMb": "93.21",
+          "updatedAt": "2026-12-20T03:47:44Z",
+          "notes": [
+            "192 kHz UPOLS, Virtual Capo, Shimmer & Sample-Aligned Handoff",
+            "Decimated 192 kHz YIN/Worker & 35% CPU Poly-6 Matrix",
+            "FFT Overlap-Add Convolution & Decimated 192 kHz Pitch Tracking",
+            "Dynamic 8192-Tap UPOLS, Virtual Capo Rings & Shimmer Invariance",
+            "Photo Tracer & CadViewDock Pinch Hardening"
+          ]
         }
       ],
-      "sha256Full": "f64803d85fe88f2686ac5c8c1d2e875000aa0762c736747168b44ab93d3b37d0"
+      "sha256Full": "a0bdef0fededec0b0033fe73524e74c5546dc4a92e568819f336b5b033e17a4c"
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-19T23:09:28Z",
+    "updatedAt": "2026-12-20T03:47:45Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "PASS-19 SUITE AUDIT: 192 kHz DSP & PDC INVARIANCE, MOBILE CAD TOUCH HARDENING, TONE3000 A11Y & LAZY BOOT FIXES",
-    "summary": "Suite-wide Pass-19 root-cause fixes across all 5 LuthierLabs apps: full 44.1/48/96/192 kHz DSP, convolver, and DAW PDC sample-rate invariance; GuitarForge mobile CAD touch/pinch/pointercancel/long-press hardening (plus ea9bd5f phone CAD touch fixes); zero-sync-XHR lazy boot wiring for Trilogy Superpowers & Phase 7D; TONE3000 URL sanitization and keyboard accessibility; and FretForge/PrecisionStrobe Pass-18 regressions.",
+    "highlightsTitle": "PASS-20 SUITE AUDIT: 192 kHz REAL-TIME DSP & FFT CONVOLUTION, PHOTO TRACER & CAD PINCH HARDENING, NATIVE BUFFER & MODAL STACKING FIXES",
+    "summary": "Suite-wide Pass-20 root-cause audit across all 5 LuthierLabs apps: 192 kHz real-time DSP optimization (FretForge FFT Overlap-Add convolution & YIN decimation, Precision Strobe 192 kHz YIN/Worker decimation & 35% CPU Poly-6 matrix, ToneForge/LLabsSTUDIO dynamic 192 kHz 8192-tap UPOLS, Virtual Capo ring scaling, shimmer damping invariance, and sample-aligned DAW handoff PDC); GuitarForge Photo Tracer & CadViewDock pinch-abort/reconnect hardening; 1024-tap Pickup Voicing FIR & leak fixes; and unified native 32/64-frame buffer sync, Ear Gym z-index stacking, and lazy-boot token alignment.",
     "latestHighlights": [],
     "totalItems": 0,
     "apps": {}
@@ -4260,10 +4288,10 @@
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "1e97753d0cb8",
-      "sha256Full": "1e97753d0cb8d6827637383158cf936d1cd1f375f31cc6d0f9ad1dad33fd3f68",
+      "sha256": "a8fdc12258d0",
+      "sha256Full": "a8fdc12258d0ffb0e7f5369877acb334cc930205897f9f47e9a3daa5c0a5e25e",
       "sizeMb": "0.49",
-      "updatedAt": "2026-12-19T23:09:26Z"
+      "updatedAt": "2026-12-20T03:47:44Z"
     },
     "mac": {
       "version": "2.1.0",

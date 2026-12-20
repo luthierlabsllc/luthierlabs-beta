@@ -1,7 +1,7 @@
 {
   "releaseWindow": "Queued for Next Build Wave",
-  "highlightsTitle": "PASS-19 SUITE AUDIT: 192 kHz DSP & PDC INVARIANCE, MOBILE CAD TOUCH HARDENING, TONE3000 A11Y & LAZY BOOT FIXES",
-  "summary": "Suite-wide Pass-19 root-cause fixes across all 5 LuthierLabs apps: full 44.1/48/96/192 kHz DSP, convolver, and DAW PDC sample-rate invariance; GuitarForge mobile CAD touch/pinch/pointercancel/long-press hardening (plus ea9bd5f phone CAD touch fixes); zero-sync-XHR lazy boot wiring for Trilogy Superpowers & Phase 7D; TONE3000 URL sanitization and keyboard accessibility; and FretForge/PrecisionStrobe Pass-18 regressions.",
+  "highlightsTitle": "PASS-20 SUITE AUDIT: 192 kHz REAL-TIME DSP & FFT CONVOLUTION, PHOTO TRACER & CAD PINCH HARDENING, NATIVE BUFFER & MODAL STACKING FIXES",
+  "summary": "Suite-wide Pass-20 root-cause audit across all 5 LuthierLabs apps: 192 kHz real-time DSP optimization (FretForge FFT Overlap-Add convolution & YIN decimation, Precision Strobe 192 kHz YIN/Worker decimation & 35% CPU Poly-6 matrix, ToneForge/LLabsSTUDIO dynamic 192 kHz 8192-tap UPOLS, Virtual Capo ring scaling, shimmer damping invariance, and sample-aligned DAW handoff PDC); GuitarForge Photo Tracer & CadViewDock pinch-abort/reconnect hardening; 1024-tap Pickup Voicing FIR & leak fixes; and unified native 32/64-frame buffer sync, Ear Gym z-index stacking, and lazy-boot token alignment.",
   "latestHighlights": [],
   "apps": {}
 }
