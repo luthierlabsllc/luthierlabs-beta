@@ -1236,6 +1236,90 @@ async function runTests() {
     ok('Pass-16 B16-01 & B16-02: RFC 9110 If-None-Match/If-Range release streamer & retired/partial-wave manifest guard');
   }
 
+  // ---------------------------------------------------------------------------
+  // 8. Pass-24 P24-09: Half-open WS close socket FD leak & immediate protocol-error destroy
+  // ---------------------------------------------------------------------------
+  {
+    const p24Tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'll-fly-p24-'));
+    const p24Pub = path.join(p24Tmp, 'public');
+    const p24Rel = path.join(p24Tmp, 'releases');
+    const p24Hnd = path.join(p24Tmp, 'handoffs');
+    fs.mkdirSync(p24Pub, { recursive: true });
+    fs.mkdirSync(p24Rel, { recursive: true });
+    fs.mkdirSync(p24Hnd, { recursive: true });
+
+    const p24Srv = createFlyEdgeServer({
+      publicDir: p24Pub,
+      releasesDir: p24Rel,
+      handoffsDir: p24Hnd,
+      wsIdleTimeoutMs: 60000
+    });
+    await new Promise((resolve) => p24Srv.listen(0, '127.0.0.1', resolve));
+    const p24Port = p24Srv.address().port;
+    const getConns = () => new Promise((resolve, reject) => {
+      p24Srv.getConnections((err, count) => (err ? reject(err) : resolve(count)));
+    });
+    const halfOpenSockets = [];
+    try {
+      // Connect 3 peers with allowHalfOpen-style refusal to send TCP FIN after WS Close frame
+      for (let i = 0; i < 3; i++) {
+        const key = crypto.randomBytes(16).toString('base64');
+        const sock = await new Promise((resolve, reject) => {
+          const s = net.createConnection({ host: '127.0.0.1', port: p24Port, allowHalfOpen: true }, () => {
+            s.write(
+              'GET /studiomesh-ws?room=p24room HTTP/1.1\r\n' +
+              `Host: 127.0.0.1:${p24Port}\r\n` +
+              'Upgrade: websocket\r\n' +
+              'Connection: Upgrade\r\n' +
+              `Sec-WebSocket-Key: ${key}\r\n` +
+              'Sec-WebSocket-Version: 13\r\n\r\n'
+            );
+          });
+          let head = '';
+          const onData = (buf) => {
+            head += buf.toString('latin1');
+            if (head.includes('\r\n\r\n')) {
+              s.removeListener('data', onData);
+              resolve(s);
+            }
+          };
+          s.on('data', onData);
+          s.on('error', reject);
+        });
+        halfOpenSockets.push(sock);
+      }
+      assert.strictEqual(await getConns(), 3, 'P24-09: expected 3 open WS TCP connections');
+
+      // Peer 0 triggers protocol error (opcode 0x5 -> close code 1002): must destroy immediately
+      halfOpenSockets[0].write(buildMaskedClientWsFrame(0x5, Buffer.alloc(0)));
+      // Peers 1 & 2 send WS Close frame (0x8) while intentionally keeping TCP write-half open (no FIN)
+      halfOpenSockets[1].write(buildMaskedClientWsFrame(0x8, Buffer.from([0x03, 0xe8])));
+      halfOpenSockets[2].write(buildMaskedClientWsFrame(0x8, Buffer.from([0x03, 0xe8])));
+
+      const deadline = Date.now() + 1500;
+      let curConns = await getConns();
+      while (curConns > 0 && Date.now() < deadline) {
+        await new Promise((r) => setTimeout(r, 75));
+        curConns = await getConns();
+      }
+      assert.strictEqual(curConns, 0, `P24-09: half-open WS sockets leaked past 1.5s timeout (remaining=${curConns})`);
+      assert.strictEqual(p24Srv.wsSocketsByIp.size, 0, 'P24-09: wsSocketsByIp must be empty after forced socket destroy');
+    } finally {
+      for (const s of halfOpenSockets) {
+        try { s.destroy(); } catch (_) {}
+      }
+      await new Promise((resolve) => {
+        let settled = false;
+        const done = () => { if (!settled) { settled = true; resolve(); } };
+        p24Srv.close(done);
+        if (typeof p24Srv.closeAllConnections === 'function') p24Srv.closeAllConnections();
+        setTimeout(done, 400);
+      });
+      fs.rmSync(p24Tmp, { recursive: true, force: true });
+    }
+    ok('Pass-24 P24-09: Fly.io edge WS close force-destroy prevents half-open socket FD leaks');
+  }
+
   console.log(`\n[fly-edge-server.test] ALL ${passed} TEST GROUPS PASSED!`);
 }
 

@@ -368,12 +368,14 @@ function createFlyEdgeServer(opts) {
   const maxWsPerIp = Math.max(2, Number(o.maxWsPerIp) || 24);
   const wsCleanupIntervalMs = Math.max(250, Number(o.wsCleanupIntervalMs) || 30000);
   const wsIdleTimeoutMs = Math.max(5000, Number(o.wsIdleTimeoutMs) || 120000);
+  const wsHalfCloseTimeoutMs = Math.max(50, Number(o.wsHalfCloseTimeoutMs) || 1000);
   const handoffCleanupIntervalMs = Math.max(1000, Number(o.handoffCleanupIntervalMs) || (15 * 60 * 1000));
   const maxRateBuckets = Math.max(64, Number(o.maxRateBuckets) || 4000);
   const handoffRateBuckets = new Map();
   const handoffIndex = new Map(); // slotId -> { fp, createdAt, expiresAt, ownerIp, deleteTokenHash }
   let handoffIndexHydrated = false;
   const wsSocketsByIp = new Map(); // ip -> Set<client>
+  const halfClosingSockets = new Set(); // sockets sent WS close FIN awaiting peer FIN/destroy
 
   function isTrustedWsOrigin(originHeader) {
     if (!originHeader || typeof originHeader !== 'string') return false;
@@ -1583,10 +1585,29 @@ function createFlyEdgeServer(opts) {
       client.recvBuf = Buffer.alloc(0);
       removeWsClient(client);
       if (!socket.destroyed && socket.writable && closeCode) {
+        if (closeCode === 1002 || closeCode === 1009) {
+          try { socket.write(buildWsCloseFrame(closeCode)); } catch (_) {}
+          try { socket.destroy(); } catch (_) {}
+          return;
+        }
         try {
+          halfClosingSockets.add(socket);
+          const forceDestroyTimer = setTimeout(() => {
+            halfClosingSockets.delete(socket);
+            if (!socket.destroyed) {
+              try { socket.destroy(); } catch (_) {}
+            }
+          }, wsHalfCloseTimeoutMs);
+          if (typeof forceDestroyTimer.unref === 'function') forceDestroyTimer.unref();
+          socket.once('close', () => {
+            clearTimeout(forceDestroyTimer);
+            halfClosingSockets.delete(socket);
+          });
           socket.end(buildWsCloseFrame(closeCode));
           return;
-        } catch (_) {}
+        } catch (_) {
+          halfClosingSockets.delete(socket);
+        }
       }
       try { socket.destroy(); } catch (_) {}
     }
@@ -1746,6 +1767,10 @@ function createFlyEdgeServer(opts) {
     }
     wsRooms.clear();
     wsSocketsByIp.clear();
+    for (const sock of Array.from(halfClosingSockets)) {
+      try { sock.destroy(); } catch (_) {}
+    }
+    halfClosingSockets.clear();
   });
 
   server.flyConfig = { publicDir, releasesDir, handoffsDir };
