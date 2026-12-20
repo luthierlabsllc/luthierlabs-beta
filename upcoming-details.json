@@ -1,7 +1,7 @@
 {
   "releaseWindow": "Queued for Next Build Wave",
-  "highlightsTitle": "PASS-22 DEEP AUDIT: LIVE WASM SIMD128 FILM/4-LANE WIRING, C++17 VST3/CLAP NAN/ALIASING SAFETY, CNC CAUL HARDENING & MOBILE CDP POLISH",
-  "summary": "Suite-wide Pass-22 root-cause audit fixing 51 verified second-order defects across all 6 apps: wired true WASM SIMD128 FiLM & 4-Lane Poly-Clarity runners inside ToneForge, LLabsSTUDIO & FretForge AudioWorklets; eliminated WASM OOB reset trap & LSTM NaN lockup; fixed C++17 VST3/CLAP NaN DC-rail bricking & left==right aliasing; restored MeshMix Vocal->Rhythm F0 carving across 44.1-192 kHz; hardened Shadow-CMM clamping caul roughing & 1:1 SVG/phone layouts; and fixed modal z-index, Escape, Top Bezel clearance & Virtual Hardtail lifecycle.",
+  "highlightsTitle": "PASS-23 THIRD-ORDER AUDIT: 44.1-192 KHZ 4-LANE SRC & FILM, ZERO-POP SLIMMABLE TIERS, ATOMIC VST3 STATE & LIFO MODALSTACK ESCAPE",
+  "summary": "Suite-wide Pass-23 third-order audit resolving 36 verified defects across all 6 apps: added per-lane 44.1-192 kHz SRC for 4-lane Poly-Clarity .NAM/.NAMB & full-layer FiLM across oversampling/Dual-Amp; eliminated +27 dB Slimmable FULL<->LITE switch pop; added atomic VST3/CLAP snapshot loading & wait-free audio-thread reset; upgraded MeshMix to NSDF pitch tracking & topological sidechain scheduling; unified .llproj/.llbundle Gen-1/2 persistence; fixed synchronous ModalStack pop timing, LIFO Escape, CNC Simulator layering & Tablet PRO 0px layout.",
   "latestHighlights": [],
   "apps": {}
 }

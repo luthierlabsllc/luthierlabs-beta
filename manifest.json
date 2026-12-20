@@ -1,26 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-20T20:10:51Z",
+  "updatedAt": "2026-12-20T22:19:31Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "0d2d6f200b36",
+      "sha256": "4011c20239e5",
       "sizeMb": "9.45",
       "releaseHistory": [
-        {
-          "seq": 59,
-          "androidVersionCode": 2167,
-          "swBuild": 846,
-          "sha256": "3ec9d59448ff",
-          "sizeMb": "8.33",
-          "updatedAt": "2026-12-07T20:13:58Z",
-          "notes": [
-            "Synced Suite wave (Desktop Seq 30) with DrumForge 6-kit physical/circuit/EPROM drum engine overhaul"
-          ]
-        },
         {
           "seq": 60,
           "androidVersionCode": 2168,
@@ -640,37 +629,38 @@
             "WASM OOB/LSTM NaN Hardening, Lazy Passport Sync & Clap Mic Leak Fix",
             "Clean Z-Index Hierarchy Below Omnibox, Escape Parity & Top Bezel Clearance"
           ]
+        },
+        {
+          "seq": 109,
+          "androidVersionCode": 2223,
+          "swBuild": 895,
+          "sha256": "4011c20239e5",
+          "sha256Full": "4011c20239e535966c0c610c7f64fdcbec8994fd71c1ed848dfa32a5affc5fb5",
+          "sizeMb": "9.45",
+          "updatedAt": "2026-12-20T22:19:31Z",
+          "notes": [
+            "Synchronous ModalStack Pop, CNC Sim Layering & Tablet PRO 0px Overflow",
+            "WASM FIR & Activation NaN Guards, SHM Recovery CAS, StudioMesh WS & Rig Rescan"
+          ]
         }
       ],
-      "releaseSeq": 108,
-      "androidVersionCode": 2222,
-      "swBuild": 894,
-      "updatedAt": "2026-12-20T20:10:51Z",
+      "releaseSeq": 109,
+      "androidVersionCode": 2223,
+      "swBuild": 895,
+      "updatedAt": "2026-12-20T22:19:31Z",
       "whatsNew": [
-        "Shadow-CMM Clamping Caul Roughing Safety, Valid .SVG Export & 0px Phone CAD",
-        "WASM OOB/LSTM NaN Hardening, Lazy Passport Sync & Clap Mic Leak Fix",
-        "Clean Z-Index Hierarchy Below Omnibox, Escape Parity & Top Bezel Clearance"
+        "Synchronous ModalStack Pop, CNC Sim Layering & Tablet PRO 0px Overflow",
+        "WASM FIR & Activation NaN Guards, SHM Recovery CAS, StudioMesh WS & Rig Rescan"
       ],
-      "sha256Full": "0d2d6f200b36ece9ff4a2bbe8dae19f99ee13aaa85b956d8bcb9182cc56ae295"
+      "sha256Full": "4011c20239e535966c0c610c7f64fdcbec8994fd71c1ed848dfa32a5affc5fb5"
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "4a60bdb68f87",
-      "sizeMb": "13.58",
+      "sha256": "eed4d579c4fa",
+      "sizeMb": "13.59",
       "releaseHistory": [
-        {
-          "seq": 40,
-          "androidVersionCode": 2084,
-          "swBuild": 541,
-          "sha256": "76dd4aaaf289",
-          "sizeMb": "11.33",
-          "updatedAt": "2026-12-07T20:13:58Z",
-          "notes": [
-            "DrumForge overhaul: 6 distinct physical/circuit/EPROM kits, per-kit room IRs, Beat styleIdx/WASAPI playback fix & EZ Producer/DAW/Sketcher drum upgrades"
-          ]
-        },
         {
           "seq": 41,
           "androidVersionCode": 2085,
@@ -1297,37 +1287,40 @@
             "NaN/Inf Self-Recovery, Buffer-Aliasing Safety & CLAP SHM Latency Sync",
             "Modal Escape/Bezel Clearance, Scene Persistence & Clean Web Cold Boot"
           ]
+        },
+        {
+          "seq": 90,
+          "androidVersionCode": 2141,
+          "swBuild": 593,
+          "sha256": "eed4d579c4fa",
+          "sha256Full": "eed4d579c4fa4229a0b93edc79599d582ed9e602fe6da0c14a67e7fd0fd4e8ba",
+          "sizeMb": "13.59",
+          "updatedAt": "2026-12-20T22:19:31Z",
+          "notes": [
+            "44.1-192 kHz Per-Lane Poly-Clarity SRC, Multi-Layer OS FiLM & Pop-Free Slimmable",
+            "Atomic Preset/State Commit, Wait-Free Audio Reset & VST3 Latency Restart",
+            "Gen-1/2 Rig & .llbundle Persistence, Dual-Amp B Trim & LIFO Modal Escape"
+          ]
         }
       ],
-      "releaseSeq": 89,
-      "androidVersionCode": 2140,
-      "swBuild": 592,
-      "updatedAt": "2026-12-20T20:10:51Z",
+      "releaseSeq": 90,
+      "androidVersionCode": 2141,
+      "swBuild": 593,
+      "updatedAt": "2026-12-20T22:19:31Z",
       "whatsNew": [
-        "True WASM SIMD128 .NAMB-FiLM & 4-Lane Poly-Clarity Live Worklet Wiring",
-        "NaN/Inf Self-Recovery, Buffer-Aliasing Safety & CLAP SHM Latency Sync",
-        "Modal Escape/Bezel Clearance, Scene Persistence & Clean Web Cold Boot"
+        "44.1-192 kHz Per-Lane Poly-Clarity SRC, Multi-Layer OS FiLM & Pop-Free Slimmable",
+        "Atomic Preset/State Commit, Wait-Free Audio Reset & VST3 Latency Restart",
+        "Gen-1/2 Rig & .llbundle Persistence, Dual-Amp B Trim & LIFO Modal Escape"
       ],
-      "sha256Full": "4a60bdb68f87020d7be941c9b275eaf2129acccfb871839ad76576362bd70a42"
+      "sha256Full": "eed4d579c4fa4229a0b93edc79599d582ed9e602fe6da0c14a67e7fd0fd4e8ba"
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "0b4bcfbdb479",
-      "sizeMb": "13.08",
+      "sha256": "9e68adb5f270",
+      "sizeMb": "13.09",
       "releaseHistory": [
-        {
-          "seq": 43,
-          "androidVersionCode": 2109,
-          "swBuild": 152,
-          "sha256": "23c941794f6c",
-          "sizeMb": "11.06",
-          "updatedAt": "2026-12-07T23:22:56Z",
-          "notes": [
-            "Added LL_AnalogDrumEngine TR-808/909 analog circuit drum core & DrumForge 808 kit delegation"
-          ]
-        },
         {
           "seq": 44,
           "androidVersionCode": 2110,
@@ -1940,36 +1933,36 @@
             "4-Lane WASM SIMD128 .NAM Amp Wiring & Virtual Hardtail Release Guard",
             "#LLEAR2_BLINDSPOT_ Hash Hydration, Safe Bandleader wrapPi & 0px Phone Score"
           ]
+        },
+        {
+          "seq": 93,
+          "androidVersionCode": 2166,
+          "swBuild": 201,
+          "sha256": "9e68adb5f270",
+          "sha256Full": "9e68adb5f2703186ad8003b839fb0f3b5740918cf5915841cf2b2b528b2092e2",
+          "sizeMb": "13.09",
+          "updatedAt": "2026-12-20T22:19:31Z",
+          "notes": [
+            "44.1-192 kHz 4-Lane .NAMB SRC, Cab IR NaN Guard & Live Ear Gym Vault Refresh"
+          ]
         }
       ],
-      "releaseSeq": 92,
-      "androidVersionCode": 2165,
-      "swBuild": 200,
-      "updatedAt": "2026-12-20T20:10:51Z",
+      "releaseSeq": 93,
+      "androidVersionCode": 2166,
+      "swBuild": 201,
+      "updatedAt": "2026-12-20T22:19:31Z",
       "whatsNew": [
-        "4-Lane WASM SIMD128 .NAM Amp Wiring & Virtual Hardtail Release Guard",
-        "#LLEAR2_BLINDSPOT_ Hash Hydration, Safe Bandleader wrapPi & 0px Phone Score"
+        "44.1-192 kHz 4-Lane .NAMB SRC, Cab IR NaN Guard & Live Ear Gym Vault Refresh"
       ],
-      "sha256Full": "0b4bcfbdb4797692b131cbe4c318e798ebb3b4712014908d79c0c7ea44b1b008"
+      "sha256Full": "9e68adb5f2703186ad8003b839fb0f3b5740918cf5915841cf2b2b528b2092e2"
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "c93f42191366",
+      "sha256": "5426da31ac4e",
       "sizeMb": "12.80",
       "releaseHistory": [
-        {
-          "seq": 38,
-          "androidVersionCode": 2089,
-          "swBuild": 112,
-          "sha256": "5b4ee185d019",
-          "sizeMb": "11.18",
-          "updatedAt": "2026-12-07T19:41:37Z",
-          "notes": [
-            "Synced Suite wave (Desktop Seq 29) with click-anywhere signal chain blocks & Dual Bi-Amp A+B routing cards"
-          ]
-        },
         {
           "seq": 39,
           "androidVersionCode": 2090,
@@ -2568,16 +2561,28 @@
           "notes": [
             "CoreMotion Thread/Lifecycle Safety, Contact Vibro Gate & Radial Beam Polish"
           ]
+        },
+        {
+          "seq": 88,
+          "androidVersionCode": 2153,
+          "swBuild": 161,
+          "sha256": "5426da31ac4e",
+          "sha256Full": "5426da31ac4e55ace65ff7bf43bcce05d589b2ea182c795fae2d8ead975af85f",
+          "sizeMb": "12.80",
+          "updatedAt": "2026-12-20T22:19:31Z",
+          "notes": [
+            "Finite Strobe Phase/Color Guards, iOS Permission Disarm & Capture Protection"
+          ]
         }
       ],
-      "releaseSeq": 87,
-      "androidVersionCode": 2152,
-      "swBuild": 160,
-      "updatedAt": "2026-12-20T20:10:51Z",
+      "releaseSeq": 88,
+      "androidVersionCode": 2153,
+      "swBuild": 161,
+      "updatedAt": "2026-12-20T22:19:31Z",
       "whatsNew": [
-        "CoreMotion Thread/Lifecycle Safety, Contact Vibro Gate & Radial Beam Polish"
+        "Finite Strobe Phase/Color Guards, iOS Permission Disarm & Capture Protection"
       ],
-      "sha256Full": "c93f421913662cb091b6f09979fd2ca2b7c77daa500947704392813a5ef9ace3"
+      "sha256Full": "5426da31ac4e55ace65ff7bf43bcce05d589b2ea182c795fae2d8ead975af85f"
     },
     "EARFORGE": {
       "version": "1.1.0",
@@ -3105,15 +3110,15 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "6083560b3da5",
-      "sizeMb": "14.40",
-      "releaseSeq": 42,
-      "androidVersionCode": 2049,
-      "swBuild": 44,
-      "updatedAt": "2026-12-20T20:10:51Z",
+      "sha256": "648e922346b3",
+      "sizeMb": "14.41",
+      "releaseSeq": 43,
+      "androidVersionCode": 2050,
+      "swBuild": 45,
+      "updatedAt": "2026-12-20T22:19:31Z",
       "whatsNew": [
-        "Restored Vocal-to-Rhythm F0 Harmonic Carving & Sidechain Pass Ordering",
-        "Live WASM SIMD128 FiLM/4-Lane Runners & Lock-Free SHM Loopback Masking"
+        "NSDF Vocal Pitch Tracking, Kahn Topological Sidechain & Full Undo Persistence",
+        "44.1-192 kHz 4-Lane SRC, Pop-Free Slimmable, WASM FIR Guards & LIFO Escape"
       ],
       "releaseHistory": [
         {
@@ -3645,38 +3650,41 @@
             "Restored Vocal-to-Rhythm F0 Harmonic Carving & Sidechain Pass Ordering",
             "Live WASM SIMD128 FiLM/4-Lane Runners & Lock-Free SHM Loopback Masking"
           ]
+        },
+        {
+          "seq": 43,
+          "androidVersionCode": 2050,
+          "swBuild": 45,
+          "sha256": "648e922346b3",
+          "sha256Full": "648e922346b3bfae31643dd91d634d7674d0466f90c96df5aeed17d0cad2221b",
+          "sizeMb": "14.41",
+          "updatedAt": "2026-12-20T22:19:31Z",
+          "notes": [
+            "NSDF Vocal Pitch Tracking, Kahn Topological Sidechain & Full Undo Persistence",
+            "44.1-192 kHz 4-Lane SRC, Pop-Free Slimmable, WASM FIR Guards & LIFO Escape"
+          ]
         }
       ],
-      "sha256Full": "6083560b3da597000cd61d4ca5dd16312b2b26cc86085cda732ec1d7f2b3416a"
+      "sha256Full": "648e922346b3bfae31643dd91d634d7674d0466f90c96df5aeed17d0cad2221b"
     }
   },
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 79,
+      "seq": 80,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "840ad9052352",
+      "sha256": "f08d15298e99",
       "sizeMb": "93.93",
-      "updatedAt": "2026-12-20T20:10:51Z",
+      "updatedAt": "2026-12-20T22:19:31Z",
       "notes": [
-        "Restored Vocal-to-Rhythm F0 Harmonic Carving & Sidechain Pass Ordering",
-        "CoreMotion Thread/Lifecycle Safety, Contact Vibro Gate & Radial Beam Polish",
-        "4-Lane WASM SIMD128 .NAM Amp Wiring & Virtual Hardtail Release Guard",
-        "True WASM SIMD128 .NAMB-FiLM & 4-Lane Poly-Clarity Live Worklet Wiring",
-        "Shadow-CMM Clamping Caul Roughing Safety, Valid .SVG Export & 0px Phone CAD"
+        "NSDF Vocal Pitch Tracking, Kahn Topological Sidechain & Full Undo Persistence",
+        "Finite Strobe Phase/Color Guards, iOS Permission Disarm & Capture Protection",
+        "44.1-192 kHz 4-Lane .NAMB SRC, Cab IR NaN Guard & Live Ear Gym Vault Refresh",
+        "44.1-192 kHz Per-Lane Poly-Clarity SRC, Multi-Layer OS FiLM & Pop-Free Slimmable",
+        "Synchronous ModalStack Pop, CNC Sim Layering & Tablet PRO 0px Overflow"
       ],
       "releaseHistory": [
-        {
-          "seq": 30,
-          "version": "1.1.0",
-          "sha256": "e394e6ad7d30",
-          "sizeMb": "90.46",
-          "updatedAt": "2026-12-07T20:13:58Z",
-          "notes": [
-            "Desktop Shell Seq 30: DrumForge 6-kit physical/circuit/EPROM overhaul, per-kit room IRs & Beat WASAPI playback fix"
-          ]
-        },
         {
           "seq": 31,
           "version": "1.1.0",
@@ -4327,16 +4335,31 @@
             "True WASM SIMD128 .NAMB-FiLM & 4-Lane Poly-Clarity Live Worklet Wiring",
             "Shadow-CMM Clamping Caul Roughing Safety, Valid .SVG Export & 0px Phone CAD"
           ]
+        },
+        {
+          "seq": 80,
+          "version": "1.1.0",
+          "sha256": "f08d15298e99",
+          "sha256Full": "f08d15298e992b0a551cb3abc038e9372477cafc349dbf0c1cb717cf1b7abb13",
+          "sizeMb": "93.93",
+          "updatedAt": "2026-12-20T22:19:31Z",
+          "notes": [
+            "NSDF Vocal Pitch Tracking, Kahn Topological Sidechain & Full Undo Persistence",
+            "Finite Strobe Phase/Color Guards, iOS Permission Disarm & Capture Protection",
+            "44.1-192 kHz 4-Lane .NAMB SRC, Cab IR NaN Guard & Live Ear Gym Vault Refresh",
+            "44.1-192 kHz Per-Lane Poly-Clarity SRC, Multi-Layer OS FiLM & Pop-Free Slimmable",
+            "Synchronous ModalStack Pop, CNC Sim Layering & Tablet PRO 0px Overflow"
+          ]
         }
       ],
-      "sha256Full": "840ad905235270994b3f72bd10787a48f3760a20fe2931d775687b6d1e6132a8"
+      "sha256Full": "f08d15298e992b0a551cb3abc038e9372477cafc349dbf0c1cb717cf1b7abb13"
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-20T20:10:52Z",
+    "updatedAt": "2026-12-20T22:19:33Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "PASS-22 DEEP AUDIT: LIVE WASM SIMD128 FILM/4-LANE WIRING, C++17 VST3/CLAP NAN/ALIASING SAFETY, CNC CAUL HARDENING & MOBILE CDP POLISH",
-    "summary": "Suite-wide Pass-22 root-cause audit fixing 51 verified second-order defects across all 6 apps: wired true WASM SIMD128 FiLM & 4-Lane Poly-Clarity runners inside ToneForge, LLabsSTUDIO & FretForge AudioWorklets; eliminated WASM OOB reset trap & LSTM NaN lockup; fixed C++17 VST3/CLAP NaN DC-rail bricking & left==right aliasing; restored MeshMix Vocal->Rhythm F0 carving across 44.1-192 kHz; hardened Shadow-CMM clamping caul roughing & 1:1 SVG/phone layouts; and fixed modal z-index, Escape, Top Bezel clearance & Virtual Hardtail lifecycle.",
+    "highlightsTitle": "PASS-23 THIRD-ORDER AUDIT: 44.1-192 KHZ 4-LANE SRC & FILM, ZERO-POP SLIMMABLE TIERS, ATOMIC VST3 STATE & LIFO MODALSTACK ESCAPE",
+    "summary": "Suite-wide Pass-23 third-order audit resolving 36 verified defects across all 6 apps: added per-lane 44.1-192 kHz SRC for 4-lane Poly-Clarity .NAM/.NAMB & full-layer FiLM across oversampling/Dual-Amp; eliminated +27 dB Slimmable FULL<->LITE switch pop; added atomic VST3/CLAP snapshot loading & wait-free audio-thread reset; upgraded MeshMix to NSDF pitch tracking & topological sidechain scheduling; unified .llproj/.llbundle Gen-1/2 persistence; fixed synchronous ModalStack pop timing, LIFO Escape, CNC Simulator layering & Tablet PRO 0px layout.",
     "latestHighlights": [],
     "totalItems": 0,
     "apps": {}
@@ -4346,10 +4369,10 @@
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "2dfe81e1410d",
-      "sha256Full": "2dfe81e1410d3237457f1022e101212b531b523931b192caa1ecea10887dcd72",
+      "sha256": "5f071ef1f924",
+      "sha256Full": "5f071ef1f9247edb33d6ac41c8bd35a52451efc16ec624b8bfcf499959d6ac5f",
       "sizeMb": "0.53",
-      "updatedAt": "2026-12-20T20:10:51Z"
+      "updatedAt": "2026-12-20T22:19:31Z"
     },
     "mac": {
       "version": "2.1.0",
