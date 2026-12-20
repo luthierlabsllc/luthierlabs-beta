@@ -1,7 +1,7 @@
 {
   "releaseWindow": "Queued for Next Build Wave",
-  "highlightsTitle": "FRONTIER GENERATIONS 1 & 2 (26 BREAKTHROUGHS) + PASS-21 SUITE AUDIT",
-  "summary": "Massive Suite-wide launch shipping 26 never-before-seen Gen-1 & Gen-2 Frontier Breakthroughs across all 5 LuthierLabs apps plus 37 Pass-21 root-cause fixes across WASM SIMD128, AudioWorklet/C++17 DSP, CNC/1:1 CAD safety, and Android/iOS native engines.",
+  "highlightsTitle": "PASS-22 DEEP AUDIT: LIVE WASM SIMD128 FILM/4-LANE WIRING, C++17 VST3/CLAP NAN/ALIASING SAFETY, CNC CAUL HARDENING & MOBILE CDP POLISH",
+  "summary": "Suite-wide Pass-22 root-cause audit fixing 51 verified second-order defects across all 6 apps: wired true WASM SIMD128 FiLM & 4-Lane Poly-Clarity runners inside ToneForge, LLabsSTUDIO & FretForge AudioWorklets; eliminated WASM OOB reset trap & LSTM NaN lockup; fixed C++17 VST3/CLAP NaN DC-rail bricking & left==right aliasing; restored MeshMix Vocal->Rhythm F0 carving across 44.1-192 kHz; hardened Shadow-CMM clamping caul roughing & 1:1 SVG/phone layouts; and fixed modal z-index, Escape, Top Bezel clearance & Virtual Hardtail lifecycle.",
   "latestHighlights": [],
   "apps": {}
 }
