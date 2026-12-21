@@ -2393,6 +2393,179 @@ async function runTests() {
     ok('Pass-26 P26-49/84 (EQB-04, EQB-11): release-wave.js standalone LUTHIER_EQ Play resolution/AAB partitioning & syncLocalManifest:false');
   }
 
+  // 12. Pass-27 Regressions: P27-A4, P27-A5, P27-D2, P27-D4 (Fly model quota reservation, aborted-upload unlink, spillover & release-wave meta/query-bump)
+  {
+    const http = require('http');
+    const { publishFlyModels, buildGitHubReleaseCommands } = require('../scripts/publish-fly-models');
+    const { bumpSwBuildInRepo, isMetaOnlyFilePath, parseNonMetaGitCommitBlocks } = require('../scripts/release-wave');
+
+    // Valid minimal ONNX protobuf header (ir_version=8, opset_import={version:17})
+    const makeFakeOnnx = (byteLen, tagByte) => {
+      const buf = Buffer.alloc(Math.max(32, byteLen), tagByte || 0x2a);
+      const hdr = Buffer.from([0x08, 0x08, 0x42, 0x04, 0x08, 0x00, 0x10, 0x11, 0x3a, 0x04, 0x12, 0x02, 0x67, 0x31]);
+      hdr.copy(buf, 0);
+      return buf;
+    };
+
+    // P27-A4: Concurrent PUT /api/admin/publish-model/v1/* enforces total quota reservation & aborted stream unlinks .tmp
+    const a4Tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'll-p27-a4-'));
+    const a4Pub = path.join(a4Tmp, 'pub');
+    const a4Rel = path.join(a4Tmp, 'rel');
+    const a4Mod = path.join(a4Tmp, 'models');
+    fs.mkdirSync(a4Pub, { recursive: true });
+    fs.mkdirSync(a4Rel, { recursive: true });
+    fs.mkdirSync(a4Mod, { recursive: true });
+    const a4Tok = 'tok_p27a4_' + crypto.randomBytes(8).toString('hex');
+    const a4Srv = createFlyEdgeServer({
+      publicDir: a4Pub,
+      releasesDir: a4Rel,
+      modelsDir: a4Mod,
+      publishToken: a4Tok,
+      maxModelPackBytes: 2048,
+      maxModelsTotalBytes: 3000
+    });
+    await new Promise((r) => a4Srv.listen(0, '127.0.0.1', r));
+    const a4Port = a4Srv.address().port;
+    try {
+      const buf1 = makeFakeOnnx(1800, 0x11);
+      const buf2 = makeFakeOnnx(1800, 0x22);
+      const slowPut = (fileName, payload) => new Promise((resolve, reject) => {
+        const req = http.request({
+          hostname: '127.0.0.1',
+          port: a4Port,
+          method: 'PUT',
+          path: `/api/publish/models/v1/${fileName}`,
+          headers: {
+            Authorization: `Bearer ${a4Tok}`,
+            'Content-Length': String(payload.length),
+            'X-Expected-SHA256': crypto.createHash('sha256').update(payload).digest('hex')
+          }
+        }, (res) => {
+          const chunks = [];
+          res.on('data', (c) => chunks.push(c));
+          res.on('end', () => resolve({ statusCode: res.statusCode, body: Buffer.concat(chunks).toString('utf8') }));
+        });
+        req.on('error', reject);
+        req.write(payload.subarray(0, 400));
+        setTimeout(() => req.end(payload.subarray(400)), 25);
+      });
+
+      const [r1, r2] = await Promise.all([
+        slowPut('mdx_net_guitar_int8.onnx', buf1),
+        slowPut('htdemucs_6s_int8.onnx', buf2)
+      ]);
+      const codes = [r1.statusCode, r2.statusCode].sort((a, b) => a - b);
+      assert.deepStrictEqual(codes, [200, 413], `P27-A4: concurrent uploads exceeding 3000B total quota must yield [200, 413], got ${JSON.stringify(codes)}`);
+
+      // Aborted mid-stream upload must leave zero .tmp.* orphan files
+      await new Promise((resolve) => {
+        const req = http.request({
+          hostname: '127.0.0.1',
+          port: a4Port,
+          method: 'PUT',
+          path: '/api/publish/models/v1/basic_pitch_int8.onnx',
+          headers: {
+            Authorization: `Bearer ${a4Tok}`,
+            'Content-Length': '512'
+          }
+        });
+        req.on('error', () => {});
+        req.write(makeFakeOnnx(128, 0x33));
+        setTimeout(() => {
+          req.destroy();
+          setTimeout(resolve, 40);
+        }, 15);
+      });
+
+      const v1Files = fs.existsSync(a4Mod) ? fs.readdirSync(a4Mod) : [];
+      assert.strictEqual(v1Files.filter((f) => f.includes('.tmp.')).length, 0,
+        `P27-A4: zero .tmp.* files may remain after quota rejection or aborted socket, got ${JSON.stringify(v1Files)}`);
+    } finally {
+      await new Promise((resolve) => {
+        let done = false;
+        const fin = () => { if (!done) { done = true; resolve(); } };
+        a4Srv.close(fin);
+        if (typeof a4Srv.closeAllConnections === 'function') a4Srv.closeAllConnections();
+        setTimeout(fin, 400);
+      });
+      fs.rmSync(a4Tmp, { recursive: true, force: true });
+    }
+
+    // P27-A5: publish-fly-models spillover prioritization, non-destructive --pack manifest merge, & PowerShell-safe GH commands
+    const a5Tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'll-p27-a5-'));
+    try {
+      fs.writeFileSync(path.join(a5Tmp, 'mdx_net_guitar_int8.onnx'), makeFakeOnnx(180, 0x41));
+      fs.writeFileSync(path.join(a5Tmp, 'htdemucs_6s_int8.onnx'), makeFakeOnnx(220, 0x42));
+      fs.writeFileSync(path.join(a5Tmp, 'basic_pitch_int8.onnx'), makeFakeOnnx(120, 0x43));
+      fs.writeFileSync(path.join(a5Tmp, 'tabcnn_fretnet_int8.onnx'), makeFakeOnnx(160, 0x44));
+
+      const drySpill = await publishFlyModels({
+        dryRun: true,
+        silent: true,
+        modelsDir: a5Tmp,
+        maxModelsTotalBytes: 450
+      });
+      assert.strictEqual(drySpill.ok, true);
+      assert(drySpill.spilledPacks.includes('BASIC_PITCH_INT8') && drySpill.spilledPacks.includes('TABCNN_FRETNET_INT8'),
+        'P27-A5: optional BASIC_PITCH_INT8 & TABCNN_FRETNET_INT8 must spill to GitHub Release when Fly quota fills');
+      assert(drySpill.flyPacks.some((p) => p.id === 'MDX_NET_GUITAR_INT8') && drySpill.flyPacks.some((p) => p.id === 'HTDEMUCS_6S_INT8'),
+        'P27-A5: mandatory !optionalOnFly INT8 packs must take priority on Fly volume ahead of optional packs');
+
+      // Non-destructive --pack subset merge preserves sibling pack entries
+      const subRes = await publishFlyModels({
+        dryRun: true,
+        silent: true,
+        modelsDir: a5Tmp,
+        packs: new Set(['BASIC_PITCH_INT8'])
+      });
+      assert(subRes.manifest.packs && subRes.manifest.packs.TABCNN_FRETNET_INT8 && subRes.manifest.packs.MDX_NET_GUITAR_INT8,
+        'P27-A5: --pack subset dry-run must preserve sibling pack metadata in models-manifest.json');
+
+      const ghCmds = buildGitHubReleaseCommands([{ filePath: path.join(a5Tmp, 'tabcnn_fretnet_int8.onnx') }], 'luthierlabsllc/luthierlabs-beta', 'models-v1');
+      assert(ghCmds.length === 2 && !ghCmds.some((c) => c.includes('||')), 'P27-A5: PowerShell-safe ghCommands must never use bash || chaining');
+    } finally {
+      fs.rmSync(a5Tmp, { recursive: true, force: true });
+    }
+
+    // P27-D2 & P27-D4: bumpSwBuildInRepo syncs ?v= across any app's index.html & isMetaOnlyFilePath filters youtube-scripts/ & docs/
+    assert.strictEqual(isMetaOnlyFilePath('youtube-scripts/guitarforge/01-overview.md'), true);
+    assert.strictEqual(isMetaOnlyFilePath('docs/architecture.md'), true);
+    assert.strictEqual(isMetaOnlyFilePath('src/app.js'), false);
+
+    const parsedBlocks = parseNonMetaGitCommitBlocks([
+      '===COMMIT===1111111|Docs: add YouTube script',
+      'youtube-scripts/toneforge/01-overview.md',
+      'TODO.md',
+      '===COMMIT===2222222|Fix: UPOLS stereo hot-swap',
+      'src/tf-live-scenes-fx.js'
+    ].join('\n'));
+    assert.strictEqual(parsedBlocks.length, 1);
+    assert.strictEqual(parsedBlocks[0].hash, '2222222');
+
+    const d2Tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'll-p27-d2-'));
+    try {
+      const { execFileSync } = require('child_process');
+      fs.mkdirSync(path.join(d2Tmp, 'www'), { recursive: true });
+      fs.writeFileSync(path.join(d2Tmp, 'package.json'), JSON.stringify({ name: 'tmp-d2', scripts: { 'sync:www': 'node -e 0' } }), 'utf8');
+      fs.writeFileSync(path.join(d2Tmp, 'sw.js'), "const CACHE_NAME = 'toneforge-neural-studio-v602';\n", 'utf8');
+      fs.writeFileSync(path.join(d2Tmp, 'index.html'), '<link rel="stylesheet" href="./styles.css?v=602"><script src="./src/app.js?v=602"></script>\n', 'utf8');
+      execFileSync('git', ['init'], { cwd: d2Tmp, stdio: 'ignore' });
+      execFileSync('git', ['config', 'user.email', 'test@luthierlabs.local'], { cwd: d2Tmp, stdio: 'ignore' });
+      execFileSync('git', ['config', 'user.name', 'Test'], { cwd: d2Tmp, stdio: 'ignore' });
+      execFileSync('git', ['add', '-A'], { cwd: d2Tmp, stdio: 'ignore' });
+      execFileSync('git', ['commit', '-m', 'init'], { cwd: d2Tmp, stdio: 'ignore' });
+      const bumped = bumpSwBuildInRepo({ appId: 'TONEFORGE', repoPath: d2Tmp, localSwBuild: 602, pubSwBuild: 602 });
+      assert.strictEqual(bumped.nextSw, 603);
+      const nextHtml = fs.readFileSync(path.join(d2Tmp, 'index.html'), 'utf8');
+      assert(nextHtml.includes('styles.css?v=603') && nextHtml.includes('app.js?v=603'),
+        `P27-D2: bumpSwBuildInRepo must sync ?v= query strings across all apps, got ${nextHtml}`);
+    } finally {
+      fs.rmSync(d2Tmp, { recursive: true, force: true });
+    }
+
+    ok('Pass-27 P27-A4/A5/D2/D4: Fly model quota reservation & aborted .tmp cleanup, spillover priority & non-destructive --pack merge, ?v= bump & meta-only commit filter');
+  }
+
   console.log(`\n[fly-edge-server.test] ALL ${passed} TEST GROUPS PASSED!`);
 }
 

@@ -652,9 +652,14 @@ function createFlyEdgeServer(opts) {
     });
 
     outStream.on('close', () => {
-      if (settled) return;
+      if (settled) {
+        safeUnlinkSync(tempPath);
+        safeUnlinkSync(`${tempPath}.sha256`);
+        return;
+      }
       if (!req.complete) {
         abortUpload(400, 'Incomplete upload stream');
+        safeUnlinkSync(tempPath);
         return;
       }
       settled = true;
@@ -676,11 +681,14 @@ function createFlyEdgeServer(opts) {
         }
       }
 
+      const tempShaPath = `${tempPath}.sha256`;
       try {
+        fs.writeFileSync(tempShaPath, `${sha256}  ${fileName}\n`, 'utf8');
         atomicRenameSync(tempPath, destPath);
-        fs.writeFileSync(`${destPath}.sha256`, `${sha256}  ${fileName}\n`, 'utf8');
+        atomicRenameSync(tempShaPath, `${destPath}.sha256`);
       } catch (_) {
         safeUnlinkSync(tempPath);
+        safeUnlinkSync(tempShaPath);
         return sendJson(res, 500, { ok: false, error: 'Failed to finalize release file' });
       }
 
@@ -695,6 +703,20 @@ function createFlyEdgeServer(opts) {
         sha256Short
       });
     });
+  }
+
+  const inFlightModelUploads = new Map();
+  let nextModelUploadSeq = 1;
+
+  function computeInFlightOtherOnnxBytes(excludeFileName, excludeUploadId) {
+    let sum = 0;
+    for (const [uid, info] of inFlightModelUploads.entries()) {
+      if (uid === excludeUploadId) continue;
+      if (!info || !info.isOnnx) continue;
+      if (excludeFileName && info.fileName === excludeFileName) continue;
+      sum += Math.max(0, Number(info.reservedBytes) || 0);
+    }
+    return sum;
   }
 
   function computeModelsOnnxQuotaBytes(excludeFileName) {
@@ -844,7 +866,9 @@ function createFlyEdgeServer(opts) {
     }
 
     const perFileLimit = isManifestJson ? Math.min(maxManifestBytes, 1024 * 1024) : maxModelPackBytes;
+    const uploadId = nextModelUploadSeq++;
     const existingOtherOnnxBytes = isOnnx ? computeModelsOnnxQuotaBytes(fileName) : 0;
+    const reservedOtherOnnxBytes = isOnnx ? computeInFlightOtherOnnxBytes(fileName, uploadId) : 0;
 
     const declaredLen = req.headers['content-length'] !== undefined ? Number(req.headers['content-length']) : null;
     if (declaredLen !== null && (!Number.isFinite(declaredLen) || declaredLen < 0)) {
@@ -858,7 +882,7 @@ function createFlyEdgeServer(opts) {
         error: `Model pack exceeds ${(perFileLimit / 1048576).toFixed(0)} MB per-pack Fly limit (host >50 MB FP16 packs on GitHub Releases)`
       }, { Connection: 'close' });
     }
-    if (isOnnx && declaredLen !== null && (existingOtherOnnxBytes + declaredLen) > maxModelsTotalBytes) {
+    if (isOnnx && declaredLen !== null && (existingOtherOnnxBytes + reservedOtherOnnxBytes + declaredLen) > maxModelsTotalBytes) {
       req.resume();
       return sendJson(res, 413, {
         ok: false,
@@ -879,8 +903,18 @@ function createFlyEdgeServer(opts) {
     }
     fs.mkdirSync(modelsV1Dir, { recursive: true });
 
+    const flightState = {
+      fileName,
+      isOnnx,
+      reservedBytes: isOnnx && declaredLen !== null ? declaredLen : 0
+    };
+    if (isOnnx) {
+      inFlightModelUploads.set(uploadId, flightState);
+    }
+
     const randSuffix = crypto.randomBytes(4).toString('hex');
     const tempPath = `${destPath}.tmp-${process.pid}-${Date.now()}-${randSuffix}`;
+    const tempShaPath = `${tempPath}.sha256`;
     const hash = crypto.createHash('sha256');
     const outStream = fs.createWriteStream(tempPath);
     const headScratch = Buffer.alloc(16);
@@ -888,11 +922,19 @@ function createFlyEdgeServer(opts) {
     let sizeBytes = 0;
     let settled = false;
 
+    function releaseFlightAndTemp() {
+      inFlightModelUploads.delete(uploadId);
+      safeUnlinkSync(tempPath);
+      safeUnlinkSync(tempShaPath);
+    }
+
     function abortModelUpload(statusCode, message) {
       if (settled) return;
       settled = true;
+      inFlightModelUploads.delete(uploadId);
       try { outStream.destroy(); } catch (_) {}
       safeUnlinkSync(tempPath);
+      safeUnlinkSync(tempShaPath);
       if (statusCode) {
         const extraHdrs = statusCode === 413 ? { Connection: 'close' } : {};
         sendJson(res, statusCode, { ok: false, error: message }, extraHdrs);
@@ -902,17 +944,23 @@ function createFlyEdgeServer(opts) {
     req.on('data', (chunk) => {
       if (settled) return;
       sizeBytes += chunk.length;
+      if (isOnnx && sizeBytes > flightState.reservedBytes) {
+        flightState.reservedBytes = sizeBytes;
+      }
       if (sizeBytes > perFileLimit) {
         req.pause();
         abortModelUpload(413, `Model pack exceeds ${(perFileLimit / 1048576).toFixed(0)} MB per-pack Fly limit`);
         req.resume();
         return;
       }
-      if (isOnnx && (existingOtherOnnxBytes + sizeBytes) > maxModelsTotalBytes) {
-        req.pause();
-        abortModelUpload(413, `Total /models/v1/ quota (${(maxModelsTotalBytes / 1048576).toFixed(0)} MB) exceeded`);
-        req.resume();
-        return;
+      if (isOnnx) {
+        const dynamicUsed = computeModelsOnnxQuotaBytes(fileName) + computeInFlightOtherOnnxBytes(fileName, uploadId) + sizeBytes;
+        if (dynamicUsed > maxModelsTotalBytes) {
+          req.pause();
+          abortModelUpload(413, `Total /models/v1/ quota (${(maxModelsTotalBytes / 1048576).toFixed(0)} MB) exceeded`);
+          req.resume();
+          return;
+        }
       }
       if (headFilled < 16) {
         const toCopy = Math.min(16 - headFilled, chunk.length);
@@ -936,9 +984,13 @@ function createFlyEdgeServer(opts) {
     });
 
     outStream.on('close', () => {
-      if (settled) return;
+      if (settled) {
+        releaseFlightAndTemp();
+        return;
+      }
       if (!req.complete) {
         abortModelUpload(400, 'Incomplete upload stream');
+        releaseFlightAndTemp();
         return;
       }
       settled = true;
@@ -946,18 +998,18 @@ function createFlyEdgeServer(opts) {
       if (isOnnx) {
         const hdrCheck = validateOnnxWireHeader(headScratch.subarray(0, headFilled), sizeBytes);
         if (!hdrCheck.valid) {
-          safeUnlinkSync(tempPath);
+          releaseFlightAndTemp();
           return sendJson(res, 422, { ok: false, error: hdrCheck.error });
         }
       } else if (isManifestJson) {
         try {
           const parsed = JSON.parse(fs.readFileSync(tempPath, 'utf8'));
           if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-            safeUnlinkSync(tempPath);
+            releaseFlightAndTemp();
             return sendJson(res, 422, { ok: false, error: 'models-manifest.json must be a JSON object' });
           }
         } catch (_) {
-          safeUnlinkSync(tempPath);
+          releaseFlightAndTemp();
           return sendJson(res, 400, { ok: false, error: 'Malformed models-manifest.json' });
         }
       }
@@ -969,7 +1021,7 @@ function createFlyEdgeServer(opts) {
           ? (sha256 === expectedShaRaw)
           : (sha256Short === expectedShaRaw);
         if (!matched) {
-          safeUnlinkSync(tempPath);
+          releaseFlightAndTemp();
           return sendJson(res, 422, {
             ok: false,
             error: 'SHA-256 verification failed',
@@ -979,11 +1031,25 @@ function createFlyEdgeServer(opts) {
         }
       }
 
+      // Atomic synchronous quota re-check right before rename (eliminates concurrent TOCTOU races)
+      if (isOnnx) {
+        const committedOtherBytes = computeModelsOnnxQuotaBytes(fileName);
+        if ((committedOtherBytes + sizeBytes) > maxModelsTotalBytes) {
+          releaseFlightAndTemp();
+          return sendJson(res, 413, {
+            ok: false,
+            error: `Total /models/v1/ quota (${(maxModelsTotalBytes / 1048576).toFixed(0)} MB) exceeded`
+          }, { Connection: 'close' });
+        }
+      }
+
       try {
+        fs.writeFileSync(tempShaPath, `${sha256}  ${fileName}\n`, 'utf8');
         atomicRenameSync(tempPath, destPath);
-        fs.writeFileSync(`${destPath}.sha256`, `${sha256}  ${fileName}\n`, 'utf8');
+        atomicRenameSync(tempShaPath, `${destPath}.sha256`);
+        inFlightModelUploads.delete(uploadId);
       } catch (_) {
-        safeUnlinkSync(tempPath);
+        releaseFlightAndTemp();
         return sendJson(res, 500, { ok: false, error: 'Failed to finalize model pack file' });
       }
 

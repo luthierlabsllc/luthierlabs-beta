@@ -387,35 +387,24 @@ function parseSwBuildFromFile(swPath) {
 }
 
 function isMetaOnlyFilePath(filePath) {
-  const f = String(filePath || '').replace(/\\/g, '/').trim();
+  let f = String(filePath || '').replace(/\\/g, '/').trim();
+  if (f.includes(' -> ')) f = f.split(' -> ').pop().trim();
+  if (f.startsWith('"') && f.endsWith('"')) f = f.slice(1, -1);
   if (!f) return true;
   return (
     f === 'TODO.md' ||
     f === 'GEMINI.md' ||
     f === 'README.md' ||
-    f.startsWith('.github/') ||
-    f.startsWith('.agents/')
+    f === '.github' || f.startsWith('.github/') ||
+    f === '.agents' || f.startsWith('.agents/') ||
+    f === 'youtube-scripts' || f.startsWith('youtube-scripts/') ||
+    f === 'docs' || f.startsWith('docs/')
   );
 }
 
-function readGitCommitsAheadList(repoPath) {
-  const raw = runCmd('git', ['log', 'origin/main..HEAD', '--pretty=format:%s'], repoPath, true);
+function parseNonMetaGitCommitBlocks(raw) {
   if (!raw) return [];
-  return raw.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
-}
-
-function readUnbuiltCommitsSincePublished(repoPath, pubUpdatedAtIso) {
-  const pubMs = pubUpdatedAtIso ? Date.parse(pubUpdatedAtIso) : NaN;
-  if (!Number.isFinite(pubMs)) return [];
-  const sinceIso = new Date(pubMs + 90 * 1000).toISOString();
-  const raw = runCmd(
-    'git',
-    ['log', '--no-merges', `--since=${sinceIso}`, '--pretty=format:===COMMIT===%h|%s', '--name-only'],
-    repoPath,
-    true
-  );
-  if (!raw) return [];
-  const blocks = raw.split('===COMMIT===').map((b) => b.trim()).filter(Boolean);
+  const blocks = String(raw).split('===COMMIT===').map((b) => b.trim()).filter(Boolean);
   const out = [];
   for (const block of blocks) {
     const lines = block.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
@@ -426,10 +415,34 @@ function readUnbuiltCommitsSincePublished(repoPath, pubUpdatedAtIso) {
     const files = lines.slice(1);
     const hasAppCode = files.length === 0 || files.some((fp) => !isMetaOnlyFilePath(fp));
     if (!hasAppCode) continue;
-    if (/^(?:SW cache v\d+\s*\+\s*www mirror sync|chore\(sw\):|chore\(release\): bump SW)/i.test(subject)) continue;
     out.push({ hash, subject });
   }
   return out;
+}
+
+function readGitCommitsAheadList(repoPath) {
+  const raw = runCmd(
+    'git',
+    ['-c', 'core.quotepath=false', 'log', 'origin/main..HEAD', '--pretty=format:===COMMIT===%h|%s', '--name-only'],
+    repoPath,
+    true
+  );
+  return parseNonMetaGitCommitBlocks(raw).map((c) => c.subject).filter(Boolean);
+}
+
+function readUnbuiltCommitsSincePublished(repoPath, pubUpdatedAtIso) {
+  const pubMs = pubUpdatedAtIso ? Date.parse(pubUpdatedAtIso) : NaN;
+  if (!Number.isFinite(pubMs)) return [];
+  const sinceIso = new Date(pubMs + 90 * 1000).toISOString();
+  const raw = runCmd(
+    'git',
+    ['-c', 'core.quotepath=false', 'log', '--no-merges', `--since=${sinceIso}`, '--pretty=format:===COMMIT===%h|%s', '--name-only'],
+    repoPath,
+    true
+  );
+  return parseNonMetaGitCommitBlocks(raw).filter(
+    (c) => !/^(?:SW cache v\d+\s*\+\s*www mirror sync|chore\(sw\):|chore\(release\): bump SW)/i.test(c.subject)
+  );
 }
 
 function bumpDesktopShellSeqIfNeeded(guitarForgeRepoPath, manifest, opts) {
@@ -477,17 +490,21 @@ function bumpSwBuildInRepo(target, manifest, opts) {
   fs.writeFileSync(swPath, nextSwSrc, 'utf8');
 
   let bumpedShellSeq = null;
-  if (target.appId === 'GUITARFORGE') {
-    for (const htmlFile of ['index.html', 'quartet-hub.html']) {
-      const hp = path.join(target.repoPath, htmlFile);
-      if (!fs.existsSync(hp)) continue;
-      let html = fs.readFileSync(hp, 'utf8');
+  const htmlTargets = target.appId === 'GUITARFORGE' ? ['index.html', 'quartet-hub.html'] : ['index.html'];
+  for (const htmlFile of htmlTargets) {
+    const hp = path.join(target.repoPath, htmlFile);
+    if (!fs.existsSync(hp)) continue;
+    let html = fs.readFileSync(hp, 'utf8');
+    html = html.replace(/(\.(?:js|css)\?v=)\d+(?=["'\s>])/g, `$1${nextSw}`);
+    if (target.appId === 'GUITARFORGE') {
       html = html
         .replace(new RegExp(`\\?v=${oldSw}\\b`, 'g'), `?v=${nextSw}`)
         .replace(new RegExp(`data-gf-build="${oldSw}"`, 'g'), `data-gf-build="${nextSw}"`)
         .replace(new RegExp(`Build ${oldSw}(?=<)`, 'g'), `Build ${nextSw}`);
-      fs.writeFileSync(hp, html, 'utf8');
     }
+    fs.writeFileSync(hp, html, 'utf8');
+  }
+  if (target.appId === 'GUITARFORGE') {
     const seqRes = bumpDesktopShellSeqIfNeeded(target.repoPath, manifest, opts);
     if (seqRes && seqRes.changed) bumpedShellSeq = seqRes.nextSeq;
   }
@@ -509,6 +526,7 @@ function bumpSwBuildInRepo(target, manifest, opts) {
   target.headSha = runCmd('git', ['rev-parse', 'HEAD'], target.repoPath);
   target.shortSha = target.headSha.slice(0, 7);
   target.commitsAhead = (target.commitsAhead || 0) + 1;
+  target.rawCommitsAhead = (target.rawCommitsAhead || 0) + 1;
   return { oldSw, nextSw, bumpedShellSeq };
 }
 
@@ -525,17 +543,20 @@ function inspectRepoGitState(spec, manifest) {
   const hasUpstream = Boolean(runCmd('git', ['rev-parse', '--verify', '--quiet', 'origin/main'], repoPath, true));
   let commitsBehind = 0;
   let commitsAhead = 0;
+  let rawCommitsAhead = 0;
   let aheadSubjects = [];
   if (hasUpstream) {
     const counts = runCmd('git', ['rev-list', '--left-right', '--count', 'origin/main...HEAD'], repoPath);
     const [behindStr, aheadStr] = (counts || '0\t0').split(/\s+/);
     commitsBehind = parseInt(behindStr, 10) || 0;
-    commitsAhead = parseInt(aheadStr, 10) || 0;
-    aheadSubjects = commitsAhead > 0 ? readGitCommitsAheadList(repoPath) : [];
+    rawCommitsAhead = parseInt(aheadStr, 10) || 0;
+    aheadSubjects = rawCommitsAhead > 0 ? readGitCommitsAheadList(repoPath) : [];
+    commitsAhead = aheadSubjects.length;
   } else if (headSha) {
-    commitsAhead = parseInt(runCmd('git', ['rev-list', '--count', 'HEAD'], repoPath, true) || '0', 10) || 0;
-    const rawSubjects = runCmd('git', ['log', '-n', '20', '--pretty=format:%s'], repoPath, true);
-    aheadSubjects = rawSubjects ? rawSubjects.split(/\r?\n/).map((s) => s.trim()).filter(Boolean) : [];
+    rawCommitsAhead = parseInt(runCmd('git', ['rev-list', '--count', 'HEAD'], repoPath, true) || '0', 10) || 0;
+    const rawBlocks = runCmd('git', ['-c', 'core.quotepath=false', 'log', '-n', '20', '--pretty=format:===COMMIT===%h|%s', '--name-only'], repoPath, true);
+    aheadSubjects = parseNonMetaGitCommitBlocks(rawBlocks).map((c) => c.subject).filter(Boolean);
+    commitsAhead = aheadSubjects.length || rawCommitsAhead;
   }
   const localSwBuild = parseSwBuildFromFile(path.join(repoPath, 'sw.js'));
   const pubApp = manifest.apps && manifest.apps[spec.appId];
@@ -557,6 +578,7 @@ function inspectRepoGitState(spec, manifest) {
     dirtySummary: dirty,
     commitsBehind,
     commitsAhead,
+    rawCommitsAhead,
     aheadSubjects,
     unbuiltCommits,
     pubUpdatedAt,
@@ -879,6 +901,7 @@ async function main() {
         runCmd('git', ['add', 'desktop/preload.js', 'desktop/live-pillar-updater.js'], gfRepoPath);
         runCmd('git', ['commit', '-m', `chore(desktop): bump Desktop shellSeq to ${seqRes.nextSeq}`], gfRepoPath);
         gfTarget.commitsAhead = (gfTarget.commitsAhead || 0) + 1;
+        gfTarget.rawCommitsAhead = (gfTarget.rawCommitsAhead || 0) + 1;
         gfTarget.headSha = runCmd('git', ['rev-parse', 'HEAD'], gfRepoPath);
         gfTarget.shortSha = gfTarget.headSha.slice(0, 7);
       } catch (_eCommitSeq) {}
@@ -928,8 +951,9 @@ async function main() {
       if (!opts.skipPush) {
         console.log('\n=== Step 2: Pushing Targeted Repos to origin/main (0 GitHub Actions Triggered, Zero v* Tags) ===');
         for (const t of toBuild) {
-          if (t.commitsAhead > 0) {
-            console.log(`→ Pushing ${t.dir} (${t.commitsAhead} commits ahead) -> ${t.ghRepo} main...`);
+          const pushAhead = Math.max(t.commitsAhead || 0, t.rawCommitsAhead || 0);
+          if (pushAhead > 0) {
+            console.log(`→ Pushing ${t.dir} (${pushAhead} commits ahead) -> ${t.ghRepo} main...`);
             runCmd('git', t.hasUpstream === false ? ['push', '-u', 'origin', 'main'] : ['push', 'origin', 'main'], t.repoPath);
           } else {
             console.log(`= ${t.dir} already pushed to origin/main (${t.shortSha}).`);
@@ -1170,7 +1194,10 @@ module.exports = {
   stageStandaloneLuthierEqApk,
   buildReleaseNotesMap,
   bumpSwBuildInRepo,
-  graduatePublishedUpcomingDetails
+  graduatePublishedUpcomingDetails,
+  isMetaOnlyFilePath,
+  parseNonMetaGitCommitBlocks,
+  readGitCommitsAheadList
 };
 
 if (require.main === module) {

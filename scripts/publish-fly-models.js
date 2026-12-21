@@ -240,9 +240,79 @@ function buildGitHubReleaseCommands(ghItems, ghRepo, ghTag) {
   const tag = ghTag || DEFAULT_GH_TAG;
   const quotedFiles = ghItems.map((it) => `"${it.filePath}"`).join(' ');
   return [
-    `gh release view ${tag} -R ${repo} >nul 2>&1 || gh release create ${tag} -R ${repo} --title "LuthierLabs Neural ONNX Models (${tag})" --notes "Pre-trained FP16 & INT8 ONNX model packs for LuthierLabs Suite"`,
+    `gh release view ${tag} -R ${repo} *> $null; if ($LASTEXITCODE -ne 0) { gh release create ${tag} -R ${repo} --title "LuthierLabs Neural ONNX Models (${tag})" --notes "Pre-trained FP16 & INT8 ONNX model packs for LuthierLabs Suite" }`,
     `gh release upload ${tag} ${quotedFiles} --clobber -R ${repo}`
   ];
+}
+
+function fetchRemoteModelsManifestSafe(baseUrl, timeoutMs) {
+  return new Promise((resolve) => {
+    let parsed;
+    try {
+      parsed = new URL(`${String(baseUrl).replace(/\/+$/, '')}/models/v1/models-manifest.json`);
+    } catch (_) {
+      resolve(null);
+      return;
+    }
+    const transport = parsed.protocol === 'https:' ? https : http;
+    const req = transport.get(parsed, { timeout: timeoutMs || 4000 }, (res) => {
+      if (res.statusCode !== 200) {
+        res.resume();
+        resolve(null);
+        return;
+      }
+      const chunks = [];
+      let total = 0;
+      res.on('data', (c) => {
+        total += c.length;
+        if (total <= 1024 * 1024) chunks.push(c);
+      });
+      res.on('end', () => {
+        try {
+          const obj = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+          resolve(obj && typeof obj === 'object' && !Array.isArray(obj) ? obj : null);
+        } catch (_) {
+          resolve(null);
+        }
+      });
+    });
+    req.on('timeout', () => { req.destroy(); resolve(null); });
+    req.on('error', () => resolve(null));
+  });
+}
+
+function buildDefaultPackManifestMap(baseUrl, ghBaseUrl) {
+  const out = {};
+  for (const spec of HYBRID_MODEL_PACKS) {
+    const isFly = spec.hosting === 'FLY';
+    out[spec.id] = {
+      id: spec.id,
+      fileName: spec.fileName,
+      hosting: spec.hosting,
+      role: spec.role,
+      sizeBytes: Math.round((Number(spec.approxSizeMb) || 0) * 1048576),
+      sizeMb: +(Number(spec.approxSizeMb) || 0).toFixed(2),
+      sha256: '',
+      sourceUrl: isFly ? `${baseUrl}/models/v1/${spec.fileName}` : `${ghBaseUrl}/${spec.fileName}`,
+      fallbackUrl: `${ghBaseUrl}/${spec.fileName}`
+    };
+  }
+  return out;
+}
+
+function normalizeExistingPacksMap(manifestCandidate) {
+  const out = {};
+  if (!manifestCandidate || typeof manifestCandidate !== 'object') return out;
+  if (manifestCandidate.packs && typeof manifestCandidate.packs === 'object' && !Array.isArray(manifestCandidate.packs)) {
+    for (const [k, v] of Object.entries(manifestCandidate.packs)) {
+      if (v && typeof v === 'object') out[v.id || k] = Object.assign({}, v);
+    }
+  } else if (Array.isArray(manifestCandidate.packs)) {
+    for (const v of manifestCandidate.packs) {
+      if (v && typeof v === 'object' && v.id) out[v.id] = Object.assign({}, v);
+    }
+  }
+  return out;
 }
 
 async function publishFlyModels(rawOpts) {
@@ -267,15 +337,41 @@ async function publishFlyModels(rawOpts) {
     throw new Error('Missing Fly publishToken (set LL_FLY_PUBLISH_TOKEN or .tigris-local/fly-publish.json)');
   }
 
+  const maxModelPackBytes = Number(opts.maxModelPackBytes) > 0 ? Number(opts.maxModelPackBytes) : DEFAULT_MAX_MODEL_PACK_BYTES;
+  const maxModelsTotalBytes = Number(opts.maxModelsTotalBytes) > 0 ? Number(opts.maxModelsTotalBytes) : DEFAULT_MAX_MODELS_TOTAL_BYTES;
+  const isFilteredPackSubset = Boolean(opts.packs && opts.packs.size > 0);
+
   const selectedSpecs = HYBRID_MODEL_PACKS.filter((spec) => {
-    if (!opts.packs || opts.packs.size === 0) return true;
+    if (!isFilteredPackSubset) return true;
     return opts.packs.has(spec.id) || opts.packs.has(spec.fileName.toUpperCase());
   });
 
+  // Load baseline sibling pack metadata when `--pack` filters a subset so sibling entries are preserved
+  let baselinePacks = {};
+  if (isFilteredPackSubset) {
+    baselinePacks = buildDefaultPackManifestMap(baseUrl, ghBaseUrl);
+  }
+  const localManifestPath = path.join(opts.modelsDir, 'models-manifest.json');
+  if (fs.existsSync(localManifestPath)) {
+    try {
+      const localObj = JSON.parse(fs.readFileSync(localManifestPath, 'utf8'));
+      Object.assign(baselinePacks, normalizeExistingPacksMap(localObj));
+    } catch (_) {}
+  }
+  if (opts.existingManifest && typeof opts.existingManifest === 'object') {
+    Object.assign(baselinePacks, normalizeExistingPacksMap(opts.existingManifest));
+  } else if (!opts.dryRun && isFilteredPackSubset) {
+    const remoteManifest = await fetchRemoteModelsManifestSafe(baseUrl, 4000);
+    if (remoteManifest) {
+      Object.assign(baselinePacks, normalizeExistingPacksMap(remoteManifest));
+    }
+  }
+
   const flyUploads = [];
   const ghUploads = [];
+  const spilledPacks = [];
   const missingPacks = [];
-  let totalFlyOnnxBytes = 0;
+  const inspectedSpecs = [];
 
   for (const spec of selectedSpecs) {
     const fp = path.join(opts.modelsDir, spec.fileName);
@@ -288,48 +384,99 @@ async function publishFlyModels(rawOpts) {
       throw new Error(`Invalid ONNX header in ${fp}: ${hdr.error}`);
     }
     const digest = await computeFileSha256Streaming(fp);
-    const entry = {
-      id: spec.id,
-      fileName: spec.fileName,
-      filePath: fp,
-      hosting: spec.hosting,
-      role: spec.role,
-      sizeBytes: digest.sizeBytes,
-      sizeMb: digest.sizeMb,
-      sha256: digest.sha256,
-      sha256Short: digest.sha256Short,
-      sourceUrl: spec.hosting === 'FLY'
-        ? `${baseUrl}/models/v1/${spec.fileName}`
-        : `${ghBaseUrl}/${spec.fileName}`,
-      fallbackUrl: spec.hosting === 'FLY'
-        ? `${ghBaseUrl}/${spec.fileName}`
-        : ''
-    };
+    inspectedSpecs.push({ spec, fp, digest });
+  }
 
-    if (spec.hosting === 'FLY') {
-      if (entry.sizeBytes > DEFAULT_MAX_MODEL_PACK_BYTES) {
-        throw new Error(`${spec.fileName} (${entry.sizeMb} MB) exceeds 50 MB Fly per-pack guard`);
+  // Reserve quota from non-selected existing Fly packs when running `--pack <ID>` subset updates
+  const selectedIdSet = new Set(inspectedSpecs.map((x) => x.spec.id));
+  let totalFlyOnnxBytes = 0;
+  if (isFilteredPackSubset) {
+    for (const [pid, prev] of Object.entries(baselinePacks)) {
+      if (selectedIdSet.has(pid)) continue;
+      if (prev && prev.hosting === 'FLY' && prev.sha256 && Number(prev.sizeBytes) > 0) {
+        totalFlyOnnxBytes += Number(prev.sizeBytes);
       }
-      totalFlyOnnxBytes += entry.sizeBytes;
-      if (totalFlyOnnxBytes > DEFAULT_MAX_MODELS_TOTAL_BYTES) {
-        throw new Error(`Selected Fly ONNX packs (${(totalFlyOnnxBytes / 1048576).toFixed(2)} MB) exceed 50 MB Fly /models/v1/ quota`);
-      }
-      flyUploads.push(entry);
-    } else {
-      ghUploads.push(entry);
     }
   }
 
-  const manifestObj = {
-    schema: 'luthierlabs-models-manifest/v1',
-    updatedAt: new Date().toISOString(),
-    flyBaseUrl: `${baseUrl}/models/v1`,
-    githubReleaseUrl: ghBaseUrl,
-    totalFlyOnnxBytes,
-    packs: {}
-  };
+  // Prioritize mandatory `!optionalOnFly` Fly INT8 packs first, then spill `optionalOnFly` overflow to GitHub Releases
+  const orderedInspected = inspectedSpecs.slice().sort((a, b) => {
+    const aOpt = a.spec.optionalOnFly ? 1 : 0;
+    const bOpt = b.spec.optionalOnFly ? 1 : 0;
+    return aOpt - bOpt;
+  });
+
+  const placementById = new Map();
+  for (const item of orderedInspected) {
+    const { spec, fp, digest } = item;
+    if (spec.hosting === 'FLY') {
+      const exceedsPackCap = digest.sizeBytes > maxModelPackBytes;
+      const exceedsTotalQuota = (totalFlyOnnxBytes + digest.sizeBytes) > maxModelsTotalBytes;
+      if (exceedsPackCap || exceedsTotalQuota) {
+        if (spec.optionalOnFly) {
+          spilledPacks.push(spec.id);
+          placementById.set(spec.id, {
+            id: spec.id,
+            fileName: spec.fileName,
+            filePath: fp,
+            hosting: 'GITHUB_RELEASE',
+            spilledFromFly: true,
+            role: spec.role,
+            sizeBytes: digest.sizeBytes,
+            sizeMb: digest.sizeMb,
+            sha256: digest.sha256,
+            sha256Short: digest.sha256Short,
+            sourceUrl: `${ghBaseUrl}/${spec.fileName}`,
+            fallbackUrl: `${ghBaseUrl}/${spec.fileName}`
+          });
+          continue;
+        }
+        if (exceedsPackCap) {
+          throw new Error(`${spec.fileName} (${digest.sizeMb} MB) exceeds ${(maxModelPackBytes / 1048576).toFixed(0)} MB Fly per-pack guard`);
+        }
+        throw new Error(`Selected Fly ONNX packs (${((totalFlyOnnxBytes + digest.sizeBytes) / 1048576).toFixed(2)} MB) exceed ${(maxModelsTotalBytes / 1048576).toFixed(0)} MB Fly /models/v1/ quota`);
+      }
+      totalFlyOnnxBytes += digest.sizeBytes;
+      placementById.set(spec.id, {
+        id: spec.id,
+        fileName: spec.fileName,
+        filePath: fp,
+        hosting: 'FLY',
+        role: spec.role,
+        sizeBytes: digest.sizeBytes,
+        sizeMb: digest.sizeMb,
+        sha256: digest.sha256,
+        sha256Short: digest.sha256Short,
+        sourceUrl: `${baseUrl}/models/v1/${spec.fileName}`,
+        fallbackUrl: `${ghBaseUrl}/${spec.fileName}`
+      });
+    } else {
+      placementById.set(spec.id, {
+        id: spec.id,
+        fileName: spec.fileName,
+        filePath: fp,
+        hosting: spec.hosting,
+        role: spec.role,
+        sizeBytes: digest.sizeBytes,
+        sizeMb: digest.sizeMb,
+        sha256: digest.sha256,
+        sha256Short: digest.sha256Short,
+        sourceUrl: `${ghBaseUrl}/${spec.fileName}`,
+        fallbackUrl: ''
+      });
+    }
+  }
+
+  for (const item of inspectedSpecs) {
+    const entry = placementById.get(item.spec.id);
+    if (!entry) continue;
+    if (entry.hosting === 'FLY') flyUploads.push(entry);
+    else ghUploads.push(entry);
+  }
+
+  const mergedPacks = Object.assign({}, baselinePacks);
   for (const item of flyUploads.concat(ghUploads)) {
-    manifestObj.packs[item.id] = {
+    mergedPacks[item.id] = {
       id: item.id,
       fileName: item.fileName,
       hosting: item.hosting,
@@ -341,6 +488,15 @@ async function publishFlyModels(rawOpts) {
       fallbackUrl: item.fallbackUrl
     };
   }
+
+  const manifestObj = {
+    schema: 'luthierlabs-models-manifest/v1',
+    updatedAt: new Date().toISOString(),
+    flyBaseUrl: `${baseUrl}/models/v1`,
+    githubReleaseUrl: ghBaseUrl,
+    totalFlyOnnxBytes,
+    packs: mergedPacks
+  };
   const manifestBuf = Buffer.from(JSON.stringify(manifestObj, null, 2) + '\n', 'utf8');
   const manifestSha = crypto.createHash('sha256').update(manifestBuf).digest('hex');
 
@@ -377,7 +533,7 @@ async function publishFlyModels(rawOpts) {
       uploadedFly.push(upRes);
     }
 
-    if (flyUploads.length > 0 || (opts.packs === null && ghUploads.length > 0)) {
+    if (flyUploads.length > 0 || ghUploads.length > 0) {
       await streamPutFlyModelPack({
         baseUrl,
         fileName: 'models-manifest.json',
@@ -419,6 +575,7 @@ async function publishFlyModels(rawOpts) {
     totalFlyOnnxBytes,
     flyPacks: flyUploads,
     ghPacks: ghUploads,
+    spilledPacks,
     missingPacks,
     ghCommands,
     manifest: manifestObj,

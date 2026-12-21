@@ -39,28 +39,47 @@ function parseSwBuild(swPath) {
 }
 
 function isMetaOnlyFilePath(filePath) {
-  const f = String(filePath || '').replace(/\\/g, '/').trim();
+  let f = String(filePath || '').replace(/\\/g, '/').trim();
+  if (f.includes(' -> ')) f = f.split(' -> ').pop().trim();
+  if (f.startsWith('"') && f.endsWith('"')) f = f.slice(1, -1);
   if (!f) return true;
   return (
     f === 'TODO.md' ||
     f === 'GEMINI.md' ||
     f === 'README.md' ||
-    f.startsWith('.github/') ||
-    f.startsWith('.agents/')
+    f === '.github' || f.startsWith('.github/') ||
+    f === '.agents' || f.startsWith('.agents/') ||
+    f === 'youtube-scripts' || f.startsWith('youtube-scripts/') ||
+    f === 'docs' || f.startsWith('docs/')
   );
+}
+
+function parseNonMetaCommitLogBlocks(out) {
+  if (!out) return [];
+  const blocks = String(out).split('===COMMIT===').map((b) => b.trim()).filter(Boolean);
+  const results = [];
+  for (const block of blocks) {
+    const lines = block.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+    if (!lines.length) continue;
+    const [hash, dateIso, ...rest] = lines[0].split('|');
+    const subject = rest.join('|').trim();
+    const files = lines.slice(1);
+    const hasAppCodeChange = files.length === 0 || files.some((fp) => !isMetaOnlyFilePath(fp));
+    if (!hasAppCodeChange) continue;
+    if (/^(?:SW cache v\d+\s*\+\s*www mirror sync|chore\(sw\):|chore\(release\): bump SW)/i.test(subject)) continue;
+    results.push({ hash: (hash || '').trim(), dateIso: (dateIso || '').trim(), subject });
+  }
+  return results;
 }
 
 function readGitCommitsAhead(repoPath) {
   try {
-    const out = execFileSync('git', ['-C', repoPath, 'log', 'origin/main..HEAD', '--pretty=format:%h|%cI|%s'], {
-      encoding: 'utf8',
-      stdio: ['ignore', 'pipe', 'ignore']
-    }).trim();
-    if (!out) return [];
-    return out.split(/\r?\n/).filter(Boolean).map((line) => {
-      const [hash, dateIso, ...rest] = line.split('|');
-      return { hash: hash.trim(), dateIso: (dateIso || '').trim(), subject: rest.join('|').trim() };
-    });
+    const out = execFileSync(
+      'git',
+      ['-C', repoPath, '-c', 'core.quotepath=false', 'log', 'origin/main..HEAD', '--pretty=format:===COMMIT===%h|%cI|%s', '--name-only'],
+      { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }
+    ).trim();
+    return parseNonMetaCommitLogBlocks(out);
   } catch {
     return [];
   }
@@ -73,24 +92,10 @@ function readGitCommitsSincePublished(repoPath, pubUpdatedAtIso) {
   try {
     const out = execFileSync(
       'git',
-      ['-C', repoPath, 'log', '--no-merges', `--since=${sinceIso}`, '--pretty=format:===COMMIT===%h|%cI|%s', '--name-only'],
+      ['-C', repoPath, '-c', 'core.quotepath=false', 'log', '--no-merges', `--since=${sinceIso}`, '--pretty=format:===COMMIT===%h|%cI|%s', '--name-only'],
       { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }
     ).trim();
-    if (!out) return [];
-    const blocks = out.split('===COMMIT===').map((b) => b.trim()).filter(Boolean);
-    const results = [];
-    for (const block of blocks) {
-      const lines = block.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
-      if (!lines.length) continue;
-      const [hash, dateIso, ...rest] = lines[0].split('|');
-      const subject = rest.join('|').trim();
-      const files = lines.slice(1);
-      const hasAppCodeChange = files.length === 0 || files.some((fp) => !isMetaOnlyFilePath(fp));
-      if (!hasAppCodeChange) continue;
-      if (/^(?:SW cache v\d+\s*\+\s*www mirror sync|chore\(sw\):|chore\(release\): bump SW)/i.test(subject)) continue;
-      results.push({ hash: (hash || '').trim(), dateIso: (dateIso || '').trim(), subject });
-    }
-    return results;
+    return parseNonMetaCommitLogBlocks(out);
   } catch {
     return [];
   }
@@ -98,7 +103,7 @@ function readGitCommitsSincePublished(repoPath, pubUpdatedAtIso) {
 
 function hasDirtyAppSource(repoPath) {
   try {
-    const out = execFileSync('git', ['-C', repoPath, 'status', '--porcelain'], {
+    const out = execFileSync('git', ['-C', repoPath, '-c', 'core.quotepath=false', 'status', '--porcelain'], {
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'ignore']
     }).trim();
@@ -224,4 +229,4 @@ if (require.main === module) {
   syncUpcoming();
 }
 
-module.exports = { SUITE_REPOS, parseSwBuild, normalizeCuratedAppItems, syncUpcoming };
+module.exports = { SUITE_REPOS, parseSwBuild, isMetaOnlyFilePath, parseNonMetaCommitLogBlocks, normalizeCuratedAppItems, syncUpcoming };

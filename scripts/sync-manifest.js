@@ -259,29 +259,56 @@ function readCuratedUpcomingNotes(appId, detailsObj) {
   }));
 }
 
-function readRepoCommitNotesSince(repoDirName, sinceIso, maxCount) {
-  const repoPath = path.join(PROJECTS_DIR, repoDirName);
+function isMetaOnlyFilePath(filePath) {
+  let f = String(filePath || '').replace(/\\/g, '/').trim();
+  if (f.includes(' -> ')) f = f.split(' -> ').pop().trim();
+  if (f.startsWith('"') && f.endsWith('"')) f = f.slice(1, -1);
+  if (!f) return true;
+  return (
+    f === 'TODO.md' ||
+    f === 'GEMINI.md' ||
+    f === 'README.md' ||
+    f === '.github' || f.startsWith('.github/') ||
+    f === '.agents' || f.startsWith('.agents/') ||
+    f === 'youtube-scripts' || f.startsWith('youtube-scripts/') ||
+    f === 'docs' || f.startsWith('docs/')
+  );
+}
+
+function parseNonMetaCommitNotesFromLog(raw, maxCount) {
+  if (!raw) return [];
+  const cap = maxCount || MAX_NOTES;
+  const blocks = String(raw).split('===COMMIT===').map((b) => b.trim()).filter(Boolean);
+  const notes = [];
+  for (const block of blocks) {
+    const lines = block.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+    if (!lines.length) continue;
+    const idx = lines[0].indexOf('|');
+    const subj = idx >= 0 ? lines[0].slice(idx + 1) : lines[0];
+    const files = lines.slice(1);
+    const hasAppCode = files.length === 0 || files.some((fp) => !isMetaOnlyFilePath(fp));
+    if (!hasAppCode) continue;
+    const cleaned = cleanCommitSubject(subj);
+    if (cleaned) notes.push(cleaned);
+    if (notes.length >= cap) break;
+  }
+  return cleanNotes(notes);
+}
+
+function readRepoCommitNotesSince(repoDirName, sinceIso, maxCount, repoPathOverride) {
+  const repoPath = repoPathOverride || path.join(PROJECTS_DIR, repoDirName);
   if (!fs.existsSync(repoPath) || !fs.existsSync(path.join(repoPath, '.git'))) return [];
   const cap = maxCount || MAX_NOTES;
   try {
-    const args = ['-C', repoPath, 'log', '--no-merges', '-n', '12', '--pretty=format:%cI|%s'];
+    const args = ['-C', repoPath, '-c', 'core.quotepath=false', 'log', '--no-merges', '-n', '20', '--pretty=format:===COMMIT===%cI|%s', '--name-only'];
     if (sinceIso) {
       const sinceMs = Date.parse(sinceIso);
       if (Number.isFinite(sinceMs)) {
-        args.splice(3, 0, `--since=${new Date(sinceMs + 90 * 1000).toISOString()}`);
+        args.splice(5, 0, `--since=${new Date(sinceMs + 90 * 1000).toISOString()}`);
       }
     }
     const raw = execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
-    if (!raw) return [];
-    const notes = [];
-    for (const line of raw.split(/\r?\n/)) {
-      const idx = line.indexOf('|');
-      const subj = idx >= 0 ? line.slice(idx + 1) : line;
-      const cleaned = cleanCommitSubject(subj);
-      if (cleaned) notes.push(cleaned);
-      if (notes.length >= cap) break;
-    }
-    return cleanNotes(notes);
+    return parseNonMetaCommitNotesFromLog(raw, cap);
   } catch (_) {
     return [];
   }
@@ -720,6 +747,9 @@ module.exports = {
   detectBinaryMtimeDowngrade,
   cleanNotes,
   cleanCommitSubject,
+  isMetaOnlyFilePath,
+  parseNonMetaCommitNotesFromLog,
+  readRepoCommitNotesSince,
   resolveAutoNotesForApp,
   notesForApp,
   applyApkInfoToApp,

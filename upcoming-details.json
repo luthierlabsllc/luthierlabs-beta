@@ -36,6 +36,11 @@
         "tag": "7-STEM & TAB",
         "title": "7-Stem Routing, Auto-Tuning/Swing TabForge, Hum-to-TAB v2 & Synced A/B Audition",
         "detail": "7-stem unmerged Piano/Other isolator, 12-tuning & Viterbi swing/articulation transcription, <1 ms bar zone re-fingering, Karplus-Strong A/B audition, and grand-staff ScoreForge."
+      },
+      {
+        "tag": "PASS-27 HARDENING",
+        "title": "NaN-Proof NAM/FiLM SRC, Non-128 UPOLS Cab Streaming, PolyStereo Crossfade & SW Precache Lock",
+        "detail": "Hardened 44.1–192 kHz .NAMB-FiLM forwarding & NaN/reset prewarm, arbitrary-quantum & cab-bypass UPOLS convolver stability, polyStereo IR crossfades, A/B loop sync, and offline SW precache matching."
       }
     ],
     "LLABS_STUDIO": [
@@ -47,14 +52,19 @@
       {
         "tag": "DAW TABFORGE 2.0",
         "title": "Workstation TabForge Dock: Auto-Tuning, Bar Re-Fingering & Track/TAB A/B Audition",
-        "detail": "Unlocked AUDIO/MIDI_INST/DI_RIG TabForge dock with 12-tuning/A4/swing badge, per-bar confidence strip, <1 ms zone re-fingering, synced Karplus-Strong A/B audition, and Piano Roll .TAB export."
+        "detail": "Unlocked AUDIO/MIDI_INST/DI_RIG TabForge dock with 12-tuning/A4/swing badge, per-bar confidence strip, 1-based bar/capo re-fingering, synced Karplus-Strong A/B audition, and Piano Roll .TAB export."
+      },
+      {
+        "tag": "PASS-27 HARDENING",
+        "title": "7-Stem Sidecar v2.5 Parity, Articulation Decoder Lock, ModelVault IDB Recovery & SW Precache",
+        "detail": "Synced v2.5 7-stem warm sidecar, fixed TabForge PCM articulation & pickup-beat quantization, hardened OPFS/IndexedDB ModelVault badge hydration, and synced all 76 www/ modules."
       }
     ],
     "FRETFORGE": [
       {
         "tag": "HUMAN-GRADE TAB",
         "title": "Auto Concert-Pitch & 12-Tuning Detector, Viterbi Swing, Articulations & A/B Audition",
-        "detail": "Sub-cent A4=428–452 Hz & Drop-D/Eb/DADGAD detector, Viterbi Swing/Triplets, same-string 7b9r7/5h7p5/5/7/<12> articulations, <1 ms zone re-fingering, and synced Synth TAB vs. Stem A/B playback."
+        "detail": "Sub-cent A4=428–452 Hz & Drop-D/Eb/DADGAD detector, Viterbi Swing/Triplets, same-string 7b9r7/5h7p5/5/7/<12> articulations, Ukulele/Banjo/Capo zone re-fingering, and sample-locked A/B playback."
       },
       {
         "tag": "7-STEM & VAULT",
@@ -62,28 +72,28 @@
         "detail": "DUET-azimuth + melodic-contour + harmonic-comb Lead/Rhythm guitar isolator, unmerged 7-stem Piano/Other, OPFS/Fly.io INT8 ModelVault + local .ONNX import, and <15 ms 4-way LL_HarmonySolver + 3D Highway Chord HUD."
       },
       {
-        "tag": "AMP PARITY",
-        "title": "All 24 23-Layer NAM-A2 Heads, Full 21-Pedal DSP Parity & 4096-Tap Resampled Cabs",
-        "detail": "Upgraded FretForge practice amp worklet to all 21 SR-invariant ToneForge stompboxes, 24 23-layer NAM-A2 heads, native-rate .NAM resampling, and Dual-Parallel Stereo Native Amp bridge."
+        "tag": "AMP & PASS-27",
+        "title": "All 24 23-Layer NAM-A2 Heads, 21-Pedal Parity, 192 kHz SRC Fix & UPOLS Bypass Lock",
+        "detail": "Upgraded FretForge amp worklet to all 21 ToneForge pedals & 24 NAM-A2 heads with 44.1->192 kHz SRC chunk scaling, FiLM/tier forwarding, arbitrary-quantum UPOLS cab reset, and clean SongHero A/B audio lifecycle."
       }
     ],
     "GUITARFORGE": [
       {
         "tag": "AMPFORGE SPICE 2.0",
-        "title": "2-Port Reactive Speaker Z_spk(s), Closed-Loop NFB & OT B-H Core Hysteresis",
-        "detail": "Upgraded ll-ampforge.js Koren SPICE power section with reactive speaker cone resonance/voice-coil load, closed-loop Presence/Depth NFB, OT magnetic flux saturation, and 24-model NAM-A2 distiller."
+        "title": "2-Port Reactive Speaker Z_spk(s), Closed-Loop NFB/OT Stability & Standalone .NAMB Inverter",
+        "detail": "Upgraded ll-ampforge.js Koren SPICE with reactive speaker load, stabilized high-NFB/OT-core LF phase margin (zero subnormals), and added standalone .NAMB/SlimmableContainer WaveNet support in ll-inverse-circuit.js."
       },
       {
-        "tag": "HYBRID ONNX & MIR",
-        "title": "C++17 DirectML Host, Hybrid Fly/GitHub Streaming Sidecar & Hum-to-TAB v2",
-        "detail": "Zero-Python C++17 ONNX/DirectML resident host, disk-streamed Fly INT8 + GitHub FP16 model installer, warm 7-stem Python sidecar, Hum-to-TAB v2, and articulation-coupled ll-fretboard-solver.js."
+        "tag": "HYBRID ONNX & DESKTOP",
+        "title": "Bundled C++17 DirectML Host (.EXE), Soft-Mask/UTF-16/TabCNN Engine & Hardened Sidecar",
+        "detail": "Bundled AVX2/DirectML ll_onnx_directml_host.exe into Desktop 2.0 with 6-stem soft-mask STFT, UTF-16 long-path & escape-safe JSON IPC, SSRF/UNC-hardened model installer, and crash-handler/SW hardening."
       }
     ],
     "PRECISION_STROBE": [
       {
-        "tag": "HUM-TO-TAB V2",
-        "title": "Synced Hum-to-TAB v2 Audio Upload, Variable Capture & Krumhansl Key Engine",
-        "detail": "Mirrored upgraded quartet-hum-to-tab.js supporting variable-length recording, WAV/MP3 import, A0–C8 vibrato-smoothed pitch tracking, and 7-instrument playable TAB formatting."
+        "tag": "HUM-TO-TAB & PASS-27",
+        "title": "Hum-to-TAB v2 Audio Upload, Default-Surface /setupscan Omnibox & Crash/SW Hardening",
+        "detail": "Mirrored Hum-to-TAB v2 (clean single-context riff audition, WAV/MP3 import, Krumhansl keys), fixed Focused-mode /setupscan Omnibox routing, early-boot crash diagnostics guard, and ETag-revalidated SW precache."
       }
     ]
   }
