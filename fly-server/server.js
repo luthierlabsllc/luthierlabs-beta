@@ -39,8 +39,27 @@ const APP_SUBDIRS = new Set([
   '/fretforge',
   '/precision-strobe',
   '/studio',
-  '/soundforge-eq'
+  '/luthiereq'
 ]);
+
+// SoundForge EQ was rebranded to LuthierEQ. Legacy /soundforge-eq/ links 301-redirect to /luthiereq/,
+// and its legacy service worker is replaced by a kill-switch that clears soundforge-eq-* caches and navigates clients.
+const RETIRED_SOUNDFORGE_PREFIX = '/soundforge-eq';
+const SOUNDFORGE_KILL_SWITCH_SW = [
+  "self.addEventListener('install', function () { self.skipWaiting(); });",
+  "self.addEventListener('activate', function (event) {",
+  "  event.waitUntil((async function () {",
+  "    try { var keys = await caches.keys(); await Promise.all(keys.filter(function (k) { return /soundforge[-_]?eq/i.test(k); }).map(function (k) { return caches.delete(k); })); } catch (e) {}",
+  "    try { await self.registration.unregister(); } catch (e) {}",
+  "    try { var wins = await self.clients.matchAll({ type: 'window' }); wins.forEach(function (c) { c.navigate('/luthiereq/'); }); } catch (e) {}",
+  "  })());",
+  "});"
+].join('\n') + '\n';
+
+function resolveRetiredSoundForgeLocation(pathname, rawSearch) {
+  const tail = String(pathname || '').slice(RETIRED_SOUNDFORGE_PREFIX.length).replace(/^\/+/, '');
+  return '/luthiereq/' + tail + String(rawSearch || '');
+}
 
 // EarForge was retired into FretForge as the Ear Gym. Old /earforge/ links redirect there, and the
 // legacy service worker is replaced by a kill-switch that clears its caches and re-homes open tabs.
@@ -1219,6 +1238,22 @@ function createFlyEdgeServer(opts) {
       return sendJson(res, 405, { ok: false, error: 'Method not allowed' });
     }
 
+    if (pathname === RETIRED_SOUNDFORGE_PREFIX || pathname.startsWith(RETIRED_SOUNDFORGE_PREFIX + '/')) {
+      if (pathname === RETIRED_SOUNDFORGE_PREFIX + '/sw.js') {
+        res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+        res.setHeader('Cache-Control', 'no-cache');
+        res.setHeader('Service-Worker-Allowed', RETIRED_SOUNDFORGE_PREFIX + '/');
+        res.writeHead(200);
+        res.end(method === 'HEAD' ? undefined : SOUNDFORGE_KILL_SWITCH_SW);
+        return;
+      }
+      res.setHeader('Location', resolveRetiredSoundForgeLocation(pathname, rawSearch));
+      res.setHeader('Cache-Control', 'no-cache');
+      res.writeHead(301);
+      res.end();
+      return;
+    }
+
     if (pathname === RETIRED_EARFORGE_PREFIX || pathname.startsWith(RETIRED_EARFORGE_PREFIX + '/')) {
       if (pathname === RETIRED_EARFORGE_PREFIX + '/sw.js') {
         res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
@@ -1335,7 +1370,7 @@ function createFlyEdgeServer(opts) {
         '<li><strong>FretForge: Guitar Coach</strong> (<code>com.luthierlab.guitartutor</code>) — Live mic feedback, 3D Highway, .TAB Lab, Amp Studio &amp; built-in Ear Gym.</li>' +
         '<li><strong>ToneForge: Neural Amp &amp; Rig Studio</strong> (<code>com.luthierlab.toneforge</code>) — Dual .NAM/.NAMB amp heads, 2D speaker-cone mic room &amp; studio effects rack.</li>' +
         '<li><strong>LLabsSTUDIO</strong> (<code>com.luthierlab.studio</code>) — Multi-track DAW, automation, MIDI piano roll, elastic audio &amp; .NAM re-amping.</li>' +
-        '<li><strong>SoundForge EQ</strong> (<code>com.luthierlab.soundforgeeq</code>) — Adaptive 10-band mastering EQ, Bluetooth loudness overdrive with brickwall limiter, studio monitor compensation &amp; consent-gated Voice Lab.</li>' +
+        '<li><strong>LuthierEQ</strong> (<code>com.luthierlab.luthiereq</code>) — Adaptive 10–15 band parametric &amp; simple studio EQ, 46+ device AutoEQ, per-device auto-switching, safe Bluetooth loudness overdrive with brickwall limiter &amp; consent-gated Voice Lab.</li>' +
         '</ul>' +
         '<h2>2. Restoring Purchases &amp; Desktop Claim Keys</h2><ul>' +
         '<li><strong>Google Play / Apple App Store Restore:</strong> Open the <strong>Suite / Pro</strong> menu &rarr; tap <strong>Restore Purchases</strong> while signed into the same Google or Apple account.</li>' +

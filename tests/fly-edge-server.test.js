@@ -271,7 +271,7 @@ async function runTests() {
   fs.writeFileSync(path.join(publicDir, 'index.html'), '<!doctype html><html><body>Hub Root</body></html>');
   fs.writeFileSync(path.join(publicDir, 'sw.js'), "const CACHE_NAME = 'll-test-v1';\n");
 
-  for (const slug of ['guitarforge', 'toneforge', 'fretforge', 'precision-strobe', 'studio', 'soundforge-eq']) {
+  for (const slug of ['guitarforge', 'toneforge', 'fretforge', 'precision-strobe', 'studio', 'luthiereq']) {
     const dir = path.join(publicDir, slug);
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, 'index.html'), `<!doctype html><title>${slug}</title>` + 'A'.repeat(2048));
@@ -490,7 +490,7 @@ async function runTests() {
     ok('PUT /api/admin/releases + SHA-256 guard + GET/HEAD /releases + HTTP 206 Partial Content');
 
     // 2d. Static PWA directory redirects, /quartet-hub.html redirect, /support, Cache-Control & Gzip
-    for (const slug of ['guitarforge', 'toneforge', 'fretforge', 'precision-strobe', 'studio', 'soundforge-eq']) {
+    for (const slug of ['guitarforge', 'toneforge', 'fretforge', 'precision-strobe', 'studio', 'luthiereq']) {
       const redir = await httpRequestRaw(port, { reqPath: `/${slug}?from=hub` });
       assert.strictEqual(redir.statusCode, 301);
       assert.strictEqual(redir.headers.location, `/${slug}/?from=hub`);
@@ -498,8 +498,27 @@ async function runTests() {
 
     const supRes = await httpRequestRaw(port, { reqPath: '/support' });
     assert.strictEqual(supRes.statusCode, 200);
-    assert(supRes.text().includes('SoundForge EQ') && supRes.text().includes('com.luthierlab.soundforgeeq'),
-      'GET /support must list SoundForge EQ (com.luthierlab.soundforgeeq)');
+    assert(supRes.text().includes('LuthierEQ') && supRes.text().includes('com.luthierlab.luthiereq'),
+      'GET /support must list LuthierEQ (com.luthierlab.luthiereq)');
+
+    // Legacy SoundForge EQ route: HTTP 301 redirect to /luthiereq/ + HTTP 200 kill-switch /soundforge-eq/sw.js
+    for (const [reqPath, expectLoc] of [
+      ['/soundforge-eq', '/luthiereq/'],
+      ['/soundforge-eq/', '/luthiereq/'],
+      ['/soundforge-eq/index.html', '/luthiereq/index.html'],
+      ['/soundforge-eq/?from=legacy', '/luthiereq/?from=legacy']
+    ]) {
+      const sfRedir = await httpRequestRaw(port, { reqPath });
+      assert.strictEqual(sfRedir.statusCode, 301, `Expected 301 for legacy ${reqPath}`);
+      assert.strictEqual(sfRedir.headers.location, expectLoc);
+    }
+    const sfSw = await httpRequestRaw(port, { reqPath: '/soundforge-eq/sw.js' });
+    assert.strictEqual(sfSw.statusCode, 200);
+    assert(/javascript/.test(String(sfSw.headers['content-type'])), 'Legacy SoundForge EQ kill-switch SW must be served as JavaScript');
+    assert.strictEqual(sfSw.headers['service-worker-allowed'], '/soundforge-eq/');
+    const sfSwTxt = sfSw.buffer.toString('utf8');
+    assert(sfSwTxt.includes('caches.delete') && sfSwTxt.includes('registration.unregister()') && sfSwTxt.includes("'/luthiereq/'"),
+      'Legacy SoundForge EQ kill-switch SW must delete old caches, unregister itself, and navigate to /luthiereq/');
 
     // Retired EarForge: every /earforge URL lands in the FretForge Ear Gym; its old SW is replaced by a kill-switch.
     for (const [reqPath, expectLoc] of [
@@ -743,7 +762,7 @@ async function runTests() {
   function simulateFirstScriptForHost(hostname) {
     const cards = {};
     const pluginRowObj = { id: 'toneforge-plugins-row' };
-    ['desktop-win', 'guitarforge', 'toneforge', 'fretforge', 'strobe', 'studio', 'soundforge-eq'].forEach((id) => {
+    ['desktop-win', 'guitarforge', 'toneforge', 'fretforge', 'strobe', 'studio', 'luthiereq'].forEach((id) => {
       const links = [{
         href: `https://luthierlabs-suite.fly.dev/${id}/`,
         getAttribute(attr) { return attr === 'href' ? this.href : null; },
@@ -797,12 +816,12 @@ async function runTests() {
   assert.strictEqual(flySim.cards.fretforge._links[0].href, './fretforge/');
   assert.strictEqual(flySim.cards.strobe._links[0].href, './precision-strobe/');
   assert.strictEqual(flySim.cards.studio._links[0].href, './studio/');
-  assert.strictEqual(flySim.cards['soundforge-eq']._links[0].href, './soundforge-eq/');
+  assert.strictEqual(flySim.cards.luthiereq._links[0].href, './luthiereq/');
 
   const ghSim = simulateFirstScriptForHost('luthierlabsllc.github.io');
   assert.strictEqual(ghSim.baseUrl, 'https://luthierlabsllc.github.io/luthierlabs-beta/');
   assert.strictEqual(ghSim.cards.guitarforge._links[0].href, 'https://luthierlabs-suite.fly.dev/guitarforge/');
-  assert.strictEqual(ghSim.cards['soundforge-eq']._links[0].href, 'https://luthierlabs-suite.fly.dev/soundforge-eq/');
+  assert.strictEqual(ghSim.cards.luthiereq._links[0].href, 'https://luthierlabs-suite.fly.dev/luthiereq/');
   ok('LuthierLabs-Beta/index.html: sync-manifest.js idempotency & Fly.io same-origin preview hydration');
 
   // -------------------------------------------------------------------------
@@ -814,34 +833,34 @@ async function runTests() {
   assert(fs.existsSync(path.join(staged.outDir, 'index.html')));
   assert(fs.existsSync(path.join(staged.outDir, 'manifest.json')));
   assert(fs.existsSync(path.join(staged.outDir, 'guitarforge', 'quartet-hub.html')));
-  assert(fs.existsSync(path.join(staged.outDir, 'soundforge-eq', 'index.html')));
-  assert(fs.existsSync(path.join(staged.outDir, 'assets', 'suite-soundforge-eq.png')));
+  assert(fs.existsSync(path.join(staged.outDir, 'luthiereq', 'index.html')));
+  assert(fs.existsSync(path.join(staged.outDir, 'assets', 'suite-luthiereq.png')));
   assert(!fs.existsSync(path.join(staged.outDir, '.tigris-local')));
   ok(`stage-fly-bundle.js: staged all 6 Suite PWAs (${staged.totalFiles} files, ${staged.totalMb} MB)`);
 
-  // 5b. SoundForge-EQ wiring: no-.git sync-manifest resilience, Fly manifest rewrite & on-demand APK seeding
+  // 5b. LuthierEQ wiring: no-.git sync-manifest resilience, Fly manifest rewrite & on-demand APK seeding
   {
     const { resolveAutoNotesForApp, SUITE_APP_SEEDS } = require('../scripts/sync-manifest');
-    assert.strictEqual(SUITE_APP_SEEDS.SOUNDFORGE_EQ.apkFileName, 'SoundForge-EQ-v1.0.0.apk');
-    assert.strictEqual(SUITE_APP_SEEDS.SOUNDFORGE_EQ.cardId, 'soundforge-eq');
-    assert(Array.isArray(resolveAutoNotesForApp('SOUNDFORGE_EQ', { manifest: realManifest })));
-    const sfFlyMan = buildFlyNativeManifest({
+    assert.strictEqual(SUITE_APP_SEEDS.LUTHIER_EQ.apkFileName, 'LuthierEQ-v1.0.0.apk');
+    assert.strictEqual(SUITE_APP_SEEDS.LUTHIER_EQ.cardId, 'luthiereq');
+    assert(Array.isArray(resolveAutoNotesForApp('LUTHIER_EQ', { manifest: realManifest })));
+    const leqFlyMan = buildFlyNativeManifest({
       schema: 'luthierlabs-beta-manifest/v1',
       apps: {
-        SOUNDFORGE_EQ: {
+        LUTHIER_EQ: {
           version: '1.0.0',
-          apkUrl: 'https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/SoundForge-EQ-v1.0.0.apk'
+          apkUrl: 'https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/LuthierEQ-v1.0.0.apk'
         }
       }
     }, { baseUrl: 'https://luthierlabs-suite.fly.dev', tag: 'v1.1.0' });
-    assert.strictEqual(sfFlyMan.apps.SOUNDFORGE_EQ.hubAnchorUrl, 'https://luthierlabs-suite.fly.dev/#soundforge-eq');
-    assert.strictEqual(sfFlyMan.apps.SOUNDFORGE_EQ.apkUrl, 'https://luthierlabs-suite.fly.dev/releases/v1.1.0/SoundForge-EQ-v1.0.0.apk');
+    assert.strictEqual(leqFlyMan.apps.LUTHIER_EQ.hubAnchorUrl, 'https://luthierlabs-suite.fly.dev/#luthiereq');
+    assert.strictEqual(leqFlyMan.apps.LUTHIER_EQ.apkUrl, 'https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierEQ-v1.0.0.apk');
 
-    // Dry-run publishFlyWave with SoundForge-EQ APK present vs absent (clean 5-app fallback)
-    const sfTmp = fs.mkdtempSync(path.join(os.tmpdir(), 'll-fly-sfeq-'));
+    // Dry-run publishFlyWave with LuthierEQ APK present vs absent (clean 5-app fallback)
+    const leqTmp = fs.mkdtempSync(path.join(os.tmpdir(), 'll-fly-leq-'));
     try {
-      const sfManPath = path.join(sfTmp, 'manifest.json');
-      fs.writeFileSync(sfManPath, JSON.stringify({
+      const leqManPath = path.join(leqTmp, 'manifest.json');
+      fs.writeFileSync(leqManPath, JSON.stringify({
         schema: 'luthierlabs-beta-manifest/v1',
         updatedAt: '2026-12-20T00:00:00Z',
         apps: {
@@ -853,43 +872,43 @@ async function runTests() {
           }
         }
       }, null, 2));
-      const emptyDir = path.join(sfTmp, 'empty');
+      const emptyDir = path.join(leqTmp, 'empty');
       fs.mkdirSync(emptyDir, { recursive: true });
       const resNoApk = await publishFlyWave({
         skipDeploy: true,
         dryRun: true,
         apkDir: emptyDir,
-        manifestPath: sfManPath,
+        manifestPath: leqManPath,
         quiet: true
       });
       assert.strictEqual(resNoApk.uploadedBinaries.length, 0);
-      assert.strictEqual(resNoApk.flyManifest.apps.SOUNDFORGE_EQ, undefined, 'Normal 5-app wave without SoundForge-EQ APK must not emit phantom SOUNDFORGE_EQ entry');
+      assert.strictEqual(resNoApk.flyManifest.apps.LUTHIER_EQ, undefined, 'Normal 5-app wave without LuthierEQ APK must not emit phantom LUTHIER_EQ entry');
 
-      const withApkDir = path.join(sfTmp, 'with-sf');
+      const withApkDir = path.join(leqTmp, 'with-leq');
       fs.mkdirSync(withApkDir, { recursive: true });
-      const realSfApk = path.resolve(BETA_ROOT, '..', 'SoundForge-EQ', 'dist-release', 'SoundForge-EQ-v1.0.0.apk');
-      if (fs.existsSync(realSfApk)) {
-        fs.copyFileSync(realSfApk, path.join(withApkDir, 'SoundForge-EQ-v1.0.0.apk'));
+      const realLeqApk = path.resolve(BETA_ROOT, '..', 'LuthierEQ', 'dist-release', 'LuthierEQ-v1.0.0.apk');
+      if (fs.existsSync(realLeqApk)) {
+        fs.copyFileSync(realLeqApk, path.join(withApkDir, 'LuthierEQ-v1.0.0.apk'));
       } else {
-        fs.writeFileSync(path.join(withApkDir, 'SoundForge-EQ-v1.0.0.apk'), Buffer.from('FAKE_SFEQ_APK_PAYLOAD'));
+        fs.writeFileSync(path.join(withApkDir, 'LuthierEQ-v1.0.0.apk'), Buffer.from('FAKE_LEQ_APK_PAYLOAD'));
       }
       const resWithApk = await publishFlyWave({
         skipDeploy: true,
         dryRun: true,
         apkDir: withApkDir,
-        manifestPath: sfManPath,
+        manifestPath: leqManPath,
         quiet: true
       });
       assert.strictEqual(resWithApk.uploadedBinaries.length, 1);
-      assert.strictEqual(resWithApk.uploadedBinaries[0].id, 'SOUNDFORGE_EQ');
-      assert.strictEqual(resWithApk.uploadedBinaries[0].fileName, 'SoundForge-EQ-v1.0.0.apk');
-      assert.strictEqual(resWithApk.flyManifest.apps.SOUNDFORGE_EQ.hubAnchorUrl, 'https://luthierlabs-suite.fly.dev/#soundforge-eq');
-      assert.strictEqual(resWithApk.flyManifest.apps.SOUNDFORGE_EQ.apkUrl, 'https://luthierlabs-suite.fly.dev/releases/v1.1.0/SoundForge-EQ-v1.0.0.apk');
-      assert.strictEqual(resWithApk.flyManifest.apps.SOUNDFORGE_EQ.version, '1.0.0');
+      assert.strictEqual(resWithApk.uploadedBinaries[0].id, 'LUTHIER_EQ');
+      assert.strictEqual(resWithApk.uploadedBinaries[0].fileName, 'LuthierEQ-v1.0.0.apk');
+      assert.strictEqual(resWithApk.flyManifest.apps.LUTHIER_EQ.hubAnchorUrl, 'https://luthierlabs-suite.fly.dev/#luthiereq');
+      assert.strictEqual(resWithApk.flyManifest.apps.LUTHIER_EQ.apkUrl, 'https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierEQ-v1.0.0.apk');
+      assert.strictEqual(resWithApk.flyManifest.apps.LUTHIER_EQ.version, '1.0.0');
     } finally {
-      fs.rmSync(sfTmp, { recursive: true, force: true });
+      fs.rmSync(leqTmp, { recursive: true, force: true });
     }
-    ok('SoundForge-EQ wiring: no-.git resilience, Fly manifest URLs & on-demand APK seeding / 5-app fallback');
+    ok('LuthierEQ wiring: no-.git resilience, Fly manifest URLs & on-demand APK seeding / 5-app fallback');
   }
 
   // -------------------------------------------------------------------------

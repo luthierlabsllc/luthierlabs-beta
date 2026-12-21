@@ -12,8 +12,8 @@
  *      /fretforge/        <- ../GuitarTutor-Coach/www
  *      /precision-strobe/ <- ../PrecisionStrobe-Tuner/www
  *      /studio/           <- ../LLabsSTUDIO/www
- *      /soundforge-eq/    <- ../SoundForge-EQ/www
- *    (/earforge/ is retired: fly-server redirects it to /fretforge/#eargym)
+ *      /luthiereq/        <- ../LuthierEQ/www
+ *    (/earforge/ is retired -> /fretforge/#eargym; /soundforge-eq/ is retired -> 301 /luthiereq/)
  */
 
 const fs = require('fs');
@@ -29,7 +29,7 @@ const APP_BUNDLES = Object.freeze([
   { slug: 'fretforge',        repoDir: 'GuitarTutor-Coach',     requireFiles: ['index.html'] },
   { slug: 'precision-strobe', repoDir: 'PrecisionStrobe-Tuner', requireFiles: ['index.html'] },
   { slug: 'studio',           repoDir: 'LLabsSTUDIO',           requireFiles: ['index.html'] },
-  { slug: 'soundforge-eq',    repoDir: 'SoundForge-EQ',         requireFiles: ['index.html'] }
+  { slug: 'luthiereq',        repoDir: 'LuthierEQ',             requireFiles: ['index.html'] }
 ]);
 
 const SKIP_NAMES = new Set([

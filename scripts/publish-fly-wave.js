@@ -59,7 +59,7 @@ const APP_CARD_IDS = Object.freeze({
   FRETFORGE: 'fretforge',
   PRECISION_STROBE: 'strobe',
   LLABS_STUDIO: 'studio',
-  SOUNDFORGE_EQ: 'soundforge-eq'
+  LUTHIER_EQ: 'luthiereq'
 });
 
 function parseArgs(argv) {
@@ -518,7 +518,7 @@ async function collectReleaseTargets(manifest, opts) {
   const { apkDir, backfillFromCurrent, dryRun, tempBackfillDir, notesMap, stampIso } = opts;
   const targets = [];
 
-  // Seed first-wave apps (e.g. SOUNDFORGE_EQ) on demand only when their APK is present in apkDir
+  // Seed first-wave apps (e.g. LUTHIER_EQ) on demand only when their APK is present in apkDir
   if (apkDir && SUITE_APP_SEEDS && typeof SUITE_APP_SEEDS === 'object') {
     if (!manifest.apps || typeof manifest.apps !== 'object') manifest.apps = {};
     for (const [appId, seed] of Object.entries(SUITE_APP_SEEDS)) {

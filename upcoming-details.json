@@ -1,15 +1,49 @@
 {
   "releaseWindow": "Queued for Next Build Wave",
-  "highlightsTitle": "24 SPICE .NAMB AMPS, 21 PHOTOREALISTIC STOMPBOXES, 19\" STUDIO RACK VU METERS, DESKTOP .EXE REFRESH & SOUNDFORGE-EQ ON FLY.IO",
-  "summary": "Expanded ToneForge & LLabsSTUDIO to 24 proprietary SPICE-distilled .NAMB amp archetypes (+6 iconic models: Monarch DR-103, Crown Regent C-30, Amber-Tolex 6G3, Royal Hot-Rod 100, Teuton V4-100, Monolith-T 150W) and 21 board pedals (+6 live/offline 44.1-192 kHz pedals: Germanium Sun-Fuzz, stackable Range-Master Ge Treble Boost, Optical/6G3 Harmonic Tremolo, Jet-Mistress BBD Flanger, Carbon-Bucket BBD Analog Delay, Dual-Rotor Swirl), matched the entire Tour Pedalboard & 19\" Studio Rack (steel EIA ears + backlit analog VU needle meters) to the photorealistic amp heads, refreshed the 5-App Windows Desktop .EXE installer, and published SoundForge-EQ (/soundforge-eq/ + signed Beta APK) on Fly.io & Beta Hub.",
-  "latestHighlights": [],
+  "highlightsTitle": "LUTHIEREQ REBRAND, 10–15 BAND ADAPTIVE EQ, 48-MODEL AUTOEQ & FULL 5-APP SUITE BRIDGE SYNC",
+  "summary": "Rebranded SoundForge EQ to LuthierEQ (com.luthierlab.luthiereq, /luthiereq/ with HTTP 301 redirect & kill-switch SW from /soundforge-eq/), upgraded to 10–15 band parametric EQ with smart anti-clipping auto-preamp, Simple 5-slider + 8 Genre Cards default mode, 48-device AutoEQ catalog with search & category filters, per-device auto-switching with 1.2s zero-zipper morphing, battery-resilient Android HAL standby, and synced com.luthierlab.luthiereq IPC & LLMON1_ bridges across all 5 Suite apps.",
+  "latestHighlights": [
+    "LuthierEQ (com.luthierlab.luthiereq): 10–15 band Parametric EQ + Simple 5-slider/8-genre default mode, smart 160-pt Bode anti-clipping auto-preamp, 48-device AutoEQ catalog, per-device 1.2s auto-switch morph & battery-resilient Android HAL standby",
+    "All 5 Suite Apps (GuitarForge, ToneForge, LLabsSTUDIO, FretForge, Precision Strobe): synced Android com.luthierlab.luthiereq IPC whitelist, readLuthierEqMonitorRefJson() & ll_luthiereq_mon_ref_v1 Suite bridges",
+    "Fly.io Edge & Beta Hub: migrated /soundforge-eq/ -> /luthiereq/ with permanent HTTP 301 redirect and automatic Service Worker kill-switch"
+  ],
   "apps": {
-    "SOUNDFORGE_EQ": {
-      "title": "SoundForge EQ v1.0.0 — Adaptive Mobile EQ, Safe Bluetooth Boost, Monitor Comp & Voice Lab",
+    "LUTHIER_EQ": {
+      "title": "LuthierEQ v1.0.0 — 10–15 Band Adaptive Studio EQ, 48-Model AutoEQ & Per-Device Auto-Switch",
       "details": [
-        "10-band sample-rate-invariant (44.1-192 kHz) Parametric/Graphic EQ with 6-profile real-time spectral + Android package Auto-Profiler and 1.2s zero-zipper morphing",
-        "18-device x 6-target Studio Monitor / AutoEQ compensation, 10s room auto-cal, Safe Bluetooth Overdrive (+15 dB with -0.5 dBFS limiter & 85 dB SPL guardrail), and consent-gated Voice Clarity & Morph Studio",
-        "Signed Beta Android APK (v1.0.0 vc1) and shared-origin offline PWA live at /soundforge-eq/"
+        "10–15 band sample-rate-invariant (44.1-192 kHz) Parametric EQ with Simple 5-slider + 8 Genre Cards default mode, 1-tap 2D interactive Bode editor, and smart 160-point Bode anti-clipping auto-preamp",
+        "48-device AutoEQ catalog with instant search & category pills, per-device auto-switching (1.2s zero-zipper morph), Safe Bluetooth Overdrive (+15 dB w/ -0.5 dBFS limiter), and battery-resilient 25s idle Android HAL standby",
+        "Signed Beta Android APK (com.luthierlab.luthiereq) and shared-origin offline PWA live at /luthiereq/"
+      ]
+    },
+    "TONEFORGE": {
+      "title": "LuthierEQ Android IPC & Monitor-Ref Bridge Sync",
+      "details": [
+        "Updated Android SuiteSharedPrefsProvider, MainActivity readLuthierEqMonitorRefJson() and LLMON1_ monitor-ref/talkbox bridges to com.luthierlab.luthiereq with seamless legacy key fallback"
+      ]
+    },
+    "LLABS_STUDIO": {
+      "title": "LuthierEQ Android IPC & Monitor-Ref Bridge Sync",
+      "details": [
+        "Mirrored LuthierEQ (com.luthierlab.luthiereq) Android IPC whitelist and LLMON1_ control-room calibration bridge parity with ToneForge"
+      ]
+    },
+    "FRETFORGE": {
+      "title": "LuthierEQ Android IPC & Suite Bridge Sync",
+      "details": [
+        "Synced com.luthierlab.luthiereq Android SuiteSharedPrefsProvider, MainActivity bridge & shared Quartet Bundle/Design System metadata"
+      ]
+    },
+    "PRECISION_STROBE": {
+      "title": "LuthierEQ Android IPC & Suite Bridge Sync",
+      "details": [
+        "Synced com.luthierlab.luthiereq Android SuiteSharedPrefsProvider & shared Quartet Bundle/Design System metadata"
+      ]
+    },
+    "GUITARFORGE": {
+      "title": "LuthierEQ Suite Bridge Sync & Desktop Bundle Refresh",
+      "details": [
+        "Synced com.luthierlab.luthiereq Android SuiteSharedPrefsProvider, MainActivity bridge, Quartet Bundle/Design System, TODO backlog & fresh 5-App Desktop shell"
       ]
     }
   }

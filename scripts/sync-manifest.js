@@ -37,7 +37,7 @@ const SUITE_APP_REPOS = {
   FRETFORGE: 'GuitarTutor-Coach',
   PRECISION_STROBE: 'PrecisionStrobe-Tuner',
   LLABS_STUDIO: 'LLabsSTUDIO',
-  SOUNDFORGE_EQ: 'SoundForge-EQ'
+  LUTHIER_EQ: 'LuthierEQ'
 };
 
 const APP_CARD_IDS = {
@@ -46,7 +46,7 @@ const APP_CARD_IDS = {
   FRETFORGE: 'fretforge',
   PRECISION_STROBE: 'strobe',
   LLABS_STUDIO: 'studio',
-  SOUNDFORGE_EQ: 'soundforge-eq'
+  LUTHIER_EQ: 'luthiereq'
 };
 
 function readZipEntry(buf, entryName) {
@@ -420,7 +420,7 @@ function applyApkInfoToApp(app, info, notes, stampIso) {
 // the live manifest never advertises an app before its first APK is published.
 const SUITE_APP_SEEDS = {
   LLABS_STUDIO: { apkFileName: 'LLabsSTUDIO-v1.1.0.apk', cardId: 'studio', version: '1.1.0' },
-  SOUNDFORGE_EQ: { apkFileName: 'SoundForge-EQ-v1.0.0.apk', cardId: 'soundforge-eq', version: '1.0.0' }
+  LUTHIER_EQ: { apkFileName: 'LuthierEQ-v1.0.0.apk', cardId: 'luthiereq', version: '1.0.0' }
 };
 
 function ensureSuiteAppSeeds(manifest) {
