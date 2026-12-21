@@ -1,26 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-21T22:55:55Z",
+  "updatedAt": "2026-12-21T23:25:19Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "184ecbe53ee9",
-      "sizeMb": "9.60",
+      "sha256": "5d44d775d7fb",
+      "sizeMb": "9.61",
       "releaseHistory": [
-        {
-          "seq": 66,
-          "androidVersionCode": 2174,
-          "swBuild": 852,
-          "sha256": "ea89cec4976e",
-          "sizeMb": "8.35",
-          "updatedAt": "2026-12-11T02:41:22Z",
-          "notes": [
-            "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill"
-          ]
-        },
         {
           "seq": 67,
           "androidVersionCode": 2175,
@@ -663,38 +652,38 @@
             "Ball-Nose Anti-Gouge, Full Wall/Z Audit, Caliper/Layers, Left-Handed Mode & Modern Exports",
             "Floating Crash Diagnostics Pill & Touch/S-Pen CAD View Dock Drag Fix"
           ]
+        },
+        {
+          "seq": 116,
+          "androidVersionCode": 2230,
+          "swBuild": 903,
+          "sha256": "5d44d775d7fb",
+          "sha256Full": "5d44d775d7fbabe255f55d07321c7fbf7f931a4b399803bb86adc8b3f44bec57",
+          "sizeMb": "9.61",
+          "updatedAt": "2026-12-21T23:25:19Z",
+          "notes": [
+            "2-Port Reactive Speaker Z_spk(s), Closed-Loop NFB/OT Stability & Standalone .NAMB Inverter",
+            "Bundled C++17 DirectML Host (.EXE), Soft-Mask/UTF-16/TabCNN Engine & Hardened Sidecar"
+          ]
         }
       ],
-      "releaseSeq": 115,
-      "androidVersionCode": 2229,
-      "swBuild": 901,
-      "updatedAt": "2026-12-21T12:21:31Z",
+      "releaseSeq": 116,
+      "androidVersionCode": 2230,
+      "swBuild": 903,
+      "updatedAt": "2026-12-21T23:25:19Z",
       "whatsNew": [
-        "WebGL2 PBR Viewport, Class-A Surfacing, Parametric Tree, 4th-Axis Rotary & 3D CSG",
-        "2D Booleans, Auto-Fit Pickguard, V-Carve/Zank/Relief, Pro 3-Axis CAM, GRBL & PCB Pro",
-        "Ball-Nose Anti-Gouge, Full Wall/Z Audit, Caliper/Layers, Left-Handed Mode & Modern Exports",
-        "Floating Crash Diagnostics Pill & Touch/S-Pen CAD View Dock Drag Fix"
+        "2-Port Reactive Speaker Z_spk(s), Closed-Loop NFB/OT Stability & Standalone .NAMB Inverter",
+        "Bundled C++17 DirectML Host (.EXE), Soft-Mask/UTF-16/TabCNN Engine & Hardened Sidecar"
       ],
-      "sha256Full": "184ecbe53ee9d940392cb546dd2aaa2eaefd428677753180add2b6dda5f18bd4"
+      "sha256Full": "5d44d775d7fbabe255f55d07321c7fbf7f931a4b399803bb86adc8b3f44bec57"
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "c50504673d9d",
-      "sizeMb": "13.73",
+      "sha256": "0789f259e658",
+      "sizeMb": "14.36",
       "releaseHistory": [
-        {
-          "seq": 48,
-          "androidVersionCode": 2092,
-          "swBuild": 549,
-          "sha256": "0c58a7720817",
-          "sizeMb": "11.44",
-          "updatedAt": "2026-12-11T11:52:22Z",
-          "notes": [
-            "Record & Mix in LLabsSTUDIO handoff"
-          ]
-        },
         {
           "seq": 49,
           "androidVersionCode": 2093,
@@ -1350,40 +1339,42 @@
           "notes": [
             "Persistent Floating Crash Diagnostics Pill & Touch/S-Pen Widget Drag Fix"
           ]
+        },
+        {
+          "seq": 98,
+          "androidVersionCode": 2150,
+          "swBuild": 602,
+          "sha256": "0789f259e658",
+          "sha256Full": "0789f259e658d1a659b8b73decc008cf17e3f0a415a14a13c2eb2903c97b4268",
+          "sizeMb": "14.36",
+          "updatedAt": "2026-12-21T23:25:19Z",
+          "notes": [
+            "44.1–192 kHz Native-Rate .NAM Resampler & 0-Latency 4096/8192-Tap Acoustic Cab UPOLS",
+            "All 24 Built-In Amps Upgraded to 23-Layer Slimmable [3, 5, 8] Reactive NAM-A2",
+            "7-Stem Routing, Auto-Tuning/Swing TabForge, Hum-to-TAB v2 & Synced A/B Audition",
+            "NaN-Proof NAM/FiLM SRC, Non-128 UPOLS Cab Streaming, PolyStereo Crossfade & SW Precache Lock"
+          ]
         }
       ],
-      "releaseSeq": 97,
-      "androidVersionCode": 2148,
-      "swBuild": 600,
-      "updatedAt": "2026-12-21T12:21:31Z",
+      "releaseSeq": 98,
+      "androidVersionCode": 2150,
+      "swBuild": 602,
+      "updatedAt": "2026-12-21T23:25:19Z",
       "whatsNew": [
-        "Persistent Floating Crash Diagnostics Pill & Touch/S-Pen Widget Drag Fix"
+        "44.1–192 kHz Native-Rate .NAM Resampler & 0-Latency 4096/8192-Tap Acoustic Cab UPOLS",
+        "All 24 Built-In Amps Upgraded to 23-Layer Slimmable [3, 5, 8] Reactive NAM-A2",
+        "7-Stem Routing, Auto-Tuning/Swing TabForge, Hum-to-TAB v2 & Synced A/B Audition",
+        "NaN-Proof NAM/FiLM SRC, Non-128 UPOLS Cab Streaming, PolyStereo Crossfade & SW Precache Lock"
       ],
-      "sha256Full": "c50504673d9df7a0e49461b34cce885d7c1a053f008019785851b168babddec4"
+      "sha256Full": "0789f259e658d1a659b8b73decc008cf17e3f0a415a14a13c2eb2903c97b4268"
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "cb912a1e192d",
-      "sizeMb": "13.15",
+      "sha256": "c463bb8cc100",
+      "sizeMb": "13.78",
       "releaseHistory": [
-        {
-          "seq": 51,
-          "androidVersionCode": 2117,
-          "swBuild": 159,
-          "sha256": "cf64694d9b76",
-          "sizeMb": "11.30",
-          "updatedAt": "2026-12-13T00:19:08Z",
-          "notes": [
-            "Add low-latency pitch/highway sync HUD, GT_FretboardAcademy, de-clicked DrumForge & 3-mode QR Share",
-            "FretForge: built-in Ear Gym (EarForge folded in) + LLabsSTUDIO suite wiring",
-            "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill",
-            "Surface CPU/GPU hardware accelerator switch in Top Bezel, Studio Menu & Vellum modal",
-            "Add spinning color-shift icon, power-up charge fill & completion flash to Refresh and Sync buttons",
-            "Replace custom inlays with standard centered dot markers across all 7 themes & sync updates hub"
-          ]
-        },
         {
           "seq": 52,
           "androidVersionCode": 2118,
@@ -2015,35 +2006,40 @@
           "notes": [
             "Persistent Floating Crash Diagnostics Pill & Touch/S-Pen Widget Drag Fix"
           ]
+        },
+        {
+          "seq": 101,
+          "androidVersionCode": 2175,
+          "swBuild": 210,
+          "sha256": "c463bb8cc100",
+          "sha256Full": "c463bb8cc100dd0e75f7276e87a49c2d6e70fe2cc8b29d6ad34d3f44185de3d4",
+          "sizeMb": "13.78",
+          "updatedAt": "2026-12-21T23:25:19Z",
+          "notes": [
+            "Auto Concert-Pitch & 12-Tuning Detector, Viterbi Swing, Articulations & A/B Audition",
+            "3-Cue (+36 dB SIR) Lead/Rhythm Guitar De-Mixer & 1-Click Neural ONNX Pack Manager",
+            "All 24 23-Layer NAM-A2 Heads, 21-Pedal Parity, 192 kHz SRC Fix & UPOLS Bypass Lock"
+          ]
         }
       ],
-      "releaseSeq": 100,
-      "androidVersionCode": 2173,
-      "swBuild": 208,
-      "updatedAt": "2026-12-21T12:21:31Z",
+      "releaseSeq": 101,
+      "androidVersionCode": 2175,
+      "swBuild": 210,
+      "updatedAt": "2026-12-21T23:25:19Z",
       "whatsNew": [
-        "Persistent Floating Crash Diagnostics Pill & Touch/S-Pen Widget Drag Fix"
+        "Auto Concert-Pitch & 12-Tuning Detector, Viterbi Swing, Articulations & A/B Audition",
+        "3-Cue (+36 dB SIR) Lead/Rhythm Guitar De-Mixer & 1-Click Neural ONNX Pack Manager",
+        "All 24 23-Layer NAM-A2 Heads, 21-Pedal Parity, 192 kHz SRC Fix & UPOLS Bypass Lock"
       ],
-      "sha256Full": "cb912a1e192d0e82323df1860497be349fda7b32cf81514e62d3d16fd7971fa3"
+      "sha256Full": "c463bb8cc100dd0e75f7276e87a49c2d6e70fe2cc8b29d6ad34d3f44185de3d4"
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "bef3d069343c",
-      "sizeMb": "12.81",
+      "sha256": "e39e16004a73",
+      "sizeMb": "12.83",
       "releaseHistory": [
-        {
-          "seq": 44,
-          "androidVersionCode": 2095,
-          "swBuild": 117,
-          "sha256": "84eea21be160",
-          "sizeMb": "11.20",
-          "updatedAt": "2026-12-10T23:13:26Z",
-          "notes": [
-            "Animated Power-Up Feedback on Refresh & Check for Updates"
-          ]
-        },
         {
           "seq": 45,
           "androidVersionCode": 2096,
@@ -2654,16 +2650,28 @@
           "notes": [
             "Persistent Floating Crash Diagnostics Pill & Touch/S-Pen Widget Drag Fix"
           ]
+        },
+        {
+          "seq": 94,
+          "androidVersionCode": 2160,
+          "swBuild": 167,
+          "sha256": "e39e16004a73",
+          "sha256Full": "e39e16004a738b2f3c4f4dd15d0e4fe756b8feec5d4108798e597d60d2dc29d7",
+          "sizeMb": "12.83",
+          "updatedAt": "2026-12-21T23:25:19Z",
+          "notes": [
+            "Hum-to-TAB v2 Audio Upload, Default-Surface /setupscan Omnibox & Crash/SW Hardening"
+          ]
         }
       ],
-      "releaseSeq": 93,
-      "androidVersionCode": 2158,
-      "swBuild": 166,
-      "updatedAt": "2026-12-21T12:21:31Z",
+      "releaseSeq": 94,
+      "androidVersionCode": 2160,
+      "swBuild": 167,
+      "updatedAt": "2026-12-21T23:25:19Z",
       "whatsNew": [
-        "Persistent Floating Crash Diagnostics Pill & Touch/S-Pen Widget Drag Fix"
+        "Hum-to-TAB v2 Audio Upload, Default-Surface /setupscan Omnibox & Crash/SW Hardening"
       ],
-      "sha256Full": "bef3d069343c4c940da21df5342d35379bc23b6b2cd986bb5f4f81e0302d5968"
+      "sha256Full": "e39e16004a738b2f3c4f4dd15d0e4fe756b8feec5d4108798e597d60d2dc29d7"
     },
     "EARFORGE": {
       "version": "1.1.0",
@@ -3191,28 +3199,18 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "67880e5dd1b1",
-      "sizeMb": "14.55",
-      "releaseSeq": 50,
-      "androidVersionCode": 2057,
-      "swBuild": 52,
-      "updatedAt": "2026-12-21T12:21:31Z",
+      "sha256": "fb94af25e824",
+      "sizeMb": "15.18",
+      "releaseSeq": 51,
+      "androidVersionCode": 2059,
+      "swBuild": 54,
+      "updatedAt": "2026-12-21T23:25:19Z",
       "whatsNew": [
-        "Persistent Floating Crash Diagnostics Pill & Touch/S-Pen Widget Drag Fix"
+        "All-24 23-Layer Reactive NAM-A2 Amps, 44.1–192 kHz .NAM Lock & 4096-Tap Cab UPOLS",
+        "Workstation TabForge Dock: Auto-Tuning, Bar Re-Fingering & Track/TAB A/B Audition",
+        "7-Stem Sidecar v2.5 Parity, Articulation Decoder Lock, ModelVault IDB Recovery & SW Precache"
       ],
       "releaseHistory": [
-        {
-          "seq": 1,
-          "androidVersionCode": 2001,
-          "swBuild": 1,
-          "sha256": "22d19ee7249b",
-          "sizeMb": "9.20",
-          "updatedAt": "2026-12-11T11:52:22Z",
-          "notes": [
-            "LLabsSTUDIO flagship DAW",
-            "Rig handoff from ToneForge — Rigs sent from ToneForge arrive on the selected track (\"Rig received from ToneForge\"), and the context button jumps back to ToneForge to capture or dial a new amp."
-          ]
-        },
         {
           "seq": 2,
           "androidVersionCode": 2002,
@@ -3847,9 +3845,23 @@
           "notes": [
             "Persistent Floating Crash Diagnostics Pill & Touch/S-Pen Widget Drag Fix"
           ]
+        },
+        {
+          "seq": 51,
+          "androidVersionCode": 2059,
+          "swBuild": 54,
+          "sha256": "fb94af25e824",
+          "sha256Full": "fb94af25e8243a94867530735b870bde08fdeadfc6a187658d44f57819dd3f12",
+          "sizeMb": "15.18",
+          "updatedAt": "2026-12-21T23:25:19Z",
+          "notes": [
+            "All-24 23-Layer Reactive NAM-A2 Amps, 44.1–192 kHz .NAM Lock & 4096-Tap Cab UPOLS",
+            "Workstation TabForge Dock: Auto-Tuning, Bar Re-Fingering & Track/TAB A/B Audition",
+            "7-Stem Sidecar v2.5 Parity, Articulation Decoder Lock, ModelVault IDB Recovery & SW Precache"
+          ]
         }
       ],
-      "sha256Full": "67880e5dd1b1069d6e47e11abe0ea2e73b5dda4c20be05d7a9d883dcf5c3be58"
+      "sha256Full": "fb94af25e8243a94867530735b870bde08fdeadfc6a187658d44f57819dd3f12"
     },
     "SOUNDFORGE_EQ": {
       "version": "1.0.0",
@@ -3950,27 +3962,19 @@
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 86,
+      "seq": 87,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "8bd4fb27185a",
-      "sizeMb": "94.30",
-      "updatedAt": "2026-12-21T12:21:31Z",
+      "sha256": "a8965601d76e",
+      "sizeMb": "96.31",
+      "updatedAt": "2026-12-21T23:25:19Z",
       "notes": [
-        "Persistent Floating Crash Diagnostics Pill & Touch/S-Pen Widget Drag Fix",
-        "WebGL2 PBR Viewport, Class-A Surfacing, Parametric Tree, 4th-Axis Rotary & 3D CSG"
+        "Sound Engine 2.0 & All-24 23-Layer Reactive NAM-A2 Amp Pack",
+        "Hybrid Fly.io / GitHub Zero-Buffer ONNX Vault & 3-Cue Guitar De-Mixer",
+        "Human-Grade Audio-to-TAB: Auto-Tuning, Viterbi Swing, Articulations & A/B Audition",
+        "LL_HarmonySolver 4-Way Playable .TAB Modes, DAW TabForge Dock & Symbolic Importers"
       ],
       "releaseHistory": [
-        {
-          "seq": 37,
-          "version": "1.1.0",
-          "sha256": "7c50bb832843",
-          "sizeMb": "90.53",
-          "updatedAt": "2026-12-11T02:41:22Z",
-          "notes": [
-            "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill"
-          ]
-        },
         {
           "seq": 38,
           "version": "1.1.0",
@@ -4647,232 +4651,43 @@
             "Persistent Floating Crash Diagnostics Pill & Touch/S-Pen Widget Drag Fix",
             "WebGL2 PBR Viewport, Class-A Surfacing, Parametric Tree, 4th-Axis Rotary & 3D CSG"
           ]
+        },
+        {
+          "seq": 87,
+          "version": "1.1.0",
+          "sha256": "a8965601d76e",
+          "sha256Full": "a8965601d76e92545ef47bd590a285d9face13bae077db38deddb745b3bd0f39",
+          "sizeMb": "96.31",
+          "updatedAt": "2026-12-21T23:25:19Z",
+          "notes": [
+            "Sound Engine 2.0 & All-24 23-Layer Reactive NAM-A2 Amp Pack",
+            "Hybrid Fly.io / GitHub Zero-Buffer ONNX Vault & 3-Cue Guitar De-Mixer",
+            "Human-Grade Audio-to-TAB: Auto-Tuning, Viterbi Swing, Articulations & A/B Audition",
+            "LL_HarmonySolver 4-Way Playable .TAB Modes, DAW TabForge Dock & Symbolic Importers"
+          ]
         }
       ],
-      "sha256Full": "8bd4fb27185a125fade4200f7b81c4c134ceeb5246b52cedb8f308bc1e381ba5"
+      "sha256Full": "a8965601d76e92545ef47bd590a285d9face13bae077db38deddb745b3bd0f39"
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-21T22:55:55Z",
+    "updatedAt": "2026-12-21T23:25:20Z",
     "releaseWindow": "Queued for Next Build Wave",
     "highlightsTitle": "SOUND ENGINE 2.0 (44.1–192 KHZ NAM + 4096-TAP CAB UPOLS), ALL-24 23-LAYER REACTIVE NAM-A2 AMPS, HYBRID ONNX VAULT & HUMAN-GRADE TAB A/B",
     "summary": "Massive Sound Engine, Amp Physics, Neural Stem & Human-Grade Audio-to-TAB upgrade across all 5 Suite apps: streaming 12-tap Kaiser native-rate .NAM resampler (0.013 dB invariance across 44.1–192 kHz) + 0-latency Dual-Stage 4096/8192-tap Acoustic Multi-Mic Cab UPOLS, all 24 built-in amps upgraded to 23-layer Slimmable [3, 5, 8] NAM-A2 distilled from Reactive-Z_spk + Closed-Loop NFB + OT-Core Koren SPICE, hybrid 256MB-safe Fly.io INT8 + GitHub Releases FP16 ONNX ModelVault + 3-cue (+36 dB SIR) Lead/Rhythm guitar de-mixer + C++17 DirectML host, and sub-cent A4/12-tuning auto-detection, Viterbi Swing/Triplets, same-string contour articulations (7b9r7, 5h7p5, 5/7, <12>), <1 ms bar re-fingering, 4-way LL_HarmonySolver modes, and sample-synced Karplus-Strong TAB-vs-Stem A/B Audition.",
-    "latestHighlights": [
-      {
-        "title": "Sound Engine 2.0 & All-24 23-Layer Reactive NAM-A2 Amp Pack",
-        "detail": "12-tap Kaiser native-rate .NAM resampler (0.013 dB drift across 44.1–192 kHz), 0-latency Dual-Stage 4096/8192-tap Acoustic Cab UPOLS, and all 24 built-in amps upgraded to 23-layer Slimmable NAM-A2 (Reactive Z_spk + NFB + OT B-H core)."
-      },
-      {
-        "title": "Hybrid Fly.io / GitHub Zero-Buffer ONNX Vault & 3-Cue Guitar De-Mixer",
-        "detail": "Zero-RAM-buffer Fly /models/v1/ INT8 streaming + GitHub FP16 DirectML host, multi-layer QDQ-INT8 Basic Pitch & 24-NAM TabCNN, and 3-cue DUET/contour/comb Lead-vs-Rhythm guitar isolator (+35.98 dB SIR, bit-exact sum)."
-      },
-      {
-        "title": "Human-Grade Audio-to-TAB: Auto-Tuning, Viterbi Swing, Articulations & A/B Audition",
-        "detail": "Sub-cent A4=428–452 Hz & 12-tuning detector (Drop D, Eb, DADGAD, 7/8-str), Viterbi Swing/Triplet quantizer (F1=1.000), same-string 7b9r7/5h7p5/5/7/<12> decoder, <1 ms zone re-fingering & synced Karplus-Strong TAB-vs-Stem A/B playback."
-      },
-      {
-        "title": "LL_HarmonySolver 4-Way Playable .TAB Modes, DAW TabForge Dock & Symbolic Importers",
-        "detail": "<15 ms toggle across Original TAB, Chord Shapes (Auto-Capo 0..7), Arpeggio HOLD grips & Top-Voice-Pinned Chord-Melody, plus AUDIO/MIDI/DI DAW TabForge dock, Piano Roll .TAB export, Hum-to-TAB v2 & multi-track MIDI/MusicXML/GP."
-      }
-    ],
-    "totalItems": 13,
-    "apps": {
-      "TONEFORGE": {
-        "commitsAhead": 3,
-        "commits": [
-          {
-            "hash": "1c14006",
-            "dateIso": "2026-12-21T15:55:53-07:00",
-            "subject": "fix(pass27): NaN-safe NAM/FiLM SRC, non-128 UPOLS cab, A/B loop sync & SW precache"
-          },
-          {
-            "hash": "a884456",
-            "dateIso": "2026-12-21T11:15:01-07:00",
-            "subject": "feat(sound-amp-v2): 44.1-192kHz NAM resampler, 0-latency 4096/8192 UPOLS cab, 24x 23-layer NAM-A2 & TabForge A/B"
-          },
-          {
-            "hash": "f62b13e",
-            "dateIso": "2026-12-21T07:35:12-07:00",
-            "subject": "feat(stem-daw-tab): route 7-stem isolator, unlock DAW TabForge dock, Piano Roll TAB & ScoreForge"
-          }
-        ],
-        "publishedSwBuild": 600,
-        "targetSwBuild": 602,
-        "updatedAt": "2026-12-21T15:55:53-07:00",
-        "items": [
-          {
-            "tag": "SOUND ENGINE 2.0",
-            "title": "44.1–192 kHz Native-Rate .NAM Resampler & 0-Latency 4096/8192-Tap Acoustic Cab UPOLS",
-            "detail": "12-tap Kaiser polyphase .NAM wrapper (0.013 dB invariance across 44.1–192 kHz), true-rate WAV IR resampler, closed/open-back Multi-Mic time-of-flight Cab synthesis, and Dual-Stage 0-latency UPOLS."
-          },
-          {
-            "tag": "24X NAM-A2 AMPS",
-            "title": "All 24 Built-In Amps Upgraded to 23-Layer Slimmable [3, 5, 8] Reactive NAM-A2",
-            "detail": "Upgraded all 24 factory .NAMB heads to 12,146-weight 23-layer NAM-A2 (0.088 ms WASM SIMD128) distilled against Reactive-Z_spk, Closed-Loop NFB Presence/Depth & OT B-H core SPICE + 24-amp 3-point FiLM."
-          },
-          {
-            "tag": "7-STEM & TAB",
-            "title": "7-Stem Routing, Auto-Tuning/Swing TabForge, Hum-to-TAB v2 & Synced A/B Audition",
-            "detail": "7-stem unmerged Piano/Other isolator, 12-tuning & Viterbi swing/articulation transcription, <1 ms bar zone re-fingering, Karplus-Strong A/B audition, and grand-staff ScoreForge."
-          },
-          {
-            "tag": "PASS-27 HARDENING",
-            "title": "NaN-Proof NAM/FiLM SRC, Non-128 UPOLS Cab Streaming, PolyStereo Crossfade & SW Precache Lock",
-            "detail": "Hardened 44.1–192 kHz .NAMB-FiLM forwarding & NaN/reset prewarm, arbitrary-quantum & cab-bypass UPOLS convolver stability, polyStereo IR crossfades, A/B loop sync, and offline SW precache matching."
-          }
-        ]
-      },
-      "FRETFORGE": {
-        "commitsAhead": 3,
-        "commits": [
-          {
-            "hash": "7fbc8a1",
-            "dateIso": "2026-12-21T15:55:54-07:00",
-            "subject": "fix(pass27): 192kHz NAM SRC chunking, UPOLS cab reset, Ukulele/Banjo refinger & A/B sync"
-          },
-          {
-            "hash": "1e1cd67",
-            "dateIso": "2026-12-21T11:14:57-07:00",
-            "subject": "feat(sound-mir-tab-v2): 24x NAM-A2, 21-pedal/4096-cab parity, 3-cue guitar split, auto-tuning, Viterbi swing & TAB A/B"
-          },
-          {
-            "hash": "cfba618",
-            "dateIso": "2026-12-21T07:35:10-07:00",
-            "subject": "feat(mir-harmony-tab): ship Phases 0-4 NeuralMir ONNX, HarmonySolver 4-way TAB, 7-stem & importers"
-          }
-        ],
-        "publishedSwBuild": 208,
-        "targetSwBuild": 210,
-        "updatedAt": "2026-12-21T15:55:54-07:00",
-        "items": [
-          {
-            "tag": "HUMAN-GRADE TAB",
-            "title": "Auto Concert-Pitch & 12-Tuning Detector, Viterbi Swing, Articulations & A/B Audition",
-            "detail": "Sub-cent A4=428–452 Hz & Drop-D/Eb/DADGAD detector, Viterbi Swing/Triplets, same-string 7b9r7/5h7p5/5/7/<12> articulations, Ukulele/Banjo/Capo zone re-fingering, and sample-locked A/B playback."
-          },
-          {
-            "tag": "7-STEM & VAULT",
-            "title": "3-Cue (+36 dB SIR) Lead/Rhythm Guitar De-Mixer & 1-Click Neural ONNX Pack Manager",
-            "detail": "DUET-azimuth + melodic-contour + harmonic-comb Lead/Rhythm guitar isolator, unmerged 7-stem Piano/Other, OPFS/Fly.io INT8 ModelVault + local .ONNX import, and <15 ms 4-way LL_HarmonySolver + 3D Highway Chord HUD."
-          },
-          {
-            "tag": "AMP & PASS-27",
-            "title": "All 24 23-Layer NAM-A2 Heads, 21-Pedal Parity, 192 kHz SRC Fix & UPOLS Bypass Lock",
-            "detail": "Upgraded FretForge amp worklet to all 21 ToneForge pedals & 24 NAM-A2 heads with 44.1->192 kHz SRC chunk scaling, FiLM/tier forwarding, arbitrary-quantum UPOLS cab reset, and clean SongHero A/B audio lifecycle."
-          }
-        ]
-      },
-      "GUITARFORGE": {
-        "commitsAhead": 3,
-        "commits": [
-          {
-            "hash": "721908a",
-            "dateIso": "2026-12-21T15:55:54-07:00",
-            "subject": "fix(pass27): C++17 DirectML EXE bundling/masks/UTF-16, SPICE/inverter fixes & ll-yt library"
-          },
-          {
-            "hash": "e9c00ad",
-            "dateIso": "2026-12-21T11:15:08-07:00",
-            "subject": "feat(ampforge-onnx-v2): reactive Z_spk/NFB/OT-core SPICE, 24x NAM-A2 builder, hybrid ONNX streaming & MIR v2"
-          },
-          {
-            "hash": "d4e914b",
-            "dateIso": "2026-12-21T07:35:18-07:00",
-            "subject": "feat(onnx-mir-suite): ship C++17 ONNX/DirectML host, warm 7-stem sidecar, Hum-to-TAB v2 & Phases 0-4"
-          }
-        ],
-        "publishedSwBuild": 901,
-        "targetSwBuild": 903,
-        "updatedAt": "2026-12-21T15:55:54-07:00",
-        "items": [
-          {
-            "tag": "AMPFORGE SPICE 2.0",
-            "title": "2-Port Reactive Speaker Z_spk(s), Closed-Loop NFB/OT Stability & Standalone .NAMB Inverter",
-            "detail": "Upgraded ll-ampforge.js Koren SPICE with reactive speaker load, stabilized high-NFB/OT-core LF phase margin (zero subnormals), and added standalone .NAMB/SlimmableContainer WaveNet support in ll-inverse-circuit.js."
-          },
-          {
-            "tag": "HYBRID ONNX & DESKTOP",
-            "title": "Bundled C++17 DirectML Host (.EXE), Soft-Mask/UTF-16/TabCNN Engine & Hardened Sidecar",
-            "detail": "Bundled AVX2/DirectML ll_onnx_directml_host.exe into Desktop 2.0 with 6-stem soft-mask STFT, UTF-16 long-path & escape-safe JSON IPC, SSRF/UNC-hardened model installer, and crash-handler/SW hardening."
-          }
-        ]
-      },
-      "PRECISION_STROBE": {
-        "commitsAhead": 2,
-        "commits": [
-          {
-            "hash": "c6becae",
-            "dateIso": "2026-12-21T15:55:54-07:00",
-            "subject": "fix(pass27): early-boot crash diagnostics guard, /setupscan Omnibox & SW precache"
-          },
-          {
-            "hash": "4458b63",
-            "dateIso": "2026-12-21T07:35:07-07:00",
-            "subject": "feat(hum-to-tab): sync Hum-to-TAB v2 file upload, variable capture & Krumhansl key modes"
-          }
-        ],
-        "publishedSwBuild": 166,
-        "targetSwBuild": 167,
-        "updatedAt": "2026-12-21T15:55:54-07:00",
-        "items": [
-          {
-            "tag": "HUM-TO-TAB & PASS-27",
-            "title": "Hum-to-TAB v2 Audio Upload, Default-Surface /setupscan Omnibox & Crash/SW Hardening",
-            "detail": "Mirrored Hum-to-TAB v2 (clean single-context riff audition, WAV/MP3 import, Krumhansl keys), fixed Focused-mode /setupscan Omnibox routing, early-boot crash diagnostics guard, and ETag-revalidated SW precache."
-          }
-        ]
-      },
-      "LLABS_STUDIO": {
-        "commitsAhead": 3,
-        "commits": [
-          {
-            "hash": "bdb5e39",
-            "dateIso": "2026-12-21T15:55:53-07:00",
-            "subject": "fix(pass27): sync Sound Engine/UPOLS/TAB A-B fixes, v2.5 7-stem sidecar & www mirrors"
-          },
-          {
-            "hash": "a1038e3",
-            "dateIso": "2026-12-21T11:15:05-07:00",
-            "subject": "feat(studio-sound-tab-v2): mirror Sound Engine 2.0, 24x 23-layer NAM-A2 amps & TabForge auto-tuning/re-finger/A-B"
-          },
-          {
-            "hash": "38009d4",
-            "dateIso": "2026-12-21T07:35:15-07:00",
-            "subject": "feat(daw-tabforge): mirror 7-stem NeuralMir, HarmonySolver, TabForge dock & Piano Roll TAB export"
-          }
-        ],
-        "publishedSwBuild": 52,
-        "targetSwBuild": 54,
-        "updatedAt": "2026-12-21T15:55:53-07:00",
-        "items": [
-          {
-            "tag": "SOUND & 24X NAM-A2",
-            "title": "All-24 23-Layer Reactive NAM-A2 Amps, 44.1–192 kHz .NAM Lock & 4096-Tap Cab UPOLS",
-            "detail": "Mirrored full Sound Engine 2.0 native-rate .NAM resampler, Dual-Stage 0-latency 4096/8192-tap Acoustic Cab UPOLS, and all 24 23-layer Slimmable NAM-A2 heads (<50 ms PRO_DAW cold boot intact)."
-          },
-          {
-            "tag": "DAW TABFORGE 2.0",
-            "title": "Workstation TabForge Dock: Auto-Tuning, Bar Re-Fingering & Track/TAB A/B Audition",
-            "detail": "Unlocked AUDIO/MIDI_INST/DI_RIG TabForge dock with 12-tuning/A4/swing badge, per-bar confidence strip, 1-based bar/capo re-fingering, synced Karplus-Strong A/B audition, and Piano Roll .TAB export."
-          },
-          {
-            "tag": "PASS-27 HARDENING",
-            "title": "7-Stem Sidecar v2.5 Parity, Articulation Decoder Lock, ModelVault IDB Recovery & SW Precache",
-            "detail": "Synced v2.5 7-stem warm sidecar, fixed TabForge PCM articulation & pickup-beat quantization, hardened OPFS/IndexedDB ModelVault badge hydration, and synced all 76 www/ modules."
-          }
-        ]
-      }
-    }
+    "latestHighlights": [],
+    "totalItems": 0,
+    "apps": {}
   },
   "plugins": {
     "win": {
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "6a1fa7ad5453",
-      "sha256Full": "6a1fa7ad5453a5a54066de263f6bc569f3b3ff1de60af978772253945c0ac2a6",
+      "sha256": "bdea2684be65",
+      "sha256Full": "bdea2684be65ebd65656abdf56e22bf3eb0a1f5f3ce32603381ec158b33c3c44",
       "sizeMb": "0.53",
-      "updatedAt": "2026-12-21T12:21:31Z"
+      "updatedAt": "2026-12-21T23:25:19Z"
     },
     "mac": {
       "version": "2.1.0",
