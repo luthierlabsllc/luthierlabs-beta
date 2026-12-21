@@ -1,26 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-21T09:20:22Z",
+  "updatedAt": "2026-12-21T12:21:31Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "8c3ba45788c1",
-      "sizeMb": "9.46",
+      "sha256": "184ecbe53ee9",
+      "sizeMb": "9.60",
       "releaseHistory": [
-        {
-          "seq": 65,
-          "androidVersionCode": 2173,
-          "swBuild": 851,
-          "sha256": "6bc41447d29b",
-          "sizeMb": "8.35",
-          "updatedAt": "2026-12-10T23:35:35Z",
-          "notes": [
-            "Surface CPU/GPU hardware accelerator switch across Top Bezel, Studio Menu & Quartet Hub"
-          ]
-        },
         {
           "seq": 66,
           "androidVersionCode": 2174,
@@ -659,37 +648,42 @@
             "CAD XSS/Proto Guards & Pedal NaN Safety — Sanitized Router Template image data URLs, blocked __proto__ & uid injection in Body JSON import, and guarded PedalForge IIR state.",
             "Standalone Play Bump & Silent C++ Bypass — Auto-bumped standalone LuthierEQ Play versionCode across manifest/changelogs and synced zero-alloc C++ bypass wet-buffer drain."
           ]
+        },
+        {
+          "seq": 115,
+          "androidVersionCode": 2229,
+          "swBuild": 901,
+          "sha256": "184ecbe53ee9",
+          "sha256Full": "184ecbe53ee9d940392cb546dd2aaa2eaefd428677753180add2b6dda5f18bd4",
+          "sizeMb": "9.60",
+          "updatedAt": "2026-12-21T12:21:31Z",
+          "notes": [
+            "WebGL2 PBR Viewport, Class-A Surfacing, Parametric Tree, 4th-Axis Rotary & 3D CSG",
+            "2D Booleans, Auto-Fit Pickguard, V-Carve/Zank/Relief, Pro 3-Axis CAM, GRBL & PCB Pro",
+            "Ball-Nose Anti-Gouge, Full Wall/Z Audit, Caliper/Layers, Left-Handed Mode & Modern Exports",
+            "Floating Crash Diagnostics Pill & Touch/S-Pen CAD View Dock Drag Fix"
+          ]
         }
       ],
-      "releaseSeq": 114,
-      "androidVersionCode": 2228,
-      "swBuild": 900,
-      "updatedAt": "2026-12-21T09:20:22Z",
+      "releaseSeq": 115,
+      "androidVersionCode": 2229,
+      "swBuild": 901,
+      "updatedAt": "2026-12-21T12:21:31Z",
       "whatsNew": [
-        "Electron & Sidecar Hardening — Guarded Native Amp/VST stdin EPIPE, fixed 0-survivor respawn wedge, added Stem AI LAN PIN lockout (429) & exact Fly update URL check.",
-        "CAD XSS/Proto Guards & Pedal NaN Safety — Sanitized Router Template image data URLs, blocked __proto__ & uid injection in Body JSON import, and guarded PedalForge IIR state.",
-        "Standalone Play Bump & Silent C++ Bypass — Auto-bumped standalone LuthierEQ Play versionCode across manifest/changelogs and synced zero-alloc C++ bypass wet-buffer drain."
+        "WebGL2 PBR Viewport, Class-A Surfacing, Parametric Tree, 4th-Axis Rotary & 3D CSG",
+        "2D Booleans, Auto-Fit Pickguard, V-Carve/Zank/Relief, Pro 3-Axis CAM, GRBL & PCB Pro",
+        "Ball-Nose Anti-Gouge, Full Wall/Z Audit, Caliper/Layers, Left-Handed Mode & Modern Exports",
+        "Floating Crash Diagnostics Pill & Touch/S-Pen CAD View Dock Drag Fix"
       ],
-      "sha256Full": "8c3ba45788c16dc98aba6a32ee632a65a34be0fe1b5617257d1bddda59f1db3b"
+      "sha256Full": "184ecbe53ee9d940392cb546dd2aaa2eaefd428677753180add2b6dda5f18bd4"
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "b2fc949cb857",
+      "sha256": "c50504673d9d",
       "sizeMb": "13.73",
       "releaseHistory": [
-        {
-          "seq": 47,
-          "androidVersionCode": 2091,
-          "swBuild": 548,
-          "sha256": "e085ac0324fd",
-          "sizeMb": "11.43",
-          "updatedAt": "2026-12-11T02:41:22Z",
-          "notes": [
-            "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill"
-          ]
-        },
         {
           "seq": 48,
           "androidVersionCode": 2092,
@@ -1344,37 +1338,36 @@
             "FiLM, Poly-Hex, Capture & Dual-Amp Fixes — Fixed FiLM weight restore, Poly-Hex buffer init, WaveNet stride, Capture .NAMB/alignment, Bi-Amp Head A/B slots & T3K badge cleanup.",
             "DAW RT Engine, Mixdown & Beat/Synth Fixes — Preserved PDC latency, fixed folder/aux automation & split clip offsets, repaired Beat/Synth WAV import, count-in & TR-909 choke."
           ]
+        },
+        {
+          "seq": 97,
+          "androidVersionCode": 2148,
+          "swBuild": 600,
+          "sha256": "c50504673d9d",
+          "sha256Full": "c50504673d9df7a0e49461b34cce885d7c1a053f008019785851b168babddec4",
+          "sizeMb": "13.73",
+          "updatedAt": "2026-12-21T12:21:31Z",
+          "notes": [
+            "Persistent Floating Crash Diagnostics Pill & Touch/S-Pen Widget Drag Fix"
+          ]
         }
       ],
-      "releaseSeq": 96,
-      "androidVersionCode": 2147,
-      "swBuild": 599,
-      "updatedAt": "2026-12-21T09:20:22Z",
+      "releaseSeq": 97,
+      "androidVersionCode": 2148,
+      "swBuild": 600,
+      "updatedAt": "2026-12-21T12:21:31Z",
       "whatsNew": [
-        "Cytomic TPT SVF Voicing & Silent Bypass Drain — Upgraded pickup voicing to TPT SVF, drained wet reverb/delay rings on bypass in JS & C++, and made AUv2 reset lock-free.",
-        "FiLM, Poly-Hex, Capture & Dual-Amp Fixes — Fixed FiLM weight restore, Poly-Hex buffer init, WaveNet stride, Capture .NAMB/alignment, Bi-Amp Head A/B slots & T3K badge cleanup.",
-        "DAW RT Engine, Mixdown & Beat/Synth Fixes — Preserved PDC latency, fixed folder/aux automation & split clip offsets, repaired Beat/Synth WAV import, count-in & TR-909 choke."
+        "Persistent Floating Crash Diagnostics Pill & Touch/S-Pen Widget Drag Fix"
       ],
-      "sha256Full": "b2fc949cb8570c241cd3ced6916cb0f9d4c50ba8431e564822ee5062c63e118d"
+      "sha256Full": "c50504673d9df7a0e49461b34cce885d7c1a053f008019785851b168babddec4"
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "67ff3bf5ef37",
+      "sha256": "cb912a1e192d",
       "sizeMb": "13.15",
       "releaseHistory": [
-        {
-          "seq": 50,
-          "androidVersionCode": 2116,
-          "swBuild": 158,
-          "sha256": "128c601b9913",
-          "sizeMb": "11.27",
-          "updatedAt": "2026-12-11T11:52:22Z",
-          "notes": [
-            "Built-in Ear Gym (formerly EarForge)"
-          ]
-        },
         {
           "seq": 51,
           "androidVersionCode": 2117,
@@ -2010,38 +2003,36 @@
             "A-B Looper NaN, Video Coach & TAB Library Fixes — Fixed Highway abLooper NaN locks, Video Coach pause/resume sync, custom TAB ID preservation, capo=0 handling & Ear Gym sync.",
             "Drum Timing, Stem SR, GP Safe Maps & C++ Bypass — Synced Drum pad SR & 7/8-12/8 meters, neural stem SR decode, prototype-safe GP maps, click-free C++ bypass & WAV/Score guards."
           ]
+        },
+        {
+          "seq": 100,
+          "androidVersionCode": 2173,
+          "swBuild": 208,
+          "sha256": "cb912a1e192d",
+          "sha256Full": "cb912a1e192d0e82323df1860497be349fda7b32cf81514e62d3d16fd7971fa3",
+          "sizeMb": "13.15",
+          "updatedAt": "2026-12-21T12:21:31Z",
+          "notes": [
+            "Persistent Floating Crash Diagnostics Pill & Touch/S-Pen Widget Drag Fix"
+          ]
         }
       ],
-      "releaseSeq": 99,
-      "androidVersionCode": 2172,
-      "swBuild": 207,
-      "updatedAt": "2026-12-21T09:20:22Z",
+      "releaseSeq": 100,
+      "androidVersionCode": 2173,
+      "swBuild": 208,
+      "updatedAt": "2026-12-21T12:21:31Z",
       "whatsNew": [
-        "Save Rig Vault Fix & Slimmable AUTO Sync — Removed circular savedRigs/token refs on Save Rig, synced Slimmable AUTO across Worklet/Native Amp & memoized worklet specs.",
-        "A-B Looper NaN, Video Coach & TAB Library Fixes — Fixed Highway abLooper NaN locks, Video Coach pause/resume sync, custom TAB ID preservation, capo=0 handling & Ear Gym sync.",
-        "Drum Timing, Stem SR, GP Safe Maps & C++ Bypass — Synced Drum pad SR & 7/8-12/8 meters, neural stem SR decode, prototype-safe GP maps, click-free C++ bypass & WAV/Score guards."
+        "Persistent Floating Crash Diagnostics Pill & Touch/S-Pen Widget Drag Fix"
       ],
-      "sha256Full": "67ff3bf5ef37a4e88d4d246c57f8c42f956583d41a10988ad59a293e0b257b7b"
+      "sha256Full": "cb912a1e192d0e82323df1860497be349fda7b32cf81514e62d3d16fd7971fa3"
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "ca08f2023b63",
+      "sha256": "bef3d069343c",
       "sizeMb": "12.81",
       "releaseHistory": [
-        {
-          "seq": 43,
-          "androidVersionCode": 2094,
-          "swBuild": 116,
-          "sha256": "7e255ada37ea",
-          "sizeMb": "11.20",
-          "updatedAt": "2026-12-10T22:52:58Z",
-          "notes": [
-            "My Guitar Garage — Full CRUD & Clean Empty Start — Create, edit, duplicate, and delete Guitar Digital Twins cleanly with undo support and zero factory defaults.",
-            "All 5 Color Schemes & Tour Button Highlight Fix — Restored Obsidian, Studio Brass, Daylight Vellum, OLED Black, and Neon in the Studio Menu and fixed Tour button spotlight ring alignment."
-          ]
-        },
         {
           "seq": 44,
           "androidVersionCode": 2095,
@@ -2651,17 +2642,28 @@
             "45s Setup Scan Clock & ContactVibro Hardening — Switched Setup Scan to monotonic performance.now(), disarmed ContactVibro on background & unified native FIFO polling.",
             "YIN NaN Safety, Echo Blanking & Plek Relief — Guarded non-finite YIN/RMS buffers, blanked I/Q during Echo tones, fixed audio route teardown, Plek baseline relief & T60/buzz."
           ]
+        },
+        {
+          "seq": 93,
+          "androidVersionCode": 2158,
+          "swBuild": 166,
+          "sha256": "bef3d069343c",
+          "sha256Full": "bef3d069343c4c940da21df5342d35379bc23b6b2cd986bb5f4f81e0302d5968",
+          "sizeMb": "12.81",
+          "updatedAt": "2026-12-21T12:21:31Z",
+          "notes": [
+            "Persistent Floating Crash Diagnostics Pill & Touch/S-Pen Widget Drag Fix"
+          ]
         }
       ],
-      "releaseSeq": 92,
-      "androidVersionCode": 2157,
-      "swBuild": 165,
-      "updatedAt": "2026-12-21T09:20:22Z",
+      "releaseSeq": 93,
+      "androidVersionCode": 2158,
+      "swBuild": 166,
+      "updatedAt": "2026-12-21T12:21:31Z",
       "whatsNew": [
-        "45s Setup Scan Clock & ContactVibro Hardening — Switched Setup Scan to monotonic performance.now(), disarmed ContactVibro on background & unified native FIFO polling.",
-        "YIN NaN Safety, Echo Blanking & Plek Relief — Guarded non-finite YIN/RMS buffers, blanked I/Q during Echo tones, fixed audio route teardown, Plek baseline relief & T60/buzz."
+        "Persistent Floating Crash Diagnostics Pill & Touch/S-Pen Widget Drag Fix"
       ],
-      "sha256Full": "ca08f2023b636795e0e32d083072e726ee7d52bd01ccc37341b0fa2d005f758a"
+      "sha256Full": "bef3d069343c4c940da21df5342d35379bc23b6b2cd986bb5f4f81e0302d5968"
     },
     "EARFORGE": {
       "version": "1.1.0",
@@ -3189,16 +3191,14 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "795d436f6d5c",
+      "sha256": "67880e5dd1b1",
       "sizeMb": "14.55",
-      "releaseSeq": 49,
-      "androidVersionCode": 2056,
-      "swBuild": 51,
-      "updatedAt": "2026-12-21T09:20:22Z",
+      "releaseSeq": 50,
+      "androidVersionCode": 2057,
+      "swBuild": 52,
+      "updatedAt": "2026-12-21T12:21:31Z",
       "whatsNew": [
-        "PDC Preservation, Bus Automation & Clean Mixdown — Preserved send/post PDC on sync, automated folder/aux buses & tempo-mapped stems, and fixed unwarped split offsets & auto-punch.",
-        "WAV Import, Pad Sample-Rate & Sequencer Timing — Fixed Beat/Synth WAV import, Drum pad sample-rate & 7/8-12/8 meter timing, 14-bit pitch bend, count-in, overdub undo & TR-909 choke.",
-        "TPT SVF, Silent Bypass & Sidecar Hardening — Synced TPT SVF voicing, click-free C++/JS bypass drain, FiLM/Hex/Capture fixes, Riff Shed SR resample & VST/Stem sidecar guards."
+        "Persistent Floating Crash Diagnostics Pill & Touch/S-Pen Widget Drag Fix"
       ],
       "releaseHistory": [
         {
@@ -3835,9 +3835,21 @@
             "WAV Import, Pad Sample-Rate & Sequencer Timing — Fixed Beat/Synth WAV import, Drum pad sample-rate & 7/8-12/8 meter timing, 14-bit pitch bend, count-in, overdub undo & TR-909 choke.",
             "TPT SVF, Silent Bypass & Sidecar Hardening — Synced TPT SVF voicing, click-free C++/JS bypass drain, FiLM/Hex/Capture fixes, Riff Shed SR resample & VST/Stem sidecar guards."
           ]
+        },
+        {
+          "seq": 50,
+          "androidVersionCode": 2057,
+          "swBuild": 52,
+          "sha256": "67880e5dd1b1",
+          "sha256Full": "67880e5dd1b1069d6e47e11abe0ea2e73b5dda4c20be05d7a9d883dcf5c3be58",
+          "sizeMb": "14.55",
+          "updatedAt": "2026-12-21T12:21:31Z",
+          "notes": [
+            "Persistent Floating Crash Diagnostics Pill & Touch/S-Pen Widget Drag Fix"
+          ]
         }
       ],
-      "sha256Full": "795d436f6d5c34389b3d4a4dff9356595224fd2390ddd4a8fa256a08ce9114c3"
+      "sha256Full": "67880e5dd1b1069d6e47e11abe0ea2e73b5dda4c20be05d7a9d883dcf5c3be58"
     },
     "SOUNDFORGE_EQ": {
       "version": "1.0.0",
@@ -3938,31 +3950,17 @@
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 85,
+      "seq": 86,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "4b608f24dada",
-      "sizeMb": "94.26",
-      "updatedAt": "2026-12-21T09:20:22Z",
+      "sha256": "8bd4fb27185a",
+      "sizeMb": "94.30",
+      "updatedAt": "2026-12-21T12:21:31Z",
       "notes": [
-        "PDC Preservation, Bus Automation & Clean Mixdown — Preserved send/post PDC on sync, automated folder/aux buses & tempo-mapped stems, and fixed unwarped split offsets & auto-punch.",
-        "45s Setup Scan Clock & ContactVibro Hardening — Switched Setup Scan to monotonic performance.now(), disarmed ContactVibro on background & unified native FIFO polling.",
-        "Save Rig Vault Fix & Slimmable AUTO Sync — Removed circular savedRigs/token refs on Save Rig, synced Slimmable AUTO across Worklet/Native Amp & memoized worklet specs.",
-        "Cytomic TPT SVF Voicing & Silent Bypass Drain — Upgraded pickup voicing to TPT SVF, drained wet reverb/delay rings on bypass in JS & C++, and made AUv2 reset lock-free.",
-        "Electron & Sidecar Hardening — Guarded Native Amp/VST stdin EPIPE, fixed 0-survivor respawn wedge, added Stem AI LAN PIN lockout (429) & exact Fly update URL check."
+        "Persistent Floating Crash Diagnostics Pill & Touch/S-Pen Widget Drag Fix",
+        "WebGL2 PBR Viewport, Class-A Surfacing, Parametric Tree, 4th-Axis Rotary & 3D CSG"
       ],
       "releaseHistory": [
-        {
-          "seq": 36,
-          "version": "1.1.0",
-          "sha256": "3d411c445119",
-          "sizeMb": "90.52",
-          "updatedAt": "2026-12-10T23:35:35Z",
-          "notes": [
-            "Surface CPU/GPU hardware accelerator switch in Top Bezel, Studio Menu & Vellum modal",
-            "Surface CPU/GPU hardware accelerator switch across Top Bezel, Studio Menu & Quartet Hub"
-          ]
-        },
         {
           "seq": 37,
           "version": "1.1.0",
@@ -4637,16 +4635,28 @@
             "Cytomic TPT SVF Voicing & Silent Bypass Drain — Upgraded pickup voicing to TPT SVF, drained wet reverb/delay rings on bypass in JS & C++, and made AUv2 reset lock-free.",
             "Electron & Sidecar Hardening — Guarded Native Amp/VST stdin EPIPE, fixed 0-survivor respawn wedge, added Stem AI LAN PIN lockout (429) & exact Fly update URL check."
           ]
+        },
+        {
+          "seq": 86,
+          "version": "1.1.0",
+          "sha256": "8bd4fb27185a",
+          "sha256Full": "8bd4fb27185a125fade4200f7b81c4c134ceeb5246b52cedb8f308bc1e381ba5",
+          "sizeMb": "94.30",
+          "updatedAt": "2026-12-21T12:21:31Z",
+          "notes": [
+            "Persistent Floating Crash Diagnostics Pill & Touch/S-Pen Widget Drag Fix",
+            "WebGL2 PBR Viewport, Class-A Surfacing, Parametric Tree, 4th-Axis Rotary & 3D CSG"
+          ]
         }
       ],
-      "sha256Full": "4b608f24dadafdbd40cdf8d1d3f19b8567490ed8a49ad99caf9ecbe7ba9a0e90"
+      "sha256Full": "8bd4fb27185a125fade4200f7b81c4c134ceeb5246b52cedb8f308bc1e381ba5"
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-21T09:20:23Z",
+    "updatedAt": "2026-12-21T12:21:33Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "EXT-DEBUG PASS 26 — DAW RT/SEQUENCER, TPT SVF & SILENT BYPASS, ELECTRON/CAD HARDENING & 6-APP POLISH",
-    "summary": "Pass-26 end-to-end hardening across all 6 LuthierLabs apps: DAW RT PDC/mixdown/MIDI/sequencer fixes, Cytomic TPT SVF voicing & zero-alloc C++/JS bypass drain, Electron stdin/respawn/PIN/CAD security guards, FretForge Save Rig/Highway/Slimmable fixes, Precision Strobe 45s scan & ContactVibro fixes, and LuthierEQ HAL/watermark/Play-wave hardening.",
+    "highlightsTitle": "GUITARFORGE CAD/CAM TIERS 1–3 (WEBGL2 PBR, PRO 3-AXIS CAM, 2D BOOLEANS, 3D CSG & PCB PRO) + FLOATING CRASH PILL & TOUCH/S-PEN DRAG FIX",
+    "summary": "Massive GuitarForge 3-Axis CNC & Desktop/Tablet CAD upgrade across Tiers 1–3 (WebGL2 Z-Buffered PBR + Exploded Assembly + Zebra/Curvature/Undercut inspector, Class-A Headstock Splines / Multi-Station Neck Loft / Variable Edge Roundover, Associative Parametric Feature Tree + 4th-Axis G93 Rotary CAM + 1:1 Rosettes, 3D Solid Boolean CSG, 2D Booleans/OSNAP/Polar/Arrays, Auto-Fit 45° Bevel Pickguard, Hershey/V-Carve/Zank/Heightmap Relief, Pro 3-Axis CAM + Advanced GRBL, Multi-View Vector PDF Drawings/BOM/Rev Diff, and PCB SMD/GND-Pour/KiCad/CPL), plus persistent repositionable Crash Diagnostics pill & smooth Touch/S-Pen floating dock/widget dragging across all 5 Suite apps.",
     "latestHighlights": [],
     "totalItems": 0,
     "apps": {}
@@ -4656,10 +4666,10 @@
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "e1f27fd1b553",
-      "sha256Full": "e1f27fd1b553a7df8a27164c5977e4093f3973822824f9e92ae326649eaf0b80",
+      "sha256": "6a1fa7ad5453",
+      "sha256Full": "6a1fa7ad5453a5a54066de263f6bc569f3b3ff1de60af978772253945c0ac2a6",
       "sizeMb": "0.53",
-      "updatedAt": "2026-12-21T09:20:22Z"
+      "updatedAt": "2026-12-21T12:21:31Z"
     },
     "mac": {
       "version": "2.1.0",

@@ -1,7 +1,7 @@
 {
   "releaseWindow": "Queued for Next Build Wave",
-  "highlightsTitle": "EXT-DEBUG PASS 26 — DAW RT/SEQUENCER, TPT SVF & SILENT BYPASS, ELECTRON/CAD HARDENING & 6-APP POLISH",
-  "summary": "Pass-26 end-to-end hardening across all 6 LuthierLabs apps: DAW RT PDC/mixdown/MIDI/sequencer fixes, Cytomic TPT SVF voicing & zero-alloc C++/JS bypass drain, Electron stdin/respawn/PIN/CAD security guards, FretForge Save Rig/Highway/Slimmable fixes, Precision Strobe 45s scan & ContactVibro fixes, and LuthierEQ HAL/watermark/Play-wave hardening.",
+  "highlightsTitle": "GUITARFORGE CAD/CAM TIERS 1–3 (WEBGL2 PBR, PRO 3-AXIS CAM, 2D BOOLEANS, 3D CSG & PCB PRO) + FLOATING CRASH PILL & TOUCH/S-PEN DRAG FIX",
+  "summary": "Massive GuitarForge 3-Axis CNC & Desktop/Tablet CAD upgrade across Tiers 1–3 (WebGL2 Z-Buffered PBR + Exploded Assembly + Zebra/Curvature/Undercut inspector, Class-A Headstock Splines / Multi-Station Neck Loft / Variable Edge Roundover, Associative Parametric Feature Tree + 4th-Axis G93 Rotary CAM + 1:1 Rosettes, 3D Solid Boolean CSG, 2D Booleans/OSNAP/Polar/Arrays, Auto-Fit 45° Bevel Pickguard, Hershey/V-Carve/Zank/Heightmap Relief, Pro 3-Axis CAM + Advanced GRBL, Multi-View Vector PDF Drawings/BOM/Rev Diff, and PCB SMD/GND-Pour/KiCad/CPL), plus persistent repositionable Crash Diagnostics pill & smooth Touch/S-Pen floating dock/widget dragging across all 5 Suite apps.",
   "latestHighlights": [],
   "apps": {}
 }
