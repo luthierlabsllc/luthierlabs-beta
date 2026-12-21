@@ -1,0 +1,449 @@
+#!/usr/bin/env node
+'use strict';
+
+/**
+ * LuthierLabs Hybrid Neural ONNX Model Publisher (`scripts/publish-fly-models.js`)
+ * --------------------------------------------------------------------------------
+ * Streams compact Web/PWA & Mobile INT8 ONNX packs (`<= 50 MB` total:
+ * `mdx_net_guitar_int8.onnx` ~18 MB, `htdemucs_6s_int8.onnx` ~32 MB, and
+ * `models-manifest.json`) to Fly.io `/api/publish/models/v1/<fileName>` with zero
+ * full-file RAM buffering, and prints / optionally runs `gh release upload` for
+ * heavy Desktop DirectML FP16 packs (`htdemucs_6s_fp16.onnx` ~55 MB,
+ * `mel_band_roformer_fp16.onnx` ~180 MB) on GitHub Releases (`models-v1`).
+ *
+ * Security rule: NEVER logs or prints `publishToken`.
+ *
+ * CLI flags:
+ *   --dry-run                Validate headers, quotas & SHA-256 with zero network mutations
+ *   --models-dir <dir>       Local directory containing .onnx model packs
+ *   --pack <ID[,ID2]>        Filter to specific pack ID(s) (e.g. MDX_NET_GUITAR_INT8)
+ *   --base-url <url>         Override Fly base URL (default from .tigris-local/fly-publish.json)
+ *   --github-release         Execute `gh release upload models-v1 ... --clobber` for FP16 packs
+ *   --gh-repo <owner/repo>   GitHub repo slug (default luthierlabsllc/luthierlabs-beta)
+ *   --gh-tag <tag>           GitHub release tag (default models-v1)
+ */
+
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const http = require('http');
+const https = require('https');
+const crypto = require('crypto');
+const { spawnSync } = require('child_process');
+
+const { validateOnnxWireHeader, DEFAULT_MAX_MODEL_PACK_BYTES, DEFAULT_MAX_MODELS_TOTAL_BYTES } = require('../fly-server/server');
+
+const BETA_ROOT = path.resolve(__dirname, '..');
+const DEFAULT_FLY_CFG_PATH = path.join(BETA_ROOT, '.tigris-local', 'fly-publish.json');
+const DEFAULT_BASE_URL = 'https://luthierlabs-suite.fly.dev';
+const DEFAULT_GH_REPO = 'luthierlabsllc/luthierlabs-beta';
+const DEFAULT_GH_TAG = 'models-v1';
+
+const HYBRID_MODEL_PACKS = Object.freeze([
+  {
+    id: 'MDX_NET_GUITAR_INT8',
+    fileName: 'mdx_net_guitar_int8.onnx',
+    hosting: 'FLY',
+    approxSizeMb: 18.0,
+    role: 'Fast Guitar / Guitarless Backing Isolator INT8'
+  },
+  {
+    id: 'HTDEMUCS_6S_INT8',
+    fileName: 'htdemucs_6s_int8.onnx',
+    hosting: 'FLY',
+    approxSizeMb: 32.0,
+    role: '7-Stem Hybrid Transformer Demucs INT8 (Web/Mobile)'
+  },
+  {
+    id: 'BASIC_PITCH_INT8',
+    fileName: 'basic_pitch_int8.onnx',
+    hosting: 'FLY',
+    optionalOnFly: true,
+    approxSizeMb: 0.6,
+    role: 'Polyphonic Note + Onset + Pitch-Bend Contour INT8'
+  },
+  {
+    id: 'TABCNN_FRETNET_INT8',
+    fileName: 'tabcnn_fretnet_int8.onnx',
+    hosting: 'FLY',
+    optionalOnFly: true,
+    approxSizeMb: 2.0,
+    role: '6x21 Guitar String-Timbre Disambiguator INT8'
+  },
+  {
+    id: 'HTDEMUCS_6S_FP16',
+    fileName: 'htdemucs_6s_fp16.onnx',
+    hosting: 'GITHUB_RELEASE',
+    approxSizeMb: 55.0,
+    role: '7-Stem Hybrid Transformer Demucs FP16 (Desktop DirectML Default)'
+  },
+  {
+    id: 'MEL_BAND_ROFORMER_FP16',
+    fileName: 'mel_band_roformer_fp16.onnx',
+    hosting: 'GITHUB_RELEASE',
+    approxSizeMb: 180.0,
+    role: 'Studio Ultra Mel-Band RoFormer FP16 (Desktop DirectML)'
+  }
+]);
+
+function defaultLocalModelsDir() {
+  const appData = process.env.LOCALAPPDATA || path.join(os.homedir(), '.luthierlabs');
+  const userDir = path.join(appData, 'LuthierLabs', 'models');
+  const siblingDist = path.resolve(BETA_ROOT, '..', 'LuthierLab-Architect', 'dist-models');
+  if (fs.existsSync(siblingDist)) return siblingDist;
+  return userDir;
+}
+
+function parseArgs(argv) {
+  const args = {
+    dryRun: false,
+    modelsDir: defaultLocalModelsDir(),
+    packs: null,
+    baseUrl: '',
+    githubRelease: false,
+    ghRepo: DEFAULT_GH_REPO,
+    ghTag: DEFAULT_GH_TAG
+  };
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a === '--dry-run') args.dryRun = true;
+    else if (a === '--github-release') args.githubRelease = true;
+    else if (a === '--models-dir' && argv[i + 1]) args.modelsDir = path.resolve(argv[++i]);
+    else if (a.startsWith('--models-dir=')) args.modelsDir = path.resolve(a.slice('--models-dir='.length));
+    else if (a === '--pack' && argv[i + 1]) {
+      args.packs = new Set(String(argv[++i]).split(',').map((s) => s.trim().toUpperCase()).filter(Boolean));
+    } else if (a.startsWith('--pack=')) {
+      args.packs = new Set(a.slice('--pack='.length).split(',').map((s) => s.trim().toUpperCase()).filter(Boolean));
+    } else if (a === '--base-url' && argv[i + 1]) args.baseUrl = String(argv[++i]).trim();
+    else if (a.startsWith('--base-url=')) args.baseUrl = a.slice('--base-url='.length).trim();
+    else if (a === '--gh-repo' && argv[i + 1]) args.ghRepo = String(argv[++i]).trim();
+    else if (a === '--gh-tag' && argv[i + 1]) args.ghTag = String(argv[++i]).trim();
+  }
+  return args;
+}
+
+function redactSecrets(text, secrets) {
+  let out = String(text == null ? '' : text);
+  for (const s of (secrets || [])) {
+    if (typeof s === 'string' && s.length >= 6) {
+      out = out.split(s).join('[REDACTED]');
+    }
+  }
+  return out;
+}
+
+function loadFlyPublishConfig(cfgPath) {
+  const target = cfgPath || DEFAULT_FLY_CFG_PATH;
+  let fileCfg = {};
+  if (fs.existsSync(target)) {
+    fileCfg = JSON.parse(fs.readFileSync(target, 'utf8'));
+  }
+  const app = String(fileCfg.app || process.env.LL_FLY_APP || 'luthierlabs-suite').trim();
+  const baseUrl = String(fileCfg.baseUrl || process.env.LL_FLY_BASE_URL || DEFAULT_BASE_URL).trim().replace(/\/+$/, '');
+  const publishToken = String(fileCfg.publishToken || process.env.LL_FLY_PUBLISH_TOKEN || '').trim();
+  return { app, baseUrl, publishToken };
+}
+
+function verifyOnnxFileHeaderSync(filePath) {
+  const st = fs.statSync(filePath);
+  if (!st.isFile() || st.size < 16) {
+    return { valid: false, sizeBytes: st.size || 0, error: 'ONNX file smaller than 16 bytes' };
+  }
+  const fd = fs.openSync(filePath, 'r');
+  const head = Buffer.alloc(16);
+  try {
+    const readBytes = fs.readSync(fd, head, 0, 16, 0);
+    const check = validateOnnxWireHeader(head.subarray(0, readBytes), st.size);
+    return { valid: check.valid, sizeBytes: st.size, error: check.error };
+  } finally {
+    fs.closeSync(fd);
+  }
+}
+
+function computeFileSha256Streaming(filePath) {
+  return new Promise((resolve, reject) => {
+    const hash = crypto.createHash('sha256');
+    let sizeBytes = 0;
+    const rs = fs.createReadStream(filePath);
+    rs.on('data', (chunk) => {
+      sizeBytes += chunk.length;
+      hash.update(chunk);
+    });
+    rs.on('error', reject);
+    rs.on('end', () => {
+      const sha256 = hash.digest('hex');
+      resolve({
+        sizeBytes,
+        sizeMb: +(sizeBytes / 1048576).toFixed(2),
+        sha256,
+        sha256Short: sha256.slice(0, 12)
+      });
+    });
+  });
+}
+
+function streamPutFlyModelPack(opts) {
+  const { baseUrl, fileName, filePath, contentBuffer, sizeBytes, sha256, publishToken } = opts;
+  const endpoint = `${String(baseUrl).replace(/\/+$/, '')}/api/publish/models/v1/${encodeURIComponent(fileName)}`;
+  const parsed = new URL(endpoint);
+  const transport = parsed.protocol === 'https:' ? https : http;
+  const isJson = fileName.endsWith('.json');
+
+  return new Promise((resolve, reject) => {
+    const req = transport.request(parsed, {
+      method: 'PUT',
+      headers: {
+        'Authorization': `Bearer ${publishToken}`,
+        'Content-Type': isJson ? 'application/json; charset=utf-8' : 'application/octet-stream',
+        'Content-Length': String(sizeBytes),
+        'X-Expected-SHA256': sha256,
+        'User-Agent': 'LuthierLabs-FlyModelPublisher/1.0'
+      }
+    }, (res) => {
+      const chunks = [];
+      res.on('data', (c) => chunks.push(c));
+      res.on('end', () => {
+        const rawText = Buffer.concat(chunks).toString('utf8');
+        let body = null;
+        try { body = JSON.parse(rawText); } catch (_) {}
+        if (res.statusCode !== 200 || !body || !body.ok) {
+          reject(new Error(
+            redactSecrets(
+              `PUT ${parsed.pathname} failed (HTTP ${res.statusCode}): ${rawText.slice(0, 300)}`,
+              [publishToken]
+            )
+          ));
+          return;
+        }
+        resolve(body);
+      });
+    });
+
+    req.on('error', (err) => {
+      reject(new Error(redactSecrets(err && err.message ? err.message : String(err), [publishToken])));
+    });
+
+    if (Buffer.isBuffer(contentBuffer)) {
+      req.end(contentBuffer);
+      return;
+    }
+
+    const rs = fs.createReadStream(filePath);
+    rs.on('error', (err) => req.destroy(err));
+    rs.pipe(req);
+  });
+}
+
+function buildGitHubReleaseCommands(ghItems, ghRepo, ghTag) {
+  if (!Array.isArray(ghItems) || ghItems.length === 0) return [];
+  const repo = ghRepo || DEFAULT_GH_REPO;
+  const tag = ghTag || DEFAULT_GH_TAG;
+  const quotedFiles = ghItems.map((it) => `"${it.filePath}"`).join(' ');
+  return [
+    `gh release view ${tag} -R ${repo} >nul 2>&1 || gh release create ${tag} -R ${repo} --title "LuthierLabs Neural ONNX Models (${tag})" --notes "Pre-trained FP16 & INT8 ONNX model packs for LuthierLabs Suite"`,
+    `gh release upload ${tag} ${quotedFiles} --clobber -R ${repo}`
+  ];
+}
+
+async function publishFlyModels(rawOpts) {
+  const opts = Object.assign({
+    dryRun: false,
+    modelsDir: defaultLocalModelsDir(),
+    packs: null,
+    baseUrl: '',
+    githubRelease: false,
+    ghRepo: DEFAULT_GH_REPO,
+    ghTag: DEFAULT_GH_TAG,
+    cfgPath: DEFAULT_FLY_CFG_PATH,
+    silent: false
+  }, rawOpts || {});
+
+  const cfg = loadFlyPublishConfig(opts.cfgPath);
+  const baseUrl = String(opts.baseUrl || cfg.baseUrl || DEFAULT_BASE_URL).replace(/\/+$/, '');
+  const publishToken = String(opts.publishToken !== undefined ? opts.publishToken : cfg.publishToken).trim();
+  const ghBaseUrl = `https://github.com/${opts.ghRepo}/releases/download/${opts.ghTag}`;
+
+  if (!opts.dryRun && !publishToken) {
+    throw new Error('Missing Fly publishToken (set LL_FLY_PUBLISH_TOKEN or .tigris-local/fly-publish.json)');
+  }
+
+  const selectedSpecs = HYBRID_MODEL_PACKS.filter((spec) => {
+    if (!opts.packs || opts.packs.size === 0) return true;
+    return opts.packs.has(spec.id) || opts.packs.has(spec.fileName.toUpperCase());
+  });
+
+  const flyUploads = [];
+  const ghUploads = [];
+  const missingPacks = [];
+  let totalFlyOnnxBytes = 0;
+
+  for (const spec of selectedSpecs) {
+    const fp = path.join(opts.modelsDir, spec.fileName);
+    if (!fs.existsSync(fp)) {
+      missingPacks.push(spec.id);
+      continue;
+    }
+    const hdr = verifyOnnxFileHeaderSync(fp);
+    if (!hdr.valid) {
+      throw new Error(`Invalid ONNX header in ${fp}: ${hdr.error}`);
+    }
+    const digest = await computeFileSha256Streaming(fp);
+    const entry = {
+      id: spec.id,
+      fileName: spec.fileName,
+      filePath: fp,
+      hosting: spec.hosting,
+      role: spec.role,
+      sizeBytes: digest.sizeBytes,
+      sizeMb: digest.sizeMb,
+      sha256: digest.sha256,
+      sha256Short: digest.sha256Short,
+      sourceUrl: spec.hosting === 'FLY'
+        ? `${baseUrl}/models/v1/${spec.fileName}`
+        : `${ghBaseUrl}/${spec.fileName}`,
+      fallbackUrl: spec.hosting === 'FLY'
+        ? `${ghBaseUrl}/${spec.fileName}`
+        : ''
+    };
+
+    if (spec.hosting === 'FLY') {
+      if (entry.sizeBytes > DEFAULT_MAX_MODEL_PACK_BYTES) {
+        throw new Error(`${spec.fileName} (${entry.sizeMb} MB) exceeds 50 MB Fly per-pack guard`);
+      }
+      totalFlyOnnxBytes += entry.sizeBytes;
+      if (totalFlyOnnxBytes > DEFAULT_MAX_MODELS_TOTAL_BYTES) {
+        throw new Error(`Selected Fly ONNX packs (${(totalFlyOnnxBytes / 1048576).toFixed(2)} MB) exceed 50 MB Fly /models/v1/ quota`);
+      }
+      flyUploads.push(entry);
+    } else {
+      ghUploads.push(entry);
+    }
+  }
+
+  const manifestObj = {
+    schema: 'luthierlabs-models-manifest/v1',
+    updatedAt: new Date().toISOString(),
+    flyBaseUrl: `${baseUrl}/models/v1`,
+    githubReleaseUrl: ghBaseUrl,
+    totalFlyOnnxBytes,
+    packs: {}
+  };
+  for (const item of flyUploads.concat(ghUploads)) {
+    manifestObj.packs[item.id] = {
+      id: item.id,
+      fileName: item.fileName,
+      hosting: item.hosting,
+      role: item.role,
+      sizeBytes: item.sizeBytes,
+      sizeMb: item.sizeMb,
+      sha256: item.sha256,
+      sourceUrl: item.sourceUrl,
+      fallbackUrl: item.fallbackUrl
+    };
+  }
+  const manifestBuf = Buffer.from(JSON.stringify(manifestObj, null, 2) + '\n', 'utf8');
+  const manifestSha = crypto.createHash('sha256').update(manifestBuf).digest('hex');
+
+  const ghCommands = buildGitHubReleaseCommands(ghUploads, opts.ghRepo, opts.ghTag);
+
+  if (!opts.silent) {
+    console.log(`[publish-fly-models] Mode: ${opts.dryRun ? 'DRY-RUN' : 'LIVE'} | Models Dir: ${opts.modelsDir}`);
+    console.log(`[publish-fly-models] Fly Target: ${baseUrl}/models/v1/ (${flyUploads.length} pack(s), ${(totalFlyOnnxBytes / 1048576).toFixed(2)} / 50.00 MB)`);
+    for (const f of flyUploads) {
+      console.log(`  [FLY] ${f.id} -> ${f.fileName} (${f.sizeMb} MB, sha256=${f.sha256Short})`);
+    }
+    for (const g of ghUploads) {
+      console.log(`  [GH]  ${g.id} -> ${g.fileName} (${g.sizeMb} MB, sha256=${g.sha256Short})`);
+    }
+    if (ghCommands.length > 0) {
+      console.log('[publish-fly-models] Desktop FP16 GitHub Releases helper commands:');
+      for (const cmd of ghCommands) console.log('  ' + cmd);
+    }
+  }
+
+  const uploadedFly = [];
+  const uploadedGh = [];
+
+  if (!opts.dryRun) {
+    for (const f of flyUploads) {
+      const upRes = await streamPutFlyModelPack({
+        baseUrl,
+        fileName: f.fileName,
+        filePath: f.filePath,
+        sizeBytes: f.sizeBytes,
+        sha256: f.sha256,
+        publishToken
+      });
+      uploadedFly.push(upRes);
+    }
+
+    if (flyUploads.length > 0 || (opts.packs === null && ghUploads.length > 0)) {
+      await streamPutFlyModelPack({
+        baseUrl,
+        fileName: 'models-manifest.json',
+        contentBuffer: manifestBuf,
+        sizeBytes: manifestBuf.length,
+        sha256: manifestSha,
+        publishToken
+      });
+    }
+
+    if (opts.githubRelease && ghUploads.length > 0) {
+      const viewRes = spawnSync('gh', ['release', 'view', opts.ghTag, '-R', opts.ghRepo], { stdio: 'ignore' });
+      if (viewRes.status !== 0) {
+        const createRes = spawnSync('gh', [
+          'release', 'create', opts.ghTag,
+          '-R', opts.ghRepo,
+          '--title', `LuthierLabs Neural ONNX Models (${opts.ghTag})`,
+          '--notes', 'Pre-trained FP16 & INT8 ONNX model packs for LuthierLabs Suite'
+        ], { encoding: 'utf8' });
+        if (createRes.status !== 0) {
+          throw new Error(`gh release create failed: ${createRes.stderr || createRes.stdout}`);
+        }
+      }
+      const uploadArgs = ['release', 'upload', opts.ghTag]
+        .concat(ghUploads.map((g) => g.filePath))
+        .concat(['--clobber', '-R', opts.ghRepo]);
+      const upGh = spawnSync('gh', uploadArgs, { encoding: 'utf8' });
+      if (upGh.status !== 0) {
+        throw new Error(`gh release upload failed: ${upGh.stderr || upGh.stdout}`);
+      }
+      for (const g of ghUploads) uploadedGh.push(g.fileName);
+    }
+  }
+
+  return {
+    ok: true,
+    dryRun: Boolean(opts.dryRun),
+    baseUrl,
+    totalFlyOnnxBytes,
+    flyPacks: flyUploads,
+    ghPacks: ghUploads,
+    missingPacks,
+    ghCommands,
+    manifest: manifestObj,
+    uploadedFly,
+    uploadedGh
+  };
+}
+
+if (require.main === module) {
+  const cliArgs = parseArgs(process.argv.slice(2));
+  publishFlyModels(cliArgs).catch((err) => {
+    const cfg = loadFlyPublishConfig();
+    console.error('[publish-fly-models] ERROR:', redactSecrets(err && err.message ? err.message : String(err), [cfg.publishToken]));
+    process.exit(1);
+  });
+}
+
+module.exports = {
+  HYBRID_MODEL_PACKS,
+  parseArgs,
+  redactSecrets,
+  loadFlyPublishConfig,
+  verifyOnnxFileHeaderSync,
+  computeFileSha256Streaming,
+  streamPutFlyModelPack,
+  buildGitHubReleaseCommands,
+  publishFlyModels
+};

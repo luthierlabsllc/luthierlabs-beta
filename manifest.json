@@ -1,6 +1,6 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-21T14:35:47Z",
+  "updatedAt": "2026-12-21T18:15:36Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
@@ -4653,33 +4653,38 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-21T14:35:47Z",
+    "updatedAt": "2026-12-21T18:15:36Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "7-STEM NEURAL ISOLATOR, BASIC PITCH & TABCNN INT8 ONNX, 4-WAY PLAYABLE .TAB HARMONY SOLVER & C++17 DIRECTML ENGINE",
-    "summary": "Completed Phases 0–4 of the Stem Sound-ID, Harmony & Universal Any-Instrument .TAB Roadmap across all 5 Suite apps: offline QDQ-INT8 Basic Pitch & TabCNN 6×21 string-timbre ONNX inference + 36-bpo CQT / overdrive THD guard / rolled-strum D-U classifier, 108-state Viterbi LL_HarmonySolver (<15 ms toggle across Original TAB, Chord Shapes + Auto-Capo 0..7, Arpeggio HOLD grips & Top-Voice-Pinned Chord-Melody), decoupled 7-stem (unmerged Piano vs. Other) & 7-instrument pickers, unlocked DAW TabForge dock + Piano Roll .TAB export + Hum-to-TAB v2 + multi-track/grand-staff MIDI/MusicXML/GP importers, and zero-Python Windows C++17 ONNX Runtime + DirectML resident host.",
+    "highlightsTitle": "SOUND ENGINE 2.0 (44.1–192 KHZ NAM + 4096-TAP CAB UPOLS), ALL-24 23-LAYER REACTIVE NAM-A2 AMPS, HYBRID ONNX VAULT & HUMAN-GRADE TAB A/B",
+    "summary": "Massive Sound Engine, Amp Physics, Neural Stem & Human-Grade Audio-to-TAB upgrade across all 5 Suite apps: streaming 12-tap Kaiser native-rate .NAM resampler (0.013 dB invariance across 44.1–192 kHz) + 0-latency Dual-Stage 4096/8192-tap Acoustic Multi-Mic Cab UPOLS, all 24 built-in amps upgraded to 23-layer Slimmable [3, 5, 8] NAM-A2 distilled from Reactive-Z_spk + Closed-Loop NFB + OT-Core Koren SPICE, hybrid 256MB-safe Fly.io INT8 + GitHub Releases FP16 ONNX ModelVault + 3-cue (+36 dB SIR) Lead/Rhythm guitar de-mixer + C++17 DirectML host, and sub-cent A4/12-tuning auto-detection, Viterbi Swing/Triplets, same-string contour articulations (7b9r7, 5h7p5, 5/7, <12>), <1 ms bar re-fingering, 4-way LL_HarmonySolver modes, and sample-synced Karplus-Strong TAB-vs-Stem A/B Audition.",
     "latestHighlights": [
       {
-        "title": "Zero-Python C++17 ONNX Runtime + DirectML Host & Warm 7-Stem Sidecar",
-        "detail": "Tier-1 resident DirectML/AVX2 host (ll_onnx_directml_host) + WarmModelRegistry unmerging PIANO and OTHER into 7 canonical stems with SHA-256 ModelVault management."
+        "title": "Sound Engine 2.0 & All-24 23-Layer Reactive NAM-A2 Amp Pack",
+        "detail": "12-tap Kaiser native-rate .NAM resampler (0.013 dB drift across 44.1–192 kHz), 0-latency Dual-Stage 4096/8192-tap Acoustic Cab UPOLS, and all 24 built-in amps upgraded to 23-layer Slimmable NAM-A2 (Reactive Z_spk + NFB + OT B-H core)."
       },
       {
-        "title": "Offline QDQ-INT8 Basic Pitch, 36-bpo CQT & TabCNN 6×21 Timbre Engine",
-        "detail": "Shared LL_NeuralMir engine killing high-gain distortion ghost chords, clustering 25–65 ms rolled chord strums (D/U), smoothing vibrato, and mapping 3-band drum grooves to TAB."
+        "title": "Hybrid Fly.io / GitHub Zero-Buffer ONNX Vault & 3-Cue Guitar De-Mixer",
+        "detail": "Zero-RAM-buffer Fly /models/v1/ INT8 streaming + GitHub FP16 DirectML host, multi-layer QDQ-INT8 Basic Pitch & 24-NAM TabCNN, and 3-cue DUET/contour/comb Lead-vs-Rhythm guitar isolator (+35.98 dB SIR, bit-exact sum)."
       },
       {
-        "title": "LL_HarmonySolver & <15 ms 4-Way Playable .TAB Modes",
-        "detail": "108-state Viterbi Chord HMM, Auto-Capo 0..7, <=4-finger Arpeggio HOLD grips, Top-Voice-Pinned Chord-Melody harmonizer, LLTAB1_ v3, and 3D Highway Chord-Box/HOLD/Strum HUD."
+        "title": "Human-Grade Audio-to-TAB: Auto-Tuning, Viterbi Swing, Articulations & A/B Audition",
+        "detail": "Sub-cent A4=428–452 Hz & 12-tuning detector (Drop D, Eb, DADGAD, 7/8-str), Viterbi Swing/Triplet quantizer (F1=1.000), same-string 7b9r7/5h7p5/5/7/<12> decoder, <1 ms zone re-fingering & synced Karplus-Strong TAB-vs-Stem A/B playback."
       },
       {
-        "title": "Universal Any-Instrument DAW TabForge, Piano Roll .TAB & Symbolic Importers",
-        "detail": "Unlocked AUDIO/MIDI_INST/DI_RIG DAW TabForge dock (>64 events), direct Piano Roll .TAB export, Hum-to-TAB v2 file/variable capture, raw .MID tracks, grand-staff .MusicXML merge & non-fretted .GP solving."
+        "title": "LL_HarmonySolver 4-Way Playable .TAB Modes, DAW TabForge Dock & Symbolic Importers",
+        "detail": "<15 ms toggle across Original TAB, Chord Shapes (Auto-Capo 0..7), Arpeggio HOLD grips & Top-Voice-Pinned Chord-Melody, plus AUDIO/MIDI/DI DAW TabForge dock, Piano Roll .TAB export, Hum-to-TAB v2 & multi-track MIDI/MusicXML/GP."
       }
     ],
-    "totalItems": 10,
+    "totalItems": 11,
     "apps": {
       "TONEFORGE": {
-        "commitsAhead": 1,
+        "commitsAhead": 2,
         "commits": [
+          {
+            "hash": "a884456",
+            "dateIso": "2026-12-21T11:15:01-07:00",
+            "subject": "feat(sound-amp-v2): 44.1-192kHz NAM resampler, 0-latency 4096/8192 UPOLS cab, 24x 23-layer NAM-A2 & TabForge A/B"
+          },
           {
             "hash": "f62b13e",
             "dateIso": "2026-12-21T07:35:12-07:00",
@@ -4687,24 +4692,34 @@
           }
         ],
         "publishedSwBuild": 600,
-        "targetSwBuild": 601,
-        "updatedAt": "2026-12-21T07:35:12-07:00",
+        "targetSwBuild": 602,
+        "updatedAt": "2026-12-21T11:15:01-07:00",
         "items": [
           {
-            "tag": "7-STEM & MIR",
-            "title": "7-Stem LL_StemIsolator Routing + Shared LL_NeuralMir & LL_HarmonySolver",
-            "detail": "Routed ToneForge stem split/mute/clone controls onto the 7-stem engine (unmerged Piano vs. Other) with <15 ms 4-way playable .TAB mode switching and bypass cold-bias transient priming."
+            "tag": "SOUND ENGINE 2.0",
+            "title": "44.1–192 kHz Native-Rate .NAM Resampler & 0-Latency 4096/8192-Tap Acoustic Cab UPOLS",
+            "detail": "12-tap Kaiser polyphase .NAM wrapper (0.013 dB invariance across 44.1–192 kHz), true-rate WAV IR resampler, closed/open-back Multi-Mic time-of-flight Cab synthesis, and Dual-Stage 0-latency UPOLS."
           },
           {
-            "tag": "SYMBOLIC & HUM",
-            "title": "Hum-to-TAB v2, Unlimited-Length TabForge & Grand-Staff ScoreForge",
-            "detail": "Lifted the 64-event TAB cap, added Hum-to-TAB file upload + variable recording + Krumhansl key/harmony modes, and merged Piano grand-staff MusicXML parts."
+            "tag": "24X NAM-A2 AMPS",
+            "title": "All 24 Built-In Amps Upgraded to 23-Layer Slimmable [3, 5, 8] Reactive NAM-A2",
+            "detail": "Upgraded all 24 factory .NAMB heads to 12,146-weight 23-layer NAM-A2 (0.088 ms WASM SIMD128) distilled against Reactive-Z_spk, Closed-Loop NFB Presence/Depth & OT B-H core SPICE + 24-amp 3-point FiLM."
+          },
+          {
+            "tag": "7-STEM & TAB",
+            "title": "7-Stem Routing, Auto-Tuning/Swing TabForge, Hum-to-TAB v2 & Synced A/B Audition",
+            "detail": "7-stem unmerged Piano/Other isolator, 12-tuning & Viterbi swing/articulation transcription, <1 ms bar zone re-fingering, Karplus-Strong A/B audition, and grand-staff ScoreForge."
           }
         ]
       },
       "FRETFORGE": {
-        "commitsAhead": 1,
+        "commitsAhead": 2,
         "commits": [
+          {
+            "hash": "1e1cd67",
+            "dateIso": "2026-12-21T11:14:57-07:00",
+            "subject": "feat(sound-mir-tab-v2): 24x NAM-A2, 21-pedal/4096-cab parity, 3-cue guitar split, auto-tuning, Viterbi swing & TAB A/B"
+          },
           {
             "hash": "cfba618",
             "dateIso": "2026-12-21T07:35:10-07:00",
@@ -4712,29 +4727,34 @@
           }
         ],
         "publishedSwBuild": 208,
-        "targetSwBuild": 209,
-        "updatedAt": "2026-12-21T07:35:10-07:00",
+        "targetSwBuild": 210,
+        "updatedAt": "2026-12-21T11:14:57-07:00",
         "items": [
           {
-            "tag": "NEURAL MIR",
-            "title": "Offline Basic Pitch & TabCNN INT8 ONNX + 36-bpo CQT Strum/Overdrive MIR",
-            "detail": "Restored Hero Basic Pitch 5-arg bridge & 4096/8192-pt FFT, added overdrive THD guard (0% false lead chord explosions), <=65 ms rolled-strum D/U classifier, and OPFS ModelVault."
+            "tag": "HUMAN-GRADE TAB",
+            "title": "Auto Concert-Pitch & 12-Tuning Detector, Viterbi Swing, Articulations & A/B Audition",
+            "detail": "Sub-cent A4=428–452 Hz & Drop-D/Eb/DADGAD detector, Viterbi Swing/Triplets, same-string 7b9r7/5h7p5/5/7/<12> articulations, <1 ms zone re-fingering, and synced Synth TAB vs. Stem A/B playback."
           },
           {
-            "tag": "HARMONY & HUD",
-            "title": "LL_HarmonySolver <15 ms 4-Way Playable .TAB Modes & 3D Highway Chord HUD",
-            "detail": "Instant toggle across Original TAB, Chord Shapes (Auto-Capo 0..7), Arpeggio-Held static grips (HOLD [C]), and Lead Harmonizer/Chord-Melody with 3D Highway chord boxes & strum cues."
+            "tag": "7-STEM & VAULT",
+            "title": "3-Cue (+36 dB SIR) Lead/Rhythm Guitar De-Mixer & 1-Click Neural ONNX Pack Manager",
+            "detail": "DUET-azimuth + melodic-contour + harmonic-comb Lead/Rhythm guitar isolator, unmerged 7-stem Piano/Other, OPFS/Fly.io INT8 ModelVault + local .ONNX import, and <15 ms 4-way LL_HarmonySolver + 3D Highway Chord HUD."
           },
           {
-            "tag": "UNIVERSAL TAB",
-            "title": "7-Stem Unmerged Piano/Other, 7 Target Instruments & Upgraded Importers",
-            "detail": "Decoupled 7-stem source & 7-instrument pickers, melody-preserving <=4-finger chord reduction, phrase octave shift, matchChordHeaderLine(), raw .MID tracks, grand-staff .MusicXML & non-fretted .GP."
+            "tag": "AMP PARITY",
+            "title": "All 24 23-Layer NAM-A2 Heads, Full 21-Pedal DSP Parity & 4096-Tap Resampled Cabs",
+            "detail": "Upgraded FretForge practice amp worklet to all 21 SR-invariant ToneForge stompboxes, 24 23-layer NAM-A2 heads, native-rate .NAM resampling, and Dual-Parallel Stereo Native Amp bridge."
           }
         ]
       },
       "GUITARFORGE": {
-        "commitsAhead": 1,
+        "commitsAhead": 2,
         "commits": [
+          {
+            "hash": "e9c00ad",
+            "dateIso": "2026-12-21T11:15:08-07:00",
+            "subject": "feat(ampforge-onnx-v2): reactive Z_spk/NFB/OT-core SPICE, 24x NAM-A2 builder, hybrid ONNX streaming & MIR v2"
+          },
           {
             "hash": "d4e914b",
             "dateIso": "2026-12-21T07:35:18-07:00",
@@ -4742,18 +4762,18 @@
           }
         ],
         "publishedSwBuild": 901,
-        "targetSwBuild": 902,
-        "updatedAt": "2026-12-21T07:35:18-07:00",
+        "targetSwBuild": 903,
+        "updatedAt": "2026-12-21T11:15:08-07:00",
         "items": [
           {
-            "tag": "NATIVE ONNX",
-            "title": "Zero-Python C++17 ONNX Runtime + DirectML Engine & Warm 7-Stem Sidecar",
-            "detail": "Added portable C++17 ll_onnx_stem_pitch.hpp + MSVC DirectML host (ll_onnx_directml_host), Tier-1 resident routing & SHA-256 pack installer in stem-ai-sidecar.js, and warm RAM htdemucs-sidecar.py."
+            "tag": "AMPFORGE SPICE 2.0",
+            "title": "2-Port Reactive Speaker Z_spk(s), Closed-Loop NFB & OT B-H Core Hysteresis",
+            "detail": "Upgraded ll-ampforge.js Koren SPICE power section with reactive speaker cone resonance/voice-coil load, closed-loop Presence/Depth NFB, OT magnetic flux saturation, and 24-model NAM-A2 distiller."
           },
           {
-            "tag": "HUM & SOLVER",
-            "title": "Hum-to-TAB v2, Melody-Safe FretboardSolver & Synced Suite MIR Core",
-            "detail": "Added audio upload, variable capture, Krumhansl key & 4 harmony modes in ll-hum-to-tab.js, plus melody-preserving chord pruning & phrase octave transposition in ll-fretboard-solver.js."
+            "tag": "HYBRID ONNX & MIR",
+            "title": "C++17 DirectML Host, Hybrid Fly/GitHub Streaming Sidecar & Hum-to-TAB v2",
+            "detail": "Zero-Python C++17 ONNX/DirectML resident host, disk-streamed Fly INT8 + GitHub FP16 model installer, warm 7-stem Python sidecar, Hum-to-TAB v2, and articulation-coupled ll-fretboard-solver.js."
           }
         ]
       },
@@ -4778,8 +4798,13 @@
         ]
       },
       "LLABS_STUDIO": {
-        "commitsAhead": 1,
+        "commitsAhead": 2,
         "commits": [
+          {
+            "hash": "a1038e3",
+            "dateIso": "2026-12-21T11:15:05-07:00",
+            "subject": "feat(studio-sound-tab-v2): mirror Sound Engine 2.0, 24x 23-layer NAM-A2 amps & TabForge auto-tuning/re-finger/A-B"
+          },
           {
             "hash": "38009d4",
             "dateIso": "2026-12-21T07:35:15-07:00",
@@ -4787,18 +4812,18 @@
           }
         ],
         "publishedSwBuild": 52,
-        "targetSwBuild": 53,
-        "updatedAt": "2026-12-21T07:35:15-07:00",
+        "targetSwBuild": 54,
+        "updatedAt": "2026-12-21T11:15:05-07:00",
         "items": [
           {
-            "tag": "DAW TABFORGE",
-            "title": "Workstation TabForge Dock for Any AUDIO, MIDI_INST, or DI_RIG Track",
-            "detail": "Added live TABFORGE workstation dock pane supporting all DAW track types, >64-event transcriptions, 7 target instruments, Auto-Capo 0..7, and 4-way HarmonySolver modes (<50 ms cold boot intact)."
+            "tag": "SOUND & 24X NAM-A2",
+            "title": "All-24 23-Layer Reactive NAM-A2 Amps, 44.1–192 kHz .NAM Lock & 4096-Tap Cab UPOLS",
+            "detail": "Mirrored full Sound Engine 2.0 native-rate .NAM resampler, Dual-Stage 0-latency 4096/8192-tap Acoustic Cab UPOLS, and all 24 23-layer Slimmable NAM-A2 heads (<50 ms PRO_DAW cold boot intact)."
           },
           {
-            "tag": "PIANO ROLL",
-            "title": "Direct Piano Roll -> Playable .TAB & Chord Shapes Export Drawer",
-            "detail": "Export any MIDI clip from Piano Roll to 6/7/8-string Guitar, 4/5-string Bass, Banjo, or Ukulele TAB & Chord-Melody voicings with 1-click FretForge LLTAB1_ v3 handoff."
+            "tag": "DAW TABFORGE 2.0",
+            "title": "Workstation TabForge Dock: Auto-Tuning, Bar Re-Fingering & Track/TAB A/B Audition",
+            "detail": "Unlocked AUDIO/MIDI_INST/DI_RIG TabForge dock with 12-tuning/A4/swing badge, per-bar confidence strip, <1 ms zone re-fingering, synced Karplus-Strong A/B audition, and Piano Roll .TAB export."
           }
         ]
       }

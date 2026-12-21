@@ -26,6 +26,8 @@ const SAFE_SEGMENT_RE = /^[A-Za-z0-9._-]+$/;
 const HANDOFF_SLOT_RE = /^[0-9a-f]{24}$/;
 const HANDOFF_B64_RE = /^[A-Za-z0-9+/=_-]+$/;
 const DEFAULT_MAX_UPLOAD_BYTES = 300 * 1024 * 1024; // 300 MB
+const DEFAULT_MAX_MODEL_PACK_BYTES = 50 * 1024 * 1024; // 50 MB per ONNX pack on 256 MB Fly VM
+const DEFAULT_MAX_MODELS_TOTAL_BYTES = 50 * 1024 * 1024; // 50 MB total /models/v1/ ONNX volume quota
 const DEFAULT_MAX_MANIFEST_BYTES = 5 * 1024 * 1024; // 5 MB
 const DEFAULT_MAX_HANDOFF_BYTES = 2 * 1024 * 1024;  // 2 MB encrypted drop cap
 const DEFAULT_HANDOFF_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
@@ -163,9 +165,29 @@ const RELEASE_MIME_TYPES = {
   '.aab': 'application/octet-stream',
   '.exe': 'application/vnd.microsoft.portable-executable',
   '.zip': 'application/zip',
+  '.onnx': 'application/octet-stream',
   '.json': 'application/json; charset=utf-8',
   '.sha256': 'text/plain; charset=utf-8'
 };
+
+function validateOnnxWireHeader(headBuf, totalSizeBytes) {
+  if (!Buffer.isBuffer(headBuf) || headBuf.length < 16 || Number(totalSizeBytes) < 16) {
+    return { valid: false, error: 'ONNX binary too small (< 16 bytes)' };
+  }
+  const asciiHead = headBuf.subarray(0, 16).toString('utf8').trimStart();
+  if (asciiHead.startsWith('<') || asciiHead.startsWith('{') || asciiHead.startsWith('[')) {
+    return { valid: false, error: 'Invalid ONNX binary header (text/HTML/JSON payload rejected)' };
+  }
+  const fieldNum = headBuf[0] >> 3;
+  const wireType = headBuf[0] & 0x07;
+  if (fieldNum < 1 || fieldNum > 16 || (wireType !== 0 && wireType !== 2)) {
+    return { valid: false, error: 'Invalid ONNX protobuf wire tag' };
+  }
+  if (headBuf[0] === 0x08 && (headBuf[1] < 1 || headBuf[1] > 32)) {
+    return { valid: false, error: `Unsupported ONNX ir_version: ${headBuf[1]}` };
+  }
+  return { valid: true, error: '' };
+}
 
 function isValidSegment(seg) {
   if (typeof seg !== 'string' || !seg.length || seg.length > 200) return false;
@@ -372,8 +394,11 @@ function createFlyEdgeServer(opts) {
   const o = opts || {};
   const publicDir = path.resolve(o.publicDir || path.join(__dirname, '..', 'public'));
   const releasesDir = path.resolve(o.releasesDir || process.env.LL_RELEASES_DIR || '/data/releases');
+  const modelsV1Dir = path.resolve(o.modelsDir || path.join(releasesDir, 'models', 'v1'));
   const handoffsDir = path.resolve(o.handoffsDir || process.env.LL_HANDOFFS_DIR || path.join(releasesDir, '.handoffs'));
   const maxUploadBytes = Math.max(1024, Number(o.maxUploadBytes) || DEFAULT_MAX_UPLOAD_BYTES);
+  const maxModelPackBytes = Math.max(1024, Number(o.maxModelPackBytes) || DEFAULT_MAX_MODEL_PACK_BYTES);
+  const maxModelsTotalBytes = Math.max(maxModelPackBytes, Number(o.maxModelsTotalBytes) || DEFAULT_MAX_MODELS_TOTAL_BYTES);
   const maxManifestBytes = Math.max(1024, Number(o.maxManifestBytes) || DEFAULT_MAX_MANIFEST_BYTES);
   const maxHandoffBytes = Math.max(1024, Number(o.maxHandoffBytes) || DEFAULT_MAX_HANDOFF_BYTES);
   const handoffMaxFiles = Math.max(10, Number(o.handoffMaxFiles) || DEFAULT_HANDOFF_MAX_FILES);
@@ -666,6 +691,309 @@ function createFlyEdgeServer(opts) {
         fileName,
         sizeBytes,
         sizeMb,
+        sha256,
+        sha256Short
+      });
+    });
+  }
+
+  function computeModelsOnnxQuotaBytes(excludeFileName) {
+    if (!fs.existsSync(modelsV1Dir)) return 0;
+    let sum = 0;
+    try {
+      for (const name of fs.readdirSync(modelsV1Dir)) {
+        if (name === excludeFileName) continue;
+        if (!name.toLowerCase().endsWith('.onnx')) continue;
+        try {
+          const st = fs.statSync(path.join(modelsV1Dir, name));
+          if (st.isFile()) sum += st.size;
+        } catch (_) {}
+      }
+    } catch (_) {}
+    return sum;
+  }
+
+  function readSidecarSha256Hex(filePath) {
+    const sidecar = filePath + '.sha256';
+    try {
+      if (fs.existsSync(sidecar)) {
+        const tok = fs.readFileSync(sidecar, 'utf8').trim().split(/\s+/)[0];
+        if (/^[0-9a-f]{64}$/i.test(tok)) return tok.toLowerCase();
+      }
+    } catch (_) {}
+    return '';
+  }
+
+  function handleGetModelV1Asset(req, res, fileName) {
+    const cors = {
+      'Access-Control-Allow-Origin': '*',
+      'Access-Control-Expose-Headers': 'Accept-Ranges, Content-Length, Content-Range, ETag, X-Model-SHA256'
+    };
+    if (!isValidSegment(fileName)) {
+      return sendJson(res, 400, { ok: false, error: 'Invalid model filename' }, cors);
+    }
+    const ext = path.extname(fileName).toLowerCase();
+    if (ext !== '.onnx' && ext !== '.json' && ext !== '.sha256') {
+      return sendJson(res, 400, { ok: false, error: 'Unsupported model asset extension' }, cors);
+    }
+    const filePath = path.resolve(modelsV1Dir, fileName);
+    if (!filePath.startsWith(modelsV1Dir + path.sep)) {
+      return sendJson(res, 400, { ok: false, error: 'Invalid model path' }, cors);
+    }
+    let stat;
+    try {
+      stat = fs.statSync(filePath);
+    } catch (_) {
+      return sendJson(res, 404, { ok: false, error: 'Model pack not found' }, cors);
+    }
+    if (!stat.isFile()) {
+      return sendJson(res, 404, { ok: false, error: 'Model pack not found' }, cors);
+    }
+
+    const mimeType = RELEASE_MIME_TYPES[ext] || 'application/octet-stream';
+    const sha256HexVal = readSidecarSha256Hex(filePath);
+    const etag = sha256HexVal ? `"${sha256HexVal}"` : computeFileEtag(filePath, stat);
+    const lastModifiedStr = stat.mtime.toUTCString();
+    const cacheControl = ext === '.onnx'
+      ? 'public, max-age=31536000, immutable'
+      : 'public, max-age=60, must-revalidate';
+
+    applySecurityHeaders(res);
+    res.setHeader('Content-Type', mimeType);
+    res.setHeader('Accept-Ranges', 'bytes');
+    res.setHeader('ETag', etag);
+    res.setHeader('Last-Modified', lastModifiedStr);
+    res.setHeader('Cache-Control', cacheControl);
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Access-Control-Expose-Headers', 'Accept-Ranges, Content-Length, Content-Range, ETag, X-Model-SHA256');
+    if (sha256HexVal) {
+      res.setHeader('X-Model-SHA256', sha256HexVal);
+    }
+    if (ext === '.onnx') {
+      res.setHeader('Content-Disposition', `attachment; filename="${fileName}"`);
+    }
+
+    const inm = req.headers['if-none-match'];
+    if (inm) {
+      const inmRaw = String(inm).trim();
+      const inmMatched = inmRaw === '*' || inmRaw.split(',').some((tok) => {
+        const cleanTok = tok.trim().replace(/^W\//i, '');
+        return cleanTok === etag;
+      });
+      if (inmMatched) {
+        res.writeHead(304);
+        res.end();
+        return;
+      }
+    }
+
+    const rangeHeader = req.headers.range;
+    const ifRangeRaw = String(req.headers['if-range'] || '').trim();
+    const allowRange = !ifRangeRaw || (
+      !ifRangeRaw.startsWith('W/') &&
+      !ifRangeRaw.startsWith('w/') &&
+      (ifRangeRaw === etag || ifRangeRaw === lastModifiedStr)
+    );
+    if (rangeHeader && allowRange) {
+      const range = parseByteRange(rangeHeader, stat.size);
+      if (range && range.unsatisfiable) {
+        res.setHeader('Content-Range', `bytes */${stat.size}`);
+        res.setHeader('Content-Length', '0');
+        res.writeHead(416);
+        res.end();
+        return;
+      }
+      if (range) {
+        const chunkLen = range.end - range.start + 1;
+        res.setHeader('Content-Range', `bytes ${range.start}-${range.end}/${stat.size}`);
+        res.setHeader('Content-Length', String(chunkLen));
+        res.writeHead(206);
+        if (req.method === 'HEAD') {
+          res.end();
+          return;
+        }
+        pipeline(fs.createReadStream(filePath, { start: range.start, end: range.end }), res, () => {});
+        return;
+      }
+    }
+
+    res.setHeader('Content-Length', String(stat.size));
+    res.writeHead(200);
+    if (req.method === 'HEAD') {
+      res.end();
+      return;
+    }
+    pipeline(fs.createReadStream(filePath), res, () => {});
+  }
+
+  function handlePutPublishModelV1(req, res, fileName) {
+    if (!verifyBearerToken(req.headers.authorization, getPublishToken())) {
+      return sendJson(res, 401, { ok: false, error: 'Unauthorized' }, {
+        'WWW-Authenticate': 'Bearer realm="luthierlabs-fly-admin"'
+      });
+    }
+    if (!isValidSegment(fileName)) {
+      return sendJson(res, 400, { ok: false, error: 'Invalid model filename' });
+    }
+    const ext = path.extname(fileName).toLowerCase();
+    const isOnnx = ext === '.onnx';
+    const isManifestJson = fileName === 'models-manifest.json';
+    if (!isOnnx && !isManifestJson) {
+      req.resume();
+      return sendJson(res, 400, { ok: false, error: 'Only .onnx packs and models-manifest.json are permitted in /models/v1/' });
+    }
+
+    const perFileLimit = isManifestJson ? Math.min(maxManifestBytes, 1024 * 1024) : maxModelPackBytes;
+    const existingOtherOnnxBytes = isOnnx ? computeModelsOnnxQuotaBytes(fileName) : 0;
+
+    const declaredLen = req.headers['content-length'] !== undefined ? Number(req.headers['content-length']) : null;
+    if (declaredLen !== null && (!Number.isFinite(declaredLen) || declaredLen < 0)) {
+      req.resume();
+      return sendJson(res, 400, { ok: false, error: 'Invalid Content-Length' });
+    }
+    if (declaredLen !== null && declaredLen > perFileLimit) {
+      req.resume();
+      return sendJson(res, 413, {
+        ok: false,
+        error: `Model pack exceeds ${(perFileLimit / 1048576).toFixed(0)} MB per-pack Fly limit (host >50 MB FP16 packs on GitHub Releases)`
+      }, { Connection: 'close' });
+    }
+    if (isOnnx && declaredLen !== null && (existingOtherOnnxBytes + declaredLen) > maxModelsTotalBytes) {
+      req.resume();
+      return sendJson(res, 413, {
+        ok: false,
+        error: `Total /models/v1/ quota (${(maxModelsTotalBytes / 1048576).toFixed(0)} MB) exceeded`
+      }, { Connection: 'close' });
+    }
+
+    const expectedShaRaw = String(req.headers['x-expected-sha256'] || '').trim().toLowerCase();
+    if (expectedShaRaw && !/^(?:[0-9a-f]{12}|[0-9a-f]{64})$/.test(expectedShaRaw)) {
+      req.resume();
+      return sendJson(res, 422, { ok: false, error: 'Invalid x-expected-sha256 header format' });
+    }
+
+    const destPath = path.resolve(modelsV1Dir, fileName);
+    if (!destPath.startsWith(modelsV1Dir + path.sep)) {
+      req.resume();
+      return sendJson(res, 400, { ok: false, error: 'Invalid model directory' });
+    }
+    fs.mkdirSync(modelsV1Dir, { recursive: true });
+
+    const randSuffix = crypto.randomBytes(4).toString('hex');
+    const tempPath = `${destPath}.tmp-${process.pid}-${Date.now()}-${randSuffix}`;
+    const hash = crypto.createHash('sha256');
+    const outStream = fs.createWriteStream(tempPath);
+    const headScratch = Buffer.alloc(16);
+    let headFilled = 0;
+    let sizeBytes = 0;
+    let settled = false;
+
+    function abortModelUpload(statusCode, message) {
+      if (settled) return;
+      settled = true;
+      try { outStream.destroy(); } catch (_) {}
+      safeUnlinkSync(tempPath);
+      if (statusCode) {
+        const extraHdrs = statusCode === 413 ? { Connection: 'close' } : {};
+        sendJson(res, statusCode, { ok: false, error: message }, extraHdrs);
+      }
+    }
+
+    req.on('data', (chunk) => {
+      if (settled) return;
+      sizeBytes += chunk.length;
+      if (sizeBytes > perFileLimit) {
+        req.pause();
+        abortModelUpload(413, `Model pack exceeds ${(perFileLimit / 1048576).toFixed(0)} MB per-pack Fly limit`);
+        req.resume();
+        return;
+      }
+      if (isOnnx && (existingOtherOnnxBytes + sizeBytes) > maxModelsTotalBytes) {
+        req.pause();
+        abortModelUpload(413, `Total /models/v1/ quota (${(maxModelsTotalBytes / 1048576).toFixed(0)} MB) exceeded`);
+        req.resume();
+        return;
+      }
+      if (headFilled < 16) {
+        const toCopy = Math.min(16 - headFilled, chunk.length);
+        chunk.copy(headScratch, headFilled, 0, toCopy);
+        headFilled += toCopy;
+      }
+      hash.update(chunk);
+      if (!outStream.write(chunk)) {
+        req.pause();
+      }
+    });
+
+    outStream.on('drain', () => {
+      if (!settled) req.resume();
+    });
+    req.on('aborted', () => abortModelUpload(0, 'Client aborted upload'));
+    req.on('error', () => abortModelUpload(400, 'Upload stream error'));
+    outStream.on('error', () => abortModelUpload(500, 'Disk write error'));
+    req.on('end', () => {
+      if (!settled) outStream.end();
+    });
+
+    outStream.on('close', () => {
+      if (settled) return;
+      if (!req.complete) {
+        abortModelUpload(400, 'Incomplete upload stream');
+        return;
+      }
+      settled = true;
+
+      if (isOnnx) {
+        const hdrCheck = validateOnnxWireHeader(headScratch.subarray(0, headFilled), sizeBytes);
+        if (!hdrCheck.valid) {
+          safeUnlinkSync(tempPath);
+          return sendJson(res, 422, { ok: false, error: hdrCheck.error });
+        }
+      } else if (isManifestJson) {
+        try {
+          const parsed = JSON.parse(fs.readFileSync(tempPath, 'utf8'));
+          if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+            safeUnlinkSync(tempPath);
+            return sendJson(res, 422, { ok: false, error: 'models-manifest.json must be a JSON object' });
+          }
+        } catch (_) {
+          safeUnlinkSync(tempPath);
+          return sendJson(res, 400, { ok: false, error: 'Malformed models-manifest.json' });
+        }
+      }
+
+      const sha256 = hash.digest('hex');
+      const sha256Short = sha256.slice(0, 12);
+      if (expectedShaRaw) {
+        const matched = expectedShaRaw.length === 64
+          ? (sha256 === expectedShaRaw)
+          : (sha256Short === expectedShaRaw);
+        if (!matched) {
+          safeUnlinkSync(tempPath);
+          return sendJson(res, 422, {
+            ok: false,
+            error: 'SHA-256 verification failed',
+            expected: expectedShaRaw,
+            actual: expectedShaRaw.length === 64 ? sha256 : sha256Short
+          });
+        }
+      }
+
+      try {
+        atomicRenameSync(tempPath, destPath);
+        fs.writeFileSync(`${destPath}.sha256`, `${sha256}  ${fileName}\n`, 'utf8');
+      } catch (_) {
+        safeUnlinkSync(tempPath);
+        return sendJson(res, 500, { ok: false, error: 'Failed to finalize model pack file' });
+      }
+
+      return sendJson(res, 200, {
+        ok: true,
+        fileName,
+        urlPath: `/models/v1/${fileName}`,
+        sizeBytes,
+        sizeMb: (sizeBytes / 1048576).toFixed(2),
+        totalModelsBytes: computeModelsOnnxQuotaBytes(''),
         sha256,
         sha256Short
       });
@@ -1115,7 +1443,8 @@ function createFlyEdgeServer(opts) {
     if (method === 'OPTIONS') {
       res.setHeader('Access-Control-Allow-Origin', '*');
       res.setHeader('Access-Control-Allow-Methods', 'GET, HEAD, POST, PUT, DELETE, OPTIONS');
-      res.setHeader('Access-Control-Allow-Headers', 'Authorization, Content-Type, Range, X-Expected-SHA256, X-Handoff-Delete-Token');
+      res.setHeader('Access-Control-Allow-Headers', 'Authorization, Content-Type, Range, If-None-Match, If-Range, X-Expected-SHA256, X-Handoff-Delete-Token');
+      res.setHeader('Access-Control-Expose-Headers', 'Accept-Ranges, Content-Length, Content-Range, ETag, X-Model-SHA256');
       res.writeHead(204);
       res.end();
       return;
@@ -1218,6 +1547,31 @@ function createFlyEdgeServer(opts) {
         return handleDeleteHandoff(req, res, slotPart);
       }
       return sendJson(res, 405, { ok: false, error: 'Method not allowed' }, { 'Access-Control-Allow-Origin': '*' });
+    }
+
+    if (rawPathname.startsWith('/api/publish/models/v1/') || rawPathname.startsWith('/api/admin/models/v1/')) {
+      if (method !== 'PUT') {
+        return sendJson(res, 405, { ok: false, error: 'Method not allowed' });
+      }
+      const prefix = rawPathname.startsWith('/api/publish/models/v1/')
+        ? '/api/publish/models/v1/'
+        : '/api/admin/models/v1/';
+      const rest = rawPathname.slice(prefix.length);
+      if (!rest || rest.includes('/')) {
+        return sendJson(res, 400, { ok: false, error: 'Expected /api/publish/models/v1/<fileName>' });
+      }
+      return handlePutPublishModelV1(req, res, rest);
+    }
+
+    if (rawPathname.startsWith('/models/v1/')) {
+      if (method !== 'GET' && method !== 'HEAD') {
+        return sendJson(res, 405, { ok: false, error: 'Method not allowed' }, { 'Access-Control-Allow-Origin': '*' });
+      }
+      const rest = rawPathname.slice('/models/v1/'.length);
+      if (!rest || rest.includes('/')) {
+        return sendJson(res, 400, { ok: false, error: 'Expected /models/v1/<fileName>' }, { 'Access-Control-Allow-Origin': '*' });
+      }
+      return handleGetModelV1Asset(req, res, rest);
     }
 
     // 4. Streaming release downloads (w/ HTTP 206 Range support)
@@ -1814,7 +2168,7 @@ function createFlyEdgeServer(opts) {
     halfClosingSockets.clear();
   });
 
-  server.flyConfig = { publicDir, releasesDir, handoffsDir };
+  server.flyConfig = { publicDir, releasesDir, modelsV1Dir, handoffsDir, maxModelPackBytes, maxModelsTotalBytes };
   server.wsRooms = wsRooms;
   server.wsSocketsByIp = wsSocketsByIp;
   return server;
@@ -1844,6 +2198,9 @@ module.exports = Object.assign(createFlyEdgeServer, {
   isValidSegment,
   verifyBearerToken,
   parseByteRange,
+  validateOnnxWireHeader,
+  DEFAULT_MAX_MODEL_PACK_BYTES,
+  DEFAULT_MAX_MODELS_TOTAL_BYTES,
   encodeWsFrame,
   tryConsumeWsFrames,
   APP_SUBDIRS,
