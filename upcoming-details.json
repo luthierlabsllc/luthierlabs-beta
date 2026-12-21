@@ -1,7 +1,44 @@
 {
   "releaseWindow": "Queued for Next Build Wave",
-  "highlightsTitle": "PASS-24 AUDIT: CNC Z-PROBE SAFETY, 4-LANE .NAMB DC BLOCKER, 100% OFFLINE SW LAZY-LOAD, 3-SLOT ATOMIC C++17 & FLY.IO EDGE HARDENING",
-  "summary": "Suite-wide Pass-24 root-cause audit resolving 30 verified defects (2 P0, 21 P1, 7 P2) across all 7 repos: fixed CNC touch-plate rapid retract & M0 pause across all 8 G-code + ShopBot post-processors plus Neck Op 2E heel tenon clearance; fixed 4-lane Poly-Clarity .NAMB + FiLM DC flatline across all 18 factory captures & raised WASM os=4 ring arena to 524,288 floats; enabled 100% offline Service Worker lazy-module hydration & Ear Gym boot without sync-XHR crashes; upgraded native ASIO/WASAPI/VST3/CLAP to 3-slot wait-free params, NaN-proof DSP & wait-free CLAP reset; fixed DAW loop/STOP resets, Precision Strobe Poly-6 SR-switch lock, Fly.io/LAN WS FD leaks & PIN rate limiting, and mobile Bundle/Companion/Utility modal UX.",
-  "latestHighlights": [],
-  "apps": {}
+  "highlightsTitle": "REALISTIC AMP UI & STUDIO RIG REDESIGN: PROCEDURAL HARDWARE HEADS, PLAY MODE, A/B + RESET, DND CHAIN, TOP I/O METER & 8-TAG FAVORITES",
+  "summary": "Reimagined ToneForge & LLabsSTUDIO with 100% offline procedural photorealistic amp heads across all 18 .NAMB archetypes + TONE3000 captures, in-place double-tap knob reset & Shift 0.1-step fine-adjust, One-Tap Play Mode with enlarged 112px knobs & live strobe tuner, reload-persisted Quick A/B compare with Reset + visible Undo/Redo, drag-and-drop color-coded signal chain with click-free Master Chain Bypass & global top-bar 18-segment I/O clip meter, upgraded Dual-Mic Cab enclosure, and 8 flat preset tags with a persistent bottom Quick-Favorites dock.",
+  "latestHighlights": [
+    "ToneForge & LLabsSTUDIO: Procedural photorealistic amp heads (pebbled tolex, herringbone tweed, brushed gold/silver/copper & stamped diamond treadplate faceplates, woven grilles, glowing tubes/jewels + crisp vector knobs) across all 18 archetypes, Dual-Amp stacked heads & smart TONE3000 skin mapping",
+    "One-Tap Play Mode (Studio Rig default on tablets) with enlarged 112px knobs, always-live unmuted strobe tuner & 6-pad preset switcher cleanly above the fold",
+    "Double-tap/dblclick knob reset to noon + Shift/touch 0.1-step fine-adjust, persisted Quick A/B compare with Reset A->B & visible Undo/Redo",
+    "Drag-and-drop signal chain with unmistakable desaturated bypassed pedal color-coding, persistent top-bar 18-segment peak-hold I/O clip meter, and 5 ms click-free Master Chain Bypass (Worklet, offline & native ASIO/WASAPI/AAudio)",
+    "8 flat searchable preset tags (clean, crunch, lead, high-gain, ambient, blues, bass, tuning) + persistent bottom Quick-Favorites dock while keeping 100% of Guitar Legends, TONE3000, 19\" Rack & Rig Tools intact"
+  ],
+  "apps": {
+    "TONEFORGE": {
+      "title": "Realistic Amp UI Redesign, Play Mode, A/B+Reset, Master Bypass & 8-Tag Favorites",
+      "details": [
+        "100% offline procedural photorealistic amp heads (tolex, tweed, brushed/treadplate faceplates, woven grilles, glowing tubes/jewels + crisp vector knobs) across all 18 .NAMB archetypes, Dual-Amp stacked heads, KNOB/BAR toggle & smart TONE3000 skin mapping",
+        "One-Tap Play Mode (Studio Rig default on tablets) enlarging main amp knobs to 112px alongside a live unmuted strobe tuner & oversized preset switcher",
+        "In-place double-tap/dblclick knob reset + Shift/touch 0.1-step fine-adjust, reload-persisted Quick A/B compare with Reset + always-visible Undo/Redo",
+        "HTML5 & touch drag-and-drop signal chain with unmistakable desaturated BYP pedal color-coding, global top-bar 18-segment I/O clip meter, 5 ms click-free Master Chain Bypass & Dual-Mic Cab cutaway/IR curve",
+        "8 flat preset tags (clean, crunch, lead, high-gain, ambient, blues, bass, tuning), instant search & persistent bottom Quick-Favorites dock while preserving 100% of Guitar Legends, TONE3000 & Advanced Rig Tools"
+      ]
+    },
+    "LLABS_STUDIO": {
+      "title": "Photorealistic VISUAL_RIG Amp Heads, Master Bypass & Zero-Cost PRO_DAW Lazy Boot",
+      "details": [
+        "Byte-identical ToneForge realistic amp head visuals, smart TONE3000 skin mapping, Dual-Amp stacked heads, precision 0.1-step/double-tap knobs, drag-and-drop signal chain, top-bar I/O meter & Dual-Mic Cab enclosure inside VISUAL_RIG",
+        "Click-free 5 ms Master Chain Bypass synced across Worklet, offline bounce & native ASIO/WASAPI/AAudio",
+        "Strict lazy-load cold-boot guard keeping PRO_DAW cold start <50 ms with zero bottom-dock overlap on the DAW mixer"
+      ]
+    },
+    "FRETFORGE": {
+      "title": "Native OS Audio Master-Bypass Parity",
+      "details": [
+        "Synced shared quartet-native-amp.js Master Chain Bypass parameter forwarding parity with ToneForge & LLabsSTUDIO"
+      ]
+    },
+    "GUITARFORGE": {
+      "title": "Backlog Sync & Desktop 5-App Suite Packaging",
+      "details": [
+        "Updated Suite TODO backlog and refreshed bundled 5-App Desktop shell with the new ToneForge & LLabsSTUDIO realistic amp UI wave"
+      ]
+    }
+  }
 }

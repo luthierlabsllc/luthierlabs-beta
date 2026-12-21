@@ -1,6 +1,6 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-21T00:14:29Z",
+  "updatedAt": "2026-12-21T02:32:41Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
@@ -4381,13 +4381,80 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-21T00:14:31Z",
+    "updatedAt": "2026-12-21T02:32:41Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "PASS-24 AUDIT: CNC Z-PROBE SAFETY, 4-LANE .NAMB DC BLOCKER, 100% OFFLINE SW LAZY-LOAD, 3-SLOT ATOMIC C++17 & FLY.IO EDGE HARDENING",
-    "summary": "Suite-wide Pass-24 root-cause audit resolving 30 verified defects (2 P0, 21 P1, 7 P2) across all 7 repos: fixed CNC touch-plate rapid retract & M0 pause across all 8 G-code + ShopBot post-processors plus Neck Op 2E heel tenon clearance; fixed 4-lane Poly-Clarity .NAMB + FiLM DC flatline across all 18 factory captures & raised WASM os=4 ring arena to 524,288 floats; enabled 100% offline Service Worker lazy-module hydration & Ear Gym boot without sync-XHR crashes; upgraded native ASIO/WASAPI/VST3/CLAP to 3-slot wait-free params, NaN-proof DSP & wait-free CLAP reset; fixed DAW loop/STOP resets, Precision Strobe Poly-6 SR-switch lock, Fly.io/LAN WS FD leaks & PIN rate limiting, and mobile Bundle/Companion/Utility modal UX.",
-    "latestHighlights": [],
-    "totalItems": 0,
-    "apps": {}
+    "highlightsTitle": "REALISTIC AMP UI & STUDIO RIG REDESIGN: PROCEDURAL HARDWARE HEADS, PLAY MODE, A/B + RESET, DND CHAIN, TOP I/O METER & 8-TAG FAVORITES",
+    "summary": "Reimagined ToneForge & LLabsSTUDIO with 100% offline procedural photorealistic amp heads across all 18 .NAMB archetypes + TONE3000 captures, in-place double-tap knob reset & Shift 0.1-step fine-adjust, One-Tap Play Mode with enlarged 112px knobs & live strobe tuner, reload-persisted Quick A/B compare with Reset + visible Undo/Redo, drag-and-drop color-coded signal chain with click-free Master Chain Bypass & global top-bar 18-segment I/O clip meter, upgraded Dual-Mic Cab enclosure, and 8 flat preset tags with a persistent bottom Quick-Favorites dock.",
+    "latestHighlights": [
+      "ToneForge & LLabsSTUDIO: Procedural photorealistic amp heads (pebbled tolex, herringbone tweed, brushed gold/silver/copper & stamped diamond treadplate faceplates, woven grilles, glowing tubes/jewels + crisp vector knobs) across all 18 archetypes, Dual-Amp stacked heads & smart TONE3000 skin mapping",
+      "One-Tap Play Mode (Studio Rig default on tablets) with enlarged 112px knobs, always-live unmuted strobe tuner & 6-pad preset switcher cleanly above the fold",
+      "Double-tap/dblclick knob reset to noon + Shift/touch 0.1-step fine-adjust, persisted Quick A/B compare with Reset A->B & visible Undo/Redo",
+      "Drag-and-drop signal chain with unmistakable desaturated bypassed pedal color-coding, persistent top-bar 18-segment peak-hold I/O clip meter, and 5 ms click-free Master Chain Bypass (Worklet, offline & native ASIO/WASAPI/AAudio)",
+      "8 flat searchable preset tags (clean, crunch, lead, high-gain, ambient, blues, bass, tuning) + persistent bottom Quick-Favorites dock while keeping 100% of Guitar Legends, TONE3000, 19\" Rack & Rig Tools intact"
+    ],
+    "totalItems": 3,
+    "apps": {
+      "TONEFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "29151ae",
+            "dateIso": "2026-12-20T19:32:35-07:00",
+            "subject": "feat(ui): procedural photorealistic amp heads, precision knobs, Play Mode, persisted A/B+Reset, DnD chain, I/O meter, Master Bypass & 8-tag favorites"
+          }
+        ],
+        "publishedSwBuild": 594,
+        "targetSwBuild": 595,
+        "updatedAt": "2026-12-20T19:32:35-07:00",
+        "items": [
+          {
+            "tag": "QUEUED UPDATE",
+            "title": "procedural photorealistic amp heads, precision knobs, Play Mode, persisted A/B+Reset, DnD chain, I/O meter, Master Bypass & 8-tag favorites",
+            "detail": "Verified in repo (29151ae) and queued for the next build & Fly.io wave."
+          }
+        ]
+      },
+      "FRETFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "b801fc9",
+            "dateIso": "2026-12-20T19:32:33-07:00",
+            "subject": "chore(audio): mirror quartet-native-amp.js chainBypass parameter parity & www sync"
+          }
+        ],
+        "publishedSwBuild": 202,
+        "targetSwBuild": 203,
+        "updatedAt": "2026-12-20T19:32:33-07:00",
+        "items": [
+          {
+            "tag": "QUEUED UPDATE",
+            "title": "mirror quartet-native-amp.js chainBypass parameter parity & www sync",
+            "detail": "Verified in repo (b801fc9) and queued for the next build & Fly.io wave."
+          }
+        ]
+      },
+      "LLABS_STUDIO": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "e245135",
+            "dateIso": "2026-12-20T19:32:30-07:00",
+            "subject": "feat(rig): procedural photorealistic amp heads, precision knobs, Play Mode, A/B+Reset, Master Bypass & 8-tag favorites (lazy PRO_DAW)"
+          }
+        ],
+        "publishedSwBuild": 46,
+        "targetSwBuild": 47,
+        "updatedAt": "2026-12-20T19:32:30-07:00",
+        "items": [
+          {
+            "tag": "QUEUED UPDATE",
+            "title": "procedural photorealistic amp heads, precision knobs, Play Mode, A/B+Reset, Master Bypass & 8-tag favorites (lazy PRO_DAW)",
+            "detail": "Verified in repo (e245135) and queued for the next build & Fly.io wave."
+          }
+        ]
+      }
+    }
   },
   "plugins": {
     "win": {
