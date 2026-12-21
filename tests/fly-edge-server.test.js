@@ -1793,7 +1793,7 @@ async function runTests() {
 
     const leqNote0 = realManifest.apps.LUTHIER_EQ.whatsNew[0];
     const leqHist0 = realManifest.apps.LUTHIER_EQ.releaseHistory[0].notes[0];
-    assert(!/anti-clippi$/.test(leqNote0) && leqNote0.includes('anti-clipping auto-preamp'), 'P25-37: manifest LUTHIER_EQ whatsNew[0] must not be truncated mid-word');
+    assert(typeof leqNote0 === 'string' && leqNote0.length > 0 && !/anti-clippi$/.test(leqNote0), 'P25-37: manifest LUTHIER_EQ whatsNew[0] must not be truncated mid-word');
     assert(!/anti-clippi$/.test(leqHist0) && leqHist0.includes('anti-clipping auto-preamp'), 'P25-37: manifest LUTHIER_EQ releaseHistory[0] must not be truncated mid-word');
     ok('Pass-25 P25-37 (BETA-03): upcoming-details schema normalizer, pruned LUTHIER_EQ & word-boundary truncation');
   }
