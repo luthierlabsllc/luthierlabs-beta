@@ -243,8 +243,13 @@ function parseArgs(argv) {
   return opts;
 }
 
-function resolveWavePlayTargets(toBuild, opts, saStatusOverride) {
+function isCoreSuiteAppId(appId) {
+  return SUITE_WAVE_ORDER.some((s) => s.appId === appId);
+}
+
+function resolveWavePlayTargets(toBuild, opts, saStatusOverride, extraOpts) {
   const o = opts || {};
+  const extra = extraOpts || {};
   const track = o.playTrack || 'internal';
   const saStatus = saStatusOverride || PlayPublisher.inspectPlayServiceAccount();
 
@@ -256,6 +261,13 @@ function resolveWavePlayTargets(toBuild, opts, saStatusOverride) {
   }
 
   const queuedIds = new Set((Array.isArray(toBuild) ? toBuild : []).map((t) => (typeof t === 'string' ? t : t.appId)));
+  const standaloneQueued = extra.standaloneQueuedIds
+    ? (extra.standaloneQueuedIds instanceof Set ? Array.from(extra.standaloneQueuedIds) : (Array.isArray(extra.standaloneQueuedIds) ? extra.standaloneQueuedIds : []))
+    : [];
+  for (const sid of standaloneQueued) {
+    const id = typeof sid === 'string' ? sid : (sid && sid.appId);
+    if (id) queuedIds.add(id);
+  }
   const enrolled = o.playApps ? Array.from(o.playApps) : PlayPublisher.getReleasedStoreAppIds(PROJECTS_DIR, track);
   const candidates = enrolled.filter((id) => queuedIds.has(id));
 
@@ -284,26 +296,68 @@ function resolveWavePlayTargets(toBuild, opts, saStatusOverride) {
     reason: 'ENABLED',
     track,
     targets: candidates,
+    coreTargets: candidates.filter(isCoreSuiteAppId),
+    standaloneTargets: candidates.filter((id) => !isCoreSuiteAppId(id)),
     saStatus
   };
 }
 
 function buildLocalSuiteBuilderArgs(stagingDir, opts, toBuild, playPlan) {
   const args = [LOCAL_BUILDER_SCRIPT, '--staging-dir', stagingDir];
-  if (Array.isArray(toBuild) && toBuild.length > 0) {
-    if (toBuild.length < SUITE_WAVE_ORDER.length) {
-      args.push('--only', toBuild.map((t) => t.appId).join(','));
+  const coreToBuild = Array.isArray(toBuild)
+    ? toBuild.filter((t) => isCoreSuiteAppId(typeof t === 'string' ? t : (t && t.appId)))
+    : [];
+  if (coreToBuild.length > 0) {
+    if (coreToBuild.length < SUITE_WAVE_ORDER.length) {
+      args.push('--only', coreToBuild.map((t) => (typeof t === 'string' ? t : t.appId)).join(','));
     }
-  } else if (opts && opts.only && opts.only.size > 0 && opts.only.size < SUITE_WAVE_ORDER.length) {
-    args.push('--only', Array.from(opts.only).join(','));
+  } else if (opts && opts.only && opts.only.size > 0) {
+    const coreOnly = Array.from(opts.only).filter(isCoreSuiteAppId);
+    if (coreOnly.length > 0 && coreOnly.length < SUITE_WAVE_ORDER.length) {
+      args.push('--only', coreOnly.join(','));
+    }
   }
   if (playPlan && playPlan.enabled && Array.isArray(playPlan.targets) && playPlan.targets.length > 0) {
-    args.push('--aab-apps', playPlan.targets.join(','));
+    const coreAabTargets = playPlan.targets.filter(isCoreSuiteAppId);
+    if (coreAabTargets.length > 0) {
+      args.push('--aab-apps', coreAabTargets.join(','));
+    }
   }
   if (opts && opts.skipDesktop) args.push('--skip-desktop');
   if (opts && opts.skipPlugins) args.push('--skip-plugins');
   if (opts && opts.skipTests) args.push('--skip-tests');
   return args;
+}
+
+function buildWavePlayPublishCalls(playPlan, opts, notesMap) {
+  if (!playPlan || !playPlan.enabled || !Array.isArray(playPlan.targets) || playPlan.targets.length === 0) {
+    return [];
+  }
+  const o = opts || {};
+  const coreTargets = playPlan.targets.filter(isCoreSuiteAppId);
+  const standaloneTargets = playPlan.targets.filter((id) => !isCoreSuiteAppId(id));
+  const calls = [];
+  if (coreTargets.length > 0) {
+    calls.push({
+      only: new Set(coreTargets),
+      track: playPlan.track,
+      status: o.playStatus || 'auto',
+      syncMetadata: Boolean(o.syncPlayMetadata),
+      build: false,
+      notesMap
+    });
+  }
+  if (standaloneTargets.length > 0) {
+    calls.push({
+      only: new Set(standaloneTargets),
+      track: playPlan.track,
+      status: o.playStatus || 'auto',
+      syncMetadata: Boolean(o.syncPlayMetadata),
+      build: true,
+      notesMap
+    });
+  }
+  return calls;
 }
 
 function runCmd(bin, args, cwd, allowFail) {
@@ -752,7 +806,11 @@ async function main() {
     (t.localSwBuild && t.pubSwBuild && t.localSwBuild > t.pubSwBuild)
   );
 
-  const playPlan = resolveWavePlayTargets(toBuild, opts);
+  const standaloneQueuedIds = (
+    leqPreflight.isNewer ||
+    (opts.forceBuild && (!opts.only || opts.only.has(STANDALONE_LUTHIER_EQ.appId)))
+  ) ? [STANDALONE_LUTHIER_EQ.appId] : [];
+  const playPlan = resolveWavePlayTargets(toBuild, opts, undefined, { standaloneQueuedIds });
 
   if (opts.dryRun) {
     const queuedLabels = toBuild.map((t) => t.appId).concat(leqPreflight.isNewer ? ['LUTHIER_EQ (auto-staged)'] : []);
@@ -768,6 +826,9 @@ async function main() {
     if (opts.local && toBuild.length > 0) {
       const previewArgs = buildLocalSuiteBuilderArgs('<tempStagingDir>', opts, toBuild, playPlan);
       console.log(`[DRY RUN] Local builder invocation: node ${previewArgs.map((a) => (a.includes(' ') ? '"' + a + '"' : a)).join(' ')}`);
+    }
+    if (playPlan.enabled && Array.isArray(playPlan.standaloneTargets) && playPlan.standaloneTargets.length > 0) {
+      console.log(`[DRY RUN] Standalone Play AAB build: ${playPlan.standaloneTargets.join(', ')} (via PlayPublisher build: true)`);
     }
     console.log(`[DRY RUN] Fly.io edge publish: ${opts.skipFly ? 'SKIPPED (--skip-fly)' : 'ENABLED (static 5-PWA deploy + release binaries + Fly-native manifest.json)'}`);
     console.log(
@@ -785,7 +846,7 @@ async function main() {
     return;
   }
 
-  if (toBuild.length === 0 && !leqPreflight.isNewer) {
+  if (toBuild.length === 0 && !leqPreflight.isNewer && !playPlan.enabled) {
     console.log('\n✓ All targeted Suite apps are already pushed and up to date in manifest.json — nothing to build.');
     return;
   }
@@ -1070,26 +1131,24 @@ async function main() {
         apkDir: stagingDir,
         notesPath,
         skipDeploy: false,
-        skipBinaries: false
+        skipBinaries: false,
+        syncLocalManifest: false
       });
       console.log(`✓ Fly.io edge wave live at ${flyRes.baseUrl} (deployedStatic=${flyRes.deployedStatic}, binaries=${flyRes.uploadedBinaries.length}, manifestPublished=${flyRes.manifestPublished})`);
     }
 
     if (playPlan.enabled) {
       console.log(`\n=== Final Google Play Console Publish: track=${playPlan.track} (${playPlan.targets.join(', ')}) ===`);
-      const playRes = await PlayPublisher.runGooglePlayPublish({
-        only: new Set(playPlan.targets),
-        track: playPlan.track,
-        status: opts.playStatus,
-        syncMetadata: opts.syncPlayMetadata,
-        notesMap
-      });
-      for (const r of playRes.published) {
-        console.log(
-          `✓ [Play Store] ${r.appId} (${r.packageName}) vc${r.versionCode} -> track=${r.track} status=${r.releaseStatus}` +
-          (r.changesNotSentForReview ? ' (changesNotSentForReview=true)' : '') +
-          ` editId=${r.editId}`
-        );
+      const playCalls = buildWavePlayPublishCalls(playPlan, opts, notesMap);
+      for (const playCallOpts of playCalls) {
+        const playRes = await PlayPublisher.runGooglePlayPublish(playCallOpts);
+        for (const r of playRes.published) {
+          console.log(
+            `✓ [Play Store] ${r.appId} (${r.packageName}) vc${r.versionCode} -> track=${r.track} status=${r.releaseStatus}` +
+            (r.changesNotSentForReview ? ' (changesNotSentForReview=true)' : '') +
+            ` editId=${r.editId}`
+          );
+        }
       }
     } else {
       console.log(`\n[Play Store] ${playPlan.reason}`);
@@ -1106,6 +1165,7 @@ module.exports = {
   parseArgs,
   resolveWavePlayTargets,
   buildLocalSuiteBuilderArgs,
+  buildWavePlayPublishCalls,
   inspectStandaloneLuthierEqApk,
   stageStandaloneLuthierEqApk,
   buildReleaseNotesMap,

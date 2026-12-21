@@ -1,7 +1,100 @@
 {
   "releaseWindow": "Queued for Next Build Wave",
-  "highlightsTitle": "EXT-DEBUG PASS 25 — NATIVE C++ BYPASS, LUTHIEREQ BACKGROUND HAL, 24-AMP FRETFORGE & 6-APP SUITE HARDENING",
-  "summary": "Pass-25 end-to-end hardening across all 6 LuthierLabs apps: native C++ 5 ms chainBypass & zero-click POST_CAB DSP, persistent LuthierEQ Android HAL callbacks & W3C shelf/auto-preamp accuracy, 24-amp + Bass 8x10 + binary .namb support in FretForge, isolated /monitor_ref Suite IPC, Play track promotion guards, and 6-app Beta Hub downgrade & privacy compliance.",
+  "highlightsTitle": "EXT-DEBUG PASS 26 — DAW RT/SEQUENCER, TPT SVF & SILENT BYPASS, ELECTRON/CAD HARDENING & 6-APP POLISH",
+  "summary": "Pass-26 end-to-end hardening across all 6 LuthierLabs apps: DAW RT PDC/mixdown/MIDI/sequencer fixes, Cytomic TPT SVF voicing & zero-alloc C++/JS bypass drain, Electron stdin/respawn/PIN/CAD security guards, FretForge Save Rig/Highway/Slimmable fixes, Precision Strobe 45s scan & ContactVibro fixes, and LuthierEQ HAL/watermark/Play-wave hardening.",
   "latestHighlights": [],
-  "apps": {}
+  "apps": {
+    "GUITARFORGE": [
+      {
+        "tag": "DESKTOP & SIDECAR",
+        "title": "Electron & Sidecar Hardening",
+        "detail": "Guarded Native Amp/VST stdin EPIPE, fixed 0-survivor respawn wedge, added Stem AI LAN PIN lockout (429) & exact Fly update URL check."
+      },
+      {
+        "tag": "CAD & PEDALFORGE",
+        "title": "CAD XSS/Proto Guards & Pedal NaN Safety",
+        "detail": "Sanitized Router Template image data URLs, blocked __proto__ & uid injection in Body JSON import, and guarded PedalForge IIR state."
+      },
+      {
+        "tag": "PLAY & NATIVE DSP",
+        "title": "Standalone Play Bump & Silent C++ Bypass",
+        "detail": "Auto-bumped standalone LuthierEQ Play versionCode across manifest/changelogs and synced zero-alloc C++ bypass wet-buffer drain."
+      }
+    ],
+    "TONEFORGE": [
+      {
+        "tag": "NEURAL & C++ DSP",
+        "title": "Cytomic TPT SVF Voicing & Silent Bypass Drain",
+        "detail": "Upgraded pickup voicing to TPT SVF, drained wet reverb/delay rings on bypass in JS & C++, and made AUv2 reset lock-free."
+      },
+      {
+        "tag": "FILM, HEX & T3K",
+        "title": "FiLM, Poly-Hex, Capture & Dual-Amp Fixes",
+        "detail": "Fixed FiLM weight restore, Poly-Hex buffer init, WaveNet stride, Capture .NAMB/alignment, Bi-Amp Head A/B slots & T3K badge cleanup."
+      },
+      {
+        "tag": "DAW & SEQUENCER",
+        "title": "DAW RT Engine, Mixdown & Beat/Synth Fixes",
+        "detail": "Preserved PDC latency, fixed folder/aux automation & split clip offsets, repaired Beat/Synth WAV import, count-in & TR-909 choke."
+      }
+    ],
+    "LLABS_STUDIO": [
+      {
+        "tag": "DAW RT ENGINE",
+        "title": "PDC Preservation, Bus Automation & Clean Mixdown",
+        "detail": "Preserved send/post PDC on sync, automated folder/aux buses & tempo-mapped stems, and fixed unwarped split offsets & auto-punch."
+      },
+      {
+        "tag": "BEAT, SYNTH & DRUMS",
+        "title": "WAV Import, Pad Sample-Rate & Sequencer Timing",
+        "detail": "Fixed Beat/Synth WAV import, Drum pad sample-rate & 7/8-12/8 meter timing, 14-bit pitch bend, count-in, overdub undo & TR-909 choke."
+      },
+      {
+        "tag": "NATIVE DSP & BRIDGE",
+        "title": "TPT SVF, Silent Bypass & Sidecar Hardening",
+        "detail": "Synced TPT SVF voicing, click-free C++/JS bypass drain, FiLM/Hex/Capture fixes, Riff Shed SR resample & VST/Stem sidecar guards."
+      }
+    ],
+    "FRETFORGE": [
+      {
+        "tag": "AMP & VAULT",
+        "title": "Save Rig Vault Fix & Slimmable AUTO Sync",
+        "detail": "Removed circular savedRigs/token refs on Save Rig, synced Slimmable AUTO across Worklet/Native Amp & memoized worklet specs."
+      },
+      {
+        "tag": "HIGHWAY & COACH",
+        "title": "A-B Looper NaN, Video Coach & TAB Library Fixes",
+        "detail": "Fixed Highway abLooper NaN locks, Video Coach pause/resume sync, custom TAB ID preservation, capo=0 handling & Ear Gym sync."
+      },
+      {
+        "tag": "SHARED DSP",
+        "title": "Drum Timing, Stem SR, GP Safe Maps & C++ Bypass",
+        "detail": "Synced Drum pad SR & 7/8-12/8 meters, neural stem SR decode, prototype-safe GP maps, click-free C++ bypass & WAV/Score guards."
+      }
+    ],
+    "PRECISION_STROBE": [
+      {
+        "tag": "SETUP & VIBRO",
+        "title": "45s Setup Scan Clock & ContactVibro Hardening",
+        "detail": "Switched Setup Scan to monotonic performance.now(), disarmed ContactVibro on background & unified native FIFO polling."
+      },
+      {
+        "tag": "TUNER DSP & PLEK",
+        "title": "YIN NaN Safety, Echo Blanking & Plek Relief",
+        "detail": "Guarded non-finite YIN/RMS buffers, blanked I/Q during Echo tones, fixed audio route teardown, Plek baseline relief & T60/buzz."
+      }
+    ],
+    "LUTHIER_EQ": [
+      {
+        "tag": "ANDROID HAL",
+        "title": "HAL Control Recovery, Standby Guard & Suite IPC",
+        "detail": "Scoped control listener to primary effect under lock, applied params on fresh enable, guarded standby rebind & synced Suite IPC."
+      },
+      {
+        "tag": "VOICE & AUTOEQ",
+        "title": "Timbre-Match Watermark, AutoEQ Sync & Ambient Fix",
+        "detail": "Enforced consent/SFVW watermark on saved Timbre-Match profiles, resumed suspended ambient AudioContext & synced filtered AutoEQ."
+      }
+    ]
+  }
 }

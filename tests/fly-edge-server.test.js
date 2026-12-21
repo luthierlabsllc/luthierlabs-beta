@@ -36,6 +36,10 @@ const {
 } = require('../scripts/sync-manifest');
 const { SUITE_REPOS: UPCOMING_SUITE_REPOS, syncUpcoming } = require('../scripts/sync-upcoming');
 const {
+  parseArgs: parseReleaseWaveArgs,
+  resolveWavePlayTargets,
+  buildLocalSuiteBuilderArgs,
+  buildWavePlayPublishCalls,
   stageStandaloneLuthierEqApk,
   buildReleaseNotesMap,
   graduatePublishedUpcomingDetails
@@ -2260,6 +2264,133 @@ async function runTests() {
       'P25-42: README.md must list all 6 current APKs and omit retired EarForge APK');
 
     ok('Pass-25 P25-39/40/42 (BETA-05/06/08): Play Beta boot resilience, low-VC isNewer, ledger/a11y guards & 6-app copy/retired alignment');
+  }
+
+  // 11. Pass-26 Regressions: EQB-04 & EQB-11 (release-wave.js standalone LUTHIER_EQ Play resolution & syncLocalManifest:false)
+  {
+    const readySa = {
+      ready: true,
+      source: 'FILE',
+      filePath: 'C:\\fake\\play-service-account.json',
+      clientEmail: 'bot@test.iam.gserviceaccount.com',
+      projectId: 'test'
+    };
+
+    // EQB-04 (a): Explicit --only LUTHIER_EQ --play-apps LUTHIER_EQ resolves cleanly with standaloneQueuedIds
+    const leqOnlyOpts = parseReleaseWaveArgs(['--only', 'LUTHIER_EQ', '--play-apps', 'LUTHIER_EQ', '--play-track', 'internal']);
+    const leqOnlyPlan = resolveWavePlayTargets([], leqOnlyOpts, readySa, { standaloneQueuedIds: ['LUTHIER_EQ'] });
+    assert.strictEqual(leqOnlyPlan.enabled, true, 'EQB-04: explicit --play-apps LUTHIER_EQ must resolve as enabled');
+    assert.strictEqual(leqOnlyPlan.track, 'internal');
+    assert.deepStrictEqual(leqOnlyPlan.targets, ['LUTHIER_EQ']);
+    assert.deepStrictEqual(leqOnlyPlan.coreTargets, []);
+    assert.deepStrictEqual(leqOnlyPlan.standaloneTargets, ['LUTHIER_EQ']);
+
+    // EQB-04 (b): Default enrolled (no --play-apps) keeps 5 core apps unaffected even when LUTHIER_EQ is standalone-queued
+    const defaultPlan = resolveWavePlayTargets([], parseReleaseWaveArgs([]), readySa, { standaloneQueuedIds: ['LUTHIER_EQ'] });
+    assert.strictEqual(defaultPlan.enabled, false, 'EQB-04: default 5-app enrolled must NOT auto-include LUTHIER_EQ without --play-apps');
+    assert.deepStrictEqual(defaultPlan.targets, []);
+
+    // EQB-04 (c): Mixed core + standalone targets partition cleanly; build-suite-local.js omits LUTHIER_EQ from --aab-apps & --only
+    const mixedOpts = parseReleaseWaveArgs(['--only', 'PS,LEQ', '--play-apps', 'PS,LEQ']);
+    const mixedPlan = resolveWavePlayTargets([{ appId: 'PRECISION_STROBE' }], mixedOpts, readySa, { standaloneQueuedIds: ['LUTHIER_EQ'] });
+    assert.strictEqual(mixedPlan.enabled, true);
+    assert.deepStrictEqual(mixedPlan.targets, ['PRECISION_STROBE', 'LUTHIER_EQ']);
+
+    const mixedBuilderArgs = buildLocalSuiteBuilderArgs('C:\\tmp\\stage', mixedOpts, [{ appId: 'PRECISION_STROBE' }], mixedPlan);
+    assert.strictEqual(mixedBuilderArgs[mixedBuilderArgs.indexOf('--aab-apps') + 1], 'PRECISION_STROBE',
+      'EQB-04: buildLocalSuiteBuilderArgs must omit LUTHIER_EQ from --aab-apps');
+    assert(!mixedBuilderArgs.join(' ').includes('LUTHIER_EQ'),
+      'EQB-04: buildLocalSuiteBuilderArgs must never pass standalone LUTHIER_EQ to build-suite-local.js');
+
+    const leqOnlyBuilderArgs = buildLocalSuiteBuilderArgs('C:\\tmp\\stage', leqOnlyOpts, [], leqOnlyPlan);
+    assert(!leqOnlyBuilderArgs.includes('--aab-apps'), 'EQB-04: standalone-only Play plan must omit --aab-apps');
+    assert(!leqOnlyBuilderArgs.join(' ').includes('LUTHIER_EQ'), 'EQB-04: standalone-only builder args must omit LUTHIER_EQ');
+
+    // EQB-04 (d): Play publish calls pass build: true for standalone LUTHIER_EQ and build: false for core apps built in Step 1
+    const leqCalls = buildWavePlayPublishCalls(leqOnlyPlan, leqOnlyOpts, { LUTHIER_EQ: ['Fix'] });
+    assert.strictEqual(leqCalls.length, 1);
+    assert.deepStrictEqual(Array.from(leqCalls[0].only), ['LUTHIER_EQ']);
+    assert.strictEqual(leqCalls[0].build, true, 'EQB-04: standalone LUTHIER_EQ Play publish call must pass build: true');
+
+    const mixedCalls = buildWavePlayPublishCalls(mixedPlan, mixedOpts, { PRECISION_STROBE: ['A'], LUTHIER_EQ: ['B'] });
+    assert.strictEqual(mixedCalls.length, 2);
+    assert.deepStrictEqual(Array.from(mixedCalls[0].only), ['PRECISION_STROBE']);
+    assert.strictEqual(mixedCalls[0].build, false, 'EQB-04: core Suite apps already built in Step 1 must pass build: false');
+    assert.deepStrictEqual(Array.from(mixedCalls[1].only), ['LUTHIER_EQ']);
+    assert.strictEqual(mixedCalls[1].build, true, 'EQB-04: standalone LUTHIER_EQ co-published with core apps must pass build: true');
+
+    // EQB-11: release-wave.js passes syncLocalManifest: false to publishFlyWave() & publishFlyWave leaves disk manifest clean
+    const rwSrc = fs.readFileSync(path.join(BETA_ROOT, 'scripts', 'release-wave.js'), 'utf8');
+    const flyCallIdx = rwSrc.indexOf('await publishFlyWave({');
+    assert(flyCallIdx > 0);
+    const flyCallSnippet = rwSrc.slice(flyCallIdx, rwSrc.indexOf('});', flyCallIdx) + 3);
+    assert(/syncLocalManifest\s*:\s*false/.test(flyCallSnippet),
+      'EQB-11: release-wave.js must pass syncLocalManifest: false to publishFlyWave() so post-commit Fly publish never dirties LuthierLabs-Beta');
+
+    const eqb11Tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'll-p26-eqb11-'));
+    const eqb11Tok = 'tok_eqb11_' + crypto.randomBytes(8).toString('hex');
+    const eqb11Srv = createFlyEdgeServer({
+      publicDir: path.join(eqb11Tmp, 'pub'),
+      releasesDir: path.join(eqb11Tmp, 'rel'),
+      publishToken: eqb11Tok
+    });
+    fs.mkdirSync(path.join(eqb11Tmp, 'pub'), { recursive: true });
+    fs.mkdirSync(path.join(eqb11Tmp, 'rel'), { recursive: true });
+    await new Promise((r) => eqb11Srv.listen(0, '127.0.0.1', r));
+    try {
+      const manPath = path.join(eqb11Tmp, 'manifest.json');
+      const stgDir = path.join(eqb11Tmp, 'staged');
+      fs.mkdirSync(stgDir, { recursive: true });
+      const initMan = {
+        schema: 'luthierlabs-beta-manifest/v1',
+        updatedAt: '2026-12-21T05:38:36Z',
+        apps: {
+          LUTHIER_EQ: {
+            version: '1.0.0',
+            apkUrl: 'https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierEQ-v1.0.0.apk',
+            hubAnchorUrl: 'https://luthierlabs-suite.fly.dev/#luthiereq',
+            sha256: '111111111111',
+            sizeMb: '3.43',
+            releaseSeq: 1,
+            androidVersionCode: 1,
+            swBuild: 3,
+            updatedAt: '2026-12-21T05:38:36Z',
+            releaseHistory: [{ seq: 1, androidVersionCode: 1, swBuild: 3, sha256: '111111111111', sizeMb: '3.43', updatedAt: '2026-12-21T05:38:36Z', notes: ['Init'] }]
+          }
+        },
+        upcomingUpdates: { totalItems: 0, apps: {} }
+      };
+      const origManStr = JSON.stringify(initMan, null, 2) + '\n';
+      fs.writeFileSync(manPath, origManStr, 'utf8');
+      fs.writeFileSync(path.join(stgDir, 'LuthierEQ-v1.0.0.apk'), buildFakeApkBuffer({ versionCode: 2, swBuild: 4, tag: 'eqb11' }));
+
+      const flyNoSync = await publishFlyWave({
+        skipDeploy: true,
+        dryRun: false,
+        apkDir: stgDir,
+        baseUrl: `http://127.0.0.1:${eqb11Srv.address().port}`,
+        publishToken: eqb11Tok,
+        manifestPath: manPath,
+        syncLocalManifest: false,
+        quiet: true
+      });
+      assert.strictEqual(flyNoSync.manifestPublished, true);
+      assert.strictEqual(flyNoSync.localManifestMutated, true);
+      assert.strictEqual(flyNoSync.localManifestSynced, false);
+      assert.strictEqual(fs.readFileSync(manPath, 'utf8'), origManStr,
+        'EQB-11: publishFlyWave with syncLocalManifest:false must leave on-disk manifest.json completely untouched');
+    } finally {
+      await new Promise((resolve) => {
+        let done = false;
+        const fin = () => { if (!done) { done = true; resolve(); } };
+        eqb11Srv.close(fin);
+        if (typeof eqb11Srv.closeAllConnections === 'function') eqb11Srv.closeAllConnections();
+        setTimeout(fin, 400);
+      });
+      fs.rmSync(eqb11Tmp, { recursive: true, force: true });
+    }
+
+    ok('Pass-26 P26-49/84 (EQB-04, EQB-11): release-wave.js standalone LUTHIER_EQ Play resolution/AAB partitioning & syncLocalManifest:false');
   }
 
   console.log(`\n[fly-edge-server.test] ALL ${passed} TEST GROUPS PASSED!`);
