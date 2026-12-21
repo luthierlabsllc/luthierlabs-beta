@@ -1,26 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-21T05:21:10Z",
+  "updatedAt": "2026-12-21T05:34:57Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "34935c915c33",
+      "sha256": "9265d4392f54",
       "sizeMb": "9.46",
       "releaseHistory": [
-        {
-          "seq": 62,
-          "androidVersionCode": 2170,
-          "swBuild": 848,
-          "sha256": "abec95fd11aa",
-          "sizeMb": "8.33",
-          "updatedAt": "2026-12-08T13:39:55Z",
-          "notes": [
-            "Synced Suite Beta Hub & Desktop Shell Seq 33 for ToneForge DAW automation lanes, pinch-zoom timeline & RT parity"
-          ]
-        },
         {
           "seq": 63,
           "androidVersionCode": 2171,
@@ -650,42 +639,46 @@
             "Gen-1/Gen-2 CAD/Physics/WASM breakthroughs & Pass-21 CNC/WASM/SHM/CAD/XSS fixes",
             "Pass-20 ext-debug: Photo Tracer & CadViewDock pinch hardening, 1024-tap voicing, native buffer/z-index/lazy-boot fixes & TODO sync"
           ]
+        },
+        {
+          "seq": 112,
+          "androidVersionCode": 2226,
+          "swBuild": 898,
+          "sha256": "9265d4392f54",
+          "sha256Full": "9265d4392f5408e50f95eabed80d909b9f823754918f653861c1ad7e2dcd5538",
+          "sizeMb": "9.46",
+          "updatedAt": "2026-12-21T05:34:57Z",
+          "notes": [
+            "Migrate Suite Android IPC, Quartet bundle & TODO backlog to LuthierEQ (com.luthierlab.luthiereq)",
+            "Sync and check off ToneForge Realistic Amp UI & UX Redesign items",
+            "P0 CNC Z-probe safety, Neck Op 2E clearance, PedalForge NaN, 3-slot native ASIO/WASAPI, 100% offline SW, LAN PIN/WS & modal UX",
+            "ModalStack post-remove pop, CNC sim z-index, Tablet PRO 0px header, WASM FIR/activation NaN guards, SHM CAS & StudioMesh",
+            "WASM OOB/LSTM NaN guards, Shadow-CMM roughing safety, 1:1 CAD SVG/phone overflow, lazy Passport sync & modal z-index/Escape",
+            "Gen-1/Gen-2 CAD/Physics/WASM breakthroughs & Pass-21 CNC/WASM/SHM/CAD/XSS fixes"
+          ]
         }
       ],
-      "releaseSeq": 111,
-      "androidVersionCode": 2225,
-      "swBuild": 897,
-      "updatedAt": "2026-12-21T04:15:03Z",
+      "releaseSeq": 112,
+      "androidVersionCode": 2226,
+      "swBuild": 898,
+      "updatedAt": "2026-12-21T05:34:57Z",
       "whatsNew": [
+        "Migrate Suite Android IPC, Quartet bundle & TODO backlog to LuthierEQ (com.luthierlab.luthiereq)",
         "Sync and check off ToneForge Realistic Amp UI & UX Redesign items",
         "P0 CNC Z-probe safety, Neck Op 2E clearance, PedalForge NaN, 3-slot native ASIO/WASAPI, 100% offline SW, LAN PIN/WS & modal UX",
         "ModalStack post-remove pop, CNC sim z-index, Tablet PRO 0px header, WASM FIR/activation NaN guards, SHM CAS & StudioMesh",
         "WASM OOB/LSTM NaN guards, Shadow-CMM roughing safety, 1:1 CAD SVG/phone overflow, lazy Passport sync & modal z-index/Escape",
-        "Gen-1/Gen-2 CAD/Physics/WASM breakthroughs & Pass-21 CNC/WASM/SHM/CAD/XSS fixes",
-        "Pass-20 ext-debug: Photo Tracer & CadViewDock pinch hardening, 1024-tap voicing, native buffer/z-index/lazy-boot fixes & TODO sync"
+        "Gen-1/Gen-2 CAD/Physics/WASM breakthroughs & Pass-21 CNC/WASM/SHM/CAD/XSS fixes"
       ],
-      "sha256Full": "34935c915c332b0f438c8ec60d9667c946dbb5cf78579d96e417e3e8322c3650"
+      "sha256Full": "9265d4392f5408e50f95eabed80d909b9f823754918f653861c1ad7e2dcd5538"
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "4af5175554ae",
+      "sha256": "53002f90955b",
       "sizeMb": "13.72",
       "releaseHistory": [
-        {
-          "seq": 44,
-          "androidVersionCode": 2088,
-          "swBuild": 545,
-          "sha256": "20f6abdd5e9a",
-          "sizeMb": "11.42",
-          "updatedAt": "2026-12-10T22:52:58Z",
-          "notes": [
-            "Restored All 5 Studio & DAW Color Schemes + Brand Cleanup",
-            "My Guitar Garage — Full CRUD & Clean Empty Start — Create, edit, duplicate, and remove your own Guitar Digital Twins with undo support and zero pre-populated factory defaults.",
-            "Tour Button Highlight Alignment Fix — Centered the Tour button spotlight beacon rings accurately across all viewport zoom levels and layouts."
-          ]
-        },
         {
           "seq": 45,
           "androidVersionCode": 2089,
@@ -1328,40 +1321,46 @@
             "WASM SIMD128 FiLM/4-lane worklet wiring, C++17 VST3/CLAP NaN/aliasing/CLAP SHM, MeshMix F0 & modal/bezel UX",
             "Accept bumped sw.js CACHE_NAME >= baseline in frontier tests"
           ]
+        },
+        {
+          "seq": 94,
+          "androidVersionCode": 2145,
+          "swBuild": 597,
+          "sha256": "53002f90955b",
+          "sha256Full": "53002f90955bcb3ad74570f5e3a7ae4cb4ef87f0a445b8ee5b8bb138c1817448",
+          "sizeMb": "13.72",
+          "updatedAt": "2026-12-21T05:34:57Z",
+          "notes": [
+            "Migrate SoundForge EQ IPC & LLMON1_/talkbox bridges to LuthierEQ (com.luthierlab.luthiereq)",
+            "Add 6 SPICE .NAMB amps (24 total), 6 44.1-192kHz pedals (21 board), photorealistic Tour Pedalboard & 19-inch Rack VU meters (SW v596)",
+            "Procedural photorealistic amp heads, precision knobs, Play Mode, persisted A/B+Reset, DnD chain, I/O meter, Master Bypass & 8-tag favorites",
+            "P0 4-lane .NAMB DC blocker, 3-slot atomic/wait-free CLAP+VST3, loop/STOP resets, os=4 WASM arena & 100% offline SW",
+            "4-lane 44.1-192kHz SRC, OS/Dual-Amp FiLM, pop-free Slimmable, atomic VST3 state, NSDF MeshMix & LIFO Escape",
+            "WASM SIMD128 FiLM/4-lane worklet wiring, C++17 VST3/CLAP NaN/aliasing/CLAP SHM, MeshMix F0 & modal/bezel UX"
+          ]
         }
       ],
-      "releaseSeq": 93,
-      "androidVersionCode": 2144,
-      "swBuild": 596,
-      "updatedAt": "2026-12-21T04:15:03Z",
+      "releaseSeq": 94,
+      "androidVersionCode": 2145,
+      "swBuild": 597,
+      "updatedAt": "2026-12-21T05:34:57Z",
       "whatsNew": [
+        "Migrate SoundForge EQ IPC & LLMON1_/talkbox bridges to LuthierEQ (com.luthierlab.luthiereq)",
         "Add 6 SPICE .NAMB amps (24 total), 6 44.1-192kHz pedals (21 board), photorealistic Tour Pedalboard & 19-inch Rack VU meters (SW v596)",
         "Procedural photorealistic amp heads, precision knobs, Play Mode, persisted A/B+Reset, DnD chain, I/O meter, Master Bypass & 8-tag favorites",
         "P0 4-lane .NAMB DC blocker, 3-slot atomic/wait-free CLAP+VST3, loop/STOP resets, os=4 WASM arena & 100% offline SW",
         "4-lane 44.1-192kHz SRC, OS/Dual-Amp FiLM, pop-free Slimmable, atomic VST3 state, NSDF MeshMix & LIFO Escape",
-        "WASM SIMD128 FiLM/4-lane worklet wiring, C++17 VST3/CLAP NaN/aliasing/CLAP SHM, MeshMix F0 & modal/bezel UX",
-        "Accept bumped sw.js CACHE_NAME >= baseline in frontier tests"
+        "WASM SIMD128 FiLM/4-lane worklet wiring, C++17 VST3/CLAP NaN/aliasing/CLAP SHM, MeshMix F0 & modal/bezel UX"
       ],
-      "sha256Full": "4af5175554ae787b6431a4e359639f1aa456eb4b5b677e2a34a34fb23539974b"
+      "sha256Full": "53002f90955bcb3ad74570f5e3a7ae4cb4ef87f0a445b8ee5b8bb138c1817448"
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "87110b5a4e3c",
+      "sha256": "3dc2f26c9c0d",
       "sizeMb": "13.14",
       "releaseHistory": [
-        {
-          "seq": 47,
-          "androidVersionCode": 2113,
-          "swBuild": 155,
-          "sha256": "6e59c14c2267",
-          "sizeMb": "11.07",
-          "updatedAt": "2026-12-10T23:13:26Z",
-          "notes": [
-            "Animated Power-Up Feedback on Refresh & Check for Updates"
-          ]
-        },
         {
           "seq": 48,
           "androidVersionCode": 2114,
@@ -1986,40 +1985,46 @@
             "4-lane WASM .NAM amp wiring, hardtail release, #LLEAR2_BLINDSPOT_ hydration, Bandleader wrapPi & mobile Score overflow",
             "Accept bumped sw.js CACHE_NAME >= baseline in frontier tests"
           ]
+        },
+        {
+          "seq": 97,
+          "androidVersionCode": 2170,
+          "swBuild": 205,
+          "sha256": "3dc2f26c9c0d",
+          "sha256Full": "3dc2f26c9c0de274be59f92da81a23504a64f236ec0f945c7a7653a10083f9c2",
+          "sizeMb": "13.14",
+          "updatedAt": "2026-12-21T05:34:57Z",
+          "notes": [
+            "Sync LuthierEQ (com.luthierlab.luthiereq) Android IPC, MainActivity & Quartet bridges",
+            "Mirror 24-amp SPICE .NAMB factory pack & map 6 new amp archetypes in Amp Studio",
+            "Mirror quartet-native-amp.js chainBypass parameter parity & www sync",
+            "4-lane Slimmable warm-up & DC blocker, offline Ear Gym SW fix, ScoreForge NaN sanitization & 6 anchored CRC-16 decoders",
+            "4-lane 44.1-192kHz .NAMB SRC, Cab IR NaN guard, Ear Gym vaultCache refresh & LIFO Escape",
+            "4-lane WASM .NAM amp wiring, hardtail release, #LLEAR2_BLINDSPOT_ hydration, Bandleader wrapPi & mobile Score overflow"
+          ]
         }
       ],
-      "releaseSeq": 96,
-      "androidVersionCode": 2169,
-      "swBuild": 204,
-      "updatedAt": "2026-12-21T04:15:03Z",
+      "releaseSeq": 97,
+      "androidVersionCode": 2170,
+      "swBuild": 205,
+      "updatedAt": "2026-12-21T05:34:57Z",
       "whatsNew": [
+        "Sync LuthierEQ (com.luthierlab.luthiereq) Android IPC, MainActivity & Quartet bridges",
         "Mirror 24-amp SPICE .NAMB factory pack & map 6 new amp archetypes in Amp Studio",
         "Mirror quartet-native-amp.js chainBypass parameter parity & www sync",
         "4-lane Slimmable warm-up & DC blocker, offline Ear Gym SW fix, ScoreForge NaN sanitization & 6 anchored CRC-16 decoders",
         "4-lane 44.1-192kHz .NAMB SRC, Cab IR NaN guard, Ear Gym vaultCache refresh & LIFO Escape",
-        "4-lane WASM .NAM amp wiring, hardtail release, #LLEAR2_BLINDSPOT_ hydration, Bandleader wrapPi & mobile Score overflow",
-        "Accept bumped sw.js CACHE_NAME >= baseline in frontier tests"
+        "4-lane WASM .NAM amp wiring, hardtail release, #LLEAR2_BLINDSPOT_ hydration, Bandleader wrapPi & mobile Score overflow"
       ],
-      "sha256Full": "87110b5a4e3c576cee6d064ba2557fcb481402a6b2c3d1a1e5451090d381e01c"
+      "sha256Full": "3dc2f26c9c0de274be59f92da81a23504a64f236ec0f945c7a7653a10083f9c2"
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "29969f58cfc7",
+      "sha256": "1969bd3fd2b0",
       "sizeMb": "12.80",
       "releaseHistory": [
-        {
-          "seq": 40,
-          "androidVersionCode": 2091,
-          "swBuild": 114,
-          "sha256": "d3fd04442916",
-          "sizeMb": "11.18",
-          "updatedAt": "2026-12-07T23:22:56Z",
-          "notes": [
-            "Synced Suite wave (Desktop Seq 31) for Beat & Synth Studio (TR-808/909 circuit drums + Poly/FM synth)"
-          ]
-        },
         {
           "seq": 41,
           "androidVersionCode": 2092,
@@ -2620,16 +2625,38 @@
           "notes": [
             "Instant Poly-6 SR-Switch Reset, Offline SW Parity & Modal Escape"
           ]
+        },
+        {
+          "seq": 90,
+          "androidVersionCode": 2155,
+          "swBuild": 163,
+          "sha256": "1969bd3fd2b0",
+          "sha256Full": "1969bd3fd2b0d67b92f6bb339782756f919b54212dc39765ff381cc295440251",
+          "sizeMb": "12.80",
+          "updatedAt": "2026-12-21T05:34:57Z",
+          "notes": [
+            "Sync LuthierEQ (com.luthierlab.luthiereq) Android IPC & Quartet bundle bridges",
+            "Poly-6 SR-switch resetState, 3-slot NaN-safe native header, 0px phone Bundle & Companion/Utility modal Escape",
+            "Finite StrobeRenderer phase/color guards, iOS vibro disarm, capture guard & ModalStack/SHM sync",
+            "IOS CoreMotion safety, Contact Vibro gate/bezel, radial beam & SHM parity",
+            "Accept bumped sw.js CACHE_NAME >= baseline in frontier tests",
+            "Contact Vibro-Acoustic Strobe (Android NDK/iOS CoreMotion) & Pass-21 thread/NaN/lifecycle fixes"
+          ]
         }
       ],
-      "releaseSeq": 89,
-      "androidVersionCode": 2154,
-      "swBuild": 162,
-      "updatedAt": "2026-12-21T00:14:29Z",
+      "releaseSeq": 90,
+      "androidVersionCode": 2155,
+      "swBuild": 163,
+      "updatedAt": "2026-12-21T05:34:57Z",
       "whatsNew": [
-        "Instant Poly-6 SR-Switch Reset, Offline SW Parity & Modal Escape"
+        "Sync LuthierEQ (com.luthierlab.luthiereq) Android IPC & Quartet bundle bridges",
+        "Poly-6 SR-switch resetState, 3-slot NaN-safe native header, 0px phone Bundle & Companion/Utility modal Escape",
+        "Finite StrobeRenderer phase/color guards, iOS vibro disarm, capture guard & ModalStack/SHM sync",
+        "IOS CoreMotion safety, Contact Vibro gate/bezel, radial beam & SHM parity",
+        "Accept bumped sw.js CACHE_NAME >= baseline in frontier tests",
+        "Contact Vibro-Acoustic Strobe (Android NDK/iOS CoreMotion) & Pass-21 thread/NaN/lifecycle fixes"
       ],
-      "sha256Full": "29969f58cfc79e1f32f3c4e72b178b3e3dd7a52d42fa2a7579d9e7298b15c011"
+      "sha256Full": "1969bd3fd2b0d67b92f6bb339782756f919b54212dc39765ff381cc295440251"
     },
     "EARFORGE": {
       "version": "1.1.0",
@@ -3157,19 +3184,19 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "f2c8844c7dbc",
+      "sha256": "a64705e86e86",
       "sizeMb": "14.53",
-      "releaseSeq": 46,
-      "androidVersionCode": 2053,
-      "swBuild": 48,
-      "updatedAt": "2026-12-21T04:15:03Z",
+      "releaseSeq": 47,
+      "androidVersionCode": 2054,
+      "swBuild": 49,
+      "updatedAt": "2026-12-21T05:34:57Z",
       "whatsNew": [
+        "Sync LuthierEQ (com.luthierlab.luthiereq) Android IPC, LLMON1_ & Quartet bundle bridges",
         "24 SPICE .NAMB amps, 21 photorealistic stompboxes, Tour Pedalboard & 19-inch Rack VU meters (SW v48)",
         "Procedural photorealistic amp heads, precision knobs, Play Mode, A/B+Reset, Master Bypass & 8-tag favorites (lazy PRO_DAW)",
         "Poly-Clarity 4-lane DC blocker, loop/STOP insert resets, offline MeshMix, os=4 WASM arena, 100% offline SW & template z-index",
         "4-lane 44.1-192kHz SRC, NSDF MeshMix & Kahn sidechain, .llproj/.llbundle persistence, WASM/SHM & LIFO Escape",
-        "MeshMix Vocal F0/sidechain ordering, WASM FiLM/4-lane runners, SHM & modal UX parity",
-        "Accept bumped sw.js CACHE_NAME >= baseline in frontier tests"
+        "MeshMix Vocal F0/sidechain ordering, WASM FiLM/4-lane runners, SHM & modal UX parity"
       ],
       "releaseHistory": [
         {
@@ -3761,9 +3788,26 @@
             "MeshMix Vocal F0/sidechain ordering, WASM FiLM/4-lane runners, SHM & modal UX parity",
             "Accept bumped sw.js CACHE_NAME >= baseline in frontier tests"
           ]
+        },
+        {
+          "seq": 47,
+          "androidVersionCode": 2054,
+          "swBuild": 49,
+          "sha256": "a64705e86e86",
+          "sha256Full": "a64705e86e866719a5f905cb8398ea25070454bad2461cb40f3dbb553be06cbb",
+          "sizeMb": "14.53",
+          "updatedAt": "2026-12-21T05:34:57Z",
+          "notes": [
+            "Sync LuthierEQ (com.luthierlab.luthiereq) Android IPC, LLMON1_ & Quartet bundle bridges",
+            "24 SPICE .NAMB amps, 21 photorealistic stompboxes, Tour Pedalboard & 19-inch Rack VU meters (SW v48)",
+            "Procedural photorealistic amp heads, precision knobs, Play Mode, A/B+Reset, Master Bypass & 8-tag favorites (lazy PRO_DAW)",
+            "Poly-Clarity 4-lane DC blocker, loop/STOP insert resets, offline MeshMix, os=4 WASM arena, 100% offline SW & template z-index",
+            "4-lane 44.1-192kHz SRC, NSDF MeshMix & Kahn sidechain, .llproj/.llbundle persistence, WASM/SHM & LIFO Escape",
+            "MeshMix Vocal F0/sidechain ordering, WASM FiLM/4-lane runners, SHM & modal UX parity"
+          ]
         }
       ],
-      "sha256Full": "f2c8844c7dbcbafc691ebfb821ea774d5eb302f38edfe682ad25b83dc1cef8a9"
+      "sha256Full": "a64705e86e866719a5f905cb8398ea25070454bad2461cb40f3dbb553be06cbb"
     },
     "SOUNDFORGE_EQ": {
       "version": "1.0.0",
@@ -3805,29 +3849,20 @@
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 82,
+      "seq": 83,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "c6dde85794c9",
+      "sha256": "36120810b193",
       "sizeMb": "94.23",
-      "updatedAt": "2026-12-21T04:15:03Z",
+      "updatedAt": "2026-12-21T05:34:57Z",
       "notes": [
-        "24 SPICE .NAMB amps, 21 photorealistic stompboxes, Tour Pedalboard & 19-inch Rack VU meters (SW v48)",
-        "Mirror 24-amp SPICE .NAMB factory pack & map 6 new amp archetypes in Amp Studio",
-        "Add 6 SPICE .NAMB amps (24 total), 6 44.1-192kHz pedals (21 board), photorealistic Tour Pedalboard & 19-inch Rack VU meters (SW v596)",
-        "Sync and check off ToneForge Realistic Amp UI & UX Redesign items"
+        "Sync LuthierEQ (com.luthierlab.luthiereq) Android IPC, LLMON1_ & Quartet bundle bridges",
+        "Sync LuthierEQ (com.luthierlab.luthiereq) Android IPC & Quartet bundle bridges",
+        "Sync LuthierEQ (com.luthierlab.luthiereq) Android IPC, MainActivity & Quartet bridges",
+        "Migrate SoundForge EQ IPC & LLMON1_/talkbox bridges to LuthierEQ (com.luthierlab.luthiereq)",
+        "Migrate Suite Android IPC, Quartet bundle & TODO backlog to LuthierEQ (com.luthierlab.luthiereq)"
       ],
       "releaseHistory": [
-        {
-          "seq": 33,
-          "version": "1.1.0",
-          "sha256": "48c358c25443",
-          "sizeMb": "90.46",
-          "updatedAt": "2026-12-08T13:39:55Z",
-          "notes": [
-            "Desktop Shell Seq 33: ToneForge DAW automation lanes, inertia/pinch-zoom timeline, BUFFER fallback follower & RT AudioWorklet parity"
-          ]
-        },
         {
           "seq": 34,
           "version": "1.1.0",
@@ -4492,134 +4527,44 @@
             "Add 6 SPICE .NAMB amps (24 total), 6 44.1-192kHz pedals (21 board), photorealistic Tour Pedalboard & 19-inch Rack VU meters (SW v596)",
             "Sync and check off ToneForge Realistic Amp UI & UX Redesign items"
           ]
+        },
+        {
+          "seq": 83,
+          "version": "1.1.0",
+          "sha256": "36120810b193",
+          "sha256Full": "36120810b1938d260680ddb84e403584853698b7ba9afd80e4304e042517ef3a",
+          "sizeMb": "94.23",
+          "updatedAt": "2026-12-21T05:34:57Z",
+          "notes": [
+            "Sync LuthierEQ (com.luthierlab.luthiereq) Android IPC, LLMON1_ & Quartet bundle bridges",
+            "Sync LuthierEQ (com.luthierlab.luthiereq) Android IPC & Quartet bundle bridges",
+            "Sync LuthierEQ (com.luthierlab.luthiereq) Android IPC, MainActivity & Quartet bridges",
+            "Migrate SoundForge EQ IPC & LLMON1_/talkbox bridges to LuthierEQ (com.luthierlab.luthiereq)",
+            "Migrate Suite Android IPC, Quartet bundle & TODO backlog to LuthierEQ (com.luthierlab.luthiereq)"
+          ]
         }
       ],
-      "sha256Full": "c6dde85794c9ffc97f4fb72c1b8866f6ef554b4d3f589b4b62bffab4b9ea3694"
+      "sha256Full": "36120810b1938d260680ddb84e403584853698b7ba9afd80e4304e042517ef3a"
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-21T05:21:10Z",
+    "updatedAt": "2026-12-21T05:34:59Z",
     "releaseWindow": "Queued for Next Build Wave",
     "highlightsTitle": "LUTHIEREQ REBRAND, 10–15 BAND ADAPTIVE EQ, 48-MODEL AUTOEQ & FULL 5-APP SUITE BRIDGE SYNC",
     "summary": "Rebranded SoundForge EQ to LuthierEQ (com.luthierlab.luthiereq, /luthiereq/ with HTTP 301 redirect & kill-switch SW from /soundforge-eq/), upgraded to 10–15 band parametric EQ with smart anti-clipping auto-preamp, Simple 5-slider + 8 Genre Cards default mode, 48-device AutoEQ catalog with search & category filters, per-device auto-switching with 1.2s zero-zipper morphing, battery-resilient Android HAL standby, and synced com.luthierlab.luthiereq IPC & LLMON1_ bridges across all 5 Suite apps.",
-    "latestHighlights": [
-      "LuthierEQ (com.luthierlab.luthiereq): 10–15 band Parametric EQ + Simple 5-slider/8-genre default mode, smart 160-pt Bode anti-clipping auto-preamp, 48-device AutoEQ catalog, per-device 1.2s auto-switch morph & battery-resilient Android HAL standby",
-      "All 5 Suite Apps (GuitarForge, ToneForge, LLabsSTUDIO, FretForge, Precision Strobe): synced Android com.luthierlab.luthiereq IPC whitelist, readLuthierEqMonitorRefJson() & ll_luthiereq_mon_ref_v1 Suite bridges",
-      "Fly.io Edge & Beta Hub: migrated /soundforge-eq/ -> /luthiereq/ with permanent HTTP 301 redirect and automatic Service Worker kill-switch"
-    ],
-    "totalItems": 5,
-    "apps": {
-      "TONEFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "ae3af5e",
-            "dateIso": "2026-12-20T22:21:05-07:00",
-            "subject": "feat(bridge): migrate SoundForge EQ IPC & LLMON1_/talkbox bridges to LuthierEQ (com.luthierlab.luthiereq)"
-          }
-        ],
-        "publishedSwBuild": 596,
-        "targetSwBuild": 597,
-        "updatedAt": "2026-12-20T22:21:05-07:00",
-        "items": [
-          {
-            "tag": "QUEUED UPDATE",
-            "title": "migrate SoundForge EQ IPC & LLMON1_/talkbox bridges to LuthierEQ (com.luthierlab.luthiereq)",
-            "detail": "Verified in repo (ae3af5e) and queued for the next build & Fly.io wave."
-          }
-        ]
-      },
-      "FRETFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "ce15dd4",
-            "dateIso": "2026-12-20T22:21:03-07:00",
-            "subject": "feat(bridge): sync LuthierEQ (com.luthierlab.luthiereq) Android IPC, MainActivity & Quartet bridges"
-          }
-        ],
-        "publishedSwBuild": 204,
-        "targetSwBuild": 205,
-        "updatedAt": "2026-12-20T22:21:03-07:00",
-        "items": [
-          {
-            "tag": "QUEUED UPDATE",
-            "title": "sync LuthierEQ (com.luthierlab.luthiereq) Android IPC, MainActivity & Quartet bridges",
-            "detail": "Verified in repo (ce15dd4) and queued for the next build & Fly.io wave."
-          }
-        ]
-      },
-      "GUITARFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "7f1a57b",
-            "dateIso": "2026-12-20T22:21:08-07:00",
-            "subject": "feat(bridge): migrate Suite Android IPC, Quartet bundle & TODO backlog to LuthierEQ (com.luthierlab.luthiereq)"
-          }
-        ],
-        "publishedSwBuild": 897,
-        "targetSwBuild": 898,
-        "updatedAt": "2026-12-20T22:21:08-07:00",
-        "items": [
-          {
-            "tag": "QUEUED UPDATE",
-            "title": "migrate Suite Android IPC, Quartet bundle & TODO backlog to LuthierEQ (com.luthierlab.luthiereq)",
-            "detail": "Verified in repo (7f1a57b) and queued for the next build & Fly.io wave."
-          }
-        ]
-      },
-      "PRECISION_STROBE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "bfff067",
-            "dateIso": "2026-12-20T22:21:01-07:00",
-            "subject": "feat(bridge): sync LuthierEQ (com.luthierlab.luthiereq) Android IPC & Quartet bundle bridges"
-          }
-        ],
-        "publishedSwBuild": 162,
-        "targetSwBuild": 163,
-        "updatedAt": "2026-12-20T22:21:01-07:00",
-        "items": [
-          {
-            "tag": "QUEUED UPDATE",
-            "title": "sync LuthierEQ (com.luthierlab.luthiereq) Android IPC & Quartet bundle bridges",
-            "detail": "Verified in repo (bfff067) and queued for the next build & Fly.io wave."
-          }
-        ]
-      },
-      "LLABS_STUDIO": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "3fe3941",
-            "dateIso": "2026-12-20T22:20:59-07:00",
-            "subject": "feat(bridge): sync LuthierEQ (com.luthierlab.luthiereq) Android IPC, LLMON1_ & Quartet bundle bridges"
-          }
-        ],
-        "publishedSwBuild": 48,
-        "targetSwBuild": 49,
-        "updatedAt": "2026-12-20T22:20:59-07:00",
-        "items": [
-          {
-            "tag": "QUEUED UPDATE",
-            "title": "sync LuthierEQ (com.luthierlab.luthiereq) Android IPC, LLMON1_ & Quartet bundle bridges",
-            "detail": "Verified in repo (3fe3941) and queued for the next build & Fly.io wave."
-          }
-        ]
-      }
-    }
+    "latestHighlights": [],
+    "totalItems": 0,
+    "apps": {}
   },
   "plugins": {
     "win": {
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "1f4940ad8638",
-      "sha256Full": "1f4940ad863848cc1bef88c5163fa36516f568d8f63742c6701c995ea3f22ab8",
+      "sha256": "a2116287b1cb",
+      "sha256Full": "a2116287b1cbd057d6ab8d0406d77850f4c6bf7f8e17d6ae7d941447f086b540",
       "sizeMb": "0.53",
-      "updatedAt": "2026-12-21T04:15:03Z"
+      "updatedAt": "2026-12-21T05:34:57Z"
     },
     "mac": {
       "version": "2.1.0",
