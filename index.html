@@ -801,6 +801,7 @@
         <a class="jump-pill" href="#fretforge">🎓 FretForge</a>
         <a class="jump-pill" href="#strobe">🎯 Strobe</a>
         <a class="jump-pill" href="#studio">🎚️ LLabsSTUDIO</a>
+        <a class="jump-pill" href="#soundforge-eq">🔊 SoundForge EQ</a>
       </nav>
       <div class="status-summary" id="suite-status-summary" hidden aria-live="polite"></div>
       <div id="polar-success-banner" hidden style="margin-top:12px; padding:13px 16px; border-radius:12px; background:linear-gradient(135deg, rgba(6,95,70,0.48), rgba(11,17,32,0.96)); border:1.5px solid #34d399; color:#ecfdf5; font-size:12.5px; line-height:1.5;">
@@ -1081,6 +1082,36 @@
           </div>
         </div>
       </article>
+
+      <article class="card" id="soundforge-eq">
+        <div>
+          <div class="card-head">
+            <img class="card-icon" src="./assets/suite-soundforge-eq.png" alt="SoundForge EQ icon" width="58" height="58" />
+            <div>
+              <h2 class="card-title">6. SoundForge EQ: Mastering &amp; Adaptive Audio</h2>
+              <p class="card-sub">Adaptive 10-Band Mastering EQ, Bluetooth Loudness Overdrive, Studio Monitor Comp &amp; Voice Lab</p>
+            </div>
+          </div>
+          <ul class="highlights" style="margin-top:10px;">
+            <li>Real-time spectral content profiler with zero-zipper 1.2s auto-morphing &amp; 10-band mastering EQ</li>
+            <li>Bluetooth loudness overdrive with brickwall limiter, LUFS/GR metering &amp; studio monitor compensation</li>
+            <li>Consent-gated Voice Lab, 5 Studio Brass themes &amp; offline PWA / Android audio engine</li>
+          </ul>
+        </div>
+        <div>
+          <div class="meta" style="margin-bottom:10px;">
+            <span>Drawer: SoundForge EQ</span>
+            <span>Pending first wave</span>
+            <span>SHA256: pending</span>
+          </div>
+          <div class="actions">
+            <a class="dl-btn" href="https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/SoundForge-EQ-v1.0.0.apk">⬇️ Download Android .APK (v1.0.0)</a>
+            <a class="web-preview-btn" target="_blank" rel="noopener noreferrer" href="https://luthierlabs-suite.fly.dev/soundforge-eq/">🌐 Web Preview</a>
+            <button type="button" class="hist-app-btn" data-hist-target="SOUNDFORGE_EQ">📜 Updates</button>
+            <button type="button" class="share-app-btn" data-app-id="soundforge-eq" data-app-name="SoundForge EQ: Mastering &amp; Adaptive Audio">Share App</button>
+          </div>
+        </div>
+      </article>
     </main>
 
     <details class="howto" id="dev-direct-apk-drawer" style="display:none; margin-top:14px; border-color:#475569;">
@@ -1127,7 +1158,8 @@
         'toneforge': './toneforge/',
         'fretforge': './fretforge/',
         'strobe': './precision-strobe/',
-        'studio': './studio/'
+        'studio': './studio/',
+        'soundforge-eq': './soundforge-eq/'
       };
 
       if (isSelfHostedSuiteOrigin) {
@@ -1206,8 +1238,8 @@
       var VERSION_CODE_FLOOR = 2000;
       var HANDOFF_KEY = 'll_beta_hub_installed_v1';
       var LEDGER_KEY = 'll_beta_hub_dl_ledger_v1';
-      var CARD_TO_APP = { guitarforge: 'GUITARFORGE', toneforge: 'TONEFORGE', fretforge: 'FRETFORGE', strobe: 'PRECISION_STROBE', studio: 'LLABS_STUDIO', earforge: 'FRETFORGE' };
-      var APP_TO_CARD = { GUITARFORGE: 'guitarforge', TONEFORGE: 'toneforge', FRETFORGE: 'fretforge', PRECISION_STROBE: 'strobe', LLABS_STUDIO: 'studio', EARFORGE: 'fretforge' };
+      var CARD_TO_APP = { guitarforge: 'GUITARFORGE', toneforge: 'TONEFORGE', fretforge: 'FRETFORGE', strobe: 'PRECISION_STROBE', studio: 'LLABS_STUDIO', 'soundforge-eq': 'SOUNDFORGE_EQ', earforge: 'FRETFORGE' };
+      var APP_TO_CARD = { GUITARFORGE: 'guitarforge', TONEFORGE: 'toneforge', FRETFORGE: 'fretforge', PRECISION_STROBE: 'strobe', LLABS_STUDIO: 'studio', SOUNDFORGE_EQ: 'soundforge-eq', EARFORGE: 'fretforge' };
 
       function hydrateDesktopAndPlugins(m) {
         if (!m) return;
@@ -1285,7 +1317,7 @@
           });
         }
       })();
-      var CODE_TO_APP = { GF: 'GUITARFORGE', TF: 'TONEFORGE', FF: 'FRETFORGE', PS: 'PRECISION_STROBE', LS: 'LLABS_STUDIO', EF: 'EARFORGE' };
+      var CODE_TO_APP = { GF: 'GUITARFORGE', TF: 'TONEFORGE', FF: 'FRETFORGE', PS: 'PRECISION_STROBE', LS: 'LLABS_STUDIO', SF: 'SOUNDFORGE_EQ', EF: 'EARFORGE' };
       var PLAY_BETA_GROUP_URL = 'https://groups.google.com/g/luthierlabs-beta';
       var PLAY_CLOSED_BETA_URLS = {
         GUITARFORGE: 'https://play.google.com/apps/testing/com.luthierlab.wiring',
@@ -1454,6 +1486,7 @@
         FRETFORGE: { short: 'FretForge', full: '3. FretForge: Guitar Coach', icon: '🎓', color: '#fbbf24' },
         PRECISION_STROBE: { short: 'Strobe', full: '4. Precision Strobe Tuner', icon: '🎯', color: '#10b981' },
         LLABS_STUDIO: { short: 'LLabsSTUDIO', full: '5. LLabsSTUDIO: Flagship DAW', icon: '🎚️', color: '#22d3ee' },
+        SOUNDFORGE_EQ: { short: 'SoundForge EQ', full: '6. SoundForge EQ: Mastering & Adaptive Audio', icon: '🔊', color: '#d4a853' },
         EARFORGE: { short: 'EarForge', full: 'EarForge (retired → FretForge Ear Gym)', icon: '👂', color: '#a855f7' },
         DESKTOP_WIN: { short: 'PC Studio', full: 'LuthierLabs Studio — Windows PC (.EXE)', icon: '💻', color: '#0ea5e9' }
       };
@@ -1488,7 +1521,7 @@
       }
 
       function sortedUpcomingAppIds(appsObj) {
-        var base = ['GUITARFORGE', 'LLABS_STUDIO', 'PRECISION_STROBE', 'TONEFORGE', 'FRETFORGE'].filter(function (id) {
+        var base = ['GUITARFORGE', 'LLABS_STUDIO', 'PRECISION_STROBE', 'TONEFORGE', 'FRETFORGE', 'SOUNDFORGE_EQ'].filter(function (id) {
           return appsObj && appsObj[id] && Array.isArray(appsObj[id].items) && appsObj[id].items.length;
         });
         base.sort(function (aId, bId) {
@@ -1720,14 +1753,14 @@
         var appName = isCombined ? 'All 5 Suite Apps + Windows PC' : (meta ? meta.full : activeHistoryTarget);
 
         var counts = { ALL_SUITE: combinedHistoryOf().length, DESKTOP_WIN: desktopHistoryOf().length };
-        ['GUITARFORGE', 'TONEFORGE', 'FRETFORGE', 'PRECISION_STROBE', 'LLABS_STUDIO', 'EARFORGE'].forEach(function (id) {
+        ['GUITARFORGE', 'TONEFORGE', 'FRETFORGE', 'PRECISION_STROBE', 'LLABS_STUDIO', 'SOUNDFORGE_EQ', 'EARFORGE'].forEach(function (id) {
           counts[id] = historyOf(manifest.apps && manifest.apps[id]).length;
         });
 
         var targetBtns = [
           { id: 'ALL_SUITE', label: '🗂️ All Suite (' + counts.ALL_SUITE + ')' }
         ];
-        ['GUITARFORGE', 'TONEFORGE', 'FRETFORGE', 'PRECISION_STROBE', 'LLABS_STUDIO', 'EARFORGE', 'DESKTOP_WIN'].forEach(function (id) {
+        ['GUITARFORGE', 'TONEFORGE', 'FRETFORGE', 'PRECISION_STROBE', 'LLABS_STUDIO', 'SOUNDFORGE_EQ', 'EARFORGE', 'DESKTOP_WIN'].forEach(function (id) {
           if (!counts[id]) return;
           var m = APP_META[id];
           targetBtns.push({ id: id, label: m.icon + ' ' + m.short + ' (' + counts[id] + ')' });
@@ -1890,7 +1923,7 @@
           if (devDrawer && devLinks) {
             if (IS_PLAY_BETA_REDIRECT) {
               devDrawer.style.display = 'block';
-              devLinks.innerHTML = ['GUITARFORGE', 'TONEFORGE', 'FRETFORGE', 'PRECISION_STROBE', 'LLABS_STUDIO'].map(function (id) {
+              devLinks.innerHTML = ['GUITARFORGE', 'TONEFORGE', 'FRETFORGE', 'PRECISION_STROBE', 'LLABS_STUDIO', 'SOUNDFORGE_EQ'].map(function (id) {
                 var a = manifest.apps && manifest.apps[id];
                 var meta = APP_META[id];
                 if (!a || !a.apkUrl || !meta) return '';

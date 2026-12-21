@@ -38,7 +38,8 @@ const APP_SUBDIRS = new Set([
   '/toneforge',
   '/fretforge',
   '/precision-strobe',
-  '/studio'
+  '/studio',
+  '/soundforge-eq'
 ]);
 
 // EarForge was retired into FretForge as the Ear Gym. Old /earforge/ links redirect there, and the
@@ -1334,6 +1335,7 @@ function createFlyEdgeServer(opts) {
         '<li><strong>FretForge: Guitar Coach</strong> (<code>com.luthierlab.guitartutor</code>) — Live mic feedback, 3D Highway, .TAB Lab, Amp Studio &amp; built-in Ear Gym.</li>' +
         '<li><strong>ToneForge: Neural Amp &amp; Rig Studio</strong> (<code>com.luthierlab.toneforge</code>) — Dual .NAM/.NAMB amp heads, 2D speaker-cone mic room &amp; studio effects rack.</li>' +
         '<li><strong>LLabsSTUDIO</strong> (<code>com.luthierlab.studio</code>) — Multi-track DAW, automation, MIDI piano roll, elastic audio &amp; .NAM re-amping.</li>' +
+        '<li><strong>SoundForge EQ</strong> (<code>com.luthierlab.soundforgeeq</code>) — Adaptive 10-band mastering EQ, Bluetooth loudness overdrive with brickwall limiter, studio monitor compensation &amp; consent-gated Voice Lab.</li>' +
         '</ul>' +
         '<h2>2. Restoring Purchases &amp; Desktop Claim Keys</h2><ul>' +
         '<li><strong>Google Play / Apple App Store Restore:</strong> Open the <strong>Suite / Pro</strong> menu &rarr; tap <strong>Restore Purchases</strong> while signed into the same Google or Apple account.</li>' +

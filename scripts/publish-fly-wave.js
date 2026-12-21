@@ -40,6 +40,7 @@ const {
   applyDesktopExeInfo,
   applyPluginZipInfo,
   PLUGIN_ARCHIVES,
+  SUITE_APP_SEEDS,
   notesForApp
 } = require('./sync-manifest');
 
@@ -57,7 +58,8 @@ const APP_CARD_IDS = Object.freeze({
   TONEFORGE: 'toneforge',
   FRETFORGE: 'fretforge',
   PRECISION_STROBE: 'strobe',
-  LLABS_STUDIO: 'studio'
+  LLABS_STUDIO: 'studio',
+  SOUNDFORGE_EQ: 'soundforge-eq'
 });
 
 function parseArgs(argv) {
@@ -516,7 +518,31 @@ async function collectReleaseTargets(manifest, opts) {
   const { apkDir, backfillFromCurrent, dryRun, tempBackfillDir, notesMap, stampIso } = opts;
   const targets = [];
 
-  // 1. 5 Android APKs
+  // Seed first-wave apps (e.g. SOUNDFORGE_EQ) on demand only when their APK is present in apkDir
+  if (apkDir && SUITE_APP_SEEDS && typeof SUITE_APP_SEEDS === 'object') {
+    if (!manifest.apps || typeof manifest.apps !== 'object') manifest.apps = {};
+    for (const [appId, seed] of Object.entries(SUITE_APP_SEEDS)) {
+      if (manifest.apps[appId] || !seed || !seed.apkFileName) continue;
+      const seedPath = path.join(apkDir, seed.apkFileName);
+      if (fs.existsSync(seedPath) && fs.statSync(seedPath).isFile()) {
+        manifest.apps[appId] = {
+          version: seed.version || '1.1.0',
+          apkUrl: `${DEFAULT_BASE_URL}/releases/${DEFAULT_TAG}/${seed.apkFileName}`,
+          hubAnchorUrl: `${DEFAULT_BASE_URL}/#${seed.cardId}`,
+          sha256: '',
+          sizeMb: '',
+          releaseSeq: 0,
+          androidVersionCode: 0,
+          swBuild: 0,
+          updatedAt: null,
+          whatsNew: [],
+          releaseHistory: []
+        };
+      }
+    }
+  }
+
+  // 1. Android APKs (5 Suite apps + optional first-wave companion APKs when present)
   for (const [appId, app] of Object.entries(manifest.apps || {})) {
     if (!app || app.retired) continue;
     const fileName = path.basename(String((app && app.apkUrl) || ''));

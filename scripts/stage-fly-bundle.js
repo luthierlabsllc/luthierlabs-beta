@@ -6,12 +6,13 @@
  * ---------------------------------------------------------------------------
  * Assembles `.fly-stage/public/` for `Dockerfile` (`COPY .fly-stage/public ./public`):
  *  - Beta Hub root (`index.html`, `manifest.json`, `PRIVACY_POLICY.md`, `assets/*`)
- *  - 5 Offline Suite PWAs:
+ *  - 6 Offline Suite PWAs:
  *      /guitarforge/      <- ../LuthierLab-Architect/www (incl. quartet-hub.html)
  *      /toneforge/        <- ../ToneForge-Studio/www
  *      /fretforge/        <- ../GuitarTutor-Coach/www
  *      /precision-strobe/ <- ../PrecisionStrobe-Tuner/www
  *      /studio/           <- ../LLabsSTUDIO/www
+ *      /soundforge-eq/    <- ../SoundForge-EQ/www
  *    (/earforge/ is retired: fly-server redirects it to /fretforge/#eargym)
  */
 
@@ -27,7 +28,8 @@ const APP_BUNDLES = Object.freeze([
   { slug: 'toneforge',        repoDir: 'ToneForge-Studio',      requireFiles: ['index.html'] },
   { slug: 'fretforge',        repoDir: 'GuitarTutor-Coach',     requireFiles: ['index.html'] },
   { slug: 'precision-strobe', repoDir: 'PrecisionStrobe-Tuner', requireFiles: ['index.html'] },
-  { slug: 'studio',           repoDir: 'LLabsSTUDIO',           requireFiles: ['index.html'] }
+  { slug: 'studio',           repoDir: 'LLabsSTUDIO',           requireFiles: ['index.html'] },
+  { slug: 'soundforge-eq',    repoDir: 'SoundForge-EQ',         requireFiles: ['index.html'] }
 ]);
 
 const SKIP_NAMES = new Set([
@@ -119,7 +121,7 @@ function stageFlyBundle(opts) {
     copyDirFiltered(betaAssetsDir, path.join(outDir, 'assets'), totalStats);
   }
 
-  // 2. Stage all 5 sibling apps' www/ directories
+  // 2. Stage all 6 sibling apps' www/ directories
   const appSummaries = [];
   for (const app of APP_BUNDLES) {
     const srcWww = path.join(projectsDir, app.repoDir, 'www');

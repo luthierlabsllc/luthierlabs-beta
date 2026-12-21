@@ -36,7 +36,8 @@ const SUITE_APP_REPOS = {
   TONEFORGE: 'ToneForge-Studio',
   FRETFORGE: 'GuitarTutor-Coach',
   PRECISION_STROBE: 'PrecisionStrobe-Tuner',
-  LLABS_STUDIO: 'LLabsSTUDIO'
+  LLABS_STUDIO: 'LLabsSTUDIO',
+  SOUNDFORGE_EQ: 'SoundForge-EQ'
 };
 
 const APP_CARD_IDS = {
@@ -44,7 +45,8 @@ const APP_CARD_IDS = {
   TONEFORGE: 'toneforge',
   FRETFORGE: 'fretforge',
   PRECISION_STROBE: 'strobe',
-  LLABS_STUDIO: 'studio'
+  LLABS_STUDIO: 'studio',
+  SOUNDFORGE_EQ: 'soundforge-eq'
 };
 
 function readZipEntry(buf, entryName) {
@@ -202,7 +204,7 @@ function readCuratedUpcomingNotes(appId, detailsObj) {
 
 function readRepoCommitNotesSince(repoDirName, sinceIso, maxCount) {
   const repoPath = path.join(PROJECTS_DIR, repoDirName);
-  if (!fs.existsSync(repoPath)) return [];
+  if (!fs.existsSync(repoPath) || !fs.existsSync(path.join(repoPath, '.git'))) return [];
   const cap = maxCount || MAX_NOTES;
   try {
     const args = ['-C', repoPath, 'log', '--no-merges', '-n', '12', '--pretty=format:%cI|%s'];
@@ -417,7 +419,8 @@ function applyApkInfoToApp(app, info, notes, stampIso) {
 // Apps that may not have a manifest entry yet (first release wave). Entries are created on demand so
 // the live manifest never advertises an app before its first APK is published.
 const SUITE_APP_SEEDS = {
-  LLABS_STUDIO: { apkFileName: 'LLabsSTUDIO-v1.1.0.apk', cardId: 'studio' }
+  LLABS_STUDIO: { apkFileName: 'LLabsSTUDIO-v1.1.0.apk', cardId: 'studio', version: '1.1.0' },
+  SOUNDFORGE_EQ: { apkFileName: 'SoundForge-EQ-v1.0.0.apk', cardId: 'soundforge-eq', version: '1.0.0' }
 };
 
 function ensureSuiteAppSeeds(manifest) {
@@ -425,7 +428,7 @@ function ensureSuiteAppSeeds(manifest) {
   for (const [appId, seed] of Object.entries(SUITE_APP_SEEDS)) {
     if (manifest.apps[appId]) continue;
     manifest.apps[appId] = {
-      version: '1.1.0',
+      version: seed.version || '1.1.0',
       apkUrl: 'https://luthierlabs-suite.fly.dev/releases/v1.1.0/' + seed.apkFileName,
       hubAnchorUrl: 'https://luthierlabs-suite.fly.dev/#' + seed.cardId,
       sha256: '',
@@ -445,7 +448,7 @@ function refreshIndexHtml(html, manifest) {
   let out = html;
   for (const [appId, cardId] of Object.entries(APP_CARD_IDS)) {
     const app = manifest.apps[appId];
-    if (!app) continue;
+    if (!app || app.retired || !app.sizeMb || !app.sha256) continue;
     const re = new RegExp('(<article class="card" id="' + cardId + '"[\\s\\S]*?</article>)');
     out = out.replace(re, (block) => block
       .replace(/<span>(?:[\d.]+ MB|Pending first wave)<\/span>/, '<span>' + app.sizeMb + ' MB</span>')
@@ -486,8 +489,8 @@ function main() {
   ensureSuiteAppSeeds(manifest);
 
   for (const [appId, app] of Object.entries(manifest.apps)) {
-    if (app && app.retired) {
-      console.log(`- ${appId}: retired${app.retiredInto ? ' into ' + app.retiredInto : ''}, skipped`);
+    if (!app || app.retired) {
+      console.log(`- ${appId}: retired${app && app.retiredInto ? ' into ' + app.retiredInto : ''}, skipped`);
       continue;
     }
     const fileName = path.basename(String(app.apkUrl || ''));
