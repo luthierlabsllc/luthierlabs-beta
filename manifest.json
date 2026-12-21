@@ -1,6 +1,6 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-21T04:15:03Z",
+  "updatedAt": "2026-12-21T04:18:19Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
@@ -3764,6 +3764,39 @@
         }
       ],
       "sha256Full": "f2c8844c7dbcbafc691ebfb821ea774d5eb302f38edfe682ad25b83dc1cef8a9"
+    },
+    "SOUNDFORGE_EQ": {
+      "version": "1.0.0",
+      "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/SoundForge-EQ-v1.0.0.apk",
+      "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#soundforge-eq",
+      "sha256": "d5cf0ba2c7bc",
+      "sizeMb": "3.39",
+      "releaseSeq": 1,
+      "androidVersionCode": 1,
+      "swBuild": 2,
+      "updatedAt": "2026-12-21T04:18:19Z",
+      "whatsNew": [
+        "SoundForge EQ v1.0.0: 10-band 44.1-192 kHz Parametric/Graphic EQ with 6-profile real-time spectral + Android package Auto-Profiler and 1.2s zero-zipper morphing",
+        "18-device x 6-target Studio Monitor / AutoEQ compensation, 10s mic room auto-cal, Safe Bluetooth Overdrive (+15 dB w/ -0.5 dBFS limiter & 85 dB SPL guardrail) & consent-gated Voice Clarity/Morph Studio",
+        "Signed Beta Android APK (v1.0.0 vc1) and shared-origin offline PWA live at /soundforge-eq/"
+      ],
+      "releaseHistory": [
+        {
+          "seq": 1,
+          "androidVersionCode": 1,
+          "swBuild": 2,
+          "sha256": "d5cf0ba2c7bc",
+          "sha256Full": "d5cf0ba2c7bc7ccd9898163ca3892fd4cd45824fdcbca4569c2de394d68700d5",
+          "sizeMb": "3.39",
+          "updatedAt": "2026-12-21T04:18:19Z",
+          "notes": [
+            "SoundForge EQ v1.0.0: 10-band 44.1-192 kHz Parametric/Graphic EQ with 6-profile real-time spectral + Android package Auto-Profiler and 1.2s zero-zipper morphing",
+            "18-device x 6-target Studio Monitor / AutoEQ compensation, 10s mic room auto-cal, Safe Bluetooth Overdrive (+15 dB w/ -0.5 dBFS limiter & 85 dB SPL guardrail) & consent-gated Voice Clarity/Morph Studio",
+            "Signed Beta Android APK (v1.0.0 vc1) and shared-origin offline PWA live at /soundforge-eq/"
+          ]
+        }
+      ],
+      "sha256Full": "d5cf0ba2c7bc7ccd9898163ca3892fd4cd45824fdcbca4569c2de394d68700d5"
     }
   },
   "historyCap": 50,
@@ -4462,7 +4495,7 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-21T04:15:04Z",
+    "updatedAt": "2026-12-21T04:18:19Z",
     "releaseWindow": "Queued for Next Build Wave",
     "highlightsTitle": "24 SPICE .NAMB AMPS, 21 PHOTOREALISTIC STOMPBOXES, 19\" STUDIO RACK VU METERS, DESKTOP .EXE REFRESH & SOUNDFORGE-EQ ON FLY.IO",
     "summary": "Expanded ToneForge & LLabsSTUDIO to 24 proprietary SPICE-distilled .NAMB amp archetypes (+6 iconic models: Monarch DR-103, Crown Regent C-30, Amber-Tolex 6G3, Royal Hot-Rod 100, Teuton V4-100, Monolith-T 150W) and 21 board pedals (+6 live/offline 44.1-192 kHz pedals: Germanium Sun-Fuzz, stackable Range-Master Ge Treble Boost, Optical/6G3 Harmonic Tremolo, Jet-Mistress BBD Flanger, Carbon-Bucket BBD Analog Delay, Dual-Rotor Swirl), matched the entire Tour Pedalboard & 19\" Studio Rack (steel EIA ears + backlit analog VU needle meters) to the photorealistic amp heads, refreshed the 5-App Windows Desktop .EXE installer, and published SoundForge-EQ (/soundforge-eq/ + signed Beta APK) on Fly.io & Beta Hub.",
