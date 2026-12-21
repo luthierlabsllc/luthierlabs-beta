@@ -2,41 +2,8 @@
   "releaseWindow": "Queued for Next Build Wave",
   "highlightsTitle": "24 SPICE .NAMB AMPS, 21 PHOTOREALISTIC STOMPBOXES, 19\" STUDIO RACK VU METERS, DESKTOP .EXE REFRESH & SOUNDFORGE-EQ ON FLY.IO",
   "summary": "Expanded ToneForge & LLabsSTUDIO to 24 proprietary SPICE-distilled .NAMB amp archetypes (+6 iconic models: Monarch DR-103, Crown Regent C-30, Amber-Tolex 6G3, Royal Hot-Rod 100, Teuton V4-100, Monolith-T 150W) and 21 board pedals (+6 live/offline 44.1-192 kHz pedals: Germanium Sun-Fuzz, stackable Range-Master Ge Treble Boost, Optical/6G3 Harmonic Tremolo, Jet-Mistress BBD Flanger, Carbon-Bucket BBD Analog Delay, Dual-Rotor Swirl), matched the entire Tour Pedalboard & 19\" Studio Rack (steel EIA ears + backlit analog VU needle meters) to the photorealistic amp heads, refreshed the 5-App Windows Desktop .EXE installer, and published SoundForge-EQ (/soundforge-eq/ + signed Beta APK) on Fly.io & Beta Hub.",
-  "latestHighlights": [
-    "ToneForge & LLabsSTUDIO: +6 new SPICE-distilled .NAMB amp heads (24 total: Monarch DR-103, Crown Regent C-30, Amber-Tolex 6G3, Royal Hot-Rod 100, Teuton V4-100, Monolith-T 150W) with dedicated procedural hardware skins",
-    "+6 new 44.1-192 kHz live & offline stompboxes (21 board pedals total): Germanium Sun-Fuzz, stackable Range-Master Ge Treble Boost, Optical & 6G3 Harmonic Tremolo, Jet-Mistress BBD Flanger, Carbon-Bucket BBD Analog Delay, and Dual-Rotor Swirl Speaker",
-    "Photorealistic Tour Pedalboard (extruded aluminum rails, Velcro trough, 9V/18V toroidal PSU rail LEDs, 21 cast 1590B/BB powder-coated skins w/ chrome side jacks & hex-nut footswitches) & 19\" Studio Rack (brushed steel EIA ears + backlit analog VU needle meters)",
-    "Fresh Windows Desktop 5-App Suite .EXE installer bundling the full realistic Amp + Pedalboard + 19\" Rack + 24-amp/21-pedal wave",
-    "SoundForge-EQ (com.luthierlab.soundforgeeq) published live on Fly.io (/soundforge-eq/) and Beta Hub with signed Beta APK & Play-ready Store AAB"
-  ],
+  "latestHighlights": [],
   "apps": {
-    "TONEFORGE": {
-      "title": "24 SPICE .NAMB Amps, 21 Photoreal Stompboxes & 19\" Rack Analog VU Meters",
-      "details": [
-        "Added 6 new SPICE-distilled .NAMB amp archetypes (24 total): Monarch DR-103 Stadium Clean, Crown Regent C-30 Class-A, Amber-Tolex 6G3 Studio, Royal Hot-Rod EL34 Lead, Teuton V4-100 Euro Metal, and Monolith-T 150W Doom Stack with full procedural hardware skins",
-        "Added 6 new 44.1-192 kHz live Worklet & offline pedals (21 board pedals): '66 Germanium Sun-Fuzz, stackable '66 Range-Master Ge Treble Boost, '64 Optical & Harmonic Tremolo, '76 Jet-Mistress BBD Flanger, '79 Carbon-Bucket BBD Analog Delay, and '68 Dual-Rotor Swirl Speaker",
-        "Photorealistic Tour Pedalboard (aluminum rails, Velcro deck, 9V/18V isolated PSU rail, 21 cast powder-coat stompbox skins with chrome side jacks & hex-nut switches) and 19\" Studio Rack (FORGE-EQ4, CHRONO-2290, AETHER-480L with brushed-steel EIA ears & backlit analog VU meters)"
-      ]
-    },
-    "LLABS_STUDIO": {
-      "title": "24-Amp / 21-Pedal Photoreal VISUAL_RIG Parity & Cross-Engine Tone Verification",
-      "details": [
-        "Mirrored all 24 SPICE .NAMB amp heads, 21 photorealistic stompboxes, Tour Pedalboard, and 19\" Studio Rack VU meters inside VISUAL_RIG while keeping PRO_DAW cold start <50 ms lazy-guarded",
-        "Verified all 24 built-in .NAMB models pass JS/WASM/Worklet/FretForge cross-engine parity"
-      ]
-    },
-    "FRETFORGE": {
-      "title": "24-Amp .NAMB Pack Parity Sync",
-      "details": [
-        "Mirrored expanded 24-amp + 5-bank Slimmable NAM-A2 factory pack byte-identical with ToneForge & LLabsSTUDIO and mapped all 6 new amp archetypes in Amp Studio"
-      ]
-    },
-    "GUITARFORGE": {
-      "title": "5-App Desktop .EXE Suite Installer Refresh (24 Amps, 21 Pedals & Photoreal UI)",
-      "details": [
-        "Rebuilt fresh Windows Desktop 5-App Suite installer (.EXE) bundling the new ToneForge & LLabsSTUDIO realistic Amp Heads, Tour Pedalboard, 19\" Studio Rack VU meters, 24 SPICE .NAMB amps, and 21 pedals"
-      ]
-    },
     "SOUNDFORGE_EQ": {
       "title": "SoundForge EQ v1.0.0 — Adaptive Mobile EQ, Safe Bluetooth Boost, Monitor Comp & Voice Lab",
       "details": [

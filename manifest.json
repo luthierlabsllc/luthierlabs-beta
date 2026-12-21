@@ -1,26 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-21T02:40:10Z",
+  "updatedAt": "2026-12-21T04:15:03Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "5136d89b9cbc",
+      "sha256": "34935c915c33",
       "sizeMb": "9.46",
       "releaseHistory": [
-        {
-          "seq": 61,
-          "androidVersionCode": 2169,
-          "swBuild": 848,
-          "sha256": "8c7b551091d8",
-          "sizeMb": "8.33",
-          "updatedAt": "2026-12-08T01:00:45Z",
-          "notes": [
-            "Synced Suite wave (Desktop Seq 32, SW v848) for ToneForge DAW RT Engine v1, Neon Signal theme & 48px touch targets"
-          ]
-        },
         {
           "seq": 62,
           "androidVersionCode": 2170,
@@ -644,36 +633,46 @@
             "Z-Probe Touch-Plate Retract & M0 Pause, Neck Op 2E Clearance & NaN-Safe PedalForge",
             "100% Offline SW Boot, ASIO/WASAPI Hardening, StudioMesh PIN Lockout & Edge WS Fix"
           ]
+        },
+        {
+          "seq": 111,
+          "androidVersionCode": 2225,
+          "swBuild": 897,
+          "sha256": "34935c915c33",
+          "sha256Full": "34935c915c332b0f438c8ec60d9667c946dbb5cf78579d96e417e3e8322c3650",
+          "sizeMb": "9.46",
+          "updatedAt": "2026-12-21T04:15:03Z",
+          "notes": [
+            "Sync and check off ToneForge Realistic Amp UI & UX Redesign items",
+            "P0 CNC Z-probe safety, Neck Op 2E clearance, PedalForge NaN, 3-slot native ASIO/WASAPI, 100% offline SW, LAN PIN/WS & modal UX",
+            "ModalStack post-remove pop, CNC sim z-index, Tablet PRO 0px header, WASM FIR/activation NaN guards, SHM CAS & StudioMesh",
+            "WASM OOB/LSTM NaN guards, Shadow-CMM roughing safety, 1:1 CAD SVG/phone overflow, lazy Passport sync & modal z-index/Escape",
+            "Gen-1/Gen-2 CAD/Physics/WASM breakthroughs & Pass-21 CNC/WASM/SHM/CAD/XSS fixes",
+            "Pass-20 ext-debug: Photo Tracer & CadViewDock pinch hardening, 1024-tap voicing, native buffer/z-index/lazy-boot fixes & TODO sync"
+          ]
         }
       ],
-      "releaseSeq": 110,
-      "androidVersionCode": 2224,
-      "swBuild": 896,
-      "updatedAt": "2026-12-21T00:14:29Z",
+      "releaseSeq": 111,
+      "androidVersionCode": 2225,
+      "swBuild": 897,
+      "updatedAt": "2026-12-21T04:15:03Z",
       "whatsNew": [
-        "Z-Probe Touch-Plate Retract & M0 Pause, Neck Op 2E Clearance & NaN-Safe PedalForge",
-        "100% Offline SW Boot, ASIO/WASAPI Hardening, StudioMesh PIN Lockout & Edge WS Fix"
+        "Sync and check off ToneForge Realistic Amp UI & UX Redesign items",
+        "P0 CNC Z-probe safety, Neck Op 2E clearance, PedalForge NaN, 3-slot native ASIO/WASAPI, 100% offline SW, LAN PIN/WS & modal UX",
+        "ModalStack post-remove pop, CNC sim z-index, Tablet PRO 0px header, WASM FIR/activation NaN guards, SHM CAS & StudioMesh",
+        "WASM OOB/LSTM NaN guards, Shadow-CMM roughing safety, 1:1 CAD SVG/phone overflow, lazy Passport sync & modal z-index/Escape",
+        "Gen-1/Gen-2 CAD/Physics/WASM breakthroughs & Pass-21 CNC/WASM/SHM/CAD/XSS fixes",
+        "Pass-20 ext-debug: Photo Tracer & CadViewDock pinch hardening, 1024-tap voicing, native buffer/z-index/lazy-boot fixes & TODO sync"
       ],
-      "sha256Full": "5136d89b9cbc392d4c03e23f29b22398b98d4788d9ebe821ef1b92987bde9ffc"
+      "sha256Full": "34935c915c332b0f438c8ec60d9667c946dbb5cf78579d96e417e3e8322c3650"
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "c378b3680eed",
-      "sizeMb": "13.65",
+      "sha256": "4af5175554ae",
+      "sizeMb": "13.72",
       "releaseHistory": [
-        {
-          "seq": 43,
-          "androidVersionCode": 2087,
-          "swBuild": 544,
-          "sha256": "a0640e130782",
-          "sizeMb": "11.41",
-          "updatedAt": "2026-12-08T13:39:55Z",
-          "notes": [
-            "DAW automation lanes, inertia/pinch-zoom timeline, BUFFER fallback playhead follower & real-time AudioWorklet parity (SW v544)"
-          ]
-        },
         {
           "seq": 44,
           "androidVersionCode": 2088,
@@ -1312,42 +1311,46 @@
             "Accept bumped sw.js CACHE_NAME >= baseline in frontier tests",
             "Gen-1/Gen-2 Neural/Physics DSP (Poly-Clarity, FiLM, Cone, Field-3D, MeshMix, Talkbox) & Pass-21 192kHz/C++17 fixes"
           ]
+        },
+        {
+          "seq": 93,
+          "androidVersionCode": 2144,
+          "swBuild": 596,
+          "sha256": "4af5175554ae",
+          "sha256Full": "4af5175554ae787b6431a4e359639f1aa456eb4b5b677e2a34a34fb23539974b",
+          "sizeMb": "13.72",
+          "updatedAt": "2026-12-21T04:15:03Z",
+          "notes": [
+            "Add 6 SPICE .NAMB amps (24 total), 6 44.1-192kHz pedals (21 board), photorealistic Tour Pedalboard & 19-inch Rack VU meters (SW v596)",
+            "Procedural photorealistic amp heads, precision knobs, Play Mode, persisted A/B+Reset, DnD chain, I/O meter, Master Bypass & 8-tag favorites",
+            "P0 4-lane .NAMB DC blocker, 3-slot atomic/wait-free CLAP+VST3, loop/STOP resets, os=4 WASM arena & 100% offline SW",
+            "4-lane 44.1-192kHz SRC, OS/Dual-Amp FiLM, pop-free Slimmable, atomic VST3 state, NSDF MeshMix & LIFO Escape",
+            "WASM SIMD128 FiLM/4-lane worklet wiring, C++17 VST3/CLAP NaN/aliasing/CLAP SHM, MeshMix F0 & modal/bezel UX",
+            "Accept bumped sw.js CACHE_NAME >= baseline in frontier tests"
+          ]
         }
       ],
-      "releaseSeq": 92,
-      "androidVersionCode": 2143,
-      "swBuild": 595,
-      "updatedAt": "2026-12-21T02:40:10Z",
+      "releaseSeq": 93,
+      "androidVersionCode": 2144,
+      "swBuild": 596,
+      "updatedAt": "2026-12-21T04:15:03Z",
       "whatsNew": [
+        "Add 6 SPICE .NAMB amps (24 total), 6 44.1-192kHz pedals (21 board), photorealistic Tour Pedalboard & 19-inch Rack VU meters (SW v596)",
         "Procedural photorealistic amp heads, precision knobs, Play Mode, persisted A/B+Reset, DnD chain, I/O meter, Master Bypass & 8-tag favorites",
         "P0 4-lane .NAMB DC blocker, 3-slot atomic/wait-free CLAP+VST3, loop/STOP resets, os=4 WASM arena & 100% offline SW",
         "4-lane 44.1-192kHz SRC, OS/Dual-Amp FiLM, pop-free Slimmable, atomic VST3 state, NSDF MeshMix & LIFO Escape",
         "WASM SIMD128 FiLM/4-lane worklet wiring, C++17 VST3/CLAP NaN/aliasing/CLAP SHM, MeshMix F0 & modal/bezel UX",
-        "Accept bumped sw.js CACHE_NAME >= baseline in frontier tests",
-        "Gen-1/Gen-2 Neural/Physics DSP (Poly-Clarity, FiLM, Cone, Field-3D, MeshMix, Talkbox) & Pass-21 192kHz/C++17 fixes"
+        "Accept bumped sw.js CACHE_NAME >= baseline in frontier tests"
       ],
-      "sha256Full": "c378b3680eedf5c03f302b24c1df6bbe5e830f2e5d929b8750c33ef478690d5a"
+      "sha256Full": "4af5175554ae787b6431a4e359639f1aa456eb4b5b677e2a34a34fb23539974b"
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "ad318ec4c07b",
-      "sizeMb": "13.09",
+      "sha256": "87110b5a4e3c",
+      "sizeMb": "13.14",
       "releaseHistory": [
-        {
-          "seq": 46,
-          "androidVersionCode": 2112,
-          "swBuild": 154,
-          "sha256": "83b30c4cfa63",
-          "sizeMb": "11.07",
-          "updatedAt": "2026-12-10T22:52:58Z",
-          "notes": [
-            "7 Fretboard Color Themes with Standard Centered Dot Markers",
-            "My Guitar Garage — Full CRUD & Clean Empty Start — Create, edit, duplicate, and delete your guitars with zero factory defaults and cross-app Digital Twin sync.",
-            "All 5 Color Schemes, Brand Cleanup & Centered Tour Beacon — Restored all 5 Studio color schemes, removed unaffiliated brand mentions, and centered the Tour spotlight beacon rings."
-          ]
-        },
         {
           "seq": 47,
           "androidVersionCode": 2113,
@@ -1966,21 +1969,38 @@
             "Accept bumped sw.js CACHE_NAME >= baseline in frontier tests",
             "Gen-1/Gen-2 Coaching & Psychoacoustic suites + Pass-21 camera/z-index/ERG/token fixes"
           ]
+        },
+        {
+          "seq": 96,
+          "androidVersionCode": 2169,
+          "swBuild": 204,
+          "sha256": "87110b5a4e3c",
+          "sha256Full": "87110b5a4e3c576cee6d064ba2557fcb481402a6b2c3d1a1e5451090d381e01c",
+          "sizeMb": "13.14",
+          "updatedAt": "2026-12-21T04:15:03Z",
+          "notes": [
+            "Mirror 24-amp SPICE .NAMB factory pack & map 6 new amp archetypes in Amp Studio",
+            "Mirror quartet-native-amp.js chainBypass parameter parity & www sync",
+            "4-lane Slimmable warm-up & DC blocker, offline Ear Gym SW fix, ScoreForge NaN sanitization & 6 anchored CRC-16 decoders",
+            "4-lane 44.1-192kHz .NAMB SRC, Cab IR NaN guard, Ear Gym vaultCache refresh & LIFO Escape",
+            "4-lane WASM .NAM amp wiring, hardtail release, #LLEAR2_BLINDSPOT_ hydration, Bandleader wrapPi & mobile Score overflow",
+            "Accept bumped sw.js CACHE_NAME >= baseline in frontier tests"
+          ]
         }
       ],
-      "releaseSeq": 95,
-      "androidVersionCode": 2168,
-      "swBuild": 203,
-      "updatedAt": "2026-12-21T02:40:10Z",
+      "releaseSeq": 96,
+      "androidVersionCode": 2169,
+      "swBuild": 204,
+      "updatedAt": "2026-12-21T04:15:03Z",
       "whatsNew": [
+        "Mirror 24-amp SPICE .NAMB factory pack & map 6 new amp archetypes in Amp Studio",
         "Mirror quartet-native-amp.js chainBypass parameter parity & www sync",
         "4-lane Slimmable warm-up & DC blocker, offline Ear Gym SW fix, ScoreForge NaN sanitization & 6 anchored CRC-16 decoders",
         "4-lane 44.1-192kHz .NAMB SRC, Cab IR NaN guard, Ear Gym vaultCache refresh & LIFO Escape",
         "4-lane WASM .NAM amp wiring, hardtail release, #LLEAR2_BLINDSPOT_ hydration, Bandleader wrapPi & mobile Score overflow",
-        "Accept bumped sw.js CACHE_NAME >= baseline in frontier tests",
-        "Gen-1/Gen-2 Coaching & Psychoacoustic suites + Pass-21 camera/z-index/ERG/token fixes"
+        "Accept bumped sw.js CACHE_NAME >= baseline in frontier tests"
       ],
-      "sha256Full": "ad318ec4c07bf68fc597e937fd8a4d9d7d4c8072dfe30b437e8c5164e1b76952"
+      "sha256Full": "87110b5a4e3c576cee6d064ba2557fcb481402a6b2c3d1a1e5451090d381e01c"
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
@@ -3137,19 +3157,19 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "3cfee4ea81b2",
-      "sizeMb": "14.46",
-      "releaseSeq": 45,
-      "androidVersionCode": 2052,
-      "swBuild": 47,
-      "updatedAt": "2026-12-21T02:40:10Z",
+      "sha256": "f2c8844c7dbc",
+      "sizeMb": "14.53",
+      "releaseSeq": 46,
+      "androidVersionCode": 2053,
+      "swBuild": 48,
+      "updatedAt": "2026-12-21T04:15:03Z",
       "whatsNew": [
+        "24 SPICE .NAMB amps, 21 photorealistic stompboxes, Tour Pedalboard & 19-inch Rack VU meters (SW v48)",
         "Procedural photorealistic amp heads, precision knobs, Play Mode, A/B+Reset, Master Bypass & 8-tag favorites (lazy PRO_DAW)",
         "Poly-Clarity 4-lane DC blocker, loop/STOP insert resets, offline MeshMix, os=4 WASM arena, 100% offline SW & template z-index",
         "4-lane 44.1-192kHz SRC, NSDF MeshMix & Kahn sidechain, .llproj/.llbundle persistence, WASM/SHM & LIFO Escape",
         "MeshMix Vocal F0/sidechain ordering, WASM FiLM/4-lane runners, SHM & modal UX parity",
-        "Accept bumped sw.js CACHE_NAME >= baseline in frontier tests",
-        "Gen-1/Gen-2 DAW engines, MeshMix SHM fabric & Pass-21 192kHz/DSP/test-parity fixes"
+        "Accept bumped sw.js CACHE_NAME >= baseline in frontier tests"
       ],
       "releaseHistory": [
         {
@@ -3724,38 +3744,44 @@
             "Accept bumped sw.js CACHE_NAME >= baseline in frontier tests",
             "Gen-1/Gen-2 DAW engines, MeshMix SHM fabric & Pass-21 192kHz/DSP/test-parity fixes"
           ]
+        },
+        {
+          "seq": 46,
+          "androidVersionCode": 2053,
+          "swBuild": 48,
+          "sha256": "f2c8844c7dbc",
+          "sha256Full": "f2c8844c7dbcbafc691ebfb821ea774d5eb302f38edfe682ad25b83dc1cef8a9",
+          "sizeMb": "14.53",
+          "updatedAt": "2026-12-21T04:15:03Z",
+          "notes": [
+            "24 SPICE .NAMB amps, 21 photorealistic stompboxes, Tour Pedalboard & 19-inch Rack VU meters (SW v48)",
+            "Procedural photorealistic amp heads, precision knobs, Play Mode, A/B+Reset, Master Bypass & 8-tag favorites (lazy PRO_DAW)",
+            "Poly-Clarity 4-lane DC blocker, loop/STOP insert resets, offline MeshMix, os=4 WASM arena, 100% offline SW & template z-index",
+            "4-lane 44.1-192kHz SRC, NSDF MeshMix & Kahn sidechain, .llproj/.llbundle persistence, WASM/SHM & LIFO Escape",
+            "MeshMix Vocal F0/sidechain ordering, WASM FiLM/4-lane runners, SHM & modal UX parity",
+            "Accept bumped sw.js CACHE_NAME >= baseline in frontier tests"
+          ]
         }
       ],
-      "sha256Full": "3cfee4ea81b275574014c62b33c9d1fdbfe0e0efac3ac75d1e35b983758a73af"
+      "sha256Full": "f2c8844c7dbcbafc691ebfb821ea774d5eb302f38edfe682ad25b83dc1cef8a9"
     }
   },
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 81,
+      "seq": 82,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "3b2863b29f7e",
-      "sizeMb": "93.92",
-      "updatedAt": "2026-12-21T00:14:29Z",
+      "sha256": "c6dde85794c9",
+      "sizeMb": "94.23",
+      "updatedAt": "2026-12-21T04:15:03Z",
       "notes": [
-        "Clean Loop-Wrap / STOP-PLAY Resets, Explicit Offline MeshMix & Template Z-Order",
-        "Instant Poly-6 SR-Switch Reset, Offline SW Parity & Modal Escape",
-        "Pop-Free 4-Lane Slimmable Warm-Up, Offline Ear Gym Fix & Safe ScoreForge Parsing",
-        "Per-Lane Poly-Clarity DC Blocker & 23-Layer os=4 WASM Ring Expansion",
-        "Z-Probe Touch-Plate Retract & M0 Pause, Neck Op 2E Clearance & NaN-Safe PedalForge"
+        "24 SPICE .NAMB amps, 21 photorealistic stompboxes, Tour Pedalboard & 19-inch Rack VU meters (SW v48)",
+        "Mirror 24-amp SPICE .NAMB factory pack & map 6 new amp archetypes in Amp Studio",
+        "Add 6 SPICE .NAMB amps (24 total), 6 44.1-192kHz pedals (21 board), photorealistic Tour Pedalboard & 19-inch Rack VU meters (SW v596)",
+        "Sync and check off ToneForge Realistic Amp UI & UX Redesign items"
       ],
       "releaseHistory": [
-        {
-          "seq": 32,
-          "version": "1.1.0",
-          "sha256": "112517bb5ac8",
-          "sizeMb": "90.45",
-          "updatedAt": "2026-12-08T01:00:45Z",
-          "notes": [
-            "Desktop Shell Seq 32: ToneForge DAW Real-Time Engine v1 (AudioWorklet), Neon Signal theme & 48px tablet touch targets"
-          ]
-        },
         {
           "seq": 33,
           "version": "1.1.0",
@@ -4416,16 +4442,30 @@
             "Per-Lane Poly-Clarity DC Blocker & 23-Layer os=4 WASM Ring Expansion",
             "Z-Probe Touch-Plate Retract & M0 Pause, Neck Op 2E Clearance & NaN-Safe PedalForge"
           ]
+        },
+        {
+          "seq": 82,
+          "version": "1.1.0",
+          "sha256": "c6dde85794c9",
+          "sha256Full": "c6dde85794c9ffc97f4fb72c1b8866f6ef554b4d3f589b4b62bffab4b9ea3694",
+          "sizeMb": "94.23",
+          "updatedAt": "2026-12-21T04:15:03Z",
+          "notes": [
+            "24 SPICE .NAMB amps, 21 photorealistic stompboxes, Tour Pedalboard & 19-inch Rack VU meters (SW v48)",
+            "Mirror 24-amp SPICE .NAMB factory pack & map 6 new amp archetypes in Amp Studio",
+            "Add 6 SPICE .NAMB amps (24 total), 6 44.1-192kHz pedals (21 board), photorealistic Tour Pedalboard & 19-inch Rack VU meters (SW v596)",
+            "Sync and check off ToneForge Realistic Amp UI & UX Redesign items"
+          ]
         }
       ],
-      "sha256Full": "3b2863b29f7eb08a3bfe4a343110c503c8e60d733ef9e87d25ff30abc953cc46"
+      "sha256Full": "c6dde85794c9ffc97f4fb72c1b8866f6ef554b4d3f589b4b62bffab4b9ea3694"
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-21T02:40:12Z",
+    "updatedAt": "2026-12-21T04:15:04Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "REALISTIC AMP UI & STUDIO RIG REDESIGN: PROCEDURAL HARDWARE HEADS, PLAY MODE, A/B + RESET, DND CHAIN, TOP I/O METER & 8-TAG FAVORITES",
-    "summary": "Reimagined ToneForge & LLabsSTUDIO with 100% offline procedural photorealistic amp heads across all 18 .NAMB archetypes + TONE3000 captures, in-place double-tap knob reset & Shift 0.1-step fine-adjust, One-Tap Play Mode with enlarged 112px knobs & live strobe tuner, reload-persisted Quick A/B compare with Reset + visible Undo/Redo, drag-and-drop color-coded signal chain with click-free Master Chain Bypass & global top-bar 18-segment I/O clip meter, upgraded Dual-Mic Cab enclosure, and 8 flat preset tags with a persistent bottom Quick-Favorites dock.",
+    "highlightsTitle": "24 SPICE .NAMB AMPS, 21 PHOTOREALISTIC STOMPBOXES, 19\" STUDIO RACK VU METERS, DESKTOP .EXE REFRESH & SOUNDFORGE-EQ ON FLY.IO",
+    "summary": "Expanded ToneForge & LLabsSTUDIO to 24 proprietary SPICE-distilled .NAMB amp archetypes (+6 iconic models: Monarch DR-103, Crown Regent C-30, Amber-Tolex 6G3, Royal Hot-Rod 100, Teuton V4-100, Monolith-T 150W) and 21 board pedals (+6 live/offline 44.1-192 kHz pedals: Germanium Sun-Fuzz, stackable Range-Master Ge Treble Boost, Optical/6G3 Harmonic Tremolo, Jet-Mistress BBD Flanger, Carbon-Bucket BBD Analog Delay, Dual-Rotor Swirl), matched the entire Tour Pedalboard & 19\" Studio Rack (steel EIA ears + backlit analog VU needle meters) to the photorealistic amp heads, refreshed the 5-App Windows Desktop .EXE installer, and published SoundForge-EQ (/soundforge-eq/ + signed Beta APK) on Fly.io & Beta Hub.",
     "latestHighlights": [],
     "totalItems": 0,
     "apps": {}
@@ -4435,10 +4475,10 @@
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "ac43596658ab",
-      "sha256Full": "ac43596658abd532d4fd3734da71e0faf12350ea3d368d5ab2c9b6adbb5c1124",
+      "sha256": "1f4940ad8638",
+      "sha256Full": "1f4940ad863848cc1bef88c5163fa36516f568d8f63742c6701c995ea3f22ab8",
       "sizeMb": "0.53",
-      "updatedAt": "2026-12-21T02:40:10Z"
+      "updatedAt": "2026-12-21T04:15:03Z"
     },
     "mac": {
       "version": "2.1.0",
