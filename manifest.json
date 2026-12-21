@@ -1,6 +1,6 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-21T02:32:41Z",
+  "updatedAt": "2026-12-21T02:40:10Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
@@ -660,20 +660,9 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "d6565555e29c",
-      "sizeMb": "13.60",
+      "sha256": "c378b3680eed",
+      "sizeMb": "13.65",
       "releaseHistory": [
-        {
-          "seq": 42,
-          "androidVersionCode": 2086,
-          "swBuild": 543,
-          "sha256": "add400c1a7a7",
-          "sizeMb": "11.40",
-          "updatedAt": "2026-12-08T01:00:45Z",
-          "notes": [
-            "DAW Real-Time Engine v1 (TF_RtEngine AudioWorklet), Neon Signal theme, 48px tablet touch targets & SW v543 cache sync"
-          ]
-        },
         {
           "seq": 43,
           "androidVersionCode": 2087,
@@ -1306,37 +1295,46 @@
             "3-Slot Wait-Free Params, NaN-Proof DSP, Wait-Free CLAP Reset & Param Rescan",
             "100% Offline SW Lazy Hydration, 0px Phone Bundle & Modal Escape"
           ]
+        },
+        {
+          "seq": 92,
+          "androidVersionCode": 2143,
+          "swBuild": 595,
+          "sha256": "c378b3680eed",
+          "sha256Full": "c378b3680eedf5c03f302b24c1df6bbe5e830f2e5d929b8750c33ef478690d5a",
+          "sizeMb": "13.65",
+          "updatedAt": "2026-12-21T02:40:10Z",
+          "notes": [
+            "Procedural photorealistic amp heads, precision knobs, Play Mode, persisted A/B+Reset, DnD chain, I/O meter, Master Bypass & 8-tag favorites",
+            "P0 4-lane .NAMB DC blocker, 3-slot atomic/wait-free CLAP+VST3, loop/STOP resets, os=4 WASM arena & 100% offline SW",
+            "4-lane 44.1-192kHz SRC, OS/Dual-Amp FiLM, pop-free Slimmable, atomic VST3 state, NSDF MeshMix & LIFO Escape",
+            "WASM SIMD128 FiLM/4-lane worklet wiring, C++17 VST3/CLAP NaN/aliasing/CLAP SHM, MeshMix F0 & modal/bezel UX",
+            "Accept bumped sw.js CACHE_NAME >= baseline in frontier tests",
+            "Gen-1/Gen-2 Neural/Physics DSP (Poly-Clarity, FiLM, Cone, Field-3D, MeshMix, Talkbox) & Pass-21 192kHz/C++17 fixes"
+          ]
         }
       ],
-      "releaseSeq": 91,
-      "androidVersionCode": 2142,
-      "swBuild": 594,
-      "updatedAt": "2026-12-21T00:14:29Z",
+      "releaseSeq": 92,
+      "androidVersionCode": 2143,
+      "swBuild": 595,
+      "updatedAt": "2026-12-21T02:40:10Z",
       "whatsNew": [
-        "Per-Lane Poly-Clarity DC Blocker & 23-Layer os=4 WASM Ring Expansion",
-        "3-Slot Wait-Free Params, NaN-Proof DSP, Wait-Free CLAP Reset & Param Rescan",
-        "100% Offline SW Lazy Hydration, 0px Phone Bundle & Modal Escape"
+        "Procedural photorealistic amp heads, precision knobs, Play Mode, persisted A/B+Reset, DnD chain, I/O meter, Master Bypass & 8-tag favorites",
+        "P0 4-lane .NAMB DC blocker, 3-slot atomic/wait-free CLAP+VST3, loop/STOP resets, os=4 WASM arena & 100% offline SW",
+        "4-lane 44.1-192kHz SRC, OS/Dual-Amp FiLM, pop-free Slimmable, atomic VST3 state, NSDF MeshMix & LIFO Escape",
+        "WASM SIMD128 FiLM/4-lane worklet wiring, C++17 VST3/CLAP NaN/aliasing/CLAP SHM, MeshMix F0 & modal/bezel UX",
+        "Accept bumped sw.js CACHE_NAME >= baseline in frontier tests",
+        "Gen-1/Gen-2 Neural/Physics DSP (Poly-Clarity, FiLM, Cone, Field-3D, MeshMix, Talkbox) & Pass-21 192kHz/C++17 fixes"
       ],
-      "sha256Full": "d6565555e29c0b838ce034ecb386085957a202ed5f4dcab7931826b762904f32"
+      "sha256Full": "c378b3680eedf5c03f302b24c1df6bbe5e830f2e5d929b8750c33ef478690d5a"
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "b681093d0c17",
+      "sha256": "ad318ec4c07b",
       "sizeMb": "13.09",
       "releaseHistory": [
-        {
-          "seq": 45,
-          "androidVersionCode": 2111,
-          "swBuild": 153,
-          "sha256": "7ccba9257fca",
-          "sizeMb": "11.06",
-          "updatedAt": "2026-12-08T13:39:55Z",
-          "notes": [
-            "Synced Suite Beta Hub & Desktop Shell Seq 33 for ToneForge DAW automation lanes, pinch-zoom timeline & RT parity"
-          ]
-        },
         {
           "seq": 46,
           "androidVersionCode": 2112,
@@ -1951,16 +1949,38 @@
           "notes": [
             "Pop-Free 4-Lane Slimmable Warm-Up, Offline Ear Gym Fix & Safe ScoreForge Parsing"
           ]
+        },
+        {
+          "seq": 95,
+          "androidVersionCode": 2168,
+          "swBuild": 203,
+          "sha256": "ad318ec4c07b",
+          "sha256Full": "ad318ec4c07bf68fc597e937fd8a4d9d7d4c8072dfe30b437e8c5164e1b76952",
+          "sizeMb": "13.09",
+          "updatedAt": "2026-12-21T02:40:10Z",
+          "notes": [
+            "Mirror quartet-native-amp.js chainBypass parameter parity & www sync",
+            "4-lane Slimmable warm-up & DC blocker, offline Ear Gym SW fix, ScoreForge NaN sanitization & 6 anchored CRC-16 decoders",
+            "4-lane 44.1-192kHz .NAMB SRC, Cab IR NaN guard, Ear Gym vaultCache refresh & LIFO Escape",
+            "4-lane WASM .NAM amp wiring, hardtail release, #LLEAR2_BLINDSPOT_ hydration, Bandleader wrapPi & mobile Score overflow",
+            "Accept bumped sw.js CACHE_NAME >= baseline in frontier tests",
+            "Gen-1/Gen-2 Coaching & Psychoacoustic suites + Pass-21 camera/z-index/ERG/token fixes"
+          ]
         }
       ],
-      "releaseSeq": 94,
-      "androidVersionCode": 2167,
-      "swBuild": 202,
-      "updatedAt": "2026-12-21T00:14:29Z",
+      "releaseSeq": 95,
+      "androidVersionCode": 2168,
+      "swBuild": 203,
+      "updatedAt": "2026-12-21T02:40:10Z",
       "whatsNew": [
-        "Pop-Free 4-Lane Slimmable Warm-Up, Offline Ear Gym Fix & Safe ScoreForge Parsing"
+        "Mirror quartet-native-amp.js chainBypass parameter parity & www sync",
+        "4-lane Slimmable warm-up & DC blocker, offline Ear Gym SW fix, ScoreForge NaN sanitization & 6 anchored CRC-16 decoders",
+        "4-lane 44.1-192kHz .NAMB SRC, Cab IR NaN guard, Ear Gym vaultCache refresh & LIFO Escape",
+        "4-lane WASM .NAM amp wiring, hardtail release, #LLEAR2_BLINDSPOT_ hydration, Bandleader wrapPi & mobile Score overflow",
+        "Accept bumped sw.js CACHE_NAME >= baseline in frontier tests",
+        "Gen-1/Gen-2 Coaching & Psychoacoustic suites + Pass-21 camera/z-index/ERG/token fixes"
       ],
-      "sha256Full": "b681093d0c17a6c12163e91a7f28b42af74fa436552d79bd05acd0da1d555e77"
+      "sha256Full": "ad318ec4c07bf68fc597e937fd8a4d9d7d4c8072dfe30b437e8c5164e1b76952"
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
@@ -3117,15 +3137,19 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "f34a959857fe",
-      "sizeMb": "14.41",
-      "releaseSeq": 44,
-      "androidVersionCode": 2051,
-      "swBuild": 46,
-      "updatedAt": "2026-12-21T00:14:29Z",
+      "sha256": "3cfee4ea81b2",
+      "sizeMb": "14.46",
+      "releaseSeq": 45,
+      "androidVersionCode": 2052,
+      "swBuild": 47,
+      "updatedAt": "2026-12-21T02:40:10Z",
       "whatsNew": [
-        "Clean Loop-Wrap / STOP-PLAY Resets, Explicit Offline MeshMix & Template Z-Order",
-        "Poly-Clarity 4-Lane DC Blocker, os=4 WASM Arena & 100% Offline SW Hydration"
+        "Procedural photorealistic amp heads, precision knobs, Play Mode, A/B+Reset, Master Bypass & 8-tag favorites (lazy PRO_DAW)",
+        "Poly-Clarity 4-lane DC blocker, loop/STOP insert resets, offline MeshMix, os=4 WASM arena, 100% offline SW & template z-index",
+        "4-lane 44.1-192kHz SRC, NSDF MeshMix & Kahn sidechain, .llproj/.llbundle persistence, WASM/SHM & LIFO Escape",
+        "MeshMix Vocal F0/sidechain ordering, WASM FiLM/4-lane runners, SHM & modal UX parity",
+        "Accept bumped sw.js CACHE_NAME >= baseline in frontier tests",
+        "Gen-1/Gen-2 DAW engines, MeshMix SHM fabric & Pass-21 192kHz/DSP/test-parity fixes"
       ],
       "releaseHistory": [
         {
@@ -3683,9 +3707,26 @@
             "Clean Loop-Wrap / STOP-PLAY Resets, Explicit Offline MeshMix & Template Z-Order",
             "Poly-Clarity 4-Lane DC Blocker, os=4 WASM Arena & 100% Offline SW Hydration"
           ]
+        },
+        {
+          "seq": 45,
+          "androidVersionCode": 2052,
+          "swBuild": 47,
+          "sha256": "3cfee4ea81b2",
+          "sha256Full": "3cfee4ea81b275574014c62b33c9d1fdbfe0e0efac3ac75d1e35b983758a73af",
+          "sizeMb": "14.46",
+          "updatedAt": "2026-12-21T02:40:10Z",
+          "notes": [
+            "Procedural photorealistic amp heads, precision knobs, Play Mode, A/B+Reset, Master Bypass & 8-tag favorites (lazy PRO_DAW)",
+            "Poly-Clarity 4-lane DC blocker, loop/STOP insert resets, offline MeshMix, os=4 WASM arena, 100% offline SW & template z-index",
+            "4-lane 44.1-192kHz SRC, NSDF MeshMix & Kahn sidechain, .llproj/.llbundle persistence, WASM/SHM & LIFO Escape",
+            "MeshMix Vocal F0/sidechain ordering, WASM FiLM/4-lane runners, SHM & modal UX parity",
+            "Accept bumped sw.js CACHE_NAME >= baseline in frontier tests",
+            "Gen-1/Gen-2 DAW engines, MeshMix SHM fabric & Pass-21 192kHz/DSP/test-parity fixes"
+          ]
         }
       ],
-      "sha256Full": "f34a959857fe5fb79f8b31f41cdfb99578b3c6a9b9b1d473ba27311a784ab3d7"
+      "sha256Full": "3cfee4ea81b275574014c62b33c9d1fdbfe0e0efac3ac75d1e35b983758a73af"
     }
   },
   "historyCap": 50,
@@ -4381,90 +4422,23 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-21T02:32:41Z",
+    "updatedAt": "2026-12-21T02:40:12Z",
     "releaseWindow": "Queued for Next Build Wave",
     "highlightsTitle": "REALISTIC AMP UI & STUDIO RIG REDESIGN: PROCEDURAL HARDWARE HEADS, PLAY MODE, A/B + RESET, DND CHAIN, TOP I/O METER & 8-TAG FAVORITES",
     "summary": "Reimagined ToneForge & LLabsSTUDIO with 100% offline procedural photorealistic amp heads across all 18 .NAMB archetypes + TONE3000 captures, in-place double-tap knob reset & Shift 0.1-step fine-adjust, One-Tap Play Mode with enlarged 112px knobs & live strobe tuner, reload-persisted Quick A/B compare with Reset + visible Undo/Redo, drag-and-drop color-coded signal chain with click-free Master Chain Bypass & global top-bar 18-segment I/O clip meter, upgraded Dual-Mic Cab enclosure, and 8 flat preset tags with a persistent bottom Quick-Favorites dock.",
-    "latestHighlights": [
-      "ToneForge & LLabsSTUDIO: Procedural photorealistic amp heads (pebbled tolex, herringbone tweed, brushed gold/silver/copper & stamped diamond treadplate faceplates, woven grilles, glowing tubes/jewels + crisp vector knobs) across all 18 archetypes, Dual-Amp stacked heads & smart TONE3000 skin mapping",
-      "One-Tap Play Mode (Studio Rig default on tablets) with enlarged 112px knobs, always-live unmuted strobe tuner & 6-pad preset switcher cleanly above the fold",
-      "Double-tap/dblclick knob reset to noon + Shift/touch 0.1-step fine-adjust, persisted Quick A/B compare with Reset A->B & visible Undo/Redo",
-      "Drag-and-drop signal chain with unmistakable desaturated bypassed pedal color-coding, persistent top-bar 18-segment peak-hold I/O clip meter, and 5 ms click-free Master Chain Bypass (Worklet, offline & native ASIO/WASAPI/AAudio)",
-      "8 flat searchable preset tags (clean, crunch, lead, high-gain, ambient, blues, bass, tuning) + persistent bottom Quick-Favorites dock while keeping 100% of Guitar Legends, TONE3000, 19\" Rack & Rig Tools intact"
-    ],
-    "totalItems": 3,
-    "apps": {
-      "TONEFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "29151ae",
-            "dateIso": "2026-12-20T19:32:35-07:00",
-            "subject": "feat(ui): procedural photorealistic amp heads, precision knobs, Play Mode, persisted A/B+Reset, DnD chain, I/O meter, Master Bypass & 8-tag favorites"
-          }
-        ],
-        "publishedSwBuild": 594,
-        "targetSwBuild": 595,
-        "updatedAt": "2026-12-20T19:32:35-07:00",
-        "items": [
-          {
-            "tag": "QUEUED UPDATE",
-            "title": "procedural photorealistic amp heads, precision knobs, Play Mode, persisted A/B+Reset, DnD chain, I/O meter, Master Bypass & 8-tag favorites",
-            "detail": "Verified in repo (29151ae) and queued for the next build & Fly.io wave."
-          }
-        ]
-      },
-      "FRETFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "b801fc9",
-            "dateIso": "2026-12-20T19:32:33-07:00",
-            "subject": "chore(audio): mirror quartet-native-amp.js chainBypass parameter parity & www sync"
-          }
-        ],
-        "publishedSwBuild": 202,
-        "targetSwBuild": 203,
-        "updatedAt": "2026-12-20T19:32:33-07:00",
-        "items": [
-          {
-            "tag": "QUEUED UPDATE",
-            "title": "mirror quartet-native-amp.js chainBypass parameter parity & www sync",
-            "detail": "Verified in repo (b801fc9) and queued for the next build & Fly.io wave."
-          }
-        ]
-      },
-      "LLABS_STUDIO": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "e245135",
-            "dateIso": "2026-12-20T19:32:30-07:00",
-            "subject": "feat(rig): procedural photorealistic amp heads, precision knobs, Play Mode, A/B+Reset, Master Bypass & 8-tag favorites (lazy PRO_DAW)"
-          }
-        ],
-        "publishedSwBuild": 46,
-        "targetSwBuild": 47,
-        "updatedAt": "2026-12-20T19:32:30-07:00",
-        "items": [
-          {
-            "tag": "QUEUED UPDATE",
-            "title": "procedural photorealistic amp heads, precision knobs, Play Mode, A/B+Reset, Master Bypass & 8-tag favorites (lazy PRO_DAW)",
-            "detail": "Verified in repo (e245135) and queued for the next build & Fly.io wave."
-          }
-        ]
-      }
-    }
+    "latestHighlights": [],
+    "totalItems": 0,
+    "apps": {}
   },
   "plugins": {
     "win": {
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "7fc6901a9b4b",
-      "sha256Full": "7fc6901a9b4b0c6d7610a6727c2d1011150eed2cc5c7d7afc1e86d6d404e46e4",
+      "sha256": "ac43596658ab",
+      "sha256Full": "ac43596658abd532d4fd3734da71e0faf12350ea3d368d5ab2c9b6adbb5c1124",
       "sizeMb": "0.53",
-      "updatedAt": "2026-12-21T00:14:29Z"
+      "updatedAt": "2026-12-21T02:40:10Z"
     },
     "mac": {
       "version": "2.1.0",
