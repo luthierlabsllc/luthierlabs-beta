@@ -1,7 +1,7 @@
 {
   "releaseWindow": "Queued for Next Build Wave",
-  "highlightsTitle": "PASS-23 THIRD-ORDER AUDIT: 44.1-192 KHZ 4-LANE SRC & FILM, ZERO-POP SLIMMABLE TIERS, ATOMIC VST3 STATE & LIFO MODALSTACK ESCAPE",
-  "summary": "Suite-wide Pass-23 third-order audit resolving 36 verified defects across all 6 apps: added per-lane 44.1-192 kHz SRC for 4-lane Poly-Clarity .NAM/.NAMB & full-layer FiLM across oversampling/Dual-Amp; eliminated +27 dB Slimmable FULL<->LITE switch pop; added atomic VST3/CLAP snapshot loading & wait-free audio-thread reset; upgraded MeshMix to NSDF pitch tracking & topological sidechain scheduling; unified .llproj/.llbundle Gen-1/2 persistence; fixed synchronous ModalStack pop timing, LIFO Escape, CNC Simulator layering & Tablet PRO 0px layout.",
+  "highlightsTitle": "PASS-24 AUDIT: CNC Z-PROBE SAFETY, 4-LANE .NAMB DC BLOCKER, 100% OFFLINE SW LAZY-LOAD, 3-SLOT ATOMIC C++17 & FLY.IO EDGE HARDENING",
+  "summary": "Suite-wide Pass-24 root-cause audit resolving 30 verified defects (2 P0, 21 P1, 7 P2) across all 7 repos: fixed CNC touch-plate rapid retract & M0 pause across all 8 G-code + ShopBot post-processors plus Neck Op 2E heel tenon clearance; fixed 4-lane Poly-Clarity .NAMB + FiLM DC flatline across all 18 factory captures & raised WASM os=4 ring arena to 524,288 floats; enabled 100% offline Service Worker lazy-module hydration & Ear Gym boot without sync-XHR crashes; upgraded native ASIO/WASAPI/VST3/CLAP to 3-slot wait-free params, NaN-proof DSP & wait-free CLAP reset; fixed DAW loop/STOP resets, Precision Strobe Poly-6 SR-switch lock, Fly.io/LAN WS FD leaks & PIN rate limiting, and mobile Bundle/Companion/Utility modal UX.",
   "latestHighlights": [],
   "apps": {}
 }
