@@ -1,6 +1,6 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-21T05:34:57Z",
+  "updatedAt": "2026-12-21T05:38:36Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
@@ -3844,6 +3844,39 @@
         }
       ],
       "sha256Full": "d5cf0ba2c7bc7ccd9898163ca3892fd4cd45824fdcbca4569c2de394d68700d5"
+    },
+    "LUTHIER_EQ": {
+      "version": "1.0.0",
+      "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierEQ-v1.0.0.apk",
+      "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#luthiereq",
+      "sha256": "848306c85219",
+      "sizeMb": "3.43",
+      "releaseSeq": 1,
+      "androidVersionCode": 1,
+      "swBuild": 3,
+      "updatedAt": "2026-12-21T05:38:36Z",
+      "whatsNew": [
+        "LuthierEQ v1.0.0 (com.luthierlab.luthiereq): 10-15 band sample-rate-invariant (44.1-192 kHz) Parametric EQ with Simple 5-slider + 8 Genre Cards default mode, 1-tap 2D interactive Bode editor & smart 160-point anti-clippi",
+        "48-device AutoEQ catalog with instant search & category chips, per-device auto-switching (1.2s zero-zipper morph), Safe Bluetooth Overdrive (+15 dB w/ -0.5 dBFS limiter) & battery-resilient 25s idle Android HAL standby",
+        "Signed Beta Android APK (v1.0.0 vc1) and shared-origin offline PWA live at /luthiereq/ (with HTTP 301 redirect from /soundforge-eq/)"
+      ],
+      "releaseHistory": [
+        {
+          "seq": 1,
+          "androidVersionCode": 1,
+          "swBuild": 3,
+          "sha256": "848306c85219",
+          "sha256Full": "848306c852198c29ea6a34590e0849f928d912355c634e970caeb944a15233b8",
+          "sizeMb": "3.43",
+          "updatedAt": "2026-12-21T05:38:36Z",
+          "notes": [
+            "LuthierEQ v1.0.0 (com.luthierlab.luthiereq): 10-15 band sample-rate-invariant (44.1-192 kHz) Parametric EQ with Simple 5-slider + 8 Genre Cards default mode, 1-tap 2D interactive Bode editor & smart 160-point anti-clippi",
+            "48-device AutoEQ catalog with instant search & category chips, per-device auto-switching (1.2s zero-zipper morph), Safe Bluetooth Overdrive (+15 dB w/ -0.5 dBFS limiter) & battery-resilient 25s idle Android HAL standby",
+            "Signed Beta Android APK (v1.0.0 vc1) and shared-origin offline PWA live at /luthiereq/ (with HTTP 301 redirect from /soundforge-eq/)"
+          ]
+        }
+      ],
+      "sha256Full": "848306c852198c29ea6a34590e0849f928d912355c634e970caeb944a15233b8"
     }
   },
   "historyCap": 50,
@@ -4548,7 +4581,7 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-21T05:34:59Z",
+    "updatedAt": "2026-12-21T05:38:37Z",
     "releaseWindow": "Queued for Next Build Wave",
     "highlightsTitle": "LUTHIEREQ REBRAND, 10–15 BAND ADAPTIVE EQ, 48-MODEL AUTOEQ & FULL 5-APP SUITE BRIDGE SYNC",
     "summary": "Rebranded SoundForge EQ to LuthierEQ (com.luthierlab.luthiereq, /luthiereq/ with HTTP 301 redirect & kill-switch SW from /soundforge-eq/), upgraded to 10–15 band parametric EQ with smart anti-clipping auto-preamp, Simple 5-slider + 8 Genre Cards default mode, 48-device AutoEQ catalog with search & category filters, per-device auto-switching with 1.2s zero-zipper morphing, battery-resilient Android HAL standby, and synced com.luthierlab.luthiereq IPC & LLMON1_ bridges across all 5 Suite apps.",
