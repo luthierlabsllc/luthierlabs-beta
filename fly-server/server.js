@@ -50,8 +50,8 @@ const SOUNDFORGE_KILL_SWITCH_SW = [
   "self.addEventListener('activate', function (event) {",
   "  event.waitUntil((async function () {",
   "    try { var keys = await caches.keys(); await Promise.all(keys.filter(function (k) { return /soundforge[-_]?eq/i.test(k); }).map(function (k) { return caches.delete(k); })); } catch (e) {}",
+  "    try { var wins = await self.clients.matchAll({ type: 'window' }); await Promise.all(wins.map(function (c) { return c.navigate('/luthiereq/').catch(function () {}); })); } catch (e) {}",
   "    try { await self.registration.unregister(); } catch (e) {}",
-  "    try { var wins = await self.clients.matchAll({ type: 'window' }); wins.forEach(function (c) { c.navigate('/luthiereq/'); }); } catch (e) {}",
   "  })());",
   "});"
 ].join('\n') + '\n';
@@ -69,8 +69,8 @@ const EARFORGE_KILL_SWITCH_SW = [
   "self.addEventListener('activate', function (event) {",
   "  event.waitUntil((async function () {",
   "    try { var keys = await caches.keys(); await Promise.all(keys.filter(function (k) { return /earforge/i.test(k); }).map(function (k) { return caches.delete(k); })); } catch (e) {}",
+  "    try { var wins = await self.clients.matchAll({ type: 'window' }); await Promise.all(wins.map(function (c) { return c.navigate('/fretforge/#eargym').catch(function () {}); })); } catch (e) {}",
   "    try { await self.registration.unregister(); } catch (e) {}",
-  "    try { var wins = await self.clients.matchAll({ type: 'window' }); wins.forEach(function (c) { c.navigate('/fretforge/#eargym'); }); } catch (e) {}",
   "  })());",
   "});"
 ].join('\n') + '\n';
@@ -1294,7 +1294,11 @@ function createFlyEdgeServer(opts) {
         if (fs.existsSync(ppFile)) mdText = fs.readFileSync(ppFile, 'utf8');
       } catch (_) {}
       if (!mdText) {
-        mdText = '# Privacy Policy — LuthierLabs Suite\n\nAll audio, microphone, and Neural DSP processing in Precision Strobe Tuner, GuitarForge, FretForge, ToneForge, and LLabsSTUDIO runs 100% locally on your device. Zero audio is uploaded and zero personal accounts or ad trackers are used.\n\nContact: luthierlabsllc@gmail.com';
+        mdText = '# Privacy Policy — LuthierLabs Suite\n\n' +
+          'This Privacy Policy applies across all six LuthierLabs Suite applications: **Precision Strobe Tuner** (`io.precisionstrobe.tuner`), **GuitarForge: Tone Studio CAD** (`com.luthierlab.wiring`), **FretForge: Guitar Coach** (`com.luthierlab.guitartutor`), **ToneForge: Neural Amp & Rig Studio** (`com.luthierlab.toneforge`), **LLabsSTUDIO** (`com.luthierlab.studio`), and **LuthierEQ: Adaptive Studio EQ** (`com.luthierlab.luthiereq`).\n\n' +
+          'All audio, microphone, Neural DSP, and 10–15 band adaptive studio EQ processing runs 100% locally on your device. Zero audio is uploaded and zero personal accounts or ad trackers are used.\n\n' +
+          '- **LuthierEQ Permissions:** `MODIFY_AUDIO_SETTINGS` (Android `DynamicsProcessing` & `LoudnessEnhancer`) applies your chosen EQ, anti-clipping auto-preamp, AutoEQ monitor compensation, and brickwall limiter settings locally with low-power idle HAL standby; optional `BIND_NOTIFICATION_LISTENER_SERVICE` reads only the active media app package name on-device for per-app EQ profiles and never logs or transmits notification content; Voice Lab requires explicit speaker consent, embeds `SFVW` RIFF studio watermarking on synthesized output, and connects to a local PC GPU sidecar (`127.0.0.1:8788`) or user-supplied BYO-API only when manually triggered.\n\n' +
+          'Contact: luthierlabsllc@gmail.com';
       }
       const inlineFmt = (line) => esc(line)
         .replace(/`([^`]+)`/g, '<code>$1</code>')

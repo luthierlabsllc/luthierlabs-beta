@@ -39,6 +39,7 @@ const {
   applyApkInfoToApp,
   applyDesktopExeInfo,
   applyPluginZipInfo,
+  refreshIndexHtml,
   PLUGIN_ARCHIVES,
   SUITE_APP_SEEDS,
   notesForApp
@@ -49,6 +50,7 @@ const DEFAULT_APK_DIR = path.resolve(BETA_ROOT, '..', 'LuthierLab-Architect', 'd
 const DEFAULT_FLY_CFG_PATH = path.join(BETA_ROOT, '.tigris-local', 'fly-publish.json');
 const DEFAULT_TIGRIS_CREDS_PATH = path.join(BETA_ROOT, '.tigris-local', 'credentials.json');
 const DEFAULT_MANIFEST_PATH = path.join(BETA_ROOT, 'manifest.json');
+const DEFAULT_INDEX_PATH = path.join(BETA_ROOT, 'index.html');
 const DEFAULT_BASE_URL = 'https://luthierlabs-suite.fly.dev';
 const DEFAULT_TAG = 'v1.1.0';
 const DEFAULT_WIN_EXE_NAME = 'LuthierLabs-Studio-Setup-v1.1.0-x64.exe';
@@ -68,6 +70,7 @@ function parseArgs(argv) {
     skipBinaries: false,
     manifestOnly: false,
     dryRun: false,
+    allowDowngrade: false,
     backfillFromCurrent: false,
     tigrisS3: false,
     apkDir: DEFAULT_APK_DIR,
@@ -81,6 +84,7 @@ function parseArgs(argv) {
     else if (a === '--skip-binaries') args.skipBinaries = true;
     else if (a === '--manifest-only') args.manifestOnly = true;
     else if (a === '--dry-run') args.dryRun = true;
+    else if (a === '--allow-downgrade') args.allowDowngrade = true;
     else if (a === '--backfill-from-current') args.backfillFromCurrent = true;
     else if (a === '--tigris-s3') args.tigrisS3 = true;
     else if (a === '--apk-dir' && argv[i + 1]) args.apkDir = path.resolve(argv[++i]);
@@ -514,8 +518,26 @@ function uploadToTigrisS3(opts) {
   });
 }
 
+function clearPublishedUpcoming(manifest, appId, swBuild, stampIso) {
+  if (!manifest || !manifest.upcomingUpdates || !manifest.upcomingUpdates.apps || !manifest.upcomingUpdates.apps[appId]) {
+    return false;
+  }
+  const stg = manifest.upcomingUpdates.apps[appId];
+  if (!stg.targetSwBuild || !swBuild || swBuild >= stg.targetSwBuild) {
+    delete manifest.upcomingUpdates.apps[appId];
+    let rem = 0;
+    for (const v of Object.values(manifest.upcomingUpdates.apps)) {
+      rem += Array.isArray(v && v.items) ? v.items.length : 0;
+    }
+    manifest.upcomingUpdates.totalItems = rem;
+    manifest.upcomingUpdates.updatedAt = stampIso;
+    return true;
+  }
+  return false;
+}
+
 async function collectReleaseTargets(manifest, opts) {
-  const { apkDir, backfillFromCurrent, dryRun, tempBackfillDir, notesMap, stampIso } = opts;
+  const { apkDir, backfillFromCurrent, dryRun, allowDowngrade, tempBackfillDir, notesMap, stampIso, quiet } = opts;
   const targets = [];
 
   // Seed first-wave apps (e.g. LUTHIER_EQ) on demand only when their APK is present in apkDir
@@ -555,10 +577,11 @@ async function collectReleaseTargets(manifest, opts) {
       expectedSha: app.sha256,
       onLocalInspect(localPath) {
         const info = inspectApk(localPath);
-        if (applyApkInfoToApp(app, info, notesForApp(notesMap, appId, { autoResolve: true, manifest }), stampIso)) {
+        if (applyApkInfoToApp(app, info, notesForApp(notesMap, appId, { autoResolve: true, manifest }), stampIso, { allowDowngrade })) {
           manifest.updatedAt = stampIso;
           manifest.historyCap = HISTORY_CAP;
         }
+        clearPublishedUpcoming(manifest, appId, info.swBuild, stampIso);
       }
     });
   }
@@ -575,7 +598,7 @@ async function collectReleaseTargets(manifest, opts) {
       expectedSha: winObj.sha256,
       onLocalInspect(localPath) {
         const info = inspectDesktopExe(localPath);
-        if (applyDesktopExeInfo(manifest, info, notesForApp(notesMap, 'DESKTOP_WIN', { autoResolve: true, manifest }), stampIso, winObj.exeUrl)) {
+        if (applyDesktopExeInfo(manifest, info, notesForApp(notesMap, 'DESKTOP_WIN', { autoResolve: true, manifest }), stampIso, winObj.exeUrl, { allowDowngrade })) {
           manifest.updatedAt = stampIso;
           manifest.historyCap = HISTORY_CAP;
         }
@@ -595,7 +618,7 @@ async function collectReleaseTargets(manifest, opts) {
       expectedSha: existing && existing.sha256,
       onLocalInspect(localPath) {
         const info = inspectPluginZip(localPath);
-        if (applyPluginZipInfo(manifest, osKey, meta, info, stampIso)) {
+        if (applyPluginZipInfo(manifest, osKey, meta, info, stampIso, { allowDowngrade })) {
           manifest.updatedAt = stampIso;
         }
       }
@@ -637,7 +660,7 @@ async function collectReleaseTargets(manifest, opts) {
       }
 
       const destTemp = path.join(tempBackfillDir, t.fileName);
-      console.log(`[publish-fly-wave] Backfilling ${t.fileName} from current manifest URL...`);
+      if (!quiet) console.log(`[publish-fly-wave] Backfilling ${t.fileName} from current manifest URL...`);
       const dlInfo = await downloadFileWithSha256(t.currentUrl, destTemp, t.expectedSha);
       resolved.push({
         kind: t.kind,
@@ -653,7 +676,7 @@ async function collectReleaseTargets(manifest, opts) {
       continue;
     }
 
-    console.log(`[publish-fly-wave] - ${t.id} (${t.fileName}) not in ${apkDir}, skipped`);
+    if (!quiet) console.log(`[publish-fly-wave] - ${t.id} (${t.fileName}) not in ${apkDir}, skipped`);
   }
 
   return resolved;
@@ -690,6 +713,8 @@ async function publishFlyWave(rawOpts) {
     skipBinaries: false,
     manifestOnly: false,
     dryRun: false,
+    allowDowngrade: false,
+    syncLocalManifest: true,
     backfillFromCurrent: false,
     tigrisS3: false,
     apkDir: DEFAULT_APK_DIR,
@@ -698,6 +723,7 @@ async function publishFlyWave(rawOpts) {
     notesPath: '',
     flyConfigPath: DEFAULT_FLY_CFG_PATH,
     manifestPath: DEFAULT_MANIFEST_PATH,
+    indexPath: '',
     betaRoot: BETA_ROOT
   }, rawOpts || {});
 
@@ -718,6 +744,8 @@ async function publishFlyWave(rawOpts) {
     uploadedBinaries: [],
     tigrisUploads: [],
     manifestPublished: false,
+    localManifestMutated: false,
+    localManifestSynced: false,
     flyManifest: null
   };
 
@@ -768,6 +796,7 @@ async function publishFlyWave(rawOpts) {
   // Step 2: Stream release binaries + Fly-native manifest.json
   if (!o.skipBinaries) {
     const workingManifest = JSON.parse(fs.readFileSync(o.manifestPath, 'utf8'));
+    const initialManifestSnapshot = JSON.stringify(workingManifest);
     const notesMap = (o.notesPath && fs.existsSync(o.notesPath))
       ? JSON.parse(fs.readFileSync(o.notesPath, 'utf8'))
       : {};
@@ -779,6 +808,8 @@ async function publishFlyWave(rawOpts) {
         apkDir: o.apkDir,
         backfillFromCurrent: Boolean(o.backfillFromCurrent),
         dryRun: Boolean(o.dryRun),
+        allowDowngrade: Boolean(o.allowDowngrade),
+        quiet: Boolean(o.quiet),
         tempBackfillDir,
         notesMap,
         stampIso
@@ -839,6 +870,9 @@ async function publishFlyWave(rawOpts) {
       }
 
       syncManifestUpdatedAt(workingManifest);
+      const localManifestMutated = JSON.stringify(workingManifest) !== initialManifestSnapshot;
+      results.localManifestMutated = localManifestMutated;
+
       const flyManifest = buildFlyNativeManifest(workingManifest, {
         baseUrl,
         tag: o.tag,
@@ -847,6 +881,12 @@ async function publishFlyWave(rawOpts) {
       results.flyManifest = flyManifest;
 
       if (o.dryRun) {
+        if (localManifestMutated && !o.quiet) {
+          console.warn(
+            `[publish-fly-wave] WARNING: workingManifest mutated in memory vs on-disk ${path.basename(o.manifestPath)} ` +
+            '(dry-run leaves disk untouched; a live run will sync local manifest.json).'
+          );
+        }
         if (!o.quiet) {
           console.log(`[publish-fly-wave] [DRY-RUN] Would PUT ${baseUrl}/api/admin/manifest (hubUrl=${flyManifest.hubUrl})`);
         }
@@ -859,6 +899,26 @@ async function publishFlyWave(rawOpts) {
         results.manifestPublished = Boolean(manRes && manRes.ok);
         if (!o.quiet) {
           console.log(`[publish-fly-wave] Published Fly-native manifest.json (updatedAt=${manRes.updatedAt})`);
+        }
+        if (localManifestMutated && results.manifestPublished) {
+          if (o.syncLocalManifest !== false) {
+            fs.writeFileSync(o.manifestPath, JSON.stringify(workingManifest, null, 2) + '\n');
+            const targetIndexPath = o.indexPath || (
+              path.resolve(o.manifestPath) === path.resolve(DEFAULT_MANIFEST_PATH) ? DEFAULT_INDEX_PATH : ''
+            );
+            if (targetIndexPath && fs.existsSync(targetIndexPath)) {
+              fs.writeFileSync(targetIndexPath, refreshIndexHtml(fs.readFileSync(targetIndexPath, 'utf8'), workingManifest));
+            }
+            results.localManifestSynced = true;
+            if (!o.quiet) {
+              console.log(`[publish-fly-wave] Synced mutated manifest back to local ${path.basename(o.manifestPath)} (prevents SHA revert on next wave).`);
+            }
+          } else if (!o.quiet) {
+            console.warn(
+              `[publish-fly-wave] WARNING: workingManifest mutated vs on-disk ${path.basename(o.manifestPath)} ` +
+              '(syncLocalManifest=false) — sync local manifest.json before next release wave to avoid reverting Fly SHAs.'
+            );
+          }
         }
       }
     } finally {

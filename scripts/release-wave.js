@@ -105,6 +105,13 @@ const SUITE_WAVE_ORDER = [
   }
 ];
 
+const STANDALONE_LUTHIER_EQ = Object.freeze({
+  appId: 'LUTHIER_EQ',
+  dir: 'LuthierEQ',
+  apkFileName: 'LuthierEQ-v1.0.0.apk',
+  distRelPath: path.join('LuthierEQ', 'dist-release', 'LuthierEQ-v1.0.0.apk')
+});
+
 const ALIAS_MAP = {
   GF: 'GUITARFORGE',
   GUITARFORGE: 'GUITARFORGE',
@@ -122,7 +129,10 @@ const ALIAS_MAP = {
   STUDIO: 'LLABS_STUDIO',
   DAW: 'LLABS_STUDIO',
   LLABSSTUDIO: 'LLABS_STUDIO',
-  LLABS_STUDIO: 'LLABS_STUDIO'
+  LLABS_STUDIO: 'LLABS_STUDIO',
+  LEQ: 'LUTHIER_EQ',
+  LUTHIEREQ: 'LUTHIER_EQ',
+  LUTHIER_EQ: 'LUTHIER_EQ'
 };
 
 const RETIRED_APP_IDS = {
@@ -150,7 +160,7 @@ function parseWaveOnlySet(raw) {
     if (RETIRED_APP_IDS[id]) {
       throw new Error('Retired --only app identifier: ' + id + '. ' + RETIRED_APP_IDS[id]);
     }
-    if (!SUITE_WAVE_ORDER.some((s) => s.appId === id)) {
+    if (!SUITE_WAVE_ORDER.some((s) => s.appId === id) && id !== STANDALONE_LUTHIER_EQ.appId) {
       throw new Error('Unknown --only app identifier: ' + id);
     }
   }
@@ -503,13 +513,68 @@ function inspectRepoGitState(spec, manifest) {
   };
 }
 
+function inspectStandaloneLuthierEqApk(manifest, opts) {
+  const o = opts || {};
+  if (o.only && !o.only.has(STANDALONE_LUTHIER_EQ.appId)) {
+    return { exists: false, isNewer: false, reason: 'excluded-by-only', apkPath: '' };
+  }
+  const projectsDir = o.projectsDir || PROJECTS_DIR;
+  const apkPath = o.apkPath || path.join(projectsDir, STANDALONE_LUTHIER_EQ.distRelPath);
+  if (!fs.existsSync(apkPath) || !fs.statSync(apkPath).isFile()) {
+    return { exists: false, isNewer: false, reason: 'missing', apkPath };
+  }
+  const { inspectApk, detectApkDowngrade } = require('./sync-manifest');
+  const info = inspectApk(apkPath);
+  const stat = fs.statSync(apkPath);
+  const pubApp = manifest && manifest.apps && manifest.apps[STANDALONE_LUTHIER_EQ.appId];
+  if (!pubApp || !pubApp.sha256) {
+    return { exists: true, isNewer: true, reason: 'first-publish', apkPath, info };
+  }
+  if (pubApp.sha256 === info.sha256) {
+    return { exists: true, isNewer: false, reason: 'unchanged', apkPath, info };
+  }
+  const downgrade = detectApkDowngrade(pubApp, info);
+  if (downgrade) {
+    return { exists: true, isNewer: false, reason: 'downgrade', downgrade, apkPath, info };
+  }
+  const curVc = Number(pubApp.androidVersionCode) || 0;
+  const newVc = Number(info.androidVersionCode) || 0;
+  const curSw = Number(pubApp.swBuild) || 0;
+  const newSw = Number(info.swBuild) || 0;
+  const pubMs = Date.parse(pubApp.updatedAt || '');
+  const strictlyNewer = (newVc > curVc) || (newSw > curSw) || !Number.isFinite(pubMs) || stat.mtimeMs > pubMs;
+  return {
+    exists: true,
+    isNewer: strictlyNewer,
+    reason: strictlyNewer ? 'newer' : 'older-mtime',
+    apkPath,
+    info
+  };
+}
+
+function stageStandaloneLuthierEqApk(stagingDir, manifest, opts) {
+  const inspected = inspectStandaloneLuthierEqApk(manifest, opts);
+  if (!inspected.isNewer) {
+    return Object.assign({ staged: false, destPath: '' }, inspected);
+  }
+  fs.mkdirSync(stagingDir, { recursive: true });
+  const destPath = path.join(stagingDir, STANDALONE_LUTHIER_EQ.apkFileName);
+  fs.copyFileSync(inspected.apkPath, destPath);
+  return Object.assign({ staged: true, destPath }, inspected);
+}
+
 function buildReleaseNotesMap(details, targets) {
-  const { resolveAutoNotesForApp, cleanCommitSubject } = require('./sync-manifest');
+  const {
+    resolveAutoNotesForApp,
+    cleanCommitSubject,
+    normalizeCuratedAppItems,
+    truncateOnWordBoundary
+  } = require('./sync-manifest');
   const apps = (details && details.apps) || {};
   const notesMap = {};
   const desktopHighlights = [];
   for (const t of targets) {
-    const curatedItems = Array.isArray(apps[t.appId]) ? apps[t.appId] : [];
+    const curatedItems = normalizeCuratedAppItems(apps[t.appId]);
     let bullets = curatedItems
       .slice(0, 6)
       .map((it) => {
@@ -517,15 +582,15 @@ function buildReleaseNotesMap(details, targets) {
         const detail = String((it && it.detail) || '').replace(/\s+/g, ' ').trim();
         if (title && detail) {
           const full = `${title} — ${detail}`;
-          return full.length <= 215 ? full : title.slice(0, 215);
+          return full.length <= 215 ? full : truncateOnWordBoundary(title, 215);
         }
-        return (title || detail).slice(0, 215);
+        return truncateOnWordBoundary(title || detail, 215);
       })
       .filter(Boolean);
     if (!bullets.length && Array.isArray(t.aheadSubjects) && t.aheadSubjects.length) {
       bullets = t.aheadSubjects
         .slice(0, 6)
-        .map((s) => cleanCommitSubject(s).slice(0, 215))
+        .map((s) => truncateOnWordBoundary(cleanCommitSubject(s), 215))
         .filter(Boolean);
     }
     if (!bullets.length) {
@@ -605,16 +670,18 @@ function ensurePrivateBetaReleaseExists(ghRepo, appId) {
   ], BETA_ROOT);
 }
 
-function graduatePublishedUpcomingDetails(publishedAppIds) {
-  if (!fs.existsSync(DETAILS_PATH) || !publishedAppIds.size) return;
+function graduatePublishedUpcomingDetails(publishedAppIds, detailsPathOverride) {
+  const targetPath = detailsPathOverride || DETAILS_PATH;
+  if (!fs.existsSync(targetPath) || !publishedAppIds.size) return;
   try {
-    const cur = JSON.parse(fs.readFileSync(DETAILS_PATH, 'utf8'));
+    const { normalizeCuratedAppItems } = require('./sync-manifest');
+    const cur = JSON.parse(fs.readFileSync(targetPath, 'utf8'));
     if (cur && cur.apps && typeof cur.apps === 'object') {
       for (const id of publishedAppIds) {
         delete cur.apps[id];
       }
     }
-    const remainingIds = new Set(Object.keys((cur && cur.apps) || {}).filter((k) => Array.isArray(cur.apps[k]) && cur.apps[k].length > 0));
+    const remainingIds = new Set(Object.keys((cur && cur.apps) || {}).filter((k) => normalizeCuratedAppItems(cur.apps[k]).length > 0));
     if (Array.isArray(cur.latestHighlights)) {
       cur.latestHighlights = remainingIds.size === 0
         ? []
@@ -623,7 +690,7 @@ function graduatePublishedUpcomingDetails(publishedAppIds) {
     if (remainingIds.size === 0) {
       cur.releaseWindow = 'Queued for Next Build Wave';
     }
-    fs.writeFileSync(DETAILS_PATH, JSON.stringify(cur, null, 2) + '\n');
+    fs.writeFileSync(targetPath, JSON.stringify(cur, null, 2) + '\n');
   } catch (e) {
     console.warn('Warning: unable to prune upcoming-details.json after release:', e.message);
   }
@@ -638,9 +705,13 @@ async function main() {
     .filter((s) => !opts.only || opts.only.has(s.appId))
     .map((s) => inspectRepoGitState(s, manifest));
 
-  const notesMap = buildReleaseNotesMap(details, targets);
+  const leqPreflight = inspectStandaloneLuthierEqApk(manifest, { only: opts.only });
+  const notesTargets = leqPreflight.isNewer
+    ? targets.concat([{ appId: STANDALONE_LUTHIER_EQ.appId, aheadSubjects: [] }])
+    : targets;
+  const notesMap = buildReleaseNotesMap(details, notesTargets);
 
-  console.log('=== LuthierLabs 5-App Suite Release Wave Preflight ===');
+  console.log('=== LuthierLabs 6-App Suite Release Wave Preflight ===');
   console.log(`Build Mode: ${opts.local ? '100% LOCAL PC BUILD (0.0 GitHub Actions min)' : 'REMOTE GITHUB ACTIONS (--allow-github-actions)'}`);
   const preflightErrors = [];
   for (const t of targets) {
@@ -664,6 +735,14 @@ async function main() {
     throw new Error(preflightErrors.join('\n\n'));
   }
 
+  if (leqPreflight.exists) {
+    console.log(
+      `• ${STANDALONE_LUTHIER_EQ.appId.padEnd(16)} | ${STANDALONE_LUTHIER_EQ.dir.padEnd(22)} | standalone | ` +
+      `status=${leqPreflight.reason} | vc=${leqPreflight.info && leqPreflight.info.androidVersionCode} sw=v${leqPreflight.info && leqPreflight.info.swBuild} | ` +
+      `${STANDALONE_LUTHIER_EQ.apkFileName}`
+    );
+  }
+
   const toBuild = targets.filter((t) =>
     opts.forceBuild ||
     t.neverPublished ||
@@ -676,7 +755,8 @@ async function main() {
   const playPlan = resolveWavePlayTargets(toBuild, opts);
 
   if (opts.dryRun) {
-    console.log(`\n[DRY RUN] Apps queued to build & publish: ${toBuild.length ? toBuild.map((t) => t.appId).join(', ') : 'NONE (all up to date)'}`);
+    const queuedLabels = toBuild.map((t) => t.appId).concat(leqPreflight.isNewer ? ['LUTHIER_EQ (auto-staged)'] : []);
+    console.log(`\n[DRY RUN] Apps queued to build & publish: ${queuedLabels.length ? queuedLabels.join(', ') : 'NONE (all up to date)'}`);
     if (opts.autoBumpSw && toBuild.length > 0) {
       const plannedBumps = toBuild
         .filter((t) => t.localSwBuild != null && t.pubSwBuild != null && t.localSwBuild <= t.pubSwBuild)
@@ -705,7 +785,7 @@ async function main() {
     return;
   }
 
-  if (toBuild.length === 0) {
+  if (toBuild.length === 0 && !leqPreflight.isNewer) {
     console.log('\n✓ All targeted Suite apps are already pushed and up to date in manifest.json — nothing to build.');
     return;
   }
@@ -765,7 +845,7 @@ async function main() {
   }
 
   try {
-    if (opts.local) {
+    if (toBuild.length > 0 && opts.local) {
       // === DEFAULT 100% LOCAL BUILD PIPELINE (0.0 GitHub Actions minutes) ===
       if (!fs.existsSync(LOCAL_BUILDER_SCRIPT)) {
         throw new Error(`Missing local builder script: ${LOCAL_BUILDER_SCRIPT}`);
@@ -826,7 +906,7 @@ async function main() {
           if (fs.existsSync(path.join(stagingDir, t.apkFileName))) publishedIds.add(t.appId);
         }
       }
-    } else {
+    } else if (toBuild.length > 0) {
       // === EXPLICIT OPT-IN LEGACY GITHUB ACTIONS MODE (--allow-github-actions) ===
       const siblingTargets = toBuild.filter((t) => t.appId !== 'GUITARFORGE');
       const gfTarget = toBuild.find((t) => t.appId === 'GUITARFORGE');
@@ -937,6 +1017,20 @@ async function main() {
       }
     }
 
+    // Auto-stage standalone LuthierEQ APK whenever present and newer than manifest.apps.LUTHIER_EQ
+    const leqStaged = stageStandaloneLuthierEqApk(stagingDir, manifest, { only: opts.only });
+    if (leqStaged.staged) {
+      console.log(
+        `  [LUTHIER_EQ] Auto-staged standalone ${STANDALONE_LUTHIER_EQ.apkFileName} ` +
+        `(vc${leqStaged.info.androidVersionCode}, sw v${leqStaged.info.swBuild}, ${leqStaged.info.sizeMb} MB, ${leqStaged.info.sha256}).`
+      );
+      if (!opts.skipGithubUpload) {
+        console.log(`→ Uploading ${STANDALONE_LUTHIER_EQ.apkFileName} -> ${PUBLIC_BETA_REPO} (${PUBLIC_BETA_TAG})...`);
+        runCmd('gh', ['release', 'upload', PUBLIC_BETA_TAG, leqStaged.destPath, '--repo', PUBLIC_BETA_REPO, '--clobber'], BETA_ROOT);
+      }
+      publishedIds.add(STANDALONE_LUTHIER_EQ.appId);
+    }
+
     // Final Beta Hub Sync: Sync manifest.json, graduate published apps out of upcoming-details.json, sync upcoming, commit & push
     console.log('\n=== Final Sync: manifest.json, Upcoming Graduation & Pushing LuthierLabs-Beta ===');
     const syncOut = runCmd('node', ['scripts/sync-manifest.js', '--apk-dir', stagingDir, '--notes', notesPath], BETA_ROOT);
@@ -949,6 +1043,11 @@ async function main() {
       if (rt.commitsAhead === 0 && rt.pubSwBuild != null && rt.localSwBuild != null && rt.pubSwBuild >= rt.localSwBuild) {
         publishedIds.add(rt.appId);
       }
+    }
+    const leqPubApp = syncedManifest.apps && syncedManifest.apps[STANDALONE_LUTHIER_EQ.appId];
+    const leqLocalSw = parseSwBuildFromFile(path.join(PROJECTS_DIR, STANDALONE_LUTHIER_EQ.dir, 'sw.js'));
+    if (leqPubApp && leqPubApp.swBuild != null && leqLocalSw != null && +leqPubApp.swBuild >= leqLocalSw) {
+      publishedIds.add(STANDALONE_LUTHIER_EQ.appId);
     }
     graduatePublishedUpcomingDetails(publishedIds);
     const upOut = runCmd('node', ['scripts/sync-upcoming.js'], BETA_ROOT);
@@ -1002,10 +1101,13 @@ async function main() {
 
 module.exports = {
   SUITE_WAVE_ORDER,
+  STANDALONE_LUTHIER_EQ,
   ALIAS_MAP,
   parseArgs,
   resolveWavePlayTargets,
   buildLocalSuiteBuilderArgs,
+  inspectStandaloneLuthierEqApk,
+  stageStandaloneLuthierEqApk,
   buildReleaseNotesMap,
   bumpSwBuildInRepo,
   graduatePublishedUpcomingDetails

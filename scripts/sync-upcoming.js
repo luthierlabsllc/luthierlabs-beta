@@ -15,6 +15,7 @@
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
+const { normalizeCuratedAppItems } = require('./sync-manifest');
 
 const ROOT = path.resolve(__dirname, '..');
 const PROJECTS_DIR = path.resolve(ROOT, '..');
@@ -26,7 +27,8 @@ const SUITE_REPOS = [
   { appId: 'FRETFORGE', dir: 'GuitarTutor-Coach' },
   { appId: 'GUITARFORGE', dir: 'LuthierLab-Architect' },
   { appId: 'PRECISION_STROBE', dir: 'PrecisionStrobe-Tuner' },
-  { appId: 'LLABS_STUDIO', dir: 'LLabsSTUDIO' }
+  { appId: 'LLABS_STUDIO', dir: 'LLabsSTUDIO' },
+  { appId: 'LUTHIER_EQ', dir: 'LuthierEQ' }
 ];
 
 function parseSwBuild(swPath) {
@@ -121,14 +123,20 @@ function mergeCommitsUnique(listA, listB) {
   return out;
 }
 
-function syncUpcoming() {
-  const manifest = JSON.parse(fs.readFileSync(MANIFEST_PATH, 'utf8'));
-  const curated = fs.existsSync(DETAILS_PATH) ? JSON.parse(fs.readFileSync(DETAILS_PATH, 'utf8')) : { apps: {} };
+function syncUpcoming(opts) {
+  const o = opts || {};
+  const manifestPath = o.manifestPath || MANIFEST_PATH;
+  const detailsPath = o.detailsPath || DETAILS_PATH;
+  const projectsDir = o.projectsDir || PROJECTS_DIR;
+  const shouldWrite = o.write !== false;
+
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+  const curated = fs.existsSync(detailsPath) ? JSON.parse(fs.readFileSync(detailsPath, 'utf8')) : { apps: {} };
   const stagedApps = {};
   let totalItems = 0;
 
   for (const spec of SUITE_REPOS) {
-    const repoPath = path.join(PROJECTS_DIR, spec.dir);
+    const repoPath = path.join(projectsDir, spec.dir);
     if (!fs.existsSync(repoPath)) continue;
     const pubApp = manifest.apps && manifest.apps[spec.appId];
     const pubHist = (pubApp && Array.isArray(pubApp.releaseHistory)) ? pubApp.releaseHistory : [];
@@ -138,20 +146,21 @@ function syncUpcoming() {
       ? +pubApp.swBuild
       : (pubLatestEntry && pubLatestEntry.swBuild != null ? +pubLatestEntry.swBuild : null);
 
-    const aheadCommits = readGitCommitsAhead(repoPath);
-    const unbuiltCommits = readGitCommitsSincePublished(repoPath, pubUpdatedAt);
+    const isGitRepo = fs.existsSync(path.join(repoPath, '.git'));
+    const aheadCommits = isGitRepo ? readGitCommitsAhead(repoPath) : [];
+    const unbuiltCommits = isGitRepo ? readGitCommitsSincePublished(repoPath, pubUpdatedAt) : [];
     const commits = mergeCommitsUnique(aheadCommits, unbuiltCommits);
-    const dirtyApp = hasDirtyAppSource(repoPath);
+    const dirtyApp = isGitRepo ? hasDirtyAppSource(repoPath) : false;
     const localSwBuild = parseSwBuild(path.join(repoPath, 'sw.js'));
 
     const hasUnbuiltSw = localSwBuild != null && pubLatestSw != null && localSwBuild > pubLatestSw;
-    // A brand-new Suite app (e.g. LLabsSTUDIO before its first wave) has no manifest entry yet: stage it.
+    // A brand-new Suite app (e.g. LLabsSTUDIO or LuthierEQ before its first wave) has no manifest entry yet: stage it.
     const neverPublished = !pubApp;
     if (!commits.length && !hasUnbuiltSw && !dirtyApp && !neverPublished) {
       continue;
     }
 
-    const curatedItems = (curated.apps && Array.isArray(curated.apps[spec.appId])) ? curated.apps[spec.appId] : [];
+    const curatedItems = normalizeCuratedAppItems(curated.apps && curated.apps[spec.appId]);
     const items = curatedItems.length
       ? curatedItems
       : commits.map((c) => ({
@@ -159,6 +168,18 @@ function syncUpcoming() {
           title: c.subject.replace(/^[a-z]+(\([^)]+\))?:\s*/i, ''),
           detail: `Verified in repo (${c.hash}) and queued for the next build & Fly.io wave.`
         }));
+
+    if (!items.length && (hasUnbuiltSw || neverPublished)) {
+      items.push({
+        tag: 'QUEUED UPDATE',
+        title: hasUnbuiltSw
+          ? `${spec.dir} Build v${localSwBuild} staged locally`
+          : `${spec.dir} initial release staged locally`,
+        detail: hasUnbuiltSw
+          ? `Local sw.js bumped to v${localSwBuild} (published v${pubLatestSw}) — queued for the next APK & Fly.io wave.`
+          : `Prepared in ${spec.dir} and queued for the next APK & Fly.io wave.`
+      });
+    }
 
     if (!items.length) continue;
 
@@ -190,8 +211,12 @@ function syncUpcoming() {
     manifest.updatedAt = nowIso;
   }
 
-  fs.writeFileSync(MANIFEST_PATH, JSON.stringify(manifest, null, 2) + '\n');
-  console.log(`Synced upcomingUpdates into manifest.json: ${Object.keys(stagedApps).length} apps, ${totalItems} staged feature summaries.`);
+  if (shouldWrite) {
+    fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
+  }
+  if (!o.quiet) {
+    console.log(`Synced upcomingUpdates into manifest.json: ${Object.keys(stagedApps).length} apps, ${totalItems} staged feature summaries.`);
+  }
   return manifest.upcomingUpdates;
 }
 
@@ -199,4 +224,4 @@ if (require.main === module) {
   syncUpcoming();
 }
 
-module.exports = { syncUpcoming };
+module.exports = { SUITE_REPOS, parseSwBuild, normalizeCuratedAppItems, syncUpcoming };

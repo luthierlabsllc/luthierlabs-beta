@@ -23,13 +23,30 @@ const {
   verifyBearerToken,
   parseByteRange
 } = require('../fly-server/server');
-const { refreshIndexHtml } = require('../scripts/sync-manifest');
+const {
+  refreshIndexHtml,
+  applyApkInfoToApp,
+  applyDesktopExeInfo,
+  applyPluginZipInfo,
+  detectApkDowngrade,
+  readCuratedUpcomingNotes,
+  normalizeCuratedAppItems,
+  truncateOnWordBoundary,
+  resolveAutoNotesForApp
+} = require('../scripts/sync-manifest');
+const { SUITE_REPOS: UPCOMING_SUITE_REPOS, syncUpcoming } = require('../scripts/sync-upcoming');
+const {
+  stageStandaloneLuthierEqApk,
+  buildReleaseNotesMap,
+  graduatePublishedUpcomingDetails
+} = require('../scripts/release-wave');
 const { stageFlyBundle } = require('../scripts/stage-fly-bundle');
 const {
   buildFlyNativeManifest,
   buildAwsSigV4Headers,
   redactSecrets,
-  publishFlyWave
+  publishFlyWave,
+  parseArgs: parseFlyWaveArgs
 } = require('../scripts/publish-fly-wave');
 
 const BETA_ROOT = path.resolve(__dirname, '..');
@@ -1419,6 +1436,830 @@ async function runTests() {
       fs.rmSync(p24Tmp, { recursive: true, force: true });
     }
     ok('Pass-24 P24-09: Fly.io edge WS close force-destroy prevents half-open socket FD leaks');
+  }
+
+  // ---------------------------------------------------------------------------
+  // 10. Pass-25 Regressions (P25-35 .. P25-42 / BETA-01 .. BETA-08)
+  // ---------------------------------------------------------------------------
+  function buildMinimalStoredZip(entries) {
+    const locals = [];
+    const centrals = [];
+    let offset = 0;
+    for (const [name, content] of Object.entries(entries)) {
+      const nameBuf = Buffer.from(name, 'utf8');
+      const dataBuf = Buffer.isBuffer(content) ? content : Buffer.from(String(content), 'utf8');
+      const local = Buffer.alloc(30 + nameBuf.length);
+      local.writeUInt32LE(0x04034b50, 0);
+      local.writeUInt16LE(20, 4);
+      local.writeUInt16LE(0, 6);
+      local.writeUInt16LE(0, 8);
+      local.writeUInt32LE(dataBuf.length, 18);
+      local.writeUInt32LE(dataBuf.length, 22);
+      local.writeUInt16LE(nameBuf.length, 26);
+      local.writeUInt16LE(0, 28);
+      nameBuf.copy(local, 30);
+      locals.push(local, dataBuf);
+
+      const central = Buffer.alloc(46 + nameBuf.length);
+      central.writeUInt32LE(0x02014b50, 0);
+      central.writeUInt16LE(20, 4);
+      central.writeUInt16LE(20, 6);
+      central.writeUInt16LE(0, 8);
+      central.writeUInt16LE(0, 10);
+      central.writeUInt32LE(dataBuf.length, 20);
+      central.writeUInt32LE(dataBuf.length, 24);
+      central.writeUInt16LE(nameBuf.length, 28);
+      central.writeUInt16LE(0, 30);
+      central.writeUInt16LE(0, 32);
+      central.writeUInt32LE(offset, 42);
+      nameBuf.copy(central, 46);
+      centrals.push(central);
+      offset += local.length + dataBuf.length;
+    }
+    const cdBuf = Buffer.concat(centrals);
+    const eocd = Buffer.alloc(22);
+    eocd.writeUInt32LE(0x06054b50, 0);
+    eocd.writeUInt16LE(Object.keys(entries).length, 8);
+    eocd.writeUInt16LE(Object.keys(entries).length, 10);
+    eocd.writeUInt32LE(cdBuf.length, 12);
+    eocd.writeUInt32LE(offset, 16);
+    return Buffer.concat(locals.concat([cdBuf, eocd]));
+  }
+
+  function buildFakeApkBuffer(opts) {
+    const o = opts || {};
+    const swBuild = o.swBuild != null ? o.swBuild : 1;
+    const entries = {
+      'assets/public/sw.js': `const CACHE_NAME = 'test-app-v${swBuild}';\n// ${o.tag || ''}\n`
+    };
+    if (o.versionCode != null) {
+      // Minimal valid binary AXML chunk: header (8B) + resource map chunk (0x0180, 12B) + start element chunk (0x0102, 44B)
+      const resMap = Buffer.alloc(12);
+      resMap.writeUInt16LE(0x0180, 0);
+      resMap.writeUInt16LE(8, 2);
+      resMap.writeUInt32LE(12, 4);
+      resMap.writeUInt32LE(0x0101021b, 8); // android:versionCode
+      const startElem = Buffer.alloc(56);
+      startElem.writeUInt16LE(0x0102, 0);
+      startElem.writeUInt16LE(16, 2);
+      startElem.writeUInt32LE(56, 4);
+      // ext starts at +16: attrStart=20, attrSize=20, attrCount=1
+      startElem.writeUInt16LE(20, 16 + 8);
+      startElem.writeUInt16LE(20, 16 + 10);
+      startElem.writeUInt16LE(1, 16 + 12);
+      // attr at 16 + 20 = 36: nameIdx=0 at +4, dataType=0x10 at +15, data=versionCode at +16
+      startElem.writeInt32LE(0, 36 + 4);
+      startElem.writeUInt8(0x10, 36 + 15);
+      startElem.writeInt32LE(o.versionCode, 36 + 16);
+      const axml = Buffer.alloc(8 + resMap.length + startElem.length);
+      axml.writeUInt16LE(0x0003, 0);
+      axml.writeUInt16LE(8, 2);
+      axml.writeUInt32LE(axml.length, 4);
+      resMap.copy(axml, 8);
+      startElem.copy(axml, 8 + resMap.length);
+      entries['AndroidManifest.xml'] = axml;
+    }
+    return buildMinimalStoredZip(entries);
+  }
+
+  // 10a. P25-35 (BETA-01): Monotonic APK vc/swBuild guard + .EXE/.ZIP mtime guard
+  {
+    assert.strictEqual(parseFlyWaveArgs(['--allow-downgrade']).allowDowngrade, true);
+    const gfApp = {
+      sha256: '9265d4392f54',
+      sizeMb: '9.46',
+      releaseSeq: 112,
+      androidVersionCode: 2226,
+      swBuild: 898,
+      updatedAt: '2026-12-21T05:34:57Z',
+      releaseHistory: [
+        { seq: 112, androidVersionCode: 2226, swBuild: 898, sha256: '9265d4392f54', sizeMb: '9.46', updatedAt: '2026-12-21T05:34:57Z', notes: ['Current'] }
+      ]
+    };
+    const oldVcInfo = { sha256: 'old000000001', sha256Full: 'old000000001'.padEnd(64, '0'), sizeMb: '9.00', androidVersionCode: 2170, swBuild: 898 };
+    const oldSwInfo = { sha256: 'old000000002', sha256Full: 'old000000002'.padEnd(64, '0'), sizeMb: '9.00', androidVersionCode: 2226, swBuild: 848 };
+    assert(detectApkDowngrade(gfApp, oldVcInfo), 'Expected downgrade detection on lower androidVersionCode');
+    assert(detectApkDowngrade(gfApp, oldSwInfo), 'Expected downgrade detection on lower swBuild');
+    assert.throws(
+      () => applyApkInfoToApp(gfApp, oldVcInfo, ['Old'], '2026-12-21T06:00:00Z'),
+      (err) => err && err.code === 'APK_DOWNGRADE_REJECTED'
+    );
+    assert.throws(
+      () => applyApkInfoToApp(gfApp, oldSwInfo, ['Old'], '2026-12-21T06:00:00Z'),
+      (err) => err && err.code === 'APK_DOWNGRADE_REJECTED'
+    );
+    assert.strictEqual(gfApp.releaseHistory.length, 1, 'Rejected downgrade must leave releaseHistory untouched');
+    assert.strictEqual(gfApp.sha256, '9265d4392f54');
+    // Explicit allowDowngrade: true overrides
+    const gfOverride = JSON.parse(JSON.stringify(gfApp));
+    assert.strictEqual(applyApkInfoToApp(gfOverride, oldVcInfo, ['Rollback'], '2026-12-21T06:00:00Z', { allowDowngrade: true }), true);
+    assert.strictEqual(gfOverride.releaseSeq, 113);
+
+    // publishFlyWave({ dryRun: true }) rejects downgraded APK & stale-mtime .EXE/.ZIP unless allowDowngrade
+    const p35Tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'll-p25-35-'));
+    try {
+      const p35ManPath = path.join(p35Tmp, 'manifest.json');
+      const baseMan = {
+        schema: 'luthierlabs-beta-manifest/v1',
+        updatedAt: '2026-12-21T05:34:57Z',
+        apps: {
+          GUITARFORGE: Object.assign({
+            version: '1.1.0',
+            apkUrl: 'https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk'
+          }, gfApp)
+        },
+        desktop: {
+          win: {
+            seq: 83,
+            version: '1.1.0',
+            exeUrl: 'https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe',
+            sha256: '36120810b193',
+            sizeMb: '94.23',
+            updatedAt: '2026-12-21T05:34:57Z',
+            releaseHistory: [{ seq: 83, version: '1.1.0', sha256: '36120810b193', sizeMb: '94.23', updatedAt: '2026-12-21T05:34:57Z', notes: ['Current'] }]
+          }
+        },
+        plugins: {
+          win: {
+            version: '3.8.0',
+            label: 'Windows (.VST3 + .CLAP)',
+            zipUrl: 'https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip',
+            sha256: 'abcdef123456',
+            sizeMb: '1.00',
+            updatedAt: '2026-12-21T05:34:57Z'
+          }
+        }
+      };
+      fs.writeFileSync(p35ManPath, JSON.stringify(baseMan, null, 2));
+
+      // 1) Downgraded APK rejected
+      const staleApkDir = path.join(p35Tmp, 'stale-apk');
+      fs.mkdirSync(staleApkDir, { recursive: true });
+      fs.writeFileSync(path.join(staleApkDir, 'GuitarForge-ToneStudio-v1.1.0.apk'), buildFakeApkBuffer({ versionCode: 2170, swBuild: 848, tag: 'dec8' }));
+      await assert.rejects(
+        () => publishFlyWave({ skipDeploy: true, dryRun: true, apkDir: staleApkDir, manifestPath: p35ManPath, quiet: true }),
+        (err) => err && err.code === 'APK_DOWNGRADE_REJECTED'
+      );
+
+      // 2) Stale-mtime .EXE rejected unless allowDowngrade
+      const staleExeDir = path.join(p35Tmp, 'stale-exe');
+      fs.mkdirSync(staleExeDir, { recursive: true });
+      const exeFp = path.join(staleExeDir, 'LuthierLabs-Studio-Setup-v1.1.0-x64.exe');
+      fs.writeFileSync(exeFp, Buffer.from('OLD_DEC8_EXE_BYTES'));
+      const dec8 = new Date('2026-12-08T12:00:00Z');
+      fs.utimesSync(exeFp, dec8, dec8);
+      await assert.rejects(
+        () => publishFlyWave({ skipDeploy: true, dryRun: true, apkDir: staleExeDir, manifestPath: p35ManPath, quiet: true }),
+        (err) => err && err.code === 'BINARY_DOWNGRADE_REJECTED'
+      );
+      const allowRes = await publishFlyWave({ skipDeploy: true, dryRun: true, allowDowngrade: true, apkDir: staleExeDir, manifestPath: p35ManPath, quiet: true });
+      assert.strictEqual(allowRes.ok, true);
+
+      // 3) Stale-mtime plugin .ZIP rejected unless allowDowngrade
+      const staleZipDir = path.join(p35Tmp, 'stale-zip');
+      fs.mkdirSync(staleZipDir, { recursive: true });
+      const zipFp = path.join(staleZipDir, 'ToneForgeStudio-Plugins-Windows.zip');
+      fs.writeFileSync(zipFp, Buffer.from('OLD_DEC8_PLUGIN_ZIP'));
+      fs.utimesSync(zipFp, dec8, dec8);
+      await assert.rejects(
+        () => publishFlyWave({ skipDeploy: true, dryRun: true, apkDir: staleZipDir, manifestPath: p35ManPath, quiet: true }),
+        (err) => err && err.code === 'BINARY_DOWNGRADE_REJECTED'
+      );
+      assert.strictEqual(JSON.parse(fs.readFileSync(p35ManPath, 'utf8')).apps.GUITARFORGE.releaseHistory.length, 1);
+    } finally {
+      fs.rmSync(p35Tmp, { recursive: true, force: true });
+    }
+    ok('Pass-25 P25-35 (BETA-01): Monotonic APK vc/swBuild & stale .EXE/.ZIP mtime downgrade protection');
+  }
+
+  // 10b. P25-36 (BETA-02): Standalone LuthierEQ pipeline sync (sync-upcoming, release-wave, publish-fly-wave)
+  {
+    assert(UPCOMING_SUITE_REPOS.some((r) => r.appId === 'LUTHIER_EQ' && r.dir === 'LuthierEQ'),
+      'P25-36: sync-upcoming.js SUITE_REPOS must include LUTHIER_EQ');
+    const p36Tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'll-p25-36-'));
+    try {
+      const fakeProjects = path.join(p36Tmp, 'projects');
+      const fakeLeqDir = path.join(fakeProjects, 'LuthierEQ');
+      fs.mkdirSync(path.join(fakeLeqDir, 'dist-release'), { recursive: true });
+      // Non-git directory with bumped sw.js v4 vs published v3
+      fs.writeFileSync(path.join(fakeLeqDir, 'sw.js'), "const CACHE_NAME = 'luthiereq-v4';\n");
+      const p36ManPath = path.join(p36Tmp, 'manifest.json');
+      const p36DetailsPath = path.join(p36Tmp, 'upcoming-details.json');
+      const p36Man = {
+        schema: 'luthierlabs-beta-manifest/v1',
+        updatedAt: '2026-12-21T05:38:36Z',
+        apps: {
+          LUTHIER_EQ: {
+            version: '1.0.0',
+            apkUrl: 'https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierEQ-v1.0.0.apk',
+            hubAnchorUrl: 'https://luthierlabs-suite.fly.dev/#luthiereq',
+            sha256: '848306c85219',
+            sizeMb: '3.43',
+            releaseSeq: 1,
+            androidVersionCode: 1,
+            swBuild: 3,
+            updatedAt: '2026-12-21T05:38:36Z',
+            releaseHistory: [{ seq: 1, androidVersionCode: 1, swBuild: 3, sha256: '848306c85219', sizeMb: '3.43', updatedAt: '2026-12-21T05:38:36Z', notes: ['Initial'] }]
+          }
+        },
+        upcomingUpdates: { totalItems: 0, apps: {} }
+      };
+      fs.writeFileSync(p36ManPath, JSON.stringify(p36Man, null, 2));
+      fs.writeFileSync(p36DetailsPath, JSON.stringify({ apps: {} }, null, 2));
+
+      const upRes = syncUpcoming({
+        manifestPath: p36ManPath,
+        detailsPath: p36DetailsPath,
+        projectsDir: fakeProjects,
+        write: true,
+        quiet: true
+      });
+      assert(upRes.apps && upRes.apps.LUTHIER_EQ, 'P25-36: syncUpcoming must detect bumped sw.js in non-git LuthierEQ');
+      assert.strictEqual(upRes.apps.LUTHIER_EQ.targetSwBuild, 4);
+      assert(upRes.apps.LUTHIER_EQ.items.length >= 1);
+
+      // release-wave.js auto-staging newer LuthierEQ APK
+      const freshLeqApkPath = path.join(fakeLeqDir, 'dist-release', 'LuthierEQ-v1.0.0.apk');
+      fs.writeFileSync(freshLeqApkPath, buildFakeApkBuffer({ versionCode: 2, swBuild: 4, tag: 'leq-v4' }));
+      const stgDir = path.join(p36Tmp, 'staged');
+      const stgRes = stageStandaloneLuthierEqApk(stgDir, p36Man, { projectsDir: fakeProjects });
+      assert.strictEqual(stgRes.staged, true);
+      assert(fs.existsSync(path.join(stgDir, 'LuthierEQ-v1.0.0.apk')));
+      const exclRes = stageStandaloneLuthierEqApk(path.join(p36Tmp, 'staged-excl'), p36Man, { projectsDir: fakeProjects, only: new Set(['GUITARFORGE']) });
+      assert.strictEqual(exclRes.staged, false);
+
+      // publishFlyWave clears upcomingUpdates.apps.LUTHIER_EQ on local inspect & reports localManifestMutated
+      const flyDry = await publishFlyWave({
+        skipDeploy: true,
+        dryRun: true,
+        apkDir: stgDir,
+        manifestPath: p36ManPath,
+        quiet: true
+      });
+      assert.strictEqual(flyDry.flyManifest.upcomingUpdates.apps.LUTHIER_EQ, undefined, 'P25-36: local inspect must clear published upcomingUpdates.apps.LUTHIER_EQ');
+      assert.strictEqual(flyDry.flyManifest.upcomingUpdates.totalItems, 0);
+      assert.strictEqual(flyDry.localManifestMutated, true);
+      assert.strictEqual(flyDry.localManifestSynced, false);
+
+      // Live standalone publishFlyWave persists mutated workingManifest back to on-disk manifest.json (preventing SHA revert)
+      const p36Tok = 'tok_p36_' + crypto.randomBytes(8).toString('hex');
+      const p36Srv = createFlyEdgeServer({
+        publicDir: path.join(p36Tmp, 'pub'),
+        releasesDir: path.join(p36Tmp, 'rel'),
+        publishToken: p36Tok
+      });
+      fs.mkdirSync(path.join(p36Tmp, 'pub'), { recursive: true });
+      fs.mkdirSync(path.join(p36Tmp, 'rel'), { recursive: true });
+      await new Promise((r) => p36Srv.listen(0, '127.0.0.1', r));
+      try {
+        const flyLive = await publishFlyWave({
+          skipDeploy: true,
+          dryRun: false,
+          apkDir: stgDir,
+          baseUrl: `http://127.0.0.1:${p36Srv.address().port}`,
+          publishToken: p36Tok,
+          manifestPath: p36ManPath,
+          quiet: true
+        });
+        assert.strictEqual(flyLive.manifestPublished, true);
+        assert.strictEqual(flyLive.localManifestMutated, true);
+        assert.strictEqual(flyLive.localManifestSynced, true);
+        const persisted = JSON.parse(fs.readFileSync(p36ManPath, 'utf8'));
+        assert.strictEqual(persisted.apps.LUTHIER_EQ.swBuild, 4);
+        assert.strictEqual(persisted.apps.LUTHIER_EQ.sha256, flyLive.flyManifest.apps.LUTHIER_EQ.sha256);
+        assert.strictEqual(persisted.upcomingUpdates.apps.LUTHIER_EQ, undefined);
+      } finally {
+        await new Promise((resolve) => {
+          let done = false;
+          const fin = () => { if (!done) { done = true; resolve(); } };
+          p36Srv.close(fin);
+          if (typeof p36Srv.closeAllConnections === 'function') p36Srv.closeAllConnections();
+          setTimeout(fin, 400);
+        });
+      }
+    } finally {
+      fs.rmSync(p36Tmp, { recursive: true, force: true });
+    }
+    ok('Pass-25 P25-36 (BETA-02): Standalone LuthierEQ non-git sync-upcoming, release-wave auto-staging & Fly upcoming clear');
+  }
+
+  // 10c. P25-37 (BETA-03): upcoming-details.json schema normalizer, pruned LUTHIER_EQ, word-boundary truncation & clean manifest.json
+  {
+    const realUpcomingDetails = JSON.parse(fs.readFileSync(path.join(BETA_ROOT, 'upcoming-details.json'), 'utf8'));
+    assert.strictEqual(realUpcomingDetails.apps.LUTHIER_EQ, undefined, 'P25-37: shipped LUTHIER_EQ must be pruned from upcoming-details.json');
+
+    const objDetails = {
+      apps: {
+        LUTHIER_EQ: {
+          title: 'LuthierEQ v1.1.0',
+          details: [
+            '10–15 band parametric EQ with smart anti-clipping auto-preamp',
+            '48-device AutoEQ catalog with search & per-device morphing'
+          ]
+        },
+        FRETFORGE: [
+          { tag: 'COACH', title: '58 Drills', detail: 'Added scale-to-solo phrasing etudes.' }
+        ]
+      }
+    };
+    const fromObj = readCuratedUpcomingNotes('LUTHIER_EQ', objDetails);
+    assert.strictEqual(fromObj.length, 2);
+    assert(fromObj[0].includes('smart anti-clipping auto-preamp'));
+    const fromResolve = resolveAutoNotesForApp('LUTHIER_EQ', { manifest: realManifest, upcomingDetails: objDetails });
+    assert.deepStrictEqual(fromResolve, fromObj, 'P25-37: resolveAutoNotesForApp must use object-shaped curated notes without sibling fallback');
+    const fromArr = readCuratedUpcomingNotes('FRETFORGE', objDetails);
+    assert.strictEqual(fromArr.length, 1);
+    assert(fromArr[0].includes('58 Drills'));
+
+    const relNotes = buildReleaseNotesMap(objDetails, [{ appId: 'LUTHIER_EQ' }, { appId: 'FRETFORGE' }]);
+    assert.strictEqual(relNotes.LUTHIER_EQ.length, 2);
+    assert.strictEqual(relNotes.FRETFORGE.length, 1);
+    assert.strictEqual(normalizeCuratedAppItems(objDetails.apps.LUTHIER_EQ).length, 2);
+
+    const p37Tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'll-p25-37-'));
+    try {
+      const detFp = path.join(p37Tmp, 'upcoming-details.json');
+      fs.writeFileSync(detFp, JSON.stringify({ apps: { LUTHIER_EQ: objDetails.apps.LUTHIER_EQ, TONEFORGE: [{ title: 'Keep Me' }] } }, null, 2));
+      graduatePublishedUpcomingDetails(new Set(['LUTHIER_EQ']), detFp);
+      const afterGrad = JSON.parse(fs.readFileSync(detFp, 'utf8'));
+      assert.strictEqual(afterGrad.apps.LUTHIER_EQ, undefined);
+      assert(Array.isArray(afterGrad.apps.TONEFORGE) && afterGrad.apps.TONEFORGE.length === 1);
+    } finally {
+      fs.rmSync(p37Tmp, { recursive: true, force: true });
+    }
+
+    const trunc = truncateOnWordBoundary('alpha beta gamma delta epsilon', 18);
+    assert(trunc.length <= 18 && trunc.endsWith('…') && !trunc.includes('delt'), `Expected clean word-boundary truncation, got: ${trunc}`);
+
+    const leqNote0 = realManifest.apps.LUTHIER_EQ.whatsNew[0];
+    const leqHist0 = realManifest.apps.LUTHIER_EQ.releaseHistory[0].notes[0];
+    assert(!/anti-clippi$/.test(leqNote0) && leqNote0.includes('anti-clipping auto-preamp'), 'P25-37: manifest LUTHIER_EQ whatsNew[0] must not be truncated mid-word');
+    assert(!/anti-clippi$/.test(leqHist0) && leqHist0.includes('anti-clipping auto-preamp'), 'P25-37: manifest LUTHIER_EQ releaseHistory[0] must not be truncated mid-word');
+    ok('Pass-25 P25-37 (BETA-03): upcoming-details schema normalizer, pruned LUTHIER_EQ & word-boundary truncation');
+  }
+
+  // 10d. P25-38 (BETA-04) & P25-41 (BETA-07): /privacy covers LuthierEQ (+ fallback) & kill-switch SW awaits navigate before unregister
+  {
+    const p38Tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'll-p25-38-'));
+    const pubWithPp = path.join(p38Tmp, 'pub-with');
+    const pubNoPp = path.join(p38Tmp, 'pub-no');
+    fs.mkdirSync(pubWithPp, { recursive: true });
+    fs.mkdirSync(pubNoPp, { recursive: true });
+    fs.copyFileSync(path.join(BETA_ROOT, 'PRIVACY_POLICY.md'), path.join(pubWithPp, 'PRIVACY_POLICY.md'));
+
+    const srvWith = createFlyEdgeServer({ publicDir: pubWithPp, releasesDir: path.join(p38Tmp, 'rel1') });
+    const srvNo = createFlyEdgeServer({ publicDir: pubNoPp, releasesDir: path.join(p38Tmp, 'rel2') });
+    await new Promise((r) => srvWith.listen(0, '127.0.0.1', r));
+    await new Promise((r) => srvNo.listen(0, '127.0.0.1', r));
+    try {
+      for (const [label, srv] of [['PRIVACY_POLICY.md', srvWith], ['server.js fallback', srvNo]]) {
+        const res = await httpRequestRaw(srv.address().port, { reqPath: '/privacy' });
+        assert.strictEqual(res.statusCode, 200);
+        const body = res.text();
+        assert(body.includes('LuthierEQ') && body.includes('com.luthierlab.luthiereq'), `P25-38 (${label}): /privacy must list LuthierEQ (com.luthierlab.luthiereq)`);
+        assert(body.includes('MODIFY_AUDIO_SETTINGS'), `P25-38 (${label}): /privacy must disclose MODIFY_AUDIO_SETTINGS`);
+        assert(body.includes('BIND_NOTIFICATION_LISTENER_SERVICE'), `P25-38 (${label}): /privacy must disclose BIND_NOTIFICATION_LISTENER_SERVICE`);
+        assert(body.includes('127.0.0.1:8788') && /Voice Lab/i.test(body), `P25-38 (${label}): /privacy must disclose consent-gated Voice Lab & local sidecar`);
+      }
+
+      // P25-41 (BETA-07): verify kill-switch SW execution ordering via VM simulation
+      for (const [swPath, expectTarget, cacheName] of [
+        ['/soundforge-eq/sw.js', '/luthiereq/', 'soundforge-eq-v2'],
+        ['/earforge/sw.js', '/fretforge/#eargym', 'earforge-v9']
+      ]) {
+        const swRes = await httpRequestRaw(srvWith.address().port, { reqPath: swPath });
+        assert.strictEqual(swRes.statusCode, 200);
+        const swCode = swRes.text();
+        const navIdx = swCode.indexOf('.navigate(');
+        const unregIdx = swCode.indexOf('registration.unregister()');
+        assert(navIdx > 0 && unregIdx > navIdx, `P25-41 (${swPath}): navigate() must precede registration.unregister()`);
+        assert(swCode.includes('Promise.all(wins.map('), `P25-41 (${swPath}): must await Promise.all over wins.map(navigate)`);
+
+        const events = [];
+        let activatePromise = null;
+        const swListeners = {};
+        const swCtx = {
+          self: {
+            addEventListener: (ev, fn) => { swListeners[ev] = fn; },
+            skipWaiting: () => { events.push('skipWaiting'); },
+            clients: {
+              matchAll: async (opts) => {
+                events.push(`matchAll:${opts && opts.type}`);
+                return [
+                  {
+                    navigate: (u) => {
+                      events.push(`nav1:start:${u}`);
+                      return new Promise((resolve) => setTimeout(() => { events.push(`nav1:done:${u}`); resolve(); }, 15));
+                    }
+                  },
+                  {
+                    navigate: (u) => {
+                      events.push(`nav2:reject:${u}`);
+                      return Promise.reject(new Error('nav blocked'));
+                    }
+                  }
+                ];
+              }
+            },
+            registration: {
+              unregister: async () => { events.push('unregister'); return true; }
+            }
+          },
+          caches: {
+            keys: async () => [cacheName, 'unrelated-cache'],
+            delete: async (k) => { events.push(`delete:${k}`); return true; }
+          },
+          Promise
+        };
+        vm.runInNewContext(swCode, swCtx);
+        swListeners.activate({ waitUntil: (p) => { activatePromise = p; } });
+        await activatePromise;
+        assert(events.includes(`delete:${cacheName}`) && !events.includes('delete:unrelated-cache'));
+        const doneIdx = events.indexOf(`nav1:done:${expectTarget}`);
+        const unregEvIdx = events.indexOf('unregister');
+        assert(doneIdx > 0 && unregEvIdx > doneIdx, `P25-41 (${swPath}): expected nav1:done before unregister, got ${JSON.stringify(events)}`);
+      }
+    } finally {
+      for (const s of [srvWith, srvNo]) {
+        await new Promise((resolve) => {
+          let done = false;
+          const fin = () => { if (!done) { done = true; resolve(); } };
+          s.close(fin);
+          if (typeof s.closeAllConnections === 'function') s.closeAllConnections();
+          setTimeout(fin, 400);
+        });
+      }
+      fs.rmSync(p38Tmp, { recursive: true, force: true });
+    }
+    ok('Pass-25 P25-38 (BETA-04) & P25-41 (BETA-07): /privacy 6-app LuthierEQ coverage + kill-switch SW navigate-before-unregister');
+  }
+
+  // 10e. P25-39 (BETA-05), P25-40 (BETA-06) & P25-42 (BETA-08): index.html VM simulation, retired manifest alignment & copy checks
+  {
+    function createBetaHubVmEnv(opts) {
+      const o = opts || {};
+      const store = Object.assign({}, o.localStorage || {});
+      const docListeners = {};
+      const winListeners = {};
+      const appended = [];
+
+      function makeEl(id, tag, extra) {
+        const attrs = Object.assign({}, (extra && extra.attrs) || {});
+        const classes = new Set((extra && extra.classes) || []);
+        const listeners = {};
+        const el = {
+          id: id || '',
+          tagName: (tag || 'DIV').toUpperCase(),
+          style: {},
+          hidden: Boolean(extra && extra.hidden),
+          textContent: (extra && extra.textContent) || '',
+          innerHTML: (extra && extra.innerHTML) || '',
+          href: attrs.href || '',
+          target: '',
+          rel: '',
+          children: [],
+          parentNode: null,
+          classList: {
+            add: (...cs) => cs.forEach((c) => classes.add(c)),
+            remove: (...cs) => cs.forEach((c) => classes.delete(c)),
+            contains: (c) => classes.has(c)
+          },
+          getAttribute: (k) => (k in attrs ? attrs[k] : (k === 'href' ? el.href : null)),
+          setAttribute: (k, v) => { attrs[k] = String(v); if (k === 'href') el.href = String(v); },
+          removeAttribute: (k) => { delete attrs[k]; },
+          addEventListener: (ev, fn) => { (listeners[ev] = listeners[ev] || []).push(fn); },
+          dispatchEvent: (ev, payload) => {
+            const p = Object.assign({ target: el, preventDefault() { p.defaultPrevented = true; }, stopPropagation() {} }, payload || {});
+            (listeners[ev] || []).forEach((fn) => fn(p));
+            return p;
+          },
+          appendChild: (child) => { child.parentNode = el; el.children.push(child); return child; },
+          removeChild: (child) => {
+            const i = el.children.indexOf(child);
+            if (i >= 0) el.children.splice(i, 1);
+            child.parentNode = null;
+          },
+          insertBefore: (child) => { child.parentNode = el; el.children.push(child); return child; },
+          remove: () => { if (el.parentNode) el.parentNode.removeChild(el); },
+          closest: (sel) => {
+            if (sel === '.card' && classes.has('card')) return el;
+            if (sel === '.card' && el._card) return el._card;
+            if (sel === '#play-gate-close' && el.id === 'play-gate-close') return el;
+            if (sel === '.upcoming-card-strip[data-upcoming-app]' && classes.has('upcoming-card-strip') && attrs['data-upcoming-app']) return el;
+            if (sel === '#open-all-updates-btn' && el.id === 'open-all-updates-btn') return el;
+            if (sel === '.hist-app-btn[data-hist-target]' && classes.has('hist-app-btn') && attrs['data-hist-target']) return el;
+            return null;
+          },
+          querySelector: () => null,
+          querySelectorAll: () => []
+        };
+        return el;
+      }
+
+      const byId = {};
+      const body = makeEl('body', 'BODY');
+      body.appendChild = (child) => {
+        child.parentNode = body;
+        appended.push(child);
+        if (child.id) byId[child.id] = child;
+        return child;
+      };
+      body.removeChild = (child) => {
+        const i = appended.indexOf(child);
+        if (i >= 0) appended.splice(i, 1);
+        if (child.id && byId[child.id] === child) delete byId[child.id];
+        child.parentNode = null;
+      };
+
+      const staticApkUrls = {
+        guitarforge: 'https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk',
+        toneforge: 'https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk',
+        fretforge: 'https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk',
+        strobe: 'https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk',
+        studio: 'https://github.com/luthierlabsllc/luthierlabs-beta/releases/download/v1.1.0/LLabsSTUDIO-v1.1.0.apk',
+        luthiereq: 'https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierEQ-v1.0.0.apk'
+      };
+      const allDlBtns = [];
+      for (const [cid, apkUrl] of Object.entries(staticApkUrls)) {
+        const card = makeEl(cid, 'ARTICLE', { classes: ['card'] });
+        const meta = makeEl('', 'DIV', { classes: ['meta'] });
+        meta.parentNode = card;
+        const metaSpans = [makeEl('', 'SPAN'), makeEl('', 'SPAN'), makeEl('', 'SPAN')];
+        const dlBtn = makeEl('', 'A', { classes: ['dl-btn'], attrs: { href: apkUrl } });
+        dlBtn._card = card;
+        allDlBtns.push(dlBtn);
+        const histBtn = makeEl('', 'BUTTON', { classes: ['hist-app-btn'], attrs: { 'data-hist-target': cid.toUpperCase() } });
+        let statusHost = null;
+        card.querySelector = (sel) => {
+          if (sel === '.dl-btn') return dlBtn;
+          if (sel === '.meta') return meta;
+          if (sel === '.ll-status-host') return statusHost;
+          if (sel === '.hist-app-btn[data-hist-target]') return histBtn;
+          return null;
+        };
+        card.insertBefore = (child) => {
+          child.parentNode = card;
+          if (child.className === 'll-status-host') statusHost = child;
+          return child;
+        };
+        card.querySelectorAll = (sel) => (sel === '.meta span' ? metaSpans : []);
+        card._dlBtn = dlBtn;
+        card._getStatusHost = () => statusHost;
+        byId[cid] = card;
+      }
+
+      for (const id of ['play-beta-mode-pill', 'play-beta-group-joined-badge', 'dev-direct-apk-drawer', 'dev-direct-apk-links',
+        'suite-status-summary', 'share-toast', 'open-all-updates-btn', 'open-upcoming-btn', 'device-smart-bar', 'play-beta-join-group-btn',
+        'share-hub-btn', 'share-win-btn', 'desktop-win', 'desktop-win-whatsnew', 'desktop-win-dl-btn', 'toneforge-plugins-row']) {
+        byId[id] = makeEl(id, 'DIV', { hidden: id === 'suite-status-summary' });
+      }
+
+      const sandbox = {
+        URLSearchParams,
+        Date,
+        Math,
+        JSON,
+        Array,
+        Object,
+        String,
+        Number,
+        Boolean,
+        RegExp,
+        Error,
+        Promise,
+        setTimeout: (fn) => { if (o.runTimersSync) fn(); return 1; },
+        clearTimeout: () => {},
+        localStorage: {
+          getItem: (k) => (Object.prototype.hasOwnProperty.call(store, k) ? store[k] : null),
+          setItem: (k, v) => { store[k] = String(v); },
+          removeItem: (k) => { delete store[k]; }
+        },
+        history: { replaceState: () => {} },
+        navigator: { userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)' },
+        fetch: o.fetchImpl,
+        window: {
+          location: {
+            protocol: 'https:',
+            hostname: 'luthierlabs-suite.fly.dev',
+            origin: 'https://luthierlabs-suite.fly.dev',
+            pathname: '/',
+            search: o.search || '',
+            hash: o.hash || ''
+          },
+          innerWidth: 1280,
+          addEventListener: (ev, fn) => { (winListeners[ev] = winListeners[ev] || []).push(fn); }
+        },
+        document: {
+          body,
+          documentElement: { clientWidth: 1280 },
+          getElementById: (id) => byId[id] || null,
+          querySelector: () => null,
+          querySelectorAll: (sel) => (sel === '.dl-btn' ? allDlBtns : []),
+          createElement: (tag) => {
+            const node = makeEl('', tag);
+            Object.defineProperty(node, 'className', {
+              get: () => node._cn || '',
+              set: (v) => { node._cn = String(v || ''); }
+            });
+            return node;
+          },
+          addEventListener: (ev, fn) => { (docListeners[ev] = docListeners[ev] || []).push(fn); }
+        }
+      };
+      sandbox.window.document = sandbox.document;
+      vm.runInNewContext(scriptMatches[0][1], sandbox);
+      vm.runInNewContext(scriptMatches[1][1], sandbox);
+      return { sandbox, byId, store, docListeners, makeEl };
+    }
+
+    // P25-39 (BETA-05): ?playbeta=1 + rejected fetch still rewrites all 6 cards synchronously & shows offline retry + toast
+    const offEnv = createBetaHubVmEnv({
+      search: '?playbeta=1',
+      fetchImpl: () => Promise.reject(new Error('network offline'))
+    });
+    for (const [cid, expectedPkg] of [
+      ['guitarforge', 'com.luthierlab.wiring'],
+      ['toneforge', 'com.luthierlab.toneforge'],
+      ['fretforge', 'com.luthierlab.guitartutor'],
+      ['strobe', 'io.precisionstrobe.tuner'],
+      ['studio', 'com.luthierlab.studio'],
+      ['luthiereq', 'com.luthierlab.luthiereq']
+    ]) {
+      const btn = offEnv.byId[cid]._dlBtn;
+      assert.strictEqual(btn.getAttribute('data-play-redirect'), '1', `P25-39: ${cid} must have data-play-redirect=1 synchronously`);
+      assert.strictEqual(btn.href, `https://play.google.com/apps/testing/${expectedPkg}`, `P25-39: ${cid} must rewrite to Play URL synchronously`);
+      assert(/\.apk$/i.test(btn.getAttribute('data-direct-apk-url') || ''), `P25-39: ${cid} must preserve direct .apk URL in data-direct-apk-url`);
+    }
+    assert(offEnv.byId['play-beta-mode-pill'].textContent.includes('Play Store Redirect'));
+    assert.strictEqual(offEnv.byId['dev-direct-apk-drawer'].style.display, 'block');
+    assert(offEnv.byId['dev-direct-apk-links'].innerHTML.includes('LuthierEQ-v1.0.0.apk'));
+
+    await new Promise((r) => setImmediate(r));
+    assert.strictEqual(offEnv.byId['suite-status-summary'].hidden, false, 'P25-39: offline fetch failure must unhide #suite-status-summary');
+    assert(offEnv.byId['suite-status-summary'].innerHTML.includes('retry-manifest-btn'), 'P25-39: offline summary must render Retry button');
+    // Clicking Updates while offline displays helpful toast
+    offEnv.docListeners.click.forEach((fn) => fn({ target: offEnv.byId['open-all-updates-btn'] }));
+    assert(/offline/i.test(offEnv.byId['share-toast'].textContent), 'P25-39: clicking Updates offline must show toast feedback');
+
+    // P25-40 (BETA-06): isNewer() for LUTHIER_EQ vc=1, vc=2, sw=2 vs 3, Play click ledger guard & Escape/Enter a11y
+    const sampleManForP40 = {
+      schema: 'luthierlabs-beta-manifest/v1',
+      updatedAt: '2026-12-21T05:38:36Z',
+      apps: {
+        GUITARFORGE: {
+          version: '1.1.0',
+          apkUrl: 'https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk',
+          sha256: '9265d4392f54',
+          sizeMb: '9.46',
+          releaseSeq: 112,
+          androidVersionCode: 2226,
+          swBuild: 898,
+          updatedAt: '2026-12-21T05:34:57Z',
+          releaseHistory: [{ seq: 112, androidVersionCode: 2226, swBuild: 898, sha256: '9265d4392f54', updatedAt: '2026-12-21T05:34:57Z', notes: ['GF current'] }]
+        },
+        LUTHIER_EQ: {
+          version: '1.0.0',
+          apkUrl: 'https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierEQ-v1.0.0.apk',
+          sha256: '848306c85219',
+          sizeMb: '3.43',
+          releaseSeq: 1,
+          androidVersionCode: 1,
+          swBuild: 3,
+          updatedAt: '2026-12-21T05:38:36Z',
+          releaseHistory: [{ seq: 1, androidVersionCode: 1, swBuild: 3, sha256: '848306c85219', updatedAt: '2026-12-21T05:38:36Z', notes: ['LEQ current'] }]
+        },
+        SOUNDFORGE_EQ: {
+          version: '1.0.0',
+          retired: true,
+          retiredInto: 'LUTHIER_EQ',
+          apkUrl: 'https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierEQ-v1.0.0.apk',
+          hubAnchorUrl: 'https://luthierlabs-suite.fly.dev/#luthiereq',
+          sha256: 'd5cf0ba2c7bc',
+          releaseSeq: 1,
+          androidVersionCode: 1,
+          swBuild: 2,
+          updatedAt: '2026-12-21T04:18:19Z',
+          releaseHistory: [{ seq: 1, androidVersionCode: 1, swBuild: 2, sha256: 'd5cf0ba2c7bc', updatedAt: '2026-12-21T04:18:19Z', notes: ['Retired SF'] }]
+        },
+        EARFORGE: {
+          version: '1.1.0',
+          retired: true,
+          retiredInto: 'FRETFORGE',
+          apkUrl: 'https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk',
+          hubAnchorUrl: 'https://luthierlabs-suite.fly.dev/#fretforge',
+          sha256: '5c0edcf9e009',
+          releaseSeq: 10,
+          androidVersionCode: 2050,
+          swBuild: 99,
+          updatedAt: '2026-12-10T00:00:00Z',
+          releaseHistory: [{ seq: 10, androidVersionCode: 2050, swBuild: 99, sha256: '5c0edcf9e009', updatedAt: '2026-12-10T00:00:00Z', notes: ['Retired EF'] }]
+        }
+      },
+      upcomingUpdates: {
+        totalItems: 1,
+        apps: {
+          LUTHIER_EQ: {
+            targetSwBuild: 4,
+            items: [{ tag: 'EQ', title: 'Next EQ build', detail: 'Preview' }]
+          }
+        }
+      }
+    };
+
+    // (a) ?installed=LEQ:1: (no swBuild) -> UP_TO_DATE; ?installed=GF:2: (debug vc<2000 on CI app) -> UNKNOWN
+    const envEqCur = createBetaHubVmEnv({
+      search: '?installed=GF:2:,LEQ:1:',
+      fetchImpl: () => Promise.resolve({ ok: true, json: () => Promise.resolve(sampleManForP40) })
+    });
+    await new Promise((r) => setImmediate(r));
+    assert(envEqCur.byId.luthiereq._getStatusHost().innerHTML.includes('Up to Date'), 'P25-40: ?installed=LEQ:1: must evaluate as UP_TO_DATE');
+    assert(!envEqCur.byId.guitarforge._getStatusHost().innerHTML.includes('Behind'), 'P25-40: debug vc=2 on CI-numbered GF must stay ignored (not BEHIND)');
+
+    // (b) vc=1 vs vc=2 (same swBuild) -> BEHIND
+    const manVc2 = JSON.parse(JSON.stringify(sampleManForP40));
+    manVc2.apps.LUTHIER_EQ.androidVersionCode = 2;
+    manVc2.apps.LUTHIER_EQ.releaseHistory.push({ seq: 2, androidVersionCode: 2, swBuild: 3, sha256: 'newvc2sha000', updatedAt: '2026-12-22T00:00:00Z', notes: ['Native vc2'] });
+    const envEqVc2 = createBetaHubVmEnv({
+      search: '?installed=LEQ:1:3',
+      fetchImpl: () => Promise.resolve({ ok: true, json: () => Promise.resolve(manVc2) })
+    });
+    await new Promise((r) => setImmediate(r));
+    assert(envEqVc2.byId.luthiereq._getStatusHost().innerHTML.includes('1 Update Behind'), 'P25-40: LEQ vc=1 vs manifest vc=2 must be BEHIND');
+
+    // (c) vc=1,sw=2 vs vc=1,sw=3 -> BEHIND
+    const envEqSw2 = createBetaHubVmEnv({
+      search: '?installed=LEQ:1:2',
+      fetchImpl: () => Promise.resolve({ ok: true, json: () => Promise.resolve(sampleManForP40) })
+    });
+    await new Promise((r) => setImmediate(r));
+    assert(envEqSw2.byId.luthiereq._getStatusHost().innerHTML.includes('1 Update Behind'), 'P25-40: LEQ vc=1,sw=2 vs sw=3 must be BEHIND');
+
+    // (d) Play redirect click with GROUP_JOINED_KEY='1' must NOT write LEDGER_KEY; without it opens gate modal, Escape closes it
+    const envPlayJoined = createBetaHubVmEnv({
+      search: '?playbeta=1',
+      localStorage: { ll_beta_group_joined_v1: '1' },
+      fetchImpl: () => Promise.resolve({ ok: true, json: () => Promise.resolve(sampleManForP40) })
+    });
+    await new Promise((r) => setImmediate(r));
+    envPlayJoined.byId.luthiereq._dlBtn.dispatchEvent('click');
+    assert.strictEqual(envPlayJoined.store.ll_beta_hub_dl_ledger_v1, undefined, 'P25-40: Play redirect click must NOT pollute LEDGER_KEY');
+
+    const envPlayGate = createBetaHubVmEnv({
+      search: '?playbeta=1',
+      fetchImpl: () => Promise.resolve({ ok: true, json: () => Promise.resolve(sampleManForP40) })
+    });
+    await new Promise((r) => setImmediate(r));
+    const clickEv = envPlayGate.byId.luthiereq._dlBtn.dispatchEvent('click');
+    assert.strictEqual(clickEv.defaultPrevented, true);
+    assert(envPlayGate.byId['play-beta-gate-modal'], 'P25-40: unjoined Play click must open #play-beta-gate-modal');
+    envPlayGate.docListeners.keydown.forEach((fn) => fn({ key: 'Escape' }));
+    assert.strictEqual(envPlayGate.byId['play-beta-gate-modal'], undefined, 'P25-40: Escape must close #play-beta-gate-modal');
+
+    // (e) Enter/Space on .upcoming-card-strip[data-upcoming-app] opens upcoming modal
+    const fakeUpStrip = envPlayGate.makeEl('', 'DIV', { classes: ['upcoming-card-strip'], attrs: { 'data-upcoming-app': 'LUTHIER_EQ' } });
+    let enterPrevented = false;
+    envPlayGate.docListeners.keydown.forEach((fn) => fn({ key: 'Enter', target: fakeUpStrip, preventDefault() { enterPrevented = true; } }));
+    assert.strictEqual(enterPrevented, true);
+    assert(envPlayGate.byId['wn-history'] && envPlayGate.byId['wn-history'].innerHTML.includes('Next EQ build'),
+      'P25-40: Enter on .upcoming-card-strip must open upcoming modal');
+
+    // P25-42 (BETA-08): Retired entries have valid hubAnchorUrl/apkUrl, no 🆕 Latest badge, & 6-app copy clean
+    assert.strictEqual(realManifest.apps.EARFORGE.hubAnchorUrl, 'https://luthierlabs-suite.fly.dev/#fretforge');
+    assert.strictEqual(realManifest.apps.EARFORGE.apkUrl, realManifest.apps.FRETFORGE.apkUrl);
+    assert.strictEqual(realManifest.apps.SOUNDFORGE_EQ.hubAnchorUrl, 'https://luthierlabs-suite.fly.dev/#luthiereq');
+    assert.strictEqual(realManifest.apps.SOUNDFORGE_EQ.apkUrl, realManifest.apps.LUTHIER_EQ.apkUrl);
+    for (const [id, app] of Object.entries(realManifest.apps)) {
+      if (!app || !app.retired) continue;
+      const hashPart = String(app.hubAnchorUrl || '').split('#')[1] || '';
+      assert(hashPart && realIndexHtml.includes(`id="${hashPart}"`), `P25-42: retired ${id} hubAnchorUrl #${hashPart} must exist in index.html`);
+    }
+
+    // Verify combinedHistoryOf does NOT tag retired SOUNDFORGE_EQ / EARFORGE with 🆕 Latest
+    envPlayGate.docListeners.click.forEach((fn) => fn({ target: envPlayGate.byId['open-all-updates-btn'] }));
+    const histHtml = envPlayGate.byId['wn-history'].innerHTML;
+    assert(histHtml.includes('All 6 Suite Apps + Windows PC'), 'P25-42: combined history title must reflect 6 apps');
+    const entryBlocks = histHtml.split('<div class="wn-hist-entry').slice(1);
+    const sfBlock = entryBlocks.find((b) => b.includes('SoundForge EQ'));
+    const efBlock = entryBlocks.find((b) => b.includes('EarForge'));
+    const leqBlock = entryBlocks.find((b) => b.includes('LuthierEQ'));
+    assert(sfBlock && !sfBlock.includes('wn-chip latest'), 'P25-42: retired SoundForge EQ must NOT render 🆕 Latest chip');
+    assert(efBlock && !efBlock.includes('wn-chip latest'), 'P25-42: retired EarForge must NOT render 🆕 Latest chip');
+    assert(leqBlock && leqBlock.includes('wn-chip latest'), 'P25-42: active LuthierEQ must render 🆕 Latest chip');
+
+    // Verify 6-app copy updates while preserving Windows 5-app pillar copy & legacy uninstall note
+    assert(realIndexHtml.includes('<h1>LuthierLabs 6-App Suite — Windows PC &amp; Android Beta (v1.1.0)</h1>'));
+    assert(realIndexHtml.includes('58 Multi-Instrument Drills'));
+    assert(realIndexHtml.includes('48-Device AutoEQ'));
+    assert(realIndexHtml.includes('All 6 live Web PWAs'));
+    assert(realIndexHtml.includes('Windows 10/11 PC Workstation (All 5 Apps)'), 'P25-42: Windows 5-app pillar copy must remain intact');
+    assert(realIndexHtml.includes('Uninstall all 5 earlier Beta apps together once') && realIndexHtml.includes('LL EarForge'),
+      'P25-42: legacy pre-cutover uninstall note must remain intact');
+
+    const readmeTxt = fs.readFileSync(path.join(BETA_ROOT, 'README.md'), 'utf8');
+    assert(readmeTxt.includes('LuthierEQ-v1.0.0.apk') && readmeTxt.includes('LLabsSTUDIO-v1.1.0.apk') && !readmeTxt.includes('EarForge-GoldenEarGym-v1.1.0.apk'),
+      'P25-42: README.md must list all 6 current APKs and omit retired EarForge APK');
+
+    ok('Pass-25 P25-39/40/42 (BETA-05/06/08): Play Beta boot resilience, low-VC isNewer, ledger/a11y guards & 6-app copy/retired alignment');
   }
 
   console.log(`\n[fly-edge-server.test] ALL ${passed} TEST GROUPS PASSED!`);

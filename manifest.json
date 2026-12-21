@@ -2663,8 +2663,8 @@
       "retired": true,
       "retiredInto": "FRETFORGE",
       "retiredNote": "EarForge now lives inside FretForge as the Ear Gym.",
-      "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/EarForge-GoldenEarGym-v1.1.0.apk",
-      "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#earforge",
+      "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
+      "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
       "sha256": "5c0edcf9e009",
       "sizeMb": "10.31",
       "releaseHistory": [
@@ -3814,7 +3814,7 @@
       "retired": true,
       "retiredInto": "LUTHIER_EQ",
       "retiredNote": "SoundForge EQ has been rebranded to LuthierEQ (/luthiereq/).",
-      "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/SoundForge-EQ-v1.0.0.apk",
+      "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierEQ-v1.0.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#luthiereq",
       "sha256": "d5cf0ba2c7bc",
       "sizeMb": "3.39",
@@ -3856,7 +3856,7 @@
       "swBuild": 3,
       "updatedAt": "2026-12-21T05:38:36Z",
       "whatsNew": [
-        "LuthierEQ v1.0.0 (com.luthierlab.luthiereq): 10-15 band sample-rate-invariant (44.1-192 kHz) Parametric EQ with Simple 5-slider + 8 Genre Cards default mode, 1-tap 2D interactive Bode editor & smart 160-point anti-clippi",
+        "LuthierEQ v1.0.0 (com.luthierlab.luthiereq): 10-15 band 44.1-192 kHz Parametric EQ with Simple 5-slider + 8 Genre Cards default mode, 1-tap 2D interactive Bode editor & smart 160-point anti-clipping auto-preamp",
         "48-device AutoEQ catalog with instant search & category chips, per-device auto-switching (1.2s zero-zipper morph), Safe Bluetooth Overdrive (+15 dB w/ -0.5 dBFS limiter) & battery-resilient 25s idle Android HAL standby",
         "Signed Beta Android APK (v1.0.0 vc1) and shared-origin offline PWA live at /luthiereq/ (with HTTP 301 redirect from /soundforge-eq/)"
       ],
@@ -3870,7 +3870,7 @@
           "sizeMb": "3.43",
           "updatedAt": "2026-12-21T05:38:36Z",
           "notes": [
-            "LuthierEQ v1.0.0 (com.luthierlab.luthiereq): 10-15 band sample-rate-invariant (44.1-192 kHz) Parametric EQ with Simple 5-slider + 8 Genre Cards default mode, 1-tap 2D interactive Bode editor & smart 160-point anti-clippi",
+            "LuthierEQ v1.0.0 (com.luthierlab.luthiereq): 10-15 band 44.1-192 kHz Parametric EQ with Simple 5-slider + 8 Genre Cards default mode, 1-tap 2D interactive Bode editor & smart 160-point anti-clipping auto-preamp",
             "48-device AutoEQ catalog with instant search & category chips, per-device auto-switching (1.2s zero-zipper morph), Safe Bluetooth Overdrive (+15 dB w/ -0.5 dBFS limiter) & battery-resilient 25s idle Android HAL standby",
             "Signed Beta Android APK (v1.0.0 vc1) and shared-origin offline PWA live at /luthiereq/ (with HTTP 301 redirect from /soundforge-eq/)"
           ]

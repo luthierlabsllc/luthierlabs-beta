@@ -127,11 +127,21 @@ function inspectApk(apkPath) {
   };
 }
 
+function truncateOnWordBoundary(raw, maxLen) {
+  const limit = Number.isFinite(+maxLen) && +maxLen > 0 ? +maxLen : MAX_NOTE_LEN;
+  const s = String(raw || '').replace(/\s+/g, ' ').trim();
+  if (s.length <= limit) return s;
+  const slice = s.slice(0, Math.max(1, limit - 1));
+  const lastSpace = slice.lastIndexOf(' ');
+  const cut = lastSpace >= Math.floor(limit * 0.5) ? slice.slice(0, lastSpace) : slice;
+  return cut.replace(/[,;:\-–—(&\s]+$/, '').trim() + '…';
+}
+
 function cleanNotes(list) {
   const seen = new Set();
   const out = [];
   for (const raw of (Array.isArray(list) ? list : [])) {
-    const s = String(raw || '').replace(/\s+/g, ' ').trim().slice(0, MAX_NOTE_LEN);
+    const s = truncateOnWordBoundary(raw, MAX_NOTE_LEN);
     if (!s) continue;
     const key = s.toLowerCase();
     if (seen.has(key)) continue;
@@ -140,6 +150,53 @@ function cleanNotes(list) {
     if (out.length >= MAX_NOTES) break;
   }
   return out;
+}
+
+function normalizeCuratedAppItems(rawEntry) {
+  if (!rawEntry) return [];
+  if (Array.isArray(rawEntry)) {
+    return rawEntry
+      .map((it) => {
+        if (typeof it === 'string') {
+          const title = it.replace(/\s+/g, ' ').trim();
+          return title ? { tag: '', title, detail: '' } : null;
+        }
+        if (!it || typeof it !== 'object') return null;
+        const tag = String(it.tag || '').replace(/\s+/g, ' ').trim();
+        const title = String(it.title || '').replace(/\s+/g, ' ').trim();
+        const detail = String(it.detail || '').replace(/\s+/g, ' ').trim();
+        if (!title && !detail) return null;
+        return { tag, title, detail };
+      })
+      .filter(Boolean);
+  }
+  if (typeof rawEntry === 'object') {
+    const defaultTag = String(rawEntry.tag || 'QUEUED UPDATE').replace(/\s+/g, ' ').trim();
+    if (Array.isArray(rawEntry.details) && rawEntry.details.length) {
+      return rawEntry.details
+        .map((d) => {
+          if (typeof d === 'string') {
+            const text = d.replace(/\s+/g, ' ').trim();
+            return text ? { tag: defaultTag, title: text, detail: '' } : null;
+          }
+          if (d && typeof d === 'object') {
+            const tag = String(d.tag || defaultTag).replace(/\s+/g, ' ').trim();
+            const title = String(d.title || '').replace(/\s+/g, ' ').trim();
+            const detail = String(d.detail || '').replace(/\s+/g, ' ').trim();
+            if (!title && !detail) return null;
+            return { tag, title, detail };
+          }
+          return null;
+        })
+        .filter(Boolean);
+    }
+    const fallbackTitle = String(rawEntry.title || '').replace(/\s+/g, ' ').trim();
+    const fallbackDetail = String(rawEntry.detail || '').replace(/\s+/g, ' ').trim();
+    if (fallbackTitle || fallbackDetail) {
+      return [{ tag: defaultTag, title: fallbackTitle, detail: fallbackDetail }];
+    }
+  }
+  return [];
 }
 
 function cleanCommitSubject(subject) {
@@ -181,15 +238,15 @@ function readCuratedUpcomingNotes(appId, detailsObj) {
       .filter(Boolean);
     if (fromHl.length) return cleanNotes(fromHl);
     const combined = [];
-    for (const items of Object.values(apps)) {
-      if (!Array.isArray(items)) continue;
-      for (const it of items) {
+    for (const rawItems of Object.values(apps)) {
+      const normalized = normalizeCuratedAppItems(rawItems);
+      for (const it of normalized) {
         if (it && it.title) combined.push(it.title);
       }
     }
     return cleanNotes(combined);
   }
-  const items = Array.isArray(apps[appId]) ? apps[appId] : [];
+  const items = normalizeCuratedAppItems(apps[appId]);
   return cleanNotes(items.map((it) => {
     if (!it) return '';
     const t = String(it.title || '').trim();
@@ -307,20 +364,72 @@ function detectPluginVersion() {
 }
 
 function inspectPluginZip(zipPath) {
+  const stat = fs.statSync(zipPath);
   const buf = fs.readFileSync(zipPath);
   const fullSha = crypto.createHash('sha256').update(buf).digest('hex');
   return {
     sha256: fullSha.slice(0, 12),
     sha256Full: fullSha,
     sizeMb: (buf.length / 1048576).toFixed(2),
-    version: detectPluginVersion()
+    version: detectPluginVersion(),
+    mtimeMs: stat.mtimeMs
   };
 }
 
-function applyPluginZipInfo(manifest, osKey, meta, info, stampIso) {
+function detectBinaryMtimeDowngrade(existing, manifest, info) {
+  if (!existing || !info) return null;
+  if (!existing.sha256 || !info.sha256 || existing.sha256 === info.sha256) return null;
+  if (!Number.isFinite(info.mtimeMs)) return null;
+  const refIso = existing.updatedAt || (manifest && manifest.updatedAt) || '';
+  const refMs = Date.parse(refIso);
+  if (!Number.isFinite(refMs)) return null;
+  if (info.mtimeMs < refMs) {
+    const fileMtimeIso = new Date(info.mtimeMs).toISOString().replace(/\.\d{3}Z$/, 'Z');
+    return {
+      fileMtimeIso,
+      manifestUpdatedAt: refIso,
+      reason: `file mtime ${fileMtimeIso} predates published ${refIso}`
+    };
+  }
+  return null;
+}
+
+function detectApkDowngrade(app, info) {
+  if (!app || !info) return null;
+  const history = Array.isArray(app.releaseHistory) ? app.releaseHistory : [];
+  const last = history[history.length - 1];
+  if (last && last.sha256 && info.sha256 && last.sha256 === info.sha256) return null;
+  if (!last && app.sha256 && info.sha256 && app.sha256 === info.sha256) return null;
+  const curVc = Number(app.androidVersionCode) > 0
+    ? Number(app.androidVersionCode)
+    : (last && Number(last.androidVersionCode) > 0 ? Number(last.androidVersionCode) : 0);
+  const newVc = Number(info.androidVersionCode) > 0 ? Number(info.androidVersionCode) : 0;
+  const curSw = Number(app.swBuild) > 0
+    ? Number(app.swBuild)
+    : (last && Number(last.swBuild) > 0 ? Number(last.swBuild) : 0);
+  const newSw = Number(info.swBuild) > 0 ? Number(info.swBuild) : 0;
+  const reasons = [];
+  if (curVc > 0 && newVc > 0 && newVc < curVc) {
+    reasons.push(`androidVersionCode ${newVc} < published ${curVc}`);
+  }
+  if (curSw > 0 && newSw > 0 && newSw < curSw) {
+    reasons.push(`swBuild v${newSw} < published v${curSw}`);
+  }
+  if (!reasons.length) return null;
+  return { curVc, newVc, curSw, newSw, reason: reasons.join(', ') };
+}
+
+function applyPluginZipInfo(manifest, osKey, meta, info, stampIso, opts) {
   if (!manifest.plugins || typeof manifest.plugins !== 'object') manifest.plugins = {};
   const existing = (manifest.plugins[osKey] && typeof manifest.plugins[osKey] === 'object') ? manifest.plugins[osKey] : {};
   if (existing.sha256 === info.sha256 && (!info.sha256Full || existing.sha256Full === info.sha256Full)) return false;
+  const mtimeDowngrade = detectBinaryMtimeDowngrade(existing, manifest, info);
+  if (mtimeDowngrade && !(opts && opts.allowDowngrade)) {
+    const err = new Error(`Refusing stale plugin archive for ${osKey} (${mtimeDowngrade.reason}). Pass --allow-downgrade to override.`);
+    err.code = 'BINARY_DOWNGRADE_REJECTED';
+    err.downgrade = mtimeDowngrade;
+    throw err;
+  }
   manifest.plugins[osKey] = {
     version: info.version,
     label: meta.label,
@@ -334,6 +443,7 @@ function applyPluginZipInfo(manifest, osKey, meta, info, stampIso) {
 }
 
 function inspectDesktopExe(exePath) {
+  const stat = fs.statSync(exePath);
   const buf = fs.readFileSync(exePath);
   const verMatch = path.basename(exePath).match(/-v(\d+\.\d+\.\d+)/);
   const fullSha = crypto.createHash('sha256').update(buf).digest('hex');
@@ -341,11 +451,12 @@ function inspectDesktopExe(exePath) {
     sha256: fullSha.slice(0, 12),
     sha256Full: fullSha,
     sizeMb: (buf.length / 1048576).toFixed(2),
-    version: verMatch ? verMatch[1] : '1.1.0'
+    version: verMatch ? verMatch[1] : '1.1.0',
+    mtimeMs: stat.mtimeMs
   };
 }
 
-function applyDesktopExeInfo(manifest, info, notes, stampIso, exeUrl) {
+function applyDesktopExeInfo(manifest, info, notes, stampIso, exeUrl, opts) {
   if (!manifest.desktop || typeof manifest.desktop !== 'object') manifest.desktop = {};
   const win = (manifest.desktop.win && typeof manifest.desktop.win === 'object') ? manifest.desktop.win : {};
   const history = Array.isArray(win.releaseHistory) ? win.releaseHistory.slice() : [];
@@ -358,6 +469,13 @@ function applyDesktopExeInfo(manifest, info, notes, stampIso, exeUrl) {
       return true;
     }
     return false;
+  }
+  const mtimeDowngrade = detectBinaryMtimeDowngrade(win, manifest, info);
+  if (mtimeDowngrade && !(opts && opts.allowDowngrade)) {
+    const err = new Error(`Refusing stale desktop installer (${mtimeDowngrade.reason}). Pass --allow-downgrade to override.`);
+    err.code = 'BINARY_DOWNGRADE_REJECTED';
+    err.downgrade = mtimeDowngrade;
+    throw err;
   }
   const seq = (last && Number.isFinite(+last.seq)) ? (+last.seq + 1) : (Number.isFinite(+win.seq) ? (+win.seq + 1) : 1);
   history.push({
@@ -382,7 +500,7 @@ function applyDesktopExeInfo(manifest, info, notes, stampIso, exeUrl) {
   return true;
 }
 
-function applyApkInfoToApp(app, info, notes, stampIso) {
+function applyApkInfoToApp(app, info, notes, stampIso, opts) {
   const history = Array.isArray(app.releaseHistory) ? app.releaseHistory.slice() : [];
   const last = history[history.length - 1];
   if (last && last.sha256 === info.sha256) {
@@ -392,6 +510,13 @@ function applyApkInfoToApp(app, info, notes, stampIso) {
       return true;
     }
     return false;
+  }
+  const downgrade = detectApkDowngrade(app, info);
+  if (downgrade && !(opts && opts.allowDowngrade)) {
+    const err = new Error(`Refusing APK downgrade (${downgrade.reason}). Pass allowDowngrade: true / --allow-downgrade to override.`);
+    err.code = 'APK_DOWNGRADE_REJECTED';
+    err.downgrade = downgrade;
+    throw err;
   }
   const seq = (last && Number.isFinite(+last.seq)) ? (+last.seq + 1) : 1;
   history.push({
@@ -466,11 +591,12 @@ function refreshIndexHtml(html, manifest) {
 }
 
 function parseArgs(argv) {
-  const args = { apkDir: '', notes: '', dryRun: false };
+  const args = { apkDir: '', notes: '', dryRun: false, allowDowngrade: false };
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--apk-dir') args.apkDir = argv[++i];
     else if (argv[i] === '--notes') args.notes = argv[++i];
     else if (argv[i] === '--dry-run') args.dryRun = true;
+    else if (argv[i] === '--allow-downgrade') args.allowDowngrade = true;
   }
   return args;
 }
@@ -478,7 +604,7 @@ function parseArgs(argv) {
 function main() {
   const args = parseArgs(process.argv.slice(2));
   if (!args.apkDir) {
-    console.error('Usage: node scripts/sync-manifest.js --apk-dir <dir> [--notes notes.json] [--dry-run]');
+    console.error('Usage: node scripts/sync-manifest.js --apk-dir <dir> [--notes notes.json] [--dry-run] [--allow-downgrade]');
     process.exit(2);
   }
   const manifest = JSON.parse(fs.readFileSync(MANIFEST_PATH, 'utf8'));
@@ -500,7 +626,7 @@ function main() {
       continue;
     }
     const info = inspectApk(apkPath);
-    if (applyApkInfoToApp(app, info, notesForApp(notesMap, appId, { autoResolve: true, manifest, upcomingDetails }), stampIso)) {
+    if (applyApkInfoToApp(app, info, notesForApp(notesMap, appId, { autoResolve: true, manifest, upcomingDetails }), stampIso, { allowDowngrade: args.allowDowngrade })) {
       changed.push(appId);
       if (manifest.upcomingUpdates && manifest.upcomingUpdates.apps && manifest.upcomingUpdates.apps[appId]) {
         const stg = manifest.upcomingUpdates.apps[appId];
@@ -519,7 +645,7 @@ function main() {
   const winExePath = path.join(args.apkDir, winFileName);
   if (fs.existsSync(winExePath)) {
     const winInfo = inspectDesktopExe(winExePath);
-    if (applyDesktopExeInfo(manifest, winInfo, notesForApp(notesMap, 'DESKTOP_WIN', { autoResolve: true, manifest, upcomingDetails }), stampIso, existingWinUrl || DEFAULT_WIN_EXE_URL)) {
+    if (applyDesktopExeInfo(manifest, winInfo, notesForApp(notesMap, 'DESKTOP_WIN', { autoResolve: true, manifest, upcomingDetails }), stampIso, existingWinUrl || DEFAULT_WIN_EXE_URL, { allowDowngrade: args.allowDowngrade })) {
       const winObj = manifest.desktop.win;
       changed.push('DESKTOP_WIN');
       console.log(`+ DESKTOP_WIN: seq ${winObj.seq} · v${winObj.version} · ${winInfo.sizeMb} MB · ${winInfo.sha256}`);
@@ -537,7 +663,7 @@ function main() {
       continue;
     }
     const pInfo = inspectPluginZip(zipPath);
-    if (applyPluginZipInfo(manifest, osKey, meta, pInfo, stampIso)) {
+    if (applyPluginZipInfo(manifest, osKey, meta, pInfo, stampIso, { allowDowngrade: args.allowDowngrade })) {
       changed.push('PLUGINS_' + osKey.toUpperCase());
       console.log(`+ PLUGINS_${osKey.toUpperCase()}: v${pInfo.version} · ${pInfo.sizeMb} MB · ${pInfo.sha256}`);
     } else {
@@ -587,6 +713,11 @@ module.exports = {
   PLUGIN_ARCHIVES,
   inspectPluginZip,
   applyPluginZipInfo,
+  truncateOnWordBoundary,
+  normalizeCuratedAppItems,
+  readCuratedUpcomingNotes,
+  detectApkDowngrade,
+  detectBinaryMtimeDowngrade,
   cleanNotes,
   cleanCommitSubject,
   resolveAutoNotesForApp,
