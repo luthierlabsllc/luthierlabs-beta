@@ -1,62 +1,7 @@
 {
-  "releaseWindow": "Pass-29 Suite & LuthierEQ Hardening Wave",
+  "releaseWindow": "Queued for Next Build Wave",
   "highlightsTitle": "PASS-29 CNC / CAM / PCB / FRONTIER LABS, DSP FINITE HARDENING & LUTHIEREQ BRIDGE FIXES",
   "summary": "45 verified Pass-29 fixes across all 5 LuthierLabs Suite apps and LuthierEQ: P0 shop-floor safety fixes for Zank tapered inlay female/male pocket clearing, PCB ground-plane trace clearance & aperture unification, Precamber A180/LH neck CNC & GRBL comment sanitization, and ShadowCMM negative caul chirality reflection + ball-nose stepover; P1/P2 fixes across Class-A surfacing, watertight pickguard STLs, multi-layer SMD PCB export, wolf-damper pocketing, LH STEP, NAM-A2 grouped/FiLM inference, 2D offset loop pruning, Barkhausen stability & ESP32 PID anti-windup, LAN CSRF/StudioMesh LLMON1_MONITOR_REF, DAW/Speaker/Poly-Hex/Strobe/Highway/Decloner finite guards, and LuthierEQ morpher/headroom/Android bridge sync.",
-  "latestHighlights": [
-    "GuitarForge: Fixed Zank female bevel/flat clearing & male blank waste pocket, PCB G36/G37 non-GND trace clearance + unified %ADD apertures + multi-layer SMD isolation/DRC/KiCad/CPL/.GBP, Precamber A180/LH neck CNC + holding tabs + GRBL comment cleanup, ShadowCMM caul X-mirror chirality & ball-nose stepover, Class-A ear-clipped caps & LH comfort bevels, watertight pickguard STLs, LH STEP, NAM-A2 grouped/FiLM strides, Barkhausen unwrap, ESP32 PID anti-windup, LAN POST /rig-bank CSRF guard & LLMON1_MONITOR_REF StudioMesh routing",
-    "ToneForge & LLabsSTUDIO: Hardened Mastering Bus, BS.1770 LUFS, Windowed-Sinc Resampler, WSOLA, DI Hum Rescue, Speaker Cone TPT, Poly-Hex pitch/worklet bypass, Talkbox WAV encoding, Decloner non-finite frequencies, Workstation hashchange cleanup, and VST sidecar parameter/stale-child guards",
-    "FretForge: Fixed Highway harmonic/timing & Polyphonic Chord X-Ray NaN false-PASS bugs, Poly-Hex worklet bypass, Bark/Optical-Biomech finite & zeroize guards, and Co-Lead WAV clamp",
-    "Precision Strobe: Hardened Poly 6-Strobe I/Q matrix against NaN latching, rejected non-finite intonation/spectrum/sustain/Plek/neck-curve inputs, and escaped PiP SVG attackPhase text",
-    "LuthierEQ: Fixed device-switch morpher re-entrancy race, finite clamp/auto-preamp headroom/PCM16 zero-click encoding, custom monitor deviceId preservation, top-level SFVW chunk decoding, worklet sampleRate validation, and Android effectControlChanged/standbyStateChanged listener parity"
-  ],
-  "apps": {
-    "GUITARFORGE": [
-      {
-        "title": "Zank Tapered Inlay & Relief Drop-Cutter Clearing (P0)",
-        "detail": "Added female bevel boundary + interior flat clearing and male exterior blank waste pocket in ll-vcarve-inlay-relief.js, plus spherical ball-nose drop-cutter & 1x1/RGBA bounds guards."
-      },
-      {
-        "title": "PCB Ground Pour Trace Clearance, Unified Apertures & Multi-Layer SMD (P0/P1)",
-        "detail": "Cleared same-layer non-GND traces inside %LPC*%, unified %ADD codes before G01*, honored b.groundPourLayer, stopped SMD drilling/opposite-layer milling, added Bottom SMD DRC/KiCad/CPL/.GBP/GBO + rigid move clamp + RFC 4180 CSV."
-      },
-      {
-        "title": "Precamber A180/LH Neck CNC, ShadowCMM Caul Chirality & Class-A/STEP/2D/ESP32 Fixes",
-        "detail": "Fixed Precamber A180 flip, OP 2B cutter-comp/tabs, LH twist mirror & GRBL comments; mirrored ShadowCMM negative caul chirality + ball-nose stepover; fixed Class-A ear-clipped caps & LH bevels, watertight pickguard STLs, wolf-damper pocket clearing, LH STEP, NAM-A2 FiLM/grouped inference, 2D offset pruning, Barkhausen unwrap, ESP32 PID anti-windup, Frontier token regexes, LAN CSRF & LLMON1_MONITOR_REF, Desktop/DirectML guards."
-      }
-    ],
-    "TONEFORGE": [
-      {
-        "title": "DAW Mastering, LUFS, WSOLA, DI Hum Rescue & Speaker Cone Finite Hardening",
-        "detail": "Prevented single-sample NaN/Infinity from latching Mastering Bus IIR, BS.1770 K-weighting, DI filtfilt hum rescue, or Speaker Cone TPT states; sanitized resampler, WSOLA, automation, Talkbox WAV PCM16, and Decloner non-finite frequencies."
-      },
-      {
-        "title": "Poly-Hex Worklet Bypass, Workstation Lifecycle & VST Sidecar Safety",
-        "detail": "Guarded Poly-Hex causal pitch tracker & worklet enabled:false bypass, cleaned up workstation hashchange/timer listeners on unmount/reset, and clamped VST sidecar params + stale-child exit/error races."
-      }
-    ],
-    "LLABS_STUDIO": [
-      {
-        "title": "Full Studio DAW DSP, Decloner, Workstation & VST Sidecar Parity",
-        "detail": "Byte-mirrored all Pass-29 Mastering/LUFS/WSOLA/DI-rescue, Speaker Cone TPT, Poly-Hex, Talkbox, Guitar Wall/Riff Shed/Drum/Binaural, Decloner, Workstation cleanup, and VST sidecar hardening fixes."
-      }
-    ],
-    "FRETFORGE": [
-      {
-        "title": "Highway, Polyphonic Chord X-Ray & Poly-Hex DSP Grading Hardening",
-        "detail": "Eliminated NaN/null false-100% PASS in gradeHarmonicTone and gradePolyphonicChordVoicing, fixed formatCountdownClock(Infinity), synced Poly-Hex worklet bypass, and hardened Bark, Optical-Biomech handedness zeroize & Co-Lead WAV clamps."
-      }
-    ],
-    "PRECISION_STROBE": [
-      {
-        "title": "Poly 6-Strobe Finite Stability, Intonation Advice & PiP SVG Escaping",
-        "detail": "Prevented Poly 6-Strobe I/Q matrix NaN latching, rejected non-finite inputs in intonation advice, harmonic spectrum, target/median, sustain T60, saddle setback & neck curve capture, and escaped PiP SVG attackPhase."
-      }
-    ],
-    "LUTHIER_EQ": [
-      {
-        "title": "Morpher Race, Auto-Preamp Headroom, Android Bridge Listeners & WAV Watermark Sync",
-        "detail": "Fixed createDeviceSwitchMorpher re-entrancy race, finite clamp/headroom/PCM16 zero-click encoding, custom monitor deviceId preservation, top-level SFVW decoding, worklet sampleRate clamp, and Android effectControlChanged/standbyStateChanged listener sync."
-      }
-    ]
-  }
+  "latestHighlights": [],
+  "apps": {}
 }

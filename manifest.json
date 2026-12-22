@@ -1,31 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-22T13:32:22Z",
+  "updatedAt": "2026-12-22T17:04:55Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "029426583d7a",
-      "sizeMb": "9.65",
+      "sha256": "7f106175ebff",
+      "sizeMb": "9.66",
       "releaseHistory": [
-        {
-          "seq": 68,
-          "androidVersionCode": 2176,
-          "swBuild": 854,
-          "sha256": "3489da589358",
-          "sizeMb": "8.38",
-          "updatedAt": "2026-12-13T00:19:08Z",
-          "notes": [
-            "Complete 22 CAD/Suite TODO items, unclipped 1:1 Headstock/Weight-Relief jigs, 3-mode QR Share & lazy-bytes audit hardening",
-            "Sync LL Future implementation backlog (9 CAD items + archive completed)",
-            "Suite: split LLabsSTUDIO DAW, fold EarForge into FretForge Ear Gym, retarget tours/launcher/desktop/release tooling",
-            "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill",
-            "Surface CPU/GPU hardware accelerator switch across Top Bezel, Studio Menu & Quartet Hub",
-            "Add spinning color-shift icon, live power-up fill & completion flash to Quartet Hub Sync and Refresh buttons"
-          ]
-        },
         {
           "seq": 69,
           "androidVersionCode": 2177,
@@ -667,41 +651,40 @@
             "Expanded GuitarForge SpotlightTour to 52 steps across 13 tracks + Store-Free Pro Preview adaptation, fixed `/plek` cross-host fallback, `/phototrace`, and Quartet Hub LAN defaultApp mapping",
             "Fixed P0 CLIMB/CONVENTIONAL lead-in arcs, G41/G42 exterior & interior pocket lead-in/winding, Step-1/Step-2 cutaway waterline clipping, left-handed weight-relief mirroring, STL/WebGL2/Parametric safety, and C++17…"
           ]
+        },
+        {
+          "seq": 118,
+          "androidVersionCode": 2232,
+          "swBuild": 905,
+          "sha256": "7f106175ebff",
+          "sha256Full": "7f106175ebff7dbd6cda675a667386871c575c0e2ef010cd2b4b87487b80977b",
+          "sizeMb": "9.66",
+          "updatedAt": "2026-12-22T17:04:55Z",
+          "notes": [
+            "Zank Tapered Inlay & Relief Drop-Cutter Clearing (P0)",
+            "PCB Ground Pour Trace Clearance, Unified Apertures & Multi-Layer SMD (P0/P1)",
+            "Precamber A180/LH Neck CNC, ShadowCMM Caul Chirality & Class-A/STEP/2D/ESP32 Fixes"
+          ]
         }
       ],
-      "releaseSeq": 117,
-      "androidVersionCode": 2231,
-      "swBuild": 904,
-      "updatedAt": "2026-12-22T13:32:22Z",
+      "releaseSeq": 118,
+      "androidVersionCode": 2232,
+      "swBuild": 905,
+      "updatedAt": "2026-12-22T17:04:55Z",
       "whatsNew": [
-        "Expanded GuitarForge SpotlightTour to 52 steps across 13 tracks + Store-Free Pro Preview adaptation, fixed `/plek` cross-host fallback, `/phototrace`, and Quartet Hub LAN defaultApp mapping",
-        "Fixed P0 CLIMB/CONVENTIONAL lead-in arcs, G41/G42 exterior & interior pocket lead-in/winding, Step-1/Step-2 cutaway waterline clipping, left-handed weight-relief mirroring, STL/WebGL2/Parametric safety, and C++17…"
+        "Zank Tapered Inlay & Relief Drop-Cutter Clearing (P0)",
+        "PCB Ground Pour Trace Clearance, Unified Apertures & Multi-Layer SMD (P0/P1)",
+        "Precamber A180/LH Neck CNC, ShadowCMM Caul Chirality & Class-A/STEP/2D/ESP32 Fixes"
       ],
-      "sha256Full": "029426583d7a97968ae1f3f1d48feed40a4f7ddd2fe94c6a9ef2292dc1e45bf2"
+      "sha256Full": "7f106175ebff7dbd6cda675a667386871c575c0e2ef010cd2b4b87487b80977b"
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "5d41803c5672",
+      "sha256": "4c0d3545264b",
       "sizeMb": "14.41",
       "releaseHistory": [
-        {
-          "seq": 50,
-          "androidVersionCode": 2094,
-          "swBuild": 551,
-          "sha256": "d8f948a86645",
-          "sizeMb": "11.47",
-          "updatedAt": "2026-12-13T01:41:55Z",
-          "notes": [
-            "Sync staged 1-app crossover indicators, Garage scale/gauge highlights & Clone My Guitar countdown + per-pickup capture",
-            "Add Pro-Tools DAW mixing/handoff, streamlined ToneForge Quick Setups/Knob-Bar/Dual-Amp, de-clicked DrumForge & 3-mode QR Share",
-            "ToneForge: host-gate DAW lenses to LLabsSTUDIO, add Record & Mix in LLabsSTUDIO handoff",
-            "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill",
-            "Surface CPU/GPU hardware accelerator switch in Top Bezel, Studio Menu & Vellum modal",
-            "Add spinning color-shift icon, power-up charge fill & completion flash to Refresh and Sync buttons"
-          ]
-        },
         {
           "seq": 51,
           "androidVersionCode": 2095,
@@ -1353,41 +1336,38 @@
             "Expanded ToneForge SpotlightTour to 30 steps across 10 tracks, fixed `/playmode` sync & mid-tour phone orientation guard, closed Store-Free Lab Drawer bypass, and hardened ModelVault IDB/OPFS persistence",
             "Fixed 192 kHz FX buffer/bitmask reallocation, NaN IR/trim/delay recovery, FiLM resize & small-block SRC latch, C++ UPOLS IR-swap reset, LLMON1_ monitorEnabled:false override, and TAB A/B audition alignment"
           ]
+        },
+        {
+          "seq": 100,
+          "androidVersionCode": 2152,
+          "swBuild": 604,
+          "sha256": "4c0d3545264b",
+          "sha256Full": "4c0d3545264be7291368c25e069ca6c0ed87f685ec8f483253cdc194030ea394",
+          "sizeMb": "14.41",
+          "updatedAt": "2026-12-22T17:04:55Z",
+          "notes": [
+            "DAW Mastering, LUFS, WSOLA, DI Hum Rescue & Speaker Cone Finite Hardening",
+            "Poly-Hex Worklet Bypass, Workstation Lifecycle & VST Sidecar Safety"
+          ]
         }
       ],
-      "releaseSeq": 99,
-      "androidVersionCode": 2151,
-      "swBuild": 603,
-      "updatedAt": "2026-12-22T13:32:22Z",
+      "releaseSeq": 100,
+      "androidVersionCode": 2152,
+      "swBuild": 604,
+      "updatedAt": "2026-12-22T17:04:55Z",
       "whatsNew": [
-        "Expanded ToneForge SpotlightTour to 30 steps across 10 tracks, fixed `/playmode` sync & mid-tour phone orientation guard, closed Store-Free Lab Drawer bypass, and hardened ModelVault IDB/OPFS persistence",
-        "Fixed 192 kHz FX buffer/bitmask reallocation, NaN IR/trim/delay recovery, FiLM resize & small-block SRC latch, C++ UPOLS IR-swap reset, LLMON1_ monitorEnabled:false override, and TAB A/B audition alignment"
+        "DAW Mastering, LUFS, WSOLA, DI Hum Rescue & Speaker Cone Finite Hardening",
+        "Poly-Hex Worklet Bypass, Workstation Lifecycle & VST Sidecar Safety"
       ],
-      "sha256Full": "5d41803c5672c9b5b9ab1dec7c24216aad1a14792c4e18bb88da4f0440556bfd"
+      "sha256Full": "4c0d3545264be7291368c25e069ca6c0ed87f685ec8f483253cdc194030ea394"
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "7bb2d5337c36",
+      "sha256": "66b92829a7d6",
       "sizeMb": "13.82",
       "releaseHistory": [
-        {
-          "seq": 53,
-          "androidVersionCode": 2119,
-          "swBuild": 161,
-          "sha256": "49ff4e047113",
-          "sizeMb": "11.33",
-          "updatedAt": "2026-12-13T02:20:35Z",
-          "notes": [
-            "Wire <10ms native silent AAudio/WASAPI pitch capture (LL_NativePitchInput), store rolloutConfig presets & refresh Fastlane store metadata/screenshots",
-            "Add YouTube/Spotify tab capture, drill declutter/video start CTA, live Highway ghost note + delay sync, 7 Technique Workshops & staged Suite/Garage updates",
-            "Add low-latency pitch/highway sync HUD, GT_FretboardAcademy, de-clicked DrumForge & 3-mode QR Share",
-            "FretForge: built-in Ear Gym (EarForge folded in) + LLabsSTUDIO suite wiring",
-            "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill",
-            "Surface CPU/GPU hardware accelerator switch in Top Bezel, Studio Menu & Vellum modal"
-          ]
-        },
         {
           "seq": 54,
           "androidVersionCode": 2121,
@@ -2014,36 +1994,36 @@
             "Expanded FretForge (29 steps) + integrated Ear Gym (25 steps across all 29 drills), fixed Ear Gym 'Tour This Screen' retention, local `/sketch` + `/stemforge` routing, and non-destructive FocusLens/PRO tour restore",
             "Fixed FretForgeLiveAmpWorklet permanent silence on NaN/null/boolean parameter updates, window-relative TAB A/B audition alignment, Harmony Solver meter cache, and ModelVault IDB/OPFS concurrency races"
           ]
+        },
+        {
+          "seq": 103,
+          "androidVersionCode": 2177,
+          "swBuild": 212,
+          "sha256": "66b92829a7d6",
+          "sha256Full": "66b92829a7d6af40fac5eabba567ae42b513e44c340602e9d83631a9831b29f3",
+          "sizeMb": "13.82",
+          "updatedAt": "2026-12-22T17:04:55Z",
+          "notes": [
+            "Highway, Polyphonic Chord X-Ray & Poly-Hex DSP Grading Hardening"
+          ]
         }
       ],
-      "releaseSeq": 102,
-      "androidVersionCode": 2176,
-      "swBuild": 211,
-      "updatedAt": "2026-12-22T13:32:22Z",
+      "releaseSeq": 103,
+      "androidVersionCode": 2177,
+      "swBuild": 212,
+      "updatedAt": "2026-12-22T17:04:55Z",
       "whatsNew": [
-        "Expanded FretForge (29 steps) + integrated Ear Gym (25 steps across all 29 drills), fixed Ear Gym 'Tour This Screen' retention, local `/sketch` + `/stemforge` routing, and non-destructive FocusLens/PRO tour restore",
-        "Fixed FretForgeLiveAmpWorklet permanent silence on NaN/null/boolean parameter updates, window-relative TAB A/B audition alignment, Harmony Solver meter cache, and ModelVault IDB/OPFS concurrency races"
+        "Highway, Polyphonic Chord X-Ray & Poly-Hex DSP Grading Hardening"
       ],
-      "sha256Full": "7bb2d5337c3663feb2f0f11850b4cd7e555b04293c16fe0a30c449a0e65d08e2"
+      "sha256Full": "66b92829a7d6af40fac5eabba567ae42b513e44c340602e9d83631a9831b29f3"
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "c65b6022f47f",
+      "sha256": "5e4048ee0be1",
       "sizeMb": "12.87",
       "releaseHistory": [
-        {
-          "seq": 46,
-          "androidVersionCode": 2097,
-          "swBuild": 119,
-          "sha256": "a45160b02d93",
-          "sizeMb": "11.20",
-          "updatedAt": "2026-12-11T02:41:22Z",
-          "notes": [
-            "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill"
-          ]
-        },
         {
           "seq": 47,
           "androidVersionCode": 2098,
@@ -2657,17 +2637,28 @@
             "Expanded Precision Strobe SpotlightTour to 22 steps, wired Pure Stage Tour button to TourAcademy, fixed mid-tour Store-Free resize bezel retention, and closed Lab Drawer `ps_buzz` Store-Free bypass",
             "Fixed `LLVIBRO1_` Contact Vibro Passport re-encode wiping numeric coupling/peak fields or turning blank inputs into 0, and hardened StrobeRenderer Canvas 2D against NaN/Infinity telemetry across all 4 display modes"
           ]
+        },
+        {
+          "seq": 96,
+          "androidVersionCode": 2162,
+          "swBuild": 169,
+          "sha256": "5e4048ee0be1",
+          "sha256Full": "5e4048ee0be1a31064f9566f682620da5fb4f81a0f34fba454dee597c4aaa324",
+          "sizeMb": "12.87",
+          "updatedAt": "2026-12-22T17:04:55Z",
+          "notes": [
+            "Poly 6-Strobe Finite Stability, Intonation Advice & PiP SVG Escaping"
+          ]
         }
       ],
-      "releaseSeq": 95,
-      "androidVersionCode": 2161,
-      "swBuild": 168,
-      "updatedAt": "2026-12-22T13:32:22Z",
+      "releaseSeq": 96,
+      "androidVersionCode": 2162,
+      "swBuild": 169,
+      "updatedAt": "2026-12-22T17:04:55Z",
       "whatsNew": [
-        "Expanded Precision Strobe SpotlightTour to 22 steps, wired Pure Stage Tour button to TourAcademy, fixed mid-tour Store-Free resize bezel retention, and closed Lab Drawer `ps_buzz` Store-Free bypass",
-        "Fixed `LLVIBRO1_` Contact Vibro Passport re-encode wiping numeric coupling/peak fields or turning blank inputs into 0, and hardened StrobeRenderer Canvas 2D against NaN/Infinity telemetry across all 4 display modes"
+        "Poly 6-Strobe Finite Stability, Intonation Advice & PiP SVG Escaping"
       ],
-      "sha256Full": "c65b6022f47f972011ad10ac18e0f05eb8feaf3f439910371c1eaaa8a70b1e09"
+      "sha256Full": "5e4048ee0be1a31064f9566f682620da5fb4f81a0f34fba454dee597c4aaa324"
     },
     "EARFORGE": {
       "version": "1.1.0",
@@ -3195,30 +3186,16 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "a4d0c38da531",
-      "sizeMb": "15.22",
-      "releaseSeq": 52,
-      "androidVersionCode": 2060,
-      "swBuild": 55,
-      "updatedAt": "2026-12-22T13:32:22Z",
+      "sha256": "e08a332b8515",
+      "sizeMb": "15.23",
+      "releaseSeq": 53,
+      "androidVersionCode": 2061,
+      "swBuild": 56,
+      "updatedAt": "2026-12-22T17:04:55Z",
       "whatsNew": [
-        "Expanded LLabsSTUDIO SpotlightTour to 22 authentic DAW steps across all 8 dock tabs, added 5th FocusLens goal (`RECORD_MIX`), dedicated DAW Tools modal, and cross-app `ls:*` slash routing",
-        "Fixed zero-arg DAW wrappers preserving wsState/recordUndo & dismissing startup Template Picker, fixed odd-meter (`3/4`, `7/8`) TabForge & Harmony Solver cache invalidation, plus all ToneForge DSP/LLMON1_/ONNX…"
+        "Full Studio DAW DSP, Decloner, Workstation & VST Sidecar Parity"
       ],
       "releaseHistory": [
-        {
-          "seq": 3,
-          "androidVersionCode": 2003,
-          "swBuild": 3,
-          "sha256": "3d159285ec66",
-          "sizeMb": "12.29",
-          "updatedAt": "2026-12-13T01:41:55Z",
-          "notes": [
-            "Sync staged 1-app crossover indicators, Garage scale/gauge highlights & Clone My Guitar countdown + per-pickup capture",
-            "Sync Pro-Tools DAW mixing, ToneForge session handoff, store screenshots/splashes, GEMINI.md & lazy-boot bytes",
-            "LLabsSTUDIO: initial flagship DAW split from ToneForge (host-gated src mirror, com.luthierlab.studio, /studio/)"
-          ]
-        },
         {
           "seq": 4,
           "androidVersionCode": 2004,
@@ -3855,9 +3832,21 @@
             "Expanded LLabsSTUDIO SpotlightTour to 22 authentic DAW steps across all 8 dock tabs, added 5th FocusLens goal (`RECORD_MIX`), dedicated DAW Tools modal, and cross-app `ls:*` slash routing",
             "Fixed zero-arg DAW wrappers preserving wsState/recordUndo & dismissing startup Template Picker, fixed odd-meter (`3/4`, `7/8`) TabForge & Harmony Solver cache invalidation, plus all ToneForge DSP/LLMON1_/ONNX…"
           ]
+        },
+        {
+          "seq": 53,
+          "androidVersionCode": 2061,
+          "swBuild": 56,
+          "sha256": "e08a332b8515",
+          "sha256Full": "e08a332b85157a090ca87f3ec296b6b4f26f0eb7fa7c2ecc98a4edfa19a09efe",
+          "sizeMb": "15.23",
+          "updatedAt": "2026-12-22T17:04:55Z",
+          "notes": [
+            "Full Studio DAW DSP, Decloner, Workstation & VST Sidecar Parity"
+          ]
         }
       ],
-      "sha256Full": "a4d0c38da531ac9955685426a2174e2002fa43f3f5d77c4e789c23f9da5c4aac"
+      "sha256Full": "e08a332b85157a090ca87f3ec296b6b4f26f0eb7fa7c2ecc98a4edfa19a09efe"
     },
     "SOUNDFORGE_EQ": {
       "version": "1.0.0",
@@ -3899,15 +3888,14 @@
       "version": "1.0.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierEQ-v1.0.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#luthiereq",
-      "sha256": "2dded828d6d0",
-      "sizeMb": "3.44",
-      "releaseSeq": 3,
-      "androidVersionCode": 1,
-      "swBuild": 5,
-      "updatedAt": "2026-12-21T09:20:22Z",
+      "sha256": "2bfcc2be472e",
+      "sizeMb": "3.47",
+      "releaseSeq": 4,
+      "androidVersionCode": 2,
+      "swBuild": 6,
+      "updatedAt": "2026-12-22T17:04:55Z",
       "whatsNew": [
-        "HAL Control Recovery, Standby Guard & Suite IPC — Scoped control listener to primary effect under lock, applied params on fresh enable, guarded standby rebind & synced Suite IPC.",
-        "Timbre-Match Watermark, AutoEQ Sync & Ambient Fix — Enforced consent/SFVW watermark on saved Timbre-Match profiles, resumed suspended ambient AudioContext & synced filtered AutoEQ."
+        "Morpher Race, Auto-Preamp Headroom, Android Bridge Listeners & WAV Watermark Sync"
       ],
       "releaseHistory": [
         {
@@ -3950,42 +3938,40 @@
             "HAL Control Recovery, Standby Guard & Suite IPC — Scoped control listener to primary effect under lock, applied params on fresh enable, guarded standby rebind & synced Suite IPC.",
             "Timbre-Match Watermark, AutoEQ Sync & Ambient Fix — Enforced consent/SFVW watermark on saved Timbre-Match profiles, resumed suspended ambient AudioContext & synced filtered AutoEQ."
           ]
+        },
+        {
+          "seq": 4,
+          "androidVersionCode": 2,
+          "swBuild": 6,
+          "sha256": "2bfcc2be472e",
+          "sha256Full": "2bfcc2be472e0d8161257d53acdd57a0d3b48e6cb15d61edfb4adf9bed0959ec",
+          "sizeMb": "3.47",
+          "updatedAt": "2026-12-22T17:04:55Z",
+          "notes": [
+            "Morpher Race, Auto-Preamp Headroom, Android Bridge Listeners & WAV Watermark Sync"
+          ]
         }
       ],
-      "sha256Full": "2dded828d6d03fe53826095ca8c3df7af1f131d84602ce872a3cb524c62730ba"
+      "sha256Full": "2bfcc2be472e0d8161257d53acdd57a0d3b48e6cb15d61edfb4adf9bed0959ec"
     }
   },
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 88,
+      "seq": 89,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "d1bc79a8925b",
-      "sizeMb": "96.38",
-      "updatedAt": "2026-12-22T13:32:22Z",
+      "sha256": "7202ca04b62a",
+      "sizeMb": "96.40",
+      "updatedAt": "2026-12-22T17:04:55Z",
       "notes": [
-        "Expanded LLabsSTUDIO SpotlightTour to 22 authentic DAW steps across all 8 dock tabs, added 5th FocusLens goal (`RECORD_MIX`), dedicated DAW Tools modal, and cross-app `ls:*` slash routing",
-        "Expanded Precision Strobe SpotlightTour to 22 steps, wired Pure Stage Tour button to TourAcademy, fixed mid-tour Store-Free resize bezel retention, and closed Lab Drawer `ps_buzz` Store-Free bypass",
-        "Expanded FretForge (29 steps) + integrated Ear Gym (25 steps across all 29 drills), fixed Ear Gym 'Tour This Screen' retention, local `/sketch` + `/stemforge` routing, and non-destructive FocusLens/PRO tour restore",
-        "Expanded ToneForge SpotlightTour to 30 steps across 10 tracks, fixed `/playmode` sync & mid-tour phone orientation guard, closed Store-Free Lab Drawer bypass, and hardened ModelVault IDB/OPFS persistence",
-        "Expanded GuitarForge SpotlightTour to 52 steps across 13 tracks + Store-Free Pro Preview adaptation, fixed `/plek` cross-host fallback, `/phototrace`, and Quartet Hub LAN defaultApp mapping"
+        "Full Studio DAW DSP, Decloner, Workstation & VST Sidecar Parity",
+        "Poly 6-Strobe Finite Stability, Intonation Advice & PiP SVG Escaping",
+        "Highway, Polyphonic Chord X-Ray & Poly-Hex DSP Grading Hardening",
+        "DAW Mastering, LUFS, WSOLA, DI Hum Rescue & Speaker Cone Finite Hardening",
+        "Zank Tapered Inlay & Relief Drop-Cutter Clearing (P0)"
       ],
       "releaseHistory": [
-        {
-          "seq": 39,
-          "version": "1.1.0",
-          "sha256": "df78423a0879",
-          "sizeMb": "91.66",
-          "updatedAt": "2026-12-13T00:19:08Z",
-          "notes": [
-            "Sync Pro-Tools DAW mixing, ToneForge session handoff, store screenshots/splashes, GEMINI.md & lazy-boot bytes",
-            "Sync 3-mode QR Share (Wi-Fi/Cellular/Bluetooth) & companion suite updates",
-            "Add low-latency pitch/highway sync HUD, GT_FretboardAcademy, de-clicked DrumForge & 3-mode QR Share",
-            "Add Pro-Tools DAW mixing/handoff, streamlined ToneForge Quick Setups/Knob-Bar/Dual-Amp, de-clicked DrumForge & 3-mode QR Share",
-            "Complete 22 CAD/Suite TODO items, unclipped 1:1 Headstock/Weight-Relief jigs, 3-mode QR Share & lazy-bytes audit hardening"
-          ]
-        },
         {
           "seq": 40,
           "version": "1.1.0",
@@ -4663,16 +4649,31 @@
             "Expanded ToneForge SpotlightTour to 30 steps across 10 tracks, fixed `/playmode` sync & mid-tour phone orientation guard, closed Store-Free Lab Drawer bypass, and hardened ModelVault IDB/OPFS persistence",
             "Expanded GuitarForge SpotlightTour to 52 steps across 13 tracks + Store-Free Pro Preview adaptation, fixed `/plek` cross-host fallback, `/phototrace`, and Quartet Hub LAN defaultApp mapping"
           ]
+        },
+        {
+          "seq": 89,
+          "version": "1.1.0",
+          "sha256": "7202ca04b62a",
+          "sha256Full": "7202ca04b62a28eaf30f241f2ee624dae924d471cddbf0ee0c975247f2cbd61f",
+          "sizeMb": "96.40",
+          "updatedAt": "2026-12-22T17:04:55Z",
+          "notes": [
+            "Full Studio DAW DSP, Decloner, Workstation & VST Sidecar Parity",
+            "Poly 6-Strobe Finite Stability, Intonation Advice & PiP SVG Escaping",
+            "Highway, Polyphonic Chord X-Ray & Poly-Hex DSP Grading Hardening",
+            "DAW Mastering, LUFS, WSOLA, DI Hum Rescue & Speaker Cone Finite Hardening",
+            "Zank Tapered Inlay & Relief Drop-Cutter Clearing (P0)"
+          ]
         }
       ],
-      "sha256Full": "d1bc79a8925b108e87e8dc6f15b81b42d9b8ffdb991a03651bb4bfb33b688be6"
+      "sha256Full": "7202ca04b62a28eaf30f241f2ee624dae924d471cddbf0ee0c975247f2cbd61f"
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-22T13:32:23Z",
+    "updatedAt": "2026-12-22T17:04:57Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "188-STEP GUIDED TOUR, 130-FEATURE ACADEMY, 283 SLASHES & PASS-28 CNC / DSP / ONNX / STORE-FREE HARDENING",
-    "summary": "Full-Suite Tour & Pass-28 Hardening Wave across all 5 LuthierLabs Suite apps: expanded SpotlightTour to 188 density-safe steps (auto-elevating FOCUSED/PRO & restoring FocusLens/PRO cleanly), 130-feature searchable TourAcademy Showcase, 5th FocusLens goal (Record & Mix), and 283 verified `/` commands; plus 41 Pass-28 fixes eliminating CNC lead-in/G41/waterline cutaway gouges & LH weight-relief mirror omissions, hardening 192 kHz Worklet/C++ UPOLS/NaN recovery, fixing LLMON1_ disabled-state override, fixing Windows UTF-8 & 22.05 kHz Basic Pitch/MDX ONNX DirectML + sidecar races, closing Store-Free Lab Drawer paywall bypasses, and hardening ModelVault IDB/OPFS persistence.",
+    "highlightsTitle": "PASS-29 CNC / CAM / PCB / FRONTIER LABS, DSP FINITE HARDENING & LUTHIEREQ BRIDGE FIXES",
+    "summary": "45 verified Pass-29 fixes across all 5 LuthierLabs Suite apps and LuthierEQ: P0 shop-floor safety fixes for Zank tapered inlay female/male pocket clearing, PCB ground-plane trace clearance & aperture unification, Precamber A180/LH neck CNC & GRBL comment sanitization, and ShadowCMM negative caul chirality reflection + ball-nose stepover; P1/P2 fixes across Class-A surfacing, watertight pickguard STLs, multi-layer SMD PCB export, wolf-damper pocketing, LH STEP, NAM-A2 grouped/FiLM inference, 2D offset loop pruning, Barkhausen stability & ESP32 PID anti-windup, LAN CSRF/StudioMesh LLMON1_MONITOR_REF, DAW/Speaker/Poly-Hex/Strobe/Highway/Decloner finite guards, and LuthierEQ morpher/headroom/Android bridge sync.",
     "latestHighlights": [],
     "totalItems": 0,
     "apps": {}
@@ -4682,10 +4683,10 @@
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "a553d831435d",
-      "sha256Full": "a553d831435daf0836629c154037400e8cf178a761b7e570dbccacaa8c422d89",
+      "sha256": "58cfcc84b406",
+      "sha256Full": "58cfcc84b406a75371640f3043673546fb3bf6442ae90c9c24c6248dc24022d5",
       "sizeMb": "0.53",
-      "updatedAt": "2026-12-22T13:32:22Z"
+      "updatedAt": "2026-12-22T17:04:55Z"
     },
     "mac": {
       "version": "2.1.0",
