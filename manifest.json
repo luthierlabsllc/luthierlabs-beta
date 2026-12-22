@@ -1,31 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-22T17:04:55Z",
+  "updatedAt": "2026-12-22T20:50:41Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "7f106175ebff",
-      "sizeMb": "9.66",
+      "sha256": "c3c8e4fa8834",
+      "sizeMb": "9.67",
       "releaseHistory": [
-        {
-          "seq": 69,
-          "androidVersionCode": 2177,
-          "swBuild": 855,
-          "sha256": "e82a05ad272d",
-          "sizeMb": "8.39",
-          "updatedAt": "2026-12-13T01:41:55Z",
-          "notes": [
-            "Add staged 1-app crossover notice/badges, Garage scale/gauge highlights & Clone My Guitar countdown + per-pickup capture (16 TODO items complete)",
-            "Complete 22 CAD/Suite TODO items, unclipped 1:1 Headstock/Weight-Relief jigs, 3-mode QR Share & lazy-bytes audit hardening",
-            "Sync LL Future implementation backlog (9 CAD items + archive completed)",
-            "Suite: split LLabsSTUDIO DAW, fold EarForge into FretForge Ear Gym, retarget tours/launcher/desktop/release tooling",
-            "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill",
-            "Surface CPU/GPU hardware accelerator switch across Top Bezel, Studio Menu & Quartet Hub"
-          ]
-        },
         {
           "seq": 70,
           "androidVersionCode": 2178,
@@ -665,42 +649,40 @@
             "PCB Ground Pour Trace Clearance, Unified Apertures & Multi-Layer SMD (P0/P1)",
             "Precamber A180/LH Neck CNC, ShadowCMM Caul Chirality & Class-A/STEP/2D/ESP32 Fixes"
           ]
+        },
+        {
+          "seq": 119,
+          "androidVersionCode": 2233,
+          "swBuild": 906,
+          "sha256": "c3c8e4fa8834",
+          "sha256Full": "c3c8e4fa8834230104de73dd31f7af0248407127b15dca04a9e928c69458d405",
+          "sizeMb": "9.67",
+          "updatedAt": "2026-12-22T20:50:41Z",
+          "notes": [
+            "GRBL Resume-From-Line, XYZ Probe, BitSetter & Heightmap CNC Safety (P0/P1)",
+            "2-Sided Z-Carve Speedup, LH Weight-Relief/Neck/Bridge & SuperSwitch/Acoustic/AmpForge/Winder Fixes",
+            "Android BetaApkUpdater LuthierEQ + Cert Pinning & Suite CRC-16 Token Hardening"
+          ]
         }
       ],
-      "releaseSeq": 118,
-      "androidVersionCode": 2232,
-      "swBuild": 905,
-      "updatedAt": "2026-12-22T17:04:55Z",
+      "releaseSeq": 119,
+      "androidVersionCode": 2233,
+      "swBuild": 906,
+      "updatedAt": "2026-12-22T20:50:41Z",
       "whatsNew": [
-        "Zank Tapered Inlay & Relief Drop-Cutter Clearing (P0)",
-        "PCB Ground Pour Trace Clearance, Unified Apertures & Multi-Layer SMD (P0/P1)",
-        "Precamber A180/LH Neck CNC, ShadowCMM Caul Chirality & Class-A/STEP/2D/ESP32 Fixes"
+        "GRBL Resume-From-Line, XYZ Probe, BitSetter & Heightmap CNC Safety (P0/P1)",
+        "2-Sided Z-Carve Speedup, LH Weight-Relief/Neck/Bridge & SuperSwitch/Acoustic/AmpForge/Winder Fixes",
+        "Android BetaApkUpdater LuthierEQ + Cert Pinning & Suite CRC-16 Token Hardening"
       ],
-      "sha256Full": "7f106175ebff7dbd6cda675a667386871c575c0e2ef010cd2b4b87487b80977b"
+      "sha256Full": "c3c8e4fa8834230104de73dd31f7af0248407127b15dca04a9e928c69458d405"
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "4c0d3545264b",
-      "sizeMb": "14.41",
+      "sha256": "0e71250f3156",
+      "sizeMb": "14.42",
       "releaseHistory": [
-        {
-          "seq": 51,
-          "androidVersionCode": 2095,
-          "swBuild": 552,
-          "sha256": "7a04424f049e",
-          "sizeMb": "11.47",
-          "updatedAt": "2026-12-13T02:20:35Z",
-          "notes": [
-            "Add declarative store rolloutConfig presets & refresh Fastlane release notes and 24-bit RGB store screenshots",
-            "Sync staged 1-app crossover indicators, Garage scale/gauge highlights & Clone My Guitar countdown + per-pickup capture",
-            "Add Pro-Tools DAW mixing/handoff, streamlined ToneForge Quick Setups/Knob-Bar/Dual-Amp, de-clicked DrumForge & 3-mode QR Share",
-            "ToneForge: host-gate DAW lenses to LLabsSTUDIO, add Record & Mix in LLabsSTUDIO handoff",
-            "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill",
-            "Surface CPU/GPU hardware accelerator switch in Top Bezel, Studio Menu & Vellum modal"
-          ]
-        },
         {
           "seq": 52,
           "androidVersionCode": 2097,
@@ -1349,36 +1331,38 @@
             "DAW Mastering, LUFS, WSOLA, DI Hum Rescue & Speaker Cone Finite Hardening",
             "Poly-Hex Worklet Bypass, Workstation Lifecycle & VST Sidecar Safety"
           ]
+        },
+        {
+          "seq": 101,
+          "androidVersionCode": 2153,
+          "swBuild": 605,
+          "sha256": "0e71250f3156",
+          "sha256Full": "0e71250f3156975550556119f0d78ef0268589c7e84b620d8e3e489e21d4b1d8",
+          "sizeMb": "14.42",
+          "updatedAt": "2026-12-22T20:50:41Z",
+          "notes": [
+            "GP XSS/XML Depth, WAM 2.0 Trust Gate, .NAM/TONE3000/LLPEDAL2 Resource Guards (P1)",
+            "Real-Time Worklet Master EQ, Vocal Rig 192 kHz, HexaForge/ReaPlugs/Rack Latches & Android Updater"
+          ]
         }
       ],
-      "releaseSeq": 100,
-      "androidVersionCode": 2152,
-      "swBuild": 604,
-      "updatedAt": "2026-12-22T17:04:55Z",
+      "releaseSeq": 101,
+      "androidVersionCode": 2153,
+      "swBuild": 605,
+      "updatedAt": "2026-12-22T20:50:41Z",
       "whatsNew": [
-        "DAW Mastering, LUFS, WSOLA, DI Hum Rescue & Speaker Cone Finite Hardening",
-        "Poly-Hex Worklet Bypass, Workstation Lifecycle & VST Sidecar Safety"
+        "GP XSS/XML Depth, WAM 2.0 Trust Gate, .NAM/TONE3000/LLPEDAL2 Resource Guards (P1)",
+        "Real-Time Worklet Master EQ, Vocal Rig 192 kHz, HexaForge/ReaPlugs/Rack Latches & Android Updater"
       ],
-      "sha256Full": "4c0d3545264be7291368c25e069ca6c0ed87f685ec8f483253cdc194030ea394"
+      "sha256Full": "0e71250f3156975550556119f0d78ef0268589c7e84b620d8e3e489e21d4b1d8"
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "66b92829a7d6",
+      "sha256": "bffae1477562",
       "sizeMb": "13.82",
       "releaseHistory": [
-        {
-          "seq": 54,
-          "androidVersionCode": 2121,
-          "swBuild": 162,
-          "sha256": "ac362f8f82a5",
-          "sizeMb": "11.96",
-          "updatedAt": "2026-12-13T14:37:27Z",
-          "notes": [
-            "Synced Visual Pro Paywall, Live Store Currency & Zero-Ads Label"
-          ]
-        },
         {
           "seq": 55,
           "androidVersionCode": 2122,
@@ -2006,35 +1990,36 @@
           "notes": [
             "Highway, Polyphonic Chord X-Ray & Poly-Hex DSP Grading Hardening"
           ]
+        },
+        {
+          "seq": 104,
+          "androidVersionCode": 2178,
+          "swBuild": 213,
+          "sha256": "bffae1477562",
+          "sha256Full": "bffae1477562b89bf457209271d74d644d734e5bb7d7714cb7fd58a2b321dd98",
+          "sizeMb": "13.82",
+          "updatedAt": "2026-12-22T20:50:41Z",
+          "notes": [
+            "GP XSS, .NAM/TONE3000 OOM Guards, YIN/Chroma/EarGym Finite Hardening & Android Updater"
+          ]
         }
       ],
-      "releaseSeq": 103,
-      "androidVersionCode": 2177,
-      "swBuild": 212,
-      "updatedAt": "2026-12-22T17:04:55Z",
+      "releaseSeq": 104,
+      "androidVersionCode": 2178,
+      "swBuild": 213,
+      "updatedAt": "2026-12-22T20:50:41Z",
       "whatsNew": [
-        "Highway, Polyphonic Chord X-Ray & Poly-Hex DSP Grading Hardening"
+        "GP XSS, .NAM/TONE3000 OOM Guards, YIN/Chroma/EarGym Finite Hardening & Android Updater"
       ],
-      "sha256Full": "66b92829a7d6af40fac5eabba567ae42b513e44c340602e9d83631a9831b29f3"
+      "sha256Full": "bffae1477562b89bf457209271d74d644d734e5bb7d7714cb7fd58a2b321dd98"
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "5e4048ee0be1",
+      "sha256": "3bcc672834d4",
       "sizeMb": "12.87",
       "releaseHistory": [
-        {
-          "seq": 47,
-          "androidVersionCode": 2098,
-          "swBuild": 120,
-          "sha256": "0d7743cc1dba",
-          "sizeMb": "11.22",
-          "updatedAt": "2026-12-11T11:52:22Z",
-          "notes": [
-            "Suite lineup update — App switcher, suite catalog and Android companion detection now include LLabsSTUDIO; EarForge shortcuts open the Ear Gym inside FretForge."
-          ]
-        },
         {
           "seq": 48,
           "androidVersionCode": 2099,
@@ -2649,16 +2634,28 @@
           "notes": [
             "Poly 6-Strobe Finite Stability, Intonation Advice & PiP SVG Escaping"
           ]
+        },
+        {
+          "seq": 97,
+          "androidVersionCode": 2163,
+          "swBuild": 170,
+          "sha256": "3bcc672834d4",
+          "sha256Full": "3bcc672834d490d834874210c032df7127e0307fc080937a1756e0f1664603f7",
+          "sizeMb": "12.87",
+          "updatedAt": "2026-12-22T20:50:41Z",
+          "notes": [
+            "Buzz/Chladni Finite Hardening, Android Updater LuthierEQ + Cert Pinning & CRC-16 Codecs"
+          ]
         }
       ],
-      "releaseSeq": 96,
-      "androidVersionCode": 2162,
-      "swBuild": 169,
-      "updatedAt": "2026-12-22T17:04:55Z",
+      "releaseSeq": 97,
+      "androidVersionCode": 2163,
+      "swBuild": 170,
+      "updatedAt": "2026-12-22T20:50:41Z",
       "whatsNew": [
-        "Poly 6-Strobe Finite Stability, Intonation Advice & PiP SVG Escaping"
+        "Buzz/Chladni Finite Hardening, Android Updater LuthierEQ + Cert Pinning & CRC-16 Codecs"
       ],
-      "sha256Full": "5e4048ee0be1a31064f9566f682620da5fb4f81a0f34fba454dee597c4aaa324"
+      "sha256Full": "3bcc672834d490d834874210c032df7127e0307fc080937a1756e0f1664603f7"
     },
     "EARFORGE": {
       "version": "1.1.0",
@@ -2667,8 +2664,8 @@
       "retiredNote": "EarForge now lives inside FretForge as the Ear Gym.",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "66b92829a7d6",
-      "sha256Full": "66b92829a7d6af40fac5eabba567ae42b513e44c340602e9d83631a9831b29f3",
+      "sha256": "bffae1477562",
+      "sha256Full": "bffae1477562b89bf457209271d74d644d734e5bb7d7714cb7fd58a2b321dd98",
       "sizeMb": "13.82",
       "releaseHistory": [
         {
@@ -3187,30 +3184,16 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "e08a332b8515",
+      "sha256": "81cf6fd719d3",
       "sizeMb": "15.23",
-      "releaseSeq": 53,
-      "androidVersionCode": 2061,
-      "swBuild": 56,
-      "updatedAt": "2026-12-22T17:04:55Z",
+      "releaseSeq": 54,
+      "androidVersionCode": 2062,
+      "swBuild": 57,
+      "updatedAt": "2026-12-22T20:50:41Z",
       "whatsNew": [
-        "Full Studio DAW DSP, Decloner, Workstation & VST Sidecar Parity"
+        "Full Studio DAW Security, .NAM/ZIP/LLPEDAL2 Bounds, Worklet DSP & Android Updater Parity"
       ],
       "releaseHistory": [
-        {
-          "seq": 4,
-          "androidVersionCode": 2004,
-          "swBuild": 4,
-          "sha256": "2b4e764413d4",
-          "sizeMb": "12.29",
-          "updatedAt": "2026-12-13T02:20:35Z",
-          "notes": [
-            "Expand Fastlane Play/App Store descriptions & changelogs and sync declarative store rolloutConfig presets",
-            "Sync staged 1-app crossover indicators, Garage scale/gauge highlights & Clone My Guitar countdown + per-pickup capture",
-            "Sync Pro-Tools DAW mixing, ToneForge session handoff, store screenshots/splashes, GEMINI.md & lazy-boot bytes",
-            "LLabsSTUDIO: initial flagship DAW split from ToneForge (host-gated src mirror, com.luthierlab.studio, /studio/)"
-          ]
-        },
         {
           "seq": 5,
           "androidVersionCode": 2006,
@@ -3845,9 +3828,21 @@
           "notes": [
             "Full Studio DAW DSP, Decloner, Workstation & VST Sidecar Parity"
           ]
+        },
+        {
+          "seq": 54,
+          "androidVersionCode": 2062,
+          "swBuild": 57,
+          "sha256": "81cf6fd719d3",
+          "sha256Full": "81cf6fd719d30a83117c4d521adedbffcafee9eba19c567e4ca44160f96eb1f9",
+          "sizeMb": "15.23",
+          "updatedAt": "2026-12-22T20:50:41Z",
+          "notes": [
+            "Full Studio DAW Security, .NAM/ZIP/LLPEDAL2 Bounds, Worklet DSP & Android Updater Parity"
+          ]
         }
       ],
-      "sha256Full": "e08a332b85157a090ca87f3ec296b6b4f26f0eb7fa7c2ecc98a4edfa19a09efe"
+      "sha256Full": "81cf6fd719d30a83117c4d521adedbffcafee9eba19c567e4ca44160f96eb1f9"
     },
     "SOUNDFORGE_EQ": {
       "version": "1.0.0",
@@ -3959,33 +3954,20 @@
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 89,
+      "seq": 90,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "7202ca04b62a",
-      "sizeMb": "96.40",
-      "updatedAt": "2026-12-22T17:04:55Z",
+      "sha256": "70a3ce0449b0",
+      "sizeMb": "96.42",
+      "updatedAt": "2026-12-22T20:50:41Z",
       "notes": [
-        "Full Studio DAW DSP, Decloner, Workstation & VST Sidecar Parity",
-        "Poly 6-Strobe Finite Stability, Intonation Advice & PiP SVG Escaping",
-        "Highway, Polyphonic Chord X-Ray & Poly-Hex DSP Grading Hardening",
-        "DAW Mastering, LUFS, WSOLA, DI Hum Rescue & Speaker Cone Finite Hardening",
-        "Zank Tapered Inlay & Relief Drop-Cutter Clearing (P0)"
+        "Full Studio DAW Security, .NAM/ZIP/LLPEDAL2 Bounds, Worklet DSP & Android Updater Parity",
+        "Buzz/Chladni Finite Hardening, Android Updater LuthierEQ + Cert Pinning & CRC-16 Codecs",
+        "GP XSS, .NAM/TONE3000 OOM Guards, YIN/Chroma/EarGym Finite Hardening & Android Updater",
+        "GP XSS/XML Depth, WAM 2.0 Trust Gate, .NAM/TONE3000/LLPEDAL2 Resource Guards (P1)",
+        "GRBL Resume-From-Line, XYZ Probe, BitSetter & Heightmap CNC Safety (P0/P1)"
       ],
       "releaseHistory": [
-        {
-          "seq": 40,
-          "version": "1.1.0",
-          "sha256": "bc3d63161ac5",
-          "sizeMb": "91.72",
-          "updatedAt": "2026-12-13T01:41:55Z",
-          "notes": [
-            "Sync staged 1-app crossover indicators, Garage scale/gauge highlights & Clone My Guitar countdown + per-pickup capture",
-            "Add Sustain Gate pill/slider, maximized rotor display, armed 12th-fret intonation capture & staged Suite crossover/Garage updates",
-            "Add YouTube/Spotify tab capture, drill declutter/video start CTA, live Highway ghost note + delay sync, 7 Technique Workshops & staged Suite/Garage updates",
-            "Add staged 1-app crossover notice/badges, Garage scale/gauge highlights & Clone My Guitar countdown + per-pickup capture (16 TODO items complete)"
-          ]
-        },
         {
           "seq": 41,
           "version": "1.1.0",
@@ -4665,16 +4647,31 @@
             "DAW Mastering, LUFS, WSOLA, DI Hum Rescue & Speaker Cone Finite Hardening",
             "Zank Tapered Inlay & Relief Drop-Cutter Clearing (P0)"
           ]
+        },
+        {
+          "seq": 90,
+          "version": "1.1.0",
+          "sha256": "70a3ce0449b0",
+          "sha256Full": "70a3ce0449b0203b703cfb9d33da7a0e506c7f83008e41cb7f53cc08b803c7bd",
+          "sizeMb": "96.42",
+          "updatedAt": "2026-12-22T20:50:41Z",
+          "notes": [
+            "Full Studio DAW Security, .NAM/ZIP/LLPEDAL2 Bounds, Worklet DSP & Android Updater Parity",
+            "Buzz/Chladni Finite Hardening, Android Updater LuthierEQ + Cert Pinning & CRC-16 Codecs",
+            "GP XSS, .NAM/TONE3000 OOM Guards, YIN/Chroma/EarGym Finite Hardening & Android Updater",
+            "GP XSS/XML Depth, WAM 2.0 Trust Gate, .NAM/TONE3000/LLPEDAL2 Resource Guards (P1)",
+            "GRBL Resume-From-Line, XYZ Probe, BitSetter & Heightmap CNC Safety (P0/P1)"
+          ]
         }
       ],
-      "sha256Full": "7202ca04b62a28eaf30f241f2ee624dae924d471cddbf0ee0c975247f2cbd61f"
+      "sha256Full": "70a3ce0449b0203b703cfb9d33da7a0e506c7f83008e41cb7f53cc08b803c7bd"
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-22T17:04:57Z",
+    "updatedAt": "2026-12-22T20:50:43Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "PASS-29 CNC / CAM / PCB / FRONTIER LABS, DSP FINITE HARDENING & LUTHIEREQ BRIDGE FIXES",
-    "summary": "45 verified Pass-29 fixes across all 5 LuthierLabs Suite apps and LuthierEQ: P0 shop-floor safety fixes for Zank tapered inlay female/male pocket clearing, PCB ground-plane trace clearance & aperture unification, Precamber A180/LH neck CNC & GRBL comment sanitization, and ShadowCMM negative caul chirality reflection + ball-nose stepover; P1/P2 fixes across Class-A surfacing, watertight pickguard STLs, multi-layer SMD PCB export, wolf-damper pocketing, LH STEP, NAM-A2 grouped/FiLM inference, 2D offset loop pruning, Barkhausen stability & ESP32 PID anti-windup, LAN CSRF/StudioMesh LLMON1_MONITOR_REF, DAW/Speaker/Poly-Hex/Strobe/Highway/Decloner finite guards, and LuthierEQ morpher/headroom/Android bridge sync.",
+    "highlightsTitle": "PASS-30 GRBL/CNC SAFETY, GP/WAM/FLY SECURITY, .NAM/ZIP/LLPEDAL2 BOUNDS & REAL-TIME WORKLET HARDENING",
+    "summary": "32 verified Pass-30 fixes (plus 8 adversarial-review hardenings) across all 5 LuthierLabs Suite apps and the Fly.io Edge relay: P0 shop-floor safety fixes for GRBL Resume-From-Line modal/G20 reconstruction, XYZ corner probe safe Z-drop & BitSetter XY/TLO guards, 2-sided 3D Z-carve slope-zone precomputation (<1.5s vs >5 min), and left-handed weight-relief cache invalidation; P1 security & stability fixes for Guitar Pro XSS & XML depth cap, WAM 2.0 https/trust gating, Fly.io WS slow-reader backpressure eviction, .NAM int32-wrap/dense-amp/recursion bombs, TONE3000 streaming ZIP-bomb & unhandledRejection guards, LLPEDAL2_ validator, Android BetaApkUpdater/MainActivity LuthierEQ support + strict host/cert/size pinning, and permanent real-time/offline AudioWorklet & 192 kHz DSP latches; plus 107 suite-wide CRC-16 token & dot-hash dedup hardenings.",
     "latestHighlights": [],
     "totalItems": 0,
     "apps": {}
@@ -4684,10 +4681,10 @@
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "58cfcc84b406",
-      "sha256Full": "58cfcc84b406a75371640f3043673546fb3bf6442ae90c9c24c6248dc24022d5",
+      "sha256": "5e35abc8db5c",
+      "sha256Full": "5e35abc8db5c14f405e1cf0a4a037ef7b339cc7448391e0cbff0bb49611ed2a1",
       "sizeMb": "0.53",
-      "updatedAt": "2026-12-22T17:04:55Z"
+      "updatedAt": "2026-12-22T20:50:41Z"
     },
     "mac": {
       "version": "2.1.0",
