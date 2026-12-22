@@ -1138,12 +1138,17 @@ async function main() {
     const upOut = runCmd('node', ['scripts/sync-upcoming.js'], BETA_ROOT);
     console.log(upOut);
 
-    const betaDirty = runCmd('git', ['status', '--porcelain'], BETA_ROOT);
+    const betaDirty = runCmd('git', ['status', '--porcelain', '--', 'manifest.json', 'index.html', 'upcoming-details.json'], BETA_ROOT);
     if (betaDirty) {
       runCmd('git', ['add', 'manifest.json', 'index.html', 'upcoming-details.json'], BETA_ROOT);
-      runCmd('git', ['commit', '-m', `chore(beta): publish Suite APK release wave (${Array.from(publishedIds).join(', ')})`], BETA_ROOT);
-      runCmd('git', ['push', 'origin', 'main'], BETA_ROOT);
-      console.log('✓ LuthierLabs-Beta manifest.json, index.html & upcoming-details.json committed and pushed to origin/main!');
+      const stagedBeta = runCmd('git', ['diff', '--cached', '--name-only'], BETA_ROOT);
+      if (stagedBeta) {
+        runCmd('git', ['commit', '-m', `chore(beta): publish Suite APK release wave (${Array.from(publishedIds).join(', ')})`], BETA_ROOT);
+        runCmd('git', ['push', 'origin', 'main'], BETA_ROOT);
+        console.log('✓ LuthierLabs-Beta manifest.json, index.html & upcoming-details.json committed and pushed to origin/main!');
+      } else {
+        console.log('= LuthierLabs-Beta release files unchanged after staging.');
+      }
     } else {
       console.log('= LuthierLabs-Beta already clean.');
     }

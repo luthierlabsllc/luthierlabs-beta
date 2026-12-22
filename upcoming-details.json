@@ -1,47 +1,47 @@
 {
   "releaseWindow": "Queued for Next Build Wave",
-  "highlightsTitle": "188-STEP DENSITY-SAFE GUIDED TOUR, 130-FEATURE ACADEMY, 5+1 FOCUSLENS & 283 SLASH COMMANDS",
-  "summary": "Expanded Guided Tour, Feature Academy, FocusLens, and Universal `/` Omnibox across all 5 LuthierLabs Suite apps + embedded Ear Gym + Quartet Hub: 188 live-verified SpotlightTour steps (auto-elevating FOCUSED/PRO UI density and restoring cleanly on stop/resize), 130 searchable TourAcademy showcase features (55 new) with category filters, 5th FocusLens goal (Record & Mix for LLabsSTUDIO), 283 unique slash commands with fixed cross-app and local shared-module routing, Store-Free Pro Preview parity, and clean-IDB Neural MIR handling.",
+  "highlightsTitle": "188-STEP GUIDED TOUR, 130-FEATURE ACADEMY, 283 SLASHES & PASS-28 CNC / DSP / ONNX / STORE-FREE HARDENING",
+  "summary": "Full-Suite Tour & Pass-28 Hardening Wave across all 5 LuthierLabs Suite apps: expanded SpotlightTour to 188 density-safe steps (auto-elevating FOCUSED/PRO & restoring FocusLens/PRO cleanly), 130-feature searchable TourAcademy Showcase, 5th FocusLens goal (Record & Mix), and 283 verified `/` commands; plus 41 Pass-28 fixes eliminating CNC lead-in/G41/waterline cutaway gouges & LH weight-relief mirror omissions, hardening 192 kHz Worklet/C++ UPOLS/NaN recovery, fixing LLMON1_ disabled-state override, fixing Windows UTF-8 & 22.05 kHz Basic Pitch/MDX ONNX DirectML + sidecar races, closing Store-Free Lab Drawer paywall bypasses, and hardening ModelVault IDB/OPFS persistence.",
   "latestHighlights": [
-    "188-Step Guided SpotlightTour across all 5 Suite apps + Ear Gym + Quartet Hub with automatic FOCUSED/PRO density elevation, mid-tour resize guards & clean restore on exit",
-    "130-Feature TourAcademy Showcase (55 new) with live category filters, accurate Store-Free step counts & dynamic totals replacing legacy 60-feature labels",
-    "5th FocusLens Goal ('Record & Mix' for LLabsSTUDIO) + 283 unique verified `/` Omnibox commands with fixed `/plek`, `/phototrace`, `/playmode`, `ls:*` & in-place shared-module routing",
-    "Live-verified fixes for FretForge Ear Gym 'Tour This Screen' retention, Precision Strobe Pure Stage Tour Academy button & FOCUSED 45s Setup Scan, and clean-IDB Neural MIR vault reads"
+    "188-Step Guided SpotlightTour + 130-Feature TourAcademy + 5+1 FocusLens ('Record & Mix') + 283 verified `/` commands with non-destructive FocusLens & PRO density restore across all 5 Suite apps",
+    "Critical 3-Axis CNC Safety Fixes: outward 90-deg CLIMB/CONVENTIONAL tangent lead-in arcs, G41/G42 exterior/interior cutter-comp lead-in & winding, cutaway-safe Step-1/Step-2 waterlines, LH weight-relief mirror & bounds-checked STL/WebGL2 fallback",
+    "Sound Engine 2.0 & Bridge Hardening: 192 kHz ToneForge worklet FX buffer/mask resize, NaN-safe ToneForge/FretForge worklet & C++ UPOLS IR-swap/cab-toggle resets, LLMON1_ monitorEnabled:false enforcement & Contact Vibro token numeric preservation",
+    "Neural MIR, ONNX DirectML & Audio-to-TAB Hardening: Windows UTF-8 wide model paths, 22.05 kHz Basic Pitch 3D tensor/hop/onset-vs-note fixes, MDX-Net remainder energy conservation, AMD/Intel CUDA mis-install fix, ModelVault IDB/OPFS race fixes & window-aligned TAB A/B audition"
   ],
   "apps": {
     "GUITARFORGE": {
-      "title": "52-Step Guided Tour (13 Tracks), Frontier/CAD Showcase & Store-Free Pro Preview",
+      "title": "52-Step Guided Tour, Critical CNC Gouge/G41/LH Fixes & ONNX DirectML Hardening",
       "details": [
-        "Expanded GuitarForge SpotlightTour to 52 steps across 13 tracks covering all 8 Gen-1/Gen-2 Frontier Physics labs, 3-Axis CAD Tiers 1–3, Neck/Headstock/Bridge/Fretboard, PedalForge/AmpForge, Custom Shop/Finish & LuthierBug",
-        "Fixed Store-Free Pro Preview adaptation for PedalForge/AmpForge/Wood CNC, `/phototrace`, `/plek` host routing, mid-tour resize density guard & clean-IDB Neural MIR reads"
+        "Expanded GuitarForge SpotlightTour to 52 steps across 13 tracks + Store-Free Pro Preview adaptation, fixed `/plek` cross-host fallback, `/phototrace`, and Quartet Hub LAN defaultApp mapping",
+        "Fixed P0 CLIMB/CONVENTIONAL lead-in arcs, G41/G42 exterior & interior pocket lead-in/winding, Step-1/Step-2 cutaway waterline clipping, left-handed weight-relief mirroring, STL/WebGL2/Parametric safety, and C++17 ONNX DirectML UTF-8/Basic Pitch/MDX/sidecar races"
       ]
     },
     "TONEFORGE": {
-      "title": "30-Step Guided Tour, Sound Engine 2.0 + 8 Frontier DSP Modals & `/playmode` Fix",
+      "title": "30-Step Guided Tour, 192 kHz Worklet/UPOLS/NaN Recovery & LLMON1_ Mutex Fix",
       "details": [
-        "Expanded ToneForge SpotlightTour to 30 steps across 10 tracks highlighting Sound Engine 2.0 (24 23-layer NAM-A2 amps + 21 pedals), Workbench UX, TONE3000 Vault, Capture V2 & all 8 Frontier DSP modals",
-        "Fixed `/playmode` launching cleanly from PLAY_CONSOLE, zero-arg DAW/workstation wrappers, mid-tour resize guard & local `/gp` + `/calibrate` routing"
+        "Expanded ToneForge SpotlightTour to 30 steps across 10 tracks, fixed `/playmode` sync & mid-tour phone orientation guard, closed Store-Free Lab Drawer bypass, and hardened ModelVault IDB/OPFS persistence",
+        "Fixed 192 kHz FX buffer/bitmask reallocation, NaN IR/trim/delay recovery, FiLM resize & small-block SRC latch, C++ UPOLS IR-swap reset, LLMON1_ monitorEnabled:false override, and TAB A/B audition alignment"
       ]
     },
     "LLABS_STUDIO": {
-      "title": "22-Step Authentic DAW Tour (9 Tracks), Dedicated DAW Tools Menu & `RECORD_MIX` Lens",
+      "title": "22-Step Authentic DAW Tour, RECORD_MIX Lens, Wrapper Undo/State & Odd-Meter TAB Fixes",
       "details": [
-        "Expanded LLabsSTUDIO SpotlightTour from 12 to 22 authentic DAW steps across all 8 workstation dock tabs, Guitar Wall, Riff Shed, Render Matrix 2.0, Templates, Actions, Mix-Guard, MeshMix & Handoff",
-        "Added 5th FocusLens goal (`RECORD_MIX`), dedicated LLabsSTUDIO Tools modal & cross-app `ls:*` slash routing from every Suite app"
+        "Expanded LLabsSTUDIO SpotlightTour to 22 authentic DAW steps across all 8 dock tabs, added 5th FocusLens goal (`RECORD_MIX`), dedicated DAW Tools modal, and cross-app `ls:*` slash routing",
+        "Fixed zero-arg DAW wrappers preserving wsState/recordUndo & dismissing startup Template Picker, fixed odd-meter (`3/4`, `7/8`) TabForge & Harmony Solver cache invalidation, plus all ToneForge DSP/LLMON1_/ONNX sidecar fixes"
       ]
     },
     "FRETFORGE": {
-      "title": "29-Step FretForge + 25-Step Ear Gym Tour, Tab Fixes & Frontier Coach Coverage",
+      "title": "29-Step FretForge + 25-Step Ear Gym Tour, NaN Worklet Guard & ModelVault Hardening",
       "details": [
-        "Expanded FretForge (29 steps) + integrated Ear Gym (25 steps across all 29 drills) highlighting Horizontal↔3D Highway, 6-Tab Theory Academy/Bend-Match, Song/Video Hero (`TAB:HUB`), Amp/Ear Echo & all 6 Frontier Coach modals",
-        "Fixed Ear Gym 'Tour This Screen' keeping Ear Gym open, local in-place routing for StemForge/DrumForge/MIDI/TONE3000/Calibrate & mid-tour resize guard"
+        "Expanded FretForge (29 steps) + integrated Ear Gym (25 steps across all 29 drills), fixed Ear Gym 'Tour This Screen' retention, local `/sketch` + `/stemforge` routing, and non-destructive FocusLens/PRO tour restore",
+        "Fixed FretForgeLiveAmpWorklet permanent silence on NaN/null/boolean parameter updates, window-relative TAB A/B audition alignment, Harmony Solver meter cache, and ModelVault IDB/OPFS concurrency races"
       ]
     },
     "PRECISION_STROBE": {
-      "title": "22-Step Strobe Tour (Radial Beam, Liveliness, 88-Key Piano) & Pure Stage Fix",
+      "title": "22-Step Strobe Tour (Radial Beam/Liveliness/Piano), Contact Vibro Fix & Store-Free Guards",
       "details": [
-        "Expanded Precision Strobe SpotlightTour to 22 steps highlighting Pulsing Radial Beam, Ring Liveliness slider, Multi-Ring/Ladder/Waterfall/PiP, full Quick Strip/Echo, 88-Key Piano Stretch, Pro 5D, Bench 7A, Luxury 6C & Chladni",
-        "Wired Pure Stage Tour button to TourAcademy, fixed 45s Setup Scan in FOCUSED phone mode, fixed `/plek` staying in Precision Strobe & fixed Store-Free TourAcademy step counts"
+        "Expanded Precision Strobe SpotlightTour to 22 steps, wired Pure Stage Tour button to TourAcademy, fixed mid-tour Store-Free resize bezel retention, and closed Lab Drawer `ps_buzz` Store-Free bypass",
+        "Fixed `LLVIBRO1_` Contact Vibro Passport re-encode wiping numeric coupling/peak fields or turning blank inputs into 0, and hardened StrobeRenderer Canvas 2D against NaN/Infinity telemetry across all 4 display modes"
       ]
     }
   }
