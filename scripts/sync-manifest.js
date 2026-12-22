@@ -575,6 +575,23 @@ const SUITE_APP_SEEDS = {
   LUTHIER_EQ: { apkFileName: 'LuthierEQ-v1.0.0.apk', cardId: 'luthiereq', version: '1.0.0' }
 };
 
+function syncRetiredAliasChecksums(manifest) {
+  if (!manifest || !manifest.apps || typeof manifest.apps !== 'object') return [];
+  const synced = [];
+  for (const [appId, app] of Object.entries(manifest.apps)) {
+    if (!app || !app.retired || !app.retiredInto) continue;
+    const target = manifest.apps[app.retiredInto];
+    if (!target || target.retired) continue;
+    let updated = false;
+    if (target.apkUrl && app.apkUrl !== target.apkUrl) { app.apkUrl = target.apkUrl; updated = true; }
+    if (target.sha256 && app.sha256 !== target.sha256) { app.sha256 = target.sha256; updated = true; }
+    if (target.sha256Full && app.sha256Full !== target.sha256Full) { app.sha256Full = target.sha256Full; updated = true; }
+    if (target.sizeMb && app.sizeMb !== target.sizeMb) { app.sizeMb = target.sizeMb; updated = true; }
+    if (updated) synced.push(appId);
+  }
+  return synced;
+}
+
 function ensureSuiteAppSeeds(manifest) {
   if (!manifest.apps || typeof manifest.apps !== 'object') manifest.apps = {};
   for (const [appId, seed] of Object.entries(SUITE_APP_SEEDS)) {
@@ -667,6 +684,12 @@ function main() {
     }
   }
 
+  const syncedAliases = syncRetiredAliasChecksums(manifest);
+  for (const aliasId of syncedAliases) {
+    changed.push(aliasId + '(alias)');
+    console.log(`~ ${aliasId}: synced retired alias checksum/size from ${manifest.apps[aliasId].retiredInto}`);
+  }
+
   const existingWinUrl = manifest.desktop && manifest.desktop.win && manifest.desktop.win.exeUrl;
   const winFileName = path.basename(String(existingWinUrl || DEFAULT_WIN_EXE_NAME));
   const winExePath = path.join(args.apkDir, winFileName);
@@ -753,6 +776,7 @@ module.exports = {
   resolveAutoNotesForApp,
   notesForApp,
   applyApkInfoToApp,
+  syncRetiredAliasChecksums,
   ensureSuiteAppSeeds,
   SUITE_APP_SEEDS,
   refreshIndexHtml

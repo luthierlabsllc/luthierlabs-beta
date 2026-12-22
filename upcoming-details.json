@@ -1,7 +1,56 @@
 {
-  "releaseWindow": "Queued for Next Build Wave",
-  "highlightsTitle": "PASS-29 CNC / CAM / PCB / FRONTIER LABS, DSP FINITE HARDENING & LUTHIEREQ BRIDGE FIXES",
-  "summary": "45 verified Pass-29 fixes across all 5 LuthierLabs Suite apps and LuthierEQ: P0 shop-floor safety fixes for Zank tapered inlay female/male pocket clearing, PCB ground-plane trace clearance & aperture unification, Precamber A180/LH neck CNC & GRBL comment sanitization, and ShadowCMM negative caul chirality reflection + ball-nose stepover; P1/P2 fixes across Class-A surfacing, watertight pickguard STLs, multi-layer SMD PCB export, wolf-damper pocketing, LH STEP, NAM-A2 grouped/FiLM inference, 2D offset loop pruning, Barkhausen stability & ESP32 PID anti-windup, LAN CSRF/StudioMesh LLMON1_MONITOR_REF, DAW/Speaker/Poly-Hex/Strobe/Highway/Decloner finite guards, and LuthierEQ morpher/headroom/Android bridge sync.",
-  "latestHighlights": [],
-  "apps": {}
+  "releaseWindow": "Pass-30 Suite Security, CNC Safety & Real-Time DSP Hardening Wave",
+  "highlightsTitle": "PASS-30 GRBL/CNC SAFETY, GP/WAM/FLY SECURITY, .NAM/ZIP/LLPEDAL2 BOUNDS & REAL-TIME WORKLET HARDENING",
+  "summary": "32 verified Pass-30 fixes (plus 8 adversarial-review hardenings) across all 5 LuthierLabs Suite apps and the Fly.io Edge relay: P0 shop-floor safety fixes for GRBL Resume-From-Line modal/G20 reconstruction, XYZ corner probe safe Z-drop & BitSetter XY/TLO guards, 2-sided 3D Z-carve slope-zone precomputation (<1.5s vs >5 min), and left-handed weight-relief cache invalidation; P1 security & stability fixes for Guitar Pro XSS & XML depth cap, WAM 2.0 https/trust gating, Fly.io WS slow-reader backpressure eviction, .NAM int32-wrap/dense-amp/recursion bombs, TONE3000 streaming ZIP-bomb & unhandledRejection guards, LLPEDAL2_ validator, Android BetaApkUpdater/MainActivity LuthierEQ support + strict host/cert/size pinning, and permanent real-time/offline AudioWorklet & 192 kHz DSP latches; plus 107 suite-wide CRC-16 token & dot-hash dedup hardenings.",
+  "latestHighlights": [
+    "GuitarForge: Fixed GRBL Resume-From-Line modal/G20 recovery, XYZ probe Z-drop, BitSetter XY/TLO & heightmap G2/G3 arcs, 2-sided Z-carve <1.5s precomputation, left-handed weight-relief/neck/bridge mirroring, SuperSwitch 10-pos DCR, Acoustic cutaway mold/rib sync & nylon saddle defaults, AmpForge Skyliner/Vox tone stacks, Winder ESP32 Core 3.x + Core-0 BLE + div-by-zero fixes, SVG px/mask scale & Android BetaApkUpdater LuthierEQ/cert pinning",
+    "ToneForge & LLabsSTUDIO: Patched GP importer DOM XSS & deep-XML stack overflow, WAM 2.0 https/trust gate, .NAM 16GB/67MB/recursion bombs, TONE3000 ZIP bomb + unhandledRejection, LLPEDAL2_ validator, TfRtEngineWorklet Monitor Ref EQ silence latch & 6 worklet inserts, Vocal Rig -0.98 DC rail & 192 kHz SR, HexaForge/ReaPlugs/FiLM/Rack latches, Android BetaApkUpdater & CRC-16 token decoders",
+    "FretForge: Patched GP importer DOM XSS & deep XML, .NAM LSTM/WaveNet/int32-wrap OOM bombs, TONE3000 ZIP bomb + unhandledRejection, YIN/Chromagram/PIMA/WSOLA/EarGym finite latches, Android BetaApkUpdater LuthierEQ/cert pinning & CRC-16/dot-hash codecs",
+    "Precision Strobe: Hardened Buzz Heatmap & Chladni Tap analyzers against non-finite audio, updated Android BetaApkUpdater & MainActivity for LuthierEQ + strict signing-cert/host/size pinning, and hardened CRC-16 & dot-hash codecs",
+    "Fly.io Edge & Beta Hub: Added per-socket WebSocket backpressure eviction (2 MB cap) preventing slow-reader OOM on the Fly VM and synced retired SOUNDFORGE_EQ SHA-256 metadata with LuthierEQ"
+  ],
+  "apps": {
+    "GUITARFORGE": [
+      {
+        "title": "GRBL Resume-From-Line, XYZ Probe, BitSetter & Heightmap CNC Safety (P0/P1)",
+        "detail": "Reconstructed modal G20/G54-G59/spindle/feed/XYZ on resume, clamped XYZ probe Z-drop & thin-plate UI guard, fixed BitSetter TLO & XY inputs, linearized heightmap G2/G3 arcs + compact G-code, and stripped nested parens safely."
+      },
+      {
+        "title": "2-Sided Z-Carve Speedup, LH Weight-Relief/Neck/Bridge & SuperSwitch/Acoustic/AmpForge/Winder Fixes",
+        "detail": "Exported precomputeSlopeZoneSpans + rawDrop grid (<1.5s Z-carve), fixed LH weight-relief cache, LH neck CAM/STL & LH bridge CAD, 10-pos SuperSwitch DCR, Acoustic cutaway mold/rib parity & nylon saddles, Skyliner/Vox tone stacks, SVG px/mask scale, and Winder ESP32 Core 3.x/Core-0 BLE/PPR div-0 guards."
+      },
+      {
+        "title": "Android BetaApkUpdater LuthierEQ + Cert Pinning & Suite CRC-16 Token Hardening",
+        "detail": "Added com.luthierlab.luthiereq to BetaApkUpdater & MainActivity with exact host/150MB/all-signers verification, and hardened CRC-16 & dot-hash token decoders."
+      }
+    ],
+    "TONEFORGE": [
+      {
+        "title": "GP XSS/XML Depth, WAM 2.0 Trust Gate, .NAM/TONE3000/LLPEDAL2 Resource Guards (P1)",
+        "detail": "Escaped selectedRole & capped XML depth in GP importer, gated WAM 2.0 imports to https/allowlist/confirm, blocked .NAM int32-wrap/dense-amp/recursion bombs, capped TONE3000 deflate ZIP streams with 0 unhandledRejections, and strictly validated LLPEDAL2_ dkSpec."
+      },
+      {
+        "title": "Real-Time Worklet Master EQ, Vocal Rig 192 kHz, HexaForge/ReaPlugs/Rack Latches & Android Updater",
+        "detail": "Eliminated permanent silence/DC-rail/NaN latches in TfRtEngineWorklet Monitor Ref EQ, all stateful inserts, Vocal Harmony Rig (192 kHz SR), HexaForge, ReaPlugs, FiLM Hyper, offline Rack/PedalForge, analyzers, updated BetaApkUpdater/MainActivity for LuthierEQ, and hardened CRC-16 codecs."
+      }
+    ],
+    "LLABS_STUDIO": [
+      {
+        "title": "Full Studio DAW Security, .NAM/ZIP/LLPEDAL2 Bounds, Worklet DSP & Android Updater Parity",
+        "detail": "Mirrored all Pass-30 GP XSS/XML, WAM 2.0 trust gate, .NAM/TONE3000/LLPEDAL2 bounds, real-time TfRtEngineWorklet/Vocal/HexaForge/ReaPlugs/Rack finite & 192 kHz fixes, Android BetaApkUpdater LuthierEQ/cert pinning, and CRC-16 token hardening."
+      }
+    ],
+    "FRETFORGE": [
+      {
+        "title": "GP XSS, .NAM/TONE3000 OOM Guards, YIN/Chroma/EarGym Finite Hardening & Android Updater",
+        "detail": "Patched GP importer XSS & deep XML, blocked .NAM int32-wrap/LSTM/WaveNet/recursion bombs & TONE3000 ZIP bombs, hardened YIN, Chromagram, PIMA, WSOLA & EarGym biquads against NaN, added LuthierEQ + cert pinning to BetaApkUpdater/MainActivity, and hardened CRC-16 codecs."
+      }
+    ],
+    "PRECISION_STROBE": [
+      {
+        "title": "Buzz/Chladni Finite Hardening, Android Updater LuthierEQ + Cert Pinning & CRC-16 Codecs",
+        "detail": "Sanitized non-finite samples in Buzz Heatmap & Chladni Tap analyzers, added LuthierEQ + exact Fly host/150MB/all-signers verification to BetaApkUpdater & MainActivity, and hardened CRC-16 & dot-hash decoders."
+      }
+    ]
+  }
 }

@@ -2667,8 +2667,9 @@
       "retiredNote": "EarForge now lives inside FretForge as the Ear Gym.",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "5c0edcf9e009",
-      "sizeMb": "10.31",
+      "sha256": "66b92829a7d6",
+      "sha256Full": "66b92829a7d6af40fac5eabba567ae42b513e44c340602e9d83631a9831b29f3",
+      "sizeMb": "13.82",
       "releaseHistory": [
         {
           "seq": 1,
@@ -3855,8 +3856,8 @@
       "retiredNote": "SoundForge EQ has been rebranded to LuthierEQ (/luthiereq/).",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierEQ-v1.0.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#luthiereq",
-      "sha256": "d5cf0ba2c7bc",
-      "sizeMb": "3.39",
+      "sha256": "2bfcc2be472e",
+      "sizeMb": "3.47",
       "releaseSeq": 1,
       "androidVersionCode": 1,
       "swBuild": 2,
@@ -3882,7 +3883,7 @@
           ]
         }
       ],
-      "sha256Full": "d5cf0ba2c7bc7ccd9898163ca3892fd4cd45824fdcbca4569c2de394d68700d5"
+      "sha256Full": "2bfcc2be472e0d8161257d53acdd57a0d3b48e6cb15d61edfb4adf9bed0959ec"
     },
     "LUTHIER_EQ": {
       "version": "1.0.0",

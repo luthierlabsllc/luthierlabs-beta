@@ -407,6 +407,7 @@ function createFlyEdgeServer(opts) {
   const handoffRateWindowMs = Math.max(1000, Number(o.handoffRateWindowMs) || (10 * 60 * 1000));
   const handoffRateLimits = Object.assign({ POST: 15, GET: 30, DELETE: 30 }, o.handoffRateLimits || {});
   const maxWsPayloadBytes = Math.max(1024, Number(o.maxWsPayloadBytes) || DEFAULT_MAX_WS_PAYLOAD_BYTES);
+  const maxWsBackpressureBytes = Math.max(64 * 1024, Number(o.maxWsBackpressureBytes) || (2 * 1024 * 1024));
   const maxWsTotalSockets = Math.max(8, Number(o.maxWsTotalSockets) || 1024);
   const maxWsRooms = Math.max(4, Number(o.maxWsRooms) || 512);
   const maxWsPeersPerRoom = Math.max(2, Number(o.maxWsPeersPerRoom) || 16);
@@ -1879,6 +1880,33 @@ function createFlyEdgeServer(opts) {
   // =========================================================================
   const wsRooms = new Map(); // roomKey -> Set<client>
 
+  function safeWriteWsFrame(peer, frame) {
+    if (!peer || !peer.socket || peer.closed || peer.socket.destroyed || !peer.socket.writable) {
+      if (peer) {
+        peer.closed = true;
+        removeWsClient(peer);
+      }
+      return false;
+    }
+    const queued = Number(peer.socket.writableLength) || 0;
+    const frameLen = frame ? frame.length : 0;
+    if (queued + frameLen > maxWsBackpressureBytes) {
+      peer.closed = true;
+      removeWsClient(peer);
+      try { peer.socket.destroy(); } catch (_) {}
+      return false;
+    }
+    try {
+      peer.socket.write(frame);
+      return true;
+    } catch (_) {
+      peer.closed = true;
+      removeWsClient(peer);
+      try { peer.socket.destroy(); } catch (_e) {}
+      return false;
+    }
+  }
+
   function broadcastStudioMeshPeers(roomKey) {
     if (!roomKey || !roomKey.startsWith('/studiomesh-ws:')) return;
     const peers = wsRooms.get(roomKey);
@@ -1898,9 +1926,8 @@ function createFlyEdgeServer(opts) {
       count: peerList.length,
       ts: Date.now()
     }), 'utf8'));
-    for (const p of peers) {
-      if (!p.socket || p.socket.destroyed || !p.socket.writable) continue;
-      try { p.socket.write(frame); } catch (_) {}
+    for (const p of Array.from(peers)) {
+      safeWriteWsFrame(p, frame);
     }
   }
 
@@ -1931,15 +1958,7 @@ function createFlyEdgeServer(opts) {
     const frame = encodeWsFrame(opcode, payloadBuf);
     for (const peer of Array.from(peers)) {
       if (peer === sender) continue;
-      if (!peer.socket || peer.socket.destroyed || !peer.socket.writable) {
-        removeWsClient(peer);
-        continue;
-      }
-      try {
-        peer.socket.write(frame);
-      } catch (_) {
-        removeWsClient(peer);
-      }
+      safeWriteWsFrame(peer, frame);
     }
   }
 
@@ -2117,8 +2136,8 @@ function createFlyEdgeServer(opts) {
               closeAndRemove(1002);
               return false;
             }
-            if (!socket.destroyed && socket.writable) {
-              socket.write(encodeWsFrame(0xA, payload));
+            if (!safeWriteWsFrame(client, encodeWsFrame(0xA, payload))) {
+              return false;
             }
             return;
           }
@@ -2201,10 +2220,7 @@ function createFlyEdgeServer(opts) {
           try { peer.socket && peer.socket.destroy(); } catch (_) {}
           removeWsClient(peer);
         } else if (idleMs > pingHalf) {
-          try { peer.socket.write(encodeWsFrame(0x9, Buffer.alloc(0))); } catch (_) {
-            peer.closed = true;
-            removeWsClient(peer);
-          }
+          safeWriteWsFrame(peer, encodeWsFrame(0x9, Buffer.alloc(0)));
         }
       }
       const curPeers = wsRooms.get(roomKey);

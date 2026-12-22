@@ -348,6 +348,9 @@ function buildFlyNativeManifest(sourceManifest, opts) {
       const targetApp = app.retiredInto && manifest.apps[app.retiredInto];
       if (targetApp && targetApp.apkUrl) {
         app.apkUrl = targetApp.apkUrl;
+        if (targetApp.sha256) app.sha256 = targetApp.sha256;
+        if (targetApp.sha256Full) app.sha256Full = targetApp.sha256Full;
+        if (targetApp.sizeMb) app.sizeMb = targetApp.sizeMb;
       } else {
         delete app.apkUrl;
       }

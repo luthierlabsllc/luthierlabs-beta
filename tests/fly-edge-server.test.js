@@ -2566,6 +2566,103 @@ async function runTests() {
     ok('Pass-27 P27-A4/A5/D2/D4: Fly model quota reservation & aborted .tmp cleanup, spillover priority & non-destructive --pack merge, ?v= bump & meta-only commit filter');
   }
 
+  // 13. Pass-30 P30-B3 (WS slow-reader backpressure cap) & P30-B14 (retired alias checksum sync + manifest parity)
+  {
+    const { syncRetiredAliasChecksums } = require('../scripts/sync-manifest');
+    const p30Dir = fs.mkdtempSync(path.join(os.tmpdir(), 'll-p30-ws-'));
+    const p30Pub = path.join(p30Dir, 'public');
+    const p30Rel = path.join(p30Dir, 'releases');
+    fs.mkdirSync(p30Pub, { recursive: true });
+    fs.mkdirSync(p30Rel, { recursive: true });
+    // 128 KB maxWsBackpressureBytes (> 48 KB single frame) so healthy peers pass while a stalled slow reader overflows on frame 3
+    const p30Srv = createFlyEdgeServer({
+      publicDir: p30Pub,
+      releasesDir: p30Rel,
+      maxWsBackpressureBytes: 128 * 1024
+    });
+    await new Promise((resolve) => p30Srv.listen(0, '127.0.0.1', resolve));
+    const p30Port = p30Srv.address().port;
+    try {
+      const sender = await connectTestWsClient(p30Port, '/studiomesh-ws?pin=3030');
+      const slowReader = await connectTestWsClient(p30Port, '/studiomesh-ws?pin=3030');
+      const healthyReader = await connectTestWsClient(p30Port, '/studiomesh-ws?pin=3030');
+
+      const roomSet = p30Srv.wsRooms.get('/studiomesh-ws:3030') || Array.from(p30Srv.wsRooms.values())[0];
+      assert(roomSet && roomSet.size === 3, `P30-B3: expected 3 peers in room, got ${roomSet ? roomSet.size : 0}`);
+      const slowPeer = Array.from(roomSet).find((p) => p && p.socket && p.socket.remotePort === slowReader.socket.localPort);
+      assert(slowPeer, 'P30-B3: must locate slowReader server peer in wsRooms');
+
+      let slowClosed = false;
+      slowReader.socket.on('close', () => { slowClosed = true; });
+      // Cork the server-side socket for slowReader to simulate a saturated TCP send buffer deterministically across OSes
+      slowPeer.socket.cork();
+
+      // Send 4 x 48 KB frames; healthyReader drains each one while slowPeer overflows 128 KB backpressure cap on frame 3
+      const bigChunk = JSON.stringify({ type: 'P30_BURST', pad: 'A'.repeat(48 * 1024) });
+      for (let i = 0; i < 4; i++) {
+        sender.sendFrame(0x1, bigChunk);
+        const f = await healthyReader.nextFrame(4000);
+        assert(f && f.payload && f.payload.toString('utf8').includes('P30_BURST'),
+          `P30-B3: healthyReader must receive broadcast burst frame ${i}`);
+      }
+      for (let w = 0; w < 50 && !slowClosed; w++) {
+        await new Promise((r) => setTimeout(r, 20));
+      }
+      assert.strictEqual(slowPeer.closed, true, 'P30-B3: stalled slow-reader server peer must be marked closed on backpressure overflow');
+      assert.strictEqual(slowPeer.socket.destroyed, true, 'P30-B3: stalled slow-reader server socket must be destroyed on backpressure overflow');
+      assert.strictEqual(roomSet.size, 2, 'P30-B3: stalled slow-reader must be evicted from wsRooms');
+      assert.strictEqual(slowClosed, true, 'P30-B3: slow-reader client must observe TCP close after server eviction');
+
+      // Healthy reader stays alive and continues receiving messages after slow-reader eviction
+      sender.sendFrame(0x1, JSON.stringify({ type: 'P30_HEALTHY_PING', ok: true }));
+      const pingFrame = await healthyReader.nextFrame(4000);
+      assert(pingFrame && pingFrame.payload && pingFrame.payload.toString('utf8').includes('P30_HEALTHY_PING'),
+        'P30-B3: healthy WS peer must remain connected and receive frames after slow-reader eviction');
+
+      sender.close();
+      healthyReader.close();
+      try { slowReader.socket.destroy(); } catch (_e) {}
+    } finally {
+      await new Promise((resolve) => {
+        let done = false;
+        const fin = () => { if (!done) { done = true; resolve(); } };
+        p30Srv.close(fin);
+        if (typeof p30Srv.closeAllConnections === 'function') p30Srv.closeAllConnections();
+        setTimeout(fin, 400);
+      });
+      fs.rmSync(p30Dir, { recursive: true, force: true });
+    }
+
+    // P30-B14: syncRetiredAliasChecksums & live manifest.json retired alias parity
+    const synthManifest = {
+      apps: {
+        LUTHIER_EQ: { apkUrl: 'https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierEQ-v1.0.0.apk', sha256: '2bfcc2be472e', sha256Full: '2bfcc2be472e' + '0'.repeat(52), sizeMb: '3.47' },
+        SOUNDFORGE_EQ: { retired: true, retiredInto: 'LUTHIER_EQ', apkUrl: 'https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierEQ-v1.0.0.apk', sha256: 'deadbeef0000', sha256Full: 'deadbeef' + '0'.repeat(56), sizeMb: '3.39' }
+      }
+    };
+    const synced = syncRetiredAliasChecksums(synthManifest);
+    assert(synced.includes('SOUNDFORGE_EQ'), 'P30-B14: syncRetiredAliasChecksums must detect & update SOUNDFORGE_EQ');
+    assert.strictEqual(synthManifest.apps.SOUNDFORGE_EQ.sha256, synthManifest.apps.LUTHIER_EQ.sha256);
+    assert.strictEqual(synthManifest.apps.SOUNDFORGE_EQ.sha256Full, synthManifest.apps.LUTHIER_EQ.sha256Full);
+    assert.strictEqual(synthManifest.apps.SOUNDFORGE_EQ.sizeMb, synthManifest.apps.LUTHIER_EQ.sizeMb);
+
+    // Verify real LuthierLabs-Beta/manifest.json has zero checksum/size drift on any retired alias sharing apkUrl
+    const liveMan = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'manifest.json'), 'utf8'));
+    for (const [id, app] of Object.entries(liveMan.apps || {})) {
+      if (!app || !app.retired || !app.retiredInto) continue;
+      const tgt = liveMan.apps[app.retiredInto];
+      if (!tgt) continue;
+      assert.strictEqual(app.apkUrl, tgt.apkUrl, `P30-B14: ${id}.apkUrl must match ${app.retiredInto}`);
+      assert.strictEqual(app.sha256, tgt.sha256, `P30-B14: ${id}.sha256 must match ${app.retiredInto}`);
+      if (tgt.sha256Full) {
+        assert.strictEqual(app.sha256Full, tgt.sha256Full, `P30-B14: ${id}.sha256Full must match ${app.retiredInto}`);
+      }
+      assert.strictEqual(app.sizeMb, tgt.sizeMb, `P30-B14: ${id}.sizeMb must match ${app.retiredInto}`);
+    }
+
+    ok('Pass-30 P30-B3 & P30-B14: WebSocket slow-reader backpressure eviction & retired manifest alias SHA-256 parity');
+  }
+
   console.log(`\n[fly-edge-server.test] ALL ${passed} TEST GROUPS PASSED!`);
 }
 
