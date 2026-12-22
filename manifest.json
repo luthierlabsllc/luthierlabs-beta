@@ -1,6 +1,6 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-21T23:25:19Z",
+  "updatedAt": "2026-12-22T03:46:08Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
@@ -4671,13 +4671,144 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-21T23:25:20Z",
+    "updatedAt": "2026-12-22T03:46:08Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "SOUND ENGINE 2.0 (44.1–192 KHZ NAM + 4096-TAP CAB UPOLS), ALL-24 23-LAYER REACTIVE NAM-A2 AMPS, HYBRID ONNX VAULT & HUMAN-GRADE TAB A/B",
-    "summary": "Massive Sound Engine, Amp Physics, Neural Stem & Human-Grade Audio-to-TAB upgrade across all 5 Suite apps: streaming 12-tap Kaiser native-rate .NAM resampler (0.013 dB invariance across 44.1–192 kHz) + 0-latency Dual-Stage 4096/8192-tap Acoustic Multi-Mic Cab UPOLS, all 24 built-in amps upgraded to 23-layer Slimmable [3, 5, 8] NAM-A2 distilled from Reactive-Z_spk + Closed-Loop NFB + OT-Core Koren SPICE, hybrid 256MB-safe Fly.io INT8 + GitHub Releases FP16 ONNX ModelVault + 3-cue (+36 dB SIR) Lead/Rhythm guitar de-mixer + C++17 DirectML host, and sub-cent A4/12-tuning auto-detection, Viterbi Swing/Triplets, same-string contour articulations (7b9r7, 5h7p5, 5/7, <12>), <1 ms bar re-fingering, 4-way LL_HarmonySolver modes, and sample-synced Karplus-Strong TAB-vs-Stem A/B Audition.",
-    "latestHighlights": [],
-    "totalItems": 0,
-    "apps": {}
+    "highlightsTitle": "188-STEP DENSITY-SAFE GUIDED TOUR, 130-FEATURE ACADEMY, 5+1 FOCUSLENS & 283 SLASH COMMANDS",
+    "summary": "Expanded Guided Tour, Feature Academy, FocusLens, and Universal `/` Omnibox across all 5 LuthierLabs Suite apps + embedded Ear Gym + Quartet Hub: 188 live-verified SpotlightTour steps (auto-elevating FOCUSED/PRO UI density and restoring cleanly on stop/resize), 130 searchable TourAcademy showcase features (55 new) with category filters, 5th FocusLens goal (Record & Mix for LLabsSTUDIO), 283 unique slash commands with fixed cross-app and local shared-module routing, Store-Free Pro Preview parity, and clean-IDB Neural MIR handling.",
+    "latestHighlights": [
+      "188-Step Guided SpotlightTour across all 5 Suite apps + Ear Gym + Quartet Hub with automatic FOCUSED/PRO density elevation, mid-tour resize guards & clean restore on exit",
+      "130-Feature TourAcademy Showcase (55 new) with live category filters, accurate Store-Free step counts & dynamic totals replacing legacy 60-feature labels",
+      "5th FocusLens Goal ('Record & Mix' for LLabsSTUDIO) + 283 unique verified `/` Omnibox commands with fixed `/plek`, `/phototrace`, `/playmode`, `ls:*` & in-place shared-module routing",
+      "Live-verified fixes for FretForge Ear Gym 'Tour This Screen' retention, Precision Strobe Pure Stage Tour Academy button & FOCUSED 45s Setup Scan, and clean-IDB Neural MIR vault reads"
+    ],
+    "totalItems": 10,
+    "apps": {
+      "TONEFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "bbac754",
+            "dateIso": "2026-12-21T20:45:16-07:00",
+            "subject": "Expand 188-step Guided Tour, 130-feature Academy, 5+1 FocusLens & 283 slash commands"
+          }
+        ],
+        "publishedSwBuild": 602,
+        "targetSwBuild": 603,
+        "updatedAt": "2026-12-21T20:45:16-07:00",
+        "items": [
+          {
+            "tag": "QUEUED UPDATE",
+            "title": "Expanded ToneForge SpotlightTour to 30 steps across 10 tracks highlighting Sound Engine 2.0 (24 23-layer NAM-A2 amps + 21 pedals), Workbench UX, TONE3000 Vault, Capture V2 & all 8 Frontier DSP modals",
+            "detail": ""
+          },
+          {
+            "tag": "QUEUED UPDATE",
+            "title": "Fixed `/playmode` launching cleanly from PLAY_CONSOLE, zero-arg DAW/workstation wrappers, mid-tour resize guard & local `/gp` + `/calibrate` routing",
+            "detail": ""
+          }
+        ]
+      },
+      "FRETFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "59ed71b",
+            "dateIso": "2026-12-21T20:45:13-07:00",
+            "subject": "Expand 188-step Guided Tour, 130-feature Academy, 5+1 FocusLens & 283 slash commands"
+          }
+        ],
+        "publishedSwBuild": 210,
+        "targetSwBuild": 211,
+        "updatedAt": "2026-12-21T20:45:13-07:00",
+        "items": [
+          {
+            "tag": "QUEUED UPDATE",
+            "title": "Expanded FretForge (29 steps) + integrated Ear Gym (25 steps across all 29 drills) highlighting Horizontal↔3D Highway, 6-Tab Theory Academy/Bend-Match, Song/Video Hero (`TAB:HUB`), Amp/Ear Echo & all 6 Frontier Coach modals",
+            "detail": ""
+          },
+          {
+            "tag": "QUEUED UPDATE",
+            "title": "Fixed Ear Gym 'Tour This Screen' keeping Ear Gym open, local in-place routing for StemForge/DrumForge/MIDI/TONE3000/Calibrate & mid-tour resize guard",
+            "detail": ""
+          }
+        ]
+      },
+      "GUITARFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "b326664",
+            "dateIso": "2026-12-21T20:45:21-07:00",
+            "subject": "Expand 188-step Guided Tour, 130-feature Academy, 283 slashes & complete 28-episode ll-yt script library"
+          }
+        ],
+        "publishedSwBuild": 903,
+        "targetSwBuild": 904,
+        "updatedAt": "2026-12-21T20:45:21-07:00",
+        "items": [
+          {
+            "tag": "QUEUED UPDATE",
+            "title": "Expanded GuitarForge SpotlightTour to 52 steps across 13 tracks covering all 8 Gen-1/Gen-2 Frontier Physics labs, 3-Axis CAD Tiers 1–3, Neck/Headstock/Bridge/Fretboard, PedalForge/AmpForge, Custom Shop/Finish & LuthierBug",
+            "detail": ""
+          },
+          {
+            "tag": "QUEUED UPDATE",
+            "title": "Fixed Store-Free Pro Preview adaptation for PedalForge/AmpForge/Wood CNC, `/phototrace`, `/plek` host routing, mid-tour resize density guard & clean-IDB Neural MIR reads",
+            "detail": ""
+          }
+        ]
+      },
+      "PRECISION_STROBE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "4fe37f1",
+            "dateIso": "2026-12-21T20:45:11-07:00",
+            "subject": "Expand 188-step Guided Tour, 130-feature Academy, 5+1 FocusLens & 283 slash commands"
+          }
+        ],
+        "publishedSwBuild": 167,
+        "targetSwBuild": 168,
+        "updatedAt": "2026-12-21T20:45:11-07:00",
+        "items": [
+          {
+            "tag": "QUEUED UPDATE",
+            "title": "Expanded Precision Strobe SpotlightTour to 22 steps highlighting Pulsing Radial Beam, Ring Liveliness slider, Multi-Ring/Ladder/Waterfall/PiP, full Quick Strip/Echo, 88-Key Piano Stretch, Pro 5D, Bench 7A, Luxury 6C & Chladni",
+            "detail": ""
+          },
+          {
+            "tag": "QUEUED UPDATE",
+            "title": "Wired Pure Stage Tour button to TourAcademy, fixed 45s Setup Scan in FOCUSED phone mode, fixed `/plek` staying in Precision Strobe & fixed Store-Free TourAcademy step counts",
+            "detail": ""
+          }
+        ]
+      },
+      "LLABS_STUDIO": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "e6b1a1d",
+            "dateIso": "2026-12-21T20:45:18-07:00",
+            "subject": "Expand 188-step Guided Tour, 130-feature Academy, 5+1 FocusLens & 283 slash commands"
+          }
+        ],
+        "publishedSwBuild": 54,
+        "targetSwBuild": 55,
+        "updatedAt": "2026-12-21T20:45:18-07:00",
+        "items": [
+          {
+            "tag": "QUEUED UPDATE",
+            "title": "Expanded LLabsSTUDIO SpotlightTour from 12 to 22 authentic DAW steps across all 8 workstation dock tabs, Guitar Wall, Riff Shed, Render Matrix 2.0, Templates, Actions, Mix-Guard, MeshMix & Handoff",
+            "detail": ""
+          },
+          {
+            "tag": "QUEUED UPDATE",
+            "title": "Added 5th FocusLens goal (`RECORD_MIX`), dedicated LLabsSTUDIO Tools modal & cross-app `ls:*` slash routing from every Suite app",
+            "detail": ""
+          }
+        ]
+      }
+    }
   },
   "plugins": {
     "win": {
