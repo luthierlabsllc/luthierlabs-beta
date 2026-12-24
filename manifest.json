@@ -1,6 +1,6 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-22T20:50:41Z",
+  "updatedAt": "2026-12-24T11:23:25Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
@@ -680,20 +680,9 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "0e71250f3156",
-      "sizeMb": "14.42",
+      "sha256": "2057c45d4f48",
+      "sizeMb": "14.43",
       "releaseHistory": [
-        {
-          "seq": 52,
-          "androidVersionCode": 2097,
-          "swBuild": 553,
-          "sha256": "fccc35d1afcf",
-          "sizeMb": "12.10",
-          "updatedAt": "2026-12-13T14:37:27Z",
-          "notes": [
-            "Synced Visual Pro Paywall, Live Store Currency & Zero-Ads Label"
-          ]
-        },
         {
           "seq": 53,
           "androidVersionCode": 2098,
@@ -1344,36 +1333,36 @@
             "GP XSS/XML Depth, WAM 2.0 Trust Gate, .NAM/TONE3000/LLPEDAL2 Resource Guards (P1)",
             "Real-Time Worklet Master EQ, Vocal Rig 192 kHz, HexaForge/ReaPlugs/Rack Latches & Android Updater"
           ]
+        },
+        {
+          "seq": 102,
+          "androidVersionCode": 2154,
+          "swBuild": 606,
+          "sha256": "2057c45d4f48",
+          "sha256Full": "2057c45d4f4858811df9e58fe17eee46161fca4750f741e6fa907a681b35a611",
+          "sizeMb": "14.43",
+          "updatedAt": "2026-12-24T11:23:25Z",
+          "notes": [
+            "Add Full-Screen Amp Stage UI with static signal chain, on-faceplate controls & selectable side pills"
+          ]
         }
       ],
-      "releaseSeq": 101,
-      "androidVersionCode": 2153,
-      "swBuild": 605,
-      "updatedAt": "2026-12-22T20:50:41Z",
+      "releaseSeq": 102,
+      "androidVersionCode": 2154,
+      "swBuild": 606,
+      "updatedAt": "2026-12-24T11:23:25Z",
       "whatsNew": [
-        "GP XSS/XML Depth, WAM 2.0 Trust Gate, .NAM/TONE3000/LLPEDAL2 Resource Guards (P1)",
-        "Real-Time Worklet Master EQ, Vocal Rig 192 kHz, HexaForge/ReaPlugs/Rack Latches & Android Updater"
+        "Add Full-Screen Amp Stage UI with static signal chain, on-faceplate controls & selectable side pills"
       ],
-      "sha256Full": "0e71250f3156975550556119f0d78ef0268589c7e84b620d8e3e489e21d4b1d8"
+      "sha256Full": "2057c45d4f4858811df9e58fe17eee46161fca4750f741e6fa907a681b35a611"
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "bffae1477562",
-      "sizeMb": "13.82",
+      "sha256": "b6c048c3c396",
+      "sizeMb": "13.83",
       "releaseHistory": [
-        {
-          "seq": 55,
-          "androidVersionCode": 2122,
-          "swBuild": 163,
-          "sha256": "c47f8d718d9b",
-          "sizeMb": "11.96",
-          "updatedAt": "2026-12-13T16:33:26Z",
-          "notes": [
-            "Fix Daylight Vellum theme canvas border-box sizing in design system"
-          ]
-        },
         {
           "seq": 56,
           "androidVersionCode": 2123,
@@ -2002,16 +1991,28 @@
           "notes": [
             "GP XSS, .NAM/TONE3000 OOM Guards, YIN/Chroma/EarGym Finite Hardening & Android Updater"
           ]
+        },
+        {
+          "seq": 105,
+          "androidVersionCode": 2179,
+          "swBuild": 214,
+          "sha256": "b6c048c3c396",
+          "sha256Full": "b6c048c3c396fd045dbad93293d0b7289774da1c4a554f653b9b42790d062def",
+          "sizeMb": "13.83",
+          "updatedAt": "2026-12-24T11:23:25Z",
+          "notes": [
+            "Add IP-safe Essential Mastery Academy (5 lessons, Workshop #8, 3 Highway etudes & Goal Path)"
+          ]
         }
       ],
-      "releaseSeq": 104,
-      "androidVersionCode": 2178,
-      "swBuild": 213,
-      "updatedAt": "2026-12-22T20:50:41Z",
+      "releaseSeq": 105,
+      "androidVersionCode": 2179,
+      "swBuild": 214,
+      "updatedAt": "2026-12-24T11:23:25Z",
       "whatsNew": [
-        "GP XSS, .NAM/TONE3000 OOM Guards, YIN/Chroma/EarGym Finite Hardening & Android Updater"
+        "Add IP-safe Essential Mastery Academy (5 lessons, Workshop #8, 3 Highway etudes & Goal Path)"
       ],
-      "sha256Full": "bffae1477562b89bf457209271d74d644d734e5bb7d7714cb7fd58a2b321dd98"
+      "sha256Full": "b6c048c3c396fd045dbad93293d0b7289774da1c4a554f653b9b42790d062def"
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
@@ -2664,9 +2665,9 @@
       "retiredNote": "EarForge now lives inside FretForge as the Ear Gym.",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "bffae1477562",
-      "sha256Full": "bffae1477562b89bf457209271d74d644d734e5bb7d7714cb7fd58a2b321dd98",
-      "sizeMb": "13.82",
+      "sha256": "b6c048c3c396",
+      "sha256Full": "b6c048c3c396fd045dbad93293d0b7289774da1c4a554f653b9b42790d062def",
+      "sizeMb": "13.83",
       "releaseHistory": [
         {
           "seq": 1,
@@ -3184,27 +3185,16 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "81cf6fd719d3",
-      "sizeMb": "15.23",
-      "releaseSeq": 54,
-      "androidVersionCode": 2062,
-      "swBuild": 57,
-      "updatedAt": "2026-12-22T20:50:41Z",
+      "sha256": "b7ce0e3cfb5d",
+      "sizeMb": "15.25",
+      "releaseSeq": 55,
+      "androidVersionCode": 2063,
+      "swBuild": 58,
+      "updatedAt": "2026-12-24T11:23:25Z",
       "whatsNew": [
-        "Full Studio DAW Security, .NAM/ZIP/LLPEDAL2 Bounds, Worklet DSP & Android Updater Parity"
+        "Sync Full-Screen Amp Stage Rig UI from ToneForge-Studio"
       ],
       "releaseHistory": [
-        {
-          "seq": 5,
-          "androidVersionCode": 2006,
-          "swBuild": 5,
-          "sha256": "9393b98b1b05",
-          "sizeMb": "12.91",
-          "updatedAt": "2026-12-13T14:37:27Z",
-          "notes": [
-            "Synced Visual Pro Paywall, Live Store Currency & Zero-Ads Label"
-          ]
-        },
         {
           "seq": 6,
           "androidVersionCode": 2007,
@@ -3840,9 +3830,21 @@
           "notes": [
             "Full Studio DAW Security, .NAM/ZIP/LLPEDAL2 Bounds, Worklet DSP & Android Updater Parity"
           ]
+        },
+        {
+          "seq": 55,
+          "androidVersionCode": 2063,
+          "swBuild": 58,
+          "sha256": "b7ce0e3cfb5d",
+          "sha256Full": "b7ce0e3cfb5d11e4b2b7e24a63ac99a0fc61c20512aca10bc10df684fdab45e8",
+          "sizeMb": "15.25",
+          "updatedAt": "2026-12-24T11:23:25Z",
+          "notes": [
+            "Sync Full-Screen Amp Stage Rig UI from ToneForge-Studio"
+          ]
         }
       ],
-      "sha256Full": "81cf6fd719d30a83117c4d521adedbffcafee9eba19c567e4ca44160f96eb1f9"
+      "sha256Full": "b7ce0e3cfb5d11e4b2b7e24a63ac99a0fc61c20512aca10bc10df684fdab45e8"
     },
     "SOUNDFORGE_EQ": {
       "version": "1.0.0",
@@ -4668,10 +4670,10 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-22T20:50:43Z",
+    "updatedAt": "2026-12-24T11:23:26Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "PASS-30 GRBL/CNC SAFETY, GP/WAM/FLY SECURITY, .NAM/ZIP/LLPEDAL2 BOUNDS & REAL-TIME WORKLET HARDENING",
-    "summary": "32 verified Pass-30 fixes (plus 8 adversarial-review hardenings) across all 5 LuthierLabs Suite apps and the Fly.io Edge relay: P0 shop-floor safety fixes for GRBL Resume-From-Line modal/G20 reconstruction, XYZ corner probe safe Z-drop & BitSetter XY/TLO guards, 2-sided 3D Z-carve slope-zone precomputation (<1.5s vs >5 min), and left-handed weight-relief cache invalidation; P1 security & stability fixes for Guitar Pro XSS & XML depth cap, WAM 2.0 https/trust gating, Fly.io WS slow-reader backpressure eviction, .NAM int32-wrap/dense-amp/recursion bombs, TONE3000 streaming ZIP-bomb & unhandledRejection guards, LLPEDAL2_ validator, Android BetaApkUpdater/MainActivity LuthierEQ support + strict host/cert/size pinning, and permanent real-time/offline AudioWorklet & 192 kHz DSP latches; plus 107 suite-wide CRC-16 token & dot-hash dedup hardenings.",
+    "highlightsTitle": "TONEFORGE FULL-SCREEN AMP STAGE UI & FRETFORGE ESSENTIAL MASTERY ACADEMY",
+    "summary": "ToneForge & LLabsSTUDIO debut the Full-Screen Amp Stage interface (on-faceplate amp controls, persistent static top Signal Chain bar, stacked speaker cab below, 11 selectable side pills sliding open complex control drawers, and compact smaller-screen responsive layout), while FretForge adds the Essential Mastery Academy (5 new IP-safe lessons, Triad Gravity Flow Workshop #8, 3 MIDI-verified Highway etudes, and the Essential Mastery Goal Path).",
     "latestHighlights": [],
     "totalItems": 0,
     "apps": {}
@@ -4681,10 +4683,10 @@
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "5e35abc8db5c",
-      "sha256Full": "5e35abc8db5c14f405e1cf0a4a037ef7b339cc7448391e0cbff0bb49611ed2a1",
+      "sha256": "0495bcb62679",
+      "sha256Full": "0495bcb626793188ee69d08493160f80f46458ed14455cf3681646c137547fe5",
       "sizeMb": "0.53",
-      "updatedAt": "2026-12-22T20:50:41Z"
+      "updatedAt": "2026-12-24T11:23:25Z"
     },
     "mac": {
       "version": "2.1.0",

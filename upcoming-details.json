@@ -1,7 +1,7 @@
 {
   "releaseWindow": "Queued for Next Build Wave",
-  "highlightsTitle": "PASS-30 GRBL/CNC SAFETY, GP/WAM/FLY SECURITY, .NAM/ZIP/LLPEDAL2 BOUNDS & REAL-TIME WORKLET HARDENING",
-  "summary": "32 verified Pass-30 fixes (plus 8 adversarial-review hardenings) across all 5 LuthierLabs Suite apps and the Fly.io Edge relay: P0 shop-floor safety fixes for GRBL Resume-From-Line modal/G20 reconstruction, XYZ corner probe safe Z-drop & BitSetter XY/TLO guards, 2-sided 3D Z-carve slope-zone precomputation (<1.5s vs >5 min), and left-handed weight-relief cache invalidation; P1 security & stability fixes for Guitar Pro XSS & XML depth cap, WAM 2.0 https/trust gating, Fly.io WS slow-reader backpressure eviction, .NAM int32-wrap/dense-amp/recursion bombs, TONE3000 streaming ZIP-bomb & unhandledRejection guards, LLPEDAL2_ validator, Android BetaApkUpdater/MainActivity LuthierEQ support + strict host/cert/size pinning, and permanent real-time/offline AudioWorklet & 192 kHz DSP latches; plus 107 suite-wide CRC-16 token & dot-hash dedup hardenings.",
+  "highlightsTitle": "TONEFORGE FULL-SCREEN AMP STAGE UI & FRETFORGE ESSENTIAL MASTERY ACADEMY",
+  "summary": "ToneForge & LLabsSTUDIO debut the Full-Screen Amp Stage interface (on-faceplate amp controls, persistent static top Signal Chain bar, stacked speaker cab below, 11 selectable side pills sliding open complex control drawers, and compact smaller-screen responsive layout), while FretForge adds the Essential Mastery Academy (5 new IP-safe lessons, Triad Gravity Flow Workshop #8, 3 MIDI-verified Highway etudes, and the Essential Mastery Goal Path).",
   "latestHighlights": [],
   "apps": {}
 }
