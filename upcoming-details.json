@@ -1,7 +1,7 @@
 {
   "releaseWindow": "Queued for Next Build Wave",
-  "highlightsTitle": "TONEFORGE FULL-SCREEN AMP STAGE UI & FRETFORGE ESSENTIAL MASTERY ACADEMY",
-  "summary": "ToneForge & LLabsSTUDIO debut the Full-Screen Amp Stage interface (on-faceplate amp controls, persistent static top Signal Chain bar, stacked speaker cab below, 11 selectable side pills sliding open complex control drawers, and compact smaller-screen responsive layout), while FretForge adds the Essential Mastery Academy (5 new IP-safe lessons, Triad Gravity Flow Workshop #8, 3 MIDI-verified Highway etudes, and the Essential Mastery Goal Path).",
+  "highlightsTitle": "FORGE-EQ4 LIVE DRAG IN-PLACE CURVE FIX (TONEFORGE & LLABSSTUDIO)",
+  "summary": "Fixes the FORGE-EQ4 19\" Parametric EQ recursive bezel nesting bug during live knob drags by patching the SVG frequency-response curve strictly in-place at 60fps across ToneForge and LLabsSTUDIO.",
   "latestHighlights": [],
   "apps": {}
 }

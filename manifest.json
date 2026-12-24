@@ -1,6 +1,6 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-24T11:23:25Z",
+  "updatedAt": "2026-12-24T12:21:17Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
@@ -680,20 +680,9 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "2057c45d4f48",
+      "sha256": "164c04153c0d",
       "sizeMb": "14.43",
       "releaseHistory": [
-        {
-          "seq": 53,
-          "androidVersionCode": 2098,
-          "swBuild": 554,
-          "sha256": "640b461b1360",
-          "sizeMb": "12.10",
-          "updatedAt": "2026-12-13T16:33:26Z",
-          "notes": [
-            "Fix Daylight Vellum theme canvas border-box sizing in design system"
-          ]
-        },
         {
           "seq": 54,
           "androidVersionCode": 2099,
@@ -1345,16 +1334,28 @@
           "notes": [
             "Add Full-Screen Amp Stage UI with static signal chain, on-faceplate controls & selectable side pills"
           ]
+        },
+        {
+          "seq": 103,
+          "androidVersionCode": 2155,
+          "swBuild": 607,
+          "sha256": "164c04153c0d",
+          "sha256Full": "164c04153c0d57811e6e29e2b5b32b5f305ccfe576fce95045e36e3ad415366f",
+          "sizeMb": "14.43",
+          "updatedAt": "2026-12-24T12:21:17Z",
+          "notes": [
+            "Fix FORGE-EQ4 nested bezel glitch with in-place SVG curve patching"
+          ]
         }
       ],
-      "releaseSeq": 102,
-      "androidVersionCode": 2154,
-      "swBuild": 606,
-      "updatedAt": "2026-12-24T11:23:25Z",
+      "releaseSeq": 103,
+      "androidVersionCode": 2155,
+      "swBuild": 607,
+      "updatedAt": "2026-12-24T12:21:17Z",
       "whatsNew": [
-        "Add Full-Screen Amp Stage UI with static signal chain, on-faceplate controls & selectable side pills"
+        "Fix FORGE-EQ4 nested bezel glitch with in-place SVG curve patching"
       ],
-      "sha256Full": "2057c45d4f4858811df9e58fe17eee46161fca4750f741e6fa907a681b35a611"
+      "sha256Full": "164c04153c0d57811e6e29e2b5b32b5f305ccfe576fce95045e36e3ad415366f"
     },
     "FRETFORGE": {
       "version": "1.1.0",
@@ -3185,27 +3186,16 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "b7ce0e3cfb5d",
+      "sha256": "110822878220",
       "sizeMb": "15.25",
-      "releaseSeq": 55,
-      "androidVersionCode": 2063,
-      "swBuild": 58,
-      "updatedAt": "2026-12-24T11:23:25Z",
+      "releaseSeq": 56,
+      "androidVersionCode": 2064,
+      "swBuild": 59,
+      "updatedAt": "2026-12-24T12:21:17Z",
       "whatsNew": [
-        "Sync Full-Screen Amp Stage Rig UI from ToneForge-Studio"
+        "Sync FORGE-EQ4 in-place SVG curve fix from ToneForge-Studio"
       ],
       "releaseHistory": [
-        {
-          "seq": 6,
-          "androidVersionCode": 2007,
-          "swBuild": 6,
-          "sha256": "9b918fad3de3",
-          "sizeMb": "12.91",
-          "updatedAt": "2026-12-13T16:33:26Z",
-          "notes": [
-            "Fix Daylight Vellum theme canvas border-box sizing in design system"
-          ]
-        },
         {
           "seq": 7,
           "androidVersionCode": 2008,
@@ -3842,9 +3832,21 @@
           "notes": [
             "Sync Full-Screen Amp Stage Rig UI from ToneForge-Studio"
           ]
+        },
+        {
+          "seq": 56,
+          "androidVersionCode": 2064,
+          "swBuild": 59,
+          "sha256": "110822878220",
+          "sha256Full": "110822878220b96a0024d89dfecefa51da3960cc96f631c5886bb1349c2a2b3e",
+          "sizeMb": "15.25",
+          "updatedAt": "2026-12-24T12:21:17Z",
+          "notes": [
+            "Sync FORGE-EQ4 in-place SVG curve fix from ToneForge-Studio"
+          ]
         }
       ],
-      "sha256Full": "b7ce0e3cfb5d11e4b2b7e24a63ac99a0fc61c20512aca10bc10df684fdab45e8"
+      "sha256Full": "110822878220b96a0024d89dfecefa51da3960cc96f631c5886bb1349c2a2b3e"
     },
     "SOUNDFORGE_EQ": {
       "version": "1.0.0",
@@ -4670,10 +4672,10 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-24T11:23:26Z",
+    "updatedAt": "2026-12-24T12:21:17Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "TONEFORGE FULL-SCREEN AMP STAGE UI & FRETFORGE ESSENTIAL MASTERY ACADEMY",
-    "summary": "ToneForge & LLabsSTUDIO debut the Full-Screen Amp Stage interface (on-faceplate amp controls, persistent static top Signal Chain bar, stacked speaker cab below, 11 selectable side pills sliding open complex control drawers, and compact smaller-screen responsive layout), while FretForge adds the Essential Mastery Academy (5 new IP-safe lessons, Triad Gravity Flow Workshop #8, 3 MIDI-verified Highway etudes, and the Essential Mastery Goal Path).",
+    "highlightsTitle": "FORGE-EQ4 LIVE DRAG IN-PLACE CURVE FIX (TONEFORGE & LLABSSTUDIO)",
+    "summary": "Fixes the FORGE-EQ4 19\" Parametric EQ recursive bezel nesting bug during live knob drags by patching the SVG frequency-response curve strictly in-place at 60fps across ToneForge and LLabsSTUDIO.",
     "latestHighlights": [],
     "totalItems": 0,
     "apps": {}
@@ -4683,10 +4685,10 @@
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "0495bcb62679",
-      "sha256Full": "0495bcb626793188ee69d08493160f80f46458ed14455cf3681646c137547fe5",
+      "sha256": "a031f04510a1",
+      "sha256Full": "a031f04510a162bc082cdbb43adbdf2523d9e613662e500ce43505f388f545b9",
       "sizeMb": "0.53",
-      "updatedAt": "2026-12-24T11:23:25Z"
+      "updatedAt": "2026-12-24T12:21:17Z"
     },
     "mac": {
       "version": "2.1.0",
