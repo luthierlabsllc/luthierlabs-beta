@@ -1,6 +1,6 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-24T12:21:17Z",
+  "updatedAt": "2026-12-25T14:29:10Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
@@ -4672,13 +4672,156 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-24T12:21:17Z",
+    "updatedAt": "2026-12-25T14:29:10Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "FORGE-EQ4 LIVE DRAG IN-PLACE CURVE FIX (TONEFORGE & LLABSSTUDIO)",
-    "summary": "Fixes the FORGE-EQ4 19\" Parametric EQ recursive bezel nesting bug during live knob drags by patching the SVG frequency-response curve strictly in-place at 60fps across ToneForge and LLabsSTUDIO.",
-    "latestHighlights": [],
-    "totalItems": 0,
-    "apps": {}
+    "highlightsTitle": "DISTILL-ANCHORED TONE STACKS, TONE-SAFE FILM & TONEFORGE ULTRA 96KHZ DSP",
+    "summary": "Anchors all 24 factory NAM-A2 differential RC tone stacks to their distilled circuit references and decouples Bass/Mid/Treble from auto-linked FiLM across ToneForge and LLabsSTUDIO (cutting off-distill MR-STFT error up to 2.48 dB), paired with ToneForge Ultra 96 kHz/16k-UPOLS & Studio 2.5D UI.",
+    "latestHighlights": [
+      "ToneForge & LLabsSTUDIO: Distill-knob differential RC tone-stack anchoring across all 24 factory NAM-A2 amps + single-owner FiLM B/M/T decoupling",
+      "ToneForge & LLabsSTUDIO: ToneForge Ultra 96 kHz/16k-tap UPOLS, SPICE Waves A–D & Studio 2.5D UI"
+    ],
+    "totalItems": 9,
+    "apps": {
+      "TONEFORGE": {
+        "commitsAhead": 2,
+        "commits": [
+          {
+            "hash": "a23843d",
+            "dateIso": "2026-12-25T07:28:50-07:00",
+            "subject": "feat(dsp,lab): anchor factory differential tone stacks to distill knobs, decouple FiLM B/M/T & add Accuracy Lab"
+          },
+          {
+            "hash": "ec33af1",
+            "dateIso": "2026-12-25T06:22:39-07:00",
+            "subject": "feat(ultra,dsp,ui): ToneForge Ultra 96kHz/16k-UPOLS/ToneCapture V2, SPICE Waves A-D & Studio 2.5D UI"
+          }
+        ],
+        "publishedSwBuild": 607,
+        "targetSwBuild": 608,
+        "updatedAt": "2026-12-25T07:28:50-07:00",
+        "items": [
+          {
+            "tag": "DSP ACCURACY",
+            "title": "Distill-Knob Anchored Differential RC Tone Stacks (All 24 Factory Amps)",
+            "detail": "Anchors computeDifferentialToneStackBiquads to each factory NAM-A2 archetype's distilled Bass/Mid/Treble reference (FACTORY_ARCHETYPE_TONE_REF) for exact 0.000 dB unity at distill settings and up to -2.48 dB lower off-distill MR-STFT error."
+          },
+          {
+            "tag": "DSP ACCURACY",
+            "title": "Single-Owner Tone-Safe FiLM Conditioning & Accuracy Lab Benchmark",
+            "detail": "Decouples Bass/Mid/Treble from auto-linked FiLM (resolveToneSafeFilmKnobs) so passive RC tone stacks and FiLM never double-apply EQ, verified by a new held-out ESR/MR-STFT/ngspice Accuracy Lab harness."
+          },
+          {
+            "tag": "ULTRA DSP & UI",
+            "title": "ToneForge Ultra 96 kHz / 16k-Tap UPOLS, ToneCapture V2 & Studio 2.5D UI",
+            "detail": "Brings 96 kHz 2x oversampled WASM SIMD128 inference, 16,384-tap 0-latency DynaCab UPOLS, SPICE Waves A–D authentic pedal/power-amp physics, and the Studio 2.5D amp & cab workbench."
+          }
+        ]
+      },
+      "FRETFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "6425dd2",
+            "dateIso": "2026-12-25T06:22:38-07:00",
+            "subject": "feat(coach,ui,dsp): 3 yt-learn mastery lessons, Studio 2.5D highway UI & SPICE/Ultra amp parity"
+          }
+        ],
+        "publishedSwBuild": 214,
+        "targetSwBuild": 215,
+        "updatedAt": "2026-12-25T06:22:38-07:00",
+        "items": [
+          {
+            "tag": "QUEUED UPDATE",
+            "title": "3 yt-learn mastery lessons, Studio 2.5D highway UI & SPICE/Ultra amp parity",
+            "detail": "Verified in repo (6425dd2) and queued for the next build & Fly.io wave."
+          }
+        ]
+      },
+      "GUITARFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "e2be282",
+            "dateIso": "2026-12-25T06:22:40-07:00",
+            "subject": "feat(suite,spice,ui): Studio 2.5D CAD UI, Agoura MNA/implicit SPICE, 96kHz WASM SIMD128 & backlog completion"
+          }
+        ],
+        "publishedSwBuild": 906,
+        "targetSwBuild": 907,
+        "updatedAt": "2026-12-25T06:22:40-07:00",
+        "items": [
+          {
+            "tag": "QUEUED UPDATE",
+            "title": "Studio 2.5D CAD UI, Agoura MNA/implicit SPICE, 96kHz WASM SIMD128 & backlog completion",
+            "detail": "Verified in repo (e2be282) and queued for the next build & Fly.io wave."
+          }
+        ]
+      },
+      "PRECISION_STROBE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "817536b",
+            "dateIso": "2026-12-25T06:22:38-07:00",
+            "subject": "feat(ui,io): Studio 2.5D vs Classic mode, Micro-PBR hardware & 43-interface dBu calibration"
+          }
+        ],
+        "publishedSwBuild": 170,
+        "targetSwBuild": 171,
+        "updatedAt": "2026-12-25T06:22:38-07:00",
+        "items": [
+          {
+            "tag": "QUEUED UPDATE",
+            "title": "Studio 2.5D vs Classic mode, Micro-PBR hardware & 43-interface dBu calibration",
+            "detail": "Verified in repo (817536b) and queued for the next build & Fly.io wave."
+          }
+        ]
+      },
+      "LLABS_STUDIO": {
+        "commitsAhead": 2,
+        "commits": [
+          {
+            "hash": "9a8dd9a",
+            "dateIso": "2026-12-25T07:28:54-07:00",
+            "subject": "chore(mirror): sync ToneForge distill-anchored differential tone stacks & tone-safe FiLM"
+          },
+          {
+            "hash": "c95c5fc",
+            "dateIso": "2026-12-25T06:22:39-07:00",
+            "subject": "feat(daw,ultra,ui): Studio 2.5D console mixer, ToneForge Ultra 96kHz/16k-UPOLS & SPICE DSP parity"
+          }
+        ],
+        "publishedSwBuild": 59,
+        "targetSwBuild": 60,
+        "updatedAt": "2026-12-25T07:28:54-07:00",
+        "items": [
+          {
+            "tag": "DSP ACCURACY",
+            "title": "Distill-Anchored Tone Stacks & Tone-Safe FiLM Parity",
+            "detail": "Mirrors ToneForge's 24-archetype distill-knob differential RC tone-stack references and single-owner FiLM B/M/T routing byte-for-byte into the LLabsSTUDIO DAW amp/rig engine."
+          },
+          {
+            "tag": "DAW & ULTRA",
+            "title": "Studio 2.5D Console Mixer & ToneForge Ultra 96 kHz DSP Parity",
+            "detail": "Adds the 2.5D gunmetal console mixer with backlit VU meters alongside 96 kHz WASM SIMD128, 16k-tap UPOLS, and SPICE Waves A–D parity."
+          }
+        ]
+      },
+      "LUTHIER_EQ": {
+        "commitsAhead": 0,
+        "commits": [],
+        "publishedSwBuild": 6,
+        "targetSwBuild": 7,
+        "updatedAt": "2026-12-25T14:29:10Z",
+        "items": [
+          {
+            "tag": "QUEUED UPDATE",
+            "title": "LuthierEQ Build v7 staged locally",
+            "detail": "Local sw.js bumped to v7 (published v6) — queued for the next APK & Fly.io wave."
+          }
+        ]
+      }
+    }
   },
   "plugins": {
     "win": {

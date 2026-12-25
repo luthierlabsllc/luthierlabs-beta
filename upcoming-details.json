@@ -1,7 +1,40 @@
 {
   "releaseWindow": "Queued for Next Build Wave",
-  "highlightsTitle": "FORGE-EQ4 LIVE DRAG IN-PLACE CURVE FIX (TONEFORGE & LLABSSTUDIO)",
-  "summary": "Fixes the FORGE-EQ4 19\" Parametric EQ recursive bezel nesting bug during live knob drags by patching the SVG frequency-response curve strictly in-place at 60fps across ToneForge and LLabsSTUDIO.",
-  "latestHighlights": [],
-  "apps": {}
+  "highlightsTitle": "DISTILL-ANCHORED TONE STACKS, TONE-SAFE FILM & TONEFORGE ULTRA 96KHZ DSP",
+  "summary": "Anchors all 24 factory NAM-A2 differential RC tone stacks to their distilled circuit references and decouples Bass/Mid/Treble from auto-linked FiLM across ToneForge and LLabsSTUDIO (cutting off-distill MR-STFT error up to 2.48 dB), paired with ToneForge Ultra 96 kHz/16k-UPOLS & Studio 2.5D UI.",
+  "latestHighlights": [
+    "ToneForge & LLabsSTUDIO: Distill-knob differential RC tone-stack anchoring across all 24 factory NAM-A2 amps + single-owner FiLM B/M/T decoupling",
+    "ToneForge & LLabsSTUDIO: ToneForge Ultra 96 kHz/16k-tap UPOLS, SPICE Waves A–D & Studio 2.5D UI"
+  ],
+  "apps": {
+    "TONEFORGE": [
+      {
+        "tag": "DSP ACCURACY",
+        "title": "Distill-Knob Anchored Differential RC Tone Stacks (All 24 Factory Amps)",
+        "detail": "Anchors computeDifferentialToneStackBiquads to each factory NAM-A2 archetype's distilled Bass/Mid/Treble reference (FACTORY_ARCHETYPE_TONE_REF) for exact 0.000 dB unity at distill settings and up to -2.48 dB lower off-distill MR-STFT error."
+      },
+      {
+        "tag": "DSP ACCURACY",
+        "title": "Single-Owner Tone-Safe FiLM Conditioning & Accuracy Lab Benchmark",
+        "detail": "Decouples Bass/Mid/Treble from auto-linked FiLM (resolveToneSafeFilmKnobs) so passive RC tone stacks and FiLM never double-apply EQ, verified by a new held-out ESR/MR-STFT/ngspice Accuracy Lab harness."
+      },
+      {
+        "tag": "ULTRA DSP & UI",
+        "title": "ToneForge Ultra 96 kHz / 16k-Tap UPOLS, ToneCapture V2 & Studio 2.5D UI",
+        "detail": "Brings 96 kHz 2x oversampled WASM SIMD128 inference, 16,384-tap 0-latency DynaCab UPOLS, SPICE Waves A–D authentic pedal/power-amp physics, and the Studio 2.5D amp & cab workbench."
+      }
+    ],
+    "LLABS_STUDIO": [
+      {
+        "tag": "DSP ACCURACY",
+        "title": "Distill-Anchored Tone Stacks & Tone-Safe FiLM Parity",
+        "detail": "Mirrors ToneForge's 24-archetype distill-knob differential RC tone-stack references and single-owner FiLM B/M/T routing byte-for-byte into the LLabsSTUDIO DAW amp/rig engine."
+      },
+      {
+        "tag": "DAW & ULTRA",
+        "title": "Studio 2.5D Console Mixer & ToneForge Ultra 96 kHz DSP Parity",
+        "detail": "Adds the 2.5D gunmetal console mixer with backlit VU meters alongside 96 kHz WASM SIMD128, 16k-tap UPOLS, and SPICE Waves A–D parity."
+      }
+    ]
+  }
 }
