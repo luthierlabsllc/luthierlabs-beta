@@ -1,6 +1,6 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-25T22:10:43Z",
+  "updatedAt": "2026-12-25T23:17:57Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
@@ -4672,20 +4672,25 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-25T22:10:43Z",
+    "updatedAt": "2026-12-25T23:17:57Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "GPU-RETRAINED 24 C=16 FACTORY AMPS, LEARNED FILM, 7 DK PEDALS & NGSPICE-47 VALIDATION",
-    "summary": "Upgrades all 24 factory amps to RTX 4080-trained 18-layer C=16 [8,12,16] WaveNets against ngspice-47-validated Koren tube SPICE (held-out ESR 0.0403 -> 0.00384, burst env <= 0.752 dB) with learned 6-basis FiLM Gain/Depth/Presence, paired with 7 DK-method circuit pedals (21/21 <= 0.00415 ESR) and <-67.58 dB offline/live parity.",
+    "highlightsTitle": "UNIVERSAL WAV CAB IRS, BLIND ABX, 24 GPU-TRAINED C=16 AMPS & NGSPICE-47 PARITY",
+    "summary": "Adds universal measured .WAV cab IR loading (16/24/32-PCM, 32/64-float, 0xFFFE extensible, 16k/32k-tap UPOLS, <= -68.45 dB custom-IR parity) and a zero-CDN blind ABX/MUSHRA listening station atop the 24 RTX 4080-trained C=16 [8,12,16] amps (mean ESR 0.00384), 7 DK pedals (<= 0.00415 ESR), and <= -73.64 dB offline/live parity.",
     "latestHighlights": [
-      "ToneForge, LLabsSTUDIO & FretForge: 24 factory amps retrained on CUDA to 18-layer C=16 [8,12,16] WaveNets (mean held-out ESR 0.00384, burst env <= 0.752 dB, 5150 2x alias -100.04 dBc)",
-      "ToneForge & LLabsSTUDIO: Learned 6-basis FiLM Gain/Depth/Presence conditioning (4/4 beats static) + 7 DK-method pedals (21/21 <= 0.00415 ESR vs ngspice-47) + <-67.58 dB parity",
-      "GuitarForge: Koren Triode/Pentode MNA validated vs ngspice-47 (Twin ESR 0.00215, Plexi ESR 0.00022) + C=16 WASM SIMD128 kernel"
+      "ToneForge & LLabsSTUDIO: Universal measured .WAV cab IR loader (11/11 formats incl. 0xFFFE, 44.1–192 kHz resampling, 16k/32k-tap UPOLS ESR <= 1.981e-9, +32.04 dB dual-IR comb rescue, <= -68.45 dB parity) + zero-CDN blind ABX/MUSHRA station",
+      "ToneForge, LLabsSTUDIO & FretForge: 24 factory amps retrained on CUDA to 18-layer C=16 [8,12,16] WaveNets (mean held-out ESR 0.00384, burst env <= 0.752 dB, 5150 2x alias -100.04 dBc) + learned 6-basis FiLM",
+      "ToneForge, LLabsSTUDIO & GuitarForge: 7 DK-method pedals (21/21 <= 0.00415 ESR vs ngspice-47), <= -73.64 dB offline/live parity, & Koren Tube MNA validated vs ngspice-47 (ESR <= 0.00215)"
     ],
-    "totalItems": 11,
+    "totalItems": 13,
     "apps": {
       "TONEFORGE": {
-        "commitsAhead": 4,
+        "commitsAhead": 5,
         "commits": [
+          {
+            "hash": "1060470",
+            "dateIso": "2026-12-25T16:17:48-07:00",
+            "subject": "feat(cab,abx): universal WAV cab IR loader/16k-32k UPOLS parity (<-68dB) & zero-CDN blind ABX/MUSHRA station"
+          },
           {
             "hash": "1faa9cc",
             "dateIso": "2026-12-25T15:10:24-07:00",
@@ -4709,8 +4714,13 @@
         ],
         "publishedSwBuild": 607,
         "targetSwBuild": 608,
-        "updatedAt": "2026-12-25T15:10:24-07:00",
+        "updatedAt": "2026-12-25T16:17:48-07:00",
         "items": [
+          {
+            "tag": "CAB IRS & ABX",
+            "title": "Universal Measured .WAV Cab IR Loader, 16k/32k UPOLS & Blind ABX/MUSHRA",
+            "detail": "Supports 16/24/32-bit PCM, 32/64-bit float, and 0xFFFE WAVE_FORMAT_EXTENSIBLE IRs with odd-byte metadata/data-first parsing, 4-sigma tail-pedestal DC guard, 44.1–192 kHz causal resampling, 16,384/32,768-tap UPOLS (11/11 ESR <= 1.981e-9), +32.04 dB dual-IR comb rescue, 8/8 custom-IR offline↔live parity (<= -68.45 dB, lag=0), and an offline zero-CDN blind ABX/MUSHRA listening station."
+          },
           {
             "tag": "GPU AMPS",
             "title": "24 GPU-Trained 18-Layer C=16 [8,12,16] Factory Amps & Learned 6-Basis FiLM",
@@ -4723,8 +4733,8 @@
           },
           {
             "tag": "ENGINE PARITY",
-            "title": "Offline ↔ Live Rig Parity Unified (-67.58 to -86.55 dB Null, Lag=0)",
-            "detail": "Aligns offline processRigAudioBuffer with live ToneForgeLiveRigWorklet across causal 2x/4x halfband oversampling, factory drive slopes, coupled B+/JA power amp, closed-loop speaker cone, and drive pedals with 0.00 dB gain offset and 0 process() allocations."
+            "title": "Offline ↔ Live Rig Parity Unified (-73.64 to -86.55 dB Null, Lag=0)",
+            "detail": "Aligns offline processRigAudioBuffer with live ToneForgeLiveRigWorklet across causal 2x/4x halfband oversampling, factory drive slopes, coupled B+/JA power amp, closed-loop speaker cone, drive pedals, and custom/dual IRs with 0.00 dB gain offset and 0 process() allocations."
           },
           {
             "tag": "DSP ACCURACY",
@@ -4804,8 +4814,13 @@
         ]
       },
       "LLABS_STUDIO": {
-        "commitsAhead": 4,
+        "commitsAhead": 5,
         "commits": [
+          {
+            "hash": "2660d67",
+            "dateIso": "2026-12-25T16:17:51-07:00",
+            "subject": "chore(mirror): sync Phase 4 universal WAV cab IR loader & 16k-32k UPOLS parity"
+          },
           {
             "hash": "37f74fe",
             "dateIso": "2026-12-25T15:10:29-07:00",
@@ -4829,8 +4844,13 @@
         ],
         "publishedSwBuild": 59,
         "targetSwBuild": 60,
-        "updatedAt": "2026-12-25T15:10:29-07:00",
+        "updatedAt": "2026-12-25T16:17:51-07:00",
         "items": [
+          {
+            "tag": "CAB IRS",
+            "title": "Universal Measured .WAV Cab IR Loader & 16k/32k UPOLS Parity",
+            "detail": "Mirrors ToneForge's hardened .WAV cab IR parser (11/11 formats incl. 0xFFFE), 44.1–192 kHz causal resampling, DC pedestal guard, 16,384/32,768-tap UPOLS, +32.04 dB dual-IR comb rescue, and <= -68.45 dB custom-IR offline-to-live parity."
+          },
           {
             "tag": "GPU AMPS",
             "title": "24 GPU-Trained C=16 [8,12,16] Factory Amps & Learned 6-Basis FiLM Parity",
@@ -4838,7 +4858,7 @@
           },
           {
             "tag": "CIRCUIT PEDALS",
-            "title": "7 DK-Method Drive Pedals & <-67.58 dB Offline/Live Engine Parity",
+            "title": "7 DK-Method Drive Pedals & <= -73.64 dB Offline/Live Engine Parity",
             "detail": "Mirrors all 7 ngspice-47 verified Nodal K-method/DK drive pedals (<= 0.00415 raw ESR) and 0-lag offline-to-live rig engine parity into the LLabsSTUDIO DAW."
           },
           {
@@ -4853,7 +4873,7 @@
         "commits": [],
         "publishedSwBuild": 6,
         "targetSwBuild": 7,
-        "updatedAt": "2026-12-25T22:10:43Z",
+        "updatedAt": "2026-12-25T23:17:57Z",
         "items": [
           {
             "tag": "QUEUED UPDATE",
