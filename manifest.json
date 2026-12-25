@@ -1,6 +1,6 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-25T17:46:14Z",
+  "updatedAt": "2026-12-25T22:10:43Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
@@ -4672,20 +4672,25 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-25T17:46:14Z",
+    "updatedAt": "2026-12-25T22:10:43Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "7 NGSPICE-VERIFIED DK-METHOD PEDALS, <-67DB ENGINE PARITY & DISTILL-ANCHORED TONE STACKS",
-    "summary": "Replaces all 7 Authentic drive pedals (TS808, SD-1, Klon, RAT, BluesBreaker, Big Muff, Ge Fuzz Face) with zero-alloc Nodal K-method/DK circuit solvers verified 21/21 <= 0.00415 raw ESR vs ngspice-47, unifies offline & live engines to -67.86..-88.11 dB null (lag=0), and anchors all 24 factory NAM-A2 tone stacks to their distilled references.",
+    "highlightsTitle": "GPU-RETRAINED 24 C=16 FACTORY AMPS, LEARNED FILM, 7 DK PEDALS & NGSPICE-47 VALIDATION",
+    "summary": "Upgrades all 24 factory amps to RTX 4080-trained 18-layer C=16 [8,12,16] WaveNets against ngspice-47-validated Koren tube SPICE (held-out ESR 0.0403 -> 0.00384, burst env <= 0.752 dB) with learned 6-basis FiLM Gain/Depth/Presence, paired with 7 DK-method circuit pedals (21/21 <= 0.00415 ESR) and <-67.58 dB offline/live parity.",
     "latestHighlights": [
-      "ToneForge & LLabsSTUDIO: 7 zero-alloc DK-method circuit pedals verified 21/21 <= 0.00415 raw ESR vs ngspice-47 (<= 0.056 dB FR, 8.19% stacked CPU)",
-      "ToneForge & LLabsSTUDIO: Offline <-> Live engine parity unified to -67.86..-88.11 dB null (lag=0, zero gain fudge)",
-      "ToneForge & LLabsSTUDIO: Distill-knob differential RC tone-stack anchoring across all 24 factory NAM-A2 amps + single-owner FiLM B/M/T decoupling"
+      "ToneForge, LLabsSTUDIO & FretForge: 24 factory amps retrained on CUDA to 18-layer C=16 [8,12,16] WaveNets (mean held-out ESR 0.00384, burst env <= 0.752 dB, 5150 2x alias -100.04 dBc)",
+      "ToneForge & LLabsSTUDIO: Learned 6-basis FiLM Gain/Depth/Presence conditioning (4/4 beats static) + 7 DK-method pedals (21/21 <= 0.00415 ESR vs ngspice-47) + <-67.58 dB parity",
+      "GuitarForge: Koren Triode/Pentode MNA validated vs ngspice-47 (Twin ESR 0.00215, Plexi ESR 0.00022) + C=16 WASM SIMD128 kernel"
     ],
     "totalItems": 11,
     "apps": {
       "TONEFORGE": {
-        "commitsAhead": 3,
+        "commitsAhead": 4,
         "commits": [
+          {
+            "hash": "1faa9cc",
+            "dateIso": "2026-12-25T15:10:24-07:00",
+            "subject": "feat(amps,film): retrain 24 factory C=16 [8,12,16] amps on CUDA (held-out ESR<=0.0066), learned 6-basis FiLM & ngspice-47 tube validation"
+          },
           {
             "hash": "b3c68d5",
             "dateIso": "2026-12-25T10:46:00-07:00",
@@ -4704,33 +4709,38 @@
         ],
         "publishedSwBuild": 607,
         "targetSwBuild": 608,
-        "updatedAt": "2026-12-25T10:46:00-07:00",
+        "updatedAt": "2026-12-25T15:10:24-07:00",
         "items": [
+          {
+            "tag": "GPU AMPS",
+            "title": "24 GPU-Trained 18-Layer C=16 [8,12,16] Factory Amps & Learned 6-Basis FiLM",
+            "detail": "Retrains all 24 factory amps on 90 s zero-leakage 4x Koren SPICE audio validated vs ngspice-47 (mean held-out ESR 0.04028 -> 0.00384, max 0.00657, max burst env 0.752 dB, 5150 2953 Hz 2x alias -100.04 dBc) with learned 6-basis FiLM Gain/Depth/Presence conditioning (4/4 PASS)."
+          },
           {
             "tag": "CIRCUIT PEDALS",
             "title": "7 Zero-Alloc DK-Method Drive Pedals Verified vs ngspice-47 (21/21 PASS)",
-            "detail": "Replaces Authentic drive waveshapers (TS808, SD-1, Klon, RAT, BluesBreaker, 4-BJT Big Muff, coupled Ge Fuzz Face) with Nodal K-method / DK schematic solvers matching ngspice-47 to <= 0.00415 raw ESR, <= 0.056 dB FR (40 Hz–10 kHz), and <= 0.387 dB H2–H9 at 8.19% stacked CPU."
+            "detail": "Replaces Authentic drive waveshapers (TS808, SD-1, Klon, RAT, BluesBreaker, 4-BJT Big Muff, coupled Ge Fuzz Face) with Nodal K-method / DK schematic solvers matching ngspice-47 to <= 0.00415 raw ESR, <= 0.056 dB FR, and <= 0.387 dB H2–H9."
           },
           {
             "tag": "ENGINE PARITY",
-            "title": "Offline ↔ Live Rig Parity Unified (-67.86 to -88.11 dB Null, Lag=0)",
+            "title": "Offline ↔ Live Rig Parity Unified (-67.58 to -86.55 dB Null, Lag=0)",
             "detail": "Aligns offline processRigAudioBuffer with live ToneForgeLiveRigWorklet across causal 2x/4x halfband oversampling, factory drive slopes, coupled B+/JA power amp, closed-loop speaker cone, and drive pedals with 0.00 dB gain offset and 0 process() allocations."
           },
           {
             "tag": "DSP ACCURACY",
             "title": "Distill-Knob Anchored Tone Stacks & Single-Owner Tone-Safe FiLM",
-            "detail": "Anchors all 24 factory NAM-A2 differential RC tone stacks to their distilled circuit references (FACTORY_ARCHETYPE_TONE_REF) and decouples Bass/Mid/Treble from auto-linked FiLM (resolveToneSafeFilmKnobs), cutting off-distill MR-STFT error up to -2.48 dB."
-          },
-          {
-            "tag": "ULTRA DSP & UI",
-            "title": "ToneForge Ultra 96 kHz / 16k-Tap UPOLS, ToneCapture V2 & Studio 2.5D UI",
-            "detail": "Brings 96 kHz 2x oversampled WASM SIMD128 inference, 16,384-tap 0-latency DynaCab UPOLS, SPICE Waves A–D authentic physics, and the Studio 2.5D amp & cab workbench."
+            "detail": "Anchors all 24 factory differential RC tone stacks to their distilled references (FACTORY_ARCHETYPE_TONE_REF) and decouples Bass/Mid/Treble from auto-linked FiLM (resolveToneSafeFilmKnobs)."
           }
         ]
       },
       "FRETFORGE": {
-        "commitsAhead": 1,
+        "commitsAhead": 2,
         "commits": [
+          {
+            "hash": "e1a61e8",
+            "dateIso": "2026-12-25T15:10:19-07:00",
+            "subject": "feat(nam): sync GPU-trained 24 factory C=16 [8,12,16] .NAMB pack & WASM SIMD128 kernel"
+          },
           {
             "hash": "6425dd2",
             "dateIso": "2026-12-25T06:22:38-07:00",
@@ -4739,18 +4749,23 @@
         ],
         "publishedSwBuild": 214,
         "targetSwBuild": 215,
-        "updatedAt": "2026-12-25T06:22:38-07:00",
+        "updatedAt": "2026-12-25T15:10:19-07:00",
         "items": [
           {
-            "tag": "QUEUED UPDATE",
-            "title": "3 yt-learn mastery lessons, Studio 2.5D highway UI & SPICE/Ultra amp parity",
-            "detail": "Verified in repo (6425dd2) and queued for the next build & Fly.io wave."
+            "tag": "GPU AMPS",
+            "title": "24 GPU-Trained C=16 [8,12,16] Factory Amps & C=16 WASM SIMD128 Kernel",
+            "detail": "Upgrades FretForge's built-in Live Amp Studio with the 6-way byte-identical 18-layer C=16 [8,12,16] .NAMB pack (mean held-out ESR 0.00384, burst env <= 0.752 dB) and updated WASM SIMD128 inference engine."
           }
         ]
       },
       "GUITARFORGE": {
-        "commitsAhead": 1,
+        "commitsAhead": 2,
         "commits": [
+          {
+            "hash": "4bbd343",
+            "dateIso": "2026-12-25T15:10:33-07:00",
+            "subject": "feat(ampforge,wasm): validate Koren tube MNA vs ngspice-47 (ESR<=0.0022) & sync C=16 WASM SIMD128 kernel"
+          },
           {
             "hash": "e2be282",
             "dateIso": "2026-12-25T06:22:40-07:00",
@@ -4759,12 +4774,12 @@
         ],
         "publishedSwBuild": 906,
         "targetSwBuild": 907,
-        "updatedAt": "2026-12-25T06:22:40-07:00",
+        "updatedAt": "2026-12-25T15:10:33-07:00",
         "items": [
           {
-            "tag": "QUEUED UPDATE",
-            "title": "Studio 2.5D CAD UI, Agoura MNA/implicit SPICE, 96kHz WASM SIMD128 & backlog completion",
-            "detail": "Verified in repo (e2be282) and queued for the next build & Fly.io wave."
+            "tag": "SPICE VALIDATION",
+            "title": "Koren Tube MNA Validated vs ngspice-47 (ESR <= 0.00215) & C=16 WASM Kernel",
+            "detail": "Calibrates AmpForge's simulateKorenTubeAmp against ngspice-47 schematics (Twin AB763 ESR 0.00215 / FR 0.339 dB; Plexi 1959SLP ESR 0.00022 / FR 0.055 dB) and syncs the C=16 WASM SIMD128 kernel."
           }
         ]
       },
@@ -4789,8 +4804,13 @@
         ]
       },
       "LLABS_STUDIO": {
-        "commitsAhead": 3,
+        "commitsAhead": 4,
         "commits": [
+          {
+            "hash": "37f74fe",
+            "dateIso": "2026-12-25T15:10:29-07:00",
+            "subject": "chore(mirror): sync Phase 3 GPU-trained 24 factory C=16 .NAMB pack, learned FiLM & WASM SIMD128"
+          },
           {
             "hash": "5577c1e",
             "dateIso": "2026-12-25T10:46:03-07:00",
@@ -4809,22 +4829,22 @@
         ],
         "publishedSwBuild": 59,
         "targetSwBuild": 60,
-        "updatedAt": "2026-12-25T10:46:03-07:00",
+        "updatedAt": "2026-12-25T15:10:29-07:00",
         "items": [
           {
-            "tag": "CIRCUIT PEDALS",
-            "title": "7 DK-Method Drive Pedals & <-67 dB Offline/Live Engine Parity",
-            "detail": "Mirrors ToneForge's 7 ngspice-47 verified Nodal K-method/DK drive pedals (<= 0.00415 raw ESR) and 0-lag offline-to-live rig engine parity byte-for-byte into the LLabsSTUDIO DAW."
+            "tag": "GPU AMPS",
+            "title": "24 GPU-Trained C=16 [8,12,16] Factory Amps & Learned 6-Basis FiLM Parity",
+            "detail": "Mirrors ToneForge's RTX 4080-trained 18-layer C=16 [8,12,16] .NAMB pack (mean held-out ESR 0.00384), learned 6-basis FiLM Gain/Depth/Presence profiles, and C=16 WASM SIMD128 kernel byte-for-byte."
           },
           {
-            "tag": "DSP ACCURACY",
-            "title": "Distill-Anchored Tone Stacks & Tone-Safe FiLM Parity",
-            "detail": "Mirrors ToneForge's 24-archetype distill-knob differential RC tone-stack references and single-owner FiLM B/M/T routing byte-for-byte into the LLabsSTUDIO DAW amp/rig engine."
+            "tag": "CIRCUIT PEDALS",
+            "title": "7 DK-Method Drive Pedals & <-67.58 dB Offline/Live Engine Parity",
+            "detail": "Mirrors all 7 ngspice-47 verified Nodal K-method/DK drive pedals (<= 0.00415 raw ESR) and 0-lag offline-to-live rig engine parity into the LLabsSTUDIO DAW."
           },
           {
             "tag": "DAW & ULTRA",
             "title": "Studio 2.5D Console Mixer & ToneForge Ultra 96 kHz DSP Parity",
-            "detail": "Adds the 2.5D gunmetal console mixer with backlit VU meters alongside 96 kHz WASM SIMD128, 16k-tap UPOLS, and SPICE Waves A–D parity."
+            "detail": "Includes the 2.5D gunmetal console mixer with backlit VU meters alongside 96 kHz WASM SIMD128, 16k-tap UPOLS, and SPICE Waves A–D parity."
           }
         ]
       },
@@ -4833,7 +4853,7 @@
         "commits": [],
         "publishedSwBuild": 6,
         "targetSwBuild": 7,
-        "updatedAt": "2026-12-25T17:46:14Z",
+        "updatedAt": "2026-12-25T22:10:43Z",
         "items": [
           {
             "tag": "QUEUED UPDATE",
