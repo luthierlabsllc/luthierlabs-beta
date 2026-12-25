@@ -1,30 +1,41 @@
 {
   "releaseWindow": "Queued for Next Build Wave",
-  "highlightsTitle": "DISTILL-ANCHORED TONE STACKS, TONE-SAFE FILM & TONEFORGE ULTRA 96KHZ DSP",
-  "summary": "Anchors all 24 factory NAM-A2 differential RC tone stacks to their distilled circuit references and decouples Bass/Mid/Treble from auto-linked FiLM across ToneForge and LLabsSTUDIO (cutting off-distill MR-STFT error up to 2.48 dB), paired with ToneForge Ultra 96 kHz/16k-UPOLS & Studio 2.5D UI.",
+  "highlightsTitle": "7 NGSPICE-VERIFIED DK-METHOD PEDALS, <-67DB ENGINE PARITY & DISTILL-ANCHORED TONE STACKS",
+  "summary": "Replaces all 7 Authentic drive pedals (TS808, SD-1, Klon, RAT, BluesBreaker, Big Muff, Ge Fuzz Face) with zero-alloc Nodal K-method/DK circuit solvers verified 21/21 <= 0.00415 raw ESR vs ngspice-47, unifies offline & live engines to -67.86..-88.11 dB null (lag=0), and anchors all 24 factory NAM-A2 tone stacks to their distilled references.",
   "latestHighlights": [
-    "ToneForge & LLabsSTUDIO: Distill-knob differential RC tone-stack anchoring across all 24 factory NAM-A2 amps + single-owner FiLM B/M/T decoupling",
-    "ToneForge & LLabsSTUDIO: ToneForge Ultra 96 kHz/16k-tap UPOLS, SPICE Waves A–D & Studio 2.5D UI"
+    "ToneForge & LLabsSTUDIO: 7 zero-alloc DK-method circuit pedals verified 21/21 <= 0.00415 raw ESR vs ngspice-47 (<= 0.056 dB FR, 8.19% stacked CPU)",
+    "ToneForge & LLabsSTUDIO: Offline <-> Live engine parity unified to -67.86..-88.11 dB null (lag=0, zero gain fudge)",
+    "ToneForge & LLabsSTUDIO: Distill-knob differential RC tone-stack anchoring across all 24 factory NAM-A2 amps + single-owner FiLM B/M/T decoupling"
   ],
   "apps": {
     "TONEFORGE": [
       {
-        "tag": "DSP ACCURACY",
-        "title": "Distill-Knob Anchored Differential RC Tone Stacks (All 24 Factory Amps)",
-        "detail": "Anchors computeDifferentialToneStackBiquads to each factory NAM-A2 archetype's distilled Bass/Mid/Treble reference (FACTORY_ARCHETYPE_TONE_REF) for exact 0.000 dB unity at distill settings and up to -2.48 dB lower off-distill MR-STFT error."
+        "tag": "CIRCUIT PEDALS",
+        "title": "7 Zero-Alloc DK-Method Drive Pedals Verified vs ngspice-47 (21/21 PASS)",
+        "detail": "Replaces Authentic drive waveshapers (TS808, SD-1, Klon, RAT, BluesBreaker, 4-BJT Big Muff, coupled Ge Fuzz Face) with Nodal K-method / DK schematic solvers matching ngspice-47 to <= 0.00415 raw ESR, <= 0.056 dB FR (40 Hz–10 kHz), and <= 0.387 dB H2–H9 at 8.19% stacked CPU."
+      },
+      {
+        "tag": "ENGINE PARITY",
+        "title": "Offline ↔ Live Rig Parity Unified (-67.86 to -88.11 dB Null, Lag=0)",
+        "detail": "Aligns offline processRigAudioBuffer with live ToneForgeLiveRigWorklet across causal 2x/4x halfband oversampling, factory drive slopes, coupled B+/JA power amp, closed-loop speaker cone, and drive pedals with 0.00 dB gain offset and 0 process() allocations."
       },
       {
         "tag": "DSP ACCURACY",
-        "title": "Single-Owner Tone-Safe FiLM Conditioning & Accuracy Lab Benchmark",
-        "detail": "Decouples Bass/Mid/Treble from auto-linked FiLM (resolveToneSafeFilmKnobs) so passive RC tone stacks and FiLM never double-apply EQ, verified by a new held-out ESR/MR-STFT/ngspice Accuracy Lab harness."
+        "title": "Distill-Knob Anchored Tone Stacks & Single-Owner Tone-Safe FiLM",
+        "detail": "Anchors all 24 factory NAM-A2 differential RC tone stacks to their distilled circuit references (FACTORY_ARCHETYPE_TONE_REF) and decouples Bass/Mid/Treble from auto-linked FiLM (resolveToneSafeFilmKnobs), cutting off-distill MR-STFT error up to -2.48 dB."
       },
       {
         "tag": "ULTRA DSP & UI",
         "title": "ToneForge Ultra 96 kHz / 16k-Tap UPOLS, ToneCapture V2 & Studio 2.5D UI",
-        "detail": "Brings 96 kHz 2x oversampled WASM SIMD128 inference, 16,384-tap 0-latency DynaCab UPOLS, SPICE Waves A–D authentic pedal/power-amp physics, and the Studio 2.5D amp & cab workbench."
+        "detail": "Brings 96 kHz 2x oversampled WASM SIMD128 inference, 16,384-tap 0-latency DynaCab UPOLS, SPICE Waves A–D authentic physics, and the Studio 2.5D amp & cab workbench."
       }
     ],
     "LLABS_STUDIO": [
+      {
+        "tag": "CIRCUIT PEDALS",
+        "title": "7 DK-Method Drive Pedals & <-67 dB Offline/Live Engine Parity",
+        "detail": "Mirrors ToneForge's 7 ngspice-47 verified Nodal K-method/DK drive pedals (<= 0.00415 raw ESR) and 0-lag offline-to-live rig engine parity byte-for-byte into the LLabsSTUDIO DAW."
+      },
       {
         "tag": "DSP ACCURACY",
         "title": "Distill-Anchored Tone Stacks & Tone-Safe FiLM Parity",
