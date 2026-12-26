@@ -1,26 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-26T20:23:31Z",
+  "updatedAt": "2026-12-26T21:12:59Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "4da426d644b8",
+      "sha256": "46f19dd17b85",
       "sizeMb": "9.72",
       "releaseHistory": [
-        {
-          "seq": 73,
-          "androidVersionCode": 2182,
-          "swBuild": 859,
-          "sha256": "453d7e999ab9",
-          "sizeMb": "9.03",
-          "updatedAt": "2026-12-13T19:47:54Z",
-          "notes": [
-            "4-Band Strobe Ladder Fix, Live Play/YouTube URLs & Cumulative Rollout Presets"
-          ]
-        },
         {
           "seq": 74,
           "androidVersionCode": 2183,
@@ -663,36 +652,36 @@
             "Added all 20 transitive sibling modules to Desktop EXE ASAR unpack patterns with automated dependency-closure verification for packaged Capture V2, Stem+TAB, and Neural Rig workers",
             "Synced shared C++17 real-time DSP Spring '63 Reverb-slot isolation and Tier-2 AVX2 full .nam JSON writer across native-audio sources"
           ]
+        },
+        {
+          "seq": 123,
+          "androidVersionCode": 2238,
+          "swBuild": 910,
+          "sha256": "46f19dd17b85",
+          "sha256Full": "46f19dd17b85e35ba85049d3850ce47aa4707fd8d56ea4c020420d0f16ee29c5",
+          "sizeMb": "9.72",
+          "updatedAt": "2026-12-26T21:12:59Z",
+          "notes": [
+            "Fixed 4 canonical shared Quartet core APIs (ll-quartet-os USB Cloner constraints, ll-neural-mir WebGPU ONNX getActiveProfile, ll-quartet-widgets Pocket Strobe getActiveGuitar + ERG regex, ll-quartet-bundle Plek…"
+          ]
         }
       ],
-      "releaseSeq": 122,
-      "androidVersionCode": 2237,
-      "swBuild": 909,
-      "updatedAt": "2026-12-26T17:40:40Z",
+      "releaseSeq": 123,
+      "androidVersionCode": 2238,
+      "swBuild": 910,
+      "updatedAt": "2026-12-26T21:12:59Z",
       "whatsNew": [
-        "Added all 20 transitive sibling modules to Desktop EXE ASAR unpack patterns with automated dependency-closure verification for packaged Capture V2, Stem+TAB, and Neural Rig workers",
-        "Synced shared C++17 real-time DSP Spring '63 Reverb-slot isolation and Tier-2 AVX2 full .nam JSON writer across native-audio sources"
+        "Fixed 4 canonical shared Quartet core APIs (ll-quartet-os USB Cloner constraints, ll-neural-mir WebGPU ONNX getActiveProfile, ll-quartet-widgets Pocket Strobe getActiveGuitar + ERG regex, ll-quartet-bundle Plek…"
       ],
-      "sha256Full": "4da426d644b8665d5d9b8d099710759f0f944fe85b5ded3cd13b09860585061d"
+      "sha256Full": "46f19dd17b85e35ba85049d3850ce47aa4707fd8d56ea4c020420d0f16ee29c5"
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "e227fc355897",
+      "sha256": "8fa085d40571",
       "sizeMb": "16.31",
       "releaseHistory": [
-        {
-          "seq": 57,
-          "androidVersionCode": 2103,
-          "swBuild": 560,
-          "sha256": "f7041b697c8b",
-          "sizeMb": "12.31",
-          "updatedAt": "2026-12-14T09:07:25Z",
-          "notes": [
-            "Tuning-Aware Drop & Extended-Range Audio-to-TAB + LLTAB1_ v2 Bridge"
-          ]
-        },
         {
           "seq": 58,
           "androidVersionCode": 2104,
@@ -1353,37 +1342,40 @@
             "Lifted VST3/CLAP loadState & loadPresetJson Cab IR caps from 4,096 to 32,768 taps, separated Spring '63 into the Reverb slot preserving Delay, and gated Diff-TS on Authentic physics",
             "Fixed Tier-2 AVX2 & Tier-3 JS .nam JSON weight truncation, Capture V2 modal audition cleanup & UTF-8 ZIP export, worklet SR/bypass WASM+Diff-TS resets, and Accuracy Lab Kaiser SRC"
           ]
+        },
+        {
+          "seq": 107,
+          "androidVersionCode": 2161,
+          "swBuild": 611,
+          "sha256": "8fa085d40571",
+          "sha256Full": "8fa085d40571fa965fa28eb874fa3bed022666ccb6fc1b35273d0c69618d0a48",
+          "sizeMb": "16.31",
+          "updatedAt": "2026-12-26T21:12:59Z",
+          "notes": [
+            "Hardened ToneForgeLiveRigWorklet 96/192 kHz watchdog against 1 ms Date.now() DMA phase-lock false overruns/ECO lockouts, wall-slip premature recovery, and stale CPU_RECOVERED broadcasts",
+            "Upgraded native C++17 RealtimeAmpDsp JSON parser to depth-aware top-level key lookup preventing nested ampA hijacking on Dual-Amp Head-B Solo and Authentic mode",
+            "Fixed zero-track Rig.createDefaultRigState() overlay/lens/scene crash guards and synced 4 shared Quartet core API fixes (USB Cloner, WebGPU ONNX, Pocket Strobe FFT, Plek Capsule)"
+          ]
         }
       ],
-      "releaseSeq": 106,
-      "androidVersionCode": 2159,
-      "swBuild": 610,
-      "updatedAt": "2026-12-26T17:40:40Z",
+      "releaseSeq": 107,
+      "androidVersionCode": 2161,
+      "swBuild": 611,
+      "updatedAt": "2026-12-26T21:12:59Z",
       "whatsNew": [
-        "Fixed live Ultra HD 96 kHz streaming across phones, tablets & desktops (manifest 'id' lookup, first-miss byte return, case-insensitive SHA-256 hits, persistent OPFS .meta.json reload cache)",
-        "Lifted VST3/CLAP loadState & loadPresetJson Cab IR caps from 4,096 to 32,768 taps, separated Spring '63 into the Reverb slot preserving Delay, and gated Diff-TS on Authentic physics",
-        "Fixed Tier-2 AVX2 & Tier-3 JS .nam JSON weight truncation, Capture V2 modal audition cleanup & UTF-8 ZIP export, worklet SR/bypass WASM+Diff-TS resets, and Accuracy Lab Kaiser SRC"
+        "Hardened ToneForgeLiveRigWorklet 96/192 kHz watchdog against 1 ms Date.now() DMA phase-lock false overruns/ECO lockouts, wall-slip premature recovery, and stale CPU_RECOVERED broadcasts",
+        "Upgraded native C++17 RealtimeAmpDsp JSON parser to depth-aware top-level key lookup preventing nested ampA hijacking on Dual-Amp Head-B Solo and Authentic mode",
+        "Fixed zero-track Rig.createDefaultRigState() overlay/lens/scene crash guards and synced 4 shared Quartet core API fixes (USB Cloner, WebGPU ONNX, Pocket Strobe FFT, Plek Capsule)"
       ],
-      "sha256Full": "e227fc355897049df7c917778622e920f100610d391167918f0008aaf69f463a"
+      "sha256Full": "8fa085d40571fa965fa28eb874fa3bed022666ccb6fc1b35273d0c69618d0a48"
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "9bbbd1711329",
+      "sha256": "41d4571be576",
       "sizeMb": "15.68",
       "releaseHistory": [
-        {
-          "seq": 59,
-          "androidVersionCode": 2128,
-          "swBuild": 167,
-          "sha256": "52fa163bacba",
-          "sizeMb": "11.96",
-          "updatedAt": "2026-12-14T09:07:25Z",
-          "notes": [
-            "LLabsSTUDIO Guitar Wall Deep Drill Receiver, WSOLA Ref Backing & Spaced-Repetition Save"
-          ]
-        },
         {
           "seq": 60,
           "androidVersionCode": 2129,
@@ -2016,38 +2008,38 @@
           "notes": [
             "Synced native C++17 Spring '63 Reverb-slot isolation (preserving Delay without Plate double-reverb) in FretForge's Android AAudio and Windows WASAPI live amp engines"
           ]
+        },
+        {
+          "seq": 109,
+          "androidVersionCode": 2185,
+          "swBuild": 218,
+          "sha256": "41d4571be576",
+          "sha256Full": "41d4571be5766b5828ca3b183915eb4c52cd2fcd400e179fd07c32304d024cce",
+          "sizeMb": "15.68",
+          "updatedAt": "2026-12-26T21:12:59Z",
+          "notes": [
+            "Hardened FretForgeLiveAmpWorklet 96/192 kHz watchdog against 1 ms Date.now() DMA phase-lock false overruns, wall-slip recovery, and stale CPU_RECOVERED mode",
+            "Synced depth-aware C++17 native amp JSON parsing and all 4 shared Quartet core API fixes (USB Cloner constraints, WebGPU ONNX, Pocket Strobe FFT, Plek Capsule)"
+          ]
         }
       ],
-      "releaseSeq": 108,
-      "androidVersionCode": 2183,
-      "swBuild": 217,
-      "updatedAt": "2026-12-26T17:40:40Z",
+      "releaseSeq": 109,
+      "androidVersionCode": 2185,
+      "swBuild": 218,
+      "updatedAt": "2026-12-26T21:12:59Z",
       "whatsNew": [
-        "Synced native C++17 Spring '63 Reverb-slot isolation (preserving Delay without Plate double-reverb) in FretForge's Android AAudio and Windows WASAPI live amp engines"
+        "Hardened FretForgeLiveAmpWorklet 96/192 kHz watchdog against 1 ms Date.now() DMA phase-lock false overruns, wall-slip recovery, and stale CPU_RECOVERED mode",
+        "Synced depth-aware C++17 native amp JSON parsing and all 4 shared Quartet core API fixes (USB Cloner constraints, WebGPU ONNX, Pocket Strobe FFT, Plek Capsule)"
       ],
-      "sha256Full": "9bbbd1711329c4a036117558275666e5b33607308f445a0e3150135188259989"
+      "sha256Full": "41d4571be5766b5828ca3b183915eb4c52cd2fcd400e179fd07c32304d024cce"
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "559dd5812fb5",
-      "sizeMb": "13.36",
+      "sha256": "0061a16393bd",
+      "sizeMb": "13.37",
       "releaseHistory": [
-        {
-          "seq": 51,
-          "androidVersionCode": 2109,
-          "swBuild": 124,
-          "sha256": "743863eec982",
-          "sizeMb": "11.88",
-          "updatedAt": "2026-12-13T14:37:27Z",
-          "notes": [
-            "True 1–10 Harmonic Multi-Ring Strobe, Pure Stage OLED & Inline Quick Strip",
-            "88-Key Piano (13.75–4500 Hz), Guided Piano Stretch Assistant & Offline LLTUN1_ Share",
-            "Poly 6-Strobe Tap-to-Arm Locking, +11 dB I/Q Preamp Parity & Auto-Detect Settings",
-            "Pure Stage Giant Tablet Strobe Wheel, Spotlight Tour Sync, Billing v8 Auto-Restore & LLTUN1_ Deep-Links"
-          ]
-        },
         {
           "seq": 52,
           "androidVersionCode": 2111,
@@ -2649,16 +2641,28 @@
           "notes": [
             "Synced 48-module shared C++17 real-time DSP header with Spring '63 Reverb-slot isolation across the 5-app LuthierLabs Suite"
           ]
+        },
+        {
+          "seq": 101,
+          "androidVersionCode": 2169,
+          "swBuild": 174,
+          "sha256": "0061a16393bd",
+          "sha256Full": "0061a16393bdf4395fec48bf219c97ce440d17185d9ba6db80a4b47cf6575dfa",
+          "sizeMb": "13.37",
+          "updatedAt": "2026-12-26T21:12:59Z",
+          "notes": [
+            "Fixed Quartet Shop Capsule live capture to read PS_PlekFretScan.getLastSavedScanSpec() (preserving plekToken), Pocket Strobe 7/8-string FFT without 6-string false positives, USB Cloner constraints, and shared…"
+          ]
         }
       ],
-      "releaseSeq": 100,
-      "androidVersionCode": 2167,
-      "swBuild": 173,
-      "updatedAt": "2026-12-26T17:40:40Z",
+      "releaseSeq": 101,
+      "androidVersionCode": 2169,
+      "swBuild": 174,
+      "updatedAt": "2026-12-26T21:12:59Z",
       "whatsNew": [
-        "Synced 48-module shared C++17 real-time DSP header with Spring '63 Reverb-slot isolation across the 5-app LuthierLabs Suite"
+        "Fixed Quartet Shop Capsule live capture to read PS_PlekFretScan.getLastSavedScanSpec() (preserving plekToken), Pocket Strobe 7/8-string FFT without 6-string false positives, USB Cloner constraints, and shared…"
       ],
-      "sha256Full": "559dd5812fb56b2989ce4738816fc2fcb955cf9320afaa6baa95ef358b64728b"
+      "sha256Full": "0061a16393bdf4395fec48bf219c97ce440d17185d9ba6db80a4b47cf6575dfa"
     },
     "EARFORGE": {
       "version": "1.1.0",
@@ -2667,8 +2671,8 @@
       "retiredNote": "EarForge now lives inside FretForge as the Ear Gym.",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "9bbbd1711329",
-      "sha256Full": "9bbbd1711329c4a036117558275666e5b33607308f445a0e3150135188259989",
+      "sha256": "41d4571be576",
+      "sha256Full": "41d4571be5766b5828ca3b183915eb4c52cd2fcd400e179fd07c32304d024cce",
       "sizeMb": "15.68",
       "releaseHistory": [
         {
@@ -3187,29 +3191,17 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "35533f65bbe3",
-      "sizeMb": "17.12",
-      "releaseSeq": 59,
-      "androidVersionCode": 2068,
-      "swBuild": 62,
-      "updatedAt": "2026-12-26T17:40:40Z",
+      "sha256": "778535fd7963",
+      "sizeMb": "17.13",
+      "releaseSeq": 60,
+      "androidVersionCode": 2070,
+      "swBuild": 63,
+      "updatedAt": "2026-12-26T21:12:59Z",
       "whatsNew": [
-        "Mirrored all ToneForge Pass 32 Ultra HD 96 kHz manifest/OPFS caching, Capture V2 .nam/UTF-8 ZIP/audition, and live worklet SR/bypass ring reset fixes byte-identically",
-        "Synced native C++17 Spring '63 Reverb-slot isolation (preserving Delay without Plate double-reverb) across Android AAudio and Windows WASAPI engines"
+        "Fixed live fullscreen modal deadlock (Rig.createDefaultRig -> createDefaultRigState) and all zero-track lens, scene, footswitch & bus handlers when rig tracks are deleted",
+        "Mirrored ToneForge Pass 33 96/192 kHz AudioWorklet DMA watchdog hardening, depth-aware C++17 JSON parsing, and all 4 shared Quartet core API fixes byte-identically"
       ],
       "releaseHistory": [
-        {
-          "seq": 10,
-          "androidVersionCode": 2012,
-          "swBuild": 12,
-          "sha256": "6357b1708246",
-          "sizeMb": "13.13",
-          "updatedAt": "2026-12-14T09:07:25Z",
-          "notes": [
-            "Guitar Wall Hybrid Practice Riff Shed (WSOLA Auto Speed-Ladder & 60fps Groove Coach)",
-            "Tuning-Aware Drop/ERG Audio-to-TAB & FretForge Round-Trip Graduation"
-          ]
-        },
         {
           "seq": 11,
           "androidVersionCode": 2013,
@@ -3847,9 +3839,22 @@
             "Mirrored all ToneForge Pass 32 Ultra HD 96 kHz manifest/OPFS caching, Capture V2 .nam/UTF-8 ZIP/audition, and live worklet SR/bypass ring reset fixes byte-identically",
             "Synced native C++17 Spring '63 Reverb-slot isolation (preserving Delay without Plate double-reverb) across Android AAudio and Windows WASAPI engines"
           ]
+        },
+        {
+          "seq": 60,
+          "androidVersionCode": 2070,
+          "swBuild": 63,
+          "sha256": "778535fd7963",
+          "sha256Full": "778535fd79633d98db10a17df1f87f00b27fcb7dc6dc92aea45be0c92cac0c12",
+          "sizeMb": "17.13",
+          "updatedAt": "2026-12-26T21:12:59Z",
+          "notes": [
+            "Fixed live fullscreen modal deadlock (Rig.createDefaultRig -> createDefaultRigState) and all zero-track lens, scene, footswitch & bus handlers when rig tracks are deleted",
+            "Mirrored ToneForge Pass 33 96/192 kHz AudioWorklet DMA watchdog hardening, depth-aware C++17 JSON parsing, and all 4 shared Quartet core API fixes byte-identically"
+          ]
         }
       ],
-      "sha256Full": "35533f65bbe3d912bd1ee7470f3e7a1b403a962a6580421883d96379f126f6dd"
+      "sha256Full": "778535fd79633d98db10a17df1f87f00b27fcb7dc6dc92aea45be0c92cac0c12"
     },
     "SOUNDFORGE_EQ": {
       "version": "1.0.0",
@@ -3858,7 +3863,7 @@
       "retiredNote": "SoundForge EQ has been rebranded to LuthierEQ (/luthiereq/).",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierEQ-v1.0.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#luthiereq",
-      "sha256": "c15efebb5535",
+      "sha256": "b64ffc45847f",
       "sizeMb": "3.50",
       "releaseSeq": 1,
       "androidVersionCode": 1,
@@ -3885,20 +3890,20 @@
           ]
         }
       ],
-      "sha256Full": "c15efebb55354528aaad5c6640ad1dbaa747b2fe477694d0412e3bbf776c5383"
+      "sha256Full": "b64ffc45847f2035f1d7d5d803071f32129e0572f9dc8b28d7fbcf78df06b5f8"
     },
     "LUTHIER_EQ": {
       "version": "1.0.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierEQ-v1.0.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#luthiereq",
-      "sha256": "c15efebb5535",
+      "sha256": "b64ffc45847f",
       "sizeMb": "3.50",
-      "releaseSeq": 5,
-      "androidVersionCode": 3,
-      "swBuild": 7,
-      "updatedAt": "2026-12-26T17:40:40Z",
+      "releaseSeq": 6,
+      "androidVersionCode": 4,
+      "swBuild": 8,
+      "updatedAt": "2026-12-26T21:12:59Z",
       "whatsNew": [
-        "Fixed 768x1024 tablet Studio 12 px #sf-chain-out overflow, updated headless Chromium Studio/Classic verification, and rebuilt signed Beta APK (vc3 / sw v7) in sync with Fly.io PWA"
+        "Fixed all 5 Android OS-mutex, DynamicsProcessing eviction recovery & idle-standby state sync edges across LuthierEqPlugin.java, sf-android-bridge.js (with monotonic IPC race guard), and sf-app.js, rebuilt as…"
       ],
       "releaseHistory": [
         {
@@ -3965,40 +3970,40 @@
           "notes": [
             "Fixed 768x1024 tablet Studio 12 px #sf-chain-out overflow, updated headless Chromium Studio/Classic verification, and rebuilt signed Beta APK (vc3 / sw v7) in sync with Fly.io PWA"
           ]
+        },
+        {
+          "seq": 6,
+          "androidVersionCode": 4,
+          "swBuild": 8,
+          "sha256": "b64ffc45847f",
+          "sha256Full": "b64ffc45847f2035f1d7d5d803071f32129e0572f9dc8b28d7fbcf78df06b5f8",
+          "sizeMb": "3.50",
+          "updatedAt": "2026-12-26T21:12:59Z",
+          "notes": [
+            "Fixed all 5 Android OS-mutex, DynamicsProcessing eviction recovery & idle-standby state sync edges across LuthierEqPlugin.java, sf-android-bridge.js (with monotonic IPC race guard), and sf-app.js, rebuilt as…"
+          ]
         }
       ],
-      "sha256Full": "c15efebb55354528aaad5c6640ad1dbaa747b2fe477694d0412e3bbf776c5383"
+      "sha256Full": "b64ffc45847f2035f1d7d5d803071f32129e0572f9dc8b28d7fbcf78df06b5f8"
     }
   },
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 93,
+      "seq": 94,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "c6866011f1de",
+      "sha256": "45306b092b0d",
       "sizeMb": "100.80",
-      "updatedAt": "2026-12-26T17:40:40Z",
+      "updatedAt": "2026-12-26T21:12:59Z",
       "notes": [
-        "Mirrored all ToneForge Pass 32 Ultra HD 96 kHz manifest/OPFS caching, Capture V2 .nam/UTF-8 ZIP/audition, and live worklet SR/bypass ring reset fixes byte-identically",
-        "Synced 48-module shared C++17 real-time DSP header with Spring '63 Reverb-slot isolation across the 5-app LuthierLabs Suite",
-        "Synced native C++17 Spring '63 Reverb-slot isolation (preserving Delay without Plate double-reverb) in FretForge's Android AAudio and Windows WASAPI live amp engines",
-        "Fixed live Ultra HD 96 kHz streaming across phones, tablets & desktops (manifest 'id' lookup, first-miss byte return, case-insensitive SHA-256 hits, persistent OPFS .meta.json reload cache)",
-        "Added all 20 transitive sibling modules to Desktop EXE ASAR unpack patterns with automated dependency-closure verification for packaged Capture V2, Stem+TAB, and Neural Rig workers"
+        "Fixed live fullscreen modal deadlock (Rig.createDefaultRig -> createDefaultRigState) and all zero-track lens, scene, footswitch & bus handlers when rig tracks are deleted",
+        "Fixed Quartet Shop Capsule live capture to read PS_PlekFretScan.getLastSavedScanSpec() (preserving plekToken), Pocket Strobe 7/8-string FFT without 6-string false positives, USB Cloner constraints, and shared…",
+        "Hardened FretForgeLiveAmpWorklet 96/192 kHz watchdog against 1 ms Date.now() DMA phase-lock false overruns, wall-slip recovery, and stale CPU_RECOVERED mode",
+        "Hardened ToneForgeLiveRigWorklet 96/192 kHz watchdog against 1 ms Date.now() DMA phase-lock false overruns/ECO lockouts, wall-slip premature recovery, and stale CPU_RECOVERED broadcasts",
+        "Fixed 4 canonical shared Quartet core APIs (ll-quartet-os USB Cloner constraints, ll-neural-mir WebGPU ONNX getActiveProfile, ll-quartet-widgets Pocket Strobe getActiveGuitar + ERG regex, ll-quartet-bundle Plek…"
       ],
       "releaseHistory": [
-        {
-          "seq": 44,
-          "version": "1.1.0",
-          "sha256": "a7b421a55f6a",
-          "sizeMb": "91.78",
-          "updatedAt": "2026-12-13T19:47:54Z",
-          "notes": [
-            "Live Precision Strobe Play URLs, Async Channel Hydration & Cumulative Rollout Presets",
-            "4-Band Ladder Header Scaling, Text Bounds & Mic-Pill Spacing",
-            "4-Band Strobe Ladder Fix, Live Play/YouTube URLs & Cumulative Rollout Presets"
-          ]
-        },
         {
           "seq": 45,
           "version": "1.1.0",
@@ -4690,168 +4695,44 @@
             "Fixed live Ultra HD 96 kHz streaming across phones, tablets & desktops (manifest 'id' lookup, first-miss byte return, case-insensitive SHA-256 hits, persistent OPFS .meta.json reload cache)",
             "Added all 20 transitive sibling modules to Desktop EXE ASAR unpack patterns with automated dependency-closure verification for packaged Capture V2, Stem+TAB, and Neural Rig workers"
           ]
+        },
+        {
+          "seq": 94,
+          "version": "1.1.0",
+          "sha256": "45306b092b0d",
+          "sha256Full": "45306b092b0d0d4b3127f8ed9ba262361747443b11921d4405086427d3908ca2",
+          "sizeMb": "100.80",
+          "updatedAt": "2026-12-26T21:12:59Z",
+          "notes": [
+            "Fixed live fullscreen modal deadlock (Rig.createDefaultRig -> createDefaultRigState) and all zero-track lens, scene, footswitch & bus handlers when rig tracks are deleted",
+            "Fixed Quartet Shop Capsule live capture to read PS_PlekFretScan.getLastSavedScanSpec() (preserving plekToken), Pocket Strobe 7/8-string FFT without 6-string false positives, USB Cloner constraints, and shared…",
+            "Hardened FretForgeLiveAmpWorklet 96/192 kHz watchdog against 1 ms Date.now() DMA phase-lock false overruns, wall-slip recovery, and stale CPU_RECOVERED mode",
+            "Hardened ToneForgeLiveRigWorklet 96/192 kHz watchdog against 1 ms Date.now() DMA phase-lock false overruns/ECO lockouts, wall-slip premature recovery, and stale CPU_RECOVERED broadcasts",
+            "Fixed 4 canonical shared Quartet core APIs (ll-quartet-os USB Cloner constraints, ll-neural-mir WebGPU ONNX getActiveProfile, ll-quartet-widgets Pocket Strobe getActiveGuitar + ERG regex, ll-quartet-bundle Plek…"
+          ]
         }
       ],
-      "sha256Full": "c6866011f1deeaeded607e840a825c2c73319ef4f522b4ea9b9092e103a28146"
+      "sha256Full": "45306b092b0d0d4b3127f8ed9ba262361747443b11921d4405086427d3908ca2"
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-26T20:23:31Z",
-    "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "PASS 33 SUITE RELIABILITY: C++17 DUAL-AMP JSON PARSER, 96/192 kHz WORKLET WATCHDOG, ZERO-TRACK DAW GUARD & LUTHIEREQ ANDROID MUTEX",
-    "summary": "Resolves all 8 verified Pass 33 defects (0 P0, 4 P1, 4 P2) plus 5 review edge cases across all 5 LuthierLabs Suite apps and standalone LuthierEQ: depth-aware C++17 top-level JSON parsing fixing Dual-Amp Head-B Solo & Authentic EQ hijacking on ASIO/WASAPI/AAudio, DMA phase-lock-safe 96/192 kHz AudioWorklet watchdog + wall-slip recovery guard, zero-track LLabsSTUDIO/ToneForge overlay/lens/footswitch crash guards, full 5-edge LuthierEQ Android OS-mutex/eviction/standby + IPC race sync (vc4 / sw v8), and 4 shared Quartet core API fixes (USB Cloner constraints, WebGPU ONNX, Pocket Strobe ERG FFT, Plek Shop Capsule).",
-    "latestHighlights": [
-      "Native C++17 & Live Worklets: Upgraded ll_realtime_amp_dsp.hpp JSON parser to depth-aware top-level key lookup (fixing Dual-Amp Head-B Solo & Authentic EQ across all 5 Suite engines) and hardened ToneForge/LLabsSTUDIO/FretForge AudioWorklet 96/192 kHz watchdogs against 1 ms Date.now() DMA phase-lock lockouts and wall-clock dropouts",
-      "LLabsSTUDIO & ToneForge UX: Replaced invalid Rig.createDefaultRig() with Rig.createDefaultRigState() and guarded all zero-track modal/lens/scene/footswitch handlers against fullscreen deadlocks when rig tracks are deleted",
-      "Shared Quartet Core & LuthierEQ Android (vc4 / sw v8): Fixed 4 shared cross-module API calls (USB Guitar Cloner constraints, WebGPU ONNX profile, Pocket Strobe 7/8-string FFT with vintage 6-string regex precision, Precision Strobe Plek capsule token) and synchronized all 5 LuthierEQ Android OS-mutex, eviction recovery & idle-standby edges with monotonic IPC race protection"
-    ],
-    "totalItems": 10,
-    "apps": {
-      "TONEFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "bd2ba2e",
-            "dateIso": "2026-12-26T13:23:30-07:00",
-            "subject": "fix(pass33): 96/192kHz DMA watchdog, C++17 JSON depth parser, zero-track UI & shared Quartet APIs"
-          }
-        ],
-        "publishedSwBuild": 610,
-        "targetSwBuild": 611,
-        "updatedAt": "2026-12-26T13:23:30-07:00",
-        "items": [
-          {
-            "tag": "",
-            "title": "Hardened ToneForgeLiveRigWorklet 96/192 kHz watchdog against 1 ms Date.now() DMA phase-lock false overruns/ECO lockouts, wall-slip premature recovery, and stale CPU_RECOVERED broadcasts",
-            "detail": ""
-          },
-          {
-            "tag": "",
-            "title": "Upgraded native C++17 RealtimeAmpDsp JSON parser to depth-aware top-level key lookup preventing nested ampA hijacking on Dual-Amp Head-B Solo and Authentic mode",
-            "detail": ""
-          },
-          {
-            "tag": "",
-            "title": "Fixed zero-track Rig.createDefaultRigState() overlay/lens/scene crash guards and synced 4 shared Quartet core API fixes (USB Cloner, WebGPU ONNX, Pocket Strobe FFT, Plek Capsule)",
-            "detail": ""
-          }
-        ]
-      },
-      "FRETFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "6861699",
-            "dateIso": "2026-12-26T13:23:30-07:00",
-            "subject": "fix(pass33): FretForge 96/192kHz DMA watchdog, C++17 JSON depth parser & shared Quartet APIs"
-          }
-        ],
-        "publishedSwBuild": 217,
-        "targetSwBuild": 218,
-        "updatedAt": "2026-12-26T13:23:30-07:00",
-        "items": [
-          {
-            "tag": "",
-            "title": "Hardened FretForgeLiveAmpWorklet 96/192 kHz watchdog against 1 ms Date.now() DMA phase-lock false overruns, wall-slip recovery, and stale CPU_RECOVERED mode",
-            "detail": ""
-          },
-          {
-            "tag": "",
-            "title": "Synced depth-aware C++17 native amp JSON parsing and all 4 shared Quartet core API fixes (USB Cloner constraints, WebGPU ONNX, Pocket Strobe FFT, Plek Capsule)",
-            "detail": ""
-          }
-        ]
-      },
-      "GUITARFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "926ff0a",
-            "dateIso": "2026-12-26T13:23:31-07:00",
-            "subject": "fix(pass33): C++17 JSON depth parser & 4 canonical Quartet core API fixes (+ queued ForgeGrain TODO)"
-          }
-        ],
-        "publishedSwBuild": 909,
-        "targetSwBuild": 910,
-        "updatedAt": "2026-12-26T13:23:31-07:00",
-        "items": [
-          {
-            "tag": "",
-            "title": "Fixed 4 canonical shared Quartet core APIs (ll-quartet-os USB Cloner constraints, ll-neural-mir WebGPU ONNX getActiveProfile, ll-quartet-widgets Pocket Strobe getActiveGuitar + ERG regex, ll-quartet-bundle Plek capsule token) and depth-aware C++17 JSON parsing",
-            "detail": ""
-          }
-        ]
-      },
-      "PRECISION_STROBE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "c4887a0",
-            "dateIso": "2026-12-26T13:23:30-07:00",
-            "subject": "chore(sync): Pass 33 Plek capsule, Pocket Strobe ERG FFT, USB Cloner & C++17 JSON depth parser"
-          }
-        ],
-        "publishedSwBuild": 173,
-        "targetSwBuild": 174,
-        "updatedAt": "2026-12-26T13:23:30-07:00",
-        "items": [
-          {
-            "tag": "",
-            "title": "Fixed Quartet Shop Capsule live capture to read PS_PlekFretScan.getLastSavedScanSpec() (preserving plekToken), Pocket Strobe 7/8-string FFT without 6-string false positives, USB Cloner constraints, and shared C++17 JSON depth parser",
-            "detail": ""
-          }
-        ]
-      },
-      "LLABS_STUDIO": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "0a2abf5",
-            "dateIso": "2026-12-26T13:23:30-07:00",
-            "subject": "chore(mirror): sync ToneForge Pass 33 zero-track modal fix, 96/192kHz watchdog, C++17 JSON & Quartet APIs"
-          }
-        ],
-        "publishedSwBuild": 62,
-        "targetSwBuild": 63,
-        "updatedAt": "2026-12-26T13:23:30-07:00",
-        "items": [
-          {
-            "tag": "",
-            "title": "Fixed live fullscreen modal deadlock (Rig.createDefaultRig -> createDefaultRigState) and all zero-track lens, scene, footswitch & bus handlers when rig tracks are deleted",
-            "detail": ""
-          },
-          {
-            "tag": "",
-            "title": "Mirrored ToneForge Pass 33 96/192 kHz AudioWorklet DMA watchdog hardening, depth-aware C++17 JSON parsing, and all 4 shared Quartet core API fixes byte-identically",
-            "detail": ""
-          }
-        ]
-      },
-      "LUTHIER_EQ": {
-        "commitsAhead": 0,
-        "commits": [],
-        "publishedSwBuild": 7,
-        "targetSwBuild": 8,
-        "updatedAt": "2026-12-26T20:23:31Z",
-        "items": [
-          {
-            "tag": "",
-            "title": "Fixed all 5 Android OS-mutex, DynamicsProcessing eviction recovery & idle-standby state sync edges across LuthierEqPlugin.java, sf-android-bridge.js (with monotonic IPC race guard), and sf-app.js, rebuilt as signed Beta APK (vc4 / sw v8)",
-            "detail": ""
-          }
-        ]
-      }
-    }
+    "updatedAt": "2026-12-26T21:13:01Z",
+    "releaseWindow": "Up to Date — All Verified Changes Published",
+    "highlightsTitle": "All verified updates are live in the current published Suite wave.",
+    "summary": "No unbuilt staged updates pending.",
+    "latestHighlights": [],
+    "totalItems": 0,
+    "apps": {}
   },
   "plugins": {
     "win": {
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "d412185b6a30",
-      "sha256Full": "d412185b6a3089d32d5b340d938eba7438b98ac38f1a8e233733d522a0808930",
+      "sha256": "bce918988080",
+      "sha256Full": "bce9189880805555034b32ad326186383f9ed23ce86ff62acd87cd492f3c9fc0",
       "sizeMb": "0.66",
-      "updatedAt": "2026-12-26T17:40:40Z"
+      "updatedAt": "2026-12-26T21:12:59Z"
     },
     "mac": {
       "version": "2.1.0",
