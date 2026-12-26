@@ -31,13 +31,21 @@ const https = require('https');
 const crypto = require('crypto');
 const { spawnSync } = require('child_process');
 
-const { validateOnnxWireHeader, DEFAULT_MAX_MODEL_PACK_BYTES, DEFAULT_MAX_MODELS_TOTAL_BYTES } = require('../fly-server/server');
+const {
+  validateOnnxWireHeader,
+  validateNambHdV2WireHeader,
+  DEFAULT_MAX_MODEL_PACK_BYTES,
+  DEFAULT_MAX_MODELS_TOTAL_BYTES,
+  DEFAULT_MAX_NAMB_HD_FILE_BYTES,
+  DEFAULT_MAX_NAMB_HD_TOTAL_BYTES
+} = require('../fly-server/server');
 
 const BETA_ROOT = path.resolve(__dirname, '..');
 const DEFAULT_FLY_CFG_PATH = path.join(BETA_ROOT, '.tigris-local', 'fly-publish.json');
 const DEFAULT_BASE_URL = 'https://luthierlabs-suite.fly.dev';
 const DEFAULT_GH_REPO = 'luthierlabsllc/luthierlabs-beta';
 const DEFAULT_GH_TAG = 'models-v1';
+const DEFAULT_NAMB_HD_GH_TAG = 'namb-hd-v2';
 
 const HYBRID_MODEL_PACKS = Object.freeze([
   {
@@ -98,26 +106,47 @@ function parseArgs(argv) {
   const args = {
     dryRun: false,
     modelsDir: defaultLocalModelsDir(),
+    nambHdDir: '',
+    fly: false,
     packs: null,
     baseUrl: '',
+    baseUrlExplicit: false,
     githubRelease: false,
     ghRepo: DEFAULT_GH_REPO,
-    ghTag: DEFAULT_GH_TAG
+    ghTag: DEFAULT_GH_TAG,
+    ghTagExplicit: false
   };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--dry-run') args.dryRun = true;
     else if (a === '--github-release') args.githubRelease = true;
+    else if (a === '--fly') args.fly = true;
     else if (a === '--models-dir' && argv[i + 1]) args.modelsDir = path.resolve(argv[++i]);
     else if (a.startsWith('--models-dir=')) args.modelsDir = path.resolve(a.slice('--models-dir='.length));
+    else if (a === '--namb-hd-dir' && argv[i + 1]) args.nambHdDir = path.resolve(argv[++i]);
+    else if (a.startsWith('--namb-hd-dir=')) args.nambHdDir = path.resolve(a.slice('--namb-hd-dir='.length));
     else if (a === '--pack' && argv[i + 1]) {
       args.packs = new Set(String(argv[++i]).split(',').map((s) => s.trim().toUpperCase()).filter(Boolean));
     } else if (a.startsWith('--pack=')) {
       args.packs = new Set(a.slice('--pack='.length).split(',').map((s) => s.trim().toUpperCase()).filter(Boolean));
-    } else if (a === '--base-url' && argv[i + 1]) args.baseUrl = String(argv[++i]).trim();
-    else if (a.startsWith('--base-url=')) args.baseUrl = a.slice('--base-url='.length).trim();
-    else if (a === '--gh-repo' && argv[i + 1]) args.ghRepo = String(argv[++i]).trim();
-    else if (a === '--gh-tag' && argv[i + 1]) args.ghTag = String(argv[++i]).trim();
+    } else if (a === '--base-url' && argv[i + 1]) {
+      args.baseUrl = String(argv[++i]).trim();
+      args.baseUrlExplicit = true;
+    } else if (a.startsWith('--base-url=')) {
+      args.baseUrl = a.slice('--base-url='.length).trim();
+      args.baseUrlExplicit = true;
+    } else if (a === '--gh-repo' && argv[i + 1]) args.ghRepo = String(argv[++i]).trim();
+    else if (a.startsWith('--gh-repo=')) args.ghRepo = a.slice('--gh-repo='.length).trim();
+    else if (a === '--gh-tag' && argv[i + 1]) {
+      args.ghTag = String(argv[++i]).trim();
+      args.ghTagExplicit = true;
+    } else if (a.startsWith('--gh-tag=')) {
+      args.ghTag = a.slice('--gh-tag='.length).trim();
+      args.ghTagExplicit = true;
+    }
+  }
+  if (args.nambHdDir && !args.ghTagExplicit) {
+    args.ghTag = DEFAULT_NAMB_HD_GH_TAG;
   }
   return args;
 }
@@ -584,9 +613,346 @@ async function publishFlyModels(rawOpts) {
   };
 }
 
+const NAMB_CRC32_TABLE = (function buildNambCrcTable() {
+  const t = new Uint32Array(256);
+  for (let i = 0; i < 256; i++) {
+    let c = i;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+    t[i] = c >>> 0;
+  }
+  return t;
+})();
+
+function verifyNambHdV2FileStreaming(filePath) {
+  return new Promise((resolve, reject) => {
+    const hash = crypto.createHash('sha256');
+    const head = Buffer.alloc(32);
+    let headFilled = 0;
+    let crc = 0xFFFFFFFF;
+    let sizeBytes = 0;
+    const rs = fs.createReadStream(filePath);
+    rs.on('data', (chunk) => {
+      const base = sizeBytes;
+      sizeBytes += chunk.length;
+      if (headFilled < 32) {
+        const toCopy = Math.min(32 - headFilled, chunk.length);
+        chunk.copy(head, headFilled, 0, toCopy);
+        headFilled += toCopy;
+      }
+      for (let i = 0; i < chunk.length; i++) {
+        const absIdx = base + i;
+        const b = (absIdx >= 24 && absIdx < 28) ? 0 : chunk[i];
+        crc = NAMB_CRC32_TABLE[(crc ^ b) & 0xFF] ^ (crc >>> 8);
+      }
+      hash.update(chunk);
+    });
+    rs.on('error', reject);
+    rs.on('end', () => {
+      const computedCrc = (crc ^ 0xFFFFFFFF) >>> 0;
+      const check = validateNambHdV2WireHeader(head.subarray(0, headFilled), sizeBytes, computedCrc);
+      const sha256 = hash.digest('hex');
+      resolve({
+        valid: check.valid,
+        error: check.error,
+        crc32: computedCrc,
+        crc32Hex: ('00000000' + computedCrc.toString(16)).slice(-8),
+        sizeBytes,
+        sizeMb: +(sizeBytes / 1048576).toFixed(3),
+        sha256,
+        sha256Short: sha256.slice(0, 12)
+      });
+    });
+  });
+}
+
+function streamPutFlyNambHdAsset(opts) {
+  const { baseUrl, fileName, filePath, contentBuffer, sizeBytes, sha256, publishToken } = opts;
+  const endpoint = `${String(baseUrl).replace(/\/+$/, '')}/api/publish/models/namb-hd-v2/${encodeURIComponent(fileName)}`;
+  const parsed = new URL(endpoint);
+  const transport = parsed.protocol === 'https:' ? https : http;
+  const isJson = fileName.endsWith('.json');
+  const isSha = fileName.endsWith('.sha256');
+  const contentType = isJson
+    ? 'application/json; charset=utf-8'
+    : (isSha ? 'text/plain; charset=utf-8' : 'application/octet-stream');
+
+  return new Promise((resolve, reject) => {
+    const req = transport.request(parsed, {
+      method: 'PUT',
+      headers: {
+        'Authorization': `Bearer ${publishToken}`,
+        'Content-Type': contentType,
+        'Content-Length': String(sizeBytes),
+        'X-Expected-SHA256': sha256,
+        'User-Agent': 'LuthierLabs-FlyModelPublisher/1.0'
+      }
+    }, (res) => {
+      const chunks = [];
+      res.on('data', (c) => chunks.push(c));
+      res.on('end', () => {
+        const rawText = Buffer.concat(chunks).toString('utf8');
+        let body = null;
+        try { body = JSON.parse(rawText); } catch (_) {}
+        if (res.statusCode !== 200 || !body || !body.ok) {
+          reject(new Error(
+            redactSecrets(
+              `PUT ${parsed.pathname} failed (HTTP ${res.statusCode}): ${rawText.slice(0, 300)}`,
+              [publishToken]
+            )
+          ));
+          return;
+        }
+        resolve(body);
+      });
+    });
+
+    req.on('error', (err) => {
+      reject(new Error(redactSecrets(err && err.message ? err.message : String(err), [publishToken])));
+    });
+
+    if (Buffer.isBuffer(contentBuffer)) {
+      req.end(contentBuffer);
+      return;
+    }
+
+    const rs = fs.createReadStream(filePath);
+    rs.on('error', (err) => req.destroy(err));
+    rs.pipe(req);
+  });
+}
+
+function buildNambHdGitHubReleaseCommands(filePaths, ghRepo, ghTag) {
+  if (!Array.isArray(filePaths) || filePaths.length === 0) return [];
+  const repo = ghRepo || DEFAULT_GH_REPO;
+  const tag = ghTag || DEFAULT_NAMB_HD_GH_TAG;
+  const quotedFiles = filePaths.map((fp) => `"${fp}"`).join(' ');
+  return [
+    `gh release view ${tag} -R ${repo} *> $null; if ($LASTEXITCODE -ne 0) { gh release create ${tag} -R ${repo} --title "ToneForge Ultra 96kHz C=24 .NAMB-HD v2 Models (${tag})" --notes "24 GPU-trained 96 kHz C=24 FP16 .NAMB-HD v2 liquid-conditioned amp models for ToneForge Ultra" }`,
+    `gh release upload ${tag} ${quotedFiles} --clobber -R ${repo}`
+  ];
+}
+
+async function publishNambHdV2Models(rawOpts) {
+  const opts = Object.assign({
+    dryRun: false,
+    nambHdDir: '',
+    fly: false,
+    baseUrl: '',
+    baseUrlExplicit: false,
+    githubRelease: false,
+    ghRepo: DEFAULT_GH_REPO,
+    ghTag: DEFAULT_NAMB_HD_GH_TAG,
+    cfgPath: DEFAULT_FLY_CFG_PATH,
+    silent: false
+  }, rawOpts || {});
+
+  const nambDir = path.resolve(opts.nambHdDir || '');
+  if (!opts.nambHdDir || !fs.existsSync(nambDir) || !fs.statSync(nambDir).isDirectory()) {
+    throw new Error(`NAMB-HD v2 directory not found: ${nambDir || '(empty)'}`);
+  }
+
+  const cfg = loadFlyPublishConfig(opts.cfgPath);
+  const baseUrl = String(opts.baseUrl || cfg.baseUrl || DEFAULT_BASE_URL).replace(/\/+$/, '');
+  const publishToken = String(opts.publishToken !== undefined ? opts.publishToken : cfg.publishToken).trim();
+  const shouldPutFly = !opts.dryRun && (Boolean(opts.fly) || Boolean(opts.baseUrlExplicit) || !opts.githubRelease);
+  const ghBaseUrl = `https://github.com/${opts.ghRepo}/releases/download/${opts.ghTag}`;
+
+  if (shouldPutFly && !publishToken) {
+    throw new Error('Missing Fly publishToken (set LL_FLY_PUBLISH_TOKEN or .tigris-local/fly-publish.json)');
+  }
+
+  const maxNambHdFileBytes = Number(opts.maxNambHdFileBytes) > 0 ? Number(opts.maxNambHdFileBytes) : DEFAULT_MAX_NAMB_HD_FILE_BYTES;
+  const maxNambHdTotalBytes = Number(opts.maxNambHdTotalBytes) > 0 ? Number(opts.maxNambHdTotalBytes) : DEFAULT_MAX_NAMB_HD_TOTAL_BYTES;
+
+  const entries = fs.readdirSync(nambDir).sort();
+  const namb2Files = entries.filter((f) => f.toLowerCase().endsWith('.namb2'));
+  if (namb2Files.length === 0) {
+    throw new Error(`No .namb2 model files found in ${nambDir}`);
+  }
+
+  const verifiedModels = [];
+  let totalNambHdBytes = 0;
+  for (const fileName of namb2Files) {
+    const fp = path.join(nambDir, fileName);
+    const info = await verifyNambHdV2FileStreaming(fp);
+    if (!info.valid) {
+      throw new Error(`Invalid .namb2 binary ${fileName}: ${info.error}`);
+    }
+    if (info.sizeBytes > maxNambHdFileBytes) {
+      throw new Error(`${fileName} (${info.sizeMb} MB) exceeds ${(maxNambHdFileBytes / 1048576).toFixed(2)} MB per-file limit`);
+    }
+    totalNambHdBytes += info.sizeBytes;
+    if (totalNambHdBytes > maxNambHdTotalBytes) {
+      throw new Error(`Total .namb2 pack size (${(totalNambHdBytes / 1048576).toFixed(2)} MB) exceeds ${(maxNambHdTotalBytes / 1048576).toFixed(2)} MB /models/namb-hd-v2/ sub-quota`);
+    }
+    verifiedModels.push({
+      fileName,
+      filePath: fp,
+      sizeBytes: info.sizeBytes,
+      sizeMb: info.sizeMb,
+      sha256: info.sha256,
+      sha256Short: info.sha256Short,
+      crc32Hex: info.crc32Hex,
+      flyUrl: `${baseUrl}/models/namb-hd-v2/${fileName}`,
+      githubUrl: `${ghBaseUrl}/${fileName}`
+    });
+  }
+
+  const manifestFileName = 'namb-hd-v2-manifest.json';
+  const localManifestPath = path.join(nambDir, manifestFileName);
+  let manifestBuf;
+  let manifestObj;
+  if (fs.existsSync(localManifestPath)) {
+    const rawManifestText = fs.readFileSync(localManifestPath, 'utf8');
+    manifestObj = JSON.parse(rawManifestText);
+    if (!manifestObj || typeof manifestObj !== 'object' || Array.isArray(manifestObj)) {
+      throw new Error(`Malformed ${manifestFileName} in ${nambDir}`);
+    }
+    manifestBuf = Buffer.from(rawManifestText, 'utf8');
+  } else {
+    manifestObj = {
+      schema: 'luthierlabs-namb-hd-v2-manifest/v1',
+      updatedAt: new Date().toISOString(),
+      flyBaseUrl: `${baseUrl}/models/namb-hd-v2`,
+      githubReleaseUrl: ghBaseUrl,
+      totalBytes: totalNambHdBytes,
+      modelCount: verifiedModels.length,
+      models: verifiedModels.map((m) => ({
+        fileName: m.fileName,
+        sizeBytes: m.sizeBytes,
+        sha256: m.sha256,
+        crc32: m.crc32Hex,
+        flyUrl: m.flyUrl,
+        githubUrl: m.githubUrl
+      }))
+    };
+    manifestBuf = Buffer.from(JSON.stringify(manifestObj, null, 2) + '\n', 'utf8');
+  }
+  const manifestSha = crypto.createHash('sha256').update(manifestBuf).digest('hex');
+
+  const extraShaFiles = entries
+    .filter((f) => f.toLowerCase().endsWith('.sha256'))
+    .map((fileName) => ({ fileName, filePath: path.join(nambDir, fileName) }));
+
+  const ghUploadPaths = verifiedModels.map((m) => m.filePath);
+  if (fs.existsSync(localManifestPath)) {
+    ghUploadPaths.push(localManifestPath);
+  }
+  for (const s of extraShaFiles) ghUploadPaths.push(s.filePath);
+  const ghCommands = buildNambHdGitHubReleaseCommands(ghUploadPaths, opts.ghRepo, opts.ghTag);
+
+  if (!opts.silent) {
+    console.log(`[publish-fly-models] Mode: ${opts.dryRun ? 'DRY-RUN' : 'LIVE'} | NAMB-HD v2 Dir: ${nambDir}`);
+    console.log(`[publish-fly-models] Verified ${verifiedModels.length} .namb2 model(s), ${(totalNambHdBytes / 1048576).toFixed(2)} / ${(maxNambHdTotalBytes / 1048576).toFixed(2)} MB sub-quota`);
+    for (const m of verifiedModels) {
+      console.log(`  [NAMB2] ${m.fileName} (${m.sizeMb} MB, crc32=${m.crc32Hex}, sha256=${m.sha256Short})`);
+    }
+    if (ghCommands.length > 0 && (opts.dryRun || opts.githubRelease)) {
+      console.log('[publish-fly-models] GitHub Releases helper commands:');
+      for (const cmd of ghCommands) console.log('  ' + cmd);
+    }
+  }
+
+  const uploadedFly = [];
+  const uploadedGh = [];
+
+  if (shouldPutFly) {
+    for (const m of verifiedModels) {
+      const upRes = await streamPutFlyNambHdAsset({
+        baseUrl,
+        fileName: m.fileName,
+        filePath: m.filePath,
+        sizeBytes: m.sizeBytes,
+        sha256: m.sha256,
+        publishToken
+      });
+      uploadedFly.push(upRes);
+    }
+    const manRes = await streamPutFlyNambHdAsset({
+      baseUrl,
+      fileName: manifestFileName,
+      contentBuffer: manifestBuf,
+      sizeBytes: manifestBuf.length,
+      sha256: manifestSha,
+      publishToken
+    });
+    uploadedFly.push(manRes);
+    for (const s of extraShaFiles) {
+      const dig = await computeFileSha256Streaming(s.filePath);
+      const sRes = await streamPutFlyNambHdAsset({
+        baseUrl,
+        fileName: s.fileName,
+        filePath: s.filePath,
+        sizeBytes: dig.sizeBytes,
+        sha256: dig.sha256,
+        publishToken
+      });
+      uploadedFly.push(sRes);
+    }
+  }
+
+  if (!opts.dryRun && opts.githubRelease) {
+    let tempManifestPath = '';
+    const filesToUpload = ghUploadPaths.slice();
+    if (!fs.existsSync(localManifestPath)) {
+      tempManifestPath = path.join(os.tmpdir(), `ll-namb-hd-v2-manifest-${process.pid}-${Date.now()}.json`);
+      fs.writeFileSync(tempManifestPath, manifestBuf);
+      // Rename to exact manifestFileName inside an isolated temp dir so gh release upload uses the exact asset name
+      const tmpDir = path.join(os.tmpdir(), `ll-namb-hd-v2-rel-${process.pid}-${Date.now()}`);
+      fs.mkdirSync(tmpDir, { recursive: true });
+      const namedPath = path.join(tmpDir, manifestFileName);
+      fs.renameSync(tempManifestPath, namedPath);
+      tempManifestPath = tmpDir;
+      filesToUpload.push(namedPath);
+    }
+    try {
+      const viewRes = spawnSync('gh', ['release', 'view', opts.ghTag, '-R', opts.ghRepo], { stdio: 'ignore' });
+      if (viewRes.status !== 0) {
+        const createRes = spawnSync('gh', [
+          'release', 'create', opts.ghTag,
+          '-R', opts.ghRepo,
+          '--title', `ToneForge Ultra 96kHz C=24 .NAMB-HD v2 Models (${opts.ghTag})`,
+          '--notes', '24 GPU-trained 96 kHz C=24 FP16 .NAMB-HD v2 liquid-conditioned amp models for ToneForge Ultra'
+        ], { encoding: 'utf8' });
+        if (createRes.status !== 0) {
+          throw new Error(`gh release create failed: ${createRes.stderr || createRes.stdout}`);
+        }
+      }
+      const uploadArgs = ['release', 'upload', opts.ghTag]
+        .concat(filesToUpload)
+        .concat(['--clobber', '-R', opts.ghRepo]);
+      const upGh = spawnSync('gh', uploadArgs, { encoding: 'utf8' });
+      if (upGh.status !== 0) {
+        throw new Error(`gh release upload failed: ${upGh.stderr || upGh.stdout}`);
+      }
+      for (const fp of filesToUpload) uploadedGh.push(path.basename(fp));
+    } finally {
+      if (tempManifestPath) {
+        try { fs.rmSync(tempManifestPath, { recursive: true, force: true }); } catch (_) {}
+      }
+    }
+  }
+
+  return {
+    ok: true,
+    dryRun: Boolean(opts.dryRun),
+    mode: 'NAMB_HD_V2',
+    baseUrl,
+    nambHdDir: nambDir,
+    totalNambHdBytes,
+    models: verifiedModels,
+    manifest: manifestObj,
+    manifestSha256: manifestSha,
+    ghCommands,
+    uploadedFly,
+    uploadedGh
+  };
+}
+
 if (require.main === module) {
   const cliArgs = parseArgs(process.argv.slice(2));
-  publishFlyModels(cliArgs).catch((err) => {
+  const runner = cliArgs.nambHdDir ? publishNambHdV2Models(cliArgs) : publishFlyModels(cliArgs);
+  runner.catch((err) => {
     const cfg = loadFlyPublishConfig();
     console.error('[publish-fly-models] ERROR:', redactSecrets(err && err.message ? err.message : String(err), [cfg.publishToken]));
     process.exit(1);
@@ -599,8 +965,12 @@ module.exports = {
   redactSecrets,
   loadFlyPublishConfig,
   verifyOnnxFileHeaderSync,
+  verifyNambHdV2FileStreaming,
   computeFileSha256Streaming,
   streamPutFlyModelPack,
+  streamPutFlyNambHdAsset,
   buildGitHubReleaseCommands,
-  publishFlyModels
+  buildNambHdGitHubReleaseCommands,
+  publishFlyModels,
+  publishNambHdV2Models
 };

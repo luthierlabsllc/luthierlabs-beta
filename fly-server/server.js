@@ -28,6 +28,8 @@ const HANDOFF_B64_RE = /^[A-Za-z0-9+/=_-]+$/;
 const DEFAULT_MAX_UPLOAD_BYTES = 300 * 1024 * 1024; // 300 MB
 const DEFAULT_MAX_MODEL_PACK_BYTES = 50 * 1024 * 1024; // 50 MB per ONNX pack on 256 MB Fly VM
 const DEFAULT_MAX_MODELS_TOTAL_BYTES = 50 * 1024 * 1024; // 50 MB total /models/v1/ ONNX volume quota
+const DEFAULT_MAX_NAMB_HD_FILE_BYTES = 4 * 1024 * 1024; // 4 MB per .namb2 file guard (typical C=24 FP16 ~347 KB)
+const DEFAULT_MAX_NAMB_HD_TOTAL_BYTES = 16 * 1024 * 1024; // 16 MB dedicated /models/namb-hd-v2/ sub-quota (separate from 50 MB ONNX quota)
 const DEFAULT_MAX_MANIFEST_BYTES = 5 * 1024 * 1024; // 5 MB
 const DEFAULT_MAX_HANDOFF_BYTES = 2 * 1024 * 1024;  // 2 MB encrypted drop cap
 const DEFAULT_HANDOFF_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
@@ -157,7 +159,8 @@ const STATIC_MIME_TYPES = {
   '.musicxml': 'application/xml; charset=utf-8',
   '.woff': 'font/woff',
   '.woff2': 'font/woff2',
-  '.namb': 'application/octet-stream'
+  '.namb': 'application/octet-stream',
+  '.namb2': 'application/octet-stream'
 };
 
 const RELEASE_MIME_TYPES = {
@@ -166,9 +169,99 @@ const RELEASE_MIME_TYPES = {
   '.exe': 'application/vnd.microsoft.portable-executable',
   '.zip': 'application/zip',
   '.onnx': 'application/octet-stream',
+  '.namb2': 'application/octet-stream',
   '.json': 'application/json; charset=utf-8',
   '.sha256': 'text/plain; charset=utf-8'
 };
+
+const NAMB_HD_V2_MAGIC_U32 = 0x4E414D42; // 'B','M','A','N' LE ("NAMB")
+const NAMB_HD_V2_VERSION = 2;
+
+const CRC32_IEEE_TABLE = (function buildCrc32Table() {
+  const t = new Uint32Array(256);
+  for (let i = 0; i < 256; i++) {
+    let c = i;
+    for (let k = 0; k < 8; k++) {
+      c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+    }
+    t[i] = c >>> 0;
+  }
+  return t;
+})();
+
+function updateNambHdV2Crc32(crcState, chunk, startByteOffset) {
+  let c = crcState >>> 0;
+  const base = Number(startByteOffset) || 0;
+  for (let i = 0; i < chunk.length; i++) {
+    const absIdx = base + i;
+    const b = (absIdx >= 24 && absIdx < 28) ? 0 : chunk[i];
+    c = CRC32_IEEE_TABLE[(c ^ b) & 0xFF] ^ (c >>> 8);
+  }
+  return c >>> 0;
+}
+
+function computeNambHdV2Crc32(buf) {
+  if (!Buffer.isBuffer(buf) && !(buf instanceof Uint8Array)) return 0;
+  const c = updateNambHdV2Crc32(0xFFFFFFFF, buf, 0);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+
+function validateNambHdV2WireHeader(headOrFullBuf, totalSizeBytes, computedCrc32) {
+  const buf = Buffer.isBuffer(headOrFullBuf)
+    ? headOrFullBuf
+    : (headOrFullBuf instanceof Uint8Array ? Buffer.from(headOrFullBuf.buffer, headOrFullBuf.byteOffset, headOrFullBuf.byteLength) : null);
+  const totalBytes = Number(totalSizeBytes);
+  if (!buf || buf.length < 32 || !Number.isFinite(totalBytes) || totalBytes < 32) {
+    return { valid: false, error: 'NAMB-HD v2 binary too small (< 32 bytes)' };
+  }
+  const magic = buf.readUInt32LE(0);
+  if (magic !== NAMB_HD_V2_MAGIC_U32) {
+    return { valid: false, error: `Invalid NAMB-HD v2 magic: 0x${magic.toString(16)}` };
+  }
+  const version = buf.readUInt32LE(4);
+  if (version !== NAMB_HD_V2_VERSION) {
+    return { valid: false, error: `Unsupported NAMB-HD version: ${version} (expected 2)` };
+  }
+  const jsonOffset = buf.readUInt32LE(8);
+  const weightsOffset = buf.readUInt32LE(12);
+  const totalWeights = buf.readUInt32LE(16);
+  const storedCrc = buf.readUInt32LE(24);
+  const filmWeightCount = buf.readUInt32LE(28);
+  if (jsonOffset !== 32) {
+    return { valid: false, error: `Invalid NAMB-HD v2 jsonOffset: ${jsonOffset}` };
+  }
+  if (weightsOffset < 32 || (weightsOffset & 15) !== 0 || weightsOffset > totalBytes) {
+    return { valid: false, error: `Invalid NAMB-HD v2 weightsOffset: ${weightsOffset}` };
+  }
+  if (totalWeights <= 0 || filmWeightCount > totalWeights) {
+    return { valid: false, error: `Invalid NAMB-HD v2 weight counts (total=${totalWeights}, film=${filmWeightCount})` };
+  }
+  const expectedBytes = weightsOffset + totalWeights * 2;
+  if (totalBytes !== expectedBytes) {
+    return { valid: false, error: `NAMB-HD v2 byte length mismatch (got ${totalBytes}, expected ${expectedBytes})` };
+  }
+  let actualCrc = null;
+  if (typeof computedCrc32 === 'number' && Number.isFinite(computedCrc32)) {
+    actualCrc = computedCrc32 >>> 0;
+  } else if (buf.length === totalBytes) {
+    actualCrc = computeNambHdV2Crc32(buf);
+  }
+  if (actualCrc !== null && actualCrc !== storedCrc) {
+    return {
+      valid: false,
+      error: `NAMB-HD v2 CRC-32 mismatch (stored 0x${storedCrc.toString(16)}, calc 0x${actualCrc.toString(16)})`
+    };
+  }
+  return {
+    valid: true,
+    error: '',
+    version,
+    weightsOffset,
+    totalWeights,
+    filmWeightCount,
+    crc32: storedCrc
+  };
+}
 
 function validateOnnxWireHeader(headBuf, totalSizeBytes) {
   if (!Buffer.isBuffer(headBuf) || headBuf.length < 16 || Number(totalSizeBytes) < 16) {
@@ -395,10 +488,13 @@ function createFlyEdgeServer(opts) {
   const publicDir = path.resolve(o.publicDir || path.join(__dirname, '..', 'public'));
   const releasesDir = path.resolve(o.releasesDir || process.env.LL_RELEASES_DIR || '/data/releases');
   const modelsV1Dir = path.resolve(o.modelsDir || path.join(releasesDir, 'models', 'v1'));
+  const modelsNambHdV2Dir = path.resolve(o.nambHdDir || path.join(releasesDir, 'models', 'namb-hd-v2'));
   const handoffsDir = path.resolve(o.handoffsDir || process.env.LL_HANDOFFS_DIR || path.join(releasesDir, '.handoffs'));
   const maxUploadBytes = Math.max(1024, Number(o.maxUploadBytes) || DEFAULT_MAX_UPLOAD_BYTES);
   const maxModelPackBytes = Math.max(1024, Number(o.maxModelPackBytes) || DEFAULT_MAX_MODEL_PACK_BYTES);
   const maxModelsTotalBytes = Math.max(maxModelPackBytes, Number(o.maxModelsTotalBytes) || DEFAULT_MAX_MODELS_TOTAL_BYTES);
+  const maxNambHdTotalBytes = Math.max(1024, Number(o.maxNambHdTotalBytes) || DEFAULT_MAX_NAMB_HD_TOTAL_BYTES);
+  const maxNambHdFileBytes = Math.min(maxNambHdTotalBytes, Math.max(1024, Number(o.maxNambHdFileBytes) || DEFAULT_MAX_NAMB_HD_FILE_BYTES));
   const maxManifestBytes = Math.max(1024, Number(o.maxManifestBytes) || DEFAULT_MAX_MANIFEST_BYTES);
   const maxHandoffBytes = Math.max(1024, Number(o.maxHandoffBytes) || DEFAULT_MAX_HANDOFF_BYTES);
   const handoffMaxFiles = Math.max(10, Number(o.handoffMaxFiles) || DEFAULT_HANDOFF_MAX_FILES);
@@ -1067,6 +1163,376 @@ function createFlyEdgeServer(opts) {
     });
   }
 
+  const inFlightNambHdUploads = new Map();
+  let nextNambHdUploadSeq = 1;
+
+  function computeInFlightOtherNambHdBytes(excludeFileName, excludeUploadId) {
+    let sum = 0;
+    for (const [uid, info] of inFlightNambHdUploads.entries()) {
+      if (uid === excludeUploadId) continue;
+      if (!info || !info.isNamb2) continue;
+      if (excludeFileName && info.fileName === excludeFileName) continue;
+      sum += Math.max(0, Number(info.reservedBytes) || 0);
+    }
+    return sum;
+  }
+
+  function computeNambHdQuotaBytes(excludeFileName) {
+    if (!fs.existsSync(modelsNambHdV2Dir)) return 0;
+    let sum = 0;
+    try {
+      for (const name of fs.readdirSync(modelsNambHdV2Dir)) {
+        if (name === excludeFileName) continue;
+        if (!name.toLowerCase().endsWith('.namb2')) continue;
+        try {
+          const st = fs.statSync(path.join(modelsNambHdV2Dir, name));
+          if (st.isFile()) sum += st.size;
+        } catch (_) {}
+      }
+    } catch (_) {}
+    return sum;
+  }
+
+  function handleGetModelNambHdV2Asset(req, res, fileName) {
+    const cors = {
+      'Access-Control-Allow-Origin': '*',
+      'Access-Control-Expose-Headers': 'Accept-Ranges, Content-Length, Content-Range, ETag, X-Model-SHA256'
+    };
+    if (!isValidSegment(fileName)) {
+      return sendJson(res, 400, { ok: false, error: 'Invalid NAMB-HD model filename' }, cors);
+    }
+    const ext = path.extname(fileName).toLowerCase();
+    if (ext !== '.namb2' && ext !== '.json' && ext !== '.sha256') {
+      return sendJson(res, 400, { ok: false, error: 'Unsupported NAMB-HD asset extension' }, cors);
+    }
+    const filePath = path.resolve(modelsNambHdV2Dir, fileName);
+    if (!filePath.startsWith(modelsNambHdV2Dir + path.sep)) {
+      return sendJson(res, 400, { ok: false, error: 'Invalid NAMB-HD model path' }, cors);
+    }
+    let stat;
+    try {
+      stat = fs.statSync(filePath);
+    } catch (_) {
+      return sendJson(res, 404, { ok: false, error: 'NAMB-HD model asset not found' }, cors);
+    }
+    if (!stat.isFile()) {
+      return sendJson(res, 404, { ok: false, error: 'NAMB-HD model asset not found' }, cors);
+    }
+
+    const mimeType = RELEASE_MIME_TYPES[ext] || 'application/octet-stream';
+    const sha256HexVal = readSidecarSha256Hex(filePath);
+    const etag = sha256HexVal ? `"${sha256HexVal}"` : computeFileEtag(filePath, stat);
+    const lastModifiedStr = stat.mtime.toUTCString();
+    const cacheControl = ext === '.namb2'
+      ? 'public, max-age=31536000, immutable'
+      : 'public, max-age=60, must-revalidate';
+
+    applySecurityHeaders(res);
+    res.setHeader('Content-Type', mimeType);
+    res.setHeader('Accept-Ranges', 'bytes');
+    res.setHeader('ETag', etag);
+    res.setHeader('Last-Modified', lastModifiedStr);
+    res.setHeader('Cache-Control', cacheControl);
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Access-Control-Expose-Headers', 'Accept-Ranges, Content-Length, Content-Range, ETag, X-Model-SHA256');
+    if (sha256HexVal) {
+      res.setHeader('X-Model-SHA256', sha256HexVal);
+    }
+    if (ext === '.namb2') {
+      res.setHeader('Content-Disposition', `attachment; filename="${fileName}"`);
+    }
+
+    const inm = req.headers['if-none-match'];
+    if (inm) {
+      const inmRaw = String(inm).trim();
+      const inmMatched = inmRaw === '*' || inmRaw.split(',').some((tok) => {
+        const cleanTok = tok.trim().replace(/^W\//i, '');
+        return cleanTok === etag;
+      });
+      if (inmMatched) {
+        res.writeHead(304);
+        res.end();
+        return;
+      }
+    }
+
+    const rangeHeader = req.headers.range;
+    const ifRangeRaw = String(req.headers['if-range'] || '').trim();
+    const allowRange = !ifRangeRaw || (
+      !ifRangeRaw.startsWith('W/') &&
+      !ifRangeRaw.startsWith('w/') &&
+      (ifRangeRaw === etag || ifRangeRaw === lastModifiedStr)
+    );
+    if (rangeHeader && allowRange) {
+      const range = parseByteRange(rangeHeader, stat.size);
+      if (range && range.unsatisfiable) {
+        res.setHeader('Content-Range', `bytes */${stat.size}`);
+        res.setHeader('Content-Length', '0');
+        res.writeHead(416);
+        res.end();
+        return;
+      }
+      if (range) {
+        const chunkLen = range.end - range.start + 1;
+        res.setHeader('Content-Range', `bytes ${range.start}-${range.end}/${stat.size}`);
+        res.setHeader('Content-Length', String(chunkLen));
+        res.writeHead(206);
+        if (req.method === 'HEAD') {
+          res.end();
+          return;
+        }
+        pipeline(fs.createReadStream(filePath, { start: range.start, end: range.end }), res, () => {});
+        return;
+      }
+    }
+
+    res.setHeader('Content-Length', String(stat.size));
+    res.writeHead(200);
+    if (req.method === 'HEAD') {
+      res.end();
+      return;
+    }
+    pipeline(fs.createReadStream(filePath), res, () => {});
+  }
+
+  function handlePutPublishModelNambHdV2(req, res, fileName) {
+    if (!verifyBearerToken(req.headers.authorization, getPublishToken())) {
+      return sendJson(res, 401, { ok: false, error: 'Unauthorized' }, {
+        'WWW-Authenticate': 'Bearer realm="luthierlabs-fly-admin"'
+      });
+    }
+    if (!isValidSegment(fileName)) {
+      return sendJson(res, 400, { ok: false, error: 'Invalid NAMB-HD model filename' });
+    }
+    const ext = path.extname(fileName).toLowerCase();
+    const isNamb2 = ext === '.namb2';
+    const isManifestJson = fileName === 'namb-hd-v2-manifest.json';
+    const isSha256 = ext === '.sha256';
+    if (!isNamb2 && !isManifestJson && !isSha256) {
+      req.resume();
+      return sendJson(res, 400, { ok: false, error: 'Only .namb2 models, namb-hd-v2-manifest.json, and .sha256 files are permitted in /models/namb-hd-v2/' });
+    }
+
+    const perFileLimit = isNamb2
+      ? maxNambHdFileBytes
+      : (isSha256 ? 64 * 1024 : Math.min(maxManifestBytes, 1024 * 1024));
+    const uploadId = nextNambHdUploadSeq++;
+    const existingOtherBytes = isNamb2 ? computeNambHdQuotaBytes(fileName) : 0;
+    const reservedOtherBytes = isNamb2 ? computeInFlightOtherNambHdBytes(fileName, uploadId) : 0;
+
+    const declaredLen = req.headers['content-length'] !== undefined ? Number(req.headers['content-length']) : null;
+    if (declaredLen !== null && (!Number.isFinite(declaredLen) || declaredLen < 0)) {
+      req.resume();
+      return sendJson(res, 400, { ok: false, error: 'Invalid Content-Length' });
+    }
+    if (declaredLen !== null && declaredLen > perFileLimit) {
+      req.resume();
+      return sendJson(res, 413, {
+        ok: false,
+        error: `NAMB-HD asset exceeds ${(perFileLimit / 1048576).toFixed(2)} MB per-file limit`
+      }, { Connection: 'close' });
+    }
+    if (isNamb2 && declaredLen !== null && (existingOtherBytes + reservedOtherBytes + declaredLen) > maxNambHdTotalBytes) {
+      req.resume();
+      return sendJson(res, 413, {
+        ok: false,
+        error: `Total /models/namb-hd-v2/ sub-quota (${(maxNambHdTotalBytes / 1048576).toFixed(2)} MB) exceeded`
+      }, { Connection: 'close' });
+    }
+
+    const expectedShaRaw = String(req.headers['x-expected-sha256'] || '').trim().toLowerCase();
+    if (expectedShaRaw && !/^(?:[0-9a-f]{12}|[0-9a-f]{64})$/.test(expectedShaRaw)) {
+      req.resume();
+      return sendJson(res, 422, { ok: false, error: 'Invalid x-expected-sha256 header format' });
+    }
+
+    const destPath = path.resolve(modelsNambHdV2Dir, fileName);
+    if (!destPath.startsWith(modelsNambHdV2Dir + path.sep)) {
+      req.resume();
+      return sendJson(res, 400, { ok: false, error: 'Invalid NAMB-HD model directory' });
+    }
+    fs.mkdirSync(modelsNambHdV2Dir, { recursive: true });
+
+    const flightState = {
+      fileName,
+      isNamb2,
+      reservedBytes: isNamb2 && declaredLen !== null ? declaredLen : 0
+    };
+    if (isNamb2) {
+      inFlightNambHdUploads.set(uploadId, flightState);
+    }
+
+    const randSuffix = crypto.randomBytes(4).toString('hex');
+    const tempPath = `${destPath}.tmp-${process.pid}-${Date.now()}-${randSuffix}`;
+    const tempShaPath = `${tempPath}.sha256`;
+    const hash = crypto.createHash('sha256');
+    const outStream = fs.createWriteStream(tempPath);
+    const headScratch = Buffer.alloc(32);
+    let headFilled = 0;
+    let crcState = 0xFFFFFFFF;
+    let sizeBytes = 0;
+    let settled = false;
+
+    function releaseFlightAndTemp() {
+      inFlightNambHdUploads.delete(uploadId);
+      safeUnlinkSync(tempPath);
+      safeUnlinkSync(tempShaPath);
+    }
+
+    function abortNambUpload(statusCode, message) {
+      if (settled) return;
+      settled = true;
+      inFlightNambHdUploads.delete(uploadId);
+      try { outStream.destroy(); } catch (_) {}
+      safeUnlinkSync(tempPath);
+      safeUnlinkSync(tempShaPath);
+      if (statusCode) {
+        const extraHdrs = statusCode === 413 ? { Connection: 'close' } : {};
+        sendJson(res, statusCode, { ok: false, error: message }, extraHdrs);
+      }
+    }
+
+    req.on('data', (chunk) => {
+      if (settled) return;
+      const chunkOffset = sizeBytes;
+      sizeBytes += chunk.length;
+      if (isNamb2 && sizeBytes > flightState.reservedBytes) {
+        flightState.reservedBytes = sizeBytes;
+      }
+      if (sizeBytes > perFileLimit) {
+        req.pause();
+        abortNambUpload(413, `NAMB-HD asset exceeds ${(perFileLimit / 1048576).toFixed(2)} MB per-file limit`);
+        req.resume();
+        return;
+      }
+      if (isNamb2) {
+        const dynamicUsed = computeNambHdQuotaBytes(fileName) + computeInFlightOtherNambHdBytes(fileName, uploadId) + sizeBytes;
+        if (dynamicUsed > maxNambHdTotalBytes) {
+          req.pause();
+          abortNambUpload(413, `Total /models/namb-hd-v2/ sub-quota (${(maxNambHdTotalBytes / 1048576).toFixed(2)} MB) exceeded`);
+          req.resume();
+          return;
+        }
+        crcState = updateNambHdV2Crc32(crcState, chunk, chunkOffset);
+      }
+      if (headFilled < 32) {
+        const toCopy = Math.min(32 - headFilled, chunk.length);
+        chunk.copy(headScratch, headFilled, 0, toCopy);
+        headFilled += toCopy;
+      }
+      hash.update(chunk);
+      if (!outStream.write(chunk)) {
+        req.pause();
+      }
+    });
+
+    outStream.on('drain', () => {
+      if (!settled) req.resume();
+    });
+    req.on('aborted', () => abortNambUpload(0, 'Client aborted upload'));
+    req.on('error', () => abortNambUpload(400, 'Upload stream error'));
+    outStream.on('error', () => abortNambUpload(500, 'Disk write error'));
+    req.on('end', () => {
+      if (!settled) outStream.end();
+    });
+
+    outStream.on('close', () => {
+      if (settled) {
+        releaseFlightAndTemp();
+        return;
+      }
+      if (!req.complete) {
+        abortNambUpload(400, 'Incomplete upload stream');
+        releaseFlightAndTemp();
+        return;
+      }
+      settled = true;
+
+      if (isNamb2) {
+        const computedCrc = (crcState ^ 0xFFFFFFFF) >>> 0;
+        const hdrCheck = validateNambHdV2WireHeader(headScratch.subarray(0, headFilled), sizeBytes, computedCrc);
+        if (!hdrCheck.valid) {
+          releaseFlightAndTemp();
+          return sendJson(res, 400, { ok: false, error: hdrCheck.error });
+        }
+      } else if (isManifestJson) {
+        try {
+          const parsed = JSON.parse(fs.readFileSync(tempPath, 'utf8'));
+          if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+            releaseFlightAndTemp();
+            return sendJson(res, 400, { ok: false, error: 'namb-hd-v2-manifest.json must be a JSON object' });
+          }
+        } catch (_) {
+          releaseFlightAndTemp();
+          return sendJson(res, 400, { ok: false, error: 'Malformed namb-hd-v2-manifest.json' });
+        }
+      } else if (isSha256) {
+        try {
+          const txt = fs.readFileSync(tempPath, 'utf8').trim();
+          const firstTok = txt.split(/\s+/)[0];
+          if (!/^[0-9a-f]{64}$/i.test(firstTok)) {
+            releaseFlightAndTemp();
+            return sendJson(res, 400, { ok: false, error: 'Malformed .sha256 digest file' });
+          }
+        } catch (_) {
+          releaseFlightAndTemp();
+          return sendJson(res, 400, { ok: false, error: 'Malformed .sha256 digest file' });
+        }
+      }
+
+      const sha256 = hash.digest('hex');
+      const sha256Short = sha256.slice(0, 12);
+      if (expectedShaRaw) {
+        const matched = expectedShaRaw.length === 64
+          ? (sha256 === expectedShaRaw)
+          : (sha256Short === expectedShaRaw);
+        if (!matched) {
+          releaseFlightAndTemp();
+          return sendJson(res, 422, {
+            ok: false,
+            error: 'SHA-256 verification failed',
+            expected: expectedShaRaw,
+            actual: expectedShaRaw.length === 64 ? sha256 : sha256Short
+          });
+        }
+      }
+
+      if (isNamb2) {
+        const committedOtherBytes = computeNambHdQuotaBytes(fileName);
+        if ((committedOtherBytes + sizeBytes) > maxNambHdTotalBytes) {
+          releaseFlightAndTemp();
+          return sendJson(res, 413, {
+            ok: false,
+            error: `Total /models/namb-hd-v2/ sub-quota (${(maxNambHdTotalBytes / 1048576).toFixed(2)} MB) exceeded`
+          }, { Connection: 'close' });
+        }
+      }
+
+      try {
+        atomicRenameSync(tempPath, destPath);
+        if (!isSha256) {
+          fs.writeFileSync(tempShaPath, `${sha256}  ${fileName}\n`, 'utf8');
+          atomicRenameSync(tempShaPath, `${destPath}.sha256`);
+        }
+        inFlightNambHdUploads.delete(uploadId);
+      } catch (_) {
+        releaseFlightAndTemp();
+        return sendJson(res, 500, { ok: false, error: 'Failed to finalize NAMB-HD model asset' });
+      }
+
+      return sendJson(res, 200, {
+        ok: true,
+        fileName,
+        urlPath: `/models/namb-hd-v2/${fileName}`,
+        sizeBytes,
+        sizeMb: (sizeBytes / 1048576).toFixed(2),
+        totalNambHdBytes: computeNambHdQuotaBytes(''),
+        sha256,
+        sha256Short
+      });
+    });
+  }
+
   function handlePutAdminManifest(req, res) {
     if (!verifyBearerToken(req.headers.authorization, getPublishToken())) {
       return sendJson(res, 401, { ok: false, error: 'Unauthorized' }, {
@@ -1628,6 +2094,31 @@ function createFlyEdgeServer(opts) {
         return sendJson(res, 400, { ok: false, error: 'Expected /api/publish/models/v1/<fileName>' });
       }
       return handlePutPublishModelV1(req, res, rest);
+    }
+
+    if (rawPathname.startsWith('/api/publish/models/namb-hd-v2/') || rawPathname.startsWith('/api/admin/models/namb-hd-v2/')) {
+      if (method !== 'PUT') {
+        return sendJson(res, 405, { ok: false, error: 'Method not allowed' });
+      }
+      const prefix = rawPathname.startsWith('/api/publish/models/namb-hd-v2/')
+        ? '/api/publish/models/namb-hd-v2/'
+        : '/api/admin/models/namb-hd-v2/';
+      const rest = rawPathname.slice(prefix.length);
+      if (!rest || rest.includes('/')) {
+        return sendJson(res, 400, { ok: false, error: 'Expected /api/publish/models/namb-hd-v2/<fileName>' });
+      }
+      return handlePutPublishModelNambHdV2(req, res, rest);
+    }
+
+    if (rawPathname.startsWith('/models/namb-hd-v2/')) {
+      if (method !== 'GET' && method !== 'HEAD') {
+        return sendJson(res, 405, { ok: false, error: 'Method not allowed' }, { 'Access-Control-Allow-Origin': '*' });
+      }
+      const rest = rawPathname.slice('/models/namb-hd-v2/'.length);
+      if (!rest || rest.includes('/')) {
+        return sendJson(res, 400, { ok: false, error: 'Expected /models/namb-hd-v2/<fileName>' }, { 'Access-Control-Allow-Origin': '*' });
+      }
+      return handleGetModelNambHdV2Asset(req, res, rest);
     }
 
     if (rawPathname.startsWith('/models/v1/')) {
@@ -2250,7 +2741,17 @@ function createFlyEdgeServer(opts) {
     halfClosingSockets.clear();
   });
 
-  server.flyConfig = { publicDir, releasesDir, modelsV1Dir, handoffsDir, maxModelPackBytes, maxModelsTotalBytes };
+  server.flyConfig = {
+    publicDir,
+    releasesDir,
+    modelsV1Dir,
+    modelsNambHdV2Dir,
+    handoffsDir,
+    maxModelPackBytes,
+    maxModelsTotalBytes,
+    maxNambHdFileBytes,
+    maxNambHdTotalBytes
+  };
   server.wsRooms = wsRooms;
   server.wsSocketsByIp = wsSocketsByIp;
   return server;
@@ -2281,8 +2782,12 @@ module.exports = Object.assign(createFlyEdgeServer, {
   verifyBearerToken,
   parseByteRange,
   validateOnnxWireHeader,
+  validateNambHdV2WireHeader,
+  computeNambHdV2Crc32,
   DEFAULT_MAX_MODEL_PACK_BYTES,
   DEFAULT_MAX_MODELS_TOTAL_BYTES,
+  DEFAULT_MAX_NAMB_HD_FILE_BYTES,
+  DEFAULT_MAX_NAMB_HD_TOTAL_BYTES,
   encodeWsFrame,
   tryConsumeWsFrames,
   APP_SUBDIRS,

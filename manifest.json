@@ -1,6 +1,6 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-25T23:17:57Z",
+  "updatedAt": "2026-12-26T09:08:10Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
@@ -4672,16 +4672,16 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-25T23:17:57Z",
+    "updatedAt": "2026-12-26T09:08:10Z",
     "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "UNIVERSAL WAV CAB IRS, BLIND ABX, 24 GPU-TRAINED C=16 AMPS & NGSPICE-47 PARITY",
-    "summary": "Adds universal measured .WAV cab IR loading (16/24/32-PCM, 32/64-float, 0xFFFE extensible, 16k/32k-tap UPOLS, <= -68.45 dB custom-IR parity) and a zero-CDN blind ABX/MUSHRA listening station atop the 24 RTX 4080-trained C=16 [8,12,16] amps (mean ESR 0.00384), 7 DK pedals (<= 0.00415 ESR), and <= -73.64 dB offline/live parity.",
+    "highlightsTitle": "TONEFORGE GEN-3: 96 kHz C=24 HYPER-MODELS, <-86 dBc PEDALS, CUDA CAPTURE V2 & 8-SCENE MORPH",
+    "summary": "Ships ToneForge Gen-3 Waves 5-8 across the full 5-app suite: 24 RTX 4080-trained 96 kHz C=24 condSize=5 .NAMB-HD v2 hyper-models (7.94 MiB, mean ESR 0.001904), decoupled 4x anti-aliased DK pedals (MUFF_HOT -86.26 dBc, RAT_HOT -94.52 dBc, 15.23% CPU), 3.17 dB 110 Hz harmonic accuracy, live RTX 4080 CUDA ToneCapture V2 (/capturev2), 8 gapless scenes + morph/spillover, <7.67 ms Poly Pitch 2.0, Pre-Rig DI Re-Amp Looper, LR4 220 Hz split, and 4-engine C++17/VST3/CLAP/FretForge parity (Section H 32/32 <= -120.53 dB).",
     "latestHighlights": [
-      "ToneForge & LLabsSTUDIO: Universal measured .WAV cab IR loader (11/11 formats incl. 0xFFFE, 44.1–192 kHz resampling, 16k/32k-tap UPOLS ESR <= 1.981e-9, +32.04 dB dual-IR comb rescue, <= -68.45 dB parity) + zero-CDN blind ABX/MUSHRA station",
-      "ToneForge, LLabsSTUDIO & FretForge: 24 factory amps retrained on CUDA to 18-layer C=16 [8,12,16] WaveNets (mean held-out ESR 0.00384, burst env <= 0.752 dB, 5150 2x alias -100.04 dBc) + learned 6-basis FiLM",
-      "ToneForge, LLabsSTUDIO & GuitarForge: 7 DK-method pedals (21/21 <= 0.00415 ESR vs ngspice-47), <= -73.64 dB offline/live parity, & Koren Tube MNA validated vs ngspice-47 (ESR <= 0.00215)"
+      "ToneForge & LLabsSTUDIO: 24 RTX 4080 96 kHz C=24 condSize=5 .NAMB-HD v2 hyper-models (7.94 MiB, mean ESR 0.001904), Fly/GitHub ModelVault streaming, and decoupled 4x DK pedals (MUFF_HOT -86.26 dBc, RAT_HOT -94.52 dBc, 15.23% CPU)",
+      "ToneForge & LLabsSTUDIO: 8 gapless scenes + continuous Morph Macro & BBD/dual-tank spillover, <7.67 ms Virtual Capo 2.0 (Drop D 0.0014% err), Whammy ±24 st, live Diatonic Harmonizer, Pre-Rig DI Looper & LR4 220 Hz crossover split",
+      "Suite Parity & Capture V2: Live RTX 4080 CUDA ToneCapture V2 (/capturev2, Scarlett 2i2 4th Gen / Katana 100 / Amp B presets, 5-gate safety interlock), 3.17 dB 110 Hz Tier-0 retrain, and 4-engine C++17/VST3/FretForge parity (Section H 32/32 <= -120.53 dB)"
     ],
-    "totalItems": 13,
+    "totalItems": 12,
     "apps": {
       "TONEFORGE": {
         "commitsAhead": 5,
@@ -4714,32 +4714,32 @@
         ],
         "publishedSwBuild": 607,
         "targetSwBuild": 608,
-        "updatedAt": "2026-12-25T16:17:48-07:00",
+        "updatedAt": "2026-12-26T09:08:10Z",
         "items": [
           {
-            "tag": "CAB IRS & ABX",
-            "title": "Universal Measured .WAV Cab IR Loader, 16k/32k UPOLS & Blind ABX/MUSHRA",
-            "detail": "Supports 16/24/32-bit PCM, 32/64-bit float, and 0xFFFE WAVE_FORMAT_EXTENSIBLE IRs with odd-byte metadata/data-first parsing, 4-sigma tail-pedestal DC guard, 44.1–192 kHz causal resampling, 16,384/32,768-tap UPOLS (11/11 ESR <= 1.981e-9), +32.04 dB dual-IR comb rescue, 8/8 custom-IR offline↔live parity (<= -68.45 dB, lag=0), and an offline zero-CDN blind ABX/MUSHRA listening station."
+            "tag": "96K C=24 VAULT",
+            "title": "24 RTX 4080 96 kHz C=24 condSize=5 .NAMB-HD v2 Hyper-Models (7.94 MiB)",
+            "detail": "Streams SHA-256/CRC-32 verified 96 kHz 23-layer gated-smooth C=24 FP16 hyper-models (mean ESR 0.001904, median 0.001168, maxPyVsWasmDiff 7.16e-7) from Fly.io /models/namb-hd-v2/ and GitHub Releases namb-hd-v2 with 5 ms click-free hot-swap."
           },
           {
-            "tag": "GPU AMPS",
-            "title": "24 GPU-Trained 18-Layer C=16 [8,12,16] Factory Amps & Learned 6-Basis FiLM",
-            "detail": "Retrains all 24 factory amps on 90 s zero-leakage 4x Koren SPICE audio validated vs ngspice-47 (mean held-out ESR 0.04028 -> 0.00384, max 0.00657, max burst env 0.752 dB, 5150 2953 Hz 2x alias -100.04 dBc) with learned 6-basis FiLM Gain/Depth/Presence conditioning (4/4 PASS)."
+            "tag": "PEDAL OS & 110HZ",
+            "title": "Decoupled 4x Anti-Aliased DK Pedals (<-86 dBc) & 3.17 dB 110 Hz Precision",
+            "detail": "Upgrades TF_CircuitPedalEngine with Kaiser halfband decimators (MUFF_HOT -86.26 dBc, RAT_HOT -94.52 dBc, W1 5/5 <= -95.08 dBc, 15.23% CPU, 21/21 <= 0.00415 ESR vs ngspice-47) and retrains all 24 Tier-0 18L C=16 amps with stepped low tones (110 Hz harm err 30.61 -> 3.17 dB)."
           },
           {
-            "tag": "CIRCUIT PEDALS",
-            "title": "7 Zero-Alloc DK-Method Drive Pedals Verified vs ngspice-47 (21/21 PASS)",
-            "detail": "Replaces Authentic drive waveshapers (TS808, SD-1, Klon, RAT, BluesBreaker, 4-BJT Big Muff, coupled Ge Fuzz Face) with Nodal K-method / DK schematic solvers matching ngspice-47 to <= 0.00415 raw ESR, <= 0.056 dB FR, and <= 0.387 dB H2–H9."
+            "tag": "CAPTURE V2",
+            "title": "Live RTX 4080 CUDA ToneCapture V2 Sidecar (/capturev2) & Safety Interlock",
+            "detail": "Zero-cloud 3-tier profiler (CUDA 6.7 s 1-Shot / 9.3 s 5-Pt Liquid -> AVX2 CLI -> JS Ridge) with Focusrite Scarlett 2i2 4th Gen, Boss Katana 100 & Amp B presets, 5-gate speaker/bleed/SNR/clip/GCC-PHAT interlock, Vault save, and 1-click Blind ABX / Section F export."
           },
           {
-            "tag": "ENGINE PARITY",
-            "title": "Offline ↔ Live Rig Parity Unified (-73.64 to -86.55 dB Null, Lag=0)",
-            "detail": "Aligns offline processRigAudioBuffer with live ToneForgeLiveRigWorklet across causal 2x/4x halfband oversampling, factory drive slopes, coupled B+/JA power amp, closed-loop speaker cone, drive pedals, and custom/dual IRs with 0.00 dB gain offset and 0 process() allocations."
+            "tag": "STAGE UX 2.0",
+            "title": "8 Gapless Scenes, Morph Macro, <7.67 ms Poly Pitch 2.0 & Pre-Rig DI Looper",
+            "detail": "Adds 8 scenes with SET_MORPH_PARAMS (0% dropout), BBD & cross-model delay/reverb dual-tank spillover, <7.67 ms (368 smp) Poly Virtual Capo 2.0 (Drop D 0.0014% err) + Whammy ±24 st + live YIN Twin-Lead Harmonizer, Pre-Rig Dry-DI Re-Amp Looper, and live/offline LR4 220 Hz Parallel Crossover Split."
           },
           {
-            "tag": "DSP ACCURACY",
-            "title": "Distill-Knob Anchored Tone Stacks & Single-Owner Tone-Safe FiLM",
-            "detail": "Anchors all 24 factory differential RC tone stacks to their distilled references (FACTORY_ARCHETYPE_TONE_REF) and decouples Bass/Mid/Treble from auto-linked FiLM (resolveToneSafeFilmKnobs)."
+            "tag": "C++ & CAB IRS",
+            "title": "Full 4-Engine C++17 / VST3 / CLAP Parity (Section H 32/32 <= -120.53 dB)",
+            "detail": "Ports distill-ref tone stacks, all 7 DK pedals (-180 dB JS↔C++), Option H 18L C=16 + embedded learned 6-basis FiLM, wavcab universal .WAV loader (0xFFFE, 32-PCM, 64-float, DC guard), and 16k/32k UPOLS into C++17 & VST3/CLAP with ToneForgePluginSelfTest CTest green."
           }
         ]
       },
@@ -4759,12 +4759,12 @@
         ],
         "publishedSwBuild": 214,
         "targetSwBuild": 215,
-        "updatedAt": "2026-12-25T15:10:19-07:00",
+        "updatedAt": "2026-12-26T09:08:10Z",
         "items": [
           {
-            "tag": "GPU AMPS",
-            "title": "24 GPU-Trained C=16 [8,12,16] Factory Amps & C=16 WASM SIMD128 Kernel",
-            "detail": "Upgrades FretForge's built-in Live Amp Studio with the 6-way byte-identical 18-layer C=16 [8,12,16] .NAMB pack (mean held-out ESR 0.00384, burst env <= 0.752 dB) and updated WASM SIMD128 inference engine."
+            "tag": "GEN-3 AMP DSP",
+            "title": "7 DK Pedals @ 4x OS, Distill-Ref Tone Stacks, Learned FiLM & 16k/32k UPOLS",
+            "detail": "Brings full Phase 1-4 / Gen-3 parity into FretForge's Live Amp Studio: TF_CircuitPedalEngine (MUFF_HOT -86.26 dBc), 24 retrained 18L C=16 amps (110 Hz err 3.17 dB), tf-namb-film-hyper.js learned 18Lx16ch FiLM, hardened wavcab loader, and 16k/32k UPOLS."
           }
         ]
       },
@@ -4784,12 +4784,12 @@
         ],
         "publishedSwBuild": 906,
         "targetSwBuild": 907,
-        "updatedAt": "2026-12-25T15:10:33-07:00",
+        "updatedAt": "2026-12-26T09:08:10Z",
         "items": [
           {
-            "tag": "SPICE VALIDATION",
-            "title": "Koren Tube MNA Validated vs ngspice-47 (ESR <= 0.00215) & C=16 WASM Kernel",
-            "detail": "Calibrates AmpForge's simulateKorenTubeAmp against ngspice-47 schematics (Twin AB763 ESR 0.00215 / FR 0.339 dB; Plexi 1959SLP ESR 0.00022 / FR 0.055 dB) and syncs the C=16 WASM SIMD128 kernel."
+            "tag": "SPICE & CAPTURE",
+            "title": "Agoura MNA Physics Fixes, Async RTX 4080 Capture V2 Sidecar & /capturev2",
+            "detail": "Fixes ll-ampforge.js Newton deadzone (-57 dB cleaner -40 dBFS 110 Hz) plus 4 Agoura MNA fixes (A0 2/2 ngspice-47 PASS), adds non-blocking async pyReady/CUDA sidecar (max loop lag ~12 ms vs >4 s), capture-cuda-sidecar.py, and /capturev2 routing."
           }
         ]
       },
@@ -4804,7 +4804,7 @@
         ],
         "publishedSwBuild": 170,
         "targetSwBuild": 171,
-        "updatedAt": "2026-12-25T06:22:38-07:00",
+        "updatedAt": "2026-12-26T09:08:10Z",
         "items": [
           {
             "tag": "QUEUED UPDATE",
@@ -4844,27 +4844,22 @@
         ],
         "publishedSwBuild": 59,
         "targetSwBuild": 60,
-        "updatedAt": "2026-12-25T16:17:51-07:00",
+        "updatedAt": "2026-12-26T09:08:10Z",
         "items": [
           {
-            "tag": "CAB IRS",
-            "title": "Universal Measured .WAV Cab IR Loader & 16k/32k UPOLS Parity",
-            "detail": "Mirrors ToneForge's hardened .WAV cab IR parser (11/11 formats incl. 0xFFFE), 44.1–192 kHz causal resampling, DC pedestal guard, 16,384/32,768-tap UPOLS, +32.04 dB dual-IR comb rescue, and <= -68.45 dB custom-IR offline-to-live parity."
+            "tag": "GEN-3 PARITY",
+            "title": "24 96 kHz C=24 .NAMB-HD v2 Vault & <-86 dBc Decoupled 4x DK Pedals",
+            "detail": "Mirrors ToneForge Gen-3 byte-for-byte: .NAMB-HD v2 runtime (LOAD_NAMB_HD_V2/SET_COND5), anti-aliased DK pedals (MUFF_HOT -86.26 dBc, RAT_HOT -94.52 dBc), 3.17 dB 110 Hz Tier-0 retrain, and universal 16k/32k UPOLS cab IRs."
           },
           {
-            "tag": "GPU AMPS",
-            "title": "24 GPU-Trained C=16 [8,12,16] Factory Amps & Learned 6-Basis FiLM Parity",
-            "detail": "Mirrors ToneForge's RTX 4080-trained 18-layer C=16 [8,12,16] .NAMB pack (mean held-out ESR 0.00384), learned 6-basis FiLM Gain/Depth/Presence profiles, and C=16 WASM SIMD128 kernel byte-for-byte."
+            "tag": "STAGE & CAPTURE",
+            "title": "8-Scene Morph, <7.67 ms Pitch 2.0, Pre-Rig DI Looper & LR4 220 Hz Split",
+            "detail": "Includes gapless 8-scene morphing with BBD/dual-tank spillover, Virtual Capo 2.0, Whammy ±24 st, live Diatonic Harmonizer, Pre-Rig DI Re-Amp Looper, LR4 crossover split, and async CUDA Capture V2 sidecar."
           },
           {
-            "tag": "CIRCUIT PEDALS",
-            "title": "7 DK-Method Drive Pedals & <= -73.64 dB Offline/Live Engine Parity",
-            "detail": "Mirrors all 7 ngspice-47 verified Nodal K-method/DK drive pedals (<= 0.00415 raw ESR) and 0-lag offline-to-live rig engine parity into the LLabsSTUDIO DAW."
-          },
-          {
-            "tag": "DAW & ULTRA",
-            "title": "Studio 2.5D Console Mixer & ToneForge Ultra 96 kHz DSP Parity",
-            "detail": "Includes the 2.5D gunmetal console mixer with backlit VU meters alongside 96 kHz WASM SIMD128, 16k-tap UPOLS, and SPICE Waves A–D parity."
+            "tag": "C++17 & VST3",
+            "title": "Section H 32/32 C++17 Parity (<= -120.53 dB) & Studio 2.5D Console",
+            "detail": "Pairs 5-way identical ll_realtime_amp_dsp.hpp (7 DK pedals -180 dB, 16k/32k UPOLS) with the 2.5D gunmetal console mixer and backlit VU meters."
           }
         ]
       },
@@ -4873,7 +4868,7 @@
         "commits": [],
         "publishedSwBuild": 6,
         "targetSwBuild": 7,
-        "updatedAt": "2026-12-25T23:17:57Z",
+        "updatedAt": "2026-12-26T09:08:10Z",
         "items": [
           {
             "tag": "QUEUED UPDATE",
