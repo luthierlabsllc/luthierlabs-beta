@@ -1,5 +1,34 @@
 {
   "releaseWindow": "Queued for Next Build Wave",
-  "latestHighlights": [],
-  "apps": {}
+  "highlightsTitle": "PASS 33 SUITE RELIABILITY: C++17 DUAL-AMP JSON PARSER, 96/192 kHz WORKLET WATCHDOG, ZERO-TRACK DAW GUARD & LUTHIEREQ ANDROID MUTEX",
+  "summary": "Resolves all 8 verified Pass 33 defects (0 P0, 4 P1, 4 P2) plus 5 review edge cases across all 5 LuthierLabs Suite apps and standalone LuthierEQ: depth-aware C++17 top-level JSON parsing fixing Dual-Amp Head-B Solo & Authentic EQ hijacking on ASIO/WASAPI/AAudio, DMA phase-lock-safe 96/192 kHz AudioWorklet watchdog + wall-slip recovery guard, zero-track LLabsSTUDIO/ToneForge overlay/lens/footswitch crash guards, full 5-edge LuthierEQ Android OS-mutex/eviction/standby + IPC race sync (vc4 / sw v8), and 4 shared Quartet core API fixes (USB Cloner constraints, WebGPU ONNX, Pocket Strobe ERG FFT, Plek Shop Capsule).",
+  "latestHighlights": [
+    "Native C++17 & Live Worklets: Upgraded ll_realtime_amp_dsp.hpp JSON parser to depth-aware top-level key lookup (fixing Dual-Amp Head-B Solo & Authentic EQ across all 5 Suite engines) and hardened ToneForge/LLabsSTUDIO/FretForge AudioWorklet 96/192 kHz watchdogs against 1 ms Date.now() DMA phase-lock lockouts and wall-clock dropouts",
+    "LLabsSTUDIO & ToneForge UX: Replaced invalid Rig.createDefaultRig() with Rig.createDefaultRigState() and guarded all zero-track modal/lens/scene/footswitch handlers against fullscreen deadlocks when rig tracks are deleted",
+    "Shared Quartet Core & LuthierEQ Android (vc4 / sw v8): Fixed 4 shared cross-module API calls (USB Guitar Cloner constraints, WebGPU ONNX profile, Pocket Strobe 7/8-string FFT with vintage 6-string regex precision, Precision Strobe Plek capsule token) and synchronized all 5 LuthierEQ Android OS-mutex, eviction recovery & idle-standby edges with monotonic IPC race protection"
+  ],
+  "apps": {
+    "TONEFORGE": [
+      "Hardened ToneForgeLiveRigWorklet 96/192 kHz watchdog against 1 ms Date.now() DMA phase-lock false overruns/ECO lockouts, wall-slip premature recovery, and stale CPU_RECOVERED broadcasts",
+      "Upgraded native C++17 RealtimeAmpDsp JSON parser to depth-aware top-level key lookup preventing nested ampA hijacking on Dual-Amp Head-B Solo and Authentic mode",
+      "Fixed zero-track Rig.createDefaultRigState() overlay/lens/scene crash guards and synced 4 shared Quartet core API fixes (USB Cloner, WebGPU ONNX, Pocket Strobe FFT, Plek Capsule)"
+    ],
+    "LLABS_STUDIO": [
+      "Fixed live fullscreen modal deadlock (Rig.createDefaultRig -> createDefaultRigState) and all zero-track lens, scene, footswitch & bus handlers when rig tracks are deleted",
+      "Mirrored ToneForge Pass 33 96/192 kHz AudioWorklet DMA watchdog hardening, depth-aware C++17 JSON parsing, and all 4 shared Quartet core API fixes byte-identically"
+    ],
+    "FRETFORGE": [
+      "Hardened FretForgeLiveAmpWorklet 96/192 kHz watchdog against 1 ms Date.now() DMA phase-lock false overruns, wall-slip recovery, and stale CPU_RECOVERED mode",
+      "Synced depth-aware C++17 native amp JSON parsing and all 4 shared Quartet core API fixes (USB Cloner constraints, WebGPU ONNX, Pocket Strobe FFT, Plek Capsule)"
+    ],
+    "PRECISION_STROBE": [
+      "Fixed Quartet Shop Capsule live capture to read PS_PlekFretScan.getLastSavedScanSpec() (preserving plekToken), Pocket Strobe 7/8-string FFT without 6-string false positives, USB Cloner constraints, and shared C++17 JSON depth parser"
+    ],
+    "GUITARFORGE": [
+      "Fixed 4 canonical shared Quartet core APIs (ll-quartet-os USB Cloner constraints, ll-neural-mir WebGPU ONNX getActiveProfile, ll-quartet-widgets Pocket Strobe getActiveGuitar + ERG regex, ll-quartet-bundle Plek capsule token) and depth-aware C++17 JSON parsing"
+    ],
+    "LUTHIER_EQ": [
+      "Fixed all 5 Android OS-mutex, DynamicsProcessing eviction recovery & idle-standby state sync edges across LuthierEqPlugin.java, sf-android-bridge.js (with monotonic IPC race guard), and sf-app.js, rebuilt as signed Beta APK (vc4 / sw v8)"
+    ]
+  }
 }
