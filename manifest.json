@@ -1,31 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-26T09:08:10Z",
+  "updatedAt": "2026-12-26T09:34:21Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "c3c8e4fa8834",
-      "sizeMb": "9.67",
+      "sha256": "e1798b60d33c",
+      "sizeMb": "9.72",
       "releaseHistory": [
-        {
-          "seq": 70,
-          "androidVersionCode": 2178,
-          "swBuild": 856,
-          "sha256": "64371a9622e7",
-          "sizeMb": "8.40",
-          "updatedAt": "2026-12-13T02:20:35Z",
-          "notes": [
-            "Add store-only rolloutConfig presets in ll-companion-suite.js, refresh Fastlane metadata/screenshots & update diag triage timestamp",
-            "Add staged 1-app crossover notice/badges, Garage scale/gauge highlights & Clone My Guitar countdown + per-pickup capture (16 TODO items complete)",
-            "Complete 22 CAD/Suite TODO items, unclipped 1:1 Headstock/Weight-Relief jigs, 3-mode QR Share & lazy-bytes audit hardening",
-            "Sync LL Future implementation backlog (9 CAD items + archive completed)",
-            "Suite: split LLabsSTUDIO DAW, fold EarForge into FretForge Ear Gym, retarget tours/launcher/desktop/release tooling",
-            "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill"
-          ]
-        },
         {
           "seq": 71,
           "androidVersionCode": 2180,
@@ -663,37 +647,36 @@
             "2-Sided Z-Carve Speedup, LH Weight-Relief/Neck/Bridge & SuperSwitch/Acoustic/AmpForge/Winder Fixes",
             "Android BetaApkUpdater LuthierEQ + Cert Pinning & Suite CRC-16 Token Hardening"
           ]
+        },
+        {
+          "seq": 120,
+          "androidVersionCode": 2235,
+          "swBuild": 907,
+          "sha256": "e1798b60d33c",
+          "sha256Full": "e1798b60d33c24653a37ed23f239d795c84f813411cac4e7c2daf1917ad187b9",
+          "sizeMb": "9.72",
+          "updatedAt": "2026-12-26T09:34:19Z",
+          "notes": [
+            "Agoura MNA Physics Fixes, Async RTX 4080 Capture V2 Sidecar & /capturev2"
+          ]
         }
       ],
-      "releaseSeq": 119,
-      "androidVersionCode": 2233,
-      "swBuild": 906,
-      "updatedAt": "2026-12-22T20:50:41Z",
+      "releaseSeq": 120,
+      "androidVersionCode": 2235,
+      "swBuild": 907,
+      "updatedAt": "2026-12-26T09:34:19Z",
       "whatsNew": [
-        "GRBL Resume-From-Line, XYZ Probe, BitSetter & Heightmap CNC Safety (P0/P1)",
-        "2-Sided Z-Carve Speedup, LH Weight-Relief/Neck/Bridge & SuperSwitch/Acoustic/AmpForge/Winder Fixes",
-        "Android BetaApkUpdater LuthierEQ + Cert Pinning & Suite CRC-16 Token Hardening"
+        "Agoura MNA Physics Fixes, Async RTX 4080 Capture V2 Sidecar & /capturev2"
       ],
-      "sha256Full": "c3c8e4fa8834230104de73dd31f7af0248407127b15dca04a9e928c69458d405"
+      "sha256Full": "e1798b60d33c24653a37ed23f239d795c84f813411cac4e7c2daf1917ad187b9"
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "164c04153c0d",
-      "sizeMb": "14.43",
+      "sha256": "e9092bd0a18d",
+      "sizeMb": "16.24",
       "releaseHistory": [
-        {
-          "seq": 54,
-          "androidVersionCode": 2099,
-          "swBuild": 555,
-          "sha256": "faaf06360c91",
-          "sizeMb": "12.10",
-          "updatedAt": "2026-12-13T19:47:54Z",
-          "notes": [
-            "Live Precision Strobe Play URLs, Async Channel Hydration & Cumulative Rollout Presets"
-          ]
-        },
         {
           "seq": 55,
           "androidVersionCode": 2100,
@@ -1346,35 +1329,44 @@
           "notes": [
             "Fix FORGE-EQ4 nested bezel glitch with in-place SVG curve patching"
           ]
+        },
+        {
+          "seq": 104,
+          "androidVersionCode": 2157,
+          "swBuild": 608,
+          "sha256": "e9092bd0a18d",
+          "sha256Full": "e9092bd0a18d1d95daca116751f12becb995b1c9a3b74e3d33ec3c6f4a36fa2f",
+          "sizeMb": "16.24",
+          "updatedAt": "2026-12-26T09:34:19Z",
+          "notes": [
+            "24 RTX 4080 96 kHz C=24 condSize=5 .NAMB-HD v2 Hyper-Models (7.94 MiB)",
+            "Decoupled 4x Anti-Aliased DK Pedals (<-86 dBc) & 3.17 dB 110 Hz Precision",
+            "Live RTX 4080 CUDA ToneCapture V2 Sidecar (/capturev2) & Safety Interlock",
+            "8 Gapless Scenes, Morph Macro, <7.67 ms Poly Pitch 2.0 & Pre-Rig DI Looper",
+            "Full 4-Engine C++17 / VST3 / CLAP Parity (Section H 32/32 <= -120.53 dB)"
+          ]
         }
       ],
-      "releaseSeq": 103,
-      "androidVersionCode": 2155,
-      "swBuild": 607,
-      "updatedAt": "2026-12-24T12:21:17Z",
+      "releaseSeq": 104,
+      "androidVersionCode": 2157,
+      "swBuild": 608,
+      "updatedAt": "2026-12-26T09:34:19Z",
       "whatsNew": [
-        "Fix FORGE-EQ4 nested bezel glitch with in-place SVG curve patching"
+        "24 RTX 4080 96 kHz C=24 condSize=5 .NAMB-HD v2 Hyper-Models (7.94 MiB)",
+        "Decoupled 4x Anti-Aliased DK Pedals (<-86 dBc) & 3.17 dB 110 Hz Precision",
+        "Live RTX 4080 CUDA ToneCapture V2 Sidecar (/capturev2) & Safety Interlock",
+        "8 Gapless Scenes, Morph Macro, <7.67 ms Poly Pitch 2.0 & Pre-Rig DI Looper",
+        "Full 4-Engine C++17 / VST3 / CLAP Parity (Section H 32/32 <= -120.53 dB)"
       ],
-      "sha256Full": "164c04153c0d57811e6e29e2b5b32b5f305ccfe576fce95045e36e3ad415366f"
+      "sha256Full": "e9092bd0a18d1d95daca116751f12becb995b1c9a3b74e3d33ec3c6f4a36fa2f"
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "b6c048c3c396",
-      "sizeMb": "13.83",
+      "sha256": "5c7e287d5428",
+      "sizeMb": "15.62",
       "releaseHistory": [
-        {
-          "seq": 56,
-          "androidVersionCode": 2123,
-          "swBuild": 164,
-          "sha256": "613252a9e5b6",
-          "sizeMb": "11.96",
-          "updatedAt": "2026-12-13T19:47:54Z",
-          "notes": [
-            "Live Precision Strobe Play URLs, Async Channel Hydration & Cumulative Rollout Presets"
-          ]
-        },
         {
           "seq": 57,
           "androidVersionCode": 2125,
@@ -2004,40 +1996,36 @@
           "notes": [
             "Add IP-safe Essential Mastery Academy (5 lessons, Workshop #8, 3 Highway etudes & Goal Path)"
           ]
+        },
+        {
+          "seq": 106,
+          "androidVersionCode": 2181,
+          "swBuild": 215,
+          "sha256": "5c7e287d5428",
+          "sha256Full": "5c7e287d54287a4cde2e7e6116c528d03fec5901b3966cec3f4d18a091646c19",
+          "sizeMb": "15.62",
+          "updatedAt": "2026-12-26T09:34:19Z",
+          "notes": [
+            "7 DK Pedals @ 4x OS, Distill-Ref Tone Stacks, Learned FiLM & 16k/32k UPOLS"
+          ]
         }
       ],
-      "releaseSeq": 105,
-      "androidVersionCode": 2179,
-      "swBuild": 214,
-      "updatedAt": "2026-12-24T11:23:25Z",
+      "releaseSeq": 106,
+      "androidVersionCode": 2181,
+      "swBuild": 215,
+      "updatedAt": "2026-12-26T09:34:19Z",
       "whatsNew": [
-        "Add IP-safe Essential Mastery Academy (5 lessons, Workshop #8, 3 Highway etudes & Goal Path)"
+        "7 DK Pedals @ 4x OS, Distill-Ref Tone Stacks, Learned FiLM & 16k/32k UPOLS"
       ],
-      "sha256Full": "b6c048c3c396fd045dbad93293d0b7289774da1c4a554f653b9b42790d062def"
+      "sha256Full": "5c7e287d54287a4cde2e7e6116c528d03fec5901b3966cec3f4d18a091646c19"
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "3bcc672834d4",
-      "sizeMb": "12.87",
+      "sha256": "c4753584ba4d",
+      "sizeMb": "13.31",
       "releaseHistory": [
-        {
-          "seq": 48,
-          "androidVersionCode": 2099,
-          "swBuild": 121,
-          "sha256": "708720fbc729",
-          "sizeMb": "11.22",
-          "updatedAt": "2026-12-13T00:19:08Z",
-          "notes": [
-            "Sync 3-mode QR Share (Wi-Fi/Cellular/Bluetooth) & companion suite updates",
-            "Suite: LLabsSTUDIO replaces EarForge (shared modules, store config, Android package queries)",
-            "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill",
-            "Surface CPU/GPU hardware accelerator switch in Top Bezel, Studio Menu & Vellum modal",
-            "Add spinning color-shift icon, power-up charge fill & completion flash to Refresh and Sync buttons",
-            "Display SW build badge and freshest Beta Hub timestamp in companion suite"
-          ]
-        },
         {
           "seq": 49,
           "androidVersionCode": 2100,
@@ -2648,16 +2636,30 @@
           "notes": [
             "Buzz/Chladni Finite Hardening, Android Updater LuthierEQ + Cert Pinning & CRC-16 Codecs"
           ]
+        },
+        {
+          "seq": 98,
+          "androidVersionCode": 2165,
+          "swBuild": 171,
+          "sha256": "c4753584ba4d",
+          "sha256Full": "c4753584ba4d6be930ff95b7c389b9b9f1e8b3199c37fe2dc7c6a18a3911c6fe",
+          "sizeMb": "13.31",
+          "updatedAt": "2026-12-26T09:34:19Z",
+          "notes": [
+            "Mirror 5-way ll_realtime_amp_dsp.hpp & quartet-design-system (/capturev2)",
+            "Studio 2.5D vs Classic mode, Micro-PBR hardware & 43-interface dBu calibration"
+          ]
         }
       ],
-      "releaseSeq": 97,
-      "androidVersionCode": 2163,
-      "swBuild": 170,
-      "updatedAt": "2026-12-22T20:50:41Z",
+      "releaseSeq": 98,
+      "androidVersionCode": 2165,
+      "swBuild": 171,
+      "updatedAt": "2026-12-26T09:34:19Z",
       "whatsNew": [
-        "Buzz/Chladni Finite Hardening, Android Updater LuthierEQ + Cert Pinning & CRC-16 Codecs"
+        "Mirror 5-way ll_realtime_amp_dsp.hpp & quartet-design-system (/capturev2)",
+        "Studio 2.5D vs Classic mode, Micro-PBR hardware & 43-interface dBu calibration"
       ],
-      "sha256Full": "3bcc672834d490d834874210c032df7127e0307fc080937a1756e0f1664603f7"
+      "sha256Full": "c4753584ba4d6be930ff95b7c389b9b9f1e8b3199c37fe2dc7c6a18a3911c6fe"
     },
     "EARFORGE": {
       "version": "1.1.0",
@@ -2666,9 +2668,9 @@
       "retiredNote": "EarForge now lives inside FretForge as the Ear Gym.",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "b6c048c3c396",
-      "sha256Full": "b6c048c3c396fd045dbad93293d0b7289774da1c4a554f653b9b42790d062def",
-      "sizeMb": "13.83",
+      "sha256": "5c7e287d5428",
+      "sha256Full": "5c7e287d54287a4cde2e7e6116c528d03fec5901b3966cec3f4d18a091646c19",
+      "sizeMb": "15.62",
       "releaseHistory": [
         {
           "seq": 1,
@@ -3186,27 +3188,18 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "110822878220",
-      "sizeMb": "15.25",
-      "releaseSeq": 56,
-      "androidVersionCode": 2064,
-      "swBuild": 59,
-      "updatedAt": "2026-12-24T12:21:17Z",
+      "sha256": "b1c681b81ac0",
+      "sizeMb": "17.06",
+      "releaseSeq": 57,
+      "androidVersionCode": 2066,
+      "swBuild": 60,
+      "updatedAt": "2026-12-26T09:34:19Z",
       "whatsNew": [
-        "Sync FORGE-EQ4 in-place SVG curve fix from ToneForge-Studio"
+        "24 96 kHz C=24 .NAMB-HD v2 Vault & <-86 dBc Decoupled 4x DK Pedals",
+        "8-Scene Morph, <7.67 ms Pitch 2.0, Pre-Rig DI Looper & LR4 220 Hz Split",
+        "Section H 32/32 C++17 Parity (<= -120.53 dB) & Studio 2.5D Console — Pairs 5-way identical ll_realtime_amp_dsp.hpp (7 DK pedals -180 dB, 16k/32k UPOLS) with the 2.5D gunmetal console mixer and backlit VU meters."
       ],
       "releaseHistory": [
-        {
-          "seq": 7,
-          "androidVersionCode": 2008,
-          "swBuild": 7,
-          "sha256": "22129ebc42e5",
-          "sizeMb": "12.91",
-          "updatedAt": "2026-12-13T19:47:54Z",
-          "notes": [
-            "Live Precision Strobe Play URLs, Async Channel Hydration & Cumulative Rollout Presets"
-          ]
-        },
         {
           "seq": 8,
           "androidVersionCode": 2009,
@@ -3844,9 +3837,23 @@
           "notes": [
             "Sync FORGE-EQ4 in-place SVG curve fix from ToneForge-Studio"
           ]
+        },
+        {
+          "seq": 57,
+          "androidVersionCode": 2066,
+          "swBuild": 60,
+          "sha256": "b1c681b81ac0",
+          "sha256Full": "b1c681b81ac01762542db0d488d60a2b21851d90baec4bfac3f91b2be5caf5ec",
+          "sizeMb": "17.06",
+          "updatedAt": "2026-12-26T09:34:19Z",
+          "notes": [
+            "24 96 kHz C=24 .NAMB-HD v2 Vault & <-86 dBc Decoupled 4x DK Pedals",
+            "8-Scene Morph, <7.67 ms Pitch 2.0, Pre-Rig DI Looper & LR4 220 Hz Split",
+            "Section H 32/32 C++17 Parity (<= -120.53 dB) & Studio 2.5D Console — Pairs 5-way identical ll_realtime_amp_dsp.hpp (7 DK pedals -180 dB, 16k/32k UPOLS) with the 2.5D gunmetal console mixer and backlit VU meters."
+          ]
         }
       ],
-      "sha256Full": "110822878220b96a0024d89dfecefa51da3960cc96f631c5886bb1349c2a2b3e"
+      "sha256Full": "b1c681b81ac01762542db0d488d60a2b21851d90baec4bfac3f91b2be5caf5ec"
     },
     "SOUNDFORGE_EQ": {
       "version": "1.0.0",
@@ -3958,33 +3965,20 @@
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 90,
+      "seq": 91,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "70a3ce0449b0",
-      "sizeMb": "96.42",
-      "updatedAt": "2026-12-22T20:50:41Z",
+      "sha256": "b29f3ef4e093",
+      "sizeMb": "100.71",
+      "updatedAt": "2026-12-26T09:34:19Z",
       "notes": [
-        "Full Studio DAW Security, .NAM/ZIP/LLPEDAL2 Bounds, Worklet DSP & Android Updater Parity",
-        "Buzz/Chladni Finite Hardening, Android Updater LuthierEQ + Cert Pinning & CRC-16 Codecs",
-        "GP XSS, .NAM/TONE3000 OOM Guards, YIN/Chroma/EarGym Finite Hardening & Android Updater",
-        "GP XSS/XML Depth, WAM 2.0 Trust Gate, .NAM/TONE3000/LLPEDAL2 Resource Guards (P1)",
-        "GRBL Resume-From-Line, XYZ Probe, BitSetter & Heightmap CNC Safety (P0/P1)"
+        "24 96 kHz C=24 .NAMB-HD v2 Vault & <-86 dBc Decoupled 4x DK Pedals",
+        "Mirror 5-way ll_realtime_amp_dsp.hpp & quartet-design-system (/capturev2)",
+        "7 DK Pedals @ 4x OS, Distill-Ref Tone Stacks, Learned FiLM & 16k/32k UPOLS",
+        "24 RTX 4080 96 kHz C=24 condSize=5 .NAMB-HD v2 Hyper-Models (7.94 MiB)",
+        "Agoura MNA Physics Fixes, Async RTX 4080 Capture V2 Sidecar & /capturev2"
       ],
       "releaseHistory": [
-        {
-          "seq": 41,
-          "version": "1.1.0",
-          "sha256": "e5f52e2e7c37",
-          "sizeMb": "91.73",
-          "updatedAt": "2026-12-13T02:20:35Z",
-          "notes": [
-            "Expand Fastlane Play/App Store descriptions & changelogs and sync declarative store rolloutConfig presets",
-            "Add declarative store rolloutConfig presets & refresh Fastlane release notes and 24-bit RGB store screenshots",
-            "Wire <10ms native silent AAudio/WASAPI pitch capture (LL_NativePitchInput), store rolloutConfig presets & refresh Fastlane store metadata/screenshots",
-            "Add store-only rolloutConfig presets in ll-companion-suite.js, refresh Fastlane metadata/screenshots & update diag triage timestamp"
-          ]
-        },
         {
           "seq": 42,
           "version": "1.1.0",
@@ -4666,209 +4660,40 @@
             "GP XSS/XML Depth, WAM 2.0 Trust Gate, .NAM/TONE3000/LLPEDAL2 Resource Guards (P1)",
             "GRBL Resume-From-Line, XYZ Probe, BitSetter & Heightmap CNC Safety (P0/P1)"
           ]
+        },
+        {
+          "seq": 91,
+          "version": "1.1.0",
+          "sha256": "b29f3ef4e093",
+          "sha256Full": "b29f3ef4e0933142b2f1866993fa0002ac74a433bd6c518e26ee490abfd10417",
+          "sizeMb": "100.71",
+          "updatedAt": "2026-12-26T09:34:19Z",
+          "notes": [
+            "24 96 kHz C=24 .NAMB-HD v2 Vault & <-86 dBc Decoupled 4x DK Pedals",
+            "Mirror 5-way ll_realtime_amp_dsp.hpp & quartet-design-system (/capturev2)",
+            "7 DK Pedals @ 4x OS, Distill-Ref Tone Stacks, Learned FiLM & 16k/32k UPOLS",
+            "24 RTX 4080 96 kHz C=24 condSize=5 .NAMB-HD v2 Hyper-Models (7.94 MiB)",
+            "Agoura MNA Physics Fixes, Async RTX 4080 Capture V2 Sidecar & /capturev2"
+          ]
         }
       ],
-      "sha256Full": "70a3ce0449b0203b703cfb9d33da7a0e506c7f83008e41cb7f53cc08b803c7bd"
+      "sha256Full": "b29f3ef4e0933142b2f1866993fa0002ac74a433bd6c518e26ee490abfd10417"
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-26T09:08:10Z",
+    "updatedAt": "2026-12-26T09:34:21Z",
     "releaseWindow": "Queued for Next Build Wave",
     "highlightsTitle": "TONEFORGE GEN-3: 96 kHz C=24 HYPER-MODELS, <-86 dBc PEDALS, CUDA CAPTURE V2 & 8-SCENE MORPH",
     "summary": "Ships ToneForge Gen-3 Waves 5-8 across the full 5-app suite: 24 RTX 4080-trained 96 kHz C=24 condSize=5 .NAMB-HD v2 hyper-models (7.94 MiB, mean ESR 0.001904), decoupled 4x anti-aliased DK pedals (MUFF_HOT -86.26 dBc, RAT_HOT -94.52 dBc, 15.23% CPU), 3.17 dB 110 Hz harmonic accuracy, live RTX 4080 CUDA ToneCapture V2 (/capturev2), 8 gapless scenes + morph/spillover, <7.67 ms Poly Pitch 2.0, Pre-Rig DI Re-Amp Looper, LR4 220 Hz split, and 4-engine C++17/VST3/CLAP/FretForge parity (Section H 32/32 <= -120.53 dB).",
-    "latestHighlights": [
-      "ToneForge & LLabsSTUDIO: 24 RTX 4080 96 kHz C=24 condSize=5 .NAMB-HD v2 hyper-models (7.94 MiB, mean ESR 0.001904), Fly/GitHub ModelVault streaming, and decoupled 4x DK pedals (MUFF_HOT -86.26 dBc, RAT_HOT -94.52 dBc, 15.23% CPU)",
-      "ToneForge & LLabsSTUDIO: 8 gapless scenes + continuous Morph Macro & BBD/dual-tank spillover, <7.67 ms Virtual Capo 2.0 (Drop D 0.0014% err), Whammy ±24 st, live Diatonic Harmonizer, Pre-Rig DI Looper & LR4 220 Hz crossover split",
-      "Suite Parity & Capture V2: Live RTX 4080 CUDA ToneCapture V2 (/capturev2, Scarlett 2i2 4th Gen / Katana 100 / Amp B presets, 5-gate safety interlock), 3.17 dB 110 Hz Tier-0 retrain, and 4-engine C++17/VST3/FretForge parity (Section H 32/32 <= -120.53 dB)"
-    ],
-    "totalItems": 12,
+    "latestHighlights": [],
+    "totalItems": 1,
     "apps": {
-      "TONEFORGE": {
-        "commitsAhead": 5,
-        "commits": [
-          {
-            "hash": "1060470",
-            "dateIso": "2026-12-25T16:17:48-07:00",
-            "subject": "feat(cab,abx): universal WAV cab IR loader/16k-32k UPOLS parity (<-68dB) & zero-CDN blind ABX/MUSHRA station"
-          },
-          {
-            "hash": "1faa9cc",
-            "dateIso": "2026-12-25T15:10:24-07:00",
-            "subject": "feat(amps,film): retrain 24 factory C=16 [8,12,16] amps on CUDA (held-out ESR<=0.0066), learned 6-basis FiLM & ngspice-47 tube validation"
-          },
-          {
-            "hash": "b3c68d5",
-            "dateIso": "2026-12-25T10:46:00-07:00",
-            "subject": "feat(dsp,pedals): unify offline/live rig parity (<-67dB) & add 7 ngspice-verified DK-method circuit pedals"
-          },
-          {
-            "hash": "a23843d",
-            "dateIso": "2026-12-25T07:28:50-07:00",
-            "subject": "feat(dsp,lab): anchor factory differential tone stacks to distill knobs, decouple FiLM B/M/T & add Accuracy Lab"
-          },
-          {
-            "hash": "ec33af1",
-            "dateIso": "2026-12-25T06:22:39-07:00",
-            "subject": "feat(ultra,dsp,ui): ToneForge Ultra 96kHz/16k-UPOLS/ToneCapture V2, SPICE Waves A-D & Studio 2.5D UI"
-          }
-        ],
-        "publishedSwBuild": 607,
-        "targetSwBuild": 608,
-        "updatedAt": "2026-12-26T09:08:10Z",
-        "items": [
-          {
-            "tag": "96K C=24 VAULT",
-            "title": "24 RTX 4080 96 kHz C=24 condSize=5 .NAMB-HD v2 Hyper-Models (7.94 MiB)",
-            "detail": "Streams SHA-256/CRC-32 verified 96 kHz 23-layer gated-smooth C=24 FP16 hyper-models (mean ESR 0.001904, median 0.001168, maxPyVsWasmDiff 7.16e-7) from Fly.io /models/namb-hd-v2/ and GitHub Releases namb-hd-v2 with 5 ms click-free hot-swap."
-          },
-          {
-            "tag": "PEDAL OS & 110HZ",
-            "title": "Decoupled 4x Anti-Aliased DK Pedals (<-86 dBc) & 3.17 dB 110 Hz Precision",
-            "detail": "Upgrades TF_CircuitPedalEngine with Kaiser halfband decimators (MUFF_HOT -86.26 dBc, RAT_HOT -94.52 dBc, W1 5/5 <= -95.08 dBc, 15.23% CPU, 21/21 <= 0.00415 ESR vs ngspice-47) and retrains all 24 Tier-0 18L C=16 amps with stepped low tones (110 Hz harm err 30.61 -> 3.17 dB)."
-          },
-          {
-            "tag": "CAPTURE V2",
-            "title": "Live RTX 4080 CUDA ToneCapture V2 Sidecar (/capturev2) & Safety Interlock",
-            "detail": "Zero-cloud 3-tier profiler (CUDA 6.7 s 1-Shot / 9.3 s 5-Pt Liquid -> AVX2 CLI -> JS Ridge) with Focusrite Scarlett 2i2 4th Gen, Boss Katana 100 & Amp B presets, 5-gate speaker/bleed/SNR/clip/GCC-PHAT interlock, Vault save, and 1-click Blind ABX / Section F export."
-          },
-          {
-            "tag": "STAGE UX 2.0",
-            "title": "8 Gapless Scenes, Morph Macro, <7.67 ms Poly Pitch 2.0 & Pre-Rig DI Looper",
-            "detail": "Adds 8 scenes with SET_MORPH_PARAMS (0% dropout), BBD & cross-model delay/reverb dual-tank spillover, <7.67 ms (368 smp) Poly Virtual Capo 2.0 (Drop D 0.0014% err) + Whammy ±24 st + live YIN Twin-Lead Harmonizer, Pre-Rig Dry-DI Re-Amp Looper, and live/offline LR4 220 Hz Parallel Crossover Split."
-          },
-          {
-            "tag": "C++ & CAB IRS",
-            "title": "Full 4-Engine C++17 / VST3 / CLAP Parity (Section H 32/32 <= -120.53 dB)",
-            "detail": "Ports distill-ref tone stacks, all 7 DK pedals (-180 dB JS↔C++), Option H 18L C=16 + embedded learned 6-basis FiLM, wavcab universal .WAV loader (0xFFFE, 32-PCM, 64-float, DC guard), and 16k/32k UPOLS into C++17 & VST3/CLAP with ToneForgePluginSelfTest CTest green."
-          }
-        ]
-      },
-      "FRETFORGE": {
-        "commitsAhead": 2,
-        "commits": [
-          {
-            "hash": "e1a61e8",
-            "dateIso": "2026-12-25T15:10:19-07:00",
-            "subject": "feat(nam): sync GPU-trained 24 factory C=16 [8,12,16] .NAMB pack & WASM SIMD128 kernel"
-          },
-          {
-            "hash": "6425dd2",
-            "dateIso": "2026-12-25T06:22:38-07:00",
-            "subject": "feat(coach,ui,dsp): 3 yt-learn mastery lessons, Studio 2.5D highway UI & SPICE/Ultra amp parity"
-          }
-        ],
-        "publishedSwBuild": 214,
-        "targetSwBuild": 215,
-        "updatedAt": "2026-12-26T09:08:10Z",
-        "items": [
-          {
-            "tag": "GEN-3 AMP DSP",
-            "title": "7 DK Pedals @ 4x OS, Distill-Ref Tone Stacks, Learned FiLM & 16k/32k UPOLS",
-            "detail": "Brings full Phase 1-4 / Gen-3 parity into FretForge's Live Amp Studio: TF_CircuitPedalEngine (MUFF_HOT -86.26 dBc), 24 retrained 18L C=16 amps (110 Hz err 3.17 dB), tf-namb-film-hyper.js learned 18Lx16ch FiLM, hardened wavcab loader, and 16k/32k UPOLS."
-          }
-        ]
-      },
-      "GUITARFORGE": {
-        "commitsAhead": 2,
-        "commits": [
-          {
-            "hash": "4bbd343",
-            "dateIso": "2026-12-25T15:10:33-07:00",
-            "subject": "feat(ampforge,wasm): validate Koren tube MNA vs ngspice-47 (ESR<=0.0022) & sync C=16 WASM SIMD128 kernel"
-          },
-          {
-            "hash": "e2be282",
-            "dateIso": "2026-12-25T06:22:40-07:00",
-            "subject": "feat(suite,spice,ui): Studio 2.5D CAD UI, Agoura MNA/implicit SPICE, 96kHz WASM SIMD128 & backlog completion"
-          }
-        ],
-        "publishedSwBuild": 906,
-        "targetSwBuild": 907,
-        "updatedAt": "2026-12-26T09:08:10Z",
-        "items": [
-          {
-            "tag": "SPICE & CAPTURE",
-            "title": "Agoura MNA Physics Fixes, Async RTX 4080 Capture V2 Sidecar & /capturev2",
-            "detail": "Fixes ll-ampforge.js Newton deadzone (-57 dB cleaner -40 dBFS 110 Hz) plus 4 Agoura MNA fixes (A0 2/2 ngspice-47 PASS), adds non-blocking async pyReady/CUDA sidecar (max loop lag ~12 ms vs >4 s), capture-cuda-sidecar.py, and /capturev2 routing."
-          }
-        ]
-      },
-      "PRECISION_STROBE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "817536b",
-            "dateIso": "2026-12-25T06:22:38-07:00",
-            "subject": "feat(ui,io): Studio 2.5D vs Classic mode, Micro-PBR hardware & 43-interface dBu calibration"
-          }
-        ],
-        "publishedSwBuild": 170,
-        "targetSwBuild": 171,
-        "updatedAt": "2026-12-26T09:08:10Z",
-        "items": [
-          {
-            "tag": "QUEUED UPDATE",
-            "title": "Studio 2.5D vs Classic mode, Micro-PBR hardware & 43-interface dBu calibration",
-            "detail": "Verified in repo (817536b) and queued for the next build & Fly.io wave."
-          }
-        ]
-      },
-      "LLABS_STUDIO": {
-        "commitsAhead": 5,
-        "commits": [
-          {
-            "hash": "2660d67",
-            "dateIso": "2026-12-25T16:17:51-07:00",
-            "subject": "chore(mirror): sync Phase 4 universal WAV cab IR loader & 16k-32k UPOLS parity"
-          },
-          {
-            "hash": "37f74fe",
-            "dateIso": "2026-12-25T15:10:29-07:00",
-            "subject": "chore(mirror): sync Phase 3 GPU-trained 24 factory C=16 .NAMB pack, learned FiLM & WASM SIMD128"
-          },
-          {
-            "hash": "5577c1e",
-            "dateIso": "2026-12-25T10:46:03-07:00",
-            "subject": "chore(mirror): sync ToneForge offline/live engine parity & 7 DK-method circuit pedals"
-          },
-          {
-            "hash": "9a8dd9a",
-            "dateIso": "2026-12-25T07:28:54-07:00",
-            "subject": "chore(mirror): sync ToneForge distill-anchored differential tone stacks & tone-safe FiLM"
-          },
-          {
-            "hash": "c95c5fc",
-            "dateIso": "2026-12-25T06:22:39-07:00",
-            "subject": "feat(daw,ultra,ui): Studio 2.5D console mixer, ToneForge Ultra 96kHz/16k-UPOLS & SPICE DSP parity"
-          }
-        ],
-        "publishedSwBuild": 59,
-        "targetSwBuild": 60,
-        "updatedAt": "2026-12-26T09:08:10Z",
-        "items": [
-          {
-            "tag": "GEN-3 PARITY",
-            "title": "24 96 kHz C=24 .NAMB-HD v2 Vault & <-86 dBc Decoupled 4x DK Pedals",
-            "detail": "Mirrors ToneForge Gen-3 byte-for-byte: .NAMB-HD v2 runtime (LOAD_NAMB_HD_V2/SET_COND5), anti-aliased DK pedals (MUFF_HOT -86.26 dBc, RAT_HOT -94.52 dBc), 3.17 dB 110 Hz Tier-0 retrain, and universal 16k/32k UPOLS cab IRs."
-          },
-          {
-            "tag": "STAGE & CAPTURE",
-            "title": "8-Scene Morph, <7.67 ms Pitch 2.0, Pre-Rig DI Looper & LR4 220 Hz Split",
-            "detail": "Includes gapless 8-scene morphing with BBD/dual-tank spillover, Virtual Capo 2.0, Whammy ±24 st, live Diatonic Harmonizer, Pre-Rig DI Re-Amp Looper, LR4 crossover split, and async CUDA Capture V2 sidecar."
-          },
-          {
-            "tag": "C++17 & VST3",
-            "title": "Section H 32/32 C++17 Parity (<= -120.53 dB) & Studio 2.5D Console",
-            "detail": "Pairs 5-way identical ll_realtime_amp_dsp.hpp (7 DK pedals -180 dB, 16k/32k UPOLS) with the 2.5D gunmetal console mixer and backlit VU meters."
-          }
-        ]
-      },
       "LUTHIER_EQ": {
         "commitsAhead": 0,
         "commits": [],
         "publishedSwBuild": 6,
         "targetSwBuild": 7,
-        "updatedAt": "2026-12-26T09:08:10Z",
+        "updatedAt": "2026-12-26T09:34:21Z",
         "items": [
           {
             "tag": "QUEUED UPDATE",
@@ -4884,10 +4709,10 @@
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "a031f04510a1",
-      "sha256Full": "a031f04510a162bc082cdbb43adbdf2523d9e613662e500ce43505f388f545b9",
-      "sizeMb": "0.53",
-      "updatedAt": "2026-12-24T12:21:17Z"
+      "sha256": "9c5b3a46fa37",
+      "sha256Full": "9c5b3a46fa376a54cb074754211b1361e59e0ea0ba65454cce6078fdf79a09cc",
+      "sizeMb": "0.65",
+      "updatedAt": "2026-12-26T09:34:19Z"
     },
     "mac": {
       "version": "2.1.0",
