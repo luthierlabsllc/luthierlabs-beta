@@ -1,32 +1,5 @@
 {
   "releaseWindow": "Queued for Next Build Wave",
-  "highlightsTitle": "PASS 31 SUITE HARDENING: ULTRA 96 kHz & CAPTURE V2 WORKLET PARITY, FULL 16k/32k NATIVE CAB IR & ZERO-OVERFLOW TABLET UI",
-  "summary": "Resolves all 18 Pass 31 root-cause audit findings plus 7 follow-up DSP/parity edge cases across all 5 LuthierLabs Suite apps and LuthierEQ: centered [-1,+1] cond5 Liquid FiLM & Kaiser polyphase SRC for 48/96 kHz .NAMB-HD v2 captures, zero-buzz single-block FiLM ramps, opt-in Ultra HD 96 kHz live toggle + Capture V2 audition protection, full 16k/32k-tap native Android/Windows Cab IR loading, native C++17 single-owner RC tone stacks & diffTsPre parity, packaged Electron ToneCapture V2 sidecar/AVX2 trainer, zero-overflow 768px tablet Studio layout, and clean live Chromium CDP verification.",
-  "latestHighlights": [
-    "ToneForge & LLabsSTUDIO: Centered [-1,+1] wasm_nam_set_cond5 parity, Kaiser polyphase SRC for mismatched 44.1/48/96 kHz .NAMB-HD v2 rates, click-free single-block FiLM ramps, opt-in Ultra HD 96 kHz toggle, live Capture V2 audition guard, and zero-stall async pre-hydration",
-    "Native C++17, VST3/CLAP & Mobile Audio: Lifted Android AAudio & Windows WASAPI/Electron Cab IR caps from 2048/4096 to full 16,384/32,768 taps, eliminated double B/M/T EQ in native authentic mode, aligned VST3/CLAP 24-amp topology/tube table, and verified RTX 4080 CUDA & AVX2 Liquid .NAMB-HD v2 parity",
-    "Desktop & Suite Reliability: Bundled capture-cuda-sidecar.py, tf-hardware-capture-studio.js, and ll_nam_avx2_trainer.exe into Desktop EXE staging with TTL temp cleanup; fixed FretForge 768px Studio overflow & 6-basis FiLM worklet parity; expanded release audit to 48 shared modules"
-  ],
-  "apps": {
-    "TONEFORGE": [
-      "Fixed .NAMB-HD v2 SET_COND5 375 Hz FiLM ripple, abrupt return-to-noon step, uncentered raw [0,1] wasm_nam_set_cond5 bias, and 48 kHz capture Kaiser polyphase SRC across 44.1/48/96 kHz hosts",
-      "Added opt-in Ultra HD 96 kHz ModelVault toggle with live Bright Cap/noon cond5 mapping, Capture V2 audition protection, non-blocking async Live Monitor pre-hydration, and VELLUM DI Looper legibility",
-      "Fixed Morph slider drag self-destruction, NativeAmp/Gen-1-2 morph & Physics A/B sync, ToneCapture V2 CUDA/AVX2/JS 5-axis FiLM parity, full 16k/32k native Cab IRs, and VST3/CLAP 24-amp table alignment"
-    ],
-    "LLABS_STUDIO": [
-      "Mirrored all ToneForge Pass 31 DSP, Ultra HD 96 kHz .NAMB-HD v2 worklet SRC/FiLM, Morph/Physics A/B sync, async Live Monitor hydration, and ToneCapture V2 fixes byte-identically",
-      "Lifted Android AAudio and Windows WASAPI/Electron Cab IR limits to full 16,384/32,768 taps with single-owner C++17 differential RC tone stacks and explicit diffTsPre routing"
-    ],
-    "FRETFORGE": [
-      "Fixed 768x1024 tablet Studio 213 px horizontal overflow keeping the Studio|Classic toggle fully reachable and aligned index.html cache-busting query versions",
-      "Added learned 6-basis FiLM conditioning, 96 kHz Kaiser SRC fix, full 16k/32k-tap native Android/WASAPI Cab IR support, and C++17 authentic tone stack & diffTsPre parity to FretForgeLiveAmpWorklet"
-    ],
-    "PRECISION_STROBE": [
-      "Synced 48-module shared C++17 real-time DSP header, full 16k/32k-tap Android AAudio Cab IR support, and async /capturev2 Omnibox module loader across the 5-app Suite"
-    ],
-    "GUITARFORGE": [
-      "Bundled capture-cuda-sidecar.py, tf-hardware-capture-studio.js, and ll_nam_avx2_trainer.exe into Desktop EXE staging with automatic ll-capv2-rec-* temp cleanup and /capturev2 async hydration",
-      "Expanded audit-quartet-release.js to 48 shared modules (including ll_native_amp_selftest.cpp & ll_nam_avx2_trainer.cpp) and restored clean 5-app headless Chromium CDP verification"
-    ]
-  }
+  "latestHighlights": [],
+  "apps": {}
 }
