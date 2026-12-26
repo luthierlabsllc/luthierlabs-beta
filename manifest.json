@@ -1,26 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-26T22:37:50Z",
+  "updatedAt": "2026-12-26T23:43:13Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "46f19dd17b85",
+      "sha256": "0b0c694cc765",
       "sizeMb": "9.72",
       "releaseHistory": [
-        {
-          "seq": 74,
-          "androidVersionCode": 2183,
-          "swBuild": 860,
-          "sha256": "3e548b71e875",
-          "sizeMb": "9.03",
-          "updatedAt": "2026-12-14T06:26:29Z",
-          "notes": [
-            "Bespoke GuitarForge CAD Pro Upgrade Sheet — Added dedicated GuitarForge Pro CAD Before→After graphic and 5 CAD/CNC/SPICE unlock bullets in focusedProModalHtml."
-          ]
-        },
         {
           "seq": 75,
           "androidVersionCode": 2185,
@@ -664,37 +653,36 @@
           "notes": [
             "Fixed 4 canonical shared Quartet core APIs (ll-quartet-os USB Cloner constraints, ll-neural-mir WebGPU ONNX getActiveProfile, ll-quartet-widgets Pocket Strobe getActiveGuitar + ERG regex, ll-quartet-bundle Plek…"
           ]
+        },
+        {
+          "seq": 124,
+          "androidVersionCode": 2239,
+          "swBuild": 911,
+          "sha256": "0b0c694cc765",
+          "sha256Full": "0b0c694cc765fbdd226bcdbfb5a25ed6cf5e6aaebdeeeb982fce609e019241cb",
+          "sizeMb": "9.72",
+          "updatedAt": "2026-12-26T23:43:13Z",
+          "notes": [
+            "Added freestanding wasm32 SIMD128 ForgeGrain builder (ll_forgegrain_wasm.cpp), Desktop ASAR unpack closure for tf-forgegrain-{wasm,engine}.js, 4-plugin Windows ZIP packaging (ToneForgeStudio +…"
+          ]
         }
       ],
-      "releaseSeq": 123,
-      "androidVersionCode": 2238,
-      "swBuild": 910,
-      "updatedAt": "2026-12-26T21:12:59Z",
+      "releaseSeq": 124,
+      "androidVersionCode": 2239,
+      "swBuild": 911,
+      "updatedAt": "2026-12-26T23:43:13Z",
       "whatsNew": [
-        "Fixed 4 canonical shared Quartet core APIs (ll-quartet-os USB Cloner constraints, ll-neural-mir WebGPU ONNX getActiveProfile, ll-quartet-widgets Pocket Strobe getActiveGuitar + ERG regex, ll-quartet-bundle Plek…"
+        "Added freestanding wasm32 SIMD128 ForgeGrain builder (ll_forgegrain_wasm.cpp), Desktop ASAR unpack closure for tf-forgegrain-{wasm,engine}.js, 4-plugin Windows ZIP packaging (ToneForgeStudio +…"
       ],
-      "sha256Full": "46f19dd17b85e35ba85049d3850ce47aa4707fd8d56ea4c020420d0f16ee29c5"
+      "sha256Full": "0b0c694cc765fbdd226bcdbfb5a25ed6cf5e6aaebdeeeb982fce609e019241cb"
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "8fa085d40571",
-      "sizeMb": "16.31",
+      "sha256": "b0f95b5a8894",
+      "sizeMb": "16.38",
       "releaseHistory": [
-        {
-          "seq": 58,
-          "androidVersionCode": 2104,
-          "swBuild": 561,
-          "sha256": "e9e66c2cb4d6",
-          "sizeMb": "12.99",
-          "updatedAt": "2026-12-14T12:14:58Z",
-          "notes": [
-            "0-Sample Hybrid Partitioned Cab IR, Coherent Drop-D & ASIO/AAudio Polish",
-            "Bit-Accurate .NAM/.NAMB Across Web, WASM SIMD128, Native & VST3/CLAP",
-            "Unified Millimeter Fretboard Engine & Spec-Exact GP / MPE MIDI Sync"
-          ]
-        },
         {
           "seq": 59,
           "androidVersionCode": 2105,
@@ -1356,39 +1344,40 @@
             "Upgraded native C++17 RealtimeAmpDsp JSON parser to depth-aware top-level key lookup preventing nested ampA hijacking on Dual-Amp Head-B Solo and Authentic mode",
             "Fixed zero-track Rig.createDefaultRigState() overlay/lens/scene crash guards and synced 4 shared Quartet core API fixes (USB Cloner, WebGPU ONNX, Pocket Strobe FFT, Plek Capsule)"
           ]
+        },
+        {
+          "seq": 108,
+          "androidVersionCode": 2162,
+          "swBuild": 612,
+          "sha256": "b0f95b5a8894",
+          "sha256Full": "b0f95b5a8894b9dfd34cd48267c5dc6a73a8402c7e1602cba5b2e3e1fe73c2dd",
+          "sizeMb": "16.38",
+          "updatedAt": "2026-12-26T23:43:13Z",
+          "notes": [
+            "Added ForgeGrain Core V1: 64-voice zero-alloc C++17 + wasm32 SIMD128 stereo granular engine (44.1-192 kHz, Stretch/Freeze, STFT Blur, YIN in-key pitch/Chord/Arp, 10-mode ZDF Filter, Imager, Delay + Space…",
+            "Wired assignable Pre-Amp / Post-Cab ForgeGrain rig FX slot, Studio Brass #tf-forgegrain-modal (/forgegrain) with rolling waveform playhead visualizer, XY Macro Animator (Orbit/Weave), MIDI/BT Freeze & Expr, and 40…",
+            "Added standalone LuthierLabs-ForgeGrain.vst3 and LuthierLabs-ForgeGrain.clap plugins to the Windows plugins pack and fixed Pass-34 P34-01 zero-track VISUAL_RIG preset guards"
+          ]
         }
       ],
-      "releaseSeq": 107,
-      "androidVersionCode": 2161,
-      "swBuild": 611,
-      "updatedAt": "2026-12-26T21:12:59Z",
+      "releaseSeq": 108,
+      "androidVersionCode": 2162,
+      "swBuild": 612,
+      "updatedAt": "2026-12-26T23:43:13Z",
       "whatsNew": [
-        "Hardened ToneForgeLiveRigWorklet 96/192 kHz watchdog against 1 ms Date.now() DMA phase-lock false overruns/ECO lockouts, wall-slip premature recovery, and stale CPU_RECOVERED broadcasts",
-        "Upgraded native C++17 RealtimeAmpDsp JSON parser to depth-aware top-level key lookup preventing nested ampA hijacking on Dual-Amp Head-B Solo and Authentic mode",
-        "Fixed zero-track Rig.createDefaultRigState() overlay/lens/scene crash guards and synced 4 shared Quartet core API fixes (USB Cloner, WebGPU ONNX, Pocket Strobe FFT, Plek Capsule)"
+        "Added ForgeGrain Core V1: 64-voice zero-alloc C++17 + wasm32 SIMD128 stereo granular engine (44.1-192 kHz, Stretch/Freeze, STFT Blur, YIN in-key pitch/Chord/Arp, 10-mode ZDF Filter, Imager, Delay + Space…",
+        "Wired assignable Pre-Amp / Post-Cab ForgeGrain rig FX slot, Studio Brass #tf-forgegrain-modal (/forgegrain) with rolling waveform playhead visualizer, XY Macro Animator (Orbit/Weave), MIDI/BT Freeze & Expr, and 40…",
+        "Added standalone LuthierLabs-ForgeGrain.vst3 and LuthierLabs-ForgeGrain.clap plugins to the Windows plugins pack and fixed Pass-34 P34-01 zero-track VISUAL_RIG preset guards"
       ],
-      "sha256Full": "8fa085d40571fa965fa28eb874fa3bed022666ccb6fc1b35273d0c69618d0a48"
+      "sha256Full": "b0f95b5a8894b9dfd34cd48267c5dc6a73a8402c7e1602cba5b2e3e1fe73c2dd"
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "41d4571be576",
-      "sizeMb": "15.68",
+      "sha256": "a5f4a09ad2dd",
+      "sizeMb": "15.81",
       "releaseHistory": [
-        {
-          "seq": 60,
-          "androidVersionCode": 2129,
-          "swBuild": 168,
-          "sha256": "1632dfd752ed",
-          "sizeMb": "12.64",
-          "updatedAt": "2026-12-14T12:14:58Z",
-          "notes": [
-            "Continuous Beat-Timeline 3D Highway & 28 Hz 7/8-String Live Pitch Lock",
-            "Millimeter Fretboard Viterbi, Auto GPU Sidecar & Spec-Exact GP/MIDI/XML",
-            "31-Band Minimum-Phase EQ-Match FIR & Bit-Accurate Live .NAM Amp"
-          ]
-        },
         {
           "seq": 61,
           "androidVersionCode": 2130,
@@ -2021,36 +2010,38 @@
             "Hardened FretForgeLiveAmpWorklet 96/192 kHz watchdog against 1 ms Date.now() DMA phase-lock false overruns, wall-slip recovery, and stale CPU_RECOVERED mode",
             "Synced depth-aware C++17 native amp JSON parsing and all 4 shared Quartet core API fixes (USB Cloner constraints, WebGPU ONNX, Pocket Strobe FFT, Plek Capsule)"
           ]
+        },
+        {
+          "seq": 110,
+          "androidVersionCode": 2187,
+          "swBuild": 219,
+          "sha256": "a5f4a09ad2dd",
+          "sha256Full": "a5f4a09ad2ddf36138569b9750e1ac06fe5e478591c0a65439799ce42d581e0f",
+          "sizeMb": "15.81",
+          "updatedAt": "2026-12-26T23:43:13Z",
+          "notes": [
+            "Shipped 100-Lesson Progressive Guitar Mastery Expansion & Playbook 2.0 (127 interactive lessons across 10 Stages + 6 Core groups via lazy academy-path-lessons.js with clickable-audio SVG neckMaps, search/stage…",
+            "Added 19 new DRILL_PATH_* 3D Highway exercises (92 total, incl. DADGAD), 10 Stage-Finale Studio Technique Workshops REF_15-REF_24 (24 total), and 5 Progressive Guitar Mastery Learning Paths (19 total)"
+          ]
         }
       ],
-      "releaseSeq": 109,
-      "androidVersionCode": 2185,
-      "swBuild": 218,
-      "updatedAt": "2026-12-26T21:12:59Z",
+      "releaseSeq": 110,
+      "androidVersionCode": 2187,
+      "swBuild": 219,
+      "updatedAt": "2026-12-26T23:43:13Z",
       "whatsNew": [
-        "Hardened FretForgeLiveAmpWorklet 96/192 kHz watchdog against 1 ms Date.now() DMA phase-lock false overruns, wall-slip recovery, and stale CPU_RECOVERED mode",
-        "Synced depth-aware C++17 native amp JSON parsing and all 4 shared Quartet core API fixes (USB Cloner constraints, WebGPU ONNX, Pocket Strobe FFT, Plek Capsule)"
+        "Shipped 100-Lesson Progressive Guitar Mastery Expansion & Playbook 2.0 (127 interactive lessons across 10 Stages + 6 Core groups via lazy academy-path-lessons.js with clickable-audio SVG neckMaps, search/stage…",
+        "Added 19 new DRILL_PATH_* 3D Highway exercises (92 total, incl. DADGAD), 10 Stage-Finale Studio Technique Workshops REF_15-REF_24 (24 total), and 5 Progressive Guitar Mastery Learning Paths (19 total)"
       ],
-      "sha256Full": "41d4571be5766b5828ca3b183915eb4c52cd2fcd400e179fd07c32304d024cce"
+      "sha256Full": "a5f4a09ad2ddf36138569b9750e1ac06fe5e478591c0a65439799ce42d581e0f"
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "0061a16393bd",
+      "sha256": "a30ae502b0e3",
       "sizeMb": "13.37",
       "releaseHistory": [
-        {
-          "seq": 52,
-          "androidVersionCode": 2111,
-          "swBuild": 125,
-          "sha256": "b09d42dcbba0",
-          "sizeMb": "11.88",
-          "updatedAt": "2026-12-13T16:33:26Z",
-          "notes": [
-            "Restore 1-tap Report Bug in Pure Stage, add real-guitar green-lock hysteresis & fix Vellum canvas drift"
-          ]
-        },
         {
           "seq": 53,
           "androidVersionCode": 2112,
@@ -2653,16 +2644,28 @@
           "notes": [
             "Fixed Quartet Shop Capsule live capture to read PS_PlekFretScan.getLastSavedScanSpec() (preserving plekToken), Pocket Strobe 7/8-string FFT without 6-string false positives, USB Cloner constraints, and shared…"
           ]
+        },
+        {
+          "seq": 102,
+          "androidVersionCode": 2171,
+          "swBuild": 175,
+          "sha256": "a30ae502b0e3",
+          "sha256Full": "a30ae502b0e32b2356449d47cc7ab7bc29fad5fe9bbde1ed5cfb3087f058ced5",
+          "sizeMb": "13.37",
+          "updatedAt": "2026-12-26T23:43:13Z",
+          "notes": [
+            "Synced shared quartet-design-system.js (284 Omnibox commands including /forgegrain and LLGRAIN1_ cross-app routing)"
+          ]
         }
       ],
-      "releaseSeq": 101,
-      "androidVersionCode": 2169,
-      "swBuild": 174,
-      "updatedAt": "2026-12-26T21:12:59Z",
+      "releaseSeq": 102,
+      "androidVersionCode": 2171,
+      "swBuild": 175,
+      "updatedAt": "2026-12-26T23:43:13Z",
       "whatsNew": [
-        "Fixed Quartet Shop Capsule live capture to read PS_PlekFretScan.getLastSavedScanSpec() (preserving plekToken), Pocket Strobe 7/8-string FFT without 6-string false positives, USB Cloner constraints, and shared…"
+        "Synced shared quartet-design-system.js (284 Omnibox commands including /forgegrain and LLGRAIN1_ cross-app routing)"
       ],
-      "sha256Full": "0061a16393bdf4395fec48bf219c97ce440d17185d9ba6db80a4b47cf6575dfa"
+      "sha256Full": "a30ae502b0e32b2356449d47cc7ab7bc29fad5fe9bbde1ed5cfb3087f058ced5"
     },
     "EARFORGE": {
       "version": "1.1.0",
@@ -2671,9 +2674,9 @@
       "retiredNote": "EarForge now lives inside FretForge as the Ear Gym.",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "41d4571be576",
-      "sha256Full": "41d4571be5766b5828ca3b183915eb4c52cd2fcd400e179fd07c32304d024cce",
-      "sizeMb": "15.68",
+      "sha256": "a5f4a09ad2dd",
+      "sha256Full": "a5f4a09ad2ddf36138569b9750e1ac06fe5e478591c0a65439799ce42d581e0f",
+      "sizeMb": "15.81",
       "releaseHistory": [
         {
           "seq": 1,
@@ -3191,30 +3194,17 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "778535fd7963",
-      "sizeMb": "17.13",
-      "releaseSeq": 60,
-      "androidVersionCode": 2070,
-      "swBuild": 63,
-      "updatedAt": "2026-12-26T21:12:59Z",
+      "sha256": "80e009c94bb7",
+      "sizeMb": "17.20",
+      "releaseSeq": 61,
+      "androidVersionCode": 2072,
+      "swBuild": 64,
+      "updatedAt": "2026-12-26T23:43:13Z",
       "whatsNew": [
-        "Fixed live fullscreen modal deadlock (Rig.createDefaultRig -> createDefaultRigState) and all zero-track lens, scene, footswitch & bus handlers when rig tracks are deleted",
-        "Mirrored ToneForge Pass 33 96/192 kHz AudioWorklet DMA watchdog hardening, depth-aware C++17 JSON parsing, and all 4 shared Quartet core API fixes byte-identically"
+        "Added FORGE_GRAIN DAW track & bus insert with timeline tempo sync, Studio Brass #tf-forgegrain-modal (/forgegrain), rolling grain playhead visualizer, XY Macro Animator, and 40 curated presets (mirrored…",
+        "Fixed Pass-34 P34-01 zero-track VISUAL_RIG preset & rig-mutator curTrk null guards when all template tracks are deleted"
       ],
       "releaseHistory": [
-        {
-          "seq": 11,
-          "androidVersionCode": 2013,
-          "swBuild": 13,
-          "sha256": "ea49a4c16303",
-          "sizeMb": "13.80",
-          "updatedAt": "2026-12-14T12:14:58Z",
-          "notes": [
-            "Exact LLCAL1 Recording Alignment, 2-Stage PDC & Lock-Free VST SHM",
-            "Sample-Rate-Invariant .NAM, 8x–10x WASM SIMD128 & Clarity Fixes",
-            "Millimeter Fretboard Solver, Drop-C/8-Str Chug Onsets & LLTAB1_ v3"
-          ]
-        },
         {
           "seq": 12,
           "androidVersionCode": 2014,
@@ -3852,9 +3842,22 @@
             "Fixed live fullscreen modal deadlock (Rig.createDefaultRig -> createDefaultRigState) and all zero-track lens, scene, footswitch & bus handlers when rig tracks are deleted",
             "Mirrored ToneForge Pass 33 96/192 kHz AudioWorklet DMA watchdog hardening, depth-aware C++17 JSON parsing, and all 4 shared Quartet core API fixes byte-identically"
           ]
+        },
+        {
+          "seq": 61,
+          "androidVersionCode": 2072,
+          "swBuild": 64,
+          "sha256": "80e009c94bb7",
+          "sha256Full": "80e009c94bb7d32cd8e70931df47bb938266dea0e1f415c5eed0460931928fe7",
+          "sizeMb": "17.20",
+          "updatedAt": "2026-12-26T23:43:13Z",
+          "notes": [
+            "Added FORGE_GRAIN DAW track & bus insert with timeline tempo sync, Studio Brass #tf-forgegrain-modal (/forgegrain), rolling grain playhead visualizer, XY Macro Animator, and 40 curated presets (mirrored…",
+            "Fixed Pass-34 P34-01 zero-track VISUAL_RIG preset & rig-mutator curTrk null guards when all template tracks are deleted"
+          ]
         }
       ],
-      "sha256Full": "778535fd79633d98db10a17df1f87f00b27fcb7dc6dc92aea45be0c92cac0c12"
+      "sha256Full": "80e009c94bb7d32cd8e70931df47bb938266dea0e1f415c5eed0460931928fe7"
     },
     "SOUNDFORGE_EQ": {
       "version": "1.0.0",
@@ -3990,34 +3993,20 @@
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 94,
+      "seq": 95,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "45306b092b0d",
-      "sizeMb": "100.80",
-      "updatedAt": "2026-12-26T21:12:59Z",
+      "sha256": "f795d45c1b9e",
+      "sizeMb": "101.04",
+      "updatedAt": "2026-12-26T23:43:13Z",
       "notes": [
-        "Fixed live fullscreen modal deadlock (Rig.createDefaultRig -> createDefaultRigState) and all zero-track lens, scene, footswitch & bus handlers when rig tracks are deleted",
-        "Fixed Quartet Shop Capsule live capture to read PS_PlekFretScan.getLastSavedScanSpec() (preserving plekToken), Pocket Strobe 7/8-string FFT without 6-string false positives, USB Cloner constraints, and shared…",
-        "Hardened FretForgeLiveAmpWorklet 96/192 kHz watchdog against 1 ms Date.now() DMA phase-lock false overruns, wall-slip recovery, and stale CPU_RECOVERED mode",
-        "Hardened ToneForgeLiveRigWorklet 96/192 kHz watchdog against 1 ms Date.now() DMA phase-lock false overruns/ECO lockouts, wall-slip premature recovery, and stale CPU_RECOVERED broadcasts",
-        "Fixed 4 canonical shared Quartet core APIs (ll-quartet-os USB Cloner constraints, ll-neural-mir WebGPU ONNX getActiveProfile, ll-quartet-widgets Pocket Strobe getActiveGuitar + ERG regex, ll-quartet-bundle Plek…"
+        "Added FORGE_GRAIN DAW track & bus insert with timeline tempo sync, Studio Brass #tf-forgegrain-modal (/forgegrain), rolling grain playhead visualizer, XY Macro Animator, and 40 curated presets (mirrored…",
+        "Synced shared quartet-design-system.js (284 Omnibox commands including /forgegrain and LLGRAIN1_ cross-app routing)",
+        "Shipped 100-Lesson Progressive Guitar Mastery Expansion & Playbook 2.0 (127 interactive lessons across 10 Stages + 6 Core groups via lazy academy-path-lessons.js with clickable-audio SVG neckMaps, search/stage…",
+        "Added ForgeGrain Core V1: 64-voice zero-alloc C++17 + wasm32 SIMD128 stereo granular engine (44.1-192 kHz, Stretch/Freeze, STFT Blur, YIN in-key pitch/Chord/Arp, 10-mode ZDF Filter, Imager, Delay + Space…",
+        "Added freestanding wasm32 SIMD128 ForgeGrain builder (ll_forgegrain_wasm.cpp), Desktop ASAR unpack closure for tf-forgegrain-{wasm,engine}.js, 4-plugin Windows ZIP packaging (ToneForgeStudio +…"
       ],
       "releaseHistory": [
-        {
-          "seq": 45,
-          "version": "1.1.0",
-          "sha256": "4b544246f3bb",
-          "sizeMb": "92.02",
-          "updatedAt": "2026-12-14T06:26:29Z",
-          "notes": [
-            "Multi-Track Guitar Wall Wizard & Live 5-Axis Take-Matcher",
-            "Generalized Per-App Studio Brass Pro Upgrade Sheet — Synced shared companion-suite.js with per-app Pro Upgrade card profiles across all 5 LuthierLabs Suite apps.",
-            "Store-Only Free/Pro Boundaries & 17-PNG Live Store Pack",
-            "Shared DAW Engine 4.0, 8 Forge ReaPlugs, Render Matrix 2.0 & Guitar Wall Core",
-            "Bespoke GuitarForge CAD Pro Upgrade Sheet — Added dedicated GuitarForge Pro CAD Before→After graphic and 5 CAD/CNC/SPICE unlock bullets in focusedProModalHtml."
-          ]
-        },
         {
           "seq": 46,
           "version": "1.1.0",
@@ -4710,154 +4699,44 @@
             "Hardened ToneForgeLiveRigWorklet 96/192 kHz watchdog against 1 ms Date.now() DMA phase-lock false overruns/ECO lockouts, wall-slip premature recovery, and stale CPU_RECOVERED broadcasts",
             "Fixed 4 canonical shared Quartet core APIs (ll-quartet-os USB Cloner constraints, ll-neural-mir WebGPU ONNX getActiveProfile, ll-quartet-widgets Pocket Strobe getActiveGuitar + ERG regex, ll-quartet-bundle Plek…"
           ]
+        },
+        {
+          "seq": 95,
+          "version": "1.1.0",
+          "sha256": "f795d45c1b9e",
+          "sha256Full": "f795d45c1b9e3263c6d198803ad4318dc9354d8c060ecaad81b2d3a88a2a7310",
+          "sizeMb": "101.04",
+          "updatedAt": "2026-12-26T23:43:13Z",
+          "notes": [
+            "Added FORGE_GRAIN DAW track & bus insert with timeline tempo sync, Studio Brass #tf-forgegrain-modal (/forgegrain), rolling grain playhead visualizer, XY Macro Animator, and 40 curated presets (mirrored…",
+            "Synced shared quartet-design-system.js (284 Omnibox commands including /forgegrain and LLGRAIN1_ cross-app routing)",
+            "Shipped 100-Lesson Progressive Guitar Mastery Expansion & Playbook 2.0 (127 interactive lessons across 10 Stages + 6 Core groups via lazy academy-path-lessons.js with clickable-audio SVG neckMaps, search/stage…",
+            "Added ForgeGrain Core V1: 64-voice zero-alloc C++17 + wasm32 SIMD128 stereo granular engine (44.1-192 kHz, Stretch/Freeze, STFT Blur, YIN in-key pitch/Chord/Arp, 10-mode ZDF Filter, Imager, Delay + Space…",
+            "Added freestanding wasm32 SIMD128 ForgeGrain builder (ll_forgegrain_wasm.cpp), Desktop ASAR unpack closure for tf-forgegrain-{wasm,engine}.js, 4-plugin Windows ZIP packaging (ToneForgeStudio +…"
+          ]
         }
       ],
-      "sha256Full": "45306b092b0d0d4b3127f8ed9ba262361747443b11921d4405086427d3908ca2"
+      "sha256Full": "f795d45c1b9e3263c6d198803ad4318dc9354d8c060ecaad81b2d3a88a2a7310"
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-26T22:37:50Z",
-    "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "FORGEGRAIN CORE V1 (WASM + VST3/CLAP) & FRETFORGE 127-LESSON PLAYBOOK 2.0",
-    "summary": "Ships ForgeGrain Core V1 across ToneForge Studio, LLabsSTUDIO DAW, and standalone Windows VST3/CLAP plugins alongside FretForge's 100-Lesson Progressive Guitar Mastery Expansion (Playbook 2.0) and Pass-34 P34-01 zero-track preset guards.",
-    "latestHighlights": [
-      "ForgeGrain Core V1: Single-source 64-voice zero-alloc C++17 + wasm32 SIMD128 stereo granular pitch/texture engine (44.1-192 kHz, Stretch/Freeze, STFT Blur, YIN in-key Chord/Arp/Chord-Lock, 10-mode ZDF Filter, Imager, Delay + Space, Limiter), Studio Brass modal (/forgegrain), rolling playhead visualizer, XY Macro Animator, 40 curated presets, and standalone LuthierLabs-ForgeGrain.vst3/.clap plugins",
-      "FretForge 100-Lesson Progressive Guitar Mastery Expansion (Playbook 2.0): Lazy 127-lesson interactive syllabus across 10 progressive Stages + 6 core groups with clickable-audio SVG neckMaps, 19 new DRILL_PATH_* 3D Highway drills (92 total), 10 Stage-Finale Studio Technique Workshops (24 total), and 5 Progressive Learning Paths (19 total)",
-      "Suite Polish: Guarded all Pass-34 P34-01 zero-track VISUAL_RIG preset handlers in ToneForge/LLabsSTUDIO and expanded Desktop ASAR unpack & 4-plugin Windows ZIP packaging"
-    ],
-    "totalItems": 9,
-    "apps": {
-      "TONEFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "db8534c",
-            "dateIso": "2026-12-26T15:37:48-07:00",
-            "subject": "feat(forgegrain): ForgeGrain Core V1 (C++17/WASM DSP, DAW/FX UI, 40 presets, VST3/CLAP) & P34-01"
-          }
-        ],
-        "publishedSwBuild": 611,
-        "targetSwBuild": 612,
-        "updatedAt": "2026-12-26T15:37:48-07:00",
-        "items": [
-          {
-            "tag": "",
-            "title": "Added ForgeGrain Core V1: 64-voice zero-alloc C++17 + wasm32 SIMD128 stereo granular engine (44.1-192 kHz, Stretch/Freeze, STFT Blur, YIN in-key pitch/Chord/Arp, 10-mode ZDF Filter, Imager, Delay + Space, True-Peak Limiter)",
-            "detail": ""
-          },
-          {
-            "tag": "",
-            "title": "Wired assignable Pre-Amp / Post-Cab ForgeGrain rig FX slot, Studio Brass #tf-forgegrain-modal (/forgegrain) with rolling waveform playhead visualizer, XY Macro Animator (Orbit/Weave), MIDI/BT Freeze & Expr, and 40 curated presets",
-            "detail": ""
-          },
-          {
-            "tag": "",
-            "title": "Added standalone LuthierLabs-ForgeGrain.vst3 and LuthierLabs-ForgeGrain.clap plugins to the Windows plugins pack and fixed Pass-34 P34-01 zero-track VISUAL_RIG preset guards",
-            "detail": ""
-          }
-        ]
-      },
-      "FRETFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "ead2f5e",
-            "dateIso": "2026-12-26T15:37:48-07:00",
-            "subject": "feat(academy): 100-Lesson Progressive Guitar Mastery Expansion (Playbook 2.0, 92 drills, 24 workshops, 19 paths)"
-          }
-        ],
-        "publishedSwBuild": 218,
-        "targetSwBuild": 219,
-        "updatedAt": "2026-12-26T15:37:48-07:00",
-        "items": [
-          {
-            "tag": "",
-            "title": "Shipped 100-Lesson Progressive Guitar Mastery Expansion & Playbook 2.0 (127 interactive lessons across 10 Stages + 6 Core groups via lazy academy-path-lessons.js with clickable-audio SVG neckMaps, search/stage selector & zero cold-boot impact)",
-            "detail": ""
-          },
-          {
-            "tag": "",
-            "title": "Added 19 new DRILL_PATH_* 3D Highway exercises (92 total, incl. DADGAD), 10 Stage-Finale Studio Technique Workshops REF_15-REF_24 (24 total), and 5 Progressive Guitar Mastery Learning Paths (19 total)",
-            "detail": ""
-          }
-        ]
-      },
-      "GUITARFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "6cc3d6f",
-            "dateIso": "2026-12-26T15:37:49-07:00",
-            "subject": "feat(forgegrain): wasm32 SIMD128 builder, Desktop ASAR closure, 4-plugin ZIP packager & /forgegrain"
-          }
-        ],
-        "publishedSwBuild": 910,
-        "targetSwBuild": 911,
-        "updatedAt": "2026-12-26T15:37:49-07:00",
-        "items": [
-          {
-            "tag": "",
-            "title": "Added freestanding wasm32 SIMD128 ForgeGrain builder (ll_forgegrain_wasm.cpp), Desktop ASAR unpack closure for tf-forgegrain-{wasm,engine}.js, 4-plugin Windows ZIP packaging (ToneForgeStudio + LuthierLabs-ForgeGrain .VST3/.CLAP), and /forgegrain Omnibox routing",
-            "detail": ""
-          }
-        ]
-      },
-      "PRECISION_STROBE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "d8277d4",
-            "dateIso": "2026-12-26T15:37:49-07:00",
-            "subject": "chore(sync): mirror shared quartet-design-system (/forgegrain & LLGRAIN1_ routing)"
-          }
-        ],
-        "publishedSwBuild": 174,
-        "targetSwBuild": 175,
-        "updatedAt": "2026-12-26T15:37:49-07:00",
-        "items": [
-          {
-            "tag": "",
-            "title": "Synced shared quartet-design-system.js (284 Omnibox commands including /forgegrain and LLGRAIN1_ cross-app routing)",
-            "detail": ""
-          }
-        ]
-      },
-      "LLABS_STUDIO": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "eaf628d",
-            "dateIso": "2026-12-26T15:37:48-07:00",
-            "subject": "chore(mirror): sync ForgeGrain Core V1 (FORGE_GRAIN DAW insert, /forgegrain, 40 presets) & P34-01"
-          }
-        ],
-        "publishedSwBuild": 63,
-        "targetSwBuild": 64,
-        "updatedAt": "2026-12-26T15:37:48-07:00",
-        "items": [
-          {
-            "tag": "",
-            "title": "Added FORGE_GRAIN DAW track & bus insert with timeline tempo sync, Studio Brass #tf-forgegrain-modal (/forgegrain), rolling grain playhead visualizer, XY Macro Animator, and 40 curated presets (mirrored byte-identically from ToneForge)",
-            "detail": ""
-          },
-          {
-            "tag": "",
-            "title": "Fixed Pass-34 P34-01 zero-track VISUAL_RIG preset & rig-mutator curTrk null guards when all template tracks are deleted",
-            "detail": ""
-          }
-        ]
-      }
-    }
+    "updatedAt": "2026-12-26T23:43:16Z",
+    "releaseWindow": "Up to Date — All Verified Changes Published",
+    "highlightsTitle": "All verified updates are live in the current published Suite wave.",
+    "summary": "No unbuilt staged updates pending.",
+    "latestHighlights": [],
+    "totalItems": 0,
+    "apps": {}
   },
   "plugins": {
     "win": {
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "bce918988080",
-      "sha256Full": "bce9189880805555034b32ad326186383f9ed23ce86ff62acd87cd492f3c9fc0",
-      "sizeMb": "0.66",
-      "updatedAt": "2026-12-26T21:12:59Z"
+      "sha256": "02a82cd81016",
+      "sha256Full": "02a82cd8101648f41470cfbb87550f1653cd339726ed2b1c3bb78944320effe0",
+      "sizeMb": "0.75",
+      "updatedAt": "2026-12-26T23:43:13Z"
     },
     "mac": {
       "version": "2.1.0",

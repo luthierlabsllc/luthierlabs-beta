@@ -1,31 +1,5 @@
 {
   "releaseWindow": "Queued for Next Build Wave",
-  "highlightsTitle": "FORGEGRAIN CORE V1 (WASM + VST3/CLAP) & FRETFORGE 127-LESSON PLAYBOOK 2.0",
-  "summary": "Ships ForgeGrain Core V1 across ToneForge Studio, LLabsSTUDIO DAW, and standalone Windows VST3/CLAP plugins alongside FretForge's 100-Lesson Progressive Guitar Mastery Expansion (Playbook 2.0) and Pass-34 P34-01 zero-track preset guards.",
-  "latestHighlights": [
-    "ForgeGrain Core V1: Single-source 64-voice zero-alloc C++17 + wasm32 SIMD128 stereo granular pitch/texture engine (44.1-192 kHz, Stretch/Freeze, STFT Blur, YIN in-key Chord/Arp/Chord-Lock, 10-mode ZDF Filter, Imager, Delay + Space, Limiter), Studio Brass modal (/forgegrain), rolling playhead visualizer, XY Macro Animator, 40 curated presets, and standalone LuthierLabs-ForgeGrain.vst3/.clap plugins",
-    "FretForge 100-Lesson Progressive Guitar Mastery Expansion (Playbook 2.0): Lazy 127-lesson interactive syllabus across 10 progressive Stages + 6 core groups with clickable-audio SVG neckMaps, 19 new DRILL_PATH_* 3D Highway drills (92 total), 10 Stage-Finale Studio Technique Workshops (24 total), and 5 Progressive Learning Paths (19 total)",
-    "Suite Polish: Guarded all Pass-34 P34-01 zero-track VISUAL_RIG preset handlers in ToneForge/LLabsSTUDIO and expanded Desktop ASAR unpack & 4-plugin Windows ZIP packaging"
-  ],
-  "apps": {
-    "TONEFORGE": [
-      "Added ForgeGrain Core V1: 64-voice zero-alloc C++17 + wasm32 SIMD128 stereo granular engine (44.1-192 kHz, Stretch/Freeze, STFT Blur, YIN in-key pitch/Chord/Arp, 10-mode ZDF Filter, Imager, Delay + Space, True-Peak Limiter)",
-      "Wired assignable Pre-Amp / Post-Cab ForgeGrain rig FX slot, Studio Brass #tf-forgegrain-modal (/forgegrain) with rolling waveform playhead visualizer, XY Macro Animator (Orbit/Weave), MIDI/BT Freeze & Expr, and 40 curated presets",
-      "Added standalone LuthierLabs-ForgeGrain.vst3 and LuthierLabs-ForgeGrain.clap plugins to the Windows plugins pack and fixed Pass-34 P34-01 zero-track VISUAL_RIG preset guards"
-    ],
-    "LLABS_STUDIO": [
-      "Added FORGE_GRAIN DAW track & bus insert with timeline tempo sync, Studio Brass #tf-forgegrain-modal (/forgegrain), rolling grain playhead visualizer, XY Macro Animator, and 40 curated presets (mirrored byte-identically from ToneForge)",
-      "Fixed Pass-34 P34-01 zero-track VISUAL_RIG preset & rig-mutator curTrk null guards when all template tracks are deleted"
-    ],
-    "FRETFORGE": [
-      "Shipped 100-Lesson Progressive Guitar Mastery Expansion & Playbook 2.0 (127 interactive lessons across 10 Stages + 6 Core groups via lazy academy-path-lessons.js with clickable-audio SVG neckMaps, search/stage selector & zero cold-boot impact)",
-      "Added 19 new DRILL_PATH_* 3D Highway exercises (92 total, incl. DADGAD), 10 Stage-Finale Studio Technique Workshops REF_15-REF_24 (24 total), and 5 Progressive Guitar Mastery Learning Paths (19 total)"
-    ],
-    "PRECISION_STROBE": [
-      "Synced shared quartet-design-system.js (284 Omnibox commands including /forgegrain and LLGRAIN1_ cross-app routing)"
-    ],
-    "GUITARFORGE": [
-      "Added freestanding wasm32 SIMD128 ForgeGrain builder (ll_forgegrain_wasm.cpp), Desktop ASAR unpack closure for tf-forgegrain-{wasm,engine}.js, 4-plugin Windows ZIP packaging (ToneForgeStudio + LuthierLabs-ForgeGrain .VST3/.CLAP), and /forgegrain Omnibox routing"
-    ]
-  }
+  "latestHighlights": [],
+  "apps": {}
 }
