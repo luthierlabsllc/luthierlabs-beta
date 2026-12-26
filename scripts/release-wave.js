@@ -478,32 +478,41 @@ function bumpDesktopShellSeqIfNeeded(guitarForgeRepoPath, manifest, opts) {
 
 function bumpSwBuildInRepo(target, manifest, opts) {
   if (!target || target.localSwBuild == null || target.pubSwBuild == null) return null;
-  if (target.localSwBuild > target.pubSwBuild) return null;
-  const oldSw = target.localSwBuild;
-  const nextSw = target.pubSwBuild + 1;
   const swPath = path.join(target.repoPath, 'sw.js');
   if (!fs.existsSync(swPath)) return null;
 
-  const swSrc = fs.readFileSync(swPath, 'utf8');
-  const nextSwSrc = swSrc.replace(/(CACHE_NAME\s*=\s*['"][^'"]*?-v)\d+(['"])/, `$1${nextSw}$2`);
-  if (nextSwSrc === swSrc) return null;
-  fs.writeFileSync(swPath, nextSwSrc, 'utf8');
+  const preBumped = target.localSwBuild > target.pubSwBuild;
+  const oldSw = target.localSwBuild;
+  const nextSw = preBumped ? target.localSwBuild : (target.pubSwBuild + 1);
+  let anyChanged = false;
+
+  if (!preBumped) {
+    const swSrc = fs.readFileSync(swPath, 'utf8');
+    const nextSwSrc = swSrc.replace(/(CACHE_NAME\s*=\s*['"][^'"]*?-v)\d+(['"])/, `$1${nextSw}$2`);
+    if (nextSwSrc === swSrc) return null;
+    fs.writeFileSync(swPath, nextSwSrc, 'utf8');
+    anyChanged = true;
+  }
 
   let bumpedShellSeq = null;
   const htmlTargets = target.appId === 'GUITARFORGE' ? ['index.html', 'quartet-hub.html'] : ['index.html'];
   for (const htmlFile of htmlTargets) {
     const hp = path.join(target.repoPath, htmlFile);
     if (!fs.existsSync(hp)) continue;
-    let html = fs.readFileSync(hp, 'utf8');
-    html = html.replace(/(\.(?:js|css)\?v=)\d+(?=["'\s>])/g, `$1${nextSw}`);
+    const origHtml = fs.readFileSync(hp, 'utf8');
+    let html = origHtml.replace(/(\.(?:js|css|webmanifest)\?v=)\d+(?=["'\s>])/g, `$1${nextSw}`);
     if (target.appId === 'GUITARFORGE') {
       html = html
         .replace(new RegExp(`\\?v=${oldSw}\\b`, 'g'), `?v=${nextSw}`)
-        .replace(new RegExp(`data-gf-build="${oldSw}"`, 'g'), `data-gf-build="${nextSw}"`)
-        .replace(new RegExp(`Build ${oldSw}(?=<)`, 'g'), `Build ${nextSw}`);
+        .replace(/data-gf-build="\d+"/g, `data-gf-build="${nextSw}"`)
+        .replace(/Build \d+(?=<)/g, `Build ${nextSw}`);
     }
-    fs.writeFileSync(hp, html, 'utf8');
+    if (html !== origHtml) {
+      fs.writeFileSync(hp, html, 'utf8');
+      anyChanged = true;
+    }
   }
+  if (!anyChanged) return null;
   if (target.appId === 'GUITARFORGE') {
     const seqRes = bumpDesktopShellSeqIfNeeded(target.repoPath, manifest, opts);
     if (seqRes && seqRes.changed) bumpedShellSeq = seqRes.nextSeq;
@@ -765,6 +774,8 @@ function graduatePublishedUpcomingDetails(publishedAppIds, detailsPathOverride) 
     }
     if (remainingIds.size === 0) {
       cur.releaseWindow = 'Queued for Next Build Wave';
+      delete cur.highlightsTitle;
+      delete cur.summary;
     }
     fs.writeFileSync(targetPath, JSON.stringify(cur, null, 2) + '\n');
   } catch (e) {

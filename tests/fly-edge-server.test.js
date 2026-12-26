@@ -2661,6 +2661,48 @@ async function runTests() {
     }
 
     ok('Pass-30 P30-B3 & P30-B14: WebSocket slow-reader backpressure eviction & retired manifest alias SHA-256 parity');
+
+    // Pass 31 P31-13 & P31-14: HTML ?v= sync on pre-bumped sw.js + empty upcomingUpdates graduation clearing highlightsTitle/summary
+    const rwSrc = fs.readFileSync(path.join(__dirname, '..', 'scripts', 'release-wave.js'), 'utf8');
+    assert(rwSrc.includes('const preBumped = target.localSwBuild > target.pubSwBuild;'),
+      'P31-13: release-wave.js must sync HTML ?v= even when sw.js was pre-bumped');
+    assert(rwSrc.includes('.replace(/data-gf-build="\\d+"/g, `data-gf-build="${nextSw}"`)') &&
+      rwSrc.includes('.replace(/Build \\d+(?=<)/g, `Build ${nextSw}`)'),
+      'P31-13: release-wave.js must sync GuitarForge data-gf-build & Build NNN even when preBumped (oldSw === nextSw)');
+    assert(rwSrc.includes('delete cur.highlightsTitle;') && rwSrc.includes('delete cur.summary;'),
+      'P31-14: graduatePublishedUpcomingDetails must clear stale highlightsTitle & summary on empty graduation');
+
+    const suSrc = fs.readFileSync(path.join(__dirname, '..', 'scripts', 'sync-upcoming.js'), 'utf8');
+    assert(suSrc.includes('highlightsTitle: totalItems > 0') && suSrc.includes('summary: totalItems > 0'),
+      'P31-14: sync-upcoming.js must gate curated highlightsTitle & summary on totalItems > 0');
+
+    // Functional dry test of sync-upcoming.js with empty staged state & stale curated highlightsTitle/summary
+    const p31Tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'll-p31-upcoming-'));
+    try {
+      const mPath = path.join(p31Tmp, 'manifest.json');
+      const dPath = path.join(p31Tmp, 'upcoming-details.json');
+      fs.writeFileSync(mPath, JSON.stringify({
+        schema: 'luthierlabs-beta-manifest/v1',
+        updatedAt: '2026-12-26T00:00:00Z',
+        apps: {}
+      }, null, 2));
+      fs.writeFileSync(dPath, JSON.stringify({
+        releaseWindow: 'Old Wave',
+        highlightsTitle: 'STALE OLD WAVE TITLE',
+        summary: 'STALE OLD SUMMARY',
+        latestHighlights: [{ appId: 'TONEFORGE', title: 'Old' }],
+        apps: {}
+      }, null, 2));
+      const { syncUpcoming } = require(path.join(__dirname, '..', 'scripts', 'sync-upcoming.js'));
+      const up = syncUpcoming({ manifestPath: mPath, detailsPath: dPath, projectsDir: p31Tmp, write: true, quiet: true });
+      assert.strictEqual(up.totalItems, 0);
+      assert(!up.highlightsTitle.includes('STALE OLD WAVE TITLE'), 'P31-14: stale highlightsTitle leaked when totalItems === 0');
+      assert(!up.summary.includes('STALE OLD SUMMARY'), 'P31-14: stale summary leaked when totalItems === 0');
+      assert.deepStrictEqual(up.latestHighlights, []);
+    } finally {
+      fs.rmSync(p31Tmp, { recursive: true, force: true });
+    }
+    ok('Pass-31 P31-13 & P31-14: pre-bumped HTML ?v= sync & empty upcomingUpdates graduation hygiene');
   }
 
   console.log(`\n[fly-edge-server.test] ALL ${passed} TEST GROUPS PASSED!`);

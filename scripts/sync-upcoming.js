@@ -204,9 +204,13 @@ function syncUpcoming(opts) {
   const nowIso = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
   manifest.upcomingUpdates = {
     updatedAt: nowIso,
-    releaseWindow: curated.releaseWindow || 'Queued for Next Build Wave',
-    highlightsTitle: curated.highlightsTitle || '🆕 LATEST STAGED WAVE — NEXT-LEVEL UX, LIVE AUDIO & SUITE HIGHLIGHTS',
-    summary: curated.summary || 'Completed and verified — awaiting next Suite build & Fly.io wave.',
+    releaseWindow: totalItems > 0 ? (curated.releaseWindow || 'Queued for Next Build Wave') : 'Up to Date — All Verified Changes Published',
+    highlightsTitle: totalItems > 0
+      ? (curated.highlightsTitle || '🆕 LATEST STAGED WAVE — NEXT-LEVEL UX, LIVE AUDIO & SUITE HIGHLIGHTS')
+      : 'All verified updates are live in the current published Suite wave.',
+    summary: totalItems > 0
+      ? (curated.summary || 'Completed and verified — awaiting next Suite build & Fly.io wave.')
+      : 'No unbuilt staged updates pending.',
     latestHighlights: totalItems > 0 && Array.isArray(curated.latestHighlights) ? curated.latestHighlights : [],
     totalItems,
     apps: stagedApps
