@@ -1,26 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-26T17:14:50Z",
+  "updatedAt": "2026-12-26T17:40:40Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "f6c98f51cb75",
+      "sha256": "4da426d644b8",
       "sizeMb": "9.72",
       "releaseHistory": [
-        {
-          "seq": 72,
-          "androidVersionCode": 2181,
-          "swBuild": 858,
-          "sha256": "f758def1783a",
-          "sizeMb": "9.02",
-          "updatedAt": "2026-12-13T16:33:26Z",
-          "notes": [
-            "Fix Daylight Vellum theme canvas border-box sizing in design system"
-          ]
-        },
         {
           "seq": 73,
           "androidVersionCode": 2182,
@@ -661,38 +650,38 @@
             "Bundled capture-cuda-sidecar.py, tf-hardware-capture-studio.js, and ll_nam_avx2_trainer.exe into Desktop EXE staging with automatic ll-capv2-rec-* temp cleanup and /capturev2 async hydration",
             "Expanded audit-quartet-release.js to 48 shared modules (including ll_native_amp_selftest.cpp & ll_nam_avx2_trainer.cpp) and restored clean 5-app headless Chromium CDP verification"
           ]
+        },
+        {
+          "seq": 122,
+          "androidVersionCode": 2237,
+          "swBuild": 909,
+          "sha256": "4da426d644b8",
+          "sha256Full": "4da426d644b8665d5d9b8d099710759f0f944fe85b5ded3cd13b09860585061d",
+          "sizeMb": "9.72",
+          "updatedAt": "2026-12-26T17:40:40Z",
+          "notes": [
+            "Added all 20 transitive sibling modules to Desktop EXE ASAR unpack patterns with automated dependency-closure verification for packaged Capture V2, Stem+TAB, and Neural Rig workers",
+            "Synced shared C++17 real-time DSP Spring '63 Reverb-slot isolation and Tier-2 AVX2 full .nam JSON writer across native-audio sources"
+          ]
         }
       ],
-      "releaseSeq": 121,
-      "androidVersionCode": 2236,
-      "swBuild": 908,
-      "updatedAt": "2026-12-26T14:43:04Z",
+      "releaseSeq": 122,
+      "androidVersionCode": 2237,
+      "swBuild": 909,
+      "updatedAt": "2026-12-26T17:40:40Z",
       "whatsNew": [
-        "Bundled capture-cuda-sidecar.py, tf-hardware-capture-studio.js, and ll_nam_avx2_trainer.exe into Desktop EXE staging with automatic ll-capv2-rec-* temp cleanup and /capturev2 async hydration",
-        "Expanded audit-quartet-release.js to 48 shared modules (including ll_native_amp_selftest.cpp & ll_nam_avx2_trainer.cpp) and restored clean 5-app headless Chromium CDP verification"
+        "Added all 20 transitive sibling modules to Desktop EXE ASAR unpack patterns with automated dependency-closure verification for packaged Capture V2, Stem+TAB, and Neural Rig workers",
+        "Synced shared C++17 real-time DSP Spring '63 Reverb-slot isolation and Tier-2 AVX2 full .nam JSON writer across native-audio sources"
       ],
-      "sha256Full": "f6c98f51cb753691557250bb40ab49e227819b4ba6224442ef832fc35ccb656e"
+      "sha256Full": "4da426d644b8665d5d9b8d099710759f0f944fe85b5ded3cd13b09860585061d"
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "55541bff4dc3",
-      "sizeMb": "16.30",
+      "sha256": "e227fc355897",
+      "sizeMb": "16.31",
       "releaseHistory": [
-        {
-          "seq": 56,
-          "androidVersionCode": 2102,
-          "swBuild": 559,
-          "sha256": "bb555a3e0791",
-          "sizeMb": "12.29",
-          "updatedAt": "2026-12-14T08:22:01Z",
-          "notes": [
-            "Focused Pure-Guitar ToneForge Workbench + Direct DrumForge 2.0 Handoff",
-            "Synced Out-of-Process .VST3 / .CLAP Sidecar & Native Host Binary",
-            "Monetization 2.0 Pro Gates & 17-PNG Play Store Media Pack — Aligned Store/Web/Desktop Pro Studio unlock ($19.99 / $49.99 Suite pass) and refreshed all 17 24-bit RGB Store screenshots & Fastlane metadata."
-          ]
-        },
         {
           "seq": 57,
           "androidVersionCode": 2103,
@@ -1350,37 +1339,40 @@
             "Added opt-in Ultra HD 96 kHz ModelVault toggle with live Bright Cap/noon cond5 mapping, Capture V2 audition protection, non-blocking async Live Monitor pre-hydration, and VELLUM DI Looper legibility",
             "Fixed Morph slider drag self-destruction, NativeAmp/Gen-1-2 morph & Physics A/B sync, ToneCapture V2 CUDA/AVX2/JS 5-axis FiLM parity, full 16k/32k native Cab IRs, and VST3/CLAP 24-amp table alignment"
           ]
+        },
+        {
+          "seq": 106,
+          "androidVersionCode": 2159,
+          "swBuild": 610,
+          "sha256": "e227fc355897",
+          "sha256Full": "e227fc355897049df7c917778622e920f100610d391167918f0008aaf69f463a",
+          "sizeMb": "16.31",
+          "updatedAt": "2026-12-26T17:40:40Z",
+          "notes": [
+            "Fixed live Ultra HD 96 kHz streaming across phones, tablets & desktops (manifest 'id' lookup, first-miss byte return, case-insensitive SHA-256 hits, persistent OPFS .meta.json reload cache)",
+            "Lifted VST3/CLAP loadState & loadPresetJson Cab IR caps from 4,096 to 32,768 taps, separated Spring '63 into the Reverb slot preserving Delay, and gated Diff-TS on Authentic physics",
+            "Fixed Tier-2 AVX2 & Tier-3 JS .nam JSON weight truncation, Capture V2 modal audition cleanup & UTF-8 ZIP export, worklet SR/bypass WASM+Diff-TS resets, and Accuracy Lab Kaiser SRC"
+          ]
         }
       ],
-      "releaseSeq": 105,
-      "androidVersionCode": 2158,
-      "swBuild": 609,
-      "updatedAt": "2026-12-26T14:43:04Z",
+      "releaseSeq": 106,
+      "androidVersionCode": 2159,
+      "swBuild": 610,
+      "updatedAt": "2026-12-26T17:40:40Z",
       "whatsNew": [
-        "Fixed .NAMB-HD v2 SET_COND5 375 Hz FiLM ripple, abrupt return-to-noon step, uncentered raw [0,1] wasm_nam_set_cond5 bias, and 48 kHz capture Kaiser polyphase SRC across 44.1/48/96 kHz hosts",
-        "Added opt-in Ultra HD 96 kHz ModelVault toggle with live Bright Cap/noon cond5 mapping, Capture V2 audition protection, non-blocking async Live Monitor pre-hydration, and VELLUM DI Looper legibility",
-        "Fixed Morph slider drag self-destruction, NativeAmp/Gen-1-2 morph & Physics A/B sync, ToneCapture V2 CUDA/AVX2/JS 5-axis FiLM parity, full 16k/32k native Cab IRs, and VST3/CLAP 24-amp table alignment"
+        "Fixed live Ultra HD 96 kHz streaming across phones, tablets & desktops (manifest 'id' lookup, first-miss byte return, case-insensitive SHA-256 hits, persistent OPFS .meta.json reload cache)",
+        "Lifted VST3/CLAP loadState & loadPresetJson Cab IR caps from 4,096 to 32,768 taps, separated Spring '63 into the Reverb slot preserving Delay, and gated Diff-TS on Authentic physics",
+        "Fixed Tier-2 AVX2 & Tier-3 JS .nam JSON weight truncation, Capture V2 modal audition cleanup & UTF-8 ZIP export, worklet SR/bypass WASM+Diff-TS resets, and Accuracy Lab Kaiser SRC"
       ],
-      "sha256Full": "55541bff4dc39bc0ec06596f6abe2f289ee76ee5c2126595b3ea2fe2c0a387e4"
+      "sha256Full": "e227fc355897049df7c917778622e920f100610d391167918f0008aaf69f463a"
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "c7981ee35a2d",
+      "sha256": "9bbbd1711329",
       "sizeMb": "15.68",
       "releaseHistory": [
-        {
-          "seq": 58,
-          "androidVersionCode": 2127,
-          "swBuild": 166,
-          "sha256": "422c8050d1aa",
-          "sizeMb": "11.96",
-          "updatedAt": "2026-12-14T08:22:01Z",
-          "notes": [
-            "Monetization 2.0 Pro Gates & Wave 2 Play Internal Release Sync"
-          ]
-        },
         {
           "seq": 59,
           "androidVersionCode": 2128,
@@ -2012,41 +2004,36 @@
             "Fixed 768x1024 tablet Studio 213 px horizontal overflow keeping the Studio|Classic toggle fully reachable and aligned index.html cache-busting query versions",
             "Added learned 6-basis FiLM conditioning, 96 kHz Kaiser SRC fix, full 16k/32k-tap native Android/WASAPI Cab IR support, and C++17 authentic tone stack & diffTsPre parity to FretForgeLiveAmpWorklet"
           ]
+        },
+        {
+          "seq": 108,
+          "androidVersionCode": 2183,
+          "swBuild": 217,
+          "sha256": "9bbbd1711329",
+          "sha256Full": "9bbbd1711329c4a036117558275666e5b33607308f445a0e3150135188259989",
+          "sizeMb": "15.68",
+          "updatedAt": "2026-12-26T17:40:40Z",
+          "notes": [
+            "Synced native C++17 Spring '63 Reverb-slot isolation (preserving Delay without Plate double-reverb) in FretForge's Android AAudio and Windows WASAPI live amp engines"
+          ]
         }
       ],
-      "releaseSeq": 107,
-      "androidVersionCode": 2182,
-      "swBuild": 216,
-      "updatedAt": "2026-12-26T14:43:04Z",
+      "releaseSeq": 108,
+      "androidVersionCode": 2183,
+      "swBuild": 217,
+      "updatedAt": "2026-12-26T17:40:40Z",
       "whatsNew": [
-        "Fixed 768x1024 tablet Studio 213 px horizontal overflow keeping the Studio|Classic toggle fully reachable and aligned index.html cache-busting query versions",
-        "Added learned 6-basis FiLM conditioning, 96 kHz Kaiser SRC fix, full 16k/32k-tap native Android/WASAPI Cab IR support, and C++17 authentic tone stack & diffTsPre parity to FretForgeLiveAmpWorklet"
+        "Synced native C++17 Spring '63 Reverb-slot isolation (preserving Delay without Plate double-reverb) in FretForge's Android AAudio and Windows WASAPI live amp engines"
       ],
-      "sha256Full": "c7981ee35a2d1622dfc034691160e83a276ec1145d17118037deff6b48b4fc45"
+      "sha256Full": "9bbbd1711329c4a036117558275666e5b33607308f445a0e3150135188259989"
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "65f70f1a2a41",
+      "sha256": "559dd5812fb5",
       "sizeMb": "13.36",
       "releaseHistory": [
-        {
-          "seq": 50,
-          "androidVersionCode": 2101,
-          "swBuild": 123,
-          "sha256": "bfc5604275a9",
-          "sizeMb": "11.24",
-          "updatedAt": "2026-12-13T02:20:35Z",
-          "notes": [
-            "Add declarative store rolloutConfig presets & refresh Fastlane release notes and 24-bit RGB store screenshots",
-            "Add Sustain Gate pill/slider, maximized rotor display, armed 12th-fret intonation capture & staged Suite crossover/Garage updates",
-            "Sync 3-mode QR Share (Wi-Fi/Cellular/Bluetooth) & companion suite updates",
-            "Suite: LLabsSTUDIO replaces EarForge (shared modules, store config, Android package queries)",
-            "Clean up Settings dropdown, add Phone/Tablet & Theme visual quick pills & remove top-row Setlist pill",
-            "Surface CPU/GPU hardware accelerator switch in Top Bezel, Studio Menu & Vellum modal"
-          ]
-        },
         {
           "seq": 51,
           "androidVersionCode": 2109,
@@ -2650,16 +2637,28 @@
           "notes": [
             "Synced 48-module shared C++17 real-time DSP header, full 16k/32k-tap Android AAudio Cab IR support, and async /capturev2 Omnibox module loader across the 5-app Suite"
           ]
+        },
+        {
+          "seq": 100,
+          "androidVersionCode": 2167,
+          "swBuild": 173,
+          "sha256": "559dd5812fb5",
+          "sha256Full": "559dd5812fb56b2989ce4738816fc2fcb955cf9320afaa6baa95ef358b64728b",
+          "sizeMb": "13.36",
+          "updatedAt": "2026-12-26T17:40:40Z",
+          "notes": [
+            "Synced 48-module shared C++17 real-time DSP header with Spring '63 Reverb-slot isolation across the 5-app LuthierLabs Suite"
+          ]
         }
       ],
-      "releaseSeq": 99,
-      "androidVersionCode": 2166,
-      "swBuild": 172,
-      "updatedAt": "2026-12-26T14:43:04Z",
+      "releaseSeq": 100,
+      "androidVersionCode": 2167,
+      "swBuild": 173,
+      "updatedAt": "2026-12-26T17:40:40Z",
       "whatsNew": [
-        "Synced 48-module shared C++17 real-time DSP header, full 16k/32k-tap Android AAudio Cab IR support, and async /capturev2 Omnibox module loader across the 5-app Suite"
+        "Synced 48-module shared C++17 real-time DSP header with Spring '63 Reverb-slot isolation across the 5-app LuthierLabs Suite"
       ],
-      "sha256Full": "65f70f1a2a4185f0d6cde51a6f1a546235bd0a37f404f54e17de3ec2c3d2715a"
+      "sha256Full": "559dd5812fb56b2989ce4738816fc2fcb955cf9320afaa6baa95ef358b64728b"
     },
     "EARFORGE": {
       "version": "1.1.0",
@@ -2668,8 +2667,8 @@
       "retiredNote": "EarForge now lives inside FretForge as the Ear Gym.",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "c7981ee35a2d",
-      "sha256Full": "c7981ee35a2d1622dfc034691160e83a276ec1145d17118037deff6b48b4fc45",
+      "sha256": "9bbbd1711329",
+      "sha256Full": "9bbbd1711329c4a036117558275666e5b33607308f445a0e3150135188259989",
       "sizeMb": "15.68",
       "releaseHistory": [
         {
@@ -3188,30 +3187,17 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "0126e6ad6391",
+      "sha256": "35533f65bbe3",
       "sizeMb": "17.12",
-      "releaseSeq": 58,
-      "androidVersionCode": 2067,
-      "swBuild": 61,
-      "updatedAt": "2026-12-26T14:43:04Z",
+      "releaseSeq": 59,
+      "androidVersionCode": 2068,
+      "swBuild": 62,
+      "updatedAt": "2026-12-26T17:40:40Z",
       "whatsNew": [
-        "Mirrored all ToneForge Pass 31 DSP, Ultra HD 96 kHz .NAMB-HD v2 worklet SRC/FiLM, Morph/Physics A/B sync, async Live Monitor hydration, and ToneCapture V2 fixes byte-identically",
-        "Lifted Android AAudio and Windows WASAPI/Electron Cab IR limits to full 16,384/32,768 taps with single-owner C++17 differential RC tone stacks and explicit diffTsPre routing"
+        "Mirrored all ToneForge Pass 32 Ultra HD 96 kHz manifest/OPFS caching, Capture V2 .nam/UTF-8 ZIP/audition, and live worklet SR/bypass ring reset fixes byte-identically",
+        "Synced native C++17 Spring '63 Reverb-slot isolation (preserving Delay without Plate double-reverb) across Android AAudio and Windows WASAPI engines"
       ],
       "releaseHistory": [
-        {
-          "seq": 9,
-          "androidVersionCode": 2011,
-          "swBuild": 11,
-          "sha256": "0ce151b93654",
-          "sizeMb": "13.11",
-          "updatedAt": "2026-12-14T08:22:01Z",
-          "notes": [
-            "Windows Desktop Out-of-Process .VST3 / .CLAP Third-Party Plugin Host (ll-vst-host-x64.exe)",
-            "Docked DrumForge 2.0 DAW Workstation, 6-Stem Multi-Out Explosion & Song Arranger",
-            "Monetization 2.0 Pro Gates & 17-PNG Play Store Media Pack"
-          ]
-        },
         {
           "seq": 10,
           "androidVersionCode": 2012,
@@ -3848,9 +3834,22 @@
             "Mirrored all ToneForge Pass 31 DSP, Ultra HD 96 kHz .NAMB-HD v2 worklet SRC/FiLM, Morph/Physics A/B sync, async Live Monitor hydration, and ToneCapture V2 fixes byte-identically",
             "Lifted Android AAudio and Windows WASAPI/Electron Cab IR limits to full 16,384/32,768 taps with single-owner C++17 differential RC tone stacks and explicit diffTsPre routing"
           ]
+        },
+        {
+          "seq": 59,
+          "androidVersionCode": 2068,
+          "swBuild": 62,
+          "sha256": "35533f65bbe3",
+          "sha256Full": "35533f65bbe3d912bd1ee7470f3e7a1b403a962a6580421883d96379f126f6dd",
+          "sizeMb": "17.12",
+          "updatedAt": "2026-12-26T17:40:40Z",
+          "notes": [
+            "Mirrored all ToneForge Pass 32 Ultra HD 96 kHz manifest/OPFS caching, Capture V2 .nam/UTF-8 ZIP/audition, and live worklet SR/bypass ring reset fixes byte-identically",
+            "Synced native C++17 Spring '63 Reverb-slot isolation (preserving Delay without Plate double-reverb) across Android AAudio and Windows WASAPI engines"
+          ]
         }
       ],
-      "sha256Full": "0126e6ad6391a4599f32aebfdc92974e534c098b7c821013681f1d83796f22ad"
+      "sha256Full": "35533f65bbe3d912bd1ee7470f3e7a1b403a962a6580421883d96379f126f6dd"
     },
     "SOUNDFORGE_EQ": {
       "version": "1.0.0",
@@ -3859,8 +3858,8 @@
       "retiredNote": "SoundForge EQ has been rebranded to LuthierEQ (/luthiereq/).",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierEQ-v1.0.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#luthiereq",
-      "sha256": "2bfcc2be472e",
-      "sizeMb": "3.47",
+      "sha256": "c15efebb5535",
+      "sizeMb": "3.50",
       "releaseSeq": 1,
       "androidVersionCode": 1,
       "swBuild": 2,
@@ -3886,20 +3885,20 @@
           ]
         }
       ],
-      "sha256Full": "2bfcc2be472e0d8161257d53acdd57a0d3b48e6cb15d61edfb4adf9bed0959ec"
+      "sha256Full": "c15efebb55354528aaad5c6640ad1dbaa747b2fe477694d0412e3bbf776c5383"
     },
     "LUTHIER_EQ": {
       "version": "1.0.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierEQ-v1.0.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#luthiereq",
-      "sha256": "2bfcc2be472e",
-      "sizeMb": "3.47",
-      "releaseSeq": 4,
-      "androidVersionCode": 2,
-      "swBuild": 6,
-      "updatedAt": "2026-12-22T17:04:55Z",
+      "sha256": "c15efebb5535",
+      "sizeMb": "3.50",
+      "releaseSeq": 5,
+      "androidVersionCode": 3,
+      "swBuild": 7,
+      "updatedAt": "2026-12-26T17:40:40Z",
       "whatsNew": [
-        "Morpher Race, Auto-Preamp Headroom, Android Bridge Listeners & WAV Watermark Sync"
+        "Fixed 768x1024 tablet Studio 12 px #sf-chain-out overflow, updated headless Chromium Studio/Classic verification, and rebuilt signed Beta APK (vc3 / sw v7) in sync with Fly.io PWA"
       ],
       "releaseHistory": [
         {
@@ -3954,39 +3953,40 @@
           "notes": [
             "Morpher Race, Auto-Preamp Headroom, Android Bridge Listeners & WAV Watermark Sync"
           ]
+        },
+        {
+          "seq": 5,
+          "androidVersionCode": 3,
+          "swBuild": 7,
+          "sha256": "c15efebb5535",
+          "sha256Full": "c15efebb55354528aaad5c6640ad1dbaa747b2fe477694d0412e3bbf776c5383",
+          "sizeMb": "3.50",
+          "updatedAt": "2026-12-26T17:40:40Z",
+          "notes": [
+            "Fixed 768x1024 tablet Studio 12 px #sf-chain-out overflow, updated headless Chromium Studio/Classic verification, and rebuilt signed Beta APK (vc3 / sw v7) in sync with Fly.io PWA"
+          ]
         }
       ],
-      "sha256Full": "2bfcc2be472e0d8161257d53acdd57a0d3b48e6cb15d61edfb4adf9bed0959ec"
+      "sha256Full": "c15efebb55354528aaad5c6640ad1dbaa747b2fe477694d0412e3bbf776c5383"
     }
   },
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 92,
+      "seq": 93,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "fbfc74333f4a",
-      "sizeMb": "100.74",
-      "updatedAt": "2026-12-26T14:43:04Z",
+      "sha256": "c6866011f1de",
+      "sizeMb": "100.80",
+      "updatedAt": "2026-12-26T17:40:40Z",
       "notes": [
-        "Mirrored all ToneForge Pass 31 DSP, Ultra HD 96 kHz .NAMB-HD v2 worklet SRC/FiLM, Morph/Physics A/B sync, async Live Monitor hydration, and ToneCapture V2 fixes byte-identically",
-        "Synced 48-module shared C++17 real-time DSP header, full 16k/32k-tap Android AAudio Cab IR support, and async /capturev2 Omnibox module loader across the 5-app Suite",
-        "Fixed 768x1024 tablet Studio 213 px horizontal overflow keeping the Studio|Classic toggle fully reachable and aligned index.html cache-busting query versions",
-        "Fixed .NAMB-HD v2 SET_COND5 375 Hz FiLM ripple, abrupt return-to-noon step, uncentered raw [0,1] wasm_nam_set_cond5 bias, and 48 kHz capture Kaiser polyphase SRC across 44.1/48/96 kHz hosts",
-        "Bundled capture-cuda-sidecar.py, tf-hardware-capture-studio.js, and ll_nam_avx2_trainer.exe into Desktop EXE staging with automatic ll-capv2-rec-* temp cleanup and /capturev2 async hydration"
+        "Mirrored all ToneForge Pass 32 Ultra HD 96 kHz manifest/OPFS caching, Capture V2 .nam/UTF-8 ZIP/audition, and live worklet SR/bypass ring reset fixes byte-identically",
+        "Synced 48-module shared C++17 real-time DSP header with Spring '63 Reverb-slot isolation across the 5-app LuthierLabs Suite",
+        "Synced native C++17 Spring '63 Reverb-slot isolation (preserving Delay without Plate double-reverb) in FretForge's Android AAudio and Windows WASAPI live amp engines",
+        "Fixed live Ultra HD 96 kHz streaming across phones, tablets & desktops (manifest 'id' lookup, first-miss byte return, case-insensitive SHA-256 hits, persistent OPFS .meta.json reload cache)",
+        "Added all 20 transitive sibling modules to Desktop EXE ASAR unpack patterns with automated dependency-closure verification for packaged Capture V2, Stem+TAB, and Neural Rig workers"
       ],
       "releaseHistory": [
-        {
-          "seq": 43,
-          "version": "1.1.0",
-          "sha256": "4585d04c4c5c",
-          "sizeMb": "91.78",
-          "updatedAt": "2026-12-13T16:33:26Z",
-          "notes": [
-            "Fix Daylight Vellum theme canvas border-box sizing in design system",
-            "Restore 1-tap Report Bug in Pure Stage, add real-guitar green-lock hysteresis & fix Vellum canvas drift"
-          ]
-        },
         {
           "seq": 44,
           "version": "1.1.0",
@@ -4675,168 +4675,44 @@
             "Fixed .NAMB-HD v2 SET_COND5 375 Hz FiLM ripple, abrupt return-to-noon step, uncentered raw [0,1] wasm_nam_set_cond5 bias, and 48 kHz capture Kaiser polyphase SRC across 44.1/48/96 kHz hosts",
             "Bundled capture-cuda-sidecar.py, tf-hardware-capture-studio.js, and ll_nam_avx2_trainer.exe into Desktop EXE staging with automatic ll-capv2-rec-* temp cleanup and /capturev2 async hydration"
           ]
+        },
+        {
+          "seq": 93,
+          "version": "1.1.0",
+          "sha256": "c6866011f1de",
+          "sha256Full": "c6866011f1deeaeded607e840a825c2c73319ef4f522b4ea9b9092e103a28146",
+          "sizeMb": "100.80",
+          "updatedAt": "2026-12-26T17:40:40Z",
+          "notes": [
+            "Mirrored all ToneForge Pass 32 Ultra HD 96 kHz manifest/OPFS caching, Capture V2 .nam/UTF-8 ZIP/audition, and live worklet SR/bypass ring reset fixes byte-identically",
+            "Synced 48-module shared C++17 real-time DSP header with Spring '63 Reverb-slot isolation across the 5-app LuthierLabs Suite",
+            "Synced native C++17 Spring '63 Reverb-slot isolation (preserving Delay without Plate double-reverb) in FretForge's Android AAudio and Windows WASAPI live amp engines",
+            "Fixed live Ultra HD 96 kHz streaming across phones, tablets & desktops (manifest 'id' lookup, first-miss byte return, case-insensitive SHA-256 hits, persistent OPFS .meta.json reload cache)",
+            "Added all 20 transitive sibling modules to Desktop EXE ASAR unpack patterns with automated dependency-closure verification for packaged Capture V2, Stem+TAB, and Neural Rig workers"
+          ]
         }
       ],
-      "sha256Full": "fbfc74333f4a564654f3e849d1111a82bf67934b975f32302d605be3e004488f"
+      "sha256Full": "c6866011f1deeaeded607e840a825c2c73319ef4f522b4ea9b9092e103a28146"
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-26T17:14:50Z",
-    "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "PASS 32 PRODUCTION HARDENING: ULTRA 96 kHz LIVE STREAMING & OPFS, VST3 32K IR SESSION SAVE, DESKTOP ASAR CLOSURE & SPRING '63 FX",
-    "summary": "Fixes all 10 verified Pass 32 defects plus 4 review edge cases across the 5-app Suite, standalone LuthierEQ, and Desktop/VST3 builds: live Fly.io Ultra HD 96 kHz manifest 'id' parsing + first-miss bytes + persistent OPFS reload caching on mobile & desktop, VST3/CLAP 32,768-tap Cab IR session save/reload, complete 20-module Desktop ASAR unpack closure, non-truncated Tier-2 AVX2 & Tier-3 JS .nam exports, Capture V2 audition modal cleanup & UTF-8 ZIP export, Spring '63 Delay/Reverb slot isolation, live worklet SR/bypass ring resets, Accuracy Lab general Kaiser SRC, and standalone LuthierEQ APK v7 auto-rebuild.",
-    "latestHighlights": [
-      "ToneForge & LLabsSTUDIO Ultra HD 96 kHz: Fixed live manifest 'id' lookup (eliminating mobile/tablet 404s), first-time cache-miss byte return, case-insensitive SHA-256 cache hits, and persistent OPFS .meta.json reload storage",
-      "VST3/CLAP, Native C++17 & ToneCapture V2: Lifted plugin loadState/loadPresetJson Cab IR caps to full 32,768 taps, separated Spring '63 into the Reverb slot while preserving Delay, gated Diff-TS on Authentic physics, emitted full spec-valid .nam JSON from Tier-2 AVX2 & Tier-3 JS, and UTF-8 encoded Accuracy Lab ZIP exports",
-      "Desktop & Beta Hub: Added all 20 transitive sibling modules to Desktop ASAR unpack patterns, reset .NAMB-HD v2 WASM & Diff-TS states cleanly on SR/bypass changes, and enabled automatic monotonic LuthierEQ APK rebuilds during Release Wave"
-    ],
-    "totalItems": 10,
-    "apps": {
-      "TONEFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "0a3d778",
-            "dateIso": "2026-12-26T10:14:48-07:00",
-            "subject": "fix(pass32): Ultra 96kHz manifest/OPFS, VST3 32k IR loadState, Spring '63 slot, full .nam & UTF-8 ZIP"
-          }
-        ],
-        "publishedSwBuild": 609,
-        "targetSwBuild": 610,
-        "updatedAt": "2026-12-26T10:14:48-07:00",
-        "items": [
-          {
-            "tag": "",
-            "title": "Fixed live Ultra HD 96 kHz streaming across phones, tablets & desktops (manifest 'id' lookup, first-miss byte return, case-insensitive SHA-256 hits, persistent OPFS .meta.json reload cache)",
-            "detail": ""
-          },
-          {
-            "tag": "",
-            "title": "Lifted VST3/CLAP loadState & loadPresetJson Cab IR caps from 4,096 to 32,768 taps, separated Spring '63 into the Reverb slot preserving Delay, and gated Diff-TS on Authentic physics",
-            "detail": ""
-          },
-          {
-            "tag": "",
-            "title": "Fixed Tier-2 AVX2 & Tier-3 JS .nam JSON weight truncation, Capture V2 modal audition cleanup & UTF-8 ZIP export, worklet SR/bypass WASM+Diff-TS resets, and Accuracy Lab Kaiser SRC",
-            "detail": ""
-          }
-        ]
-      },
-      "FRETFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "7f26396",
-            "dateIso": "2026-12-26T10:14:48-07:00",
-            "subject": "chore(sync): Pass 32 C++17 Spring '63 Reverb-slot isolation & native amp selftest parity"
-          }
-        ],
-        "publishedSwBuild": 216,
-        "targetSwBuild": 217,
-        "updatedAt": "2026-12-26T10:14:48-07:00",
-        "items": [
-          {
-            "tag": "",
-            "title": "Synced native C++17 Spring '63 Reverb-slot isolation (preserving Delay without Plate double-reverb) in FretForge's Android AAudio and Windows WASAPI live amp engines",
-            "detail": ""
-          }
-        ]
-      },
-      "GUITARFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "3be50c1",
-            "dateIso": "2026-12-26T10:14:49-07:00",
-            "subject": "fix(pass32): 20-module Desktop ASAR unpack closure, C++17 Spring '63 slot & AVX2 full .nam JSON"
-          }
-        ],
-        "publishedSwBuild": 908,
-        "targetSwBuild": 909,
-        "updatedAt": "2026-12-26T10:14:49-07:00",
-        "items": [
-          {
-            "tag": "",
-            "title": "Added all 20 transitive sibling modules to Desktop EXE ASAR unpack patterns with automated dependency-closure verification for packaged Capture V2, Stem+TAB, and Neural Rig workers",
-            "detail": ""
-          },
-          {
-            "tag": "",
-            "title": "Synced shared C++17 real-time DSP Spring '63 Reverb-slot isolation and Tier-2 AVX2 full .nam JSON writer across native-audio sources",
-            "detail": ""
-          }
-        ]
-      },
-      "PRECISION_STROBE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "3c39ea3",
-            "dateIso": "2026-12-26T10:14:48-07:00",
-            "subject": "chore(sync): Pass 32 shared C++17 real-time DSP Spring '63 Reverb-slot isolation"
-          }
-        ],
-        "publishedSwBuild": 172,
-        "targetSwBuild": 173,
-        "updatedAt": "2026-12-26T10:14:48-07:00",
-        "items": [
-          {
-            "tag": "",
-            "title": "Synced 48-module shared C++17 real-time DSP header with Spring '63 Reverb-slot isolation across the 5-app LuthierLabs Suite",
-            "detail": ""
-          }
-        ]
-      },
-      "LLABS_STUDIO": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "bebfd85",
-            "dateIso": "2026-12-26T10:14:48-07:00",
-            "subject": "chore(mirror): sync ToneForge Pass 32 Ultra 96kHz OPFS, Capture V2, worklet SR/bypass & Spring '63 fixes"
-          }
-        ],
-        "publishedSwBuild": 61,
-        "targetSwBuild": 62,
-        "updatedAt": "2026-12-26T10:14:48-07:00",
-        "items": [
-          {
-            "tag": "",
-            "title": "Mirrored all ToneForge Pass 32 Ultra HD 96 kHz manifest/OPFS caching, Capture V2 .nam/UTF-8 ZIP/audition, and live worklet SR/bypass ring reset fixes byte-identically",
-            "detail": ""
-          },
-          {
-            "tag": "",
-            "title": "Synced native C++17 Spring '63 Reverb-slot isolation (preserving Delay without Plate double-reverb) across Android AAudio and Windows WASAPI engines",
-            "detail": ""
-          }
-        ]
-      },
-      "LUTHIER_EQ": {
-        "commitsAhead": 0,
-        "commits": [],
-        "publishedSwBuild": 6,
-        "targetSwBuild": 7,
-        "updatedAt": "2026-12-26T17:14:50Z",
-        "items": [
-          {
-            "tag": "",
-            "title": "Fixed 768x1024 tablet Studio 12 px #sf-chain-out overflow, updated headless Chromium Studio/Classic verification, and rebuilt signed Beta APK (vc3 / sw v7) in sync with Fly.io PWA",
-            "detail": ""
-          }
-        ]
-      }
-    }
+    "updatedAt": "2026-12-26T17:40:41Z",
+    "releaseWindow": "Up to Date — All Verified Changes Published",
+    "highlightsTitle": "All verified updates are live in the current published Suite wave.",
+    "summary": "No unbuilt staged updates pending.",
+    "latestHighlights": [],
+    "totalItems": 0,
+    "apps": {}
   },
   "plugins": {
     "win": {
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "5f8a2ded8ae2",
-      "sha256Full": "5f8a2ded8ae24a3d7ef08f327fbd0400e21d7b0504e5c98f789db8121fa6b860",
+      "sha256": "d412185b6a30",
+      "sha256Full": "d412185b6a3089d32d5b340d938eba7438b98ac38f1a8e233733d522a0808930",
       "sizeMb": "0.66",
-      "updatedAt": "2026-12-26T14:43:04Z"
+      "updatedAt": "2026-12-26T17:40:40Z"
     },
     "mac": {
       "version": "2.1.0",
