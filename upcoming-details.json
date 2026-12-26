@@ -1,5 +1,34 @@
 {
   "releaseWindow": "Queued for Next Build Wave",
-  "latestHighlights": [],
-  "apps": {}
+  "highlightsTitle": "PASS 32 PRODUCTION HARDENING: ULTRA 96 kHz LIVE STREAMING & OPFS, VST3 32K IR SESSION SAVE, DESKTOP ASAR CLOSURE & SPRING '63 FX",
+  "summary": "Fixes all 10 verified Pass 32 defects plus 4 review edge cases across the 5-app Suite, standalone LuthierEQ, and Desktop/VST3 builds: live Fly.io Ultra HD 96 kHz manifest 'id' parsing + first-miss bytes + persistent OPFS reload caching on mobile & desktop, VST3/CLAP 32,768-tap Cab IR session save/reload, complete 20-module Desktop ASAR unpack closure, non-truncated Tier-2 AVX2 & Tier-3 JS .nam exports, Capture V2 audition modal cleanup & UTF-8 ZIP export, Spring '63 Delay/Reverb slot isolation, live worklet SR/bypass ring resets, Accuracy Lab general Kaiser SRC, and standalone LuthierEQ APK v7 auto-rebuild.",
+  "latestHighlights": [
+    "ToneForge & LLabsSTUDIO Ultra HD 96 kHz: Fixed live manifest 'id' lookup (eliminating mobile/tablet 404s), first-time cache-miss byte return, case-insensitive SHA-256 cache hits, and persistent OPFS .meta.json reload storage",
+    "VST3/CLAP, Native C++17 & ToneCapture V2: Lifted plugin loadState/loadPresetJson Cab IR caps to full 32,768 taps, separated Spring '63 into the Reverb slot while preserving Delay, gated Diff-TS on Authentic physics, emitted full spec-valid .nam JSON from Tier-2 AVX2 & Tier-3 JS, and UTF-8 encoded Accuracy Lab ZIP exports",
+    "Desktop & Beta Hub: Added all 20 transitive sibling modules to Desktop ASAR unpack patterns, reset .NAMB-HD v2 WASM & Diff-TS states cleanly on SR/bypass changes, and enabled automatic monotonic LuthierEQ APK rebuilds during Release Wave"
+  ],
+  "apps": {
+    "TONEFORGE": [
+      "Fixed live Ultra HD 96 kHz streaming across phones, tablets & desktops (manifest 'id' lookup, first-miss byte return, case-insensitive SHA-256 hits, persistent OPFS .meta.json reload cache)",
+      "Lifted VST3/CLAP loadState & loadPresetJson Cab IR caps from 4,096 to 32,768 taps, separated Spring '63 into the Reverb slot preserving Delay, and gated Diff-TS on Authentic physics",
+      "Fixed Tier-2 AVX2 & Tier-3 JS .nam JSON weight truncation, Capture V2 modal audition cleanup & UTF-8 ZIP export, worklet SR/bypass WASM+Diff-TS resets, and Accuracy Lab Kaiser SRC"
+    ],
+    "LLABS_STUDIO": [
+      "Mirrored all ToneForge Pass 32 Ultra HD 96 kHz manifest/OPFS caching, Capture V2 .nam/UTF-8 ZIP/audition, and live worklet SR/bypass ring reset fixes byte-identically",
+      "Synced native C++17 Spring '63 Reverb-slot isolation (preserving Delay without Plate double-reverb) across Android AAudio and Windows WASAPI engines"
+    ],
+    "FRETFORGE": [
+      "Synced native C++17 Spring '63 Reverb-slot isolation (preserving Delay without Plate double-reverb) in FretForge's Android AAudio and Windows WASAPI live amp engines"
+    ],
+    "PRECISION_STROBE": [
+      "Synced 48-module shared C++17 real-time DSP header with Spring '63 Reverb-slot isolation across the 5-app LuthierLabs Suite"
+    ],
+    "GUITARFORGE": [
+      "Added all 20 transitive sibling modules to Desktop EXE ASAR unpack patterns with automated dependency-closure verification for packaged Capture V2, Stem+TAB, and Neural Rig workers",
+      "Synced shared C++17 real-time DSP Spring '63 Reverb-slot isolation and Tier-2 AVX2 full .nam JSON writer across native-audio sources"
+    ],
+    "LUTHIER_EQ": [
+      "Fixed 768x1024 tablet Studio 12 px #sf-chain-out overflow, updated headless Chromium Studio/Classic verification, and rebuilt signed Beta APK (vc3 / sw v7) in sync with Fly.io PWA"
+    ]
+  }
 }

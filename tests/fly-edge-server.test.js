@@ -40,6 +40,9 @@ const {
   resolveWavePlayTargets,
   buildLocalSuiteBuilderArgs,
   buildWavePlayPublishCalls,
+  inspectStandaloneLuthierEqApk,
+  buildStandaloneLuthierEqRebuildPlan,
+  rebuildStandaloneLuthierEqApk,
   stageStandaloneLuthierEqApk,
   buildReleaseNotesMap,
   graduatePublishedUpcomingDetails
@@ -2703,6 +2706,123 @@ async function runTests() {
       fs.rmSync(p31Tmp, { recursive: true, force: true });
     }
     ok('Pass-31 P31-13 & P31-14: pre-bumped HTML ?v= sync & empty upcomingUpdates graduation hygiene');
+
+    // Pass 32 P32-06: Standalone LuthierEQ swBuild > pubSwBuild detection, monotonic --version-code rebuild & --dry-run safety
+    const p32Tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'll-p32-leq-'));
+    try {
+      const fakeProjects = path.join(p32Tmp, 'projects');
+      const fakeLeq = path.join(fakeProjects, 'LuthierEQ');
+      fs.mkdirSync(path.join(fakeLeq, 'scripts'), { recursive: true });
+      fs.mkdirSync(path.join(fakeLeq, 'dist-release'), { recursive: true });
+      fs.writeFileSync(path.join(fakeLeq, 'sw.js'), "const CACHE_NAME = 'luthiereq-v7';\n", 'utf8');
+      fs.writeFileSync(path.join(fakeLeq, 'scripts', 'sync-www.js'), '// stub\n', 'utf8');
+      fs.writeFileSync(path.join(fakeLeq, 'scripts', 'build-apk.js'), '// stub\n', 'utf8');
+      const staleApkPath = path.join(fakeLeq, 'dist-release', 'LuthierEQ-v1.0.0.apk');
+      const staleApkBuf = buildFakeApkBuffer({ versionCode: 2, swBuild: 6, tag: 'leq-v6-stale' });
+      fs.writeFileSync(staleApkPath, staleApkBuf);
+      const staleShaFull = crypto.createHash('sha256').update(staleApkBuf).digest('hex');
+
+      const p32ManPath = path.join(p32Tmp, 'manifest.json');
+      const p32DetailsPath = path.join(p32Tmp, 'upcoming-details.json');
+      const p32Man = {
+        schema: 'luthierlabs-beta-manifest/v1',
+        updatedAt: '2026-12-26T00:00:00Z',
+        apps: {
+          LUTHIER_EQ: {
+            version: '1.0.0',
+            apkUrl: 'https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierEQ-v1.0.0.apk',
+            sha256: staleShaFull.slice(0, 12),
+            sha256Full: staleShaFull,
+            sizeMb: '0.01',
+            releaseSeq: 4,
+            androidVersionCode: 2,
+            swBuild: 6,
+            updatedAt: '2026-12-22T17:04:55Z',
+            releaseHistory: [{ seq: 4, androidVersionCode: 2, swBuild: 6, sha256: staleShaFull.slice(0, 12), sizeMb: '0.01', updatedAt: '2026-12-22T17:04:55Z', notes: ['v6'] }]
+          }
+        },
+        upcomingUpdates: { totalItems: 1, apps: { LUTHIER_EQ: { targetSwBuild: 7, items: [{ title: 'sw7' }] } } }
+      };
+      fs.writeFileSync(p32ManPath, JSON.stringify(p32Man, null, 2));
+      fs.writeFileSync(p32DetailsPath, JSON.stringify({ apps: { LUTHIER_EQ: [{ title: 'v7' }] } }, null, 2));
+
+      // 1. Detect localSwBuild (7) > pubSwBuild (6) with stale vc2/sw6 APK
+      const insp = inspectStandaloneLuthierEqApk(p32Man, { projectsDir: fakeProjects });
+      assert.strictEqual(insp.exists, true);
+      assert.strictEqual(insp.needsRebuild, true, 'P32-06: must flag needsRebuild when LuthierEQ/sw.js (v7) > pubSwBuild (v6)');
+      assert.strictEqual(insp.reason, 'sw-bumped-rebuild');
+      assert.strictEqual(insp.localSwBuild, 7);
+      assert.strictEqual(insp.pubSwBuild, 6);
+      assert.strictEqual(insp.nextVersionCode, 3, 'P32-06: nextVersionCode must be monotonic curVc + 1 = 3');
+
+      // 2. --dry-run safety: zero commands executed, on-disk APK byte-identical
+      const dryExecCalls = [];
+      const dryRes = rebuildStandaloneLuthierEqApk(p32Man, {
+        projectsDir: fakeProjects,
+        dryRun: true,
+        execImpl: (...args) => { dryExecCalls.push(args); }
+      });
+      assert.strictEqual(dryRes.dryRun, true);
+      assert.strictEqual(dryRes.rebuilt, false);
+      assert.strictEqual(dryRes.wouldRebuild, true);
+      assert.strictEqual(dryExecCalls.length, 0, 'P32-06: --dry-run must execute zero build commands');
+      assert(fs.readFileSync(staleApkPath).equals(staleApkBuf), 'P32-06: --dry-run must not mutate on-disk APK');
+      assert.deepStrictEqual(
+        dryRes.plan.buildCmd.args.slice(-3),
+        ['--beta', '--version-code', '3'],
+        'P32-06: rebuild plan must pass --beta --version-code 3'
+      );
+
+      // 2b. Fail loudly if build script exits 0 without actually updating the stale APK (prevents silent skip!)
+      assert.throws(() => {
+        rebuildStandaloneLuthierEqApk(p32Man, {
+          projectsDir: fakeProjects,
+          dryRun: false,
+          quiet: true,
+          execImpl: () => { /* no-op leaves stale vc2/sw6 APK on disk */ }
+        });
+      }, /still stale/i, 'P32-06: rebuildStandaloneLuthierEqApk() must throw if rebuilt APK remains stale');
+
+      // 3. Real rebuild invocation passes --beta --version-code 3, passes detectApkDowngrade(), stages cleanly & graduates upcomingUpdates to 0
+      const liveExecCalls = [];
+      const rebuilt = rebuildStandaloneLuthierEqApk(p32Man, {
+        projectsDir: fakeProjects,
+        dryRun: false,
+        quiet: true,
+        execImpl: (bin, args) => {
+          liveExecCalls.push({ bin, args });
+          const vcFlagIdx = args.indexOf('--version-code');
+          if (vcFlagIdx >= 0) {
+            const passedVc = parseInt(args[vcFlagIdx + 1], 10);
+            fs.writeFileSync(staleApkPath, buildFakeApkBuffer({ versionCode: passedVc, swBuild: 7, tag: 'leq-v7-rebuilt' }));
+          }
+        }
+      });
+      assert.strictEqual(liveExecCalls.length, 2, 'P32-06: rebuild must invoke sync:www then build-apk.js');
+      assert(liveExecCalls[0].args[0].endsWith('sync-www.js'));
+      assert.deepStrictEqual(liveExecCalls[1].args.slice(-3), ['--beta', '--version-code', '3']);
+      assert.strictEqual(rebuilt.rebuilt, true);
+      assert.strictEqual(rebuilt.after.isNewer, true);
+      assert.strictEqual(rebuilt.after.needsRebuild, false);
+      assert.strictEqual(rebuilt.after.info.androidVersionCode, 3);
+      assert.strictEqual(rebuilt.after.info.swBuild, 7);
+      assert.strictEqual(detectApkDowngrade(p32Man.apps.LUTHIER_EQ, rebuilt.after.info), null,
+        'P32-06: rebuilt vc3/sw7 APK must pass detectApkDowngrade()');
+
+      const stgDir = path.join(p32Tmp, 'staged');
+      const stg = stageStandaloneLuthierEqApk(stgDir, p32Man, { projectsDir: fakeProjects });
+      assert.strictEqual(stg.staged, true);
+
+      // Update manifest with rebuilt APK & graduate -> syncUpcoming() must reach totalItems === 0!
+      applyApkInfoToApp(p32Man.apps.LUTHIER_EQ, rebuilt.after.info, ['LuthierEQ v7 rebuild']);
+      fs.writeFileSync(p32ManPath, JSON.stringify(p32Man, null, 2));
+      graduatePublishedUpcomingDetails(new Set(['LUTHIER_EQ']), p32DetailsPath);
+      const afterUp = syncUpcoming({ manifestPath: p32ManPath, detailsPath: p32DetailsPath, projectsDir: fakeProjects, write: true, quiet: true });
+      assert.strictEqual(afterUp.totalItems, 0, 'P32-06: After rebuilding & publishing LuthierEQ vc3/sw7, upcomingUpdates.totalItems must be 0');
+    } finally {
+      fs.rmSync(p32Tmp, { recursive: true, force: true });
+    }
+    ok('Pass-32 P32-06: Standalone LuthierEQ swBuild > pubSwBuild detection, monotonic --version-code rebuild, --dry-run safety & upcomingUpdates graduation');
   }
 
   console.log(`\n[fly-edge-server.test] ALL ${passed} TEST GROUPS PASSED!`);

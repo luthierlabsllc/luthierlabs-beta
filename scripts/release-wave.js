@@ -601,39 +601,214 @@ function inspectRepoGitState(spec, manifest) {
 function inspectStandaloneLuthierEqApk(manifest, opts) {
   const o = opts || {};
   if (o.only && !o.only.has(STANDALONE_LUTHIER_EQ.appId)) {
-    return { exists: false, isNewer: false, reason: 'excluded-by-only', apkPath: '' };
+    return {
+      exists: false,
+      isNewer: false,
+      needsRebuild: false,
+      hasLocalSource: false,
+      reason: 'excluded-by-only',
+      apkPath: '',
+      leqDir: '',
+      localSwBuild: null,
+      pubSwBuild: null,
+      nextVersionCode: null
+    };
   }
   const projectsDir = o.projectsDir || PROJECTS_DIR;
+  const leqDir = o.leqDir || path.join(projectsDir, STANDALONE_LUTHIER_EQ.dir);
   const apkPath = o.apkPath || path.join(projectsDir, STANDALONE_LUTHIER_EQ.distRelPath);
+  const pubApp = manifest && manifest.apps && manifest.apps[STANDALONE_LUTHIER_EQ.appId];
+  const curVc = Number(pubApp && pubApp.androidVersionCode) || 0;
+  const pubSwBuild = (pubApp && pubApp.swBuild != null) ? Number(pubApp.swBuild) : null;
+  const nextVersionCode = Math.max(curVc + 1, 1);
+  const localSwBuild = parseSwBuildFromFile(path.join(leqDir, 'sw.js'));
+  const hasLocalSource = fs.existsSync(path.join(leqDir, 'scripts', 'build-apk.js')) && fs.existsSync(path.join(leqDir, 'sw.js'));
+  const sourceAheadOfPub = hasLocalSource && localSwBuild != null && (pubSwBuild == null || localSwBuild > pubSwBuild);
+
   if (!fs.existsSync(apkPath) || !fs.statSync(apkPath).isFile()) {
-    return { exists: false, isNewer: false, reason: 'missing', apkPath };
+    const needsRebuild = Boolean(hasLocalSource && (!pubApp || sourceAheadOfPub));
+    return {
+      exists: false,
+      isNewer: false,
+      needsRebuild,
+      hasLocalSource,
+      reason: needsRebuild ? 'missing-rebuild' : 'missing',
+      apkPath,
+      leqDir,
+      localSwBuild,
+      pubSwBuild,
+      nextVersionCode
+    };
   }
   const { inspectApk, detectApkDowngrade } = require('./sync-manifest');
   const info = inspectApk(apkPath);
   const stat = fs.statSync(apkPath);
-  const pubApp = manifest && manifest.apps && manifest.apps[STANDALONE_LUTHIER_EQ.appId];
+  const newVc = Number(info.androidVersionCode) || 0;
+  const newSw = Number(info.swBuild) || 0;
+  const sourceAheadOfApk = hasLocalSource && localSwBuild != null && localSwBuild > newSw;
+
+  if (sourceAheadOfApk && (!pubApp || sourceAheadOfPub)) {
+    return {
+      exists: true,
+      isNewer: false,
+      needsRebuild: true,
+      hasLocalSource,
+      reason: 'sw-bumped-rebuild',
+      apkPath,
+      leqDir,
+      info,
+      localSwBuild,
+      pubSwBuild,
+      nextVersionCode
+    };
+  }
   if (!pubApp || !pubApp.sha256) {
-    return { exists: true, isNewer: true, reason: 'first-publish', apkPath, info };
+    return {
+      exists: true,
+      isNewer: true,
+      needsRebuild: false,
+      hasLocalSource,
+      reason: 'first-publish',
+      apkPath,
+      leqDir,
+      info,
+      localSwBuild,
+      pubSwBuild,
+      nextVersionCode
+    };
   }
   if (pubApp.sha256 === info.sha256) {
-    return { exists: true, isNewer: false, reason: 'unchanged', apkPath, info };
+    return {
+      exists: true,
+      isNewer: false,
+      needsRebuild: sourceAheadOfPub,
+      hasLocalSource,
+      reason: sourceAheadOfPub ? 'sw-bumped-rebuild' : 'unchanged',
+      apkPath,
+      leqDir,
+      info,
+      localSwBuild,
+      pubSwBuild,
+      nextVersionCode
+    };
   }
   const downgrade = detectApkDowngrade(pubApp, info);
   if (downgrade) {
-    return { exists: true, isNewer: false, reason: 'downgrade', downgrade, apkPath, info };
+    return {
+      exists: true,
+      isNewer: false,
+      needsRebuild: sourceAheadOfPub,
+      hasLocalSource,
+      reason: sourceAheadOfPub ? 'downgrade-rebuild' : 'downgrade',
+      downgrade,
+      apkPath,
+      leqDir,
+      info,
+      localSwBuild,
+      pubSwBuild,
+      nextVersionCode
+    };
   }
-  const curVc = Number(pubApp.androidVersionCode) || 0;
-  const newVc = Number(info.androidVersionCode) || 0;
-  const curSw = Number(pubApp.swBuild) || 0;
-  const newSw = Number(info.swBuild) || 0;
+  const curSw = pubSwBuild || 0;
   const pubMs = Date.parse(pubApp.updatedAt || '');
   const strictlyNewer = (newVc > curVc) || (newSw > curSw) || !Number.isFinite(pubMs) || stat.mtimeMs > pubMs;
   return {
     exists: true,
     isNewer: strictlyNewer,
+    needsRebuild: false,
+    hasLocalSource,
     reason: strictlyNewer ? 'newer' : 'older-mtime',
     apkPath,
-    info
+    leqDir,
+    info,
+    localSwBuild,
+    pubSwBuild,
+    nextVersionCode
+  };
+}
+
+function buildStandaloneLuthierEqRebuildPlan(inspected) {
+  const info = inspected || {};
+  const leqDir = info.leqDir || path.join(PROJECTS_DIR, STANDALONE_LUTHIER_EQ.dir);
+  const versionCode = Math.max(Number(info.nextVersionCode) || 1, 1);
+  const syncScript = path.join(leqDir, 'scripts', 'sync-www.js');
+  const useNodeSync = fs.existsSync(syncScript);
+  const syncCmd = useNodeSync
+    ? { bin: process.execPath, args: [syncScript], cwd: leqDir, shell: false }
+    : {
+        bin: process.platform === 'win32' ? 'npm.cmd' : 'npm',
+        args: ['--prefix', leqDir, 'run', 'sync:www'],
+        cwd: PROJECTS_DIR,
+        shell: process.platform === 'win32'
+      };
+  const buildScript = path.join(leqDir, 'scripts', 'build-apk.js');
+  const buildCmd = {
+    bin: process.execPath,
+    args: [buildScript, '--beta', '--version-code', String(versionCode)],
+    cwd: leqDir,
+    shell: false
+  };
+  return {
+    appId: STANDALONE_LUTHIER_EQ.appId,
+    leqDir,
+    apkPath: info.apkPath || path.join(leqDir, 'dist-release', STANDALONE_LUTHIER_EQ.apkFileName),
+    localSwBuild: info.localSwBuild != null ? info.localSwBuild : null,
+    pubSwBuild: info.pubSwBuild != null ? info.pubSwBuild : null,
+    versionCode,
+    syncCmd,
+    buildCmd
+  };
+}
+
+function rebuildStandaloneLuthierEqApk(manifest, opts) {
+  const o = opts || {};
+  const inspected = inspectStandaloneLuthierEqApk(manifest, o);
+  const shouldRebuild = Boolean(
+    inspected.needsRebuild ||
+    (o.forceBuild && inspected.hasLocalSource && (!o.only || o.only.has(STANDALONE_LUTHIER_EQ.appId)))
+  );
+  const plan = buildStandaloneLuthierEqRebuildPlan(inspected);
+  if (!shouldRebuild || o.dryRun) {
+    return {
+      rebuilt: false,
+      wouldRebuild: shouldRebuild,
+      dryRun: Boolean(o.dryRun),
+      plan,
+      before: inspected,
+      after: inspected
+    };
+  }
+  const runExec = typeof o.execImpl === 'function' ? o.execImpl : execFileSync;
+  runExec(plan.syncCmd.bin, plan.syncCmd.args, {
+    cwd: plan.syncCmd.cwd,
+    stdio: o.quiet ? 'pipe' : 'inherit',
+    shell: !!plan.syncCmd.shell
+  });
+  runExec(plan.buildCmd.bin, plan.buildCmd.args, {
+    cwd: plan.buildCmd.cwd,
+    stdio: o.quiet ? 'pipe' : 'inherit',
+    shell: !!plan.buildCmd.shell
+  });
+  const after = inspectStandaloneLuthierEqApk(manifest, o);
+  if (!after.exists) {
+    throw new Error(`LuthierEQ rebuild completed but expected APK missing at ${plan.apkPath}`);
+  }
+  if (after.downgrade) {
+    throw new Error(`LuthierEQ rebuild produced downgrade APK (${after.downgrade.reason}): vc${after.info && after.info.androidVersionCode}`);
+  }
+  if (after.needsRebuild || !after.isNewer) {
+    throw new Error(
+      `LuthierEQ rebuild completed but APK at ${plan.apkPath} is still stale ` +
+      `(reason=${after.reason}, vc${after.info && after.info.androidVersionCode}, sw v${after.info && after.info.swBuild}, expected sw v${after.localSwBuild})`
+    );
+  }
+  return {
+    rebuilt: true,
+    wouldRebuild: true,
+    dryRun: false,
+    plan,
+    before: inspected,
+    after
   };
 }
 
@@ -793,7 +968,12 @@ async function main() {
     .map((s) => inspectRepoGitState(s, manifest));
 
   const leqPreflight = inspectStandaloneLuthierEqApk(manifest, { only: opts.only });
-  const notesTargets = leqPreflight.isNewer
+  const leqShouldRebuild = Boolean(
+    leqPreflight.needsRebuild ||
+    (opts.forceBuild && leqPreflight.hasLocalSource && (!opts.only || opts.only.has(STANDALONE_LUTHIER_EQ.appId)))
+  );
+  const leqQueued = Boolean(leqPreflight.isNewer || leqShouldRebuild);
+  const notesTargets = leqQueued
     ? targets.concat([{ appId: STANDALONE_LUTHIER_EQ.appId, aheadSubjects: [] }])
     : targets;
   const notesMap = buildReleaseNotesMap(details, notesTargets);
@@ -822,10 +1002,15 @@ async function main() {
     throw new Error(preflightErrors.join('\n\n'));
   }
 
-  if (leqPreflight.exists) {
+  if (leqPreflight.exists || leqPreflight.needsRebuild) {
+    const apkVcLabel = leqPreflight.info ? `vc${leqPreflight.info.androidVersionCode}` : 'missing';
+    const apkSwLabel = leqPreflight.info ? `v${leqPreflight.info.swBuild}` : 'none';
+    const rebuildTag = leqShouldRebuild
+      ? ` -> rebuild vc${leqPreflight.nextVersionCode}/sw v${leqPreflight.localSwBuild}`
+      : '';
     console.log(
       `• ${STANDALONE_LUTHIER_EQ.appId.padEnd(16)} | ${STANDALONE_LUTHIER_EQ.dir.padEnd(22)} | standalone | ` +
-      `status=${leqPreflight.reason} | vc=${leqPreflight.info && leqPreflight.info.androidVersionCode} sw=v${leqPreflight.info && leqPreflight.info.swBuild} | ` +
+      `status=${leqPreflight.reason} | apk=${apkVcLabel}/${apkSwLabel} | sw v${leqPreflight.pubSwBuild} -> v${leqPreflight.localSwBuild}${rebuildTag} | ` +
       `${STANDALONE_LUTHIER_EQ.apkFileName}`
     );
   }
@@ -839,14 +1024,14 @@ async function main() {
     (t.localSwBuild && t.pubSwBuild && t.localSwBuild > t.pubSwBuild)
   );
 
-  const standaloneQueuedIds = (
-    leqPreflight.isNewer ||
-    (opts.forceBuild && (!opts.only || opts.only.has(STANDALONE_LUTHIER_EQ.appId)))
-  ) ? [STANDALONE_LUTHIER_EQ.appId] : [];
+  const standaloneQueuedIds = leqQueued ? [STANDALONE_LUTHIER_EQ.appId] : [];
   const playPlan = resolveWavePlayTargets(toBuild, opts, undefined, { standaloneQueuedIds });
 
   if (opts.dryRun) {
-    const queuedLabels = toBuild.map((t) => t.appId).concat(leqPreflight.isNewer ? ['LUTHIER_EQ (auto-staged)'] : []);
+    const leqDryLabel = leqShouldRebuild
+      ? `LUTHIER_EQ (rebuild vc${leqPreflight.nextVersionCode}/sw v${leqPreflight.localSwBuild})`
+      : (leqPreflight.isNewer ? 'LUTHIER_EQ (auto-staged)' : null);
+    const queuedLabels = toBuild.map((t) => t.appId).concat(leqDryLabel ? [leqDryLabel] : []);
     console.log(`\n[DRY RUN] Apps queued to build & publish: ${queuedLabels.length ? queuedLabels.join(', ') : 'NONE (all up to date)'}`);
     if (opts.autoBumpSw && toBuild.length > 0) {
       const plannedBumps = toBuild
@@ -859,6 +1044,12 @@ async function main() {
     if (opts.local && toBuild.length > 0) {
       const previewArgs = buildLocalSuiteBuilderArgs('<tempStagingDir>', opts, toBuild, playPlan);
       console.log(`[DRY RUN] Local builder invocation: node ${previewArgs.map((a) => (a.includes(' ') ? '"' + a + '"' : a)).join(' ')}`);
+    }
+    if (leqShouldRebuild) {
+      const leqPlan = buildStandaloneLuthierEqRebuildPlan(leqPreflight);
+      console.log(
+        `[DRY RUN] Standalone LuthierEQ rebuild: sync:www + node ${leqPlan.buildCmd.args.map((a) => (a.includes(' ') ? '"' + a + '"' : a)).join(' ')}`
+      );
     }
     if (playPlan.enabled && Array.isArray(playPlan.standaloneTargets) && playPlan.standaloneTargets.length > 0) {
       console.log(`[DRY RUN] Standalone Play AAB build: ${playPlan.standaloneTargets.join(', ')} (via PlayPublisher build: true)`);
@@ -879,7 +1070,7 @@ async function main() {
     return;
   }
 
-  if (toBuild.length === 0 && !leqPreflight.isNewer && !playPlan.enabled) {
+  if (toBuild.length === 0 && !leqQueued && !playPlan.enabled) {
     console.log('\n✓ All targeted Suite apps are already pushed and up to date in manifest.json — nothing to build.');
     return;
   }
@@ -1113,6 +1304,26 @@ async function main() {
       }
     }
 
+    // Rebuild standalone LuthierEQ APK whenever local sw.js is newer than published/on-disk APK (or --force-build)
+    if (leqShouldRebuild) {
+      const leqPlan = buildStandaloneLuthierEqRebuildPlan(leqPreflight);
+      console.log(
+        `\n=== Standalone LuthierEQ Build: sync:www + build-apk.js --beta --version-code ${leqPlan.versionCode} ` +
+        `(sw v${leqPreflight.pubSwBuild} -> v${leqPreflight.localSwBuild}) ===`
+      );
+      const rebuiltLeq = rebuildStandaloneLuthierEqApk(manifest, {
+        only: opts.only,
+        forceBuild: opts.forceBuild,
+        dryRun: false
+      });
+      if (rebuiltLeq.rebuilt && rebuiltLeq.after && rebuiltLeq.after.info) {
+        console.log(
+          `  [LUTHIER_EQ] Rebuilt ${STANDALONE_LUTHIER_EQ.apkFileName} ` +
+          `(vc${rebuiltLeq.after.info.androidVersionCode}, sw v${rebuiltLeq.after.info.swBuild}, ${rebuiltLeq.after.info.sizeMb} MB).`
+        );
+      }
+    }
+
     // Auto-stage standalone LuthierEQ APK whenever present and newer than manifest.apps.LUTHIER_EQ
     const leqStaged = stageStandaloneLuthierEqApk(stagingDir, manifest, { only: opts.only });
     if (leqStaged.staged) {
@@ -1207,6 +1418,8 @@ module.exports = {
   buildLocalSuiteBuilderArgs,
   buildWavePlayPublishCalls,
   inspectStandaloneLuthierEqApk,
+  buildStandaloneLuthierEqRebuildPlan,
+  rebuildStandaloneLuthierEqApk,
   stageStandaloneLuthierEqApk,
   buildReleaseNotesMap,
   bumpSwBuildInRepo,
