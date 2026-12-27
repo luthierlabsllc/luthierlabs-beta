@@ -1,29 +1,32 @@
 {
   "releaseWindow": "Queued for Next Build Wave",
-  "highlightsTitle": "RTX 4080 SUPER PHASE 1: 96 KHZ C=32 LONG-RF AMPS, KATANA SYSEX / CAB-STRIPPER & 39-CAB GALAXY",
-  "summary": "Upgrades the LuthierLabs 5-App Suite to 96 kHz C=32 Long-RF (213 ms) .NAMB-HD v2 across WASM SIMD128, C++17 VST3/CLAP, Dual-Amp, Offline DAW Render, and FretForge, adds Scarlett 2i2 Gen 4 WASAPI auto-binding, Katana USB SysEx 9/27/81-pt profiling, Wiener-Hammerstein Cab-Stripper, and expands the Cab Soundfield Vault to 39 96 kHz 16,384-tap cabinets with Neural 3D Coord-MLP DynaCab and 2D Bark-Tone IR Galaxy.",
+  "highlightsTitle": "RTX 4080 SUPER PHASES 1-3: C=32 LONG-RF AMPS, DDSP TONE CLONE 2.0, PICKUP MORPH, RIFF-LOCKED DRUMS & GPU MIR",
+  "summary": "Ships the complete 3-Phase RTX 4080 SUPER GPU AI Upgrade across all 5 LuthierLabs Suite apps: 96 kHz C=32 Long-RF (213 ms) .NAMB-HD v2 + Katana SysEx + Cab-Stripper + 39-Cab Galaxy (Phase 1), GPU-trained DirectML FretNet-HD/BasicPitch/Lead-Rhythm ONNX + 2.5s DDSP AI Tone Clone 2.0 (/toneclone-gpu) + <1.5ms Causal Neural Pickup Morph (Phase 2), and Riff-Locked Drum/Bass Session Transformer, 63-param ForgeGrain GPU Sound Matcher, Differentiable SPICE Inverter, <1ms Neural Chladni Surrogate, FretForge Biometric Coach & Strobe Buzz/Wear Tomography (Phase 3).",
   "latestHighlights": [
-    "96 kHz C=32 Long-RF (213 ms) .NAMB-HD v2 Parity: Register-unrolled wasm32 SIMD128 (C=16/24/32, kWeightsCap=524K, kRingArena4Cap=4M) + C++17 VST3/CLAP/ASIO decode, Dual-Amp Head B & Offline DAW support, User Captured .NAMB-HD Vault Picker (#tf-user-namb-hd-picker), and 24/24 GPU-trained desktop C=32 models (mean ESR 0.00301, mean 1 kHz harmonic error 2.43 dB)",
-    "True Hardware Capture V2, Katana USB SysEx Robot & Cab-Stripper: Scarlett 2i2 Gen 4 WASAPI Input/Output auto-pairing, 12/30/75s full-length streaming multi-point hardware wizard, hands-free Boss Katana 100 DT1 SysEx 9/27/81-pt condSize=8 profiler, Smart-Touch Modeling Amp B cab-bypassed & IR-ripper modes, and Physics-Anchored Wiener-Hammerstein Cab-Stripper (head ESR 0.00104, cab FR <= 0.64 dB)",
-    "Universal 39-Cab 96 kHz Soundfield Vault & 2D IR Galaxy: Expanded TF_CabSoundfield3D to 39 16,384-tap phase-coherent soundfields across ToneForge, LLabsSTUDIO, and FretForge (Simple Play + Full NAM Lab), plus <4s RTX 4080 Neural 3D Coord-MLP custom DynaCab trainer & 2D Bark-Tone IR Galaxy"
+    "Phase 1 — 96 kHz C=32 Long-RF (213 ms) .NAMB-HD v2, Hardware Capture V2, Katana SysEx, Cab-Stripper & 39-Cab Galaxy: Register-unrolled wasm32 SIMD128 & C++17 VST3/CLAP C=32 decode, 24/24 GPU-trained .c32.namb2 models, Scarlett 2i2 WASAPI auto-bind, Boss Katana DT1 SysEx 9/27/81-pt profiler, Wiener-Hammerstein Cab-Stripper, and 39 96 kHz 16,384-tap Soundfields + <4s Coord-MLP DynaCab across ToneForge, LLabsSTUDIO & FretForge",
+    "Phase 2 — Distortion-Proof GPU ONNX MIR, 2.5s DDSP AI Tone Clone 2.0 & <1.5ms Neural Pickup Morph: Trained FretNet-HD, BasicPitch-GuitarHD & DirectML Lead/Rhythm/6-Stem ONNX packs; added /toneclone-gpu (#tf-toneclone-gpu-modal) solving user DI + reference track into an editable LLTF1_ rig + 4,096-tap Match-Cab FIR in <2.5s; and added 8-profile <1.5ms causal WaveNet/TPT-SVF Neural Pickup/Acoustic Morph + personal Guitar A -> B twin trainer",
+    "Phase 3 — Cross-Suite GPU Intelligence: LLabsSTUDIO causal Riff-Locked Drum & Bass Session Transformer; parameter-pure 63-param + Orbit/Weave XY ForgeGrain GPU Sound Matcher (0 VST3/CLAP ABI changes); GuitarForge Differentiable SPICE Tube/Pedal Schematic Inverter & 0.025ms Neural Voxel Chladni Surrogate; privacy-locked FretForge Biometric Bottleneck Coach; and Precision Strobe Neural Fret-Buzz & String-Wear Tomography"
   ],
   "apps": {
     "TONEFORGE": [
-      "Upgraded WASM SIMD128, C++17 VST3/CLAP, Dual-Amp Head B, and Offline DAW Render to 96 kHz C=32 Long-RF (213 ms) .NAMB-HD v2 (condSize=1..8) with local Desktop model mounting and #tf-user-namb-hd-picker User Captured Vault Picker",
-      "Fixed Capture V2 with Scarlett 2i2 Gen 4 WASAPI I/O auto-bind, 12/30/75s multi-point hardware wizard, Boss Katana 100 USB-SysEx 9/27/81-pt condSize=8 profiler, Smart-Touch Modeling Amp B cab-bypass/IR-ripper modes, and Wiener-Hammerstein Cab-Stripper",
-      "Expanded TF_CabSoundfield3D to 39 96 kHz 16,384-tap Soundfields with interactive 2D Bark-Tone IR Galaxy (#tf-cab-galaxy-panel) and <4s RTX 4080 Neural 3D Coord-MLP custom DynaCab trainer"
+      "Upgraded WASM SIMD128, C++17 VST3/CLAP, Dual-Amp Head B & Offline DAW Render to 96 kHz C=32 Long-RF .NAMB-HD v2 with User Vault Picker (#tf-user-namb-hd-picker), Scarlett 2i2 WASAPI auto-bind, Katana USB-SysEx profiler, Cab-Stripper & 39-Cab 2D IR Galaxy (#tf-cab-galaxy-panel)",
+      "Added 2.5s Differentiable DSP AI Tone Clone 2.0 (/toneclone-gpu, #tf-toneclone-gpu-modal) solving user DI + reference track into an editable LLTF1_ rig + 4,096-tap min-phase Match-Cab FIR with live REF/CLONE/NULL audition",
+      "Upgraded tf-guitar-decloner.js with <1.5ms causal TPT-SVF + WaveNet Neural Pickup & Acoustic Morph (8 GPU-trained profiles + personal Guitar A -> B twin) and added parameter-pure 63-param + Orbit/Weave XY ForgeGrain GPU Sound Matcher"
     ],
     "LLABS_STUDIO": [
-      "Mirrored 96 kHz C=32 Long-RF .NAMB-HD v2 (Dual-Amp/Offline/#tf-user-namb-hd-picker), 39-Cab 96 kHz Soundfield & 2D Bark-Tone IR Galaxy (#tf-cab-galaxy-panel), and local /capturev2 modal (z-index 100120, Katana SysEx, Cab-Stripper) byte-identically from ToneForge"
+      "Added causal Riff-Locked Drum & Bass Session Transformer (#ll-dws-riff-locked-btn) generating humanized 6-stem DrumForge 2.0 patterns + pocket-locked basslines from guitar riffs, plus parameter-pure 63-param ForgeGrain GPU Sound Matcher",
+      "Mirrored 96 kHz C=32 Long-RF .NAMB-HD v2, 39-Cab 2D IR Galaxy (#tf-cab-galaxy-panel), local /capturev2 (z-index 100120) & local /toneclone-gpu (#tf-toneclone-gpu-modal) byte-identically from ToneForge"
     ],
     "FRETFORGE": [
-      "Bridged all 39 96 kHz 16,384-tap 3D Cab Soundfields (lazy-loaded with 0 cold-boot impact) and .NAMB-HD v2 C=16/24/32 support into FretForge Simple Play (#gt-simple-ir-sel) and Full NAM Lab (#gt-nam-cab-soundfield-panel) alongside custom .WAV IR upload, plus VELLUM high-contrast polish"
+      "Bridged all 39 96 kHz 16,384-tap 3D Cab Soundfields and .NAMB-HD v2 C=16/24/32 playback into Simple Play (#gt-simple-ir-sel) & Full NAM Lab (#gt-nam-cab-soundfield-panel) with 0 cold-boot impact and VELLUM high-contrast polish",
+      "Added privacy-locked (0 camera frames transmitted, 100% local RAM) GPU-trained Biometric Bottleneck Coach & bespoke 5-minute daily warmup .TAB compiler in gt-optical-biomech.js plus trained FretNet-HD / BasicPitch-GuitarHD ONNX metadata"
     ],
     "PRECISION_STROBE": [
-      "Synced shared C++17 .NAMB-HD v2 real-time DSP header and quartet-design-system.js (/capturev2 cross-app routing)"
+      "Added RTX 4080-trained Neural Fret-Buzz & String-Wear Tomography classifier (phase8/phase11) fusing 45s Setup Scan, LLPLEK1_ spectra & T60/Fletcher B curves to separate worn strings from micron fret wear, nut slots & truss relief"
     ],
     "GUITARFORGE": [
-      "Upgraded freestanding wasm32 SIMD128 kernel to register-unrolled C=24/32 Long-RF (kWeightsCap=524K, kRingArena4Cap=4M), added Electron local /models/namb-hd-v2/* mount & Boss Katana winmm.dll USB-SysEx driver, synced 51 shared Suite modules, and queued Phases 2-3 GPU roadmap in TODO.md"
+      "Added RTX 4080 Differentiable SPICE Capture-to-Schematic Inverter (LLAMP1_ Koren tube preamps & LLPEDAL2_ stompbox PCBs) and 0.025ms Neural Voxel Chladni & Wolf-Note Surrogate HUD across ll-inverse-circuit.js, ll-voxel-modal-ir.js & ll-acoustic-bracing.js",
+      "Upgraded freestanding wasm32 SIMD128 kernel to C=24/32 Long-RF, provisioned real DirectML GPU-trained FretNet-HD/BasicPitch/Lead-Rhythm/6-Stem ONNX packs, added Electron local model mount & Katana USB-SysEx driver, and added /toneclone-gpu Omnibox routing"
     ]
   }
 }
