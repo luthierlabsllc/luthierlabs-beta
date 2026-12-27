@@ -1,41 +1,45 @@
 {
   "releaseWindow": "Queued for Next Build Wave",
   "latestHighlights": [
-    "Zero-PC On-Device Android ARM64 NEON Tube-Amp Neural Capture (AAudio USB-C loopback + 18-layer WaveNet trainer for Galaxy Tab S9 / Pixel 10 Pro), Auto-Vault Save + 1-Tap Export .NAM, and Universal 10-Amp MIDI-CC/NRPN/SysEx Liquid Capture Robot"
+    "Field Capture Safari & Stealth Chromatic Tuner Camouflage (/fieldsafari, /stealthtuner) — eyes-free forgiving Knob-Sense mobile amp capturing across 1/5/9/15/27/81-pt grids with .llcap.zip Wi-Fi PIN sync to Home PC RTX 4080 C=32 + Cab-Stripper training, plus on-device Android ARM64 NEON Capture and 10-Amp Universal MIDI Robot"
   ],
   "apps": {
     "TONEFORGE": [
+      {
+        "title": "Field Capture Safari & Stealth Chromatic Tuner Camouflage (/fieldsafari, /stealthtuner)",
+        "detail": "Added fast mobile Field Capture Safari (1, 5 [default], 9, 15, 27 & 81-point grids; Zoom AMS-22 / FX-Send & draped close-mic showroom kits), forgiving AAudio -26 dBFS Knob-Sense monitor (indefinite pause until turn, 1.4s settle, mid-countdown bump re-pause, showroom ambient-spike detector), Zero-Amp-Bleed haptics/earbud cue router, Stealth Chromatic Tuner camouflage screen (live pitch readout, zero capture/recording text, covert knob code & 3-tap 440 Hz unlock), deduplicated .llcap.zip packager, and Home PC Field Capture Inbox Wi-Fi PIN sync."
+      },
       {
         "title": "Zero-PC On-Device Android ARM64 NEON Tube-Amp Capture (TIER_1_5_ANDROID_NEON)",
         "detail": "Added C++17 multi-threaded ARM64 NEON 18-layer dilated WaveNet backprop trainer (ll_mobile_wavenet_trainer.hpp), AAudio USB-C full-duplex loopback + async JNI bridge (ll_aaudio_capture_jni.cpp / NativeCaptureBridge.java), Out/In Ch + Send Trim controls, Mobile Quality presets (Fast C=8, Studio C=12, Ultra C=16 ~1.07% unseen ESR), live progress/cancel UI, Auto-Vault save, 1-tap Export .NAM, and Android Downloads/LuthierLabs MediaStore saving."
       },
       {
-        "title": "Universal 10-Amp MIDI-CC / NRPN / SysEx Liquid Capture Robot (15-Pt Default)",
-        "detail": "Added zero-dependency desktop/midi_cc_robot_driver.py & Capture V2 UI preset panel supporting Line 6 Catalyst, Strymon Iridium, IK TONEX Pedal, Hughes & Kettner GrandMeister 40 / Black Spirit 200 (real tube MIDI), Line 6 Helix/HX, Kemper Profiler (14-bit NRPN), Fractal Axe-Fx/FM9/FM3, Boss GT-1000/IR-200, Yamaha THR10II/THR30II (SysEx), and Custom MIDI-CC Learn across 15-Pt True-EQ Orthogonal (default) + 9 / 27 / 81-point grids."
-      },
-      {
-        "title": "Katana 15-Pt LINE_OUT Default, Gen 3 PUSHED & Local .NAMB2 Vault Importer",
-        "detail": "Switched Boss Katana 100 default tap to silent-speaker LINE_OUT and 15-Pt True-EQ Orthogonal sweep (with 9/27/81 options & Katana Gen 3 PUSHED codes), added #tf-import-namb-hd-btn local .namb2/.namb file importer, and wired 1:1 condSize=8 front-panel knob mapping in resolveCond5ForRig."
+        "title": "Universal 10-Amp MIDI-CC / NRPN / SysEx Liquid Capture Robot & Katana 15-Pt LINE_OUT",
+        "detail": "Added desktop/midi_cc_robot_driver.py (10 amp/modeler presets across MIDI CC, 14-bit Kemper NRPN & Yamaha THRII SysEx), switched Boss Katana 100 default to silent-speaker LINE_OUT + 15-Pt True-EQ Orthogonal sweep (9/15/27/81 + Gen 3 PUSHED), added #tf-import-namb-hd-btn local .namb2 Vault importer, and wired 1:1 condSize=8 panel knob mapping."
       }
     ],
     "LLABS_STUDIO": [
       {
-        "title": "Zero-PC On-Device Android ARM64 NEON Tube-Amp Capture & Auto-Vault Mirror",
-        "detail": "Mirrored ToneForge TIER_1_5_ANDROID_NEON AAudio USB-C loopback + multi-threaded ARM64 NEON 18-layer WaveNet trainer (ll_aaudio_capture_jni.cpp / NativeCaptureBridge.java), Auto-Vault save, 1-tap Export .NAM, and Android Downloads/LuthierLabs MediaStore export."
-      },
-      {
-        "title": "Universal 10-Amp MIDI Amp Robot, Katana 15-Pt LINE_OUT & .NAMB2 Vault Importer Mirror",
-        "detail": "Mirrored ToneForge Capture V2 Universal 10-Amp MIDI-CC/NRPN/SysEx Robot (15-pt orthogonal default + 9/27/81), Katana LINE_OUT & Gen 3 defaults, local .namb2 Vault importer, and 1:1 condSize=8 panel knob control."
+        "title": "Field Capture Safari, Stealth Tuner Camouflage & PC Field Inbox Mirror",
+        "detail": "Mirrored ToneForge Field Capture Safari (1/5/9/15/27/81-pt grids, forgiving AAudio Knob-Sense monitor, Zero-Amp-Bleed haptics/earbud router, Stealth Chromatic Tuner disguise, .llcap.zip Wi-Fi PIN sync & PC Field Capture Inbox), TIER_1_5_ANDROID_NEON on-device ARM64 NEON trainer, and Universal 10-Amp MIDI Amp Robot."
       }
     ],
     "GUITARFORGE": [
       {
-        "title": "Canonical C++17 Mobile ARM64 NEON / AVX2 18L WaveNet Trainer & 55-Module Suite Audit",
-        "detail": "Added canonical native-audio/include/ll_mobile_wavenet_trainer.hpp and MSVC /W4 /WX self-test suite (1.07% unseen held-out Katana BROWN ESR), registered mobile trainer and Android capture JNI bridges in scripts/audit-quartet-release.js (55 shared modules verified)."
-      },
+        "title": "Home PC Field Capture Inbox, .llcap.zip Validator & /fieldsafari /stealthtuner Omnibox",
+        "detail": "Added PIN-authenticated LAN staging inbox (POST /field-capture/inbox, GET /field-capture/completed-model) with strict .llcap.zip whitelist/SHA-256 validation, loopback-only /field-capture/train RTX 4080 C=32 + Cab-Stripper orchestration (preserving all Pass-35 /capture-v2/* 403 LAN guards), Electron IPC bridges, /fieldsafari & /stealthtuner Omnibox commands, and canonical ll_mobile_wavenet_trainer.hpp."
+      }
+    ],
+    "FRETFORGE": [
       {
-        "title": "Desktop Sidecar Universal MIDI Amp Robot Driver, IPC & Packaging",
-        "detail": "Added canonical desktop/midi_cc_robot_driver.py (10 hardware presets across MIDI CC, 14-bit Kemper NRPN & Yamaha THRII SysEx), loopback-only /capture-v2/midi-robot/{presets,probe,sweep} routes, Electron IPC/preload bridges, asarUnpack staging, and Katana Gen 3 / 15-pt defaults."
+        "title": "Synced Suite Design System Omnibox (/fieldsafari & /stealthtuner)",
+        "detail": "Synced shared quartet-design-system.js Omnibox commands for cross-suite launch of ToneForge Field Capture Safari & Stealth Tuner Camouflage."
+      }
+    ],
+    "PRECISION_STROBE": [
+      {
+        "title": "Synced Suite Design System Omnibox (/fieldsafari & /stealthtuner)",
+        "detail": "Synced shared quartet-design-system.js Omnibox commands for cross-suite launch of ToneForge Field Capture Safari & Stealth Tuner Camouflage."
       }
     ]
   }
