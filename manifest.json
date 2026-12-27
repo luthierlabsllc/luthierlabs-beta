@@ -1,27 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-27T13:37:28Z",
+  "updatedAt": "2026-12-27T15:01:46Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "262466cd0bb6",
+      "sha256": "bcc42abac346",
       "sizeMb": "9.79",
       "releaseHistory": [
-        {
-          "seq": 77,
-          "androidVersionCode": 2187,
-          "swBuild": 863,
-          "sha256": "208105d5f205",
-          "sizeMb": "9.06",
-          "updatedAt": "2026-12-15T00:58:47Z",
-          "notes": [
-            "LuthierBug ESP32-S3 Zero-Dongle Wi-Fi Guitar Bug Plans",
-            "-6 dBFS Amp-Sim DI Auto-Gain & Wireless TX Auto-Profile"
-          ]
-        },
         {
           "seq": 78,
           "androidVersionCode": 2189,
@@ -668,37 +656,36 @@
             "Fixed AmpForge CIRCUIT hydration from SPICE Inverter, 21/21 ERC-clean CUDA Pedal Inverter netlists, canonical .namb2 parsing, live Bracing/Chladni HUD updates, and NaN/ModalStack guards",
             "Upgraded DirectML native MIR host & htdemucs-sidecar.py for 96 kHz A3/E2 pitch accuracy, 21.8 kHz anti-aliasing LPF, n_fft=1024 STFT alignment, cached ORT sessions & HTTP 400 validation"
           ]
+        },
+        {
+          "seq": 127,
+          "androidVersionCode": 2242,
+          "swBuild": 914,
+          "sha256": "bcc42abac346",
+          "sha256Full": "bcc42abac3468f6a3c4d564a95c0b52213fc5e435b0c789252a8569a7a32ef42",
+          "sizeMb": "9.79",
+          "updatedAt": "2026-12-27T15:01:46Z",
+          "notes": [
+            "Desktop Hardware Capture Sidecar & 15-Pt Katana SysEx Driver"
+          ]
         }
       ],
-      "releaseSeq": 126,
-      "androidVersionCode": 2241,
-      "swBuild": 913,
-      "updatedAt": "2026-12-27T07:22:50Z",
+      "releaseSeq": 127,
+      "androidVersionCode": 2242,
+      "swBuild": 914,
+      "updatedAt": "2026-12-27T15:01:46Z",
       "whatsNew": [
-        "Wired loopback-gated :9482 GPU routes (/capture-v2/toneclone-gpu, /toneclone-gpu/solve, /capture-v2/pickup-twin), sidecar 403/path-jail/413/429 hardening, RFC 9110 Range safety & 6-script ASAR",
-        "Fixed AmpForge CIRCUIT hydration from SPICE Inverter, 21/21 ERC-clean CUDA Pedal Inverter netlists, canonical .namb2 parsing, live Bracing/Chladni HUD updates, and NaN/ModalStack guards",
-        "Upgraded DirectML native MIR host & htdemucs-sidecar.py for 96 kHz A3/E2 pitch accuracy, 21.8 kHz anti-aliasing LPF, n_fft=1024 STFT alignment, cached ORT sessions & HTTP 400 validation"
+        "Desktop Hardware Capture Sidecar & 15-Pt Katana SysEx Driver"
       ],
-      "sha256Full": "262466cd0bb62425acb3a73b9ee24255ff22fe65f11e8df667479ae6954451da"
+      "sha256Full": "bcc42abac3468f6a3c4d564a95c0b52213fc5e435b0c789252a8569a7a32ef42"
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "deea7d81e07a",
+      "sha256": "b2c386ef91d7",
       "sizeMb": "16.55",
       "releaseHistory": [
-        {
-          "seq": 61,
-          "androidVersionCode": 2108,
-          "swBuild": 564,
-          "sha256": "ac89dc4b194a",
-          "sizeMb": "13.06",
-          "updatedAt": "2026-12-15T10:10:35Z",
-          "notes": [
-            "Keep Tour & Settings on-screen on portrait tablets and preserve scroll across refreshBezel"
-          ]
-        },
         {
           "seq": 62,
           "androidVersionCode": 2110,
@@ -1367,18 +1354,30 @@
             "Hardened capture-cuda-sidecar.py (loopback CORS, token auth, path jail), Katana MIDIHDR NUL-byte preservation, CUDA trainer NaN/bounds guards, and LLMON1_ roomFir16k persistence",
             "Fixed ModalStack Escape double-close on /toneclone-gpu & /forgegrain, ForgeGrain [0..1] % display, empty USER_CUSTOM IR Galaxy guard, and 7 VELLUM WCAG AA (>=4.5:1) contrast tokens"
           ]
+        },
+        {
+          "seq": 111,
+          "androidVersionCode": 2165,
+          "swBuild": 615,
+          "sha256": "b2c386ef91d7",
+          "sha256Full": "b2c386ef91d701dbfe4ae458e296e81543b6f322c1870b9a59a88953fc5c702a",
+          "sizeMb": "16.55",
+          "updatedAt": "2026-12-27T15:01:46Z",
+          "notes": [
+            "Zero-Drift WASAPI Capture, Causal Margin & Drift/Oscillation Guards",
+            "Real-Silicon Boss Katana-100 MkI/MkII USB-SysEx Robot & 15-Pt Liquid Grid"
+          ]
         }
       ],
-      "releaseSeq": 110,
-      "androidVersionCode": 2164,
-      "swBuild": 614,
-      "updatedAt": "2026-12-27T07:22:50Z",
+      "releaseSeq": 111,
+      "androidVersionCode": 2165,
+      "swBuild": 615,
+      "updatedAt": "2026-12-27T15:01:46Z",
       "whatsNew": [
-        "Fixed Neural 3D Coord-MLP DynaCab 11-D parity (<1e-4 dB), Dual-Amp Slot B .NAMB-HD v2 routing, SR-switch FiLM retention, and ModelVault corrupt-cache eviction + condSize=8",
-        "Hardened capture-cuda-sidecar.py (loopback CORS, token auth, path jail), Katana MIDIHDR NUL-byte preservation, CUDA trainer NaN/bounds guards, and LLMON1_ roomFir16k persistence",
-        "Fixed ModalStack Escape double-close on /toneclone-gpu & /forgegrain, ForgeGrain [0..1] % display, empty USER_CUSTOM IR Galaxy guard, and 7 VELLUM WCAG AA (>=4.5:1) contrast tokens"
+        "Zero-Drift WASAPI Capture, Causal Margin & Drift/Oscillation Guards",
+        "Real-Silicon Boss Katana-100 MkI/MkII USB-SysEx Robot & 15-Pt Liquid Grid"
       ],
-      "sha256Full": "deea7d81e07a9dbd8afb3af6f1823337325410c6d7f14436ada219acf443b882"
+      "sha256Full": "b2c386ef91d701dbfe4ae458e296e81543b6f322c1870b9a59a88953fc5c702a"
     },
     "FRETFORGE": {
       "version": "1.1.0",
@@ -3208,28 +3207,16 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "3d605374d591",
+      "sha256": "3271274eed92",
       "sizeMb": "17.37",
-      "releaseSeq": 63,
-      "androidVersionCode": 2074,
-      "swBuild": 66,
-      "updatedAt": "2026-12-27T07:22:50Z",
+      "releaseSeq": 64,
+      "androidVersionCode": 2075,
+      "swBuild": 67,
+      "updatedAt": "2026-12-27T15:01:46Z",
       "whatsNew": [
-        "Fixed Riff-Locked Drum & Bass Session Transformer empty-onset fallback, status banner & source-track exclusion, plus ForgeGrain [0..1] % formatting and ModalStack Escape guards",
-        "Synced byte-identical ToneForge Pass 35 DSP/UI fixes: Coord-MLP 11-D DynaCab parity, Dual-Amp Slot B .NAMB-HD v2 & FiLM retention, ModelVault recovery, IR Galaxy guard, and VELLUM AA contrast"
+        "Zero-Drift WASAPI Capture, Causal Margin & 15-Pt Katana Liquid Mirror"
       ],
       "releaseHistory": [
-        {
-          "seq": 14,
-          "androidVersionCode": 2017,
-          "swBuild": 16,
-          "sha256": "363f174a5869",
-          "sizeMb": "13.88",
-          "updatedAt": "2026-12-15T10:10:35Z",
-          "notes": [
-            "Keep Tour & Settings on-screen on portrait tablets and preserve scroll across refreshBezel"
-          ]
-        },
         {
           "seq": 15,
           "androidVersionCode": 2019,
@@ -3871,9 +3858,21 @@
             "Fixed Riff-Locked Drum & Bass Session Transformer empty-onset fallback, status banner & source-track exclusion, plus ForgeGrain [0..1] % formatting and ModalStack Escape guards",
             "Synced byte-identical ToneForge Pass 35 DSP/UI fixes: Coord-MLP 11-D DynaCab parity, Dual-Amp Slot B .NAMB-HD v2 & FiLM retention, ModelVault recovery, IR Galaxy guard, and VELLUM AA contrast"
           ]
+        },
+        {
+          "seq": 64,
+          "androidVersionCode": 2075,
+          "swBuild": 67,
+          "sha256": "3271274eed92",
+          "sha256Full": "3271274eed92ff6f1c0b3a9f9aa3fbc8cd6da6147ee75c81063a595c8fc4ed58",
+          "sizeMb": "17.37",
+          "updatedAt": "2026-12-27T15:01:46Z",
+          "notes": [
+            "Zero-Drift WASAPI Capture, Causal Margin & 15-Pt Katana Liquid Mirror"
+          ]
         }
       ],
-      "sha256Full": "3d605374d5914e5b35d4632385013892c1525abcc50362f13d6965e2bb5cc7ae"
+      "sha256Full": "3271274eed92ff6f1c0b3a9f9aa3fbc8cd6da6147ee75c81063a595c8fc4ed58"
     },
     "SOUNDFORGE_EQ": {
       "version": "1.0.0",
@@ -4036,34 +4035,20 @@
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 97,
+      "seq": 98,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "79add5a67274",
-      "sizeMb": "101.54",
-      "updatedAt": "2026-12-27T07:22:50Z",
+      "sha256": "9dc0dcfc17c2",
+      "sizeMb": "101.55",
+      "updatedAt": "2026-12-27T15:01:46Z",
       "notes": [
-        "Fixed Riff-Locked Drum & Bass Session Transformer empty-onset fallback, status banner & source-track exclusion, plus ForgeGrain [0..1] % formatting and ModalStack Escape guards",
-        "Guarded Neural Fret-Buzz & String-Wear Tomography safeClamp against null/empty inputs so absent modalities never coerce to 0, and fixed buzz-only Proud Fret #14 detection without Plek",
-        "Fixed CAB_* 3D Soundfield reload keeping full UPOLS length (eliminating 75% truncation), async Soundfield hydration with 0 sync XHR, and Simple Play amp tile focus-before-bypass",
-        "Fixed Neural 3D Coord-MLP DynaCab 11-D parity (<1e-4 dB), Dual-Amp Slot B .NAMB-HD v2 routing, SR-switch FiLM retention, and ModelVault corrupt-cache eviction + condSize=8",
-        "Wired loopback-gated :9482 GPU routes (/capture-v2/toneclone-gpu, /toneclone-gpu/solve, /capture-v2/pickup-twin), sidecar 403/path-jail/413/429 hardening, RFC 9110 Range safety & 6-script ASAR"
+        "Zero-Drift WASAPI Capture, Causal Margin & 15-Pt Katana Liquid Mirror",
+        "Guard null tomography features, proud fret cliff, cell clicks & Baritone B",
+        "Full-length CAB reload, worklet NAMB-HD v2, Biomech Highway CTA & VELLUM AA",
+        "Zero-Drift WASAPI Capture, Causal Margin & Drift/Oscillation Guards",
+        "Desktop Hardware Capture Sidecar & 15-Pt Katana SysEx Driver"
       ],
       "releaseHistory": [
-        {
-          "seq": 48,
-          "version": "1.1.0",
-          "sha256": "9c2335bb6321",
-          "sizeMb": "92.50",
-          "updatedAt": "2026-12-15T00:58:47Z",
-          "notes": [
-            "Docked 3-Mode Song Constructor & FretForge LLSONG1_ Bridge",
-            "-6 dBFS DI Auto-Gain & Wireless Guitar TX Support",
-            "LLabsSTUDIO Song Constructor (#gt_song=LLSONG1_) Handoff — Direct import of Song Constructor chords, scales, and anti-mud harmony parts straight into Jam Room loops, Theory neck, and Beat-Timeline 3D Highway.",
-            "Carnivore Modern High-Gain Speaker & 7\" Cab Condenser IR",
-            "LuthierBug ESP32-S3 Zero-Dongle Wi-Fi Guitar Bug Plans"
-          ]
-        },
         {
           "seq": 49,
           "version": "1.1.0",
@@ -4759,112 +4744,44 @@
             "Fixed Neural 3D Coord-MLP DynaCab 11-D parity (<1e-4 dB), Dual-Amp Slot B .NAMB-HD v2 routing, SR-switch FiLM retention, and ModelVault corrupt-cache eviction + condSize=8",
             "Wired loopback-gated :9482 GPU routes (/capture-v2/toneclone-gpu, /toneclone-gpu/solve, /capture-v2/pickup-twin), sidecar 403/path-jail/413/429 hardening, RFC 9110 Range safety & 6-script ASAR"
           ]
+        },
+        {
+          "seq": 98,
+          "version": "1.1.0",
+          "sha256": "9dc0dcfc17c2",
+          "sha256Full": "9dc0dcfc17c209bb0b156f9b2e400a8c8b926b1197fab27c7b85b887dd3f26d3",
+          "sizeMb": "101.55",
+          "updatedAt": "2026-12-27T15:01:46Z",
+          "notes": [
+            "Zero-Drift WASAPI Capture, Causal Margin & 15-Pt Katana Liquid Mirror",
+            "Guard null tomography features, proud fret cliff, cell clicks & Baritone B",
+            "Full-length CAB reload, worklet NAMB-HD v2, Biomech Highway CTA & VELLUM AA",
+            "Zero-Drift WASAPI Capture, Causal Margin & Drift/Oscillation Guards",
+            "Desktop Hardware Capture Sidecar & 15-Pt Katana SysEx Driver"
+          ]
         }
       ],
-      "sha256Full": "79add5a6727458f002af7b391e733b4c4d36681b93ec596318e1f7a80ac6656c"
+      "sha256Full": "9dc0dcfc17c209bb0b156f9b2e400a8c8b926b1197fab27c7b85b887dd3f26d3"
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-27T13:37:28Z",
-    "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "🆕 LATEST STAGED WAVE — NEXT-LEVEL UX, LIVE AUDIO & SUITE HIGHLIGHTS",
-    "summary": "Completed and verified — awaiting next Suite build & Fly.io wave.",
-    "latestHighlights": [
-      "Hardware Capture V2 zero-drift WASAPI Stream, +8-sample causal alignment margin, polarity lock, drift/oscillation guards & verified live Boss Katana-100 MkI USB-SysEx driver"
-    ],
-    "totalItems": 4,
-    "apps": {
-      "TONEFORGE": {
-        "commitsAhead": 2,
-        "commits": [
-          {
-            "hash": "af828a0",
-            "dateIso": "2026-12-27T06:37:09-07:00",
-            "subject": "fix(capture-hw): add +8-sample causal alignment margin, polarity lock & drift/oscillation guards"
-          },
-          {
-            "hash": "959a3ee",
-            "dateIso": "2026-12-27T06:05:04-07:00",
-            "subject": "fix(capture-hw): zero-drift WASAPI Stream, guitar-band GCC-PHAT & live Katana MkI SysEx"
-          }
-        ],
-        "publishedSwBuild": 614,
-        "targetSwBuild": 615,
-        "updatedAt": "2026-12-27T06:37:09-07:00",
-        "items": [
-          {
-            "tag": "",
-            "title": "Zero-Drift WASAPI Capture, Causal Margin & Drift/Oscillation Guards",
-            "detail": "Replaced default sd.playrec() with large-buffer callback sd.Stream (xrun tracking, 0.45 s tail pad, 0.0068-sample 22 s drift), added explicit stereo WASAPI routing (Out R / In 1) & 100–3500 Hz guitar-passband GCC-PHAT (confidence=1.0), and added default +8-sample causal alignment margin, preserved physical polarity, and automatic start-vs-end clock drift (driftSamples) & silence-preamble oscillation (idleSilencePeakDbfs) warnings."
-          },
-          {
-            "tag": "",
-            "title": "Verified Live Boss Katana-100 MkI/MkII USB-SysEx Robot",
-            "detail": "Aligned Katana DT1 addresses on real silicon (pinned preampOn 60:00:00:50=1, real Roland amp codes at 60:00:00:51), expanded WinMM RX to 24 buffers with RQ1 fallback, and added automatic patch snapshot, MOD/FX/Delay/Reverb/NS bypass during sweeps, and lossless restore afterward."
-          }
-        ]
-      },
-      "GUITARFORGE": {
-        "commitsAhead": 2,
-        "commits": [
-          {
-            "hash": "805b2e9",
-            "dateIso": "2026-12-27T06:37:11-07:00",
-            "subject": "fix(capture-hw): add +8-sample causal alignment margin, polarity lock & drift/oscillation guards"
-          },
-          {
-            "hash": "64a171f",
-            "dateIso": "2026-12-27T06:05:06-07:00",
-            "subject": "fix(capture-hw): zero-drift WASAPI Stream, guitar-band GCC-PHAT & live Katana MkI SysEx"
-          }
-        ],
-        "publishedSwBuild": 913,
-        "targetSwBuild": 914,
-        "updatedAt": "2026-12-27T06:37:11-07:00",
-        "items": [
-          {
-            "tag": "",
-            "title": "Desktop Hardware Capture Sidecar & Katana SysEx Driver",
-            "detail": "Upgraded canonical desktop/capture-cuda-sidecar.py and desktop/katana_sysex_driver.py after live Scarlett 2i2 Gen 4 + Boss Katana-100 MkI bench testing: zero-drift WASAPI Stream, explicit Out R / In 1 routing, 100–3500 Hz GCC-PHAT, +8-sample causal alignment margin, polarity lock, drift/oscillation guards, real Katana amp codes, and automatic patch snapshot/restore."
-          }
-        ]
-      },
-      "LLABS_STUDIO": {
-        "commitsAhead": 2,
-        "commits": [
-          {
-            "hash": "1430193",
-            "dateIso": "2026-12-27T06:37:07-07:00",
-            "subject": "fix(capture-hw): add +8-sample causal alignment margin, polarity lock & drift/oscillation guards"
-          },
-          {
-            "hash": "e78819a",
-            "dateIso": "2026-12-27T06:05:02-07:00",
-            "subject": "fix(capture-hw): zero-drift WASAPI Stream, guitar-band GCC-PHAT & live Katana MkI SysEx"
-          }
-        ],
-        "publishedSwBuild": 66,
-        "targetSwBuild": 67,
-        "updatedAt": "2026-12-27T06:37:07-07:00",
-        "items": [
-          {
-            "tag": "",
-            "title": "Zero-Drift WASAPI Capture, Causal Margin & Live Katana SysEx Mirror",
-            "detail": "Synced real-hardware verified capture-cuda-sidecar.py (zero-drift callback WASAPI Stream, stereo Out R routing, guitar-passband GCC-PHAT, +8-sample causal alignment margin, polarity lock, automatic driftSamples & idleSilencePeakDbfs oscillation warnings) and katana_sysex_driver.py (real MkI/MkII amp codes, RQ1 snapshot, auto FX bypass & restore)."
-          }
-        ]
-      }
-    }
+    "updatedAt": "2026-12-27T15:01:48Z",
+    "releaseWindow": "Up to Date — All Verified Changes Published",
+    "highlightsTitle": "All verified updates are live in the current published Suite wave.",
+    "summary": "No unbuilt staged updates pending.",
+    "latestHighlights": [],
+    "totalItems": 0,
+    "apps": {}
   },
   "plugins": {
     "win": {
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "4851e3ca31fe",
-      "sha256Full": "4851e3ca31fef444562ea7c37bf8e6f00c6f1f566de7692bea34dceb3785dbce",
+      "sha256": "41f6d46bcf0d",
+      "sha256Full": "41f6d46bcf0deb06ca860bc37ca208868b45bae5e148acfe87dec39d04b0ded2",
       "sizeMb": "0.77",
-      "updatedAt": "2026-12-27T07:22:50Z"
+      "updatedAt": "2026-12-27T15:01:46Z"
     },
     "mac": {
       "version": "2.1.0",
