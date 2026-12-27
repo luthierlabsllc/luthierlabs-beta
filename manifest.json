@@ -1,6 +1,6 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-27T17:14:41Z",
+  "updatedAt": "2026-12-27T19:43:46Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
@@ -4765,18 +4765,24 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-27T17:14:41Z",
+    "updatedAt": "2026-12-27T19:43:46Z",
     "releaseWindow": "Queued for Next Build Wave",
     "highlightsTitle": "🆕 LATEST STAGED WAVE — NEXT-LEVEL UX, LIVE AUDIO & SUITE HIGHLIGHTS",
     "summary": "Completed and verified — awaiting next Suite build & Fly.io wave.",
     "latestHighlights": [
+      "Real-Time Self-Healing Field Doctor (DOCTOR_PILOT_2S) — 2-second automatic channel discovery & Send Trim servo, auto linear-phase FIR causal padding, adaptive SNR + Net Modeling ESR noise-floor scoring, OS mic-DSP & knob-turn guards, and autoSharedNormalize Liquid training across Web, Android AAudio JNI & Desktop CUDA",
       "Field Capture Safari & Stealth Chromatic Tuner Camouflage (/fieldsafari, /stealthtuner) — eyes-free forgiving Knob-Sense mobile amp capturing across 1/5/9/15/27/81-pt grids with .llcap.zip Wi-Fi PIN sync to Home PC RTX 4080 C=32 + Cab-Stripper training, plus on-device Android ARM64 NEON Capture and 10-Amp Universal MIDI Robot"
     ],
-    "totalItems": 7,
+    "totalItems": 10,
     "apps": {
       "TONEFORGE": {
-        "commitsAhead": 3,
+        "commitsAhead": 4,
         "commits": [
+          {
+            "hash": "8c97575",
+            "dateIso": "2026-12-27T12:42:57-07:00",
+            "subject": "Add Self-Healing Field Doctor (DOCTOR_PILOT_2S, auto-ch/trim, FIR pad, SNR/ESR & OS mic-DSP/knob guards)"
+          },
           {
             "hash": "367d9d6",
             "dateIso": "2026-12-27T10:14:37-07:00",
@@ -4795,8 +4801,13 @@
         ],
         "publishedSwBuild": 615,
         "targetSwBuild": 616,
-        "updatedAt": "2026-12-27T10:14:37-07:00",
+        "updatedAt": "2026-12-27T12:42:57-07:00",
         "items": [
+          {
+            "tag": "",
+            "title": "Real-Time Self-Healing Field Doctor (DOCTOR_PILOT_2S Auto-Setup, Linear-Phase FIR Pad & SNR/ESR Guards)",
+            "detail": "Added 2-second Field Doctor preflight (DOCTOR_PILOT_2S) across Web, Android AAudio USB-C JNI, and Desktop CUDA sidecar with automatic Out/In channel discovery, Send Trim servo, auto linear-phase FIR pre-ringing causal padding, adaptive crest-aware SNR + Net Modeling ESR readout, OS mic-DSP (UNPROCESSED fallback / AEC-AGC) & multi-point forgot-knob-turn guards, and autoSharedNormalize Liquid scaling."
+          },
           {
             "tag": "",
             "title": "Field Capture Safari & Stealth Chromatic Tuner Camouflage (/fieldsafari, /stealthtuner)",
@@ -4835,8 +4846,13 @@
         ]
       },
       "GUITARFORGE": {
-        "commitsAhead": 3,
+        "commitsAhead": 4,
         "commits": [
+          {
+            "hash": "27183f3",
+            "dateIso": "2026-12-27T12:42:59-07:00",
+            "subject": "Add Self-Healing Field Doctor in CUDA sidecar & C++17 mobile WaveNet trainer (autoSharedNormalize, FIR pad, SNR/ESR)"
+          },
           {
             "hash": "b840e6d",
             "dateIso": "2026-12-27T10:14:39-07:00",
@@ -4855,8 +4871,13 @@
         ],
         "publishedSwBuild": 914,
         "targetSwBuild": 915,
-        "updatedAt": "2026-12-27T10:14:39-07:00",
+        "updatedAt": "2026-12-27T12:42:59-07:00",
         "items": [
+          {
+            "tag": "",
+            "title": "Self-Healing Field Doctor Backend in CUDA Sidecar & C++17 Mobile WaveNet Trainer",
+            "detail": "Upgraded desktop/capture-cuda-sidecar.py, desktop/stem-ai-sidecar.js, and canonical native-audio/include/ll_mobile_wavenet_trainer.hpp with 8-check Field Doctor diagnostics, auto-heal pilot loopback, automatic linear-phase FIR causal padding, adaptive SNR + Net Modeling ESR scoring, autoSharedNormalize Liquid training for PC Field Inbox .llcap.zip packs, and C++ self-test coverage."
+          },
           {
             "tag": "",
             "title": "Home PC Field Capture Inbox, .llcap.zip Validator & /fieldsafari /stealthtuner Omnibox",
@@ -4885,8 +4906,13 @@
         ]
       },
       "LLABS_STUDIO": {
-        "commitsAhead": 3,
+        "commitsAhead": 4,
         "commits": [
+          {
+            "hash": "0f21795",
+            "dateIso": "2026-12-27T12:42:54-07:00",
+            "subject": "Mirror Self-Healing Field Doctor capture preflight, linear-phase causal pad & adaptive SNR/ESR"
+          },
           {
             "hash": "116fea5",
             "dateIso": "2026-12-27T10:14:34-07:00",
@@ -4905,8 +4931,13 @@
         ],
         "publishedSwBuild": 67,
         "targetSwBuild": 68,
-        "updatedAt": "2026-12-27T10:14:34-07:00",
+        "updatedAt": "2026-12-27T12:42:54-07:00",
         "items": [
+          {
+            "tag": "",
+            "title": "Real-Time Self-Healing Field Doctor Mirror (DOCTOR_PILOT_2S, FIR Causal Pad & Adaptive SNR/ESR)",
+            "detail": "Mirrored ToneForge Real-Time Self-Healing Field Doctor across the capture UI, Android AAudio JNI bridge, C++17 mobile trainer, and CUDA sidecar — including 2-second DOCTOR_PILOT_2S dual-channel auto-discovery and Send Trim servo, auto linear-phase FIR causal padding, adaptive SNR + Net Modeling ESR scoring, OS mic-DSP & knob-turn guards, and autoSharedNormalize Liquid sweeps."
+          },
           {
             "tag": "",
             "title": "Field Capture Safari, Stealth Tuner Camouflage & PC Field Inbox Mirror",

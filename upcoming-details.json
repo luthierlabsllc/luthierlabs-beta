@@ -1,10 +1,15 @@
 {
   "releaseWindow": "Queued for Next Build Wave",
   "latestHighlights": [
+    "Real-Time Self-Healing Field Doctor (DOCTOR_PILOT_2S) — 2-second automatic channel discovery & Send Trim servo, auto linear-phase FIR causal padding, adaptive SNR + Net Modeling ESR noise-floor scoring, OS mic-DSP & knob-turn guards, and autoSharedNormalize Liquid training across Web, Android AAudio JNI & Desktop CUDA",
     "Field Capture Safari & Stealth Chromatic Tuner Camouflage (/fieldsafari, /stealthtuner) — eyes-free forgiving Knob-Sense mobile amp capturing across 1/5/9/15/27/81-pt grids with .llcap.zip Wi-Fi PIN sync to Home PC RTX 4080 C=32 + Cab-Stripper training, plus on-device Android ARM64 NEON Capture and 10-Amp Universal MIDI Robot"
   ],
   "apps": {
     "TONEFORGE": [
+      {
+        "title": "Real-Time Self-Healing Field Doctor (DOCTOR_PILOT_2S Auto-Setup, Linear-Phase FIR Pad & SNR/ESR Guards)",
+        "detail": "Added 2-second Field Doctor preflight (DOCTOR_PILOT_2S) across Web, Android AAudio USB-C JNI, and Desktop CUDA sidecar with automatic Out/In channel discovery, Send Trim servo, auto linear-phase FIR pre-ringing causal padding, adaptive crest-aware SNR + Net Modeling ESR readout, OS mic-DSP (UNPROCESSED fallback / AEC-AGC) & multi-point forgot-knob-turn guards, and autoSharedNormalize Liquid scaling."
+      },
       {
         "title": "Field Capture Safari & Stealth Chromatic Tuner Camouflage (/fieldsafari, /stealthtuner)",
         "detail": "Added fast mobile Field Capture Safari (1, 5 [default], 9, 15, 27 & 81-point grids; Zoom AMS-22 / FX-Send & draped close-mic showroom kits), forgiving AAudio -26 dBFS Knob-Sense monitor (indefinite pause until turn, 1.4s settle, mid-countdown bump re-pause, showroom ambient-spike detector), Zero-Amp-Bleed haptics/earbud cue router, Stealth Chromatic Tuner camouflage screen (live pitch readout, zero capture/recording text, covert knob code & 3-tap 440 Hz unlock), deduplicated .llcap.zip packager, and Home PC Field Capture Inbox Wi-Fi PIN sync."
@@ -20,11 +25,19 @@
     ],
     "LLABS_STUDIO": [
       {
+        "title": "Real-Time Self-Healing Field Doctor Mirror (DOCTOR_PILOT_2S, FIR Causal Pad & Adaptive SNR/ESR)",
+        "detail": "Mirrored ToneForge Real-Time Self-Healing Field Doctor across the capture UI, Android AAudio JNI bridge, C++17 mobile trainer, and CUDA sidecar — including 2-second DOCTOR_PILOT_2S dual-channel auto-discovery and Send Trim servo, auto linear-phase FIR causal padding, adaptive SNR + Net Modeling ESR scoring, OS mic-DSP & knob-turn guards, and autoSharedNormalize Liquid sweeps."
+      },
+      {
         "title": "Field Capture Safari, Stealth Tuner Camouflage & PC Field Inbox Mirror",
         "detail": "Mirrored ToneForge Field Capture Safari (1/5/9/15/27/81-pt grids, forgiving AAudio Knob-Sense monitor, Zero-Amp-Bleed haptics/earbud router, Stealth Chromatic Tuner disguise, .llcap.zip Wi-Fi PIN sync & PC Field Capture Inbox), TIER_1_5_ANDROID_NEON on-device ARM64 NEON trainer, and Universal 10-Amp MIDI Amp Robot."
       }
     ],
     "GUITARFORGE": [
+      {
+        "title": "Self-Healing Field Doctor Backend in CUDA Sidecar & C++17 Mobile WaveNet Trainer",
+        "detail": "Upgraded desktop/capture-cuda-sidecar.py, desktop/stem-ai-sidecar.js, and canonical native-audio/include/ll_mobile_wavenet_trainer.hpp with 8-check Field Doctor diagnostics, auto-heal pilot loopback, automatic linear-phase FIR causal padding, adaptive SNR + Net Modeling ESR scoring, autoSharedNormalize Liquid training for PC Field Inbox .llcap.zip packs, and C++ self-test coverage."
+      },
       {
         "title": "Home PC Field Capture Inbox, .llcap.zip Validator & /fieldsafari /stealthtuner Omnibox",
         "detail": "Added PIN-authenticated LAN staging inbox (POST /field-capture/inbox, GET /field-capture/completed-model) with strict .llcap.zip whitelist/SHA-256 validation, loopback-only /field-capture/train RTX 4080 C=32 + Cab-Stripper orchestration (preserving all Pass-35 /capture-v2/* 403 LAN guards), Electron IPC bridges, /fieldsafari & /stealthtuner Omnibox commands, and canonical ll_mobile_wavenet_trainer.hpp."
