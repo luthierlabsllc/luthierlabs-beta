@@ -1,26 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-27T20:12:45Z",
+  "updatedAt": "2026-12-27T22:42:07Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "64c49e013630",
+      "sha256": "ec82f7482e6f",
       "sizeMb": "9.79",
       "releaseHistory": [
-        {
-          "seq": 79,
-          "androidVersionCode": 2190,
-          "swBuild": 865,
-          "sha256": "ae8a4bd22b8e",
-          "sizeMb": "9.08",
-          "updatedAt": "2026-12-15T10:10:35Z",
-          "notes": [
-            "Keep Tour & Settings on-screen on portrait tablets and preserve scroll across refreshBezel"
-          ]
-        },
         {
           "seq": 80,
           "androidVersionCode": 2192,
@@ -670,36 +659,38 @@
             "Self-Healing Field Doctor Backend in CUDA Sidecar & C++17 Mobile WaveNet Trainer",
             "Home PC Field Capture Inbox, .llcap.zip Validator & /fieldsafari /stealthtuner Omnibox"
           ]
+        },
+        {
+          "seq": 129,
+          "androidVersionCode": 2244,
+          "swBuild": 916,
+          "sha256": "ec82f7482e6f",
+          "sha256Full": "ec82f7482e6f6c454132fcee78e23e782e046d0335641237f3c4fbee2546e100",
+          "sizeMb": "9.79",
+          "updatedAt": "2026-12-27T22:42:07Z",
+          "notes": [
+            "Desktop Capture Sidecar, Race-Free Katana WinMM SysEx & C++17 Mobile Trainer Fixes",
+            "45-Interface Calibration DB, Wiring Doctor NaN Guards & GuitarForge VELLUM AA"
+          ]
         }
       ],
-      "releaseSeq": 128,
-      "androidVersionCode": 2243,
-      "swBuild": 915,
-      "updatedAt": "2026-12-27T20:12:45Z",
+      "releaseSeq": 129,
+      "androidVersionCode": 2244,
+      "swBuild": 916,
+      "updatedAt": "2026-12-27T22:42:07Z",
       "whatsNew": [
-        "Self-Healing Field Doctor Backend in CUDA Sidecar & C++17 Mobile WaveNet Trainer",
-        "Home PC Field Capture Inbox, .llcap.zip Validator & /fieldsafari /stealthtuner Omnibox"
+        "Desktop Capture Sidecar, Race-Free Katana WinMM SysEx & C++17 Mobile Trainer Fixes",
+        "45-Interface Calibration DB, Wiring Doctor NaN Guards & GuitarForge VELLUM AA"
       ],
-      "sha256Full": "64c49e013630819235997e4b8572ab41b98efce4726980a8305bff64286685ca"
+      "sha256Full": "ec82f7482e6f6c454132fcee78e23e782e046d0335641237f3c4fbee2546e100"
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "950890a91069",
-      "sizeMb": "17.27",
+      "sha256": "de092ffd9af8",
+      "sizeMb": "17.32",
       "releaseHistory": [
-        {
-          "seq": 63,
-          "androidVersionCode": 2111,
-          "swBuild": 566,
-          "sha256": "601eae219621",
-          "sizeMb": "13.06",
-          "updatedAt": "2026-12-15T22:16:30Z",
-          "notes": [
-            "Keep sideloaded Beta APK in-app updater on .APK channel while Store builds route to Google Play"
-          ]
-        },
         {
           "seq": 64,
           "androidVersionCode": 2112,
@@ -1369,38 +1360,40 @@
             "Zero-PC On-Device Android ARM64 NEON Tube-Amp Capture (TIER_1_5_ANDROID_NEON)",
             "Universal 10-Amp MIDI-CC / NRPN / SysEx Liquid Capture Robot & Katana 15-Pt LINE_OUT"
           ]
+        },
+        {
+          "seq": 113,
+          "androidVersionCode": 2167,
+          "swBuild": 617,
+          "sha256": "de092ffd9af8",
+          "sha256Full": "de092ffd9af81aa02502826e6380301d924ad348cfa9256c1347fc94142bf86d",
+          "sizeMb": "17.32",
+          "updatedAt": "2026-12-27T22:42:07Z",
+          "notes": [
+            "Real-Hardware Katana-100 & Scarlett 2i2 Gen 4 Capture V2, Field Safari & Cab-Stripper Fixes",
+            "Zero-GC DSP/DAW Worklet, ForgeGrain WASM SIMD128 & VST3/CLAP Plugin Parity",
+            "CLASSIC Signal Chain Layout, Auto-Elevating Diagnostics Stack & VELLUM AA Contrast"
+          ]
         }
       ],
-      "releaseSeq": 112,
-      "androidVersionCode": 2166,
-      "swBuild": 616,
-      "updatedAt": "2026-12-27T20:12:45Z",
+      "releaseSeq": 113,
+      "androidVersionCode": 2167,
+      "swBuild": 617,
+      "updatedAt": "2026-12-27T22:42:07Z",
       "whatsNew": [
-        "Real-Time Self-Healing Field Doctor (DOCTOR_PILOT_2S Auto-Setup, Linear-Phase FIR Pad & SNR/ESR Guards)",
-        "Field Capture Safari & Stealth Chromatic Tuner Camouflage (/fieldsafari, /stealthtuner)",
-        "Zero-PC On-Device Android ARM64 NEON Tube-Amp Capture (TIER_1_5_ANDROID_NEON)",
-        "Universal 10-Amp MIDI-CC / NRPN / SysEx Liquid Capture Robot & Katana 15-Pt LINE_OUT"
+        "Real-Hardware Katana-100 & Scarlett 2i2 Gen 4 Capture V2, Field Safari & Cab-Stripper Fixes",
+        "Zero-GC DSP/DAW Worklet, ForgeGrain WASM SIMD128 & VST3/CLAP Plugin Parity",
+        "CLASSIC Signal Chain Layout, Auto-Elevating Diagnostics Stack & VELLUM AA Contrast"
       ],
-      "sha256Full": "950890a910693d0a01ebf4c8a3b272b5be1799f0d0c469795ce040b9d87a3baa"
+      "sha256Full": "de092ffd9af81aa02502826e6380301d924ad348cfa9256c1347fc94142bf86d"
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "a1daf194fbdb",
-      "sizeMb": "15.91",
+      "sha256": "eb5a85a672da",
+      "sizeMb": "15.92",
       "releaseHistory": [
-        {
-          "seq": 64,
-          "androidVersionCode": 2133,
-          "swBuild": 172,
-          "sha256": "9c83352a25c0",
-          "sizeMb": "12.67",
-          "updatedAt": "2026-12-15T10:10:35Z",
-          "notes": [
-            "Keep Tour & Settings on-screen on portrait tablets and preserve scroll across refreshBezel"
-          ]
-        },
         {
           "seq": 65,
           "androidVersionCode": 2135,
@@ -2039,35 +2032,38 @@
           "notes": [
             "Synced Suite Design System Omnibox (/fieldsafari & /stealthtuner) — Synced shared quartet-design-system.js Omnibox commands for cross-suite launch of ToneForge Field Capture Safari & Stealth Tuner Camouflage."
           ]
+        },
+        {
+          "seq": 114,
+          "androidVersionCode": 2191,
+          "swBuild": 223,
+          "sha256": "eb5a85a672da",
+          "sha256Full": "eb5a85a672da54b63c259cc294f9115802d93148848684daed255e8d1247f4bc",
+          "sizeMb": "15.92",
+          "updatedAt": "2026-12-27T22:42:07Z",
+          "notes": [
+            "Full 47-File IP-Safe Copy Audit, ModalStack Escape Guards & DSP Boundary Hardening",
+            "FretForge CLASSIC, Academy & Ear Gym VELLUM WCAG AA Contrast"
+          ]
         }
       ],
-      "releaseSeq": 113,
-      "androidVersionCode": 2190,
-      "swBuild": 222,
-      "updatedAt": "2026-12-27T20:12:45Z",
+      "releaseSeq": 114,
+      "androidVersionCode": 2191,
+      "swBuild": 223,
+      "updatedAt": "2026-12-27T22:42:07Z",
       "whatsNew": [
-        "Synced Suite Design System Omnibox (/fieldsafari & /stealthtuner) — Synced shared quartet-design-system.js Omnibox commands for cross-suite launch of ToneForge Field Capture Safari & Stealth Tuner Camouflage."
+        "Full 47-File IP-Safe Copy Audit, ModalStack Escape Guards & DSP Boundary Hardening",
+        "FretForge CLASSIC, Academy & Ear Gym VELLUM WCAG AA Contrast"
       ],
-      "sha256Full": "a1daf194fbdbc9929750d5a7829a73b2041350d148b58e29124b8135765e2d51"
+      "sha256Full": "eb5a85a672da54b63c259cc294f9115802d93148848684daed255e8d1247f4bc"
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "793489f53cf1",
+      "sha256": "01f8f21b4c28",
       "sizeMb": "13.43",
       "releaseHistory": [
-        {
-          "seq": 56,
-          "androidVersionCode": 2117,
-          "swBuild": 129,
-          "sha256": "a199dd93701b",
-          "sizeMb": "11.89",
-          "updatedAt": "2026-12-14T08:22:01Z",
-          "notes": [
-            "Unified Suite Pro Pricing & Cross-Platform Entitlement Sync"
-          ]
-        },
         {
           "seq": 57,
           "androidVersionCode": 2118,
@@ -2673,16 +2669,28 @@
           "notes": [
             "Synced Suite Design System Omnibox (/fieldsafari & /stealthtuner) — Synced shared quartet-design-system.js Omnibox commands for cross-suite launch of ToneForge Field Capture Safari & Stealth Tuner Camouflage."
           ]
+        },
+        {
+          "seq": 106,
+          "androidVersionCode": 2175,
+          "swBuild": 179,
+          "sha256": "01f8f21b4c28",
+          "sha256Full": "01f8f21b4c28d31481a5c4964e0a193d786fa79708f3a23f4e8997ab46747e80",
+          "sizeMb": "13.43",
+          "updatedAt": "2026-12-27T22:42:07Z",
+          "notes": [
+            "Setup Scan Mobile Layout, ModalStack Escape Stacking & Buzz IIR NaN Hardening"
+          ]
         }
       ],
-      "releaseSeq": 105,
-      "androidVersionCode": 2174,
-      "swBuild": 178,
-      "updatedAt": "2026-12-27T20:12:45Z",
+      "releaseSeq": 106,
+      "androidVersionCode": 2175,
+      "swBuild": 179,
+      "updatedAt": "2026-12-27T22:42:07Z",
       "whatsNew": [
-        "Synced Suite Design System Omnibox (/fieldsafari & /stealthtuner) — Synced shared quartet-design-system.js Omnibox commands for cross-suite launch of ToneForge Field Capture Safari & Stealth Tuner Camouflage."
+        "Setup Scan Mobile Layout, ModalStack Escape Stacking & Buzz IIR NaN Hardening"
       ],
-      "sha256Full": "793489f53cf1449be4a61e15a7d15cb5f6e32d4d491e899b4464a4f5cd435508"
+      "sha256Full": "01f8f21b4c28d31481a5c4964e0a193d786fa79708f3a23f4e8997ab46747e80"
     },
     "EARFORGE": {
       "version": "1.1.0",
@@ -2691,9 +2699,9 @@
       "retiredNote": "EarForge now lives inside FretForge as the Ear Gym.",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "a1daf194fbdb",
-      "sha256Full": "a1daf194fbdbc9929750d5a7829a73b2041350d148b58e29124b8135765e2d51",
-      "sizeMb": "15.91",
+      "sha256": "eb5a85a672da",
+      "sha256Full": "eb5a85a672da54b63c259cc294f9115802d93148848684daed255e8d1247f4bc",
+      "sizeMb": "15.92",
       "releaseHistory": [
         {
           "seq": 1,
@@ -3211,28 +3219,17 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "c4cee49fda50",
-      "sizeMb": "18.09",
-      "releaseSeq": 65,
-      "androidVersionCode": 2076,
-      "swBuild": 68,
-      "updatedAt": "2026-12-27T20:12:45Z",
+      "sha256": "cf4c7a8b6462",
+      "sizeMb": "18.14",
+      "releaseSeq": 66,
+      "androidVersionCode": 2077,
+      "swBuild": 69,
+      "updatedAt": "2026-12-27T22:42:07Z",
       "whatsNew": [
-        "Real-Time Self-Healing Field Doctor Mirror (DOCTOR_PILOT_2S, FIR Causal Pad & Adaptive SNR/ESR)",
-        "Field Capture Safari, Stealth Tuner Camouflage & PC Field Inbox Mirror"
+        "Zero-GC DAW Engine, Live & SYNC_SESSION PDC, Atomic .llproj.zip & External VST3 Guard",
+        "Real-Hardware Capture V2 / Field Safari Mirror & STUDIO VELLUM Console Contrast"
       ],
       "releaseHistory": [
-        {
-          "seq": 16,
-          "androidVersionCode": 2020,
-          "swBuild": 18,
-          "sha256": "c3001b4c17ab",
-          "sizeMb": "13.88",
-          "updatedAt": "2026-12-15T22:16:30Z",
-          "notes": [
-            "Keep sideloaded Beta APK in-app updater on .APK channel while Store builds route to Google Play"
-          ]
-        },
         {
           "seq": 17,
           "androidVersionCode": 2021,
@@ -3872,9 +3869,22 @@
             "Real-Time Self-Healing Field Doctor Mirror (DOCTOR_PILOT_2S, FIR Causal Pad & Adaptive SNR/ESR)",
             "Field Capture Safari, Stealth Tuner Camouflage & PC Field Inbox Mirror"
           ]
+        },
+        {
+          "seq": 66,
+          "androidVersionCode": 2077,
+          "swBuild": 69,
+          "sha256": "cf4c7a8b6462",
+          "sha256Full": "cf4c7a8b6462cfe6f484c54270fc9cb8ccb6df56851325a2f16232b35e341a16",
+          "sizeMb": "18.14",
+          "updatedAt": "2026-12-27T22:42:07Z",
+          "notes": [
+            "Zero-GC DAW Engine, Live & SYNC_SESSION PDC, Atomic .llproj.zip & External VST3 Guard",
+            "Real-Hardware Capture V2 / Field Safari Mirror & STUDIO VELLUM Console Contrast"
+          ]
         }
       ],
-      "sha256Full": "c4cee49fda504fb7000c6a5268eeae289777d5c4ae052c651e52adc64c9576a5"
+      "sha256Full": "cf4c7a8b6462cfe6f484c54270fc9cb8ccb6df56851325a2f16232b35e341a16"
     },
     "SOUNDFORGE_EQ": {
       "version": "1.0.0",
@@ -3883,7 +3893,7 @@
       "retiredNote": "SoundForge EQ has been rebranded to LuthierEQ (/luthiereq/).",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierEQ-v1.0.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#luthiereq",
-      "sha256": "82d186d2fc63",
+      "sha256": "cda46f245030",
       "sizeMb": "3.51",
       "releaseSeq": 1,
       "androidVersionCode": 1,
@@ -3910,21 +3920,20 @@
           ]
         }
       ],
-      "sha256Full": "82d186d2fc634db821ec05c9f71989417172c4ab8e9d83bda0901ad6434f408a"
+      "sha256Full": "cda46f245030bb910c7278c858a0dcd2dd36eb77f894d0b8b7404c837859ca3a"
     },
     "LUTHIER_EQ": {
       "version": "1.0.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierEQ-v1.0.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#luthiereq",
-      "sha256": "82d186d2fc63",
+      "sha256": "cda46f245030",
       "sizeMb": "3.51",
-      "releaseSeq": 8,
-      "androidVersionCode": 6,
-      "swBuild": 10,
-      "updatedAt": "2026-12-27T07:22:50Z",
+      "releaseSeq": 9,
+      "androidVersionCode": 7,
+      "swBuild": 11,
+      "updatedAt": "2026-12-27T22:42:07Z",
       "whatsNew": [
-        "Hardened 16,384-tap Mixed-Phase Room FIR solver to sanitize Infinity/NaN inputs and capped 192 kHz pre-ringing exclusion width so preRingDb reports accurate true pre-ring",
-        "Upgraded LuthierEQ VELLUM theme --cyan (#0369a1) and --emerald (#047857) tokens to meet WCAG AA >= 4.5:1 contrast across all surfaces"
+        "Android Allpass/Bandpass & NaN Clamp Fixes, Escape Ordering & VELLUM AA Contrast"
       ],
       "releaseHistory": [
         {
@@ -4029,37 +4038,40 @@
             "Hardened 16,384-tap Mixed-Phase Room FIR solver to sanitize Infinity/NaN inputs and capped 192 kHz pre-ringing exclusion width so preRingDb reports accurate true pre-ring",
             "Upgraded LuthierEQ VELLUM theme --cyan (#0369a1) and --emerald (#047857) tokens to meet WCAG AA >= 4.5:1 contrast across all surfaces"
           ]
+        },
+        {
+          "seq": 9,
+          "androidVersionCode": 7,
+          "swBuild": 11,
+          "sha256": "cda46f245030",
+          "sha256Full": "cda46f245030bb910c7278c858a0dcd2dd36eb77f894d0b8b7404c837859ca3a",
+          "sizeMb": "3.51",
+          "updatedAt": "2026-12-27T22:42:07Z",
+          "notes": [
+            "Android Allpass/Bandpass & NaN Clamp Fixes, Escape Ordering & VELLUM AA Contrast"
+          ]
         }
       ],
-      "sha256Full": "82d186d2fc634db821ec05c9f71989417172c4ab8e9d83bda0901ad6434f408a"
+      "sha256Full": "cda46f245030bb910c7278c858a0dcd2dd36eb77f894d0b8b7404c837859ca3a"
     }
   },
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 99,
+      "seq": 100,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "61aa4903d4bb",
-      "sizeMb": "101.64",
-      "updatedAt": "2026-12-27T20:12:45Z",
+      "sha256": "c7695a011c1f",
+      "sizeMb": "101.66",
+      "updatedAt": "2026-12-27T22:42:07Z",
       "notes": [
-        "Real-Time Self-Healing Field Doctor Mirror (DOCTOR_PILOT_2S, FIR Causal Pad & Adaptive SNR/ESR)",
-        "Synced Suite Design System Omnibox (/fieldsafari & /stealthtuner) — Synced shared quartet-design-system.js Omnibox commands for cross-suite launch of ToneForge Field Capture Safari & Stealth Tuner Camouflage.",
-        "Real-Time Self-Healing Field Doctor (DOCTOR_PILOT_2S Auto-Setup, Linear-Phase FIR Pad & SNR/ESR Guards)",
-        "Self-Healing Field Doctor Backend in CUDA Sidecar & C++17 Mobile WaveNet Trainer"
+        "Zero-GC DAW Engine, Live & SYNC_SESSION PDC, Atomic .llproj.zip & External VST3 Guard",
+        "Setup Scan Mobile Layout, ModalStack Escape Stacking & Buzz IIR NaN Hardening",
+        "Full 47-File IP-Safe Copy Audit, ModalStack Escape Guards & DSP Boundary Hardening",
+        "Real-Hardware Katana-100 & Scarlett 2i2 Gen 4 Capture V2, Field Safari & Cab-Stripper Fixes",
+        "Desktop Capture Sidecar, Race-Free Katana WinMM SysEx & C++17 Mobile Trainer Fixes"
       ],
       "releaseHistory": [
-        {
-          "seq": 50,
-          "version": "1.1.0",
-          "sha256": "80bbea38da2d",
-          "sizeMb": "92.53",
-          "updatedAt": "2026-12-15T10:10:35Z",
-          "notes": [
-            "Keep Tour & Settings on-screen on portrait tablets and preserve scroll across refreshBezel"
-          ]
-        },
         {
           "seq": 51,
           "version": "1.1.0",
@@ -4761,13 +4773,28 @@
             "Real-Time Self-Healing Field Doctor (DOCTOR_PILOT_2S Auto-Setup, Linear-Phase FIR Pad & SNR/ESR Guards)",
             "Self-Healing Field Doctor Backend in CUDA Sidecar & C++17 Mobile WaveNet Trainer"
           ]
+        },
+        {
+          "seq": 100,
+          "version": "1.1.0",
+          "sha256": "c7695a011c1f",
+          "sha256Full": "c7695a011c1fe694db45c89fb51d577c6f737dc87df761bf7dd06fd36f0a4a00",
+          "sizeMb": "101.66",
+          "updatedAt": "2026-12-27T22:42:07Z",
+          "notes": [
+            "Zero-GC DAW Engine, Live & SYNC_SESSION PDC, Atomic .llproj.zip & External VST3 Guard",
+            "Setup Scan Mobile Layout, ModalStack Escape Stacking & Buzz IIR NaN Hardening",
+            "Full 47-File IP-Safe Copy Audit, ModalStack Escape Guards & DSP Boundary Hardening",
+            "Real-Hardware Katana-100 & Scarlett 2i2 Gen 4 Capture V2, Field Safari & Cab-Stripper Fixes",
+            "Desktop Capture Sidecar, Race-Free Katana WinMM SysEx & C++17 Mobile Trainer Fixes"
+          ]
         }
       ],
-      "sha256Full": "61aa4903d4bb817a32c298cf25281a795925f2b538007ab2d5ea4040f9e28b8f"
+      "sha256Full": "c7695a011c1fe694db45c89fb51d577c6f737dc87df761bf7dd06fd36f0a4a00"
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-27T20:12:47Z",
+    "updatedAt": "2026-12-27T22:42:09Z",
     "releaseWindow": "Up to Date — All Verified Changes Published",
     "highlightsTitle": "All verified updates are live in the current published Suite wave.",
     "summary": "No unbuilt staged updates pending.",
@@ -4780,10 +4807,10 @@
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "48b4cef094a1",
-      "sha256Full": "48b4cef094a10d18ea6125500c2f32624edfd0c086dfe6a90276a06dd50caf2d",
+      "sha256": "ba775ee3b7dd",
+      "sha256Full": "ba775ee3b7dd880e3ec1f620218b7977459e1e7c4edae438c96bc023ac3296bc",
       "sizeMb": "0.77",
-      "updatedAt": "2026-12-27T20:12:45Z"
+      "updatedAt": "2026-12-27T22:42:07Z"
     },
     "mac": {
       "version": "2.1.0",
