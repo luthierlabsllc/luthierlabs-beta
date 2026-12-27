@@ -1,6 +1,6 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-27T07:22:50Z",
+  "updatedAt": "2026-12-27T13:05:28Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
@@ -4765,13 +4765,81 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-27T07:22:52Z",
-    "releaseWindow": "Up to Date — All Verified Changes Published",
-    "highlightsTitle": "All verified updates are live in the current published Suite wave.",
-    "summary": "No unbuilt staged updates pending.",
-    "latestHighlights": [],
-    "totalItems": 0,
-    "apps": {}
+    "updatedAt": "2026-12-27T13:05:28Z",
+    "releaseWindow": "Queued for Next Build Wave",
+    "highlightsTitle": "🆕 LATEST STAGED WAVE — NEXT-LEVEL UX, LIVE AUDIO & SUITE HIGHLIGHTS",
+    "summary": "Completed and verified — awaiting next Suite build & Fly.io wave.",
+    "latestHighlights": [
+      "Hardware Capture V2 zero-drift WASAPI Stream, guitar-passband GCC-PHAT alignment, stereo Out R routing & verified live Boss Katana-100 MkI USB-SysEx driver"
+    ],
+    "totalItems": 4,
+    "apps": {
+      "TONEFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "959a3ee",
+            "dateIso": "2026-12-27T06:05:04-07:00",
+            "subject": "fix(capture-hw): zero-drift WASAPI Stream, guitar-band GCC-PHAT & live Katana MkI SysEx"
+          }
+        ],
+        "publishedSwBuild": 614,
+        "targetSwBuild": 615,
+        "updatedAt": "2026-12-27T06:05:04-07:00",
+        "items": [
+          {
+            "tag": "",
+            "title": "Zero-Drift WASAPI Capture Stream & Guitar-Passband GCC-PHAT",
+            "detail": "Replaced default sd.playrec() with large-buffer callback sd.Stream (xrun tracking, 0.45 s tail pad, 0.0068-sample 22 s drift), added explicit stereo WASAPI channel routing (Out R / In 1) & KATANA_USB_REAMP preset, and added 100–3500 Hz guitar-passband GCC-PHAT locking confidence=1.0 on cab-filtered high-gain captures."
+          },
+          {
+            "tag": "",
+            "title": "Verified Live Boss Katana-100 MkI/MkII USB-SysEx Robot",
+            "detail": "Aligned Katana DT1 addresses on real silicon (pinned preampOn 60:00:00:50=1, real Roland amp codes at 60:00:00:51), expanded WinMM RX to 24 buffers with RQ1 fallback, and added automatic patch snapshot, MOD/FX/Delay/Reverb/NS bypass during sweeps, and lossless restore afterward."
+          }
+        ]
+      },
+      "GUITARFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "64a171f",
+            "dateIso": "2026-12-27T06:05:06-07:00",
+            "subject": "fix(capture-hw): zero-drift WASAPI Stream, guitar-band GCC-PHAT & live Katana MkI SysEx"
+          }
+        ],
+        "publishedSwBuild": 913,
+        "targetSwBuild": 914,
+        "updatedAt": "2026-12-27T06:05:06-07:00",
+        "items": [
+          {
+            "tag": "",
+            "title": "Desktop Hardware Capture Sidecar & Katana SysEx Driver",
+            "detail": "Upgraded canonical desktop/capture-cuda-sidecar.py and desktop/katana_sysex_driver.py after live Scarlett 2i2 Gen 4 + Boss Katana-100 MkI bench testing: zero-drift WASAPI full-duplex stream, explicit Out R / In 1 routing, 100–3500 Hz GCC-PHAT, real Katana amp codes, and automatic patch snapshot/restore."
+          }
+        ]
+      },
+      "LLABS_STUDIO": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "e78819a",
+            "dateIso": "2026-12-27T06:05:02-07:00",
+            "subject": "fix(capture-hw): zero-drift WASAPI Stream, guitar-band GCC-PHAT & live Katana MkI SysEx"
+          }
+        ],
+        "publishedSwBuild": 66,
+        "targetSwBuild": 67,
+        "updatedAt": "2026-12-27T06:05:02-07:00",
+        "items": [
+          {
+            "tag": "",
+            "title": "Zero-Drift WASAPI Capture & Live Katana MkI SysEx Mirror",
+            "detail": "Synced real-hardware verified capture-cuda-sidecar.py (zero-drift callback WASAPI Stream, stereo Out R routing, guitar-passband GCC-PHAT) and katana_sysex_driver.py (real MkI/MkII amp codes, RQ1 patch snapshot, auto FX bypass & restore) for Desktop Capture V2."
+          }
+        ]
+      }
+    }
   },
   "plugins": {
     "win": {
