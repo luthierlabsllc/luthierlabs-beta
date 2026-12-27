@@ -1,6 +1,6 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-27T15:56:15Z",
+  "updatedAt": "2026-12-27T16:28:33Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
@@ -4765,18 +4765,23 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-27T15:56:15Z",
+    "updatedAt": "2026-12-27T16:28:33Z",
     "releaseWindow": "Queued for Next Build Wave",
     "highlightsTitle": "🆕 LATEST STAGED WAVE — NEXT-LEVEL UX, LIVE AUDIO & SUITE HIGHLIGHTS",
     "summary": "Completed and verified — awaiting next Suite build & Fly.io wave.",
     "latestHighlights": [
-      "Universal 10-Amp MIDI-CC/NRPN/SysEx Liquid Capture Robot (15-Pt Orthogonal default + 9/27/81), Boss Katana LINE_OUT & Gen 3 PUSHED defaults, and local .NAMB2 Vault Importer with 1:1 condSize=8 panel knob control"
+      "Zero-PC On-Device Android ARM64 NEON Tube-Amp Neural Capture (AAudio USB-C loopback + 18-layer WaveNet trainer for Galaxy Tab S9 / Pixel 10 Pro), Auto-Vault Save + 1-Tap Export .NAM, and Universal 10-Amp MIDI-CC/NRPN/SysEx Liquid Capture Robot"
     ],
-    "totalItems": 4,
+    "totalItems": 7,
     "apps": {
       "TONEFORGE": {
-        "commitsAhead": 1,
+        "commitsAhead": 2,
         "commits": [
+          {
+            "hash": "6a49575",
+            "dateIso": "2026-12-27T09:28:28-07:00",
+            "subject": "feat(capture): add TIER_1_5_ANDROID_NEON zero-PC Android ARM64 NEON amp capture, AAudio USB-C JNI bridge, auto-Vault save & Export .NAM"
+          },
           {
             "hash": "716841b",
             "dateIso": "2026-12-27T08:55:58-07:00",
@@ -4785,8 +4790,13 @@
         ],
         "publishedSwBuild": 615,
         "targetSwBuild": 616,
-        "updatedAt": "2026-12-27T08:55:58-07:00",
+        "updatedAt": "2026-12-27T09:28:28-07:00",
         "items": [
+          {
+            "tag": "",
+            "title": "Zero-PC On-Device Android ARM64 NEON Tube-Amp Capture (TIER_1_5_ANDROID_NEON)",
+            "detail": "Added C++17 multi-threaded ARM64 NEON 18-layer dilated WaveNet backprop trainer (ll_mobile_wavenet_trainer.hpp), AAudio USB-C full-duplex loopback + async JNI bridge (ll_aaudio_capture_jni.cpp / NativeCaptureBridge.java), Out/In Ch + Send Trim controls, Mobile Quality presets (Fast C=8, Studio C=12, Ultra C=16 ~1.07% unseen ESR), live progress/cancel UI, Auto-Vault save, 1-tap Export .NAM, and Android Downloads/LuthierLabs MediaStore saving."
+          },
           {
             "tag": "",
             "title": "Universal 10-Amp MIDI-CC / NRPN / SysEx Liquid Capture Robot (15-Pt Default)",
@@ -4800,8 +4810,13 @@
         ]
       },
       "GUITARFORGE": {
-        "commitsAhead": 1,
+        "commitsAhead": 2,
         "commits": [
+          {
+            "hash": "28facf6",
+            "dateIso": "2026-12-27T09:28:30-07:00",
+            "subject": "feat(native-audio): add zero-dep C++17 ARM64 NEON/AVX2 18L WaveNet mobile trainer, self-test & 55-module suite mirror sync"
+          },
           {
             "hash": "6aab842",
             "dateIso": "2026-12-27T08:56:00-07:00",
@@ -4810,8 +4825,13 @@
         ],
         "publishedSwBuild": 914,
         "targetSwBuild": 915,
-        "updatedAt": "2026-12-27T08:56:00-07:00",
+        "updatedAt": "2026-12-27T09:28:30-07:00",
         "items": [
+          {
+            "tag": "",
+            "title": "Canonical C++17 Mobile ARM64 NEON / AVX2 18L WaveNet Trainer & 55-Module Suite Audit",
+            "detail": "Added canonical native-audio/include/ll_mobile_wavenet_trainer.hpp and MSVC /W4 /WX self-test suite (1.07% unseen held-out Katana BROWN ESR), registered mobile trainer and Android capture JNI bridges in scripts/audit-quartet-release.js (55 shared modules verified)."
+          },
           {
             "tag": "",
             "title": "Desktop Sidecar Universal MIDI Amp Robot Driver, IPC & Packaging",
@@ -4820,8 +4840,13 @@
         ]
       },
       "LLABS_STUDIO": {
-        "commitsAhead": 1,
+        "commitsAhead": 2,
         "commits": [
+          {
+            "hash": "5d09f0f",
+            "dateIso": "2026-12-27T09:28:26-07:00",
+            "subject": "feat(capture): mirror TIER_1_5_ANDROID_NEON on-device ARM64 NEON amp capture, AAudio JNI bridge, auto-Vault save & Export .NAM"
+          },
           {
             "hash": "cf87021",
             "dateIso": "2026-12-27T08:55:56-07:00",
@@ -4830,8 +4855,13 @@
         ],
         "publishedSwBuild": 67,
         "targetSwBuild": 68,
-        "updatedAt": "2026-12-27T08:55:56-07:00",
+        "updatedAt": "2026-12-27T09:28:26-07:00",
         "items": [
+          {
+            "tag": "",
+            "title": "Zero-PC On-Device Android ARM64 NEON Tube-Amp Capture & Auto-Vault Mirror",
+            "detail": "Mirrored ToneForge TIER_1_5_ANDROID_NEON AAudio USB-C loopback + multi-threaded ARM64 NEON 18-layer WaveNet trainer (ll_aaudio_capture_jni.cpp / NativeCaptureBridge.java), Auto-Vault save, 1-tap Export .NAM, and Android Downloads/LuthierLabs MediaStore export."
+          },
           {
             "tag": "",
             "title": "Universal 10-Amp MIDI Amp Robot, Katana 15-Pt LINE_OUT & .NAMB2 Vault Importer Mirror",

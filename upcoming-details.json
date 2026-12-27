@@ -1,10 +1,14 @@
 {
   "releaseWindow": "Queued for Next Build Wave",
   "latestHighlights": [
-    "Universal 10-Amp MIDI-CC/NRPN/SysEx Liquid Capture Robot (15-Pt Orthogonal default + 9/27/81), Boss Katana LINE_OUT & Gen 3 PUSHED defaults, and local .NAMB2 Vault Importer with 1:1 condSize=8 panel knob control"
+    "Zero-PC On-Device Android ARM64 NEON Tube-Amp Neural Capture (AAudio USB-C loopback + 18-layer WaveNet trainer for Galaxy Tab S9 / Pixel 10 Pro), Auto-Vault Save + 1-Tap Export .NAM, and Universal 10-Amp MIDI-CC/NRPN/SysEx Liquid Capture Robot"
   ],
   "apps": {
     "TONEFORGE": [
+      {
+        "title": "Zero-PC On-Device Android ARM64 NEON Tube-Amp Capture (TIER_1_5_ANDROID_NEON)",
+        "detail": "Added C++17 multi-threaded ARM64 NEON 18-layer dilated WaveNet backprop trainer (ll_mobile_wavenet_trainer.hpp), AAudio USB-C full-duplex loopback + async JNI bridge (ll_aaudio_capture_jni.cpp / NativeCaptureBridge.java), Out/In Ch + Send Trim controls, Mobile Quality presets (Fast C=8, Studio C=12, Ultra C=16 ~1.07% unseen ESR), live progress/cancel UI, Auto-Vault save, 1-tap Export .NAM, and Android Downloads/LuthierLabs MediaStore saving."
+      },
       {
         "title": "Universal 10-Amp MIDI-CC / NRPN / SysEx Liquid Capture Robot (15-Pt Default)",
         "detail": "Added zero-dependency desktop/midi_cc_robot_driver.py & Capture V2 UI preset panel supporting Line 6 Catalyst, Strymon Iridium, IK TONEX Pedal, Hughes & Kettner GrandMeister 40 / Black Spirit 200 (real tube MIDI), Line 6 Helix/HX, Kemper Profiler (14-bit NRPN), Fractal Axe-Fx/FM9/FM3, Boss GT-1000/IR-200, Yamaha THR10II/THR30II (SysEx), and Custom MIDI-CC Learn across 15-Pt True-EQ Orthogonal (default) + 9 / 27 / 81-point grids."
@@ -16,11 +20,19 @@
     ],
     "LLABS_STUDIO": [
       {
+        "title": "Zero-PC On-Device Android ARM64 NEON Tube-Amp Capture & Auto-Vault Mirror",
+        "detail": "Mirrored ToneForge TIER_1_5_ANDROID_NEON AAudio USB-C loopback + multi-threaded ARM64 NEON 18-layer WaveNet trainer (ll_aaudio_capture_jni.cpp / NativeCaptureBridge.java), Auto-Vault save, 1-tap Export .NAM, and Android Downloads/LuthierLabs MediaStore export."
+      },
+      {
         "title": "Universal 10-Amp MIDI Amp Robot, Katana 15-Pt LINE_OUT & .NAMB2 Vault Importer Mirror",
         "detail": "Mirrored ToneForge Capture V2 Universal 10-Amp MIDI-CC/NRPN/SysEx Robot (15-pt orthogonal default + 9/27/81), Katana LINE_OUT & Gen 3 defaults, local .namb2 Vault importer, and 1:1 condSize=8 panel knob control."
       }
     ],
     "GUITARFORGE": [
+      {
+        "title": "Canonical C++17 Mobile ARM64 NEON / AVX2 18L WaveNet Trainer & 55-Module Suite Audit",
+        "detail": "Added canonical native-audio/include/ll_mobile_wavenet_trainer.hpp and MSVC /W4 /WX self-test suite (1.07% unseen held-out Katana BROWN ESR), registered mobile trainer and Android capture JNI bridges in scripts/audit-quartet-release.js (55 shared modules verified)."
+      },
       {
         "title": "Desktop Sidecar Universal MIDI Amp Robot Driver, IPC & Packaging",
         "detail": "Added canonical desktop/midi_cc_robot_driver.py (10 hardware presets across MIDI CC, 14-bit Kemper NRPN & Yamaha THRII SysEx), loopback-only /capture-v2/midi-robot/{presets,probe,sweep} routes, Electron IPC/preload bridges, asarUnpack staging, and Katana Gen 3 / 15-pt defaults."
