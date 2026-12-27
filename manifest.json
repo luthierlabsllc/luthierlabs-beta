@@ -1,27 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-27T05:19:54Z",
+  "updatedAt": "2026-12-27T07:22:50Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "084e88107e78",
-      "sizeMb": "9.78",
+      "sha256": "262466cd0bb6",
+      "sizeMb": "9.79",
       "releaseHistory": [
-        {
-          "seq": 76,
-          "androidVersionCode": 2186,
-          "swBuild": 862,
-          "sha256": "bfdcd67b50f3",
-          "sizeMb": "9.04",
-          "updatedAt": "2026-12-14T12:14:58Z",
-          "notes": [
-            "Desktop Zero-Delay ASIO/WASAPI, 35-Param Live VST SHM & COOP/COEP",
-            "Unified Millimeter Fretboard Solver & LLCAL1 / Audio I/O Fixes"
-          ]
-        },
         {
           "seq": 77,
           "androidVersionCode": 2187,
@@ -666,36 +654,40 @@
             "Added RTX 4080 Differentiable SPICE Capture-to-Schematic Inverter (LLAMP1_ Koren tube preamps & LLPEDAL2_ stompbox PCBs) and 0.025ms Neural Voxel Chladni & Wolf-Note Surrogate HUD across ll-inverse-circuit.js…",
             "Upgraded freestanding wasm32 SIMD128 kernel to C=24/32 Long-RF, provisioned real DirectML GPU-trained FretNet-HD/BasicPitch/Lead-Rhythm/6-Stem ONNX packs, added Electron local model mount & Katana USB-SysEx…"
           ]
+        },
+        {
+          "seq": 126,
+          "androidVersionCode": 2241,
+          "swBuild": 913,
+          "sha256": "262466cd0bb6",
+          "sha256Full": "262466cd0bb62425acb3a73b9ee24255ff22fe65f11e8df667479ae6954451da",
+          "sizeMb": "9.79",
+          "updatedAt": "2026-12-27T07:22:50Z",
+          "notes": [
+            "Wired loopback-gated :9482 GPU routes (/capture-v2/toneclone-gpu, /toneclone-gpu/solve, /capture-v2/pickup-twin), sidecar 403/path-jail/413/429 hardening, RFC 9110 Range safety & 6-script ASAR",
+            "Fixed AmpForge CIRCUIT hydration from SPICE Inverter, 21/21 ERC-clean CUDA Pedal Inverter netlists, canonical .namb2 parsing, live Bracing/Chladni HUD updates, and NaN/ModalStack guards",
+            "Upgraded DirectML native MIR host & htdemucs-sidecar.py for 96 kHz A3/E2 pitch accuracy, 21.8 kHz anti-aliasing LPF, n_fft=1024 STFT alignment, cached ORT sessions & HTTP 400 validation"
+          ]
         }
       ],
-      "releaseSeq": 125,
-      "androidVersionCode": 2240,
-      "swBuild": 912,
-      "updatedAt": "2026-12-27T05:19:54Z",
+      "releaseSeq": 126,
+      "androidVersionCode": 2241,
+      "swBuild": 913,
+      "updatedAt": "2026-12-27T07:22:50Z",
       "whatsNew": [
-        "Added RTX 4080 Differentiable SPICE Capture-to-Schematic Inverter (LLAMP1_ Koren tube preamps & LLPEDAL2_ stompbox PCBs) and 0.025ms Neural Voxel Chladni & Wolf-Note Surrogate HUD across ll-inverse-circuit.js…",
-        "Upgraded freestanding wasm32 SIMD128 kernel to C=24/32 Long-RF, provisioned real DirectML GPU-trained FretNet-HD/BasicPitch/Lead-Rhythm/6-Stem ONNX packs, added Electron local model mount & Katana USB-SysEx…"
+        "Wired loopback-gated :9482 GPU routes (/capture-v2/toneclone-gpu, /toneclone-gpu/solve, /capture-v2/pickup-twin), sidecar 403/path-jail/413/429 hardening, RFC 9110 Range safety & 6-script ASAR",
+        "Fixed AmpForge CIRCUIT hydration from SPICE Inverter, 21/21 ERC-clean CUDA Pedal Inverter netlists, canonical .namb2 parsing, live Bracing/Chladni HUD updates, and NaN/ModalStack guards",
+        "Upgraded DirectML native MIR host & htdemucs-sidecar.py for 96 kHz A3/E2 pitch accuracy, 21.8 kHz anti-aliasing LPF, n_fft=1024 STFT alignment, cached ORT sessions & HTTP 400 validation"
       ],
-      "sha256Full": "084e88107e7830fbcc0c9098d97e1333caca630b0502c029aa10ffd9a3636e7e"
+      "sha256Full": "262466cd0bb62425acb3a73b9ee24255ff22fe65f11e8df667479ae6954451da"
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "aa830a93517f",
-      "sizeMb": "16.54",
+      "sha256": "deea7d81e07a",
+      "sizeMb": "16.55",
       "releaseHistory": [
-        {
-          "seq": 60,
-          "androidVersionCode": 2107,
-          "swBuild": 563,
-          "sha256": "c8cd2c650dc9",
-          "sizeMb": "13.06",
-          "updatedAt": "2026-12-15T09:29:08Z",
-          "notes": [
-            "Auto-release native AAudio & live monitor on Android onStop/background"
-          ]
-        },
         {
           "seq": 61,
           "androidVersionCode": 2108,
@@ -1361,37 +1353,40 @@
             "Added 2.5s Differentiable DSP AI Tone Clone 2.0 (/toneclone-gpu, #tf-toneclone-gpu-modal) solving user DI + reference track into an editable LLTF1_ rig + 4,096-tap min-phase Match-Cab FIR with live REF/CLONE/NULL…",
             "Upgraded tf-guitar-decloner.js with <1.5ms causal TPT-SVF + WaveNet Neural Pickup & Acoustic Morph (8 GPU-trained profiles + personal Guitar A -> B twin) and added parameter-pure 63-param + Orbit/Weave XY…"
           ]
+        },
+        {
+          "seq": 110,
+          "androidVersionCode": 2164,
+          "swBuild": 614,
+          "sha256": "deea7d81e07a",
+          "sha256Full": "deea7d81e07a9dbd8afb3af6f1823337325410c6d7f14436ada219acf443b882",
+          "sizeMb": "16.55",
+          "updatedAt": "2026-12-27T07:22:50Z",
+          "notes": [
+            "Fixed Neural 3D Coord-MLP DynaCab 11-D parity (<1e-4 dB), Dual-Amp Slot B .NAMB-HD v2 routing, SR-switch FiLM retention, and ModelVault corrupt-cache eviction + condSize=8",
+            "Hardened capture-cuda-sidecar.py (loopback CORS, token auth, path jail), Katana MIDIHDR NUL-byte preservation, CUDA trainer NaN/bounds guards, and LLMON1_ roomFir16k persistence",
+            "Fixed ModalStack Escape double-close on /toneclone-gpu & /forgegrain, ForgeGrain [0..1] % display, empty USER_CUSTOM IR Galaxy guard, and 7 VELLUM WCAG AA (>=4.5:1) contrast tokens"
+          ]
         }
       ],
-      "releaseSeq": 109,
-      "androidVersionCode": 2163,
-      "swBuild": 613,
-      "updatedAt": "2026-12-27T05:19:54Z",
+      "releaseSeq": 110,
+      "androidVersionCode": 2164,
+      "swBuild": 614,
+      "updatedAt": "2026-12-27T07:22:50Z",
       "whatsNew": [
-        "Upgraded WASM SIMD128, C++17 VST3/CLAP, Dual-Amp Head B & Offline DAW Render to 96 kHz C=32 Long-RF .NAMB-HD v2 with User Vault Picker (#tf-user-namb-hd-picker), Scarlett 2i2 WASAPI auto-bind, Katana USB-SysEx…",
-        "Added 2.5s Differentiable DSP AI Tone Clone 2.0 (/toneclone-gpu, #tf-toneclone-gpu-modal) solving user DI + reference track into an editable LLTF1_ rig + 4,096-tap min-phase Match-Cab FIR with live REF/CLONE/NULL…",
-        "Upgraded tf-guitar-decloner.js with <1.5ms causal TPT-SVF + WaveNet Neural Pickup & Acoustic Morph (8 GPU-trained profiles + personal Guitar A -> B twin) and added parameter-pure 63-param + Orbit/Weave XY…"
+        "Fixed Neural 3D Coord-MLP DynaCab 11-D parity (<1e-4 dB), Dual-Amp Slot B .NAMB-HD v2 routing, SR-switch FiLM retention, and ModelVault corrupt-cache eviction + condSize=8",
+        "Hardened capture-cuda-sidecar.py (loopback CORS, token auth, path jail), Katana MIDIHDR NUL-byte preservation, CUDA trainer NaN/bounds guards, and LLMON1_ roomFir16k persistence",
+        "Fixed ModalStack Escape double-close on /toneclone-gpu & /forgegrain, ForgeGrain [0..1] % display, empty USER_CUSTOM IR Galaxy guard, and 7 VELLUM WCAG AA (>=4.5:1) contrast tokens"
       ],
-      "sha256Full": "aa830a93517f39f291307c066d0275fede3451d80ffb48afee34024aabb07754"
+      "sha256Full": "deea7d81e07a9dbd8afb3af6f1823337325410c6d7f14436ada219acf443b882"
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "0122c4fdc494",
-      "sizeMb": "15.90",
+      "sha256": "2a6fd1fb0e16",
+      "sizeMb": "15.91",
       "releaseHistory": [
-        {
-          "seq": 62,
-          "androidVersionCode": 2131,
-          "swBuild": 170,
-          "sha256": "1fde0d4b9876",
-          "sizeMb": "12.67",
-          "updatedAt": "2026-12-15T04:39:21Z",
-          "notes": [
-            "Add Scale-to-Solo Phrasing Academy, Live Bend Coach, 6 Highway Etudes, Jam Phrasing Coach & IP-safe pedagogy scrub"
-          ]
-        },
         {
           "seq": 63,
           "androidVersionCode": 2132,
@@ -2027,37 +2022,38 @@
             "Bridged all 39 96 kHz 16,384-tap 3D Cab Soundfields and .NAMB-HD v2 C=16/24/32 playback into Simple Play (#gt-simple-ir-sel) & Full NAM Lab (#gt-nam-cab-soundfield-panel) with 0 cold-boot impact and VELLUM…",
             "Added privacy-locked (0 camera frames transmitted, 100% local RAM) GPU-trained Biometric Bottleneck Coach & bespoke 5-minute daily warmup .TAB compiler in gt-optical-biomech.js plus trained FretNet-HD /…"
           ]
+        },
+        {
+          "seq": 112,
+          "androidVersionCode": 2189,
+          "swBuild": 221,
+          "sha256": "2a6fd1fb0e16",
+          "sha256Full": "2a6fd1fb0e16abb451e63735f36aa3f211c6122c034d82697c736a1328b2ee0e",
+          "sizeMb": "15.91",
+          "updatedAt": "2026-12-27T07:22:50Z",
+          "notes": [
+            "Fixed CAB_* 3D Soundfield reload keeping full UPOLS length (eliminating 75% truncation), async Soundfield hydration with 0 sync XHR, and Simple Play amp tile focus-before-bypass",
+            "Wired live .NAMB-HD v2 (LOAD_NAMB_HD_V2 + SET_COND5) in FretForgeLiveAmpWorklet with .namb2 upload, Biometric Coach NaN/0-frame guards + 3D Highway warmup CTA, and VELLUM AA contrast"
+          ]
         }
       ],
-      "releaseSeq": 111,
-      "androidVersionCode": 2188,
-      "swBuild": 220,
-      "updatedAt": "2026-12-27T05:19:54Z",
+      "releaseSeq": 112,
+      "androidVersionCode": 2189,
+      "swBuild": 221,
+      "updatedAt": "2026-12-27T07:22:50Z",
       "whatsNew": [
-        "Bridged all 39 96 kHz 16,384-tap 3D Cab Soundfields and .NAMB-HD v2 C=16/24/32 playback into Simple Play (#gt-simple-ir-sel) & Full NAM Lab (#gt-nam-cab-soundfield-panel) with 0 cold-boot impact and VELLUM…",
-        "Added privacy-locked (0 camera frames transmitted, 100% local RAM) GPU-trained Biometric Bottleneck Coach & bespoke 5-minute daily warmup .TAB compiler in gt-optical-biomech.js plus trained FretNet-HD /…"
+        "Fixed CAB_* 3D Soundfield reload keeping full UPOLS length (eliminating 75% truncation), async Soundfield hydration with 0 sync XHR, and Simple Play amp tile focus-before-bypass",
+        "Wired live .NAMB-HD v2 (LOAD_NAMB_HD_V2 + SET_COND5) in FretForgeLiveAmpWorklet with .namb2 upload, Biometric Coach NaN/0-frame guards + 3D Highway warmup CTA, and VELLUM AA contrast"
       ],
-      "sha256Full": "0122c4fdc494aa5d2ef6073cf077e51f6a0e793160d102eed999d0f3bb80efaf"
+      "sha256Full": "2a6fd1fb0e16abb451e63735f36aa3f211c6122c034d82697c736a1328b2ee0e"
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "8d433ddab9c7",
+      "sha256": "abd816eb634c",
       "sizeMb": "13.43",
       "releaseHistory": [
-        {
-          "seq": 54,
-          "androidVersionCode": 2114,
-          "swBuild": 127,
-          "sha256": "7b138a884816",
-          "sizeMb": "11.89",
-          "updatedAt": "2026-12-13T19:47:54Z",
-          "notes": [
-            "4-Band Ladder Header Scaling, Text Bounds & Mic-Pill Spacing",
-            "Live YouTube Promo Video, Google Play URLs & Closed Beta Staging"
-          ]
-        },
         {
           "seq": 55,
           "androidVersionCode": 2116,
@@ -2660,16 +2656,30 @@
           "notes": [
             "Added RTX 4080-trained Neural Fret-Buzz & String-Wear Tomography classifier (phase8/phase11) fusing 45s Setup Scan, LLPLEK1_ spectra & T60/Fletcher B curves to separate worn strings from micron fret wear, nut…"
           ]
+        },
+        {
+          "seq": 104,
+          "androidVersionCode": 2173,
+          "swBuild": 177,
+          "sha256": "abd816eb634c",
+          "sha256Full": "abd816eb634cd91e7a0d5cc8bd53acd65e3d652283029d9d72bf8da80a5def79",
+          "sizeMb": "13.43",
+          "updatedAt": "2026-12-27T07:22:50Z",
+          "notes": [
+            "Guarded Neural Fret-Buzz & String-Wear Tomography safeClamp against null/empty inputs so absent modalities never coerce to 0, and fixed buzz-only Proud Fret #14 detection without Plek",
+            "Fixed .ps-buzz-cell clicks updating buzzScorePct & t60Sec, and calibrated Phase 11 BARITONE preset (nominalFletcherB=0.00068) to eliminate false dead-string alerts"
+          ]
         }
       ],
-      "releaseSeq": 103,
-      "androidVersionCode": 2172,
-      "swBuild": 176,
-      "updatedAt": "2026-12-27T05:19:54Z",
+      "releaseSeq": 104,
+      "androidVersionCode": 2173,
+      "swBuild": 177,
+      "updatedAt": "2026-12-27T07:22:50Z",
       "whatsNew": [
-        "Added RTX 4080-trained Neural Fret-Buzz & String-Wear Tomography classifier (phase8/phase11) fusing 45s Setup Scan, LLPLEK1_ spectra & T60/Fletcher B curves to separate worn strings from micron fret wear, nut…"
+        "Guarded Neural Fret-Buzz & String-Wear Tomography safeClamp against null/empty inputs so absent modalities never coerce to 0, and fixed buzz-only Proud Fret #14 detection without Plek",
+        "Fixed .ps-buzz-cell clicks updating buzzScorePct & t60Sec, and calibrated Phase 11 BARITONE preset (nominalFletcherB=0.00068) to eliminate false dead-string alerts"
       ],
-      "sha256Full": "8d433ddab9c7f9e1541226d10d7774049e0e260e75bdfbda46ff20f540f6ad11"
+      "sha256Full": "abd816eb634cd91e7a0d5cc8bd53acd65e3d652283029d9d72bf8da80a5def79"
     },
     "EARFORGE": {
       "version": "1.1.0",
@@ -2678,9 +2688,9 @@
       "retiredNote": "EarForge now lives inside FretForge as the Ear Gym.",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "0122c4fdc494",
-      "sha256Full": "0122c4fdc494aa5d2ef6073cf077e51f6a0e793160d102eed999d0f3bb80efaf",
-      "sizeMb": "15.90",
+      "sha256": "2a6fd1fb0e16",
+      "sha256Full": "2a6fd1fb0e16abb451e63735f36aa3f211c6122c034d82697c736a1328b2ee0e",
+      "sizeMb": "15.91",
       "releaseHistory": [
         {
           "seq": 1,
@@ -3198,28 +3208,17 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "7495095aba7f",
-      "sizeMb": "17.36",
-      "releaseSeq": 62,
-      "androidVersionCode": 2073,
-      "swBuild": 65,
-      "updatedAt": "2026-12-27T05:19:54Z",
+      "sha256": "3d605374d591",
+      "sizeMb": "17.37",
+      "releaseSeq": 63,
+      "androidVersionCode": 2074,
+      "swBuild": 66,
+      "updatedAt": "2026-12-27T07:22:50Z",
       "whatsNew": [
-        "Added causal Riff-Locked Drum & Bass Session Transformer (#ll-dws-riff-locked-btn) generating humanized 6-stem DrumForge 2.0 patterns + pocket-locked basslines from guitar riffs, plus parameter-pure 63-param…",
-        "Mirrored 96 kHz C=32 Long-RF .NAMB-HD v2, 39-Cab 2D IR Galaxy (#tf-cab-galaxy-panel), local /capturev2 (z-index 100120) & local /toneclone-gpu (#tf-toneclone-gpu-modal) byte-identically from ToneForge"
+        "Fixed Riff-Locked Drum & Bass Session Transformer empty-onset fallback, status banner & source-track exclusion, plus ForgeGrain [0..1] % formatting and ModalStack Escape guards",
+        "Synced byte-identical ToneForge Pass 35 DSP/UI fixes: Coord-MLP 11-D DynaCab parity, Dual-Amp Slot B .NAMB-HD v2 & FiLM retention, ModelVault recovery, IR Galaxy guard, and VELLUM AA contrast"
       ],
       "releaseHistory": [
-        {
-          "seq": 13,
-          "androidVersionCode": 2016,
-          "swBuild": 15,
-          "sha256": "464c3f8ae0c1",
-          "sizeMb": "13.88",
-          "updatedAt": "2026-12-15T09:29:08Z",
-          "notes": [
-            "Auto-release native AAudio & live monitor on Android onStop/background"
-          ]
-        },
         {
           "seq": 14,
           "androidVersionCode": 2017,
@@ -3859,9 +3858,22 @@
             "Added causal Riff-Locked Drum & Bass Session Transformer (#ll-dws-riff-locked-btn) generating humanized 6-stem DrumForge 2.0 patterns + pocket-locked basslines from guitar riffs, plus parameter-pure 63-param…",
             "Mirrored 96 kHz C=32 Long-RF .NAMB-HD v2, 39-Cab 2D IR Galaxy (#tf-cab-galaxy-panel), local /capturev2 (z-index 100120) & local /toneclone-gpu (#tf-toneclone-gpu-modal) byte-identically from ToneForge"
           ]
+        },
+        {
+          "seq": 63,
+          "androidVersionCode": 2074,
+          "swBuild": 66,
+          "sha256": "3d605374d591",
+          "sha256Full": "3d605374d5914e5b35d4632385013892c1525abcc50362f13d6965e2bb5cc7ae",
+          "sizeMb": "17.37",
+          "updatedAt": "2026-12-27T07:22:50Z",
+          "notes": [
+            "Fixed Riff-Locked Drum & Bass Session Transformer empty-onset fallback, status banner & source-track exclusion, plus ForgeGrain [0..1] % formatting and ModalStack Escape guards",
+            "Synced byte-identical ToneForge Pass 35 DSP/UI fixes: Coord-MLP 11-D DynaCab parity, Dual-Amp Slot B .NAMB-HD v2 & FiLM retention, ModelVault recovery, IR Galaxy guard, and VELLUM AA contrast"
+          ]
         }
       ],
-      "sha256Full": "7495095aba7f10f0cb9363317356417f427734f10adb49106f992a9b16f4d565"
+      "sha256Full": "3d605374d5914e5b35d4632385013892c1525abcc50362f13d6965e2bb5cc7ae"
     },
     "SOUNDFORGE_EQ": {
       "version": "1.0.0",
@@ -3870,7 +3882,7 @@
       "retiredNote": "SoundForge EQ has been rebranded to LuthierEQ (/luthiereq/).",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierEQ-v1.0.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#luthiereq",
-      "sha256": "a584c48bc223",
+      "sha256": "82d186d2fc63",
       "sizeMb": "3.51",
       "releaseSeq": 1,
       "androidVersionCode": 1,
@@ -3897,21 +3909,21 @@
           ]
         }
       ],
-      "sha256Full": "a584c48bc223594d6de66e6e646b8c84b824d8202b54e2f15988aee8270f1774"
+      "sha256Full": "82d186d2fc634db821ec05c9f71989417172c4ab8e9d83bda0901ad6434f408a"
     },
     "LUTHIER_EQ": {
       "version": "1.0.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierEQ-v1.0.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#luthiereq",
-      "sha256": "a584c48bc223",
+      "sha256": "82d186d2fc63",
       "sizeMb": "3.51",
-      "releaseSeq": 7,
-      "androidVersionCode": 5,
-      "swBuild": 9,
-      "updatedAt": "2026-12-27T05:19:54Z",
+      "releaseSeq": 8,
+      "androidVersionCode": 6,
+      "swBuild": 10,
+      "updatedAt": "2026-12-27T07:22:50Z",
       "whatsNew": [
-        "Added calibrated OneOdio Studio Max 2 AutoEQ profile (expanding the catalog to 49 devices) with instant search, Bluetooth A2DP auto-matching, and anti-clipping compensation across all 6 targets",
-        "Added Multi-Point Mixed-Phase 16,384-Tap Room Correction FIR (#sf-room-fir16k-card, 44.1-192 kHz, [-12, +6] dB guard, 32-bit .WAV export) with CRC-16 LLMON1_ bridge into ToneForge & LLabsSTUDIO"
+        "Hardened 16,384-tap Mixed-Phase Room FIR solver to sanitize Infinity/NaN inputs and capped 192 kHz pre-ringing exclusion width so preRingDb reports accurate true pre-ring",
+        "Upgraded LuthierEQ VELLUM theme --cyan (#0369a1) and --emerald (#047857) tokens to meet WCAG AA >= 4.5:1 contrast across all surfaces"
       ],
       "releaseHistory": [
         {
@@ -4003,42 +4015,41 @@
             "Added calibrated OneOdio Studio Max 2 AutoEQ profile (expanding the catalog to 49 devices) with instant search, Bluetooth A2DP auto-matching, and anti-clipping compensation across all 6 targets",
             "Added Multi-Point Mixed-Phase 16,384-Tap Room Correction FIR (#sf-room-fir16k-card, 44.1-192 kHz, [-12, +6] dB guard, 32-bit .WAV export) with CRC-16 LLMON1_ bridge into ToneForge & LLabsSTUDIO"
           ]
+        },
+        {
+          "seq": 8,
+          "androidVersionCode": 6,
+          "swBuild": 10,
+          "sha256": "82d186d2fc63",
+          "sha256Full": "82d186d2fc634db821ec05c9f71989417172c4ab8e9d83bda0901ad6434f408a",
+          "sizeMb": "3.51",
+          "updatedAt": "2026-12-27T07:22:50Z",
+          "notes": [
+            "Hardened 16,384-tap Mixed-Phase Room FIR solver to sanitize Infinity/NaN inputs and capped 192 kHz pre-ringing exclusion width so preRingDb reports accurate true pre-ring",
+            "Upgraded LuthierEQ VELLUM theme --cyan (#0369a1) and --emerald (#047857) tokens to meet WCAG AA >= 4.5:1 contrast across all surfaces"
+          ]
         }
       ],
-      "sha256Full": "a584c48bc223594d6de66e6e646b8c84b824d8202b54e2f15988aee8270f1774"
+      "sha256Full": "82d186d2fc634db821ec05c9f71989417172c4ab8e9d83bda0901ad6434f408a"
     }
   },
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 96,
+      "seq": 97,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "63d1d6898b54",
-      "sizeMb": "101.40",
-      "updatedAt": "2026-12-27T05:19:54Z",
+      "sha256": "79add5a67274",
+      "sizeMb": "101.54",
+      "updatedAt": "2026-12-27T07:22:50Z",
       "notes": [
-        "Added causal Riff-Locked Drum & Bass Session Transformer (#ll-dws-riff-locked-btn) generating humanized 6-stem DrumForge 2.0 patterns + pocket-locked basslines from guitar riffs, plus parameter-pure 63-param…",
-        "Added RTX 4080-trained Neural Fret-Buzz & String-Wear Tomography classifier (phase8/phase11) fusing 45s Setup Scan, LLPLEK1_ spectra & T60/Fletcher B curves to separate worn strings from micron fret wear, nut…",
-        "Bridged all 39 96 kHz 16,384-tap 3D Cab Soundfields and .NAMB-HD v2 C=16/24/32 playback into Simple Play (#gt-simple-ir-sel) & Full NAM Lab (#gt-nam-cab-soundfield-panel) with 0 cold-boot impact and VELLUM…",
-        "Upgraded WASM SIMD128, C++17 VST3/CLAP, Dual-Amp Head B & Offline DAW Render to 96 kHz C=32 Long-RF .NAMB-HD v2 with User Vault Picker (#tf-user-namb-hd-picker), Scarlett 2i2 WASAPI auto-bind, Katana USB-SysEx…",
-        "Added RTX 4080 Differentiable SPICE Capture-to-Schematic Inverter (LLAMP1_ Koren tube preamps & LLPEDAL2_ stompbox PCBs) and 0.025ms Neural Voxel Chladni & Wolf-Note Surrogate HUD across ll-inverse-circuit.js…"
+        "Fixed Riff-Locked Drum & Bass Session Transformer empty-onset fallback, status banner & source-track exclusion, plus ForgeGrain [0..1] % formatting and ModalStack Escape guards",
+        "Guarded Neural Fret-Buzz & String-Wear Tomography safeClamp against null/empty inputs so absent modalities never coerce to 0, and fixed buzz-only Proud Fret #14 detection without Plek",
+        "Fixed CAB_* 3D Soundfield reload keeping full UPOLS length (eliminating 75% truncation), async Soundfield hydration with 0 sync XHR, and Simple Play amp tile focus-before-bypass",
+        "Fixed Neural 3D Coord-MLP DynaCab 11-D parity (<1e-4 dB), Dual-Amp Slot B .NAMB-HD v2 routing, SR-switch FiLM retention, and ModelVault corrupt-cache eviction + condSize=8",
+        "Wired loopback-gated :9482 GPU routes (/capture-v2/toneclone-gpu, /toneclone-gpu/solve, /capture-v2/pickup-twin), sidecar 403/path-jail/413/429 hardening, RFC 9110 Range safety & 6-script ASAR"
       ],
       "releaseHistory": [
-        {
-          "seq": 47,
-          "version": "1.1.0",
-          "sha256": "e8d14273f710",
-          "sizeMb": "92.27",
-          "updatedAt": "2026-12-14T12:14:58Z",
-          "notes": [
-            "Exact LLCAL1 Recording Alignment, 2-Stage PDC & Lock-Free VST SHM",
-            "LLCAL1 Calibration Fix, iOS Full-Bandwidth Mic & Shared Native DSP Sync",
-            "Continuous Beat-Timeline 3D Highway & 28 Hz 7/8-String Live Pitch Lock",
-            "0-Sample Hybrid Partitioned Cab IR, Coherent Drop-D & ASIO/AAudio Polish",
-            "Desktop Zero-Delay ASIO/WASAPI, 35-Param Live VST SHM & COOP/COEP"
-          ]
-        },
         {
           "seq": 48,
           "version": "1.1.0",
@@ -4733,13 +4744,28 @@
             "Upgraded WASM SIMD128, C++17 VST3/CLAP, Dual-Amp Head B & Offline DAW Render to 96 kHz C=32 Long-RF .NAMB-HD v2 with User Vault Picker (#tf-user-namb-hd-picker), Scarlett 2i2 WASAPI auto-bind, Katana USB-SysEx…",
             "Added RTX 4080 Differentiable SPICE Capture-to-Schematic Inverter (LLAMP1_ Koren tube preamps & LLPEDAL2_ stompbox PCBs) and 0.025ms Neural Voxel Chladni & Wolf-Note Surrogate HUD across ll-inverse-circuit.js…"
           ]
+        },
+        {
+          "seq": 97,
+          "version": "1.1.0",
+          "sha256": "79add5a67274",
+          "sha256Full": "79add5a6727458f002af7b391e733b4c4d36681b93ec596318e1f7a80ac6656c",
+          "sizeMb": "101.54",
+          "updatedAt": "2026-12-27T07:22:50Z",
+          "notes": [
+            "Fixed Riff-Locked Drum & Bass Session Transformer empty-onset fallback, status banner & source-track exclusion, plus ForgeGrain [0..1] % formatting and ModalStack Escape guards",
+            "Guarded Neural Fret-Buzz & String-Wear Tomography safeClamp against null/empty inputs so absent modalities never coerce to 0, and fixed buzz-only Proud Fret #14 detection without Plek",
+            "Fixed CAB_* 3D Soundfield reload keeping full UPOLS length (eliminating 75% truncation), async Soundfield hydration with 0 sync XHR, and Simple Play amp tile focus-before-bypass",
+            "Fixed Neural 3D Coord-MLP DynaCab 11-D parity (<1e-4 dB), Dual-Amp Slot B .NAMB-HD v2 routing, SR-switch FiLM retention, and ModelVault corrupt-cache eviction + condSize=8",
+            "Wired loopback-gated :9482 GPU routes (/capture-v2/toneclone-gpu, /toneclone-gpu/solve, /capture-v2/pickup-twin), sidecar 403/path-jail/413/429 hardening, RFC 9110 Range safety & 6-script ASAR"
+          ]
         }
       ],
-      "sha256Full": "63d1d6898b54b0f2bbceb12f94f55f610e8dd455294caf6de25bd92b4579256d"
+      "sha256Full": "79add5a6727458f002af7b391e733b4c4d36681b93ec596318e1f7a80ac6656c"
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-27T05:19:56Z",
+    "updatedAt": "2026-12-27T07:22:52Z",
     "releaseWindow": "Up to Date — All Verified Changes Published",
     "highlightsTitle": "All verified updates are live in the current published Suite wave.",
     "summary": "No unbuilt staged updates pending.",
@@ -4752,10 +4778,10 @@
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "1dd72a3307da",
-      "sha256Full": "1dd72a3307daa9547170a66fe6f8e1f1bf45f3fdc67dd087fbd37cd8ed740afe",
+      "sha256": "4851e3ca31fe",
+      "sha256Full": "4851e3ca31fef444562ea7c37bf8e6f00c6f1f566de7692bea34dceb3785dbce",
       "sizeMb": "0.77",
-      "updatedAt": "2026-12-27T05:19:54Z"
+      "updatedAt": "2026-12-27T07:22:50Z"
     },
     "mac": {
       "version": "2.1.0",
