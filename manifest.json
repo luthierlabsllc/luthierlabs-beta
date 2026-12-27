@@ -1,6 +1,6 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-27T15:01:46Z",
+  "updatedAt": "2026-12-27T15:56:15Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
@@ -4765,13 +4765,81 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-27T15:01:48Z",
-    "releaseWindow": "Up to Date — All Verified Changes Published",
-    "highlightsTitle": "All verified updates are live in the current published Suite wave.",
-    "summary": "No unbuilt staged updates pending.",
-    "latestHighlights": [],
-    "totalItems": 0,
-    "apps": {}
+    "updatedAt": "2026-12-27T15:56:15Z",
+    "releaseWindow": "Queued for Next Build Wave",
+    "highlightsTitle": "🆕 LATEST STAGED WAVE — NEXT-LEVEL UX, LIVE AUDIO & SUITE HIGHLIGHTS",
+    "summary": "Completed and verified — awaiting next Suite build & Fly.io wave.",
+    "latestHighlights": [
+      "Universal 10-Amp MIDI-CC/NRPN/SysEx Liquid Capture Robot (15-Pt Orthogonal default + 9/27/81), Boss Katana LINE_OUT & Gen 3 PUSHED defaults, and local .NAMB2 Vault Importer with 1:1 condSize=8 panel knob control"
+    ],
+    "totalItems": 4,
+    "apps": {
+      "TONEFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "716841b",
+            "dateIso": "2026-12-27T08:55:58-07:00",
+            "subject": "feat(capture-v2): add 10-amp Universal MIDI-CC/NRPN/SysEx Robot (15-pt default + 9/27/81), Katana LINE_OUT/Gen3 & .namb2 importer"
+          }
+        ],
+        "publishedSwBuild": 615,
+        "targetSwBuild": 616,
+        "updatedAt": "2026-12-27T08:55:58-07:00",
+        "items": [
+          {
+            "tag": "",
+            "title": "Universal 10-Amp MIDI-CC / NRPN / SysEx Liquid Capture Robot (15-Pt Default)",
+            "detail": "Added zero-dependency desktop/midi_cc_robot_driver.py & Capture V2 UI preset panel supporting Line 6 Catalyst, Strymon Iridium, IK TONEX Pedal, Hughes & Kettner GrandMeister 40 / Black Spirit 200 (real tube MIDI), Line 6 Helix/HX, Kemper Profiler (14-bit NRPN), Fractal Axe-Fx/FM9/FM3, Boss GT-1000/IR-200, Yamaha THR10II/THR30II (SysEx), and Custom MIDI-CC Learn across 15-Pt True-EQ Orthogonal (default) + 9 / 27 / 81-point grids."
+          },
+          {
+            "tag": "",
+            "title": "Katana 15-Pt LINE_OUT Default, Gen 3 PUSHED & Local .NAMB2 Vault Importer",
+            "detail": "Switched Boss Katana 100 default tap to silent-speaker LINE_OUT and 15-Pt True-EQ Orthogonal sweep (with 9/27/81 options & Katana Gen 3 PUSHED codes), added #tf-import-namb-hd-btn local .namb2/.namb file importer, and wired 1:1 condSize=8 front-panel knob mapping in resolveCond5ForRig."
+          }
+        ]
+      },
+      "GUITARFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "6aab842",
+            "dateIso": "2026-12-27T08:56:00-07:00",
+            "subject": "feat(capture-v2): add 10-amp Universal MIDI-CC/NRPN/SysEx Robot (15-pt default + 9/27/81), Katana LINE_OUT/Gen3 & .namb2 importer"
+          }
+        ],
+        "publishedSwBuild": 914,
+        "targetSwBuild": 915,
+        "updatedAt": "2026-12-27T08:56:00-07:00",
+        "items": [
+          {
+            "tag": "",
+            "title": "Desktop Sidecar Universal MIDI Amp Robot Driver, IPC & Packaging",
+            "detail": "Added canonical desktop/midi_cc_robot_driver.py (10 hardware presets across MIDI CC, 14-bit Kemper NRPN & Yamaha THRII SysEx), loopback-only /capture-v2/midi-robot/{presets,probe,sweep} routes, Electron IPC/preload bridges, asarUnpack staging, and Katana Gen 3 / 15-pt defaults."
+          }
+        ]
+      },
+      "LLABS_STUDIO": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "cf87021",
+            "dateIso": "2026-12-27T08:55:56-07:00",
+            "subject": "feat(capture-v2): add 10-amp Universal MIDI-CC/NRPN/SysEx Robot (15-pt default + 9/27/81), Katana LINE_OUT/Gen3 & .namb2 importer"
+          }
+        ],
+        "publishedSwBuild": 67,
+        "targetSwBuild": 68,
+        "updatedAt": "2026-12-27T08:55:56-07:00",
+        "items": [
+          {
+            "tag": "",
+            "title": "Universal 10-Amp MIDI Amp Robot, Katana 15-Pt LINE_OUT & .NAMB2 Vault Importer Mirror",
+            "detail": "Mirrored ToneForge Capture V2 Universal 10-Amp MIDI-CC/NRPN/SysEx Robot (15-pt orthogonal default + 9/27/81), Katana LINE_OUT & Gen 3 defaults, local .namb2 Vault importer, and 1:1 condSize=8 panel knob control."
+          }
+        ]
+      }
+    }
   },
   "plugins": {
     "win": {
