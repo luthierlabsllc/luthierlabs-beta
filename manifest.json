@@ -1,28 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-28T23:27:00Z",
+  "updatedAt": "2026-12-28T23:57:31Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "6261838234fd",
+      "sha256": "6f16f89bc954",
       "sizeMb": "13.49",
       "releaseHistory": [
-        {
-          "seq": 87,
-          "androidVersionCode": 2200,
-          "swBuild": 873,
-          "sha256": "1e45c31c8e28",
-          "sizeMb": "9.15",
-          "updatedAt": "2026-12-17T07:19:28Z",
-          "notes": [
-            "GRBL USB E-Stop/ALARM Abort, SplineZ 0-Gouge Z-Retracts, Assembly STEP Pockets & 0-Collet-Crash Neck CNC",
-            "AmpForge A2 head_scale & Net-Matched Turret Board, Latency-Aligned LCR Meter & Winder Firmware Fixes",
-            "Scannable 0x77C4 QRs, Hardened Sidecars/Electron IPC, Desktop<->LAN StudioMesh & BLE-MIDI/Widgets Fixes"
-          ]
-        },
         {
           "seq": 88,
           "androidVersionCode": 2201,
@@ -678,38 +665,46 @@
             "Live BroadcastChannel LLBRIDGE1_ Sync & Safe Token Decoder",
             "Electron IPC Sender Origin Guard, Crash-Safe Sidecars & Hardened Play/Apple CI"
           ]
+        },
+        {
+          "seq": 137,
+          "androidVersionCode": 2252,
+          "swBuild": 924,
+          "sha256": "6f16f89bc954",
+          "sha256Full": "6f16f89bc954c9be1e522c240ba1e61dc672a0f67163dadb9b7491c5decfa409",
+          "sizeMb": "13.49",
+          "updatedAt": "2026-12-28T23:57:31Z",
+          "notes": [
+            "Live-hardware hardening: LL_GuitarInput AUTO unity lock, +24 smp linear-phase Capture pad, real predictedAudio ABX & ASIO sidecar forwarding (LH-03..LH-10)",
+            "Pass 1 hardening across CAD bridge wizard, ASIO/VST/ONNX sidecars, Apple CI & Play publish",
+            "Desktop ASIO/VSTi sidecars, Bridge CAD intonation ingest, macOS CI & 6-app Play Store tooling",
+            "Tracks 5-8: 3D CNC toolpath playback & ER-collet clearance sim, LuthierEQ VST3/CLAP bundler & TODO completion",
+            "Track 3 DirectML Meta HTDemucs FP16/INT8, 48kHz Kaiser, Studio HQ, Disk Cache & /separate/drums",
+            "Real HTDemucs-6s/Spotify ONNX packs, DirectML /separate/jobs streaming & capture drift/ESR hardening"
+          ]
         }
       ],
-      "releaseSeq": 136,
-      "androidVersionCode": 2251,
-      "swBuild": 923,
-      "updatedAt": "2026-12-28T22:06:16Z",
+      "releaseSeq": 137,
+      "androidVersionCode": 2252,
+      "swBuild": 924,
+      "updatedAt": "2026-12-28T23:57:31Z",
       "whatsNew": [
-        "Live BroadcastChannel LLBRIDGE1_ Sync & Safe Token Decoder",
-        "Electron IPC Sender Origin Guard, Crash-Safe Sidecars & Hardened Play/Apple CI"
+        "Live-hardware hardening: LL_GuitarInput AUTO unity lock, +24 smp linear-phase Capture pad, real predictedAudio ABX & ASIO sidecar forwarding (LH-03..LH-10)",
+        "Pass 1 hardening across CAD bridge wizard, ASIO/VST/ONNX sidecars, Apple CI & Play publish",
+        "Desktop ASIO/VSTi sidecars, Bridge CAD intonation ingest, macOS CI & 6-app Play Store tooling",
+        "Tracks 5-8: 3D CNC toolpath playback & ER-collet clearance sim, LuthierEQ VST3/CLAP bundler & TODO completion",
+        "Track 3 DirectML Meta HTDemucs FP16/INT8, 48kHz Kaiser, Studio HQ, Disk Cache & /separate/drums",
+        "Real HTDemucs-6s/Spotify ONNX packs, DirectML /separate/jobs streaming & capture drift/ESR hardening"
       ],
-      "sha256Full": "6261838234fd49a67e116e4b6b4c2ee69d55564ab96d76b7ddffe79fe4c45060"
+      "sha256Full": "6f16f89bc954c9be1e522c240ba1e61dc672a0f67163dadb9b7491c5decfa409"
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "021cfa37fd75",
+      "sha256": "57e0a4ec793d",
       "sizeMb": "93.71",
       "releaseHistory": [
-        {
-          "seq": 71,
-          "androidVersionCode": 2120,
-          "swBuild": 574,
-          "sha256": "cd8d3bbc0b8d",
-          "sha256Full": "cd8d3bbc0b8d4371a281a1da70bf83690e05a1ade8b579f3dbd47d51d06f6813",
-          "sizeMb": "13.15",
-          "updatedAt": "2026-12-17T12:03:48Z",
-          "notes": [
-            "Vocal Harmony parseChord, True Scene Spillover, 96–192 kHz Worklet & Native C++ VST3/CLAP YIN/Mute/Comb Fixes",
-            "Master Bus Volume Fader, Docked FX_UI Bounce/Undo Refresh, 1:1 RT Slots, Omnibox tfrig: & Electron/LAN Hardening"
-          ]
-        },
         {
           "seq": 72,
           "androidVersionCode": 2121,
@@ -1387,38 +1382,46 @@
             "Real PCM Rig Calibration Verification, VELLUM Gear Packs & Quota-Safe Vault",
             "macOS AUv2/ForgeGrain/LuthierEQ Plugin Fixes & iOS SPSC/Capacitor Bridges"
           ]
+        },
+        {
+          "seq": 121,
+          "androidVersionCode": 2175,
+          "swBuild": 625,
+          "sha256": "57e0a4ec793d",
+          "sha256Full": "57e0a4ec793da4e1c98aaa6de6821ef0a757f152e7bec9f4bc2b25b250afa20b",
+          "sizeMb": "93.71",
+          "updatedAt": "2026-12-28T23:57:31Z",
+          "notes": [
+            "Live-hardware hardening: Studio/Classic ASIO bar + connected-USB auto-ranking, native ASIO/WASAPI fixes & Capture V2 ABX/Field Doctor guards (LH-01..LH-11)",
+            "Pass 1 hardening across DAW UI, ForgeTune, sidecars, VST3/CLAP & iOS bridges",
+            "ForgeSampler, VCA/Groups, LUFS graph, <3ms ASIO/VSTi MIDI, hardware calibration & macOS AUv2/Cocoa GUI",
+            "Tracks 5-8: Native Win32 ForgeGrain/ToneForge/LuthierEQ VST3+CLAP GUIs, ForgeTune/Freeze/Ref-AB, iOS native plugins & Real-Gear Packs",
+            "Track 3 Fast/Studio HQ, Web Worker ORT, Cancel, Stem Cache & 1-click 4-Way Drum Kit Explode",
+            "Studio neural stems/ORT, DAW comping/VST-MIDI automation & hardened gear capture/Cab-Stripper/ABX"
+          ]
         }
       ],
-      "releaseSeq": 120,
-      "androidVersionCode": 2174,
-      "swBuild": 624,
-      "updatedAt": "2026-12-28T22:06:16Z",
+      "releaseSeq": 121,
+      "androidVersionCode": 2175,
+      "swBuild": 625,
+      "updatedAt": "2026-12-28T23:57:31Z",
       "whatsNew": [
-        "Real Full-Duplex WASAPI Exclusive, WebAudio Handoff & VELLUM 44px ASIO Bar",
-        "Real PCM Rig Calibration Verification, VELLUM Gear Packs & Quota-Safe Vault",
-        "macOS AUv2/ForgeGrain/LuthierEQ Plugin Fixes & iOS SPSC/Capacitor Bridges"
+        "Live-hardware hardening: Studio/Classic ASIO bar + connected-USB auto-ranking, native ASIO/WASAPI fixes & Capture V2 ABX/Field Doctor guards (LH-01..LH-11)",
+        "Pass 1 hardening across DAW UI, ForgeTune, sidecars, VST3/CLAP & iOS bridges",
+        "ForgeSampler, VCA/Groups, LUFS graph, <3ms ASIO/VSTi MIDI, hardware calibration & macOS AUv2/Cocoa GUI",
+        "Tracks 5-8: Native Win32 ForgeGrain/ToneForge/LuthierEQ VST3+CLAP GUIs, ForgeTune/Freeze/Ref-AB, iOS native plugins & Real-Gear Packs",
+        "Track 3 Fast/Studio HQ, Web Worker ORT, Cancel, Stem Cache & 1-click 4-Way Drum Kit Explode",
+        "Studio neural stems/ORT, DAW comping/VST-MIDI automation & hardened gear capture/Cab-Stripper/ABX"
       ],
-      "sha256Full": "021cfa37fd7593c734410e1ec11591ec09e3ad886f9e3dea03ead8949d61c737"
+      "sha256Full": "57e0a4ec793da4e1c98aaa6de6821ef0a757f152e7bec9f4bc2b25b250afa20b"
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "ca2994033a93",
+      "sha256": "f74328bac18d",
       "sizeMb": "92.16",
       "releaseHistory": [
-        {
-          "seq": 72,
-          "androidVersionCode": 2143,
-          "swBuild": 180,
-          "sha256": "d0edab8b2a68",
-          "sizeMb": "12.72",
-          "updatedAt": "2026-12-17T07:19:28Z",
-          "notes": [
-            "EARFORGE_NAM_ABX -> ToneForge Handoff, Accurate Schmitt Vibrato Scope, Mic Teardown & Theory/Drop-2 Fixes",
-            "Fresh WASM SIMD128, AUTO Output Route, Android -899 Hotplug, Scannable QRs, BLE-MIDI & BS.1770 LUFS"
-          ]
-        },
         {
           "seq": 73,
           "androidVersionCode": 2144,
@@ -2060,35 +2063,46 @@
           "notes": [
             "iOS Lock-Free SPSC CoreAudio, RTLD_DEFAULT CoreML ONNX & Capacitor Bridge"
           ]
+        },
+        {
+          "seq": 122,
+          "androidVersionCode": 2199,
+          "swBuild": 231,
+          "sha256": "f74328bac18d",
+          "sha256Full": "f74328bac18d3aa1df10316b0643a0a42b8120c1ad4d1c982e1f88f02ec5a8b0",
+          "sizeMb": "92.16",
+          "updatedAt": "2026-12-28T23:57:31Z",
+          "notes": [
+            "Live-hardware hardening: adaptive AUTO unity input lock & real-level polyphonic chord grading (LH-07, LH-08)",
+            "Pass 1 hardening for iOS CoreAudio/ORT bridges & shared native DSP",
+            "Harden iOS CoreAudio bridge with os_unfair_lock and machTimebase RT-safety",
+            "Tracks 7-8: Learn a Song in 7 Days speed-ladder coach & iOS CoreAudio/CoreML/ORT native plugins",
+            "Track 3 48kHz Kaiser resampling, Web Worker ORT, Cancel, StemResultCache & 4-way drum splitter",
+            "Self-hosted onnxruntime-web, streaming /separate/jobs & Android NativeOnnx JNI/NNAPI plugin"
+          ]
         }
       ],
-      "releaseSeq": 121,
-      "androidVersionCode": 2198,
-      "swBuild": 230,
-      "updatedAt": "2026-12-28T22:06:16Z",
+      "releaseSeq": 122,
+      "androidVersionCode": 2199,
+      "swBuild": 231,
+      "updatedAt": "2026-12-28T23:57:31Z",
       "whatsNew": [
-        "iOS Lock-Free SPSC CoreAudio, RTLD_DEFAULT CoreML ONNX & Capacitor Bridge"
+        "Live-hardware hardening: adaptive AUTO unity input lock & real-level polyphonic chord grading (LH-07, LH-08)",
+        "Pass 1 hardening for iOS CoreAudio/ORT bridges & shared native DSP",
+        "Harden iOS CoreAudio bridge with os_unfair_lock and machTimebase RT-safety",
+        "Tracks 7-8: Learn a Song in 7 Days speed-ladder coach & iOS CoreAudio/CoreML/ORT native plugins",
+        "Track 3 48kHz Kaiser resampling, Web Worker ORT, Cancel, StemResultCache & 4-way drum splitter",
+        "Self-hosted onnxruntime-web, streaming /separate/jobs & Android NativeOnnx JNI/NNAPI plugin"
       ],
-      "sha256Full": "ca2994033a93a81503cf26acf96e788f46dd8d0814de9d59bedb3e5e713f3748"
+      "sha256Full": "f74328bac18d3aa1df10316b0643a0a42b8120c1ad4d1c982e1f88f02ec5a8b0"
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "7ed28fc38810",
+      "sha256": "2aac5b251c61",
       "sizeMb": "13.50",
       "releaseHistory": [
-        {
-          "seq": 62,
-          "androidVersionCode": 2124,
-          "swBuild": 135,
-          "sha256": "1e95b7077501",
-          "sizeMb": "12.49",
-          "updatedAt": "2026-12-15T22:16:30Z",
-          "notes": [
-            "Keep sideloaded Beta APK in-app updater on .APK channel while Store builds route to Google Play"
-          ]
-        },
         {
           "seq": 63,
           "androidVersionCode": 2125,
@@ -2701,17 +2715,38 @@
             "Live StudioMesh Intonation Mirror Banner, Bass/ERG Sync & Wrap-Around Cursor",
             "Acoustic Bone Saddle Overhang Warning, Odd-String Tele Pairing & Xcode Scheme"
           ]
+        },
+        {
+          "seq": 112,
+          "androidVersionCode": 2181,
+          "swBuild": 185,
+          "sha256": "2aac5b251c61",
+          "sha256Full": "2aac5b251c61447bcf2a6cbbe78812fbd9bba1ac9beae71539cd773a2815f509",
+          "sizeMb": "13.50",
+          "updatedAt": "2026-12-28T23:57:31Z",
+          "notes": [
+            "Live-hardware hardening: adaptive AUTO unity input lock & LLBRIDGE1_ wizard state unwrapping (LH-08, LH-09)",
+            "Pass 1 hardening for Intonation CAD Wizard, Fastlane & iOS native bridge",
+            "Guided Intonation-to-CAD Bridge Wizard, iOS Xcode wiring & Fastlane lanes",
+            "Sync Zoom AMS-24/22/44 Hi-Z auto-detection, VELLUM contrast polish & C++17 Pre-Amp Neural Pedal DSP header parity",
+            "Contact Vibro/Plek VELLUM AA, playLockChime/midiToFreq guards & Android/iOS hardening",
+            "Harden Plek/Vibro/Tomography codecs, Piano Stretch VELLUM contrast, 38px mobile controls & bezel fit"
+          ]
         }
       ],
-      "releaseSeq": 111,
-      "androidVersionCode": 2180,
-      "swBuild": 184,
-      "updatedAt": "2026-12-28T22:06:16Z",
+      "releaseSeq": 112,
+      "androidVersionCode": 2181,
+      "swBuild": 185,
+      "updatedAt": "2026-12-28T23:57:31Z",
       "whatsNew": [
-        "Live StudioMesh Intonation Mirror Banner, Bass/ERG Sync & Wrap-Around Cursor",
-        "Acoustic Bone Saddle Overhang Warning, Odd-String Tele Pairing & Xcode Scheme"
+        "Live-hardware hardening: adaptive AUTO unity input lock & LLBRIDGE1_ wizard state unwrapping (LH-08, LH-09)",
+        "Pass 1 hardening for Intonation CAD Wizard, Fastlane & iOS native bridge",
+        "Guided Intonation-to-CAD Bridge Wizard, iOS Xcode wiring & Fastlane lanes",
+        "Sync Zoom AMS-24/22/44 Hi-Z auto-detection, VELLUM contrast polish & C++17 Pre-Amp Neural Pedal DSP header parity",
+        "Contact Vibro/Plek VELLUM AA, playLockChime/midiToFreq guards & Android/iOS hardening",
+        "Harden Plek/Vibro/Tomography codecs, Piano Stretch VELLUM contrast, 38px mobile controls & bezel fit"
       ],
-      "sha256Full": "7ed28fc3881077db8d333e31956f5883c67b59bc870437862db0ae8ce3718091"
+      "sha256Full": "2aac5b251c61447bcf2a6cbbe78812fbd9bba1ac9beae71539cd773a2815f509"
     },
     "EARFORGE": {
       "version": "1.1.0",
@@ -2720,8 +2755,8 @@
       "retiredNote": "EarForge now lives inside FretForge as the Ear Gym.",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "ca2994033a93",
-      "sha256Full": "ca2994033a93a81503cf26acf96e788f46dd8d0814de9d59bedb3e5e713f3748",
+      "sha256": "f74328bac18d",
+      "sha256Full": "f74328bac18d3aa1df10316b0643a0a42b8120c1ad4d1c982e1f88f02ec5a8b0",
       "sizeMb": "92.16",
       "releaseHistory": [
         {
@@ -3240,31 +3275,21 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "55f53d834911",
-      "sizeMb": "94.52",
-      "releaseSeq": 73,
-      "androidVersionCode": 2084,
-      "swBuild": 76,
-      "updatedAt": "2026-12-28T22:06:16Z",
+      "sha256": "fd56200e8b94",
+      "sizeMb": "94.53",
+      "releaseSeq": 74,
+      "androidVersionCode": 2085,
+      "swBuild": 77,
+      "updatedAt": "2026-12-28T23:57:31Z",
       "whatsNew": [
-        "Live ForgeSampler & VCA Fader Worklet Parity + Folder/Aux VCA Routing",
-        "44.1–192 kHz SR-Invariant Audio→MIDI & Frozen-Safe Phase-Locked Edit Groups",
-        "Real Full-Duplex WASAPI Exclusive, WebAudio Handoff & Crash-Safe VSTi/ASIO"
+        "Live-hardware hardening: adaptive AUTO unity input lock, Studio/Classic ASIO bar & native sidecar parity",
+        "Pass 1 hardening across DAW sidecars, iOS native bridges & VST3/ASIO",
+        "ForgeSampler, Audio->MIDI, Edit Groups/VCA, LUFS graph, ASIO/VSTi MIDI & iOS RT-safety",
+        "Tracks 6-8: ForgeTune pitch/timing, Transient Quantize, Track Freeze, Master Ref A/B, iOS native plugins & Real-Gear Packs",
+        "Track 3 Fast/Studio HQ, Web Worker ORT, Cancel, Stem Cache & 4-Way Drum Kit Explode",
+        "Multi-take swipe comping, pre-roll auto-punch, VST/MIDI Learn automation & 7-stem explode + ORT web/Android"
       ],
       "releaseHistory": [
-        {
-          "seq": 24,
-          "androidVersionCode": 2029,
-          "swBuild": 26,
-          "sha256": "0ffe277e2db4",
-          "sha256Full": "0ffe277e2db498079b3a0f553ab3710c9ddbcf31f77740ed8320748a57487b83",
-          "sizeMb": "13.97",
-          "updatedAt": "2026-12-17T12:03:48Z",
-          "notes": [
-            "Master Bus Fader Audio Scaling, Docked FX_UI Bounce/Undo Sync, 1:1 RT Slot Indexing & Vocal Harmony parseChord",
-            "Stamped-Section Harmony & /8 Timing, True Delay/Reverb Spillover, 96–192 kHz Worklet & Electron/LAN Hardening"
-          ]
-        },
         {
           "seq": 25,
           "androidVersionCode": 2030,
@@ -3916,9 +3941,26 @@
             "44.1–192 kHz SR-Invariant Audio→MIDI & Frozen-Safe Phase-Locked Edit Groups",
             "Real Full-Duplex WASAPI Exclusive, WebAudio Handoff & Crash-Safe VSTi/ASIO"
           ]
+        },
+        {
+          "seq": 74,
+          "androidVersionCode": 2085,
+          "swBuild": 77,
+          "sha256": "fd56200e8b94",
+          "sha256Full": "fd56200e8b94e707ffbb28402c8d4267e0c55ff4fefe3fed476e5516b9119b5f",
+          "sizeMb": "94.53",
+          "updatedAt": "2026-12-28T23:57:31Z",
+          "notes": [
+            "Live-hardware hardening: adaptive AUTO unity input lock, Studio/Classic ASIO bar & native sidecar parity",
+            "Pass 1 hardening across DAW sidecars, iOS native bridges & VST3/ASIO",
+            "ForgeSampler, Audio->MIDI, Edit Groups/VCA, LUFS graph, ASIO/VSTi MIDI & iOS RT-safety",
+            "Tracks 6-8: ForgeTune pitch/timing, Transient Quantize, Track Freeze, Master Ref A/B, iOS native plugins & Real-Gear Packs",
+            "Track 3 Fast/Studio HQ, Web Worker ORT, Cancel, Stem Cache & 4-Way Drum Kit Explode",
+            "Multi-take swipe comping, pre-roll auto-punch, VST/MIDI Learn automation & 7-stem explode + ORT web/Android"
+          ]
         }
       ],
-      "sha256Full": "55f53d834911cf357dfe6b2aa4f4f996e8fc4efc92c18fa03394323cf5b51c6c"
+      "sha256Full": "fd56200e8b94e707ffbb28402c8d4267e0c55ff4fefe3fed476e5516b9119b5f"
     },
     "SOUNDFORGE_EQ": {
       "version": "1.0.0",
@@ -4145,33 +4187,20 @@
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 107,
+      "seq": 108,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "87fe3961a4e5",
-      "sizeMb": "112.42",
-      "updatedAt": "2026-12-28T22:06:16Z",
+      "sha256": "ae30bf5d2caa",
+      "sizeMb": "112.43",
+      "updatedAt": "2026-12-28T23:57:31Z",
       "notes": [
-        "Live ForgeSampler & VCA Worklet Parity, 44.1–192 kHz Audio→MIDI & Edit Group Locks",
-        "Real Full-Duplex WASAPI Exclusive, Live ASIO Telemetry & Crash-Safe Daemons",
-        "Genuine PCM Rig Calibration, VELLUM Gear Packs & Live Intonation-to-CAD Sync",
-        "macOS AUv2/Cocoa Fixes, iOS Lock-Free SPSC/Capacitor Bridges & LuthierEQ v15"
+        "Live-hardware hardening: adaptive AUTO unity input lock, Studio/Classic ASIO bar & native sidecar parity",
+        "Live-hardware hardening: adaptive AUTO unity input lock & LLBRIDGE1_ wizard state unwrapping (LH-08, LH-09)",
+        "Live-hardware hardening: adaptive AUTO unity input lock & real-level polyphonic chord grading (LH-07, LH-08)",
+        "Live-hardware hardening: Studio/Classic ASIO bar + connected-USB auto-ranking, native ASIO/WASAPI fixes & Capture V2 ABX/Field Doctor guards (LH-01..LH-11)",
+        "Live-hardware hardening: LL_GuitarInput AUTO unity lock, +24 smp linear-phase Capture pad, real predictedAudio ABX & ASIO sidecar forwarding (LH-03..LH-10)"
       ],
       "releaseHistory": [
-        {
-          "seq": 58,
-          "version": "1.1.0",
-          "sha256": "f1e9abb5d254",
-          "sizeMb": "92.73",
-          "updatedAt": "2026-12-17T07:19:28Z",
-          "notes": [
-            "Universal ♩=BPM /8 Timing, Hierarchical Folder+Aux PDC, Zero-Click Warp/Split & Frozen Lead-In Sync",
-            "Continuous Monotonic Saddle Setback, V14-L Scannable 354B Certificate QR & Smart Custom Tuning Fixes",
-            "EARFORGE_NAM_ABX -> ToneForge Handoff, Accurate Schmitt Vibrato Scope, Mic Teardown & Theory/Drop-2 Fixes",
-            "Fresh 55.7 KB WASM SIMD128 Kernel, Windows VST3/CLAP ABI Fixes, Lock-Free seq_cst Cab IR & Android -899 Hotplug",
-            "GRBL USB E-Stop/ALARM Abort, SplineZ 0-Gouge Z-Retracts, Assembly STEP Pockets & 0-Collet-Crash Neck CNC"
-          ]
-        },
         {
           "seq": 59,
           "version": "1.1.0",
@@ -4890,132 +4919,44 @@
             "Genuine PCM Rig Calibration, VELLUM Gear Packs & Live Intonation-to-CAD Sync",
             "macOS AUv2/Cocoa Fixes, iOS Lock-Free SPSC/Capacitor Bridges & LuthierEQ v15"
           ]
+        },
+        {
+          "seq": 108,
+          "version": "1.1.0",
+          "sha256": "ae30bf5d2caa",
+          "sha256Full": "ae30bf5d2caa72d08d3aa62e10aa55d00d460d24aa6c471285083e3932c3ae43",
+          "sizeMb": "112.43",
+          "updatedAt": "2026-12-28T23:57:31Z",
+          "notes": [
+            "Live-hardware hardening: adaptive AUTO unity input lock, Studio/Classic ASIO bar & native sidecar parity",
+            "Live-hardware hardening: adaptive AUTO unity input lock & LLBRIDGE1_ wizard state unwrapping (LH-08, LH-09)",
+            "Live-hardware hardening: adaptive AUTO unity input lock & real-level polyphonic chord grading (LH-07, LH-08)",
+            "Live-hardware hardening: Studio/Classic ASIO bar + connected-USB auto-ranking, native ASIO/WASAPI fixes & Capture V2 ABX/Field Doctor guards (LH-01..LH-11)",
+            "Live-hardware hardening: LL_GuitarInput AUTO unity lock, +24 smp linear-phase Capture pad, real predictedAudio ABX & ASIO sidecar forwarding (LH-03..LH-10)"
+          ]
         }
       ],
-      "sha256Full": "87fe3961a4e5fb7b8f1747eff5dd79ae7a02c99b80979e3833f0c991e6a161ab"
+      "sha256Full": "ae30bf5d2caa72d08d3aa62e10aa55d00d460d24aa6c471285083e3932c3ae43"
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-28T23:27:00Z",
-    "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "🆕 LATEST STAGED WAVE — NEXT-LEVEL UX, LIVE AUDIO & SUITE HIGHLIGHTS",
-    "summary": "Completed and verified — awaiting next Suite build & Fly.io wave.",
-    "latestHighlights": [
-      "Live-Hardware Suite Hardening: Adaptive unity-gain Input 1/2 AUTO lock across all 5 apps (+6 dB cleaner mono interface signal, zero unused-jack bleed), Studio 2.5D + Classic Desktop ASIO bar with active-USB auto-ranking & In 1/2 selector, real predicted-audio Blind ABX & +24 smp linear-phase DSP cab alignment, FretForge real-level chord grading, and Precision Strobe->GuitarForge LLBRIDGE1_ state token fix."
-    ],
-    "totalItems": 5,
-    "apps": {
-      "TONEFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "2c10a16",
-            "dateIso": "2026-12-28T16:26:55-07:00",
-            "subject": "Live-hardware hardening: Studio/Classic ASIO bar + connected-USB auto-ranking, native ASIO/WASAPI fixes & Capture V2 ABX/Field Doctor guards (LH-01..LH-11)"
-          }
-        ],
-        "publishedSwBuild": 624,
-        "targetSwBuild": 625,
-        "updatedAt": "2026-12-28T16:26:55-07:00",
-        "items": [
-          {
-            "tag": "QUEUED UPDATE",
-            "title": "Live-hardware hardening: Studio/Classic ASIO bar + connected-USB auto-ranking, native ASIO/WASAPI fixes & Capture V2 ABX/Field Doctor guards (LH-01..LH-11)",
-            "detail": "Verified in repo (2c10a16) and queued for the next build & Fly.io wave."
-          }
-        ]
-      },
-      "FRETFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "2eded1f",
-            "dateIso": "2026-12-28T16:26:53-07:00",
-            "subject": "Live-hardware hardening: adaptive AUTO unity input lock & real-level polyphonic chord grading (LH-07, LH-08)"
-          }
-        ],
-        "publishedSwBuild": 230,
-        "targetSwBuild": 231,
-        "updatedAt": "2026-12-28T16:26:53-07:00",
-        "items": [
-          {
-            "tag": "QUEUED UPDATE",
-            "title": "Live-hardware hardening: adaptive AUTO unity input lock & real-level polyphonic chord grading (LH-07, LH-08)",
-            "detail": "Verified in repo (2eded1f) and queued for the next build & Fly.io wave."
-          }
-        ]
-      },
-      "GUITARFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "3741d45",
-            "dateIso": "2026-12-28T16:26:58-07:00",
-            "subject": "Live-hardware hardening: LL_GuitarInput AUTO unity lock, +24 smp linear-phase Capture pad, real predictedAudio ABX & ASIO sidecar forwarding (LH-03..LH-10)"
-          }
-        ],
-        "publishedSwBuild": 923,
-        "targetSwBuild": 924,
-        "updatedAt": "2026-12-28T16:26:58-07:00",
-        "items": [
-          {
-            "tag": "QUEUED UPDATE",
-            "title": "Live-hardware hardening: LL_GuitarInput AUTO unity lock, +24 smp linear-phase Capture pad, real predictedAudio ABX & ASIO sidecar forwarding (LH-03..LH-10)",
-            "detail": "Verified in repo (3741d45) and queued for the next build & Fly.io wave."
-          }
-        ]
-      },
-      "PRECISION_STROBE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "351f8f1",
-            "dateIso": "2026-12-28T16:26:50-07:00",
-            "subject": "Live-hardware hardening: adaptive AUTO unity input lock & LLBRIDGE1_ wizard state unwrapping (LH-08, LH-09)"
-          }
-        ],
-        "publishedSwBuild": 184,
-        "targetSwBuild": 185,
-        "updatedAt": "2026-12-28T16:26:50-07:00",
-        "items": [
-          {
-            "tag": "QUEUED UPDATE",
-            "title": "Live-hardware hardening: adaptive AUTO unity input lock & LLBRIDGE1_ wizard state unwrapping (LH-08, LH-09)",
-            "detail": "Verified in repo (351f8f1) and queued for the next build & Fly.io wave."
-          }
-        ]
-      },
-      "LLABS_STUDIO": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "b10291e",
-            "dateIso": "2026-12-28T16:26:47-07:00",
-            "subject": "Live-hardware hardening: adaptive AUTO unity input lock, Studio/Classic ASIO bar & native sidecar parity"
-          }
-        ],
-        "publishedSwBuild": 76,
-        "targetSwBuild": 77,
-        "updatedAt": "2026-12-28T16:26:47-07:00",
-        "items": [
-          {
-            "tag": "QUEUED UPDATE",
-            "title": "Live-hardware hardening: adaptive AUTO unity input lock, Studio/Classic ASIO bar & native sidecar parity",
-            "detail": "Verified in repo (b10291e) and queued for the next build & Fly.io wave."
-          }
-        ]
-      }
-    }
+    "updatedAt": "2026-12-28T23:57:33Z",
+    "releaseWindow": "Up to Date — All Verified Changes Published",
+    "highlightsTitle": "All verified updates are live in the current published Suite wave.",
+    "summary": "No unbuilt staged updates pending.",
+    "latestHighlights": [],
+    "totalItems": 0,
+    "apps": {}
   },
   "plugins": {
     "win": {
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "6c40bc386067",
-      "sha256Full": "6c40bc386067158866c07ccaeaecdb4027490d3048ffbf27e307270b8b4c6537",
+      "sha256": "12ce829c7047",
+      "sha256Full": "12ce829c704728834c1293644eb0074002b0311cf3344b6d3aa308db5ef57fdc",
       "sizeMb": "1.04",
-      "updatedAt": "2026-12-28T22:06:16Z"
+      "updatedAt": "2026-12-28T23:57:31Z"
     },
     "mac": {
       "version": "2.1.0",
