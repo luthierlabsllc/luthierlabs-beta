@@ -1,6 +1,6 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-28T10:27:10Z",
+  "updatedAt": "2026-12-28T13:44:34Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
@@ -4857,13 +4857,140 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-28T10:27:12Z",
-    "releaseWindow": "Up to Date — All Verified Changes Published",
-    "highlightsTitle": "All verified updates are live in the current published Suite wave.",
-    "summary": "No unbuilt staged updates pending.",
-    "latestHighlights": [],
-    "totalItems": 0,
-    "apps": {}
+    "updatedAt": "2026-12-28T13:44:34Z",
+    "releaseWindow": "Queued for Next Build Wave",
+    "highlightsTitle": "🆕 STAGED WAVE — STUDIO NEURAL STEMS, DAW COMPING & VST/MIDI AUTOMATION",
+    "summary": "Track 1 (Real HTDemucs-6s/Spotify ONNX Stems, Streaming /separate/jobs, Self-Hosted Web/Android ORT & 7-Stem DAW Explode) and Track 2 (Multi-Take Swipe Comping, Pre-Roll Auto-Punch, Real-Time VST3/CLAP Automation, WebMIDI CC Learn & Hardened Hardware Capture / Blind ABX) verified locally across all Suite repos.",
+    "latestHighlights": [
+      {
+        "tag": "NEURAL STEMS",
+        "title": "Real Meta HTDemucs-6s, Multi-Scale ONNX Packs & Streaming /separate/jobs",
+        "detail": "53.37 MB DirectML HTDemucs-6s FP16 + teacher-distilled +13.36 dB INT8 & +14.53 dB Mel-Band ONNX packs, zero-base64 streaming binary WAV /separate/jobs, self-hosted onnxruntime-web, and Android NativeOnnx JNI/NNAPI."
+      },
+      {
+        "tag": "LLABSSTUDIO DAW",
+        "title": "Multi-Take Swipe Comping, Pre-Roll Auto-Punch & 1-Click 7-Stem Clip Explode",
+        "detail": "Expandable take lanes with equal-power cosine crossfades & non-destructive Comp Flatten, draggable crimson [P-IN..P-OUT] pre-roll locators, and 1-click Explode Clip to 7 Isolated Stem Tracks with 1-step Undo."
+      },
+      {
+        "tag": "VST & MIDI LEARN",
+        "title": "Real-Time ReaPlug / VST3 / CLAP Parameter Automation & WebMIDI CC Learn",
+        "detail": "Per-track Read/Touch/Latch/Write automation envelopes for Volume, Pan, Sends, Forge ReaPlugs, and external .VST3/.CLAP plugins plus 1-click WebMIDI CC/PitchBend/Note Learn with PICKUP soft-takeover."
+      },
+      {
+        "tag": "GEAR CAPTURE",
+        "title": "Hardened Real-Gear Capture, CUDA Cab-Stripper & 1-Click Blind ABX Export",
+        "detail": "Automatic ±50 ppm USB clock-drift compensation, 6-cause early ESR plateau diagnostics, ToF/room-comb/sag-safe Cab-Stripper (headEsr 0.001003), and BS.1770 LUFS loudness-matched Blind ABX export."
+      }
+    ],
+    "totalItems": 9,
+    "apps": {
+      "TONEFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "b88bf9e",
+            "dateIso": "2026-12-28T06:44:00-07:00",
+            "subject": "feat(stems,daw,capture): studio neural stems/ORT, DAW comping/VST-MIDI automation & hardened gear capture/Cab-Stripper/ABX"
+          }
+        ],
+        "publishedSwBuild": 620,
+        "targetSwBuild": 621,
+        "updatedAt": "2026-12-28T06:44:00-07:00",
+        "items": [
+          {
+            "tag": "GEAR CAPTURE & ABX",
+            "title": "USB Clock-Drift Compensation, ESR Plateau Diagnostics & 1-Click Blind ABX",
+            "detail": "Hardened Zoom AMS-24, Scarlett 2i2, Katana 15-pt SysEx, and Field Capture Safari .llcap.zip with ±50 ppm drift recovery, 6-cause ESR root-cause alerts, ToF/room-comb-safe Cab-Stripper, and BS.1770 LUFS Blind ABX export."
+          },
+          {
+            "tag": "NEURAL STEMS & ORT",
+            "title": "Non-Blocking 7-Stem Isolation, Streaming /separate/jobs & Android NativeOnnx",
+            "detail": "Replaced synchronous stem splitting with async sidecar/OPFS/worker isolation, added self-hosted zero-CDN onnxruntime-web, and shipped 16 KB ELF-aligned Android NativeOnnx JNI/NNAPI plugin."
+          }
+        ]
+      },
+      "FRETFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "7404985",
+            "dateIso": "2026-12-28T06:43:55-07:00",
+            "subject": "feat(stems,mobile): self-hosted onnxruntime-web, streaming /separate/jobs & Android NativeOnnx JNI/NNAPI plugin"
+          }
+        ],
+        "publishedSwBuild": 226,
+        "targetSwBuild": 227,
+        "updatedAt": "2026-12-28T06:43:55-07:00",
+        "items": [
+          {
+            "tag": "ON-DEVICE ORT",
+            "title": "Self-Hosted Zero-CDN onnxruntime-web & Android NativeOnnx Plugin",
+            "detail": "Lazy on-demand Web WASM SIMD128 ORT runner (0 cold-boot overhead), 3D-waveform HTDemucs & Spotify Basic Pitch nmp.onnx support, and 16 KB ELF-aligned Android NativeOnnx JNI/NNAPI plugin."
+          },
+          {
+            "tag": "STREAMING STEMS",
+            "title": "Zero-Base64 Streaming /separate/jobs Bridge in StemForge & Song Hero",
+            "detail": "Streams binary WAV stems with live progress telemetry and automatic fallback to legacy sidecar endpoints."
+          }
+        ]
+      },
+      "GUITARFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "0ee4786",
+            "dateIso": "2026-12-28T06:44:06-07:00",
+            "subject": "feat(stems,sidecar,capture): real HTDemucs-6s/Spotify ONNX packs, DirectML /separate/jobs streaming & capture drift/ESR hardening"
+          }
+        ],
+        "publishedSwBuild": 919,
+        "targetSwBuild": 920,
+        "updatedAt": "2026-12-28T06:44:06-07:00",
+        "items": [
+          {
+            "tag": "NEURAL STEMS",
+            "title": "Real Meta HTDemucs-6s, Spotify nmp.onnx & DirectML /separate/jobs Sidecar",
+            "detail": "Provisioned CUDA HTDemucs-6s & 53.37 MB DirectML FP16 pack, trained +13.36 dB INT8 & +14.53 dB Mel-Band ONNX models (3.65 MB Fly INT8 total), fixed ll_onnx_directml_host.exe discovery, and shipped zero-base64 streaming /separate/jobs."
+          },
+          {
+            "tag": "CAPTURE SIDECAR",
+            "title": "CUDA Capture Sidecar Clock-Drift Compensation & Field Doctor Hardening",
+            "detail": "Added ±50 ppm USB clock-drift estimation/resampling, 6-cause early ESR convergence diagnostics, and Desktop ASAR vendor/ort staging."
+          }
+        ]
+      },
+      "LLABS_STUDIO": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "3a82fae",
+            "dateIso": "2026-12-28T06:43:49-07:00",
+            "subject": "feat(daw,stems): multi-take swipe comping, pre-roll auto-punch, VST/MIDI Learn automation & 7-stem explode + ORT web/Android"
+          }
+        ],
+        "publishedSwBuild": 72,
+        "targetSwBuild": 73,
+        "updatedAt": "2026-12-28T06:43:49-07:00",
+        "items": [
+          {
+            "tag": "COMPING & PUNCH",
+            "title": "Multi-Take Swipe Comping Lanes & Pre-Roll Auto-Punch Locators",
+            "detail": "Swipe across stacked take lanes with click-free equal-power crossfades, non-destructive Comp Flatten, and configurable 0/1/2-bar pre-roll/post-roll crimson [P-IN..P-OUT] ruler locators."
+          },
+          {
+            "tag": "AUTOMATION & MIDI",
+            "title": "Real-Time VST3/CLAP Parameter Automation & 1-Click WebMIDI CC Learn",
+            "detail": "Draw or record Read/Touch/Latch/Write envelopes across Volume, Pan, Sends, ReaPlugs, and external .VST3/.CLAP inserts, plus 1-click WebMIDI CC Learn with PICKUP soft-takeover."
+          },
+          {
+            "tag": "NEURAL STEMS",
+            "title": "1-Click Explode Audio Clip to 7 Isolated Stem Tracks + On-Device ORT",
+            "detail": "Split any timeline clip into a Folder Bus + 7 sample-aligned stem tracks (Lead/Rhythm Gtr, Vocals, Piano, Other, Bass, Drums) with 1-step Undo, backed by streaming /separate/jobs, self-hosted onnxruntime-web, and Android NativeOnnx."
+          }
+        ]
+      }
+    }
   },
   "plugins": {
     "win": {
