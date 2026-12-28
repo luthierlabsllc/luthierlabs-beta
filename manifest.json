@@ -1,26 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-28T05:00:42Z",
+  "updatedAt": "2026-12-28T08:07:02Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "a8bcae108dd4",
-      "sizeMb": "9.79",
+      "sha256": "14549707bce5",
+      "sizeMb": "9.80",
       "releaseHistory": [
-        {
-          "seq": 81,
-          "androidVersionCode": 2193,
-          "swBuild": 867,
-          "sha256": "eca7635cab2b",
-          "sizeMb": "9.08",
-          "updatedAt": "2026-12-15T22:16:30Z",
-          "notes": [
-            "Keep sideloaded Beta APK in-app updater on .APK channel while Store builds route to Google Play"
-          ]
-        },
         {
           "seq": 82,
           "androidVersionCode": 2194,
@@ -670,39 +659,40 @@
             "Desktop ForgeGrain Plugin & LLabsSTUDIO Start Menu Bundling — Bundled LuthierLabs-ForgeGrain VST3/CLAP plugins and LLabsSTUDIO DAW.lnk Start Menu shortcut into the Windows Desktop installer.",
             "ModalStack Peer Auto-Elevation, Classic Bezel & Mobile Contrast — Added ModalStack peer auto-elevation, 1440px CLASSIC top-bezel fit, VELLUM high-contrast fixes, and 36px+ mobile touch targets."
           ]
+        },
+        {
+          "seq": 131,
+          "androidVersionCode": 2246,
+          "swBuild": 918,
+          "sha256": "14549707bce5",
+          "sha256Full": "14549707bce57d706d3993ba2f155d54f45c2acaf5bd097488c90daaa30dd543",
+          "sizeMb": "9.80",
+          "updatedAt": "2026-12-28T08:07:02Z",
+          "notes": [
+            "Native ONNX FP16/ASan Safety & CAD Finite/OOM Guards — Fixed native ONNX FP16 carry and stereo STFT/ASan safety alongside CAD wrapAngle, PSD 16MP OOM, STL, and VCarve finite guards.",
+            "19 ModalStack Escape Modals & Desktop/VST SR Hardening — Wired 19 fullscreen modals to ModalStack Escape dismissal and hardened the Desktop live-pillar updater, AI sidecar, and VST sample-rate handling.",
+            "Android Bench Lab Guards & iOS App Store Compliance — Added Android Bench Lab CAMERA, VIBRATE, and savePdf guards plus iOS App Store LaunchScreen and BLE-MIDI plist compliance."
+          ]
         }
       ],
-      "releaseSeq": 130,
-      "androidVersionCode": 2245,
-      "swBuild": 917,
-      "updatedAt": "2026-12-28T05:00:42Z",
+      "releaseSeq": 131,
+      "androidVersionCode": 2246,
+      "swBuild": 918,
+      "updatedAt": "2026-12-28T08:07:02Z",
       "whatsNew": [
-        "CNC/CAM Finite Guards & Acoustic Rim Sheet Framing — Added P0 finite-math guards across CarveTop, Inlay, Pro-CAM, GRBL & WoodCAM, fixed Acoustic Rim 1:1 sheet framing, and hardened PassportVault against XSS.",
-        "Desktop ForgeGrain Plugin & LLabsSTUDIO Start Menu Bundling — Bundled LuthierLabs-ForgeGrain VST3/CLAP plugins and LLabsSTUDIO DAW.lnk Start Menu shortcut into the Windows Desktop installer.",
-        "ModalStack Peer Auto-Elevation, Classic Bezel & Mobile Contrast — Added ModalStack peer auto-elevation, 1440px CLASSIC top-bezel fit, VELLUM high-contrast fixes, and 36px+ mobile touch targets."
+        "Native ONNX FP16/ASan Safety & CAD Finite/OOM Guards — Fixed native ONNX FP16 carry and stereo STFT/ASan safety alongside CAD wrapAngle, PSD 16MP OOM, STL, and VCarve finite guards.",
+        "19 ModalStack Escape Modals & Desktop/VST SR Hardening — Wired 19 fullscreen modals to ModalStack Escape dismissal and hardened the Desktop live-pillar updater, AI sidecar, and VST sample-rate handling.",
+        "Android Bench Lab Guards & iOS App Store Compliance — Added Android Bench Lab CAMERA, VIBRATE, and savePdf guards plus iOS App Store LaunchScreen and BLE-MIDI plist compliance."
       ],
-      "sha256Full": "a8bcae108dd4fa0a675e61f3051300bf8f35bd68d487b138d81150ec720d4083"
+      "sha256Full": "14549707bce57d706d3993ba2f155d54f45c2acaf5bd097488c90daaa30dd543"
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "85473d5a29b0",
+      "sha256": "cbd026047a44",
       "sizeMb": "17.34",
       "releaseHistory": [
-        {
-          "seq": 65,
-          "androidVersionCode": 2113,
-          "swBuild": 568,
-          "sha256": "74ba1ed9659d",
-          "sizeMb": "13.09",
-          "updatedAt": "2026-12-16T09:19:32Z",
-          "notes": [
-            "Polar 5-Device Pro Licensing & Universal Key Activation",
-            "Encrypted Phone ↔ PC Rig Handoff (/sendtopc, /pull)",
-            "Tablet & Windows PC Phone Guidance + 5-App Beta Tour"
-          ]
-        },
         {
           "seq": 66,
           "androidVersionCode": 2114,
@@ -1376,38 +1366,40 @@
             "WASM SIMD128 & C++17 VST3/CLAP/ASIO 16k-Tap IR & Channel Fixes — Fixed 16,384-tap UPOLS IR handling and clean channel-switching across WASM SIMD128, C++17 DSP, VST3/CLAP plugins, and Windows ASIO/WASAPI.",
             "Field Capture, MediaStore & PlayConsole VELLUM — Aligned Field Capture Inbox condSize, Cab-Stripper & 44.1 kHz parity, added Android MediaStore guard, and boosted PlayConsole rotary stomp & Virtual Capo contrast."
           ]
+        },
+        {
+          "seq": 115,
+          "androidVersionCode": 2169,
+          "swBuild": 619,
+          "sha256": "cbd026047a44",
+          "sha256Full": "cbd026047a4410dafd6e61eeb216e862dd851aa939121beb9c6b882aa57e7acf",
+          "sizeMb": "17.34",
+          "updatedAt": "2026-12-28T08:07:02Z",
+          "notes": [
+            "VST3/CLAP Denormal Flush & AVX2 GCC-PHAT Fix — Added VST3/CLAP NaN/denormal flush (eliminating 1.62x idle CPU spikes & Zuul tail gating) and fixed AVX2 polarity-inverted GCC-PHAT alignment.",
+            "75-Slot Rig Bank Protection, Wiring Check Fix & Stage ModalStack — Protected all 75 Rig Bank slots from overwrite edge cases, fixed Quick Wiring Check resource leaks, and wired Stage Mode to ModalStack Escape.",
+            "Android Field Capture LAN/JNI Hardening & iOS Compliance — Hardened the Android Field Capture LAN bridge, onStop lifecycle, and AAudio JNI paths alongside iOS LaunchScreen and BLE-MIDI compliance."
+          ]
         }
       ],
-      "releaseSeq": 114,
-      "androidVersionCode": 2168,
-      "swBuild": 618,
-      "updatedAt": "2026-12-28T05:00:42Z",
+      "releaseSeq": 115,
+      "androidVersionCode": 2169,
+      "swBuild": 619,
+      "updatedAt": "2026-12-28T08:07:02Z",
       "whatsNew": [
-        "DDSP Tone Clone NaN-Free Solver & RTX 4080 Trainer Hardening — Eliminated NaN edge cases in DDSP Tone Clone and hardened all 8 RTX 4080 Python CUDA trainers for deterministic amp, cab, pickup & groove runs.",
-        "WASM SIMD128 & C++17 VST3/CLAP/ASIO 16k-Tap IR & Channel Fixes — Fixed 16,384-tap UPOLS IR handling and clean channel-switching across WASM SIMD128, C++17 DSP, VST3/CLAP plugins, and Windows ASIO/WASAPI.",
-        "Field Capture, MediaStore & PlayConsole VELLUM — Aligned Field Capture Inbox condSize, Cab-Stripper & 44.1 kHz parity, added Android MediaStore guard, and boosted PlayConsole rotary stomp & Virtual Capo contrast."
+        "VST3/CLAP Denormal Flush & AVX2 GCC-PHAT Fix — Added VST3/CLAP NaN/denormal flush (eliminating 1.62x idle CPU spikes & Zuul tail gating) and fixed AVX2 polarity-inverted GCC-PHAT alignment.",
+        "75-Slot Rig Bank Protection, Wiring Check Fix & Stage ModalStack — Protected all 75 Rig Bank slots from overwrite edge cases, fixed Quick Wiring Check resource leaks, and wired Stage Mode to ModalStack Escape.",
+        "Android Field Capture LAN/JNI Hardening & iOS Compliance — Hardened the Android Field Capture LAN bridge, onStop lifecycle, and AAudio JNI paths alongside iOS LaunchScreen and BLE-MIDI compliance."
       ],
-      "sha256Full": "85473d5a29b0c74adaaaf1b9426f7255cb8241c9785c79ffe9fa0dbc51df1123"
+      "sha256Full": "cbd026047a4410dafd6e61eeb216e862dd851aa939121beb9c6b882aa57e7acf"
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "ae5b611ab6d6",
+      "sha256": "79ff78189cb1",
       "sizeMb": "15.96",
       "releaseHistory": [
-        {
-          "seq": 66,
-          "androidVersionCode": 2136,
-          "swBuild": 174,
-          "sha256": "0aa7be39e450",
-          "sizeMb": "12.67",
-          "updatedAt": "2026-12-15T22:16:30Z",
-          "notes": [
-            "Keep sideloaded Beta APK in-app updater on .APK channel while Store builds route to Google Play",
-            "Expect GOOGLE_PLAY for wired playInternalTestUrl & test empty-URL fallback"
-          ]
-        },
         {
           "seq": 67,
           "androidVersionCode": 2137,
@@ -2045,37 +2037,40 @@
             ".TAB Lab VELLUM Contrast & Fingerstyle Pima WCAG AA CTAs — Upgraded .TAB Lab VELLUM high-contrast styling and ensured WCAG AA contrast across Fingerstyle Pima Coach action buttons.",
             "Ear Gym Codec Hardening & ModalStack LIFO Escape — Hardened Ear Gym token codecs against malformed inputs and aligned modal Escape handling with Suite-wide ModalStack LIFO stacking."
           ]
+        },
+        {
+          "seq": 116,
+          "androidVersionCode": 2193,
+          "swBuild": 225,
+          "sha256": "79ff78189cb1",
+          "sha256Full": "79ff78189cb1f789ee03e78fbd6a48b793b4f43f92dc5a069d09fe5e15841ae4",
+          "sizeMb": "15.96",
+          "updatedAt": "2026-12-28T08:07:02Z",
+          "notes": [
+            "Ear Gym & Score Composer AudioContext Recovery + WAV Hardening — Fixed closed-AudioContext recovery in Ear Gym and Score Composer, WAV data-before-fmt/NaN decoding, and shared AudioContext pooling.",
+            "Boss Ladder SVG XSS Escape & Academy VELLUM AA Contrast — Escaped Boss Ladder SVG strings against XSS and improved VELLUM WCAG AA contrast across Academy Bend Coach and Scales views.",
+            "DrumForge, SongHero, JamRoom, ProgressVault & Biomech Hardening — Hardened DrumForge, Song-to-Highway Hero, Jam Room, Progress Vault, and Optical Biomech coaches against edge-case state and math faults."
+          ]
         }
       ],
-      "releaseSeq": 115,
-      "androidVersionCode": 2192,
-      "swBuild": 224,
-      "updatedAt": "2026-12-28T05:00:42Z",
+      "releaseSeq": 116,
+      "androidVersionCode": 2193,
+      "swBuild": 225,
+      "updatedAt": "2026-12-28T08:07:02Z",
       "whatsNew": [
-        "Virtual Capo Resilience & Multi-Engine Solver Guards — Hardened Virtual Capo against sample-rate and NaN edge cases and added defensive guards across Arrangement, Harmony, Fretboard, GP & Stem solvers.",
-        ".TAB Lab VELLUM Contrast & Fingerstyle Pima WCAG AA CTAs — Upgraded .TAB Lab VELLUM high-contrast styling and ensured WCAG AA contrast across Fingerstyle Pima Coach action buttons.",
-        "Ear Gym Codec Hardening & ModalStack LIFO Escape — Hardened Ear Gym token codecs against malformed inputs and aligned modal Escape handling with Suite-wide ModalStack LIFO stacking."
+        "Ear Gym & Score Composer AudioContext Recovery + WAV Hardening — Fixed closed-AudioContext recovery in Ear Gym and Score Composer, WAV data-before-fmt/NaN decoding, and shared AudioContext pooling.",
+        "Boss Ladder SVG XSS Escape & Academy VELLUM AA Contrast — Escaped Boss Ladder SVG strings against XSS and improved VELLUM WCAG AA contrast across Academy Bend Coach and Scales views.",
+        "DrumForge, SongHero, JamRoom, ProgressVault & Biomech Hardening — Hardened DrumForge, Song-to-Highway Hero, Jam Room, Progress Vault, and Optical Biomech coaches against edge-case state and math faults."
       ],
-      "sha256Full": "ae5b611ab6d63e61043912871995dc12dc7d392c84d23d9dc06398fc223e5cad"
+      "sha256Full": "79ff78189cb1f789ee03e78fbd6a48b793b4f43f92dc5a069d09fe5e15841ae4"
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "812ebb3cd889",
-      "sizeMb": "13.47",
+      "sha256": "203144fd9bae",
+      "sizeMb": "13.48",
       "releaseHistory": [
-        {
-          "seq": 58,
-          "androidVersionCode": 2119,
-          "swBuild": 131,
-          "sha256": "07959fc1f0f5",
-          "sizeMb": "12.49",
-          "updatedAt": "2026-12-15T00:58:47Z",
-          "notes": [
-            "-6 dBFS DI Auto-Gain & Wireless Guitar TX Support"
-          ]
-        },
         {
           "seq": 59,
           "androidVersionCode": 2120,
@@ -2685,18 +2680,32 @@
             "Plek, Contact Vibro & Tomography Codec/NaN Hardening — Hardened Plek Fretscan, Contact Vibro IMU, and Neural Buzz Tomography codecs and math paths against non-finite inputs.",
             "38px Mobile Classic Controls & 1440px Bezel Fit — Enlarged mobile Classic tuner controls to 38px touch targets and refined 1440px CLASSIC top-bezel spacing."
           ]
+        },
+        {
+          "seq": 108,
+          "androidVersionCode": 2177,
+          "swBuild": 181,
+          "sha256": "203144fd9bae",
+          "sha256Full": "203144fd9bae8719891074ece1879438020b8fe363bb359610049327e8fd6439",
+          "sizeMb": "13.48",
+          "updatedAt": "2026-12-28T08:07:02Z",
+          "notes": [
+            "Contact Vibro & Virtual Plek VELLUM AA + Dark Buzz/Setup CTAs — Upgraded Contact Vibro and Virtual Plek to VELLUM WCAG AA contrast and refined dark CTA contrast in Buzz Heatmap and Setup Scan.",
+            "playLockChime & midiToFreq Finite Safety Guards — Added finite input and frequency guards to playLockChime and midiToFreq to prevent non-finite audio scheduling faults.",
+            "Android VIBRATE/savePdf/Billing Fixes & iOS Plist Compliance — Fixed Android VIBRATE permission, savePdf guards, StoreBilling, and BetaApkUpdater, plus iOS LaunchScreen, BLE-MIDI, and camera plist compliance."
+          ]
         }
       ],
-      "releaseSeq": 107,
-      "androidVersionCode": 2176,
-      "swBuild": 180,
-      "updatedAt": "2026-12-28T05:00:42Z",
+      "releaseSeq": 108,
+      "androidVersionCode": 2177,
+      "swBuild": 181,
+      "updatedAt": "2026-12-28T08:07:02Z",
       "whatsNew": [
-        "Piano Stretch VELLUM Contrast & ModalStack Escape — Improved Piano Stretch modal legibility in VELLUM theme and wired clean ModalStack LIFO Escape dismissal.",
-        "Plek, Contact Vibro & Tomography Codec/NaN Hardening — Hardened Plek Fretscan, Contact Vibro IMU, and Neural Buzz Tomography codecs and math paths against non-finite inputs.",
-        "38px Mobile Classic Controls & 1440px Bezel Fit — Enlarged mobile Classic tuner controls to 38px touch targets and refined 1440px CLASSIC top-bezel spacing."
+        "Contact Vibro & Virtual Plek VELLUM AA + Dark Buzz/Setup CTAs — Upgraded Contact Vibro and Virtual Plek to VELLUM WCAG AA contrast and refined dark CTA contrast in Buzz Heatmap and Setup Scan.",
+        "playLockChime & midiToFreq Finite Safety Guards — Added finite input and frequency guards to playLockChime and midiToFreq to prevent non-finite audio scheduling faults.",
+        "Android VIBRATE/savePdf/Billing Fixes & iOS Plist Compliance — Fixed Android VIBRATE permission, savePdf guards, StoreBilling, and BetaApkUpdater, plus iOS LaunchScreen, BLE-MIDI, and camera plist compliance."
       ],
-      "sha256Full": "812ebb3cd889e1a18296d2ec0c8a36ca8300eb3ed88022cf8b9767710640ee2e"
+      "sha256Full": "203144fd9bae8719891074ece1879438020b8fe363bb359610049327e8fd6439"
     },
     "EARFORGE": {
       "version": "1.1.0",
@@ -2705,8 +2714,8 @@
       "retiredNote": "EarForge now lives inside FretForge as the Ear Gym.",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "ae5b611ab6d6",
-      "sha256Full": "ae5b611ab6d63e61043912871995dc12dc7d392c84d23d9dc06398fc223e5cad",
+      "sha256": "79ff78189cb1",
+      "sha256Full": "79ff78189cb1f789ee03e78fbd6a48b793b4f43f92dc5a069d09fe5e15841ae4",
       "sizeMb": "15.96",
       "releaseHistory": [
         {
@@ -3225,31 +3234,18 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "b1e3a8bce4f0",
-      "sizeMb": "18.15",
-      "releaseSeq": 67,
-      "androidVersionCode": 2078,
-      "swBuild": 70,
-      "updatedAt": "2026-12-28T05:00:42Z",
+      "sha256": "f308b7b98162",
+      "sizeMb": "18.16",
+      "releaseSeq": 68,
+      "androidVersionCode": 2079,
+      "swBuild": 71,
+      "updatedAt": "2026-12-28T08:07:02Z",
       "whatsNew": [
-        "DAW Mixdown, PDC, Count-In, Render Matrix & Undo Hardening — Hardened DAW bounce/mixdown, plugin delay compensation, count-in alignment, Render Matrix exports, Undo snapshots, and .llproj.zip customAmp persistence.",
-        "Mobile Transport Targets, ModalStack LIFO & Classic Bezel — Upgraded coarse-pointer mobile transport controls to 36–38px targets, added ModalStack LIFO Escape stacking, and fixed 1440px CLASSIC bezel fit.",
-        "Android MediaStore & AAudio Capture JNI Parity — Mirrored Android MediaStore save guards and AAudio USB-C capture JNI hardening for reliable on-device amp profiling inside LLabsSTUDIO."
+        "Piano Roll, DAW Superpowers, SMPTE & Media Video Finite Guards — Added strict finite-math and timing guards across Piano Roll, DAW Superpowers, SMPTE timecode paths, and Media Video sync.",
+        "Stage Mode ModalStack Escape & VELLUM WCAG AA Contrast — Wired Stage Mode to ModalStack Escape and upgraded Render Matrix and Mix-Guard styling to meet VELLUM WCAG AA contrast.",
+        "Android Field Capture, StoreBilling/Updater & iOS Compliance — Hardened Android Field Capture LAN/onStop/JNI, StoreBilling, and BetaApkUpdater alongside iOS LaunchScreen and BLE-MIDI compliance."
       ],
       "releaseHistory": [
-        {
-          "seq": 18,
-          "androidVersionCode": 2022,
-          "swBuild": 20,
-          "sha256": "7d65ab410a0f",
-          "sizeMb": "13.90",
-          "updatedAt": "2026-12-16T09:19:32Z",
-          "notes": [
-            "Polar 5-Device Pro Licensing & Universal Key Activation",
-            "Encrypted Phone ↔ PC Session Handoff (/sendtopc, /pull) — Capture ideas on phone and beam sessions safely to Windows PC or tablet with a zero-account AES-256-GCM encrypted 8-char pickup code.",
-            "Tablet & Windows PC Phone Guidance + 5-App Beta Tour — Adds 1-time dismissible phone screen tip, Windows PC Info sheet (/pc), updated Privacy Policy, and 5-App Suite Tour & 1-Tap Feedback panel."
-          ]
-        },
         {
           "seq": 19,
           "androidVersionCode": 2023,
@@ -3892,9 +3888,23 @@
             "Mobile Transport Targets, ModalStack LIFO & Classic Bezel — Upgraded coarse-pointer mobile transport controls to 36–38px targets, added ModalStack LIFO Escape stacking, and fixed 1440px CLASSIC bezel fit.",
             "Android MediaStore & AAudio Capture JNI Parity — Mirrored Android MediaStore save guards and AAudio USB-C capture JNI hardening for reliable on-device amp profiling inside LLabsSTUDIO."
           ]
+        },
+        {
+          "seq": 68,
+          "androidVersionCode": 2079,
+          "swBuild": 71,
+          "sha256": "f308b7b98162",
+          "sha256Full": "f308b7b98162d5ac40d151dec362a2853f3c6aee169e3e9f4a05a7f1924af9a7",
+          "sizeMb": "18.16",
+          "updatedAt": "2026-12-28T08:07:02Z",
+          "notes": [
+            "Piano Roll, DAW Superpowers, SMPTE & Media Video Finite Guards — Added strict finite-math and timing guards across Piano Roll, DAW Superpowers, SMPTE timecode paths, and Media Video sync.",
+            "Stage Mode ModalStack Escape & VELLUM WCAG AA Contrast — Wired Stage Mode to ModalStack Escape and upgraded Render Matrix and Mix-Guard styling to meet VELLUM WCAG AA contrast.",
+            "Android Field Capture, StoreBilling/Updater & iOS Compliance — Hardened Android Field Capture LAN/onStop/JNI, StoreBilling, and BetaApkUpdater alongside iOS LaunchScreen and BLE-MIDI compliance."
+          ]
         }
       ],
-      "sha256Full": "b1e3a8bce4f096f7a90a99465f75687abbf5fea85dadd6333728f2c8f7d70f13"
+      "sha256Full": "f308b7b98162d5ac40d151dec362a2853f3c6aee169e3e9f4a05a7f1924af9a7"
     },
     "SOUNDFORGE_EQ": {
       "version": "1.0.0",
@@ -3903,8 +3913,8 @@
       "retiredNote": "SoundForge EQ has been rebranded to LuthierEQ (/luthiereq/).",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierEQ-v1.0.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#luthiereq",
-      "sha256": "08cba1feb5db",
-      "sizeMb": "3.51",
+      "sha256": "e772fde8796c",
+      "sizeMb": "3.52",
       "releaseSeq": 1,
       "androidVersionCode": 1,
       "swBuild": 2,
@@ -3930,22 +3940,22 @@
           ]
         }
       ],
-      "sha256Full": "08cba1feb5db5c84556515a602a3d86b1df06633b21e13e13f71f249fbe66509"
+      "sha256Full": "e772fde8796c1b93e6ff5340af77adf280663a2ffb5c466f0c1dc8c73c9b7572"
     },
     "LUTHIER_EQ": {
       "version": "1.0.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierEQ-v1.0.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#luthiereq",
-      "sha256": "08cba1feb5db",
-      "sizeMb": "3.51",
-      "releaseSeq": 10,
-      "androidVersionCode": 8,
-      "swBuild": 12,
-      "updatedAt": "2026-12-28T05:00:42Z",
+      "sha256": "e772fde8796c",
+      "sizeMb": "3.52",
+      "releaseSeq": 11,
+      "androidVersionCode": 9,
+      "swBuild": 13,
+      "updatedAt": "2026-12-28T08:07:02Z",
       "whatsNew": [
-        "Voice Lab & Room FIR CUDA Guards + CRC-16 Codec Hardening — Added Voice Lab TTS/empty-WAV and Room FIR CUDA finite guards alongside strict CRC-16 monitor-profile codec validation.",
-        "VELLUM & STUDIO_BRASS Zero-Fail WCAG AA Contrast — Achieved zero-fail WCAG AA contrast across Studio mode, Settings, and all 5 Classic tabs in VELLUM and STUDIO_BRASS themes.",
-        "38px Mobile Controls & Android .local mDNS Sidecar Hint — Upgraded mobile EQ controls to 38px touch targets and added an Android .local mDNS LAN sidecar connection hint."
+        "Hardened Service Worker with Atomic Precache & HTTP 503 Fallback — Upgraded Service Worker (v13) with atomic precache, stale-proof SWR cache hygiene, and clean HTTP 503 offline fallback responses.",
+        "Immediate FGS Promotion & Off-Main-Thread SuitePrefsSync — Promoted Android 12–16 Foreground Service immediately on launch and moved SuitePrefsSync onto a dedicated off-main-thread executor.",
+        "Studio Brass Crimson WCAG AA Contrast Fix — Adjusted studio-brass --crimson accent contrast across active indicators and alerts to pass WCAG AA readability thresholds."
       ],
       "releaseHistory": [
         {
@@ -4076,38 +4086,42 @@
             "VELLUM & STUDIO_BRASS Zero-Fail WCAG AA Contrast — Achieved zero-fail WCAG AA contrast across Studio mode, Settings, and all 5 Classic tabs in VELLUM and STUDIO_BRASS themes.",
             "38px Mobile Controls & Android .local mDNS Sidecar Hint — Upgraded mobile EQ controls to 38px touch targets and added an Android .local mDNS LAN sidecar connection hint."
           ]
+        },
+        {
+          "seq": 11,
+          "androidVersionCode": 9,
+          "swBuild": 13,
+          "sha256": "e772fde8796c",
+          "sha256Full": "e772fde8796c1b93e6ff5340af77adf280663a2ffb5c466f0c1dc8c73c9b7572",
+          "sizeMb": "3.52",
+          "updatedAt": "2026-12-28T08:07:02Z",
+          "notes": [
+            "Hardened Service Worker with Atomic Precache & HTTP 503 Fallback — Upgraded Service Worker (v13) with atomic precache, stale-proof SWR cache hygiene, and clean HTTP 503 offline fallback responses.",
+            "Immediate FGS Promotion & Off-Main-Thread SuitePrefsSync — Promoted Android 12–16 Foreground Service immediately on launch and moved SuitePrefsSync onto a dedicated off-main-thread executor.",
+            "Studio Brass Crimson WCAG AA Contrast Fix — Adjusted studio-brass --crimson accent contrast across active indicators and alerts to pass WCAG AA readability thresholds."
+          ]
         }
       ],
-      "sha256Full": "08cba1feb5db5c84556515a602a3d86b1df06633b21e13e13f71f249fbe66509"
+      "sha256Full": "e772fde8796c1b93e6ff5340af77adf280663a2ffb5c466f0c1dc8c73c9b7572"
     }
   },
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 101,
+      "seq": 102,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "ba5d2bcd018a",
-      "sizeMb": "101.77",
-      "updatedAt": "2026-12-28T05:00:42Z",
+      "sha256": "e3f0738ef2dc",
+      "sizeMb": "101.80",
+      "updatedAt": "2026-12-28T08:07:02Z",
       "notes": [
-        "Desktop installer now bundles LuthierLabs-ForgeGrain VST3/CLAP plugins & LLabsSTUDIO DAW Start Menu shortcut alongside CNC/CAM P0 finite guards and ModalStack peer auto-elevation",
-        "DDSP Tone Clone NaN-free solver, hardened RTX 4080 CUDA trainers, WASM SIMD128 & C++17 VST3/CLAP/ASIO 16k-tap IR & channel-switch fixes, and Field Capture Inbox parity",
-        "DAW Mixdown, PDC, Count-In, Render Matrix & Undo hardening, .llproj.zip customAmp persistence, and 36–38px coarse-pointer mobile transport targets",
-        "Virtual Capo sample-rate/NaN resilience, .TAB Lab VELLUM high-contrast styling, Pima WCAG AA CTAs, Ear Gym codec hardening & multi-engine solver guards",
-        "Suite-wide zero-fail VELLUM/STUDIO_BRASS WCAG AA contrast, 38px mobile controls, 1440px CLASSIC bezel fit, and Voice Lab / Room FIR CUDA & CRC-16 codec guards"
+        "Native ONNX FP16 carry & stereo STFT/ASan safety, CAD wrapAngle/PSD 16MP OOM/STL/VCarve finite guards, 19 ModalStack Escape modals, Desktop updater/sidecar/VST SR hardening & Android/iOS store compliance",
+        "VST3/CLAP NaN & denormal flush eliminating 1.62x idle CPU spikes + Zuul tail gating, AVX2 polarity-inverted GCC-PHAT fix, 75-slot Rig Bank protection, Stage Mode ModalStack & Android/iOS hardening",
+        "Piano Roll, DAW Superpowers, SMPTE & Media Video finite guards, Stage Mode ModalStack Escape, Render Matrix & Mix-Guard VELLUM AA contrast, plus Android Field Capture/Billing & iOS compliance fixes",
+        "Ear Gym & Score Composer closed-AudioContext recovery + WAV data-before-fmt/NaN fix, Boss Ladder SVG XSS escape, Academy VELLUM AA contrast, shared AudioContext pooling & Drum/Song/Jam/Vault hardening",
+        "Contact Vibro & Virtual Plek VELLUM AA contrast + Buzz/Setup Scan dark CTAs, playLockChime/midiToFreq finite guards, Android VIBRATE/savePdf/Billing/Updater fixes & iOS LaunchScreen/BLE-MIDI compliance"
       ],
       "releaseHistory": [
-        {
-          "seq": 52,
-          "version": "1.1.0",
-          "sha256": "9e89336d3ec4",
-          "sizeMb": "92.53",
-          "updatedAt": "2026-12-15T22:16:30Z",
-          "notes": [
-            "Keep sideloaded Beta APK in-app updater on .APK channel while Store builds route to Google Play"
-          ]
-        },
         {
           "seq": 53,
           "version": "1.1.0",
@@ -4818,13 +4832,28 @@
             "Virtual Capo sample-rate/NaN resilience, .TAB Lab VELLUM high-contrast styling, Pima WCAG AA CTAs, Ear Gym codec hardening & multi-engine solver guards",
             "Suite-wide zero-fail VELLUM/STUDIO_BRASS WCAG AA contrast, 38px mobile controls, 1440px CLASSIC bezel fit, and Voice Lab / Room FIR CUDA & CRC-16 codec guards"
           ]
+        },
+        {
+          "seq": 102,
+          "version": "1.1.0",
+          "sha256": "e3f0738ef2dc",
+          "sha256Full": "e3f0738ef2dcf2a9a0f57780036ca68e574717c80eac1678c08155c8b1b60cad",
+          "sizeMb": "101.80",
+          "updatedAt": "2026-12-28T08:07:02Z",
+          "notes": [
+            "Native ONNX FP16 carry & stereo STFT/ASan safety, CAD wrapAngle/PSD 16MP OOM/STL/VCarve finite guards, 19 ModalStack Escape modals, Desktop updater/sidecar/VST SR hardening & Android/iOS store compliance",
+            "VST3/CLAP NaN & denormal flush eliminating 1.62x idle CPU spikes + Zuul tail gating, AVX2 polarity-inverted GCC-PHAT fix, 75-slot Rig Bank protection, Stage Mode ModalStack & Android/iOS hardening",
+            "Piano Roll, DAW Superpowers, SMPTE & Media Video finite guards, Stage Mode ModalStack Escape, Render Matrix & Mix-Guard VELLUM AA contrast, plus Android Field Capture/Billing & iOS compliance fixes",
+            "Ear Gym & Score Composer closed-AudioContext recovery + WAV data-before-fmt/NaN fix, Boss Ladder SVG XSS escape, Academy VELLUM AA contrast, shared AudioContext pooling & Drum/Song/Jam/Vault hardening",
+            "Contact Vibro & Virtual Plek VELLUM AA contrast + Buzz/Setup Scan dark CTAs, playLockChime/midiToFreq finite guards, Android VIBRATE/savePdf/Billing/Updater fixes & iOS LaunchScreen/BLE-MIDI compliance"
+          ]
         }
       ],
-      "sha256Full": "ba5d2bcd018afb0ed95a43b9a7de7bfb57ce73b662572c88df68824fe4270bdb"
+      "sha256Full": "e3f0738ef2dcf2a9a0f57780036ca68e574717c80eac1678c08155c8b1b60cad"
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-28T05:00:44Z",
+    "updatedAt": "2026-12-28T08:07:04Z",
     "releaseWindow": "Up to Date — All Verified Changes Published",
     "highlightsTitle": "All verified updates are live in the current published Suite wave.",
     "summary": "No unbuilt staged updates pending.",
@@ -4837,10 +4866,10 @@
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "1d486719e310",
-      "sha256Full": "1d486719e310acf253a66421312f07a61e1b8feeaaf33c5f5fd270c87a58f002",
+      "sha256": "b8690620142b",
+      "sha256Full": "b8690620142bb266afc262ce4cc267e872502eb44fe8a313311e85068d57245a",
       "sizeMb": "0.78",
-      "updatedAt": "2026-12-28T05:00:42Z"
+      "updatedAt": "2026-12-28T08:07:02Z"
     },
     "mac": {
       "version": "2.1.0",
