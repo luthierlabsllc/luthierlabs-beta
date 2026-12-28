@@ -1,27 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-28T19:53:02Z",
+  "updatedAt": "2026-12-28T20:25:17Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "4c84fbfc0f75",
+      "sha256": "b5040a83ae9c",
       "sizeMb": "13.49",
       "releaseHistory": [
-        {
-          "seq": 85,
-          "androidVersionCode": 2197,
-          "swBuild": 871,
-          "sha256": "cfb7366a11f1",
-          "sizeMb": "9.14",
-          "updatedAt": "2026-12-17T01:19:47Z",
-          "notes": [
-            "2-Finger Tap Undo, WideBody Global Undo/Redo, Tablet Bar & Voice Checklist Fixes",
-            "Desktop Quartet Hub vs GuitarForge Window Routing, Auto shellSeq & Suite Security Hardening"
-          ]
-        },
         {
           "seq": 86,
           "androidVersionCode": 2198,
@@ -677,38 +665,38 @@
             "3D CNC Toolpath Playback & Real-Time ER-Collet Clearance Simulator",
             "Standalone LuthierLabs-LuthierEQ (.VST3/.CLAP) Packaged in Desktop & Plugin Releases"
           ]
+        },
+        {
+          "seq": 135,
+          "androidVersionCode": 2250,
+          "swBuild": 922,
+          "sha256": "b5040a83ae9c",
+          "sha256Full": "b5040a83ae9c477e77e8f16ce1b74435318f6fabe2fbb73e83784529f4f705e5",
+          "sizeMb": "13.49",
+          "updatedAt": "2026-12-28T20:25:17Z",
+          "notes": [
+            "Live LLBRIDGE1_ & StudioMesh Intonation Offset Ingest from Precision Strobe",
+            "Desktop <3 ms ASIO/WASAPI Sidecar, VSTi MIDI Bridge & Apple/Play Release Tooling"
+          ]
         }
       ],
-      "releaseSeq": 134,
-      "androidVersionCode": 2249,
-      "swBuild": 921,
-      "updatedAt": "2026-12-28T19:02:12Z",
+      "releaseSeq": 135,
+      "androidVersionCode": 2250,
+      "swBuild": 922,
+      "updatedAt": "2026-12-28T20:25:17Z",
       "whatsNew": [
-        "3D CNC Toolpath Playback & Real-Time ER-Collet Clearance Simulator",
-        "Standalone LuthierLabs-LuthierEQ (.VST3/.CLAP) Packaged in Desktop & Plugin Releases"
+        "Live LLBRIDGE1_ & StudioMesh Intonation Offset Ingest from Precision Strobe",
+        "Desktop <3 ms ASIO/WASAPI Sidecar, VSTi MIDI Bridge & Apple/Play Release Tooling"
       ],
-      "sha256Full": "4c84fbfc0f7583147ecd55e7e8b3274c4fc9b3e89b9e4684ec9b8e0822fbc06d"
+      "sha256Full": "b5040a83ae9c477e77e8f16ce1b74435318f6fabe2fbb73e83784529f4f705e5"
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "ba109b04cc2b",
-      "sizeMb": "93.66",
+      "sha256": "d625ac0cf392",
+      "sizeMb": "93.70",
       "releaseHistory": [
-        {
-          "seq": 69,
-          "androidVersionCode": 2118,
-          "swBuild": 572,
-          "sha256": "832e22ff54a8",
-          "sizeMb": "13.13",
-          "updatedAt": "2026-12-17T07:19:28Z",
-          "notes": [
-            "Fresh 55.7 KB WASM SIMD128 Kernel, Windows VST3/CLAP ABI Fixes, Lock-Free seq_cst Cab IR & Android -899 Hotplug",
-            "Option 2 Universal ♩=BPM /8 Timing, Hierarchical Folder+Aux PDC, Zero-Click Warp/Split & Synth CC10/Bend",
-            "Ear Gym ABX Rig Hydration, Scannable QRs, BLE-MIDI/iOS Hardening & DAG Grid Single-Click Select"
-          ]
-        },
         {
           "seq": 70,
           "androidVersionCode": 2119,
@@ -1384,38 +1372,40 @@
             "Real-Gear Pack Organizer, ABX Scorecard & ForgeTune/Freeze/Ref-AB Parity",
             "iOS CoreAudio, CoreML & ONNX Runtime Capacitor Plugins"
           ]
+        },
+        {
+          "seq": 119,
+          "androidVersionCode": 2173,
+          "swBuild": 623,
+          "sha256": "d625ac0cf392",
+          "sha256Full": "d625ac0cf39243dcd94e115a9932a0dd058bc0ea3bf8d2477d7a6653bace27fe",
+          "sizeMb": "93.70",
+          "updatedAt": "2026-12-28T20:25:17Z",
+          "notes": [
+            "<3 ms Native ASIO/WASAPI Bridge, VSTi/CLAPi MIDI & macOS AUv2/Cocoa GUIs",
+            "Hardware Rig Calibration Profiles & Validation Suite",
+            "ForgeSampler, Audio-to-MIDI, Edit Groups, VCA Masters & LUFS Graph Parity"
+          ]
         }
       ],
-      "releaseSeq": 118,
-      "androidVersionCode": 2172,
-      "swBuild": 622,
-      "updatedAt": "2026-12-28T19:02:12Z",
+      "releaseSeq": 119,
+      "androidVersionCode": 2173,
+      "swBuild": 623,
+      "updatedAt": "2026-12-28T20:25:17Z",
       "whatsNew": [
-        "Native Win32 GUIs for ToneForge, ForgeGrain & Standalone LuthierEQ (.VST3/.CLAP)",
-        "Real-Gear Pack Organizer, ABX Scorecard & ForgeTune/Freeze/Ref-AB Parity",
-        "iOS CoreAudio, CoreML & ONNX Runtime Capacitor Plugins"
+        "<3 ms Native ASIO/WASAPI Bridge, VSTi/CLAPi MIDI & macOS AUv2/Cocoa GUIs",
+        "Hardware Rig Calibration Profiles & Validation Suite",
+        "ForgeSampler, Audio-to-MIDI, Edit Groups, VCA Masters & LUFS Graph Parity"
       ],
-      "sha256Full": "ba109b04cc2b644c85ac0a4d70d106880a24459646ddd933de1c1ef85177f036"
+      "sha256Full": "d625ac0cf39243dcd94e115a9932a0dd058bc0ea3bf8d2477d7a6653bace27fe"
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "e98d60eb82d3",
+      "sha256": "0dca4ad6890c",
       "sizeMb": "92.15",
       "releaseHistory": [
-        {
-          "seq": 70,
-          "androidVersionCode": 2140,
-          "swBuild": 178,
-          "sha256": "d3d4f7486269",
-          "sizeMb": "12.71",
-          "updatedAt": "2026-12-17T01:19:47Z",
-          "notes": [
-            "Restored 2,034-Weight SPICE .NAMB Factory Amps & Live 2×/4× .NAM Oversampling",
-            "Ear Gym Hook/Footswitch Isolation, Mic Start/Stop Race Guard & Full Deep-Link Sync"
-          ]
-        },
         {
           "seq": 71,
           "androidVersionCode": 2141,
@@ -2058,36 +2048,36 @@
             "Learn a Song in 7 Days Guided Speed-Ladder Practice Planner",
             "iOS CoreAudio & ONNX Runtime Native Capacitor Plugins"
           ]
+        },
+        {
+          "seq": 120,
+          "androidVersionCode": 2197,
+          "swBuild": 229,
+          "sha256": "0dca4ad6890c",
+          "sha256Full": "0dca4ad6890cc125e0821623e2cc72fe7029fcd3dbb7cca4eacd6919bb406614",
+          "sizeMb": "92.15",
+          "updatedAt": "2026-12-28T20:25:17Z",
+          "notes": [
+            "Hardened iOS CoreAudio Bridge with os_unfair_lock & machTimebase Precision"
+          ]
         }
       ],
-      "releaseSeq": 119,
-      "androidVersionCode": 2196,
-      "swBuild": 228,
-      "updatedAt": "2026-12-28T19:02:12Z",
+      "releaseSeq": 120,
+      "androidVersionCode": 2197,
+      "swBuild": 229,
+      "updatedAt": "2026-12-28T20:25:17Z",
       "whatsNew": [
-        "Learn a Song in 7 Days Guided Speed-Ladder Practice Planner",
-        "iOS CoreAudio & ONNX Runtime Native Capacitor Plugins"
+        "Hardened iOS CoreAudio Bridge with os_unfair_lock & machTimebase Precision"
       ],
-      "sha256Full": "e98d60eb82d3a665d8f5e030fd86810200241242780afd5cb2a13cc0f0a87013"
+      "sha256Full": "0dca4ad6890cc125e0821623e2cc72fe7029fcd3dbb7cca4eacd6919bb406614"
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "02563cc4f16a",
-      "sizeMb": "13.49",
+      "sha256": "b354104382eb",
+      "sizeMb": "13.50",
       "releaseHistory": [
-        {
-          "seq": 60,
-          "androidVersionCode": 2121,
-          "swBuild": 133,
-          "sha256": "90f09269fba5",
-          "sizeMb": "12.49",
-          "updatedAt": "2026-12-15T10:10:35Z",
-          "notes": [
-            "Keep Tour & Settings on-screen on portrait tablets and preserve scroll across refreshBezel"
-          ]
-        },
         {
           "seq": 61,
           "androidVersionCode": 2123,
@@ -2701,16 +2691,30 @@
           "notes": [
             "Zoom AMS-24/22/44 Hi-Z Auto-Detection & VELLUM Polish — Added Zoom AMS-24/22/44 USB Hi-Z calibration & hardware setup checklist (LLIO1_), Quartet VELLUM contrast polish, and C++17 Neural Pedal header parity."
           ]
+        },
+        {
+          "seq": 110,
+          "androidVersionCode": 2179,
+          "swBuild": 183,
+          "sha256": "b354104382eb",
+          "sha256Full": "b354104382eb9ae9ecd87079a08e406b808e4f91aa165fc5288a2261be4c88ce",
+          "sizeMb": "13.50",
+          "updatedAt": "2026-12-28T20:25:17Z",
+          "notes": [
+            "Guided Intonation-to-CAD Bridge Wizard (#ps-inton-wizard-modal / /intonwizard)",
+            "1-Click LLBRIDGE1_ & StudioMesh Live Bridge Offset Handoff + iOS Packaging"
+          ]
         }
       ],
-      "releaseSeq": 109,
-      "androidVersionCode": 2178,
-      "swBuild": 182,
-      "updatedAt": "2026-12-28T10:27:10Z",
+      "releaseSeq": 110,
+      "androidVersionCode": 2179,
+      "swBuild": 183,
+      "updatedAt": "2026-12-28T20:25:17Z",
       "whatsNew": [
-        "Zoom AMS-24/22/44 Hi-Z Auto-Detection & VELLUM Polish — Added Zoom AMS-24/22/44 USB Hi-Z calibration & hardware setup checklist (LLIO1_), Quartet VELLUM contrast polish, and C++17 Neural Pedal header parity."
+        "Guided Intonation-to-CAD Bridge Wizard (#ps-inton-wizard-modal / /intonwizard)",
+        "1-Click LLBRIDGE1_ & StudioMesh Live Bridge Offset Handoff + iOS Packaging"
       ],
-      "sha256Full": "02563cc4f16a539f608a4ce578d080d6e393beb41c76243c2400acc70d114961"
+      "sha256Full": "b354104382eb9ae9ecd87079a08e406b808e4f91aa165fc5288a2261be4c88ce"
     },
     "EARFORGE": {
       "version": "1.1.0",
@@ -2719,8 +2723,8 @@
       "retiredNote": "EarForge now lives inside FretForge as the Ear Gym.",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "e98d60eb82d3",
-      "sha256Full": "e98d60eb82d3a665d8f5e030fd86810200241242780afd5cb2a13cc0f0a87013",
+      "sha256": "0dca4ad6890c",
+      "sha256Full": "0dca4ad6890cc125e0821623e2cc72fe7029fcd3dbb7cca4eacd6919bb406614",
       "sizeMb": "92.15",
       "releaseHistory": [
         {
@@ -3239,30 +3243,18 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "8e2a9dc4430d",
-      "sizeMb": "94.48",
-      "releaseSeq": 71,
-      "androidVersionCode": 2082,
-      "swBuild": 74,
-      "updatedAt": "2026-12-28T19:02:12Z",
+      "sha256": "31e49d551f2d",
+      "sizeMb": "94.52",
+      "releaseSeq": 72,
+      "androidVersionCode": 2083,
+      "swBuild": 75,
+      "updatedAt": "2026-12-28T20:25:17Z",
       "whatsNew": [
-        "ForgeTune TD-PSOLA Pitch/Timing Editor & Audio Transient Quantize",
-        "1-Click Track Freeze/Unfreeze & Master Bus A/B Reference Matcher",
-        "iOS CoreAudio/CoreML/ORT Native Plugins & Real-Gear Pack Organizer"
+        "ForgeSampler (.SF2 + 8 Studio Patches) & 1-Click Audio Clip -> MIDI",
+        "Edit Groups (G1–G8), VCA Master Faders & Scrolling LUFS/4xTP History",
+        "<3 ms Desktop ASIO/WASAPI Exclusive Bridge, VSTi/CLAPi MIDI & iOS RT-Safety"
       ],
       "releaseHistory": [
-        {
-          "seq": 22,
-          "androidVersionCode": 2027,
-          "swBuild": 24,
-          "sha256": "e65bf30997bf",
-          "sizeMb": "13.95",
-          "updatedAt": "2026-12-17T07:19:28Z",
-          "notes": [
-            "Universal ♩=BPM /8 Timing, Hierarchical Folder+Aux PDC, Zero-Click Warp/Split & Frozen Lead-In Sync",
-            "Fresh WASM SIMD128 Kernel, Windows VST3/CLAP ABI + Lock-Free Cab IR, Play Console CSS & Android/iOS Bridges"
-          ]
-        },
         {
           "seq": 23,
           "androidVersionCode": 2028,
@@ -3912,9 +3904,23 @@
             "1-Click Track Freeze/Unfreeze & Master Bus A/B Reference Matcher",
             "iOS CoreAudio/CoreML/ORT Native Plugins & Real-Gear Pack Organizer"
           ]
+        },
+        {
+          "seq": 72,
+          "androidVersionCode": 2083,
+          "swBuild": 75,
+          "sha256": "31e49d551f2d",
+          "sha256Full": "31e49d551f2dc75872488743f4ae84175cb23ea6c2073b2cf72319fece0975a8",
+          "sizeMb": "94.52",
+          "updatedAt": "2026-12-28T20:25:17Z",
+          "notes": [
+            "ForgeSampler (.SF2 + 8 Studio Patches) & 1-Click Audio Clip -> MIDI",
+            "Edit Groups (G1–G8), VCA Master Faders & Scrolling LUFS/4xTP History",
+            "<3 ms Desktop ASIO/WASAPI Exclusive Bridge, VSTi/CLAPi MIDI & iOS RT-Safety"
+          ]
         }
       ],
-      "sha256Full": "8e2a9dc4430d4446ff48405c6a3d23ed105912093d8035afb4a2f728fc5e9d4a"
+      "sha256Full": "31e49d551f2dc75872488743f4ae84175cb23ea6c2073b2cf72319fece0975a8"
     },
     "SOUNDFORGE_EQ": {
       "version": "1.0.0",
@@ -4130,33 +4136,19 @@
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 105,
+      "seq": 106,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "33c85494dd11",
-      "sizeMb": "112.05",
-      "updatedAt": "2026-12-28T19:02:12Z",
+      "sha256": "9110d386a30a",
+      "sizeMb": "112.40",
+      "updatedAt": "2026-12-28T20:25:17Z",
       "notes": [
-        "Native Win32 GUIs for ForgeGrain, ToneForge & Standalone LuthierEQ (.VST3/.CLAP)",
-        "ForgeTune Pitch/Timing Editor, Transient Quantize, Track Freeze & Master Ref A/B",
-        "iOS CoreAudio, CoreML & ONNX Runtime Capacitor Plugins Across 4 Suite Apps",
-        "7-Day Song Coach, Real-Gear Pack Organizer, 3D CNC Collet Sim & 402 AutoEQ + EqAPO"
+        "ForgeSampler (.SF2), Audio-to-MIDI, Edit Groups, VCA Masters & LUFS Graph",
+        "<3 ms Native ASIO/WASAPI Exclusive Bridge & VSTi/CLAPi MIDI Routing",
+        "Guided Intonation-to-CAD Bridge Wizard & Real-Gear Calibration Profiles",
+        "macOS Universal AUv2/VST3/CLAP Cocoa GUIs, iOS RT-Safety & Play Store Audit"
       ],
       "releaseHistory": [
-        {
-          "seq": 56,
-          "version": "1.1.0",
-          "sha256": "989fe535edec",
-          "sizeMb": "92.67",
-          "updatedAt": "2026-12-17T01:19:47Z",
-          "notes": [
-            "RT-Engine Multi-Clip Drum, Folder-Bus/Aux Solo, Stage-2 PDC & Warped Clip Trim Fixes",
-            "Accurate Bass/8-String/Piano Echo Pitch Ratios, HiDPI Poly-6 Portrait Scaling & OLED Sync",
-            "Restored 2,034-Weight SPICE .NAMB Factory Amps & Live 2×/4× .NAM Oversampling",
-            "True 2×/4× Anti-Aliased .NAM Oversampling, 44.1/96/192 kHz SRC & Click-Free 4× Preset Crossfades",
-            "2-Finger Tap Undo, WideBody Global Undo/Redo, Tablet Bar & Voice Checklist Fixes"
-          ]
-        },
         {
           "seq": 57,
           "version": "1.1.0",
@@ -4875,181 +4867,43 @@
             "iOS CoreAudio, CoreML & ONNX Runtime Capacitor Plugins Across 4 Suite Apps",
             "7-Day Song Coach, Real-Gear Pack Organizer, 3D CNC Collet Sim & 402 AutoEQ + EqAPO"
           ]
+        },
+        {
+          "seq": 106,
+          "version": "1.1.0",
+          "sha256": "9110d386a30a",
+          "sha256Full": "9110d386a30a3861725f3960d33e70cfbedc89524062274df873fe8c5ac9865e",
+          "sizeMb": "112.40",
+          "updatedAt": "2026-12-28T20:25:17Z",
+          "notes": [
+            "ForgeSampler (.SF2), Audio-to-MIDI, Edit Groups, VCA Masters & LUFS Graph",
+            "<3 ms Native ASIO/WASAPI Exclusive Bridge & VSTi/CLAPi MIDI Routing",
+            "Guided Intonation-to-CAD Bridge Wizard & Real-Gear Calibration Profiles",
+            "macOS Universal AUv2/VST3/CLAP Cocoa GUIs, iOS RT-Safety & Play Store Audit"
+          ]
         }
       ],
-      "sha256Full": "33c85494dd115ea890eca5ad90fc8d777c6de9357a102fe5dc426934bee5d7b7"
+      "sha256Full": "9110d386a30a3861725f3960d33e70cfbedc89524062274df873fe8c5ac9865e"
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-28T19:53:02Z",
-    "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "🆕 STAGED WAVE — FORGESAMPLER & VCA/GROUPS, <3 MS ASIO/VSTi, INTONATION-TO-CAD WIZARD & MACOS/PLAY STORE",
-    "summary": "Tracks 9–12 complete across the LuthierLabs 5-App Suite: ForgeSampler (.SF2 + 8 factory studio patches), Audio Clip -> MIDI, Edit Groups (G1–G8), VCA Faders, and scrolling BS.1770-4 LUFS/4xTP loudness history in LLabsSTUDIO & ToneForge; Desktop <3 ms ASIO/WASAPI Exclusive audio bridge and native VSTi/CLAPi MIDI routing; Guided Intonation-to-CAD Bridge Wizard from Precision Strobe directly into GuitarForge CAD + ToneForge hardware rig calibration validation; and macOS Universal AUv2/VST3/CLAP Cocoa GUIs, iOS os_unfair_lock RT-safety hardening, and 6-app Google Play promotion & Store audit.",
-    "latestHighlights": [
-      {
-        "tag": "PRO DAW TRACK 9",
-        "title": "ForgeSampler (.SF2), Audio-to-MIDI, Edit Groups, VCA Masters & LUFS Graph",
-        "detail": "Added polyphonic ForgeSampler with .SF2 SoundFont import & 8 studio patches, 1-click Audio Clip -> MIDI conversion, linked Edit Groups (G1–G8) & VCA Master faders, and a scrolling BS.1770-4 LUFS/4x True-Peak loudness history graph."
-      },
-      {
-        "tag": "DESKTOP AUDIO",
-        "title": "<3 ms Native ASIO/WASAPI Exclusive Bridge & VSTi/CLAPi MIDI Routing",
-        "detail": "Shipped standalone ll-asio-bridge-x64.exe (2.67 ms RTL) with Electron IPC + Studio Audio I/O picker and native VSTi/CLAPi MIDI event routing (Note On/Off, CC, Pitch Bend) through ll-vst-host-x64.exe."
-      },
-      {
-        "tag": "REAL HARDWARE",
-        "title": "Guided Intonation-to-CAD Bridge Wizard & Real-Gear Calibration Profiles",
-        "detail": "Precision Strobe measures 12th-fret harmonic vs fretted pitch across 6 bridge mechanics and streams saddle offsets (LLBRIDGE1_ + StudioMesh) straight into GuitarForge CAD, alongside ToneForge calibrated hardware validation profiles."
-      },
-      {
-        "tag": "APPLE & STORE",
-        "title": "macOS Universal AUv2/VST3/CLAP Cocoa GUIs, iOS RT-Safety & Play Store Audit",
-        "detail": "Added macOS Universal CMake/Cocoa GUI + AUv2 (.component) targets with manual workflow_dispatch CI, hardened iOS CoreAudio bridges with os_unfair_lock RT-safety across the Suite, and unified 6-app Google Play promotion & Store auditing."
-      }
-    ],
-    "totalItems": 11,
-    "apps": {
-      "TONEFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "9200adb",
-            "dateIso": "2026-12-28T12:51:39-07:00",
-            "subject": "feat(tracks-9-12): ForgeSampler, VCA/Groups, LUFS graph, <3ms ASIO/VSTi MIDI, hardware calibration & macOS AUv2/Cocoa GUI"
-          }
-        ],
-        "publishedSwBuild": 622,
-        "targetSwBuild": 623,
-        "updatedAt": "2026-12-28T12:51:39-07:00",
-        "items": [
-          {
-            "tag": "DESKTOP & PLUGINS",
-            "title": "<3 ms Native ASIO/WASAPI Bridge, VSTi/CLAPi MIDI & macOS AUv2/Cocoa GUIs",
-            "detail": "Added native Windows ASIO/WASAPI Exclusive bridge (ll-asio-bridge-x64.exe + tf-native-asio-bridge.js), VSTi/CLAPi MIDI hosting, and macOS Universal .vst3/.clap/.component (AUv2) Cocoa GUI targets + iOS os_unfair_lock hardening."
-          },
-          {
-            "tag": "GEAR VALIDATION",
-            "title": "Hardware Rig Calibration Profiles & Validation Suite",
-            "detail": "Added REAL_GEAR_CALIBRATION_PROFILES (Scarlett 2i2, Zoom AMS-24, Boss Katana, DI Box) and automated hardware-rig-validation-suite.js verification for repeatable capture headroom and null tests."
-          },
-          {
-            "tag": "STUDIO PARITY",
-            "title": "ForgeSampler, Audio-to-MIDI, Edit Groups, VCA Masters & LUFS Graph Parity",
-            "detail": "Mirrored all Track 9 DAW engine upgrades (ForgeSampler, Audio Clip -> MIDI, Edit Groups G1–G8, VCA faders, scrolling LUFS/4xTP graph) across ToneForge's canonical 86-file src/ architecture."
-          }
-        ]
-      },
-      "FRETFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "c94a6da",
-            "dateIso": "2026-12-28T12:51:37-07:00",
-            "subject": "fix(track-12): harden iOS CoreAudio bridge with os_unfair_lock and machTimebase RT-safety"
-          }
-        ],
-        "publishedSwBuild": 228,
-        "targetSwBuild": 229,
-        "updatedAt": "2026-12-28T12:51:37-07:00",
-        "items": [
-          {
-            "tag": "iOS RT-SAFETY",
-            "title": "Hardened iOS CoreAudio Bridge with os_unfair_lock & machTimebase Precision",
-            "detail": "Upgraded NativeAmpPlugin.swift and LLNativeAudioBridge.mm to eliminate audio-thread priority inversion with real-time os_unfair_lock synchronization and monotonic machTimebase latency telemetry."
-          }
-        ]
-      },
-      "GUITARFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "44905f5",
-            "dateIso": "2026-12-28T12:51:42-07:00",
-            "subject": "feat(tracks-9-12): Desktop ASIO/VSTi sidecars, Bridge CAD intonation ingest, macOS CI & 6-app Play Store tooling"
-          }
-        ],
-        "publishedSwBuild": 921,
-        "targetSwBuild": 922,
-        "updatedAt": "2026-12-28T12:51:42-07:00",
-        "items": [
-          {
-            "tag": "BRIDGE CAD SYNC",
-            "title": "Live LLBRIDGE1_ & StudioMesh Intonation Offset Ingest from Precision Strobe",
-            "detail": "Accepts guided 12th-fret intonation measurements from Precision Strobe straight into ll-bridge-tremolo-cad.js, updating saddle placement, travel margin checks, and 1:1 CAD exports automatically."
-          },
-          {
-            "tag": "DESKTOP & RELEASE",
-            "title": "Desktop <3 ms ASIO/WASAPI Sidecar, VSTi MIDI Bridge & Apple/Play Release Tooling",
-            "detail": "Bundled ll-asio-bridge-x64.exe + asio-sidecar-server.js and VSTi/CLAPi MIDI routing into the Windows Desktop installer, added manual macOS Universal plugin CI + Apple readiness checks, and unified 6-app Google Play auditing."
-          }
-        ]
-      },
-      "PRECISION_STROBE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "83ccd22",
-            "dateIso": "2026-12-28T12:51:34-07:00",
-            "subject": "feat(tracks-11-12): Guided Intonation-to-CAD Bridge Wizard, iOS Xcode wiring & Fastlane lanes"
-          }
-        ],
-        "publishedSwBuild": 182,
-        "targetSwBuild": 183,
-        "updatedAt": "2026-12-28T12:51:34-07:00",
-        "items": [
-          {
-            "tag": "INTONATION WIZARD",
-            "title": "Guided Intonation-to-CAD Bridge Wizard (#ps-inton-wizard-modal / /intonwizard)",
-            "detail": "Measures open, 12th-fret harmonic, and 12th-fret fretted cents across 6 bridge mechanics (TOM, Strat 6-Screw, Tele 3-Barrel, Floyd Rose, Hardtail, Acoustic Saddle) to compute exact screw turns and mm saddle offsets."
-          },
-          {
-            "tag": "GUITARFORGE SYNC",
-            "title": "1-Click LLBRIDGE1_ & StudioMesh Live Bridge Offset Handoff + iOS Packaging",
-            "detail": "Exports verified saddle geometry directly into GuitarForge Bridge CAD via LLBRIDGE1_ tokens and StudioMesh live sync, plus completed Xcode iOS project wiring and Fastlane App Store lanes."
-          }
-        ]
-      },
-      "LLABS_STUDIO": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "cefd912",
-            "dateIso": "2026-12-28T12:51:31-07:00",
-            "subject": "feat(tracks-9-12): ForgeSampler, Audio->MIDI, Edit Groups/VCA, LUFS graph, ASIO/VSTi MIDI & iOS RT-safety"
-          }
-        ],
-        "publishedSwBuild": 74,
-        "targetSwBuild": 75,
-        "updatedAt": "2026-12-28T12:51:31-07:00",
-        "items": [
-          {
-            "tag": "SAMPLER & MIDI",
-            "title": "ForgeSampler (.SF2 + 8 Studio Patches) & 1-Click Audio Clip -> MIDI",
-            "detail": "Play multi-sampled acoustic and synth instruments via built-in .SF2 SoundFont loading and 8 factory studio patches, plus convert timeline audio clips into editable Piano Roll MIDI."
-          },
-          {
-            "tag": "PRO MIXING",
-            "title": "Edit Groups (G1–G8), VCA Master Faders & Scrolling LUFS/4xTP History",
-            "detail": "Link multi-mic drum and guitar tracks with Edit Groups (G1–G8), ride linked mix stems via VCA Master faders, and monitor BS.1770-4 LUFS and 4x True-Peak over time (147 ? Actions)."
-          },
-          {
-            "tag": "ASIO & VSTi",
-            "title": "<3 ms Desktop ASIO/WASAPI Exclusive Bridge, VSTi/CLAPi MIDI & iOS RT-Safety",
-            "detail": "Route external VSTi/CLAPi virtual instruments with sample-accurate MIDI (Note/CC/Pitch Bend), switch to native <3 ms ASIO/WASAPI Exclusive audio on Windows Desktop, and run lock-free os_unfair_lock CoreAudio on iOS."
-          }
-        ]
-      }
-    }
+    "updatedAt": "2026-12-28T20:25:19Z",
+    "releaseWindow": "Up to Date — All Verified Changes Published",
+    "highlightsTitle": "All verified updates are live in the current published Suite wave.",
+    "summary": "No unbuilt staged updates pending.",
+    "latestHighlights": [],
+    "totalItems": 0,
+    "apps": {}
   },
   "plugins": {
     "win": {
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "c44cc14e72e8",
-      "sha256Full": "c44cc14e72e867287e6ec506e47058a54c4e8717deaf01780b995169a7c6e794",
+      "sha256": "000113f16bf8",
+      "sha256Full": "000113f16bf8ebdb85eed825878f400ce8e3cf12f1cdb5863d33b94fc4b31650",
       "sizeMb": "1.04",
-      "updatedAt": "2026-12-28T19:02:12Z"
+      "updatedAt": "2026-12-28T20:25:17Z"
     },
     "mac": {
       "version": "2.1.0",
