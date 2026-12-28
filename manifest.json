@@ -1,28 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-28T13:44:34Z",
+  "updatedAt": "2026-12-28T15:50:12Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "d68e25e40ba9",
-      "sizeMb": "9.80",
+      "sha256": "b401fa34cc97",
+      "sizeMb": "13.48",
       "releaseHistory": [
-        {
-          "seq": 83,
-          "androidVersionCode": 2195,
-          "swBuild": 869,
-          "sha256": "a1a96411c00b",
-          "sizeMb": "9.13",
-          "updatedAt": "2026-12-16T09:19:32Z",
-          "notes": [
-            "Polar 5-Device Pro Licensing & Universal Key Activation",
-            "Encrypted Phone ↔ PC CAD & Wiring Handoff",
-            "Tablet & Windows PC Phone Guidance + 5-App Beta Tour"
-          ]
-        },
         {
           "seq": 84,
           "androidVersionCode": 2196,
@@ -675,38 +662,38 @@
             "/pedalcapture Command & Zoom AMS-24/22/44 Hi-Z — Added /pedalcapture to the Suite Omnibox alongside automatic Zoom AMS-24/22/44 USB Hi-Z detection (+10.5 dBu law trim) and guided setup checklist.",
             "condSize=1..8 Multi-Variant Pedal Capture & MOD_LFO_DRIFT — Upgraded Desktop CUDA/Sidecar for 1–8 axis pedal capture, multi-variant sibling .namb2 packs, pedal_photo staging, MOD_LFO_DRIFT, and ASAR packaging."
           ]
+        },
+        {
+          "seq": 133,
+          "androidVersionCode": 2248,
+          "swBuild": 920,
+          "sha256": "b401fa34cc97",
+          "sha256Full": "b401fa34cc97ace132ef000e00fcf465d903775d16687b6498b99348020186a9",
+          "sizeMb": "13.48",
+          "updatedAt": "2026-12-28T15:50:12Z",
+          "notes": [
+            "DirectML Meta HTDemucs-6s FP16 + 28.12 MB INT8, Studio HQ Hybrid & POST /separate/drums",
+            "CUDA Capture Sidecar Clock-Drift Compensation & Field Doctor Hardening — Added ±50 ppm USB clock-drift estimation/resampling, 6-cause early ESR convergence diagnostics, and Desktop ASAR vendor/ort staging."
+          ]
         }
       ],
-      "releaseSeq": 132,
-      "androidVersionCode": 2247,
-      "swBuild": 919,
-      "updatedAt": "2026-12-28T10:27:10Z",
+      "releaseSeq": 133,
+      "androidVersionCode": 2248,
+      "swBuild": 920,
+      "updatedAt": "2026-12-28T15:50:12Z",
       "whatsNew": [
-        "/pedalcapture Command & Zoom AMS-24/22/44 Hi-Z — Added /pedalcapture to the Suite Omnibox alongside automatic Zoom AMS-24/22/44 USB Hi-Z detection (+10.5 dBu law trim) and guided setup checklist.",
-        "condSize=1..8 Multi-Variant Pedal Capture & MOD_LFO_DRIFT — Upgraded Desktop CUDA/Sidecar for 1–8 axis pedal capture, multi-variant sibling .namb2 packs, pedal_photo staging, MOD_LFO_DRIFT, and ASAR packaging."
+        "DirectML Meta HTDemucs-6s FP16 + 28.12 MB INT8, Studio HQ Hybrid & POST /separate/drums",
+        "CUDA Capture Sidecar Clock-Drift Compensation & Field Doctor Hardening — Added ±50 ppm USB clock-drift estimation/resampling, 6-cause early ESR convergence diagnostics, and Desktop ASAR vendor/ort staging."
       ],
-      "sha256Full": "d68e25e40ba961350c30adc90e7e4ad3b159e83be229d0804281bfaae91d193f"
+      "sha256Full": "b401fa34cc97ace132ef000e00fcf465d903775d16687b6498b99348020186a9"
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "32b78091ceeb",
-      "sizeMb": "17.47",
+      "sha256": "14439344c758",
+      "sizeMb": "93.64",
       "releaseHistory": [
-        {
-          "seq": 67,
-          "androidVersionCode": 2115,
-          "swBuild": 570,
-          "sha256": "ba5eeb0fa29f",
-          "sizeMb": "13.11",
-          "updatedAt": "2026-12-17T01:19:47Z",
-          "notes": [
-            "True 2×/4× Anti-Aliased .NAM Oversampling, 44.1/96/192 kHz SRC & Click-Free 4× Preset Crossfades",
-            "Restored All 8 Lazy Rig Tools, Native Standby/Dual-B Routing & LLPEDAL2_ Import",
-            "Multi-App Pro Key Merging, Isolated Offline Caches & Android/iOS Bridge Hardening"
-          ]
-        },
         {
           "seq": 68,
           "androidVersionCode": 2116,
@@ -1381,39 +1368,38 @@
             "Series Pre-Amp Neural Pedal Slot (NEURAL_STOMP) — Runs in series ahead of Amp A/B across offline, WebAudio WASM SIMD128 & C++17 VST3/CLAP with 5 ms click-free bypass/variant xfade and Clean Blend.",
             "Dual-Mode Photo-to-2.5D & Photo-Faceplate Designer — Instant 2.5D skeuomorphic generation or <=40 KB offline Photo-Faceplate hybrid cards from a photo, plus Zoom AMS-24/22/44 Hi-Z auto-detection."
           ]
+        },
+        {
+          "seq": 117,
+          "androidVersionCode": 2171,
+          "swBuild": 621,
+          "sha256": "14439344c758",
+          "sha256Full": "14439344c75801930f67bf5d8b95a9f2775eedbf8a5ed64aa50d7d1de507887d",
+          "sizeMb": "93.64",
+          "updatedAt": "2026-12-28T15:50:12Z",
+          "notes": [
+            "Cancelable Fast/Studio HQ 7-Stem Isolation, Web Worker ORT & Cross-App Stem Cache",
+            "USB Clock-Drift Compensation, ESR Plateau Diagnostics & 1-Click Blind ABX"
+          ]
         }
       ],
-      "releaseSeq": 116,
-      "androidVersionCode": 2170,
-      "swBuild": 620,
-      "updatedAt": "2026-12-28T10:27:10Z",
+      "releaseSeq": 117,
+      "androidVersionCode": 2171,
+      "swBuild": 621,
+      "updatedAt": "2026-12-28T15:50:12Z",
       "whatsNew": [
-        "Dedicated Pedal Capture Studio (/pedalcapture) — Guided PEDAL_DIRECT walkthrough with adaptive 1–6 knob templates, 1–4 discrete Mode Variants (Si/Ge/LED), and MOD_LFO_DRIFT Field Doctor.",
-        "Series Pre-Amp Neural Pedal Slot (NEURAL_STOMP) — Runs in series ahead of Amp A/B across offline, WebAudio WASM SIMD128 & C++17 VST3/CLAP with 5 ms click-free bypass/variant xfade and Clean Blend.",
-        "Dual-Mode Photo-to-2.5D & Photo-Faceplate Designer — Instant 2.5D skeuomorphic generation or <=40 KB offline Photo-Faceplate hybrid cards from a photo, plus Zoom AMS-24/22/44 Hi-Z auto-detection."
+        "Cancelable Fast/Studio HQ 7-Stem Isolation, Web Worker ORT & Cross-App Stem Cache",
+        "USB Clock-Drift Compensation, ESR Plateau Diagnostics & 1-Click Blind ABX"
       ],
-      "sha256Full": "32b78091ceebee1e43950bdca3db9ec8cbae22704c14f3a801bb226e27ee270b"
+      "sha256Full": "14439344c75801930f67bf5d8b95a9f2775eedbf8a5ed64aa50d7d1de507887d"
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "d30668aeafac",
-      "sizeMb": "15.98",
+      "sha256": "aa28a71be386",
+      "sizeMb": "92.15",
       "releaseHistory": [
-        {
-          "seq": 68,
-          "androidVersionCode": 2138,
-          "swBuild": 176,
-          "sha256": "cb683b846dbc",
-          "sizeMb": "12.70",
-          "updatedAt": "2026-12-16T09:19:32Z",
-          "notes": [
-            "Polar 5-Device Pro Licensing & Universal Key Activation",
-            "Encrypted Phone ↔ PC TAB & Practice Handoff (/sendtopc, /pull) — Beam custom TABs, scores, Guitar Garage Twins, and practice vaults between phone and Windows PC/tablet via AES-256-GCM encrypted 8-char pickup code.",
-            "Tablet & Windows PC Phone Guidance + 5-App Beta Tour — Adds 1-time dismissible phone tip for 3D Highway/TAB Lab, Windows PC Info sheet (/pc), updated Privacy Policy, and 5-App Suite Tour & 1-Tap Feedback panel."
-          ]
-        },
         {
           "seq": 69,
           "androidVersionCode": 2139,
@@ -2053,16 +2039,30 @@
           "notes": [
             "Zoom AMS-24/22/44 Hi-Z Auto-Detection & VELLUM Polish — Added Zoom AMS-24/22/44 USB Hi-Z calibration & hardware setup checklist (LLIO1_), Quartet VELLUM contrast polish, and C++17 Neural Pedal header parity."
           ]
+        },
+        {
+          "seq": 118,
+          "androidVersionCode": 2195,
+          "swBuild": 227,
+          "sha256": "aa28a71be386",
+          "sha256Full": "aa28a71be386544c5310ace092242642e65a8fd51e8ca9d21370ba49d7461355",
+          "sizeMb": "92.15",
+          "updatedAt": "2026-12-28T15:50:12Z",
+          "notes": [
+            "Web Worker ORT, Fast/Studio HQ Toggle, Cancel & Cross-App Stem Cache",
+            "Self-Hosted Zero-CDN onnxruntime-web, Streaming /separate/jobs & Android NativeOnnx"
+          ]
         }
       ],
-      "releaseSeq": 117,
-      "androidVersionCode": 2194,
-      "swBuild": 226,
-      "updatedAt": "2026-12-28T10:27:10Z",
+      "releaseSeq": 118,
+      "androidVersionCode": 2195,
+      "swBuild": 227,
+      "updatedAt": "2026-12-28T15:50:12Z",
       "whatsNew": [
-        "Zoom AMS-24/22/44 Hi-Z Auto-Detection & VELLUM Polish — Added Zoom AMS-24/22/44 USB Hi-Z calibration & hardware setup checklist (LLIO1_), Quartet VELLUM contrast polish, and C++17 Neural Pedal header parity."
+        "Web Worker ORT, Fast/Studio HQ Toggle, Cancel & Cross-App Stem Cache",
+        "Self-Hosted Zero-CDN onnxruntime-web, Streaming /separate/jobs & Android NativeOnnx"
       ],
-      "sha256Full": "d30668aeafacf69a5a1d8d608febf18ee7f01800b0450e1c71bbe0332b9d3f4d"
+      "sha256Full": "aa28a71be386544c5310ace092242642e65a8fd51e8ca9d21370ba49d7461355"
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
@@ -2713,9 +2713,9 @@
       "retiredNote": "EarForge now lives inside FretForge as the Ear Gym.",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "d30668aeafac",
-      "sha256Full": "d30668aeafacf69a5a1d8d608febf18ee7f01800b0450e1c71bbe0332b9d3f4d",
-      "sizeMb": "15.98",
+      "sha256": "aa28a71be386",
+      "sha256Full": "aa28a71be386544c5310ace092242642e65a8fd51e8ca9d21370ba49d7461355",
+      "sizeMb": "92.15",
       "releaseHistory": [
         {
           "seq": 1,
@@ -3233,30 +3233,18 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "572031576c46",
-      "sizeMb": "18.29",
-      "releaseSeq": 69,
-      "androidVersionCode": 2080,
-      "swBuild": 72,
-      "updatedAt": "2026-12-28T10:27:10Z",
+      "sha256": "61861ad27c32",
+      "sizeMb": "94.45",
+      "releaseSeq": 70,
+      "androidVersionCode": 2081,
+      "swBuild": 73,
+      "updatedAt": "2026-12-28T15:50:12Z",
       "whatsNew": [
-        "Dedicated Pedal Capture Studio (/pedalcapture) — Guided PEDAL_DIRECT walkthrough with adaptive 1–6 knob templates, 1–4 discrete Mode Variants (Si/Ge/LED), and MOD_LFO_DRIFT Field Doctor.",
-        "Series Pre-Amp Neural Pedal Slot (NEURAL_STOMP) — Runs in series ahead of Amp A/B across offline, WebAudio WASM SIMD128 & C++17 VST3/CLAP with 5 ms click-free bypass/variant xfade and Clean Blend.",
-        "Dual-Mode Photo-to-2.5D & Photo-Faceplate Designer — Instant 2.5D skeuomorphic generation or <=40 KB offline Photo-Faceplate hybrid cards from a photo, plus Zoom AMS-24/22/44 Hi-Z auto-detection."
+        "1-Click 🥁 4 Drums Kit Sub-Splitter, Fast/Studio HQ & Cancelable 7-Stem Explode",
+        "Multi-Take Swipe Comping Lanes & Pre-Roll Auto-Punch Locators",
+        "Real-Time VST3/CLAP Parameter Automation & 1-Click WebMIDI CC Learn"
       ],
       "releaseHistory": [
-        {
-          "seq": 20,
-          "androidVersionCode": 2024,
-          "swBuild": 22,
-          "sha256": "12a63773be60",
-          "sizeMb": "13.93",
-          "updatedAt": "2026-12-17T01:19:47Z",
-          "notes": [
-            "RT-Engine Multi-Clip Drum, Folder-Bus/Aux Solo, Stage-2 PDC & Warped Clip Trim Fixes",
-            "Zero Boot Sync XHRs, Full 11-Module Lazy Resolution & Android Home-Screen Widget Fix"
-          ]
-        },
         {
           "seq": 21,
           "androidVersionCode": 2025,
@@ -3902,9 +3890,23 @@
             "Series Pre-Amp Neural Pedal Slot (NEURAL_STOMP) — Runs in series ahead of Amp A/B across offline, WebAudio WASM SIMD128 & C++17 VST3/CLAP with 5 ms click-free bypass/variant xfade and Clean Blend.",
             "Dual-Mode Photo-to-2.5D & Photo-Faceplate Designer — Instant 2.5D skeuomorphic generation or <=40 KB offline Photo-Faceplate hybrid cards from a photo, plus Zoom AMS-24/22/44 Hi-Z auto-detection."
           ]
+        },
+        {
+          "seq": 70,
+          "androidVersionCode": 2081,
+          "swBuild": 73,
+          "sha256": "61861ad27c32",
+          "sha256Full": "61861ad27c3224ffe1944a41404ab85c790a7c2d0124904933c11b2b2ac3ae93",
+          "sizeMb": "94.45",
+          "updatedAt": "2026-12-28T15:50:12Z",
+          "notes": [
+            "1-Click 🥁 4 Drums Kit Sub-Splitter, Fast/Studio HQ & Cancelable 7-Stem Explode",
+            "Multi-Take Swipe Comping Lanes & Pre-Roll Auto-Punch Locators",
+            "Real-Time VST3/CLAP Parameter Automation & 1-Click WebMIDI CC Learn"
+          ]
         }
       ],
-      "sha256Full": "572031576c466b84cefd18a22098651847c7fd795524554583ea195904204271"
+      "sha256Full": "61861ad27c3224ffe1944a41404ab85c790a7c2d0124904933c11b2b2ac3ae93"
     },
     "SOUNDFORGE_EQ": {
       "version": "1.0.0",
@@ -4108,31 +4110,19 @@
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 103,
+      "seq": 104,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "b4dba5a9f9f2",
-      "sizeMb": "101.94",
-      "updatedAt": "2026-12-28T10:27:10Z",
+      "sha256": "344492f8a5eb",
+      "sizeMb": "111.80",
+      "updatedAt": "2026-12-28T15:50:12Z",
       "notes": [
-        "ToneForge: Dedicated Pedal Capture Studio (/pedalcapture), Series Pre-Amp Neural Pedal Slot (WASM SIMD128 & C++17 VST3/CLAP), Dual-Mode Photo-to-2.5D/Faceplate Designer & Zoom AMS-24/22/44",
-        "LLabsSTUDIO: Mirrored Pedal Capture Studio (/pedalcapture), Series Pre-Amp Neural Pedal Slot (NEURAL_STOMP), Adaptive 1–6 Knob & Si/Ge/LED Variants, MOD_LFO_DRIFT Field Doctor & Zoom AMS-24/22/44",
-        "GuitarForge: /pedalcapture Omnibox command, Zoom AMS-24/22/44 USB Hi-Z auto-detection & checklist, Desktop CUDA condSize=1..8 multi-variant pedal capture, MOD_LFO_DRIFT Field Doctor & ASAR closure",
-        "FretForge: Zoom AMS-24/22/44 USB Hi-Z auto-detection & setup checklist (LLIO1_), condSize=1..8 vault metadata, Quartet VELLUM contrast polish & C++17 Neural Pedal header parity",
-        "Precision Strobe: Zoom AMS-24/22/44 USB Hi-Z auto-detection & hardware setup checklist (LLIO1_), Quartet VELLUM contrast polish & C++17 Pre-Amp Neural Pedal DSP header parity"
+        "DirectML-Safe Meta HTDemucs-6s FP16 & 28.12 MB QDQ-INT8 + 48 kHz Kaiser Resampling",
+        "1-Click 🥁 4 Drums Kit Sub-Splitter, Fast/Studio HQ & Off-Thread ORT Worker + Cache",
+        "Multi-Take Swipe Comping, Pre-Roll Auto-Punch & Real-Time VST3/CLAP + MIDI Learn",
+        "Hardened Real-Gear Capture, CUDA Cab-Stripper & 1-Click Blind ABX Export"
       ],
       "releaseHistory": [
-        {
-          "seq": 54,
-          "version": "1.1.0",
-          "sha256": "af6fc087c7b7",
-          "sizeMb": "92.61",
-          "updatedAt": "2026-12-16T09:19:32Z",
-          "notes": [
-            "Polar 5-Device Pro Licensing & Universal Key Activation",
-            "Polar 5-Device Pro Licensing ($6.99 Launch) & Universal Key"
-          ]
-        },
         {
           "seq": 55,
           "version": "1.1.0",
@@ -4851,156 +4841,43 @@
             "FretForge: Zoom AMS-24/22/44 USB Hi-Z auto-detection & setup checklist (LLIO1_), condSize=1..8 vault metadata, Quartet VELLUM contrast polish & C++17 Neural Pedal header parity",
             "Precision Strobe: Zoom AMS-24/22/44 USB Hi-Z auto-detection & hardware setup checklist (LLIO1_), Quartet VELLUM contrast polish & C++17 Pre-Amp Neural Pedal DSP header parity"
           ]
+        },
+        {
+          "seq": 104,
+          "version": "1.1.0",
+          "sha256": "344492f8a5eb",
+          "sha256Full": "344492f8a5eb5231bab93d7e73a70a86c56fed8042076695e892225512eac36f",
+          "sizeMb": "111.80",
+          "updatedAt": "2026-12-28T15:50:12Z",
+          "notes": [
+            "DirectML-Safe Meta HTDemucs-6s FP16 & 28.12 MB QDQ-INT8 + 48 kHz Kaiser Resampling",
+            "1-Click 🥁 4 Drums Kit Sub-Splitter, Fast/Studio HQ & Off-Thread ORT Worker + Cache",
+            "Multi-Take Swipe Comping, Pre-Roll Auto-Punch & Real-Time VST3/CLAP + MIDI Learn",
+            "Hardened Real-Gear Capture, CUDA Cab-Stripper & 1-Click Blind ABX Export"
+          ]
         }
       ],
-      "sha256Full": "b4dba5a9f9f2cc4948e9ee54360597325ce80b7aa69e5cc4e7ad9faf1a7cc2a3"
+      "sha256Full": "344492f8a5eb5231bab93d7e73a70a86c56fed8042076695e892225512eac36f"
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-28T13:44:34Z",
-    "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "🆕 STAGED WAVE — STUDIO NEURAL STEMS, DAW COMPING & VST/MIDI AUTOMATION",
-    "summary": "Track 1 (Real HTDemucs-6s/Spotify ONNX Stems, Streaming /separate/jobs, Self-Hosted Web/Android ORT & 7-Stem DAW Explode) and Track 2 (Multi-Take Swipe Comping, Pre-Roll Auto-Punch, Real-Time VST3/CLAP Automation, WebMIDI CC Learn & Hardened Hardware Capture / Blind ABX) verified locally across all Suite repos.",
-    "latestHighlights": [
-      {
-        "tag": "NEURAL STEMS",
-        "title": "Real Meta HTDemucs-6s, Multi-Scale ONNX Packs & Streaming /separate/jobs",
-        "detail": "53.37 MB DirectML HTDemucs-6s FP16 + teacher-distilled +13.36 dB INT8 & +14.53 dB Mel-Band ONNX packs, zero-base64 streaming binary WAV /separate/jobs, self-hosted onnxruntime-web, and Android NativeOnnx JNI/NNAPI."
-      },
-      {
-        "tag": "LLABSSTUDIO DAW",
-        "title": "Multi-Take Swipe Comping, Pre-Roll Auto-Punch & 1-Click 7-Stem Clip Explode",
-        "detail": "Expandable take lanes with equal-power cosine crossfades & non-destructive Comp Flatten, draggable crimson [P-IN..P-OUT] pre-roll locators, and 1-click Explode Clip to 7 Isolated Stem Tracks with 1-step Undo."
-      },
-      {
-        "tag": "VST & MIDI LEARN",
-        "title": "Real-Time ReaPlug / VST3 / CLAP Parameter Automation & WebMIDI CC Learn",
-        "detail": "Per-track Read/Touch/Latch/Write automation envelopes for Volume, Pan, Sends, Forge ReaPlugs, and external .VST3/.CLAP plugins plus 1-click WebMIDI CC/PitchBend/Note Learn with PICKUP soft-takeover."
-      },
-      {
-        "tag": "GEAR CAPTURE",
-        "title": "Hardened Real-Gear Capture, CUDA Cab-Stripper & 1-Click Blind ABX Export",
-        "detail": "Automatic ±50 ppm USB clock-drift compensation, 6-cause early ESR plateau diagnostics, ToF/room-comb/sag-safe Cab-Stripper (headEsr 0.001003), and BS.1770 LUFS loudness-matched Blind ABX export."
-      }
-    ],
-    "totalItems": 9,
-    "apps": {
-      "TONEFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "b88bf9e",
-            "dateIso": "2026-12-28T06:44:00-07:00",
-            "subject": "feat(stems,daw,capture): studio neural stems/ORT, DAW comping/VST-MIDI automation & hardened gear capture/Cab-Stripper/ABX"
-          }
-        ],
-        "publishedSwBuild": 620,
-        "targetSwBuild": 621,
-        "updatedAt": "2026-12-28T06:44:00-07:00",
-        "items": [
-          {
-            "tag": "GEAR CAPTURE & ABX",
-            "title": "USB Clock-Drift Compensation, ESR Plateau Diagnostics & 1-Click Blind ABX",
-            "detail": "Hardened Zoom AMS-24, Scarlett 2i2, Katana 15-pt SysEx, and Field Capture Safari .llcap.zip with ±50 ppm drift recovery, 6-cause ESR root-cause alerts, ToF/room-comb-safe Cab-Stripper, and BS.1770 LUFS Blind ABX export."
-          },
-          {
-            "tag": "NEURAL STEMS & ORT",
-            "title": "Non-Blocking 7-Stem Isolation, Streaming /separate/jobs & Android NativeOnnx",
-            "detail": "Replaced synchronous stem splitting with async sidecar/OPFS/worker isolation, added self-hosted zero-CDN onnxruntime-web, and shipped 16 KB ELF-aligned Android NativeOnnx JNI/NNAPI plugin."
-          }
-        ]
-      },
-      "FRETFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "7404985",
-            "dateIso": "2026-12-28T06:43:55-07:00",
-            "subject": "feat(stems,mobile): self-hosted onnxruntime-web, streaming /separate/jobs & Android NativeOnnx JNI/NNAPI plugin"
-          }
-        ],
-        "publishedSwBuild": 226,
-        "targetSwBuild": 227,
-        "updatedAt": "2026-12-28T06:43:55-07:00",
-        "items": [
-          {
-            "tag": "ON-DEVICE ORT",
-            "title": "Self-Hosted Zero-CDN onnxruntime-web & Android NativeOnnx Plugin",
-            "detail": "Lazy on-demand Web WASM SIMD128 ORT runner (0 cold-boot overhead), 3D-waveform HTDemucs & Spotify Basic Pitch nmp.onnx support, and 16 KB ELF-aligned Android NativeOnnx JNI/NNAPI plugin."
-          },
-          {
-            "tag": "STREAMING STEMS",
-            "title": "Zero-Base64 Streaming /separate/jobs Bridge in StemForge & Song Hero",
-            "detail": "Streams binary WAV stems with live progress telemetry and automatic fallback to legacy sidecar endpoints."
-          }
-        ]
-      },
-      "GUITARFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "0ee4786",
-            "dateIso": "2026-12-28T06:44:06-07:00",
-            "subject": "feat(stems,sidecar,capture): real HTDemucs-6s/Spotify ONNX packs, DirectML /separate/jobs streaming & capture drift/ESR hardening"
-          }
-        ],
-        "publishedSwBuild": 919,
-        "targetSwBuild": 920,
-        "updatedAt": "2026-12-28T06:44:06-07:00",
-        "items": [
-          {
-            "tag": "NEURAL STEMS",
-            "title": "Real Meta HTDemucs-6s, Spotify nmp.onnx & DirectML /separate/jobs Sidecar",
-            "detail": "Provisioned CUDA HTDemucs-6s & 53.37 MB DirectML FP16 pack, trained +13.36 dB INT8 & +14.53 dB Mel-Band ONNX models (3.65 MB Fly INT8 total), fixed ll_onnx_directml_host.exe discovery, and shipped zero-base64 streaming /separate/jobs."
-          },
-          {
-            "tag": "CAPTURE SIDECAR",
-            "title": "CUDA Capture Sidecar Clock-Drift Compensation & Field Doctor Hardening",
-            "detail": "Added ±50 ppm USB clock-drift estimation/resampling, 6-cause early ESR convergence diagnostics, and Desktop ASAR vendor/ort staging."
-          }
-        ]
-      },
-      "LLABS_STUDIO": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "3a82fae",
-            "dateIso": "2026-12-28T06:43:49-07:00",
-            "subject": "feat(daw,stems): multi-take swipe comping, pre-roll auto-punch, VST/MIDI Learn automation & 7-stem explode + ORT web/Android"
-          }
-        ],
-        "publishedSwBuild": 72,
-        "targetSwBuild": 73,
-        "updatedAt": "2026-12-28T06:43:49-07:00",
-        "items": [
-          {
-            "tag": "COMPING & PUNCH",
-            "title": "Multi-Take Swipe Comping Lanes & Pre-Roll Auto-Punch Locators",
-            "detail": "Swipe across stacked take lanes with click-free equal-power crossfades, non-destructive Comp Flatten, and configurable 0/1/2-bar pre-roll/post-roll crimson [P-IN..P-OUT] ruler locators."
-          },
-          {
-            "tag": "AUTOMATION & MIDI",
-            "title": "Real-Time VST3/CLAP Parameter Automation & 1-Click WebMIDI CC Learn",
-            "detail": "Draw or record Read/Touch/Latch/Write envelopes across Volume, Pan, Sends, ReaPlugs, and external .VST3/.CLAP inserts, plus 1-click WebMIDI CC Learn with PICKUP soft-takeover."
-          },
-          {
-            "tag": "NEURAL STEMS",
-            "title": "1-Click Explode Audio Clip to 7 Isolated Stem Tracks + On-Device ORT",
-            "detail": "Split any timeline clip into a Folder Bus + 7 sample-aligned stem tracks (Lead/Rhythm Gtr, Vocals, Piano, Other, Bass, Drums) with 1-step Undo, backed by streaming /separate/jobs, self-hosted onnxruntime-web, and Android NativeOnnx."
-          }
-        ]
-      }
-    }
+    "updatedAt": "2026-12-28T15:50:14Z",
+    "releaseWindow": "Up to Date — All Verified Changes Published",
+    "highlightsTitle": "All verified updates are live in the current published Suite wave.",
+    "summary": "No unbuilt staged updates pending.",
+    "latestHighlights": [],
+    "totalItems": 0,
+    "apps": {}
   },
   "plugins": {
     "win": {
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "d3f4c69f285c",
-      "sha256Full": "d3f4c69f285c04cdbb3f680d78f3a364f0e50a2d720f2fca960c143d20e0f8e3",
+      "sha256": "b038ab886a79",
+      "sha256Full": "b038ab886a7904bedfdf2a1a7f665fcdcd5bccb970b77529a0c1c32435ae8b53",
       "sizeMb": "0.79",
-      "updatedAt": "2026-12-28T10:27:10Z"
+      "updatedAt": "2026-12-28T15:50:12Z"
     },
     "mac": {
       "version": "2.1.0",
