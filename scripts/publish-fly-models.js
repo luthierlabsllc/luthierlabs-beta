@@ -87,6 +87,14 @@ const HYBRID_MODEL_PACKS = Object.freeze([
     role: 'GPU-Trained 2-Way Stereo Guitar / Backing Spectral Separator QDQ-INT8'
   },
   {
+    id: 'DRUM_KIT_4WAY_INT8',
+    fileName: 'drum_kit_4way_int8.onnx',
+    hosting: 'FLY',
+    optionalOnFly: true,
+    approxSizeMb: 1.0,
+    role: '4-Way Drum Kit Sub-Splitter QDQ-INT8 (Kick/Snare/Hi-Hat/Toms)'
+  },
+  {
     id: 'TABCNN_FRETNET_FP16',
     fileName: 'tabcnn_fretnet_fp16.onnx',
     hosting: 'GITHUB_RELEASE',
@@ -113,12 +121,21 @@ const HYBRID_MODEL_PACKS = Object.freeze([
     hosting: 'GITHUB_RELEASE',
     approxSizeMb: 180.0,
     role: 'Studio Ultra Mel-Band RoFormer FP16 (Desktop DirectML)'
+  },
+  {
+    id: 'SPOTIFY_BASIC_PITCH_FP16',
+    fileName: 'spotify_basic_pitch_fp16.onnx',
+    hosting: 'GITHUB_RELEASE',
+    approxSizeMb: 0.2,
+    role: 'Official Spotify ICASSP-2022 Basic Pitch Pretrained Waveform FP16'
   }
 ]);
 
 function defaultLocalModelsDir() {
   const appData = process.env.LOCALAPPDATA || path.join(os.homedir(), '.luthierlabs');
   const userDir = path.join(appData, 'LuthierLabs', 'models');
+  const siblingDistOnnx = path.resolve(BETA_ROOT, '..', 'LuthierLab-Architect', 'dist-models', 'onnx');
+  if (fs.existsSync(siblingDistOnnx)) return siblingDistOnnx;
   const siblingDist = path.resolve(BETA_ROOT, '..', 'LuthierLab-Architect', 'dist-models');
   if (fs.existsSync(siblingDist)) return siblingDist;
   return userDir;
