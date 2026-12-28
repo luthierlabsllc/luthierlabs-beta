@@ -28,7 +28,7 @@ const SUITE_REPOS = [
   { appId: 'GUITARFORGE', dir: 'LuthierLab-Architect' },
   { appId: 'PRECISION_STROBE', dir: 'PrecisionStrobe-Tuner' },
   { appId: 'LLABS_STUDIO', dir: 'LLabsSTUDIO' },
-  { appId: 'LUTHIER_EQ', dir: 'LuthierEQ' }
+  { appId: 'LUTHIER_EQ', dir: 'LuthierEQ', standaloneSwGated: true }
 ];
 
 function parseSwBuild(swPath) {
@@ -151,7 +151,7 @@ function syncUpcoming(opts) {
       ? +pubApp.swBuild
       : (pubLatestEntry && pubLatestEntry.swBuild != null ? +pubLatestEntry.swBuild : null);
 
-    const isGitRepo = fs.existsSync(path.join(repoPath, '.git'));
+    const isGitRepo = !spec.standaloneSwGated && fs.existsSync(path.join(repoPath, '.git'));
     const aheadCommits = isGitRepo ? readGitCommitsAhead(repoPath) : [];
     const unbuiltCommits = isGitRepo ? readGitCommitsSincePublished(repoPath, pubUpdatedAt) : [];
     const commits = mergeCommitsUnique(aheadCommits, unbuiltCommits);

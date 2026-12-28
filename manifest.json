@@ -1,6 +1,6 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-28T19:02:12Z",
+  "updatedAt": "2026-12-28T19:53:02Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
@@ -4881,13 +4881,165 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-28T19:02:14Z",
-    "releaseWindow": "Up to Date — All Verified Changes Published",
-    "highlightsTitle": "All verified updates are live in the current published Suite wave.",
-    "summary": "No unbuilt staged updates pending.",
-    "latestHighlights": [],
-    "totalItems": 0,
-    "apps": {}
+    "updatedAt": "2026-12-28T19:53:02Z",
+    "releaseWindow": "Queued for Next Build Wave",
+    "highlightsTitle": "🆕 STAGED WAVE — FORGESAMPLER & VCA/GROUPS, <3 MS ASIO/VSTi, INTONATION-TO-CAD WIZARD & MACOS/PLAY STORE",
+    "summary": "Tracks 9–12 complete across the LuthierLabs 5-App Suite: ForgeSampler (.SF2 + 8 factory studio patches), Audio Clip -> MIDI, Edit Groups (G1–G8), VCA Faders, and scrolling BS.1770-4 LUFS/4xTP loudness history in LLabsSTUDIO & ToneForge; Desktop <3 ms ASIO/WASAPI Exclusive audio bridge and native VSTi/CLAPi MIDI routing; Guided Intonation-to-CAD Bridge Wizard from Precision Strobe directly into GuitarForge CAD + ToneForge hardware rig calibration validation; and macOS Universal AUv2/VST3/CLAP Cocoa GUIs, iOS os_unfair_lock RT-safety hardening, and 6-app Google Play promotion & Store audit.",
+    "latestHighlights": [
+      {
+        "tag": "PRO DAW TRACK 9",
+        "title": "ForgeSampler (.SF2), Audio-to-MIDI, Edit Groups, VCA Masters & LUFS Graph",
+        "detail": "Added polyphonic ForgeSampler with .SF2 SoundFont import & 8 studio patches, 1-click Audio Clip -> MIDI conversion, linked Edit Groups (G1–G8) & VCA Master faders, and a scrolling BS.1770-4 LUFS/4x True-Peak loudness history graph."
+      },
+      {
+        "tag": "DESKTOP AUDIO",
+        "title": "<3 ms Native ASIO/WASAPI Exclusive Bridge & VSTi/CLAPi MIDI Routing",
+        "detail": "Shipped standalone ll-asio-bridge-x64.exe (2.67 ms RTL) with Electron IPC + Studio Audio I/O picker and native VSTi/CLAPi MIDI event routing (Note On/Off, CC, Pitch Bend) through ll-vst-host-x64.exe."
+      },
+      {
+        "tag": "REAL HARDWARE",
+        "title": "Guided Intonation-to-CAD Bridge Wizard & Real-Gear Calibration Profiles",
+        "detail": "Precision Strobe measures 12th-fret harmonic vs fretted pitch across 6 bridge mechanics and streams saddle offsets (LLBRIDGE1_ + StudioMesh) straight into GuitarForge CAD, alongside ToneForge calibrated hardware validation profiles."
+      },
+      {
+        "tag": "APPLE & STORE",
+        "title": "macOS Universal AUv2/VST3/CLAP Cocoa GUIs, iOS RT-Safety & Play Store Audit",
+        "detail": "Added macOS Universal CMake/Cocoa GUI + AUv2 (.component) targets with manual workflow_dispatch CI, hardened iOS CoreAudio bridges with os_unfair_lock RT-safety across the Suite, and unified 6-app Google Play promotion & Store auditing."
+      }
+    ],
+    "totalItems": 11,
+    "apps": {
+      "TONEFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "9200adb",
+            "dateIso": "2026-12-28T12:51:39-07:00",
+            "subject": "feat(tracks-9-12): ForgeSampler, VCA/Groups, LUFS graph, <3ms ASIO/VSTi MIDI, hardware calibration & macOS AUv2/Cocoa GUI"
+          }
+        ],
+        "publishedSwBuild": 622,
+        "targetSwBuild": 623,
+        "updatedAt": "2026-12-28T12:51:39-07:00",
+        "items": [
+          {
+            "tag": "DESKTOP & PLUGINS",
+            "title": "<3 ms Native ASIO/WASAPI Bridge, VSTi/CLAPi MIDI & macOS AUv2/Cocoa GUIs",
+            "detail": "Added native Windows ASIO/WASAPI Exclusive bridge (ll-asio-bridge-x64.exe + tf-native-asio-bridge.js), VSTi/CLAPi MIDI hosting, and macOS Universal .vst3/.clap/.component (AUv2) Cocoa GUI targets + iOS os_unfair_lock hardening."
+          },
+          {
+            "tag": "GEAR VALIDATION",
+            "title": "Hardware Rig Calibration Profiles & Validation Suite",
+            "detail": "Added REAL_GEAR_CALIBRATION_PROFILES (Scarlett 2i2, Zoom AMS-24, Boss Katana, DI Box) and automated hardware-rig-validation-suite.js verification for repeatable capture headroom and null tests."
+          },
+          {
+            "tag": "STUDIO PARITY",
+            "title": "ForgeSampler, Audio-to-MIDI, Edit Groups, VCA Masters & LUFS Graph Parity",
+            "detail": "Mirrored all Track 9 DAW engine upgrades (ForgeSampler, Audio Clip -> MIDI, Edit Groups G1–G8, VCA faders, scrolling LUFS/4xTP graph) across ToneForge's canonical 86-file src/ architecture."
+          }
+        ]
+      },
+      "FRETFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "c94a6da",
+            "dateIso": "2026-12-28T12:51:37-07:00",
+            "subject": "fix(track-12): harden iOS CoreAudio bridge with os_unfair_lock and machTimebase RT-safety"
+          }
+        ],
+        "publishedSwBuild": 228,
+        "targetSwBuild": 229,
+        "updatedAt": "2026-12-28T12:51:37-07:00",
+        "items": [
+          {
+            "tag": "iOS RT-SAFETY",
+            "title": "Hardened iOS CoreAudio Bridge with os_unfair_lock & machTimebase Precision",
+            "detail": "Upgraded NativeAmpPlugin.swift and LLNativeAudioBridge.mm to eliminate audio-thread priority inversion with real-time os_unfair_lock synchronization and monotonic machTimebase latency telemetry."
+          }
+        ]
+      },
+      "GUITARFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "44905f5",
+            "dateIso": "2026-12-28T12:51:42-07:00",
+            "subject": "feat(tracks-9-12): Desktop ASIO/VSTi sidecars, Bridge CAD intonation ingest, macOS CI & 6-app Play Store tooling"
+          }
+        ],
+        "publishedSwBuild": 921,
+        "targetSwBuild": 922,
+        "updatedAt": "2026-12-28T12:51:42-07:00",
+        "items": [
+          {
+            "tag": "BRIDGE CAD SYNC",
+            "title": "Live LLBRIDGE1_ & StudioMesh Intonation Offset Ingest from Precision Strobe",
+            "detail": "Accepts guided 12th-fret intonation measurements from Precision Strobe straight into ll-bridge-tremolo-cad.js, updating saddle placement, travel margin checks, and 1:1 CAD exports automatically."
+          },
+          {
+            "tag": "DESKTOP & RELEASE",
+            "title": "Desktop <3 ms ASIO/WASAPI Sidecar, VSTi MIDI Bridge & Apple/Play Release Tooling",
+            "detail": "Bundled ll-asio-bridge-x64.exe + asio-sidecar-server.js and VSTi/CLAPi MIDI routing into the Windows Desktop installer, added manual macOS Universal plugin CI + Apple readiness checks, and unified 6-app Google Play auditing."
+          }
+        ]
+      },
+      "PRECISION_STROBE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "83ccd22",
+            "dateIso": "2026-12-28T12:51:34-07:00",
+            "subject": "feat(tracks-11-12): Guided Intonation-to-CAD Bridge Wizard, iOS Xcode wiring & Fastlane lanes"
+          }
+        ],
+        "publishedSwBuild": 182,
+        "targetSwBuild": 183,
+        "updatedAt": "2026-12-28T12:51:34-07:00",
+        "items": [
+          {
+            "tag": "INTONATION WIZARD",
+            "title": "Guided Intonation-to-CAD Bridge Wizard (#ps-inton-wizard-modal / /intonwizard)",
+            "detail": "Measures open, 12th-fret harmonic, and 12th-fret fretted cents across 6 bridge mechanics (TOM, Strat 6-Screw, Tele 3-Barrel, Floyd Rose, Hardtail, Acoustic Saddle) to compute exact screw turns and mm saddle offsets."
+          },
+          {
+            "tag": "GUITARFORGE SYNC",
+            "title": "1-Click LLBRIDGE1_ & StudioMesh Live Bridge Offset Handoff + iOS Packaging",
+            "detail": "Exports verified saddle geometry directly into GuitarForge Bridge CAD via LLBRIDGE1_ tokens and StudioMesh live sync, plus completed Xcode iOS project wiring and Fastlane App Store lanes."
+          }
+        ]
+      },
+      "LLABS_STUDIO": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "cefd912",
+            "dateIso": "2026-12-28T12:51:31-07:00",
+            "subject": "feat(tracks-9-12): ForgeSampler, Audio->MIDI, Edit Groups/VCA, LUFS graph, ASIO/VSTi MIDI & iOS RT-safety"
+          }
+        ],
+        "publishedSwBuild": 74,
+        "targetSwBuild": 75,
+        "updatedAt": "2026-12-28T12:51:31-07:00",
+        "items": [
+          {
+            "tag": "SAMPLER & MIDI",
+            "title": "ForgeSampler (.SF2 + 8 Studio Patches) & 1-Click Audio Clip -> MIDI",
+            "detail": "Play multi-sampled acoustic and synth instruments via built-in .SF2 SoundFont loading and 8 factory studio patches, plus convert timeline audio clips into editable Piano Roll MIDI."
+          },
+          {
+            "tag": "PRO MIXING",
+            "title": "Edit Groups (G1–G8), VCA Master Faders & Scrolling LUFS/4xTP History",
+            "detail": "Link multi-mic drum and guitar tracks with Edit Groups (G1–G8), ride linked mix stems via VCA Master faders, and monitor BS.1770-4 LUFS and 4x True-Peak over time (147 ? Actions)."
+          },
+          {
+            "tag": "ASIO & VSTi",
+            "title": "<3 ms Desktop ASIO/WASAPI Exclusive Bridge, VSTi/CLAPi MIDI & iOS RT-Safety",
+            "detail": "Route external VSTi/CLAPi virtual instruments with sample-accurate MIDI (Note/CC/Pitch Bend), switch to native <3 ms ASIO/WASAPI Exclusive audio on Windows Desktop, and run lock-free os_unfair_lock CoreAudio on iOS."
+          }
+        ]
+      }
+    }
   },
   "plugins": {
     "win": {
