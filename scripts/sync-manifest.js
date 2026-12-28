@@ -50,6 +50,8 @@ const APP_CARD_IDS = {
 };
 
 function readZipEntry(buf, entryName) {
+  if (!buf || buf.length < 22) return null;
+  if (!Buffer.isBuffer(buf)) buf = Buffer.from(buf);
   let eocd = -1;
   for (let i = buf.length - 22; i >= Math.max(0, buf.length - 65557); i--) {
     if (buf.readUInt32LE(i) === 0x06054b50) { eocd = i; break; }
@@ -58,6 +60,7 @@ function readZipEntry(buf, entryName) {
   const cdCount = buf.readUInt16LE(eocd + 10);
   let pos = buf.readUInt32LE(eocd + 16);
   for (let i = 0; i < cdCount; i++) {
+    if (pos < 0 || pos + 46 > buf.length) return null;
     if (buf.readUInt32LE(pos) !== 0x02014b50) break;
     const method = buf.readUInt16LE(pos + 10);
     const compSize = buf.readUInt32LE(pos + 20);
@@ -65,13 +68,22 @@ function readZipEntry(buf, entryName) {
     const extraLen = buf.readUInt16LE(pos + 30);
     const commentLen = buf.readUInt16LE(pos + 32);
     const localOff = buf.readUInt32LE(pos + 42);
+    const nextPos = pos + 46 + nameLen + extraLen + commentLen;
+    if (nextPos > buf.length) return null;
     const name = buf.slice(pos + 46, pos + 46 + nameLen).toString('utf8');
     if (name === entryName) {
+      if (localOff < 0 || localOff + 30 > buf.length) return null;
+      if (buf.readUInt32LE(localOff) !== 0x04034b50) return null;
       const dataStart = localOff + 30 + buf.readUInt16LE(localOff + 26) + buf.readUInt16LE(localOff + 28);
+      if (dataStart < 0 || dataStart + compSize > buf.length) return null;
       const comp = buf.slice(dataStart, dataStart + compSize);
-      return method === 8 ? zlib.inflateRawSync(comp) : comp;
+      if (method === 0) return comp;
+      if (method === 8) {
+        try { return zlib.inflateRawSync(comp); } catch (_eInf) { return null; }
+      }
+      return null;
     }
-    pos += 46 + nameLen + extraLen + commentLen;
+    pos = nextPos;
   }
   return null;
 }
@@ -79,32 +91,41 @@ function readZipEntry(buf, entryName) {
 // Binary AXML: android:versionCode is resource id 0x0101021b.
 function parseAxmlVersionCode(axml) {
   if (!axml || axml.length < 16) return null;
+  if (!Buffer.isBuffer(axml)) axml = Buffer.from(axml);
   let vcAttrIdx = -1;
   let pos = 8;
   while (pos + 8 <= axml.length) {
     const type = axml.readUInt16LE(pos);
     const headerSize = axml.readUInt16LE(pos + 2);
     const chunkSize = axml.readUInt32LE(pos + 4);
-    if (chunkSize <= 0) break;
+    if (chunkSize < 8 || pos + chunkSize > axml.length) break;
+    const chunkEnd = pos + chunkSize;
+    if (headerSize < 8 || pos + headerSize > chunkEnd) break;
     if (type === 0x0180) {
-      const count = (chunkSize - headerSize) / 4;
+      const count = Math.floor((chunkSize - headerSize) / 4);
       for (let i = 0; i < count; i++) {
-        if (axml.readUInt32LE(pos + headerSize + i * 4) === 0x0101021b) { vcAttrIdx = i; break; }
+        const off = pos + headerSize + i * 4;
+        if (off + 4 > chunkEnd) break;
+        if (axml.readUInt32LE(off) === 0x0101021b) { vcAttrIdx = i; break; }
       }
     } else if (type === 0x0102 && vcAttrIdx >= 0) {
       const ext = pos + headerSize;
+      if (ext + 14 > chunkEnd) break;
       const attrStart = axml.readUInt16LE(ext + 8);
       const attrSize = axml.readUInt16LE(ext + 10);
       const attrCount = axml.readUInt16LE(ext + 12);
-      for (let i = 0; i < attrCount; i++) {
-        const a = ext + attrStart + i * attrSize;
-        const dataType = axml.readUInt8(a + 15);
-        if (axml.readInt32LE(a + 4) === vcAttrIdx && (dataType === 0x10 || dataType === 0x11)) {
-          return axml.readInt32LE(a + 16);
+      if (attrSize >= 20) {
+        for (let i = 0; i < attrCount; i++) {
+          const a = ext + attrStart + i * attrSize;
+          if (a < ext || a + 20 > chunkEnd) break;
+          const dataType = axml.readUInt8(a + 15);
+          if (axml.readInt32LE(a + 4) === vcAttrIdx && (dataType === 0x10 || dataType === 0x11)) {
+            return axml.readInt32LE(a + 16);
+          }
         }
       }
     }
-    pos += chunkSize;
+    pos = chunkEnd;
   }
   return null;
 }

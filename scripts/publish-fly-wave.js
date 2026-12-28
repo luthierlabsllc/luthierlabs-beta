@@ -154,8 +154,44 @@ function computeFileSha256(filePath) {
   });
 }
 
-function downloadFileWithSha256(sourceUrl, destPath, expectedShaPrefix, maxRedirects) {
+const TRUSTED_BACKFILL_HTTPS_HOSTS = Object.freeze(new Set([
+  'luthierlabs-suite.fly.dev',
+  'github.com',
+  'objects.githubusercontent.com',
+  'release-assets.githubusercontent.com',
+  'luthierlabsllc.github.io',
+  'fly.storage.tigris.dev'
+]));
+
+function isLoopbackHost(hostname) {
+  const h = String(hostname || '').trim().toLowerCase();
+  return h === '127.0.0.1' || h === 'localhost' || h === '::1' || h === '[::1]';
+}
+
+function isTrustedBackfillUrl(parsed, opts) {
+  if (!parsed || typeof parsed !== 'object') return false;
+  if (parsed.username || parsed.password) return false;
+  const o = opts || {};
+  const allowedOrigins = Array.isArray(o.allowedOrigins) ? o.allowedOrigins : [];
+  if (allowedOrigins.includes(parsed.origin)) {
+    return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+  }
+  if (parsed.protocol !== 'https:') return false;
+  const host = String(parsed.hostname || '').trim().toLowerCase();
+  if (!host || host.startsWith('.')) return false;
+  if (host === 'github.com') {
+    const pathname = String(parsed.pathname || '').toLowerCase();
+    return pathname.startsWith('/luthierlabsllc/');
+  }
+  if (TRUSTED_BACKFILL_HTTPS_HOSTS.has(host)) return true;
+  if (host.endsWith('.fly.storage.tigris.dev') && host.length > '.fly.storage.tigris.dev'.length) return true;
+  return false;
+}
+
+function downloadFileWithSha256(sourceUrl, destPath, expectedSha, maxRedirects, opts) {
   const redirectsLeft = maxRedirects === undefined ? 8 : maxRedirects;
+  const o = opts && typeof opts === 'object' ? opts : {};
+  const isRedirect = Boolean(o._isRedirect);
   return new Promise((resolve, reject) => {
     if (redirectsLeft < 0) {
       reject(new Error(`Too many HTTP redirects while backfilling ${path.basename(destPath)}`));
@@ -168,6 +204,12 @@ function downloadFileWithSha256(sourceUrl, destPath, expectedShaPrefix, maxRedir
       reject(err);
       return;
     }
+    if (!isTrustedBackfillUrl(parsed, o)) {
+      reject(new Error(
+        `${isRedirect ? 'Blocked untrusted redirect URL' : 'Blocked untrusted backfill URL'}: ${sourceUrl}`
+      ));
+      return;
+    }
     const transport = parsed.protocol === 'https:' ? https : http;
     const req = transport.get(parsed, {
       headers: { 'User-Agent': 'LuthierLabs-FlyWavePublisher/1.0' }
@@ -175,8 +217,20 @@ function downloadFileWithSha256(sourceUrl, destPath, expectedShaPrefix, maxRedir
       const code = res.statusCode || 0;
       if ([301, 302, 303, 307, 308].includes(code) && res.headers.location) {
         res.resume();
-        const nextUrl = new URL(res.headers.location, parsed).toString();
-        downloadFileWithSha256(nextUrl, destPath, expectedShaPrefix, redirectsLeft - 1)
+        let nextUrl;
+        try {
+          nextUrl = new URL(res.headers.location, parsed).toString();
+        } catch (locErr) {
+          reject(locErr);
+          return;
+        }
+        downloadFileWithSha256(
+          nextUrl,
+          destPath,
+          expectedSha,
+          redirectsLeft - 1,
+          Object.assign({}, o, { _isRedirect: true })
+        )
           .then(resolve)
           .catch(reject);
         return;
@@ -209,13 +263,23 @@ function downloadFileWithSha256(sourceUrl, destPath, expectedShaPrefix, maxRedir
       ws.on('close', () => {
         const sha256 = hash.digest('hex');
         const sha256Short = sha256.slice(0, 12);
-        const normExpected = String(expectedShaPrefix || '').trim().toLowerCase();
-        if (normExpected && !sha256.startsWith(normExpected)) {
-          try { if (fs.existsSync(destPath)) fs.unlinkSync(destPath); } catch (_) {}
-          reject(new Error(
-            `Backfill SHA-256 mismatch for ${path.basename(destPath)}: expected prefix ${normExpected}, got ${sha256Short}`
-          ));
-          return;
+        const normExpected = String(expectedSha || '').trim().toLowerCase().replace(/^sha256:/, '');
+        if (normExpected) {
+          if (!/^[0-9a-f]{12,64}$/.test(normExpected)) {
+            try { if (fs.existsSync(destPath)) fs.unlinkSync(destPath); } catch (_) {}
+            reject(new Error(`Invalid expected SHA-256 for ${path.basename(destPath)}: ${normExpected}`));
+            return;
+          }
+          const matched = normExpected.length === 64
+            ? (sha256 === normExpected)
+            : sha256.startsWith(normExpected);
+          if (!matched) {
+            try { if (fs.existsSync(destPath)) fs.unlinkSync(destPath); } catch (_) {}
+            reject(new Error(
+              `Backfill SHA-256 mismatch for ${path.basename(destPath)}: expected ${normExpected}, got ${normExpected.length === 64 ? sha256 : sha256Short}`
+            ));
+            return;
+          }
         }
         resolve({
           localPath: destPath,
@@ -540,7 +604,7 @@ function clearPublishedUpcoming(manifest, appId, swBuild, stampIso) {
 }
 
 async function collectReleaseTargets(manifest, opts) {
-  const { apkDir, backfillFromCurrent, dryRun, allowDowngrade, tempBackfillDir, notesMap, stampIso, quiet } = opts;
+  const { apkDir, backfillFromCurrent, dryRun, allowDowngrade, tempBackfillDir, notesMap, stampIso, quiet, allowedBackfillOrigins } = opts;
   const targets = [];
 
   // Seed first-wave apps (e.g. LUTHIER_EQ) on demand only when their APK is present in apkDir
@@ -577,7 +641,7 @@ async function collectReleaseTargets(manifest, opts) {
       id: appId,
       fileName,
       currentUrl: app.apkUrl,
-      expectedSha: app.sha256,
+      expectedSha: app.sha256Full || app.sha256,
       onLocalInspect(localPath) {
         const info = inspectApk(localPath);
         if (applyApkInfoToApp(app, info, notesForApp(notesMap, appId, { autoResolve: true, manifest }), stampIso, { allowDowngrade })) {
@@ -598,7 +662,7 @@ async function collectReleaseTargets(manifest, opts) {
       id: 'DESKTOP_WIN',
       fileName: exeName,
       currentUrl: winObj.exeUrl,
-      expectedSha: winObj.sha256,
+      expectedSha: winObj.sha256Full || winObj.sha256,
       onLocalInspect(localPath) {
         const info = inspectDesktopExe(localPath);
         if (applyDesktopExeInfo(manifest, info, notesForApp(notesMap, 'DESKTOP_WIN', { autoResolve: true, manifest }), stampIso, winObj.exeUrl, { allowDowngrade })) {
@@ -618,7 +682,7 @@ async function collectReleaseTargets(manifest, opts) {
       id: `PLUGINS_${osKey.toUpperCase()}`,
       fileName,
       currentUrl: existing && existing.zipUrl,
-      expectedSha: existing && existing.sha256,
+      expectedSha: existing && (existing.sha256Full || existing.sha256),
       onLocalInspect(localPath) {
         const info = inspectPluginZip(localPath);
         if (applyPluginZipInfo(manifest, osKey, meta, info, stampIso, { allowDowngrade })) {
@@ -664,7 +728,10 @@ async function collectReleaseTargets(manifest, opts) {
 
       const destTemp = path.join(tempBackfillDir, t.fileName);
       if (!quiet) console.log(`[publish-fly-wave] Backfilling ${t.fileName} from current manifest URL...`);
-      const dlInfo = await downloadFileWithSha256(t.currentUrl, destTemp, t.expectedSha);
+      const dlOpts = Array.isArray(allowedBackfillOrigins) && allowedBackfillOrigins.length > 0
+        ? { allowedOrigins: allowedBackfillOrigins }
+        : undefined;
+      const dlInfo = await downloadFileWithSha256(t.currentUrl, destTemp, t.expectedSha, undefined, dlOpts);
       resolved.push({
         kind: t.kind,
         id: t.id,
@@ -807,6 +874,13 @@ async function publishFlyWave(rawOpts) {
     const tempBackfillDir = fs.mkdtempSync(path.join(os.tmpdir(), 'll-fly-backfill-'));
 
     try {
+      const allowedBackfillOrigins = [];
+      try {
+        const parsedBase = new URL(baseUrl);
+        if (isLoopbackHost(parsedBase.hostname)) {
+          allowedBackfillOrigins.push(parsedBase.origin);
+        }
+      } catch (_) {}
       const targets = await collectReleaseTargets(workingManifest, {
         apkDir: o.apkDir,
         backfillFromCurrent: Boolean(o.backfillFromCurrent),
@@ -815,7 +889,8 @@ async function publishFlyWave(rawOpts) {
         quiet: Boolean(o.quiet),
         tempBackfillDir,
         notesMap,
-        stampIso
+        stampIso,
+        allowedBackfillOrigins
       });
 
       const uploadedFileNames = new Set();
