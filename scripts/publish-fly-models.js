@@ -79,6 +79,28 @@ const HYBRID_MODEL_PACKS = Object.freeze([
     role: '6x21 Guitar String-Timbre Disambiguator INT8'
   },
   {
+    id: 'MDX_GUITAR_INT8',
+    fileName: 'mdx_guitar_int8.onnx',
+    hosting: 'FLY',
+    optionalOnFly: true,
+    approxSizeMb: 18.0,
+    role: 'GPU-Trained 2-Way Stereo Guitar / Backing Spectral Separator QDQ-INT8'
+  },
+  {
+    id: 'TABCNN_FRETNET_FP16',
+    fileName: 'tabcnn_fretnet_fp16.onnx',
+    hosting: 'GITHUB_RELEASE',
+    approxSizeMb: 2.0,
+    role: 'FretNet-HD 6x21 String-Fret FP16 CNN (Desktop DirectML GPU)'
+  },
+  {
+    id: 'LEAD_RHYTHM_DEMIXER_FP16',
+    fileName: 'lead_rhythm_demixer_fp16.onnx',
+    hosting: 'GITHUB_RELEASE',
+    approxSizeMb: 12.0,
+    role: 'GPU-Trained 2-Way Stereo Lead vs. Rhythm Guitar FP16 De-Mixer (Desktop DirectML)'
+  },
+  {
     id: 'HTDEMUCS_6S_FP16',
     fileName: 'htdemucs_6s_fp16.onnx',
     hosting: 'GITHUB_RELEASE',
@@ -217,9 +239,36 @@ function streamPutFlyModelPack(opts) {
   const parsed = new URL(endpoint);
   const transport = parsed.protocol === 'https:' ? https : http;
   const isJson = fileName.endsWith('.json');
+  const timeoutMs = (Number.isFinite(opts.timeoutMs) && opts.timeoutMs > 0) ? opts.timeoutMs : 120000;
 
   return new Promise((resolve, reject) => {
-    const req = transport.request(parsed, {
+    let settled = false;
+    let wallTimer = null;
+    let req = null;
+    let rs = null;
+    const clearWallTimer = () => {
+      if (wallTimer) {
+        clearTimeout(wallTimer);
+        wallTimer = null;
+      }
+    };
+    const succeed = (val) => {
+      if (settled) return;
+      settled = true;
+      clearWallTimer();
+      resolve(val);
+    };
+    const fail = (err) => {
+      if (settled) return;
+      settled = true;
+      clearWallTimer();
+      try { if (rs && !rs.destroyed) rs.destroy(); } catch (_eRs) {}
+      try { if (req && !req.destroyed) req.destroy(); } catch (_eReq) {}
+      const msg = redactSecrets(err && err.message ? err.message : String(err), [publishToken]);
+      reject(new Error(msg));
+    };
+
+    req = transport.request(parsed, {
       method: 'PUT',
       headers: {
         'Authorization': `Bearer ${publishToken}`,
@@ -230,35 +279,47 @@ function streamPutFlyModelPack(opts) {
       }
     }, (res) => {
       const chunks = [];
-      res.on('data', (c) => chunks.push(c));
+      res.on('data', (c) => {
+        if (!settled) chunks.push(c);
+      });
+      res.on('error', (err) => fail(err));
+      res.on('aborted', () => fail(new Error(`PUT ${parsed.pathname} response aborted mid-body`)));
+      res.on('close', () => {
+        if (!settled && !res.complete) {
+          fail(new Error(`PUT ${parsed.pathname} response truncated before end`));
+        }
+      });
       res.on('end', () => {
+        if (settled) return;
         const rawText = Buffer.concat(chunks).toString('utf8');
         let body = null;
         try { body = JSON.parse(rawText); } catch (_) {}
         if (res.statusCode !== 200 || !body || !body.ok) {
-          reject(new Error(
-            redactSecrets(
-              `PUT ${parsed.pathname} failed (HTTP ${res.statusCode}): ${rawText.slice(0, 300)}`,
-              [publishToken]
-            )
-          ));
+          fail(new Error(`PUT ${parsed.pathname} failed (HTTP ${res.statusCode}): ${rawText.slice(0, 300)}`));
           return;
         }
-        resolve(body);
+        succeed(body);
       });
     });
 
-    req.on('error', (err) => {
-      reject(new Error(redactSecrets(err && err.message ? err.message : String(err), [publishToken])));
+    if (timeoutMs > 0) {
+      wallTimer = setTimeout(() => {
+        fail(new Error(`PUT ${parsed.pathname} timed out after ${timeoutMs} ms`));
+      }, timeoutMs);
+      if (typeof wallTimer.unref === 'function') wallTimer.unref();
+    }
+    req.setTimeout(timeoutMs, () => {
+      fail(new Error(`PUT ${parsed.pathname} timed out after ${timeoutMs} ms`));
     });
+    req.on('error', (err) => fail(err));
 
     if (Buffer.isBuffer(contentBuffer)) {
       req.end(contentBuffer);
       return;
     }
 
-    const rs = fs.createReadStream(filePath);
-    rs.on('error', (err) => req.destroy(err));
+    rs = fs.createReadStream(filePath);
+    rs.on('error', (err) => fail(err));
     rs.pipe(req);
   });
 }
@@ -283,30 +344,55 @@ function fetchRemoteModelsManifestSafe(baseUrl, timeoutMs) {
       resolve(null);
       return;
     }
+    const effTimeout = (Number.isFinite(timeoutMs) && timeoutMs > 0) ? timeoutMs : 4000;
     const transport = parsed.protocol === 'https:' ? https : http;
-    const req = transport.get(parsed, { timeout: timeoutMs || 4000 }, (res) => {
+    let settled = false;
+    let wallTimer = null;
+    let req = null;
+    const finish = (val) => {
+      if (settled) return;
+      settled = true;
+      if (wallTimer) {
+        clearTimeout(wallTimer);
+        wallTimer = null;
+      }
+      if (val === null) {
+        try { if (req && !req.destroyed) req.destroy(); } catch (_eD) {}
+      }
+      resolve(val);
+    };
+    req = transport.get(parsed, { timeout: effTimeout }, (res) => {
       if (res.statusCode !== 200) {
         res.resume();
-        resolve(null);
+        finish(null);
         return;
       }
       const chunks = [];
       let total = 0;
       res.on('data', (c) => {
+        if (settled) return;
         total += c.length;
         if (total <= 1024 * 1024) chunks.push(c);
       });
+      res.on('error', () => finish(null));
+      res.on('aborted', () => finish(null));
+      res.on('close', () => {
+        if (!settled && !res.complete) finish(null);
+      });
       res.on('end', () => {
+        if (settled) return;
         try {
           const obj = JSON.parse(Buffer.concat(chunks).toString('utf8'));
-          resolve(obj && typeof obj === 'object' && !Array.isArray(obj) ? obj : null);
+          finish(obj && typeof obj === 'object' && !Array.isArray(obj) ? obj : null);
         } catch (_) {
-          resolve(null);
+          finish(null);
         }
       });
     });
-    req.on('timeout', () => { req.destroy(); resolve(null); });
-    req.on('error', () => resolve(null));
+    wallTimer = setTimeout(() => finish(null), effTimeout);
+    if (typeof wallTimer.unref === 'function') wallTimer.unref();
+    req.on('timeout', () => finish(null));
+    req.on('error', () => finish(null));
   });
 }
 
@@ -529,7 +615,8 @@ async function publishFlyModels(rawOpts) {
   const manifestBuf = Buffer.from(JSON.stringify(manifestObj, null, 2) + '\n', 'utf8');
   const manifestSha = crypto.createHash('sha256').update(manifestBuf).digest('hex');
 
-  const ghCommands = buildGitHubReleaseCommands(ghUploads, opts.ghRepo, opts.ghTag);
+  const ghReleaseTargets = flyUploads.concat(ghUploads);
+  const ghCommands = buildGitHubReleaseCommands(ghReleaseTargets, opts.ghRepo, opts.ghTag);
 
   if (!opts.silent) {
     console.log(`[publish-fly-models] Mode: ${opts.dryRun ? 'DRY-RUN' : 'LIVE'} | Models Dir: ${opts.modelsDir}`);
@@ -541,7 +628,7 @@ async function publishFlyModels(rawOpts) {
       console.log(`  [GH]  ${g.id} -> ${g.fileName} (${g.sizeMb} MB, sha256=${g.sha256Short})`);
     }
     if (ghCommands.length > 0) {
-      console.log('[publish-fly-models] Desktop FP16 GitHub Releases helper commands:');
+      console.log('[publish-fly-models] GitHub Releases (FP16 + INT8 fallback) helper commands:');
       for (const cmd of ghCommands) console.log('  ' + cmd);
     }
   }
@@ -573,27 +660,41 @@ async function publishFlyModels(rawOpts) {
       });
     }
 
-    if (opts.githubRelease && ghUploads.length > 0) {
-      const viewRes = spawnSync('gh', ['release', 'view', opts.ghTag, '-R', opts.ghRepo], { stdio: 'ignore' });
-      if (viewRes.status !== 0) {
-        const createRes = spawnSync('gh', [
-          'release', 'create', opts.ghTag,
-          '-R', opts.ghRepo,
-          '--title', `LuthierLabs Neural ONNX Models (${opts.ghTag})`,
-          '--notes', 'Pre-trained FP16 & INT8 ONNX model packs for LuthierLabs Suite'
-        ], { encoding: 'utf8' });
-        if (createRes.status !== 0) {
-          throw new Error(`gh release create failed: ${createRes.stderr || createRes.stdout}`);
+    if (opts.githubRelease && ghReleaseTargets.length > 0) {
+      let tempManifestDir = '';
+      const ghUploadPaths = ghReleaseTargets.map((g) => g.filePath);
+      try {
+        tempManifestDir = path.join(os.tmpdir(), `ll-onnx-models-rel-${process.pid}-${Date.now()}`);
+        fs.mkdirSync(tempManifestDir, { recursive: true });
+        const namedManifestPath = path.join(tempManifestDir, 'models-manifest.json');
+        fs.writeFileSync(namedManifestPath, manifestBuf);
+        ghUploadPaths.push(namedManifestPath);
+
+        const viewRes = spawnSync('gh', ['release', 'view', opts.ghTag, '-R', opts.ghRepo], { stdio: 'ignore' });
+        if (viewRes.status !== 0) {
+          const createRes = spawnSync('gh', [
+            'release', 'create', opts.ghTag,
+            '-R', opts.ghRepo,
+            '--title', `LuthierLabs Neural ONNX Models (${opts.ghTag})`,
+            '--notes', 'Pre-trained FP16 & INT8 ONNX model packs for LuthierLabs Suite'
+          ], { encoding: 'utf8' });
+          if (createRes.status !== 0) {
+            throw new Error(`gh release create failed: ${createRes.stderr || createRes.stdout}`);
+          }
+        }
+        const uploadArgs = ['release', 'upload', opts.ghTag]
+          .concat(ghUploadPaths)
+          .concat(['--clobber', '-R', opts.ghRepo]);
+        const upGh = spawnSync('gh', uploadArgs, { encoding: 'utf8' });
+        if (upGh.status !== 0) {
+          throw new Error(`gh release upload failed: ${upGh.stderr || upGh.stdout}`);
+        }
+        for (const fp of ghUploadPaths) uploadedGh.push(path.basename(fp));
+      } finally {
+        if (tempManifestDir) {
+          try { fs.rmSync(tempManifestDir, { recursive: true, force: true }); } catch (_) {}
         }
       }
-      const uploadArgs = ['release', 'upload', opts.ghTag]
-        .concat(ghUploads.map((g) => g.filePath))
-        .concat(['--clobber', '-R', opts.ghRepo]);
-      const upGh = spawnSync('gh', uploadArgs, { encoding: 'utf8' });
-      if (upGh.status !== 0) {
-        throw new Error(`gh release upload failed: ${upGh.stderr || upGh.stdout}`);
-      }
-      for (const g of ghUploads) uploadedGh.push(g.fileName);
     }
   }
 
@@ -675,9 +776,36 @@ function streamPutFlyNambHdAsset(opts) {
   const contentType = isJson
     ? 'application/json; charset=utf-8'
     : (isSha ? 'text/plain; charset=utf-8' : 'application/octet-stream');
+  const timeoutMs = (Number.isFinite(opts.timeoutMs) && opts.timeoutMs > 0) ? opts.timeoutMs : 120000;
 
   return new Promise((resolve, reject) => {
-    const req = transport.request(parsed, {
+    let settled = false;
+    let wallTimer = null;
+    let req = null;
+    let rs = null;
+    const clearWallTimer = () => {
+      if (wallTimer) {
+        clearTimeout(wallTimer);
+        wallTimer = null;
+      }
+    };
+    const succeed = (val) => {
+      if (settled) return;
+      settled = true;
+      clearWallTimer();
+      resolve(val);
+    };
+    const fail = (err) => {
+      if (settled) return;
+      settled = true;
+      clearWallTimer();
+      try { if (rs && !rs.destroyed) rs.destroy(); } catch (_eRs) {}
+      try { if (req && !req.destroyed) req.destroy(); } catch (_eReq) {}
+      const msg = redactSecrets(err && err.message ? err.message : String(err), [publishToken]);
+      reject(new Error(msg));
+    };
+
+    req = transport.request(parsed, {
       method: 'PUT',
       headers: {
         'Authorization': `Bearer ${publishToken}`,
@@ -688,35 +816,47 @@ function streamPutFlyNambHdAsset(opts) {
       }
     }, (res) => {
       const chunks = [];
-      res.on('data', (c) => chunks.push(c));
+      res.on('data', (c) => {
+        if (!settled) chunks.push(c);
+      });
+      res.on('error', (err) => fail(err));
+      res.on('aborted', () => fail(new Error(`PUT ${parsed.pathname} response aborted mid-body`)));
+      res.on('close', () => {
+        if (!settled && !res.complete) {
+          fail(new Error(`PUT ${parsed.pathname} response truncated before end`));
+        }
+      });
       res.on('end', () => {
+        if (settled) return;
         const rawText = Buffer.concat(chunks).toString('utf8');
         let body = null;
         try { body = JSON.parse(rawText); } catch (_) {}
         if (res.statusCode !== 200 || !body || !body.ok) {
-          reject(new Error(
-            redactSecrets(
-              `PUT ${parsed.pathname} failed (HTTP ${res.statusCode}): ${rawText.slice(0, 300)}`,
-              [publishToken]
-            )
-          ));
+          fail(new Error(`PUT ${parsed.pathname} failed (HTTP ${res.statusCode}): ${rawText.slice(0, 300)}`));
           return;
         }
-        resolve(body);
+        succeed(body);
       });
     });
 
-    req.on('error', (err) => {
-      reject(new Error(redactSecrets(err && err.message ? err.message : String(err), [publishToken])));
+    if (timeoutMs > 0) {
+      wallTimer = setTimeout(() => {
+        fail(new Error(`PUT ${parsed.pathname} timed out after ${timeoutMs} ms`));
+      }, timeoutMs);
+      if (typeof wallTimer.unref === 'function') wallTimer.unref();
+    }
+    req.setTimeout(timeoutMs, () => {
+      fail(new Error(`PUT ${parsed.pathname} timed out after ${timeoutMs} ms`));
     });
+    req.on('error', (err) => fail(err));
 
     if (Buffer.isBuffer(contentBuffer)) {
       req.end(contentBuffer);
       return;
     }
 
-    const rs = fs.createReadStream(filePath);
-    rs.on('error', (err) => req.destroy(err));
+    rs = fs.createReadStream(filePath);
+    rs.on('error', (err) => fail(err));
     rs.pipe(req);
   });
 }
@@ -727,7 +867,7 @@ function buildNambHdGitHubReleaseCommands(filePaths, ghRepo, ghTag) {
   const tag = ghTag || DEFAULT_NAMB_HD_GH_TAG;
   const quotedFiles = filePaths.map((fp) => `"${fp}"`).join(' ');
   return [
-    `gh release view ${tag} -R ${repo} *> $null; if ($LASTEXITCODE -ne 0) { gh release create ${tag} -R ${repo} --title "ToneForge Ultra 96kHz C=24 .NAMB-HD v2 Models (${tag})" --notes "24 GPU-trained 96 kHz C=24 FP16 .NAMB-HD v2 liquid-conditioned amp models for ToneForge Ultra" }`,
+    `gh release view ${tag} -R ${repo} *> $null; if ($LASTEXITCODE -ne 0) { gh release create ${tag} -R ${repo} --title "ToneForge Ultra 96kHz .NAMB-HD v2 Models (${tag})" --notes "GPU-trained 96 kHz C=24 & C=32 FP16 .NAMB-HD v2 liquid-conditioned amp models for ToneForge Ultra" }`,
     `gh release upload ${tag} ${quotedFiles} --clobber -R ${repo}`
   ];
 }
@@ -754,7 +894,8 @@ async function publishNambHdV2Models(rawOpts) {
   const cfg = loadFlyPublishConfig(opts.cfgPath);
   const baseUrl = String(opts.baseUrl || cfg.baseUrl || DEFAULT_BASE_URL).replace(/\/+$/, '');
   const publishToken = String(opts.publishToken !== undefined ? opts.publishToken : cfg.publishToken).trim();
-  const shouldPutFly = !opts.dryRun && (Boolean(opts.fly) || Boolean(opts.baseUrlExplicit) || !opts.githubRelease);
+  const wantsFly = Boolean(opts.fly) || Boolean(opts.baseUrlExplicit) || !opts.githubRelease;
+  const shouldPutFly = !opts.dryRun && wantsFly;
   const ghBaseUrl = `https://github.com/${opts.ghRepo}/releases/download/${opts.ghTag}`;
 
   if (shouldPutFly && !publishToken) {
@@ -770,7 +911,7 @@ async function publishNambHdV2Models(rawOpts) {
     throw new Error(`No .namb2 model files found in ${nambDir}`);
   }
 
-  const verifiedModels = [];
+  const inspectedModels = [];
   let totalNambHdBytes = 0;
   for (const fileName of namb2Files) {
     const fp = path.join(nambDir, fileName);
@@ -778,16 +919,11 @@ async function publishNambHdV2Models(rawOpts) {
     if (!info.valid) {
       throw new Error(`Invalid .namb2 binary ${fileName}: ${info.error}`);
     }
-    if (info.sizeBytes > maxNambHdFileBytes) {
-      throw new Error(`${fileName} (${info.sizeMb} MB) exceeds ${(maxNambHdFileBytes / 1048576).toFixed(2)} MB per-file limit`);
-    }
     totalNambHdBytes += info.sizeBytes;
-    if (totalNambHdBytes > maxNambHdTotalBytes) {
-      throw new Error(`Total .namb2 pack size (${(totalNambHdBytes / 1048576).toFixed(2)} MB) exceeds ${(maxNambHdTotalBytes / 1048576).toFixed(2)} MB /models/namb-hd-v2/ sub-quota`);
-    }
-    verifiedModels.push({
+    inspectedModels.push({
       fileName,
       filePath: fp,
+      isC32: /\.c32\.namb2$/i.test(fileName),
       sizeBytes: info.sizeBytes,
       sizeMb: info.sizeMb,
       sha256: info.sha256,
@@ -798,10 +934,82 @@ async function publishNambHdV2Models(rawOpts) {
     });
   }
 
+  const flyModels = [];
+  const spilledModels = [];
+  let totalFlyNambHdBytes = 0;
+  const placementByName = new Map();
+
+  if (!wantsFly) {
+    // Strictly GitHub Releases destination: never apply Fly sub-quota
+    for (const m of inspectedModels) {
+      placementByName.set(m.fileName, Object.assign({}, m, {
+        hosting: 'GITHUB_RELEASE',
+        spilledFromFly: false,
+        sourceUrl: m.githubUrl,
+        fallbackUrl: m.githubUrl
+      }));
+    }
+  } else {
+    // Prioritize primary (e.g. .c24.namb2) models on Fly; spill .c32.namb2 cleanly to GitHub Releases if Fly sub-quota would overflow
+    const primaryModels = inspectedModels.filter((m) => !m.isC32);
+    const c32Models = inspectedModels.filter((m) => m.isC32);
+
+    for (const m of primaryModels) {
+      if (m.sizeBytes > maxNambHdFileBytes) {
+        throw new Error(`${m.fileName} (${m.sizeMb} MB) exceeds ${(maxNambHdFileBytes / 1048576).toFixed(2)} MB per-file limit`);
+      }
+      if ((totalFlyNambHdBytes + m.sizeBytes) > maxNambHdTotalBytes) {
+        throw new Error(`Total .namb2 pack size (${((totalFlyNambHdBytes + m.sizeBytes) / 1048576).toFixed(2)} MB) exceeds ${(maxNambHdTotalBytes / 1048576).toFixed(2)} MB /models/namb-hd-v2/ sub-quota`);
+      }
+      totalFlyNambHdBytes += m.sizeBytes;
+      const placed = Object.assign({}, m, {
+        hosting: 'FLY',
+        spilledFromFly: false,
+        sourceUrl: m.flyUrl,
+        fallbackUrl: m.githubUrl
+      });
+      placementByName.set(m.fileName, placed);
+      flyModels.push(placed);
+    }
+
+    const c32TotalBytes = c32Models.reduce((acc, m) => acc + m.sizeBytes, 0);
+    const c32FitsOnFly = c32Models.every((m) => m.sizeBytes <= maxNambHdFileBytes) &&
+      ((totalFlyNambHdBytes + c32TotalBytes) <= maxNambHdTotalBytes);
+
+    for (const m of c32Models) {
+      if (c32FitsOnFly) {
+        totalFlyNambHdBytes += m.sizeBytes;
+        const placed = Object.assign({}, m, {
+          hosting: 'FLY',
+          spilledFromFly: false,
+          sourceUrl: m.flyUrl,
+          fallbackUrl: m.githubUrl
+        });
+        placementByName.set(m.fileName, placed);
+        flyModels.push(placed);
+      } else {
+        spilledModels.push(m.fileName);
+        placementByName.set(m.fileName, Object.assign({}, m, {
+          hosting: 'GITHUB_RELEASE',
+          spilledFromFly: true,
+          sourceUrl: m.githubUrl,
+          fallbackUrl: m.githubUrl
+        }));
+      }
+    }
+  }
+
+  const verifiedModels = inspectedModels.map((m) => placementByName.get(m.fileName));
+  const ghModels = verifiedModels.slice();
+
   const manifestFileName = 'namb-hd-v2-manifest.json';
+  const c32ManifestFileName = 'namb-hd-v2-c32-manifest.json';
   const localManifestPath = path.join(nambDir, manifestFileName);
+  const localC32ManifestPath = path.join(nambDir, c32ManifestFileName);
   let manifestBuf;
   let manifestObj;
+  let c32ManifestObj = null;
+
   if (fs.existsSync(localManifestPath)) {
     const rawManifestText = fs.readFileSync(localManifestPath, 'utf8');
     manifestObj = JSON.parse(rawManifestText);
@@ -816,12 +1024,16 @@ async function publishNambHdV2Models(rawOpts) {
       flyBaseUrl: `${baseUrl}/models/namb-hd-v2`,
       githubReleaseUrl: ghBaseUrl,
       totalBytes: totalNambHdBytes,
+      totalFlyBytes: totalFlyNambHdBytes,
       modelCount: verifiedModels.length,
       models: verifiedModels.map((m) => ({
         fileName: m.fileName,
+        hosting: m.hosting,
         sizeBytes: m.sizeBytes,
         sha256: m.sha256,
         crc32: m.crc32Hex,
+        sourceUrl: m.sourceUrl,
+        fallbackUrl: m.fallbackUrl,
         flyUrl: m.flyUrl,
         githubUrl: m.githubUrl
       }))
@@ -830,24 +1042,56 @@ async function publishNambHdV2Models(rawOpts) {
   }
   const manifestSha = crypto.createHash('sha256').update(manifestBuf).digest('hex');
 
+  if (fs.existsSync(localC32ManifestPath)) {
+    const rawC32Text = fs.readFileSync(localC32ManifestPath, 'utf8');
+    c32ManifestObj = JSON.parse(rawC32Text);
+    if (!c32ManifestObj || typeof c32ManifestObj !== 'object' || Array.isArray(c32ManifestObj)) {
+      throw new Error(`Malformed ${c32ManifestFileName} in ${nambDir}`);
+    }
+  }
+
+  const manifestedFileSet = new Set();
+  const collectManifestEntries = (obj) => {
+    if (!obj || typeof obj !== 'object') return;
+    const rows = Array.isArray(obj.models)
+      ? obj.models
+      : (obj.models && typeof obj.models === 'object' ? Object.values(obj.models) : []);
+    for (const row of rows) {
+      const fn = row && (row.fileName || row.filename);
+      if (fn) manifestedFileSet.add(String(fn));
+    }
+  };
+  collectManifestEntries(manifestObj);
+  collectManifestEntries(c32ManifestObj);
+  const manifestedFiles = Array.from(manifestedFileSet).sort();
+  const manifestedModelCount = manifestedFiles.length;
+
   const extraShaFiles = entries
     .filter((f) => f.toLowerCase().endsWith('.sha256'))
     .map((fileName) => ({ fileName, filePath: path.join(nambDir, fileName) }));
 
-  const ghUploadPaths = verifiedModels.map((m) => m.filePath);
+  const ghUploadPaths = ghModels.map((m) => m.filePath);
   if (fs.existsSync(localManifestPath)) {
     ghUploadPaths.push(localManifestPath);
+  }
+  if (fs.existsSync(localC32ManifestPath)) {
+    ghUploadPaths.push(localC32ManifestPath);
   }
   for (const s of extraShaFiles) ghUploadPaths.push(s.filePath);
   const ghCommands = buildNambHdGitHubReleaseCommands(ghUploadPaths, opts.ghRepo, opts.ghTag);
 
   if (!opts.silent) {
     console.log(`[publish-fly-models] Mode: ${opts.dryRun ? 'DRY-RUN' : 'LIVE'} | NAMB-HD v2 Dir: ${nambDir}`);
-    console.log(`[publish-fly-models] Verified ${verifiedModels.length} .namb2 model(s), ${(totalNambHdBytes / 1048576).toFixed(2)} / ${(maxNambHdTotalBytes / 1048576).toFixed(2)} MB sub-quota`);
+    console.log(
+      `[publish-fly-models] Verified ${verifiedModels.length} .namb2 model(s) (${(totalNambHdBytes / 1048576).toFixed(2)} MB total, ${manifestedModelCount} manifested) | ` +
+      `Fly: ${flyModels.length} file(s), ${(totalFlyNambHdBytes / 1048576).toFixed(2)} / ${(maxNambHdTotalBytes / 1048576).toFixed(2)} MB | ` +
+      `GitHub Releases: ${ghModels.length} file(s)${spilledModels.length ? ` (${spilledModels.length} spilled .c32.namb2)` : ''}`
+    );
     for (const m of verifiedModels) {
-      console.log(`  [NAMB2] ${m.fileName} (${m.sizeMb} MB, crc32=${m.crc32Hex}, sha256=${m.sha256Short})`);
+      const tag = m.hosting === 'FLY' ? '[FLY]' : (m.spilledFromFly ? '[GH-SPILL]' : '[GH]');
+      console.log(`  ${tag} ${m.fileName} (${m.sizeMb} MB, crc32=${m.crc32Hex}, sha256=${m.sha256Short})`);
     }
-    if (ghCommands.length > 0 && (opts.dryRun || opts.githubRelease)) {
+    if (ghCommands.length > 0 && (opts.dryRun || opts.githubRelease || spilledModels.length > 0)) {
       console.log('[publish-fly-models] GitHub Releases helper commands:');
       for (const cmd of ghCommands) console.log('  ' + cmd);
     }
@@ -856,8 +1100,8 @@ async function publishNambHdV2Models(rawOpts) {
   const uploadedFly = [];
   const uploadedGh = [];
 
-  if (shouldPutFly) {
-    for (const m of verifiedModels) {
+  if (shouldPutFly && flyModels.length > 0) {
+    for (const m of flyModels) {
       const upRes = await streamPutFlyNambHdAsset({
         baseUrl,
         fileName: m.fileName,
@@ -911,8 +1155,8 @@ async function publishNambHdV2Models(rawOpts) {
         const createRes = spawnSync('gh', [
           'release', 'create', opts.ghTag,
           '-R', opts.ghRepo,
-          '--title', `ToneForge Ultra 96kHz C=24 .NAMB-HD v2 Models (${opts.ghTag})`,
-          '--notes', '24 GPU-trained 96 kHz C=24 FP16 .NAMB-HD v2 liquid-conditioned amp models for ToneForge Ultra'
+          '--title', `ToneForge Ultra 96kHz .NAMB-HD v2 Models (${opts.ghTag})`,
+          '--notes', 'GPU-trained 96 kHz C=24 & C=32 FP16 .NAMB-HD v2 liquid-conditioned amp models for ToneForge Ultra'
         ], { encoding: 'utf8' });
         if (createRes.status !== 0) {
           throw new Error(`gh release create failed: ${createRes.stderr || createRes.stdout}`);
@@ -940,8 +1184,15 @@ async function publishNambHdV2Models(rawOpts) {
     baseUrl,
     nambHdDir: nambDir,
     totalNambHdBytes,
+    totalFlyNambHdBytes,
     models: verifiedModels,
+    flyModels,
+    ghModels,
+    spilledModels,
     manifest: manifestObj,
+    c32Manifest: c32ManifestObj,
+    manifestedModelCount,
+    manifestedFiles,
     manifestSha256: manifestSha,
     ghCommands,
     uploadedFly,
