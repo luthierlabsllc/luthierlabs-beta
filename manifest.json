@@ -1,26 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-28T18:31:35Z",
+  "updatedAt": "2026-12-28T19:02:12Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "b401fa34cc97",
-      "sizeMb": "13.48",
+      "sha256": "4c84fbfc0f75",
+      "sizeMb": "13.49",
       "releaseHistory": [
-        {
-          "seq": 84,
-          "androidVersionCode": 2196,
-          "swBuild": 870,
-          "sha256": "b2ef13a88f48",
-          "sizeMb": "9.13",
-          "updatedAt": "2026-12-16T14:38:35Z",
-          "notes": [
-            "Single-Instance Window Lock Prevents Duplicate Audio Windows"
-          ]
-        },
         {
           "seq": 85,
           "androidVersionCode": 2197,
@@ -675,38 +664,38 @@
             "DirectML Meta HTDemucs-6s FP16 + 28.12 MB INT8, Studio HQ Hybrid & POST /separate/drums",
             "CUDA Capture Sidecar Clock-Drift Compensation & Field Doctor Hardening — Added ±50 ppm USB clock-drift estimation/resampling, 6-cause early ESR convergence diagnostics, and Desktop ASAR vendor/ort staging."
           ]
+        },
+        {
+          "seq": 134,
+          "androidVersionCode": 2249,
+          "swBuild": 921,
+          "sha256": "4c84fbfc0f75",
+          "sha256Full": "4c84fbfc0f7583147ecd55e7e8b3274c4fc9b3e89b9e4684ec9b8e0822fbc06d",
+          "sizeMb": "13.49",
+          "updatedAt": "2026-12-28T19:02:12Z",
+          "notes": [
+            "3D CNC Toolpath Playback & Real-Time ER-Collet Clearance Simulator",
+            "Standalone LuthierLabs-LuthierEQ (.VST3/.CLAP) Packaged in Desktop & Plugin Releases"
+          ]
         }
       ],
-      "releaseSeq": 133,
-      "androidVersionCode": 2248,
-      "swBuild": 920,
-      "updatedAt": "2026-12-28T15:50:12Z",
+      "releaseSeq": 134,
+      "androidVersionCode": 2249,
+      "swBuild": 921,
+      "updatedAt": "2026-12-28T19:02:12Z",
       "whatsNew": [
-        "DirectML Meta HTDemucs-6s FP16 + 28.12 MB INT8, Studio HQ Hybrid & POST /separate/drums",
-        "CUDA Capture Sidecar Clock-Drift Compensation & Field Doctor Hardening — Added ±50 ppm USB clock-drift estimation/resampling, 6-cause early ESR convergence diagnostics, and Desktop ASAR vendor/ort staging."
+        "3D CNC Toolpath Playback & Real-Time ER-Collet Clearance Simulator",
+        "Standalone LuthierLabs-LuthierEQ (.VST3/.CLAP) Packaged in Desktop & Plugin Releases"
       ],
-      "sha256Full": "b401fa34cc97ace132ef000e00fcf465d903775d16687b6498b99348020186a9"
+      "sha256Full": "4c84fbfc0f7583147ecd55e7e8b3274c4fc9b3e89b9e4684ec9b8e0822fbc06d"
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "14439344c758",
-      "sizeMb": "93.64",
+      "sha256": "ba109b04cc2b",
+      "sizeMb": "93.66",
       "releaseHistory": [
-        {
-          "seq": 68,
-          "androidVersionCode": 2116,
-          "swBuild": 571,
-          "sha256": "5ca7c9d113bb",
-          "sizeMb": "13.12",
-          "updatedAt": "2026-12-17T03:35:09Z",
-          "notes": [
-            "FORGE_PITCH 192 kHz/E2, FORGE_LIMITER Lookahead Peak-Hold, Stereo Synth & 24/32-Bit Stem WAV Decode",
-            "RT Loop Wrap Continuity, Full Undo/Stereo Pool, MIDI/Tempo Alignment & Tone3000 Hardening",
-            "4 Remaining BT Footswitch Buttons, Lazy Deep-Links & iOS/SW Hardening"
-          ]
-        },
         {
           "seq": 69,
           "androidVersionCode": 2118,
@@ -1381,36 +1370,40 @@
             "Cancelable Fast/Studio HQ 7-Stem Isolation, Web Worker ORT & Cross-App Stem Cache",
             "USB Clock-Drift Compensation, ESR Plateau Diagnostics & 1-Click Blind ABX"
           ]
+        },
+        {
+          "seq": 118,
+          "androidVersionCode": 2172,
+          "swBuild": 622,
+          "sha256": "ba109b04cc2b",
+          "sha256Full": "ba109b04cc2b644c85ac0a4d70d106880a24459646ddd933de1c1ef85177f036",
+          "sizeMb": "93.66",
+          "updatedAt": "2026-12-28T19:02:12Z",
+          "notes": [
+            "Native Win32 GUIs for ToneForge, ForgeGrain & Standalone LuthierEQ (.VST3/.CLAP)",
+            "Real-Gear Pack Organizer, ABX Scorecard & ForgeTune/Freeze/Ref-AB Parity",
+            "iOS CoreAudio, CoreML & ONNX Runtime Capacitor Plugins"
+          ]
         }
       ],
-      "releaseSeq": 117,
-      "androidVersionCode": 2171,
-      "swBuild": 621,
-      "updatedAt": "2026-12-28T15:50:12Z",
+      "releaseSeq": 118,
+      "androidVersionCode": 2172,
+      "swBuild": 622,
+      "updatedAt": "2026-12-28T19:02:12Z",
       "whatsNew": [
-        "Cancelable Fast/Studio HQ 7-Stem Isolation, Web Worker ORT & Cross-App Stem Cache",
-        "USB Clock-Drift Compensation, ESR Plateau Diagnostics & 1-Click Blind ABX"
+        "Native Win32 GUIs for ToneForge, ForgeGrain & Standalone LuthierEQ (.VST3/.CLAP)",
+        "Real-Gear Pack Organizer, ABX Scorecard & ForgeTune/Freeze/Ref-AB Parity",
+        "iOS CoreAudio, CoreML & ONNX Runtime Capacitor Plugins"
       ],
-      "sha256Full": "14439344c75801930f67bf5d8b95a9f2775eedbf8a5ed64aa50d7d1de507887d"
+      "sha256Full": "ba109b04cc2b644c85ac0a4d70d106880a24459646ddd933de1c1ef85177f036"
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "aa28a71be386",
+      "sha256": "e98d60eb82d3",
       "sizeMb": "92.15",
       "releaseHistory": [
-        {
-          "seq": 69,
-          "androidVersionCode": 2139,
-          "swBuild": 177,
-          "sha256": "a2d3c0018143",
-          "sizeMb": "12.70",
-          "updatedAt": "2026-12-16T14:38:35Z",
-          "notes": [
-            "Real-Time 3-Stem Audition Mixer, Live Tempo & Fixed Chord Layout"
-          ]
-        },
         {
           "seq": 70,
           "androidVersionCode": 2140,
@@ -2052,17 +2045,30 @@
             "Web Worker ORT, Fast/Studio HQ Toggle, Cancel & Cross-App Stem Cache",
             "Self-Hosted Zero-CDN onnxruntime-web, Streaming /separate/jobs & Android NativeOnnx"
           ]
+        },
+        {
+          "seq": 119,
+          "androidVersionCode": 2196,
+          "swBuild": 228,
+          "sha256": "e98d60eb82d3",
+          "sha256Full": "e98d60eb82d3a665d8f5e030fd86810200241242780afd5cb2a13cc0f0a87013",
+          "sizeMb": "92.15",
+          "updatedAt": "2026-12-28T19:02:12Z",
+          "notes": [
+            "Learn a Song in 7 Days Guided Speed-Ladder Practice Planner",
+            "iOS CoreAudio & ONNX Runtime Native Capacitor Plugins"
+          ]
         }
       ],
-      "releaseSeq": 118,
-      "androidVersionCode": 2195,
-      "swBuild": 227,
-      "updatedAt": "2026-12-28T15:50:12Z",
+      "releaseSeq": 119,
+      "androidVersionCode": 2196,
+      "swBuild": 228,
+      "updatedAt": "2026-12-28T19:02:12Z",
       "whatsNew": [
-        "Web Worker ORT, Fast/Studio HQ Toggle, Cancel & Cross-App Stem Cache",
-        "Self-Hosted Zero-CDN onnxruntime-web, Streaming /separate/jobs & Android NativeOnnx"
+        "Learn a Song in 7 Days Guided Speed-Ladder Practice Planner",
+        "iOS CoreAudio & ONNX Runtime Native Capacitor Plugins"
       ],
-      "sha256Full": "aa28a71be386544c5310ace092242642e65a8fd51e8ca9d21370ba49d7461355"
+      "sha256Full": "e98d60eb82d3a665d8f5e030fd86810200241242780afd5cb2a13cc0f0a87013"
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
@@ -2713,8 +2719,8 @@
       "retiredNote": "EarForge now lives inside FretForge as the Ear Gym.",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "aa28a71be386",
-      "sha256Full": "aa28a71be386544c5310ace092242642e65a8fd51e8ca9d21370ba49d7461355",
+      "sha256": "e98d60eb82d3",
+      "sha256Full": "e98d60eb82d3a665d8f5e030fd86810200241242780afd5cb2a13cc0f0a87013",
       "sizeMb": "92.15",
       "releaseHistory": [
         {
@@ -3233,30 +3239,18 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "61861ad27c32",
-      "sizeMb": "94.45",
-      "releaseSeq": 70,
-      "androidVersionCode": 2081,
-      "swBuild": 73,
-      "updatedAt": "2026-12-28T15:50:12Z",
+      "sha256": "8e2a9dc4430d",
+      "sizeMb": "94.48",
+      "releaseSeq": 71,
+      "androidVersionCode": 2082,
+      "swBuild": 74,
+      "updatedAt": "2026-12-28T19:02:12Z",
       "whatsNew": [
-        "1-Click 🥁 4 Drums Kit Sub-Splitter, Fast/Studio HQ & Cancelable 7-Stem Explode",
-        "Multi-Take Swipe Comping Lanes & Pre-Roll Auto-Punch Locators",
-        "Real-Time VST3/CLAP Parameter Automation & 1-Click WebMIDI CC Learn"
+        "ForgeTune TD-PSOLA Pitch/Timing Editor & Audio Transient Quantize",
+        "1-Click Track Freeze/Unfreeze & Master Bus A/B Reference Matcher",
+        "iOS CoreAudio/CoreML/ORT Native Plugins & Real-Gear Pack Organizer"
       ],
       "releaseHistory": [
-        {
-          "seq": 21,
-          "androidVersionCode": 2025,
-          "swBuild": 23,
-          "sha256": "3a77955859ff",
-          "sizeMb": "13.93",
-          "updatedAt": "2026-12-17T03:35:09Z",
-          "notes": [
-            "Mid-Block Loop Wrap Continuity, Full Session Undo/Stereo AudioPool & LLabsSTUDIO Bounce Routing",
-            "Beat-Synth & /8 Tempo-Map MIDI Alignment, ReaPlugs DSP & 24/32-Bit Stem WAV Decode"
-          ]
-        },
         {
           "seq": 22,
           "androidVersionCode": 2027,
@@ -3904,9 +3898,23 @@
             "Multi-Take Swipe Comping Lanes & Pre-Roll Auto-Punch Locators",
             "Real-Time VST3/CLAP Parameter Automation & 1-Click WebMIDI CC Learn"
           ]
+        },
+        {
+          "seq": 71,
+          "androidVersionCode": 2082,
+          "swBuild": 74,
+          "sha256": "8e2a9dc4430d",
+          "sha256Full": "8e2a9dc4430d4446ff48405c6a3d23ed105912093d8035afb4a2f728fc5e9d4a",
+          "sizeMb": "94.48",
+          "updatedAt": "2026-12-28T19:02:12Z",
+          "notes": [
+            "ForgeTune TD-PSOLA Pitch/Timing Editor & Audio Transient Quantize",
+            "1-Click Track Freeze/Unfreeze & Master Bus A/B Reference Matcher",
+            "iOS CoreAudio/CoreML/ORT Native Plugins & Real-Gear Pack Organizer"
+          ]
         }
       ],
-      "sha256Full": "61861ad27c3224ffe1944a41404ab85c790a7c2d0124904933c11b2b2ac3ae93"
+      "sha256Full": "8e2a9dc4430d4446ff48405c6a3d23ed105912093d8035afb4a2f728fc5e9d4a"
     },
     "SOUNDFORGE_EQ": {
       "version": "1.0.0",
@@ -3915,8 +3923,8 @@
       "retiredNote": "SoundForge EQ has been rebranded to LuthierEQ (/luthiereq/).",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierEQ-v1.0.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#luthiereq",
-      "sha256": "e772fde8796c",
-      "sizeMb": "3.52",
+      "sha256": "6a4226aee401",
+      "sizeMb": "3.54",
       "releaseSeq": 1,
       "androidVersionCode": 1,
       "swBuild": 2,
@@ -3942,22 +3950,21 @@
           ]
         }
       ],
-      "sha256Full": "e772fde8796c1b93e6ff5340af77adf280663a2ffb5c466f0c1dc8c73c9b7572"
+      "sha256Full": "6a4226aee401538582ad3971a105b1c95c407cb519b9366a859e0c436a75e86f"
     },
     "LUTHIER_EQ": {
       "version": "1.0.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierEQ-v1.0.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#luthiereq",
-      "sha256": "e772fde8796c",
-      "sizeMb": "3.52",
-      "releaseSeq": 11,
-      "androidVersionCode": 9,
-      "swBuild": 13,
-      "updatedAt": "2026-12-28T08:07:02Z",
+      "sha256": "6a4226aee401",
+      "sizeMb": "3.54",
+      "releaseSeq": 12,
+      "androidVersionCode": 10,
+      "swBuild": 14,
+      "updatedAt": "2026-12-28T19:02:12Z",
       "whatsNew": [
-        "Hardened Service Worker with Atomic Precache & HTTP 503 Fallback — Upgraded Service Worker (v13) with atomic precache, stale-proof SWR cache hygiene, and clean HTTP 503 offline fallback responses.",
-        "Immediate FGS Promotion & Off-Main-Thread SuitePrefsSync — Promoted Android 12–16 Foreground Service immediately on launch and moved SuitePrefsSync onto a dedicated off-main-thread executor.",
-        "Studio Brass Crimson WCAG AA Contrast Fix — Adjusted studio-brass --crimson accent contrast across active indicators and alerts to pass WCAG AA readability thresholds."
+        "402 Calibrated AutoEQ Profiles & Windows EqualizerAPO / Peace .txt Export",
+        "iOS Capacitor Native Scaffold & Standalone Desktop .VST3/.CLAP Plugin"
       ],
       "releaseHistory": [
         {
@@ -4102,41 +4109,40 @@
             "Immediate FGS Promotion & Off-Main-Thread SuitePrefsSync — Promoted Android 12–16 Foreground Service immediately on launch and moved SuitePrefsSync onto a dedicated off-main-thread executor.",
             "Studio Brass Crimson WCAG AA Contrast Fix — Adjusted studio-brass --crimson accent contrast across active indicators and alerts to pass WCAG AA readability thresholds."
           ]
+        },
+        {
+          "seq": 12,
+          "androidVersionCode": 10,
+          "swBuild": 14,
+          "sha256": "6a4226aee401",
+          "sha256Full": "6a4226aee401538582ad3971a105b1c95c407cb519b9366a859e0c436a75e86f",
+          "sizeMb": "3.54",
+          "updatedAt": "2026-12-28T19:02:12Z",
+          "notes": [
+            "402 Calibrated AutoEQ Profiles & Windows EqualizerAPO / Peace .txt Export",
+            "iOS Capacitor Native Scaffold & Standalone Desktop .VST3/.CLAP Plugin"
+          ]
         }
       ],
-      "sha256Full": "e772fde8796c1b93e6ff5340af77adf280663a2ffb5c466f0c1dc8c73c9b7572"
+      "sha256Full": "6a4226aee401538582ad3971a105b1c95c407cb519b9366a859e0c436a75e86f"
     }
   },
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 104,
+      "seq": 105,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "344492f8a5eb",
-      "sizeMb": "111.80",
-      "updatedAt": "2026-12-28T15:50:12Z",
+      "sha256": "33c85494dd11",
+      "sizeMb": "112.05",
+      "updatedAt": "2026-12-28T19:02:12Z",
       "notes": [
-        "DirectML-Safe Meta HTDemucs-6s FP16 & 28.12 MB QDQ-INT8 + 48 kHz Kaiser Resampling",
-        "1-Click 🥁 4 Drums Kit Sub-Splitter, Fast/Studio HQ & Off-Thread ORT Worker + Cache",
-        "Multi-Take Swipe Comping, Pre-Roll Auto-Punch & Real-Time VST3/CLAP + MIDI Learn",
-        "Hardened Real-Gear Capture, CUDA Cab-Stripper & 1-Click Blind ABX Export"
+        "Native Win32 GUIs for ForgeGrain, ToneForge & Standalone LuthierEQ (.VST3/.CLAP)",
+        "ForgeTune Pitch/Timing Editor, Transient Quantize, Track Freeze & Master Ref A/B",
+        "iOS CoreAudio, CoreML & ONNX Runtime Capacitor Plugins Across 4 Suite Apps",
+        "7-Day Song Coach, Real-Gear Pack Organizer, 3D CNC Collet Sim & 402 AutoEQ + EqAPO"
       ],
       "releaseHistory": [
-        {
-          "seq": 55,
-          "version": "1.1.0",
-          "sha256": "c591b29613a9",
-          "sizeMb": "92.63",
-          "updatedAt": "2026-12-16T14:38:35Z",
-          "notes": [
-            "Multi-Track Clip Alignment Across BPM Changes — Changing BPM (e.g., 112 → 220 → 112) and moving clips back into alignment now stays tightly synchronized across all tracks and the real-time AudioWorklet engine.",
-            "Wire Polar 5-device Pro keys, Desktop/Web checkout, Store compliance, Privacy Policy & zero-bias handoff codes",
-            "Real-Time 3-Stem Audition Mixer, Live Tempo & Fixed Chord Layout",
-            "Independent Amp A & Amp B Power + Tube Standby",
-            "Single-Instance Window Lock Prevents Duplicate Audio Windows"
-          ]
-        },
         {
           "seq": 56,
           "version": "1.1.0",
@@ -4855,191 +4861,43 @@
             "Multi-Take Swipe Comping, Pre-Roll Auto-Punch & Real-Time VST3/CLAP + MIDI Learn",
             "Hardened Real-Gear Capture, CUDA Cab-Stripper & 1-Click Blind ABX Export"
           ]
+        },
+        {
+          "seq": 105,
+          "version": "1.1.0",
+          "sha256": "33c85494dd11",
+          "sha256Full": "33c85494dd115ea890eca5ad90fc8d777c6de9357a102fe5dc426934bee5d7b7",
+          "sizeMb": "112.05",
+          "updatedAt": "2026-12-28T19:02:12Z",
+          "notes": [
+            "Native Win32 GUIs for ForgeGrain, ToneForge & Standalone LuthierEQ (.VST3/.CLAP)",
+            "ForgeTune Pitch/Timing Editor, Transient Quantize, Track Freeze & Master Ref A/B",
+            "iOS CoreAudio, CoreML & ONNX Runtime Capacitor Plugins Across 4 Suite Apps",
+            "7-Day Song Coach, Real-Gear Pack Organizer, 3D CNC Collet Sim & 402 AutoEQ + EqAPO"
+          ]
         }
       ],
-      "sha256Full": "344492f8a5eb5231bab93d7e73a70a86c56fed8042076695e892225512eac36f"
+      "sha256Full": "33c85494dd115ea890eca5ad90fc8d777c6de9357a102fe5dc426934bee5d7b7"
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-28T18:31:35Z",
-    "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "🆕 STAGED WAVE — NATIVE VST3/CLAP GUIs, FORGETUNE & TRACK FREEZE, iOS COREAUDIO/ORT, 7-DAY SONG COACH & 402 AUTOEQ",
-    "summary": "Tracks 5–8 complete across the entire LuthierLabs Suite: Native Win32 Studio Brass GUIs for ForgeGrain, ToneForge (.NAM/39 DynaCab browser + Dark/Vellum theme), and standalone LuthierLabs-LuthierEQ (.VST3/.CLAP); ForgeTune TD-PSOLA pitch/timing editor, Audio Transient Quantize, 1-click Track Freeze & BS.1770-4 Master Reference A/B Matcher; iOS CoreAudio/CoreML/ORT native Capacitor plugins across all 4 apps; FretForge 7-Day Song Coach, ToneForge Real-Gear Pack Organizer, GuitarForge 3D CNC Toolpath Playback & Collet Collision Sim, and LuthierEQ 402 AutoEQ profiles + EqualizerAPO export.",
-    "latestHighlights": [
-      {
-        "tag": "VST3 / CLAP GUIS",
-        "title": "Native Win32 GUIs for ForgeGrain, ToneForge & Standalone LuthierEQ (.VST3/.CLAP)",
-        "detail": "Shipped zero-dependency Win32 Studio Brass plugin GUIs: ForgeGrain 64-voice granular playheads & XY pad, ToneForge Dark/Vellum theme + .NAM/39 DynaCab browser, and brand-new standalone LuthierLabs-LuthierEQ (.VST3/.CLAP) with 15-band RBJ EQ, 16k UPOLS Room FIR & True-Peak limiter."
-      },
-      {
-        "tag": "LLABSSTUDIO PRO",
-        "title": "ForgeTune Pitch/Timing Editor, Transient Quantize, Track Freeze & Master Ref A/B",
-        "detail": "Added TD-PSOLA pitch/formant & timing warp editor (ForgeTune), transient-slicing audio quantize, 1-click non-destructive Track Freeze/Unfreeze, and a Master Bus A/B Reference Matcher with BS.1770-4 integrated LUFS auto-gain and 32-band overlay spectrum."
-      },
-      {
-        "tag": "iOS NATIVE BRIDGES",
-        "title": "iOS CoreAudio, CoreML & ONNX Runtime Capacitor Plugins Across 4 Suite Apps",
-        "detail": "Wired production Swift + Obj-C++17 Capacitor bridges (NativeAmpPlugin, NativeCaptureBridge, NativeOnnxPlugin, LuthierEqPlugin) with AUv3/CoreAudio DSP, onnxruntime-c Podfile setup, PrivacyInfo.xcprivacy, and Xcode project wiring."
-      },
-      {
-        "tag": "SUITE CAPSTONES",
-        "title": "7-Day Song Coach, Real-Gear Pack Organizer, 3D CNC Collet Sim & 402 AutoEQ + EqAPO",
-        "detail": "FretForge 7-Day Song Mastery Planner with 4-section speed-ladder progression, ToneForge Real-Gear Pack Organizer & ABX scorecard history, GuitarForge 3D CNC toolpath playback with ER-collet collision detection, and LuthierEQ expanded to 402 calibrated AutoEQ profiles + Windows EqualizerAPO .txt export."
-      }
-    ],
-    "totalItems": 12,
-    "apps": {
-      "TONEFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "059c910",
-            "dateIso": "2026-12-28T11:30:46-07:00",
-            "subject": "Tracks 5-8: Native Win32 ForgeGrain/ToneForge/LuthierEQ VST3+CLAP GUIs, ForgeTune/Freeze/Ref-AB, iOS native plugins & Real-Gear Packs"
-          }
-        ],
-        "publishedSwBuild": 621,
-        "targetSwBuild": 622,
-        "updatedAt": "2026-12-28T11:30:46-07:00",
-        "items": [
-          {
-            "tag": "NATIVE PLUGINS",
-            "title": "Native Win32 GUIs for ToneForge, ForgeGrain & Standalone LuthierEQ (.VST3/.CLAP)",
-            "detail": "Added Dark/Vellum theme toggle + built-in .NAM/.NAMB-HD v2 & 39-Cab DynaCab browser to ToneForgeStudio, native 64-voice playhead/XY GUI to LuthierLabs-ForgeGrain, and standalone LuthierLabs-LuthierEQ (.VST3/.CLAP) mastering plugin."
-          },
-          {
-            "tag": "GEAR PACKS & PRO DAW",
-            "title": "Real-Gear Pack Organizer, ABX Scorecard & ForgeTune/Freeze/Ref-AB Parity",
-            "detail": "Organize captured real-amp and pedal rigs into shareable packs with ABX listening history in Hardware Capture Studio, plus full parity with ForgeTune, Track Freeze, Transient Quantize, and Master Reference A/B."
-          },
-          {
-            "tag": "iOS NATIVE",
-            "title": "iOS CoreAudio, CoreML & ONNX Runtime Capacitor Plugins",
-            "detail": "Added Swift + Obj-C++17 NativeAmpPlugin, NativeCaptureBridge, and NativeOnnxPlugin bridges with CocoaPods onnxruntime-c, PrivacyInfo.xcprivacy, and Xcode project configuration."
-          }
-        ]
-      },
-      "FRETFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "36e500e",
-            "dateIso": "2026-12-28T11:30:44-07:00",
-            "subject": "Tracks 7-8: Learn a Song in 7 Days speed-ladder coach & iOS CoreAudio/CoreML/ORT native plugins"
-          }
-        ],
-        "publishedSwBuild": 227,
-        "targetSwBuild": 228,
-        "updatedAt": "2026-12-28T11:30:44-07:00",
-        "items": [
-          {
-            "tag": "7-DAY SONG COACH",
-            "title": "Learn a Song in 7 Days Guided Speed-Ladder Practice Planner",
-            "detail": "Automatically splits any dropped .MP3/.WAV song into 4 difficulty-graded sections with a structured 7-day mastery schedule (55% -> 100% WSOLA speed-ladder progression) persisted in gt_seven_day_coach_v1."
-          },
-          {
-            "tag": "iOS NATIVE",
-            "title": "iOS CoreAudio & ONNX Runtime Native Capacitor Plugins",
-            "detail": "Added Swift + Obj-C++17 NativeAmpPlugin and NativeOnnxPlugin bridges with onnxruntime-c Podfile integration and PrivacyInfo.xcprivacy for low-latency iOS amp modeling and stem/pitch inference."
-          }
-        ]
-      },
-      "GUITARFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "b109ffb",
-            "dateIso": "2026-12-28T11:30:50-07:00",
-            "subject": "Tracks 5-8: 3D CNC toolpath playback & ER-collet clearance sim, LuthierEQ VST3/CLAP bundler & TODO completion"
-          }
-        ],
-        "publishedSwBuild": 920,
-        "targetSwBuild": 921,
-        "updatedAt": "2026-12-28T11:30:50-07:00",
-        "items": [
-          {
-            "tag": "3D CNC SIMULATOR",
-            "title": "3D CNC Toolpath Playback & Real-Time ER-Collet Clearance Simulator",
-            "detail": "Step, scrub, and play G-code toolpaths live in the WebGL2 3D PBR viewport (#ll-cnc-collet-sim-btn) with spindle/ER-collet/nut geometry collision detection against body pockets and clamping fixtures."
-          },
-          {
-            "tag": "SUITE BUNDLER",
-            "title": "Standalone LuthierLabs-LuthierEQ (.VST3/.CLAP) Packaged in Desktop & Plugin Releases",
-            "detail": "Updated local Suite build & NSIS installer pipeline to compile, self-test, and bundle ToneForgeStudio, LuthierLabs-ForgeGrain, and standalone LuthierLabs-LuthierEQ (.VST3/.CLAP) alongside the 5-App Desktop shell."
-          }
-        ]
-      },
-      "LLABS_STUDIO": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "bc51147",
-            "dateIso": "2026-12-28T11:30:42-07:00",
-            "subject": "Tracks 6-8: ForgeTune pitch/timing, Transient Quantize, Track Freeze, Master Ref A/B, iOS native plugins & Real-Gear Packs"
-          }
-        ],
-        "publishedSwBuild": 73,
-        "targetSwBuild": 74,
-        "updatedAt": "2026-12-28T11:30:42-07:00",
-        "items": [
-          {
-            "tag": "FORGETUNE & QUANTIZE",
-            "title": "ForgeTune TD-PSOLA Pitch/Timing Editor & Audio Transient Quantize",
-            "detail": "Edit vocal and lead instrument note blobs with formant-preserving TD-PSOLA pitch correction and timing nudges (#ll-ws-forgetune-modal), plus grid-snapping Audio Transient Quantize with full Undo support."
-          },
-          {
-            "tag": "FREEZE & REF A/B",
-            "title": "1-Click Track Freeze/Unfreeze & Master Bus A/B Reference Matcher",
-            "detail": "Bounce heavy amp/FX chains to CPU-free frozen stems with instant Unfreeze (.ll-tcp-freeze-btn) and loudness-match reference tracks on the Master Bus with BS.1770-4 LUFS metering and 32-band spectrum comparison."
-          },
-          {
-            "tag": "iOS & GEAR PACKS",
-            "title": "iOS CoreAudio/CoreML/ORT Native Plugins & Real-Gear Pack Organizer",
-            "detail": "Added production Swift/Obj-C++17 Capacitor bridges (NativeAmp, NativeCapture, NativeOnnx) for iOS hardware parity alongside Real-Gear Pack tagging, bundle export, and ABX scorecard tracking."
-          }
-        ]
-      },
-      "LUTHIER_EQ": {
-        "commitsAhead": 2,
-        "commits": [
-          {
-            "hash": "bacd3b2",
-            "dateIso": "2026-12-28T11:30:52-07:00",
-            "subject": "Bump sw.js to luthiereq-v14, sync www mirror & update GEMINI.md for Track 8D release"
-          },
-          {
-            "hash": "2d48f37",
-            "dateIso": "2026-12-28T09:13:34-07:00",
-            "subject": "Initial commit: LuthierEQ Adaptive Studio EQ (402 AutoEQ models, EqualizerAPO export, 16k Room FIR, Capacitor Android + iOS)"
-          }
-        ],
-        "publishedSwBuild": 13,
-        "targetSwBuild": 14,
-        "updatedAt": "2026-12-28T11:30:52-07:00",
-        "items": [
-          {
-            "tag": "402 AUTOEQ & EQAPO",
-            "title": "402 Calibrated AutoEQ Profiles & Windows EqualizerAPO / Peace .txt Export",
-            "detail": "Expanded the offline headphone/IEM/monitor database from 49 to 402 calibrated AutoEQ profiles across 6 categories with sub-millisecond search and 1-click Windows EqualizerAPO / Peace .txt filter export (#sf-export-eqapo-btn)."
-          },
-          {
-            "tag": "iOS & VST3/CLAP",
-            "title": "iOS Capacitor Native Scaffold & Standalone Desktop .VST3/.CLAP Plugin",
-            "detail": "Added complete iOS Capacitor scaffold (LuthierEqPlugin.swift, PrivacyInfo.xcprivacy) and shipped standalone LuthierLabs-LuthierEQ (.VST3/.CLAP) with 15-band RBJ EQ, 16k UPOLS Room FIR, and True-Peak limiter."
-          }
-        ]
-      }
-    }
+    "updatedAt": "2026-12-28T19:02:14Z",
+    "releaseWindow": "Up to Date — All Verified Changes Published",
+    "highlightsTitle": "All verified updates are live in the current published Suite wave.",
+    "summary": "No unbuilt staged updates pending.",
+    "latestHighlights": [],
+    "totalItems": 0,
+    "apps": {}
   },
   "plugins": {
     "win": {
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "b038ab886a79",
-      "sha256Full": "b038ab886a7904bedfdf2a1a7f665fcdcd5bccb970b77529a0c1c32435ae8b53",
-      "sizeMb": "0.79",
-      "updatedAt": "2026-12-28T15:50:12Z"
+      "sha256": "c44cc14e72e8",
+      "sha256Full": "c44cc14e72e867287e6ec506e47058a54c4e8717deaf01780b995169a7c6e794",
+      "sizeMb": "1.04",
+      "updatedAt": "2026-12-28T19:02:12Z"
     },
     "mac": {
       "version": "2.1.0",
