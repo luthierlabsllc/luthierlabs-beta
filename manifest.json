@@ -1,26 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-28T08:07:02Z",
+  "updatedAt": "2026-12-28T10:27:10Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "14549707bce5",
+      "sha256": "d68e25e40ba9",
       "sizeMb": "9.80",
       "releaseHistory": [
-        {
-          "seq": 82,
-          "androidVersionCode": 2194,
-          "swBuild": 868,
-          "sha256": "620b86af84e1",
-          "sizeMb": "9.10",
-          "updatedAt": "2026-12-15T23:51:45Z",
-          "notes": [
-            "GuitarForge CAD & Photo Tracer: Undo/Auto-Align/F-Hole Mirror, Brand-Free Carved Tops, Multi-Point Marquee, Mouse/Pen Gestures, Box Round-Off + 4x Loupe & Auto-Center Photo Leveling"
-          ]
-        },
         {
           "seq": 83,
           "androidVersionCode": 2195,
@@ -673,40 +662,38 @@
             "19 ModalStack Escape Modals & Desktop/VST SR Hardening — Wired 19 fullscreen modals to ModalStack Escape dismissal and hardened the Desktop live-pillar updater, AI sidecar, and VST sample-rate handling.",
             "Android Bench Lab Guards & iOS App Store Compliance — Added Android Bench Lab CAMERA, VIBRATE, and savePdf guards plus iOS App Store LaunchScreen and BLE-MIDI plist compliance."
           ]
+        },
+        {
+          "seq": 132,
+          "androidVersionCode": 2247,
+          "swBuild": 919,
+          "sha256": "d68e25e40ba9",
+          "sha256Full": "d68e25e40ba961350c30adc90e7e4ad3b159e83be229d0804281bfaae91d193f",
+          "sizeMb": "9.80",
+          "updatedAt": "2026-12-28T10:27:10Z",
+          "notes": [
+            "/pedalcapture Command & Zoom AMS-24/22/44 Hi-Z — Added /pedalcapture to the Suite Omnibox alongside automatic Zoom AMS-24/22/44 USB Hi-Z detection (+10.5 dBu law trim) and guided setup checklist.",
+            "condSize=1..8 Multi-Variant Pedal Capture & MOD_LFO_DRIFT — Upgraded Desktop CUDA/Sidecar for 1–8 axis pedal capture, multi-variant sibling .namb2 packs, pedal_photo staging, MOD_LFO_DRIFT, and ASAR packaging."
+          ]
         }
       ],
-      "releaseSeq": 131,
-      "androidVersionCode": 2246,
-      "swBuild": 918,
-      "updatedAt": "2026-12-28T08:07:02Z",
+      "releaseSeq": 132,
+      "androidVersionCode": 2247,
+      "swBuild": 919,
+      "updatedAt": "2026-12-28T10:27:10Z",
       "whatsNew": [
-        "Native ONNX FP16/ASan Safety & CAD Finite/OOM Guards — Fixed native ONNX FP16 carry and stereo STFT/ASan safety alongside CAD wrapAngle, PSD 16MP OOM, STL, and VCarve finite guards.",
-        "19 ModalStack Escape Modals & Desktop/VST SR Hardening — Wired 19 fullscreen modals to ModalStack Escape dismissal and hardened the Desktop live-pillar updater, AI sidecar, and VST sample-rate handling.",
-        "Android Bench Lab Guards & iOS App Store Compliance — Added Android Bench Lab CAMERA, VIBRATE, and savePdf guards plus iOS App Store LaunchScreen and BLE-MIDI plist compliance."
+        "/pedalcapture Command & Zoom AMS-24/22/44 Hi-Z — Added /pedalcapture to the Suite Omnibox alongside automatic Zoom AMS-24/22/44 USB Hi-Z detection (+10.5 dBu law trim) and guided setup checklist.",
+        "condSize=1..8 Multi-Variant Pedal Capture & MOD_LFO_DRIFT — Upgraded Desktop CUDA/Sidecar for 1–8 axis pedal capture, multi-variant sibling .namb2 packs, pedal_photo staging, MOD_LFO_DRIFT, and ASAR packaging."
       ],
-      "sha256Full": "14549707bce57d706d3993ba2f155d54f45c2acaf5bd097488c90daaa30dd543"
+      "sha256Full": "d68e25e40ba961350c30adc90e7e4ad3b159e83be229d0804281bfaae91d193f"
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "cbd026047a44",
-      "sizeMb": "17.34",
+      "sha256": "32b78091ceeb",
+      "sizeMb": "17.47",
       "releaseHistory": [
-        {
-          "seq": 66,
-          "androidVersionCode": 2114,
-          "swBuild": 569,
-          "sha256": "6406b4bcc4a7",
-          "sizeMb": "13.10",
-          "updatedAt": "2026-12-16T14:38:35Z",
-          "notes": [
-            "Independent Amp A & Amp B Power + Tube Standby",
-            "RVB ’63 Spring Live Sync & Instant <2 ms Toggle Response",
-            "Real-Time 3-Stem Mixer, Live Tempo & Fixed Chord Grid",
-            "Cross-Window Audio Mutex & DAW BPM Clip Sync — Prevents simultaneous playback across duplicate windows and keeps multi-track clips aligned cleanly when changing project BPM."
-          ]
-        },
         {
           "seq": 67,
           "androidVersionCode": 2115,
@@ -1380,37 +1367,40 @@
             "75-Slot Rig Bank Protection, Wiring Check Fix & Stage ModalStack — Protected all 75 Rig Bank slots from overwrite edge cases, fixed Quick Wiring Check resource leaks, and wired Stage Mode to ModalStack Escape.",
             "Android Field Capture LAN/JNI Hardening & iOS Compliance — Hardened the Android Field Capture LAN bridge, onStop lifecycle, and AAudio JNI paths alongside iOS LaunchScreen and BLE-MIDI compliance."
           ]
+        },
+        {
+          "seq": 116,
+          "androidVersionCode": 2170,
+          "swBuild": 620,
+          "sha256": "32b78091ceeb",
+          "sha256Full": "32b78091ceebee1e43950bdca3db9ec8cbae22704c14f3a801bb226e27ee270b",
+          "sizeMb": "17.47",
+          "updatedAt": "2026-12-28T10:27:10Z",
+          "notes": [
+            "Dedicated Pedal Capture Studio (/pedalcapture) — Guided PEDAL_DIRECT walkthrough with adaptive 1–6 knob templates, 1–4 discrete Mode Variants (Si/Ge/LED), and MOD_LFO_DRIFT Field Doctor.",
+            "Series Pre-Amp Neural Pedal Slot (NEURAL_STOMP) — Runs in series ahead of Amp A/B across offline, WebAudio WASM SIMD128 & C++17 VST3/CLAP with 5 ms click-free bypass/variant xfade and Clean Blend.",
+            "Dual-Mode Photo-to-2.5D & Photo-Faceplate Designer — Instant 2.5D skeuomorphic generation or <=40 KB offline Photo-Faceplate hybrid cards from a photo, plus Zoom AMS-24/22/44 Hi-Z auto-detection."
+          ]
         }
       ],
-      "releaseSeq": 115,
-      "androidVersionCode": 2169,
-      "swBuild": 619,
-      "updatedAt": "2026-12-28T08:07:02Z",
+      "releaseSeq": 116,
+      "androidVersionCode": 2170,
+      "swBuild": 620,
+      "updatedAt": "2026-12-28T10:27:10Z",
       "whatsNew": [
-        "VST3/CLAP Denormal Flush & AVX2 GCC-PHAT Fix — Added VST3/CLAP NaN/denormal flush (eliminating 1.62x idle CPU spikes & Zuul tail gating) and fixed AVX2 polarity-inverted GCC-PHAT alignment.",
-        "75-Slot Rig Bank Protection, Wiring Check Fix & Stage ModalStack — Protected all 75 Rig Bank slots from overwrite edge cases, fixed Quick Wiring Check resource leaks, and wired Stage Mode to ModalStack Escape.",
-        "Android Field Capture LAN/JNI Hardening & iOS Compliance — Hardened the Android Field Capture LAN bridge, onStop lifecycle, and AAudio JNI paths alongside iOS LaunchScreen and BLE-MIDI compliance."
+        "Dedicated Pedal Capture Studio (/pedalcapture) — Guided PEDAL_DIRECT walkthrough with adaptive 1–6 knob templates, 1–4 discrete Mode Variants (Si/Ge/LED), and MOD_LFO_DRIFT Field Doctor.",
+        "Series Pre-Amp Neural Pedal Slot (NEURAL_STOMP) — Runs in series ahead of Amp A/B across offline, WebAudio WASM SIMD128 & C++17 VST3/CLAP with 5 ms click-free bypass/variant xfade and Clean Blend.",
+        "Dual-Mode Photo-to-2.5D & Photo-Faceplate Designer — Instant 2.5D skeuomorphic generation or <=40 KB offline Photo-Faceplate hybrid cards from a photo, plus Zoom AMS-24/22/44 Hi-Z auto-detection."
       ],
-      "sha256Full": "cbd026047a4410dafd6e61eeb216e862dd851aa939121beb9c6b882aa57e7acf"
+      "sha256Full": "32b78091ceebee1e43950bdca3db9ec8cbae22704c14f3a801bb226e27ee270b"
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "79ff78189cb1",
-      "sizeMb": "15.96",
+      "sha256": "d30668aeafac",
+      "sizeMb": "15.98",
       "releaseHistory": [
-        {
-          "seq": 67,
-          "androidVersionCode": 2137,
-          "swBuild": 175,
-          "sha256": "d54e4096e6d1",
-          "sizeMb": "12.67",
-          "updatedAt": "2026-12-15T23:51:45Z",
-          "notes": [
-            "Sync shared quartet-design-system brand-free carved-top preset labels"
-          ]
-        },
         {
           "seq": 68,
           "androidVersionCode": 2138,
@@ -2051,37 +2041,36 @@
             "Boss Ladder SVG XSS Escape & Academy VELLUM AA Contrast — Escaped Boss Ladder SVG strings against XSS and improved VELLUM WCAG AA contrast across Academy Bend Coach and Scales views.",
             "DrumForge, SongHero, JamRoom, ProgressVault & Biomech Hardening — Hardened DrumForge, Song-to-Highway Hero, Jam Room, Progress Vault, and Optical Biomech coaches against edge-case state and math faults."
           ]
+        },
+        {
+          "seq": 117,
+          "androidVersionCode": 2194,
+          "swBuild": 226,
+          "sha256": "d30668aeafac",
+          "sha256Full": "d30668aeafacf69a5a1d8d608febf18ee7f01800b0450e1c71bbe0332b9d3f4d",
+          "sizeMb": "15.98",
+          "updatedAt": "2026-12-28T10:27:10Z",
+          "notes": [
+            "Zoom AMS-24/22/44 Hi-Z Auto-Detection & VELLUM Polish — Added Zoom AMS-24/22/44 USB Hi-Z calibration & hardware setup checklist (LLIO1_), Quartet VELLUM contrast polish, and C++17 Neural Pedal header parity."
+          ]
         }
       ],
-      "releaseSeq": 116,
-      "androidVersionCode": 2193,
-      "swBuild": 225,
-      "updatedAt": "2026-12-28T08:07:02Z",
+      "releaseSeq": 117,
+      "androidVersionCode": 2194,
+      "swBuild": 226,
+      "updatedAt": "2026-12-28T10:27:10Z",
       "whatsNew": [
-        "Ear Gym & Score Composer AudioContext Recovery + WAV Hardening — Fixed closed-AudioContext recovery in Ear Gym and Score Composer, WAV data-before-fmt/NaN decoding, and shared AudioContext pooling.",
-        "Boss Ladder SVG XSS Escape & Academy VELLUM AA Contrast — Escaped Boss Ladder SVG strings against XSS and improved VELLUM WCAG AA contrast across Academy Bend Coach and Scales views.",
-        "DrumForge, SongHero, JamRoom, ProgressVault & Biomech Hardening — Hardened DrumForge, Song-to-Highway Hero, Jam Room, Progress Vault, and Optical Biomech coaches against edge-case state and math faults."
+        "Zoom AMS-24/22/44 Hi-Z Auto-Detection & VELLUM Polish — Added Zoom AMS-24/22/44 USB Hi-Z calibration & hardware setup checklist (LLIO1_), Quartet VELLUM contrast polish, and C++17 Neural Pedal header parity."
       ],
-      "sha256Full": "79ff78189cb1f789ee03e78fbd6a48b793b4f43f92dc5a069d09fe5e15841ae4"
+      "sha256Full": "d30668aeafacf69a5a1d8d608febf18ee7f01800b0450e1c71bbe0332b9d3f4d"
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "203144fd9bae",
-      "sizeMb": "13.48",
+      "sha256": "02563cc4f16a",
+      "sizeMb": "13.49",
       "releaseHistory": [
-        {
-          "seq": 59,
-          "androidVersionCode": 2120,
-          "swBuild": 132,
-          "sha256": "f494ab6e4823",
-          "sizeMb": "12.49",
-          "updatedAt": "2026-12-15T09:29:08Z",
-          "notes": [
-            "Auto-release native AAudio & WebAudio mic on Android onStop/background"
-          ]
-        },
         {
           "seq": 60,
           "androidVersionCode": 2121,
@@ -2694,18 +2683,28 @@
             "playLockChime & midiToFreq Finite Safety Guards — Added finite input and frequency guards to playLockChime and midiToFreq to prevent non-finite audio scheduling faults.",
             "Android VIBRATE/savePdf/Billing Fixes & iOS Plist Compliance — Fixed Android VIBRATE permission, savePdf guards, StoreBilling, and BetaApkUpdater, plus iOS LaunchScreen, BLE-MIDI, and camera plist compliance."
           ]
+        },
+        {
+          "seq": 109,
+          "androidVersionCode": 2178,
+          "swBuild": 182,
+          "sha256": "02563cc4f16a",
+          "sha256Full": "02563cc4f16a539f608a4ce578d080d6e393beb41c76243c2400acc70d114961",
+          "sizeMb": "13.49",
+          "updatedAt": "2026-12-28T10:27:10Z",
+          "notes": [
+            "Zoom AMS-24/22/44 Hi-Z Auto-Detection & VELLUM Polish — Added Zoom AMS-24/22/44 USB Hi-Z calibration & hardware setup checklist (LLIO1_), Quartet VELLUM contrast polish, and C++17 Neural Pedal header parity."
+          ]
         }
       ],
-      "releaseSeq": 108,
-      "androidVersionCode": 2177,
-      "swBuild": 181,
-      "updatedAt": "2026-12-28T08:07:02Z",
+      "releaseSeq": 109,
+      "androidVersionCode": 2178,
+      "swBuild": 182,
+      "updatedAt": "2026-12-28T10:27:10Z",
       "whatsNew": [
-        "Contact Vibro & Virtual Plek VELLUM AA + Dark Buzz/Setup CTAs — Upgraded Contact Vibro and Virtual Plek to VELLUM WCAG AA contrast and refined dark CTA contrast in Buzz Heatmap and Setup Scan.",
-        "playLockChime & midiToFreq Finite Safety Guards — Added finite input and frequency guards to playLockChime and midiToFreq to prevent non-finite audio scheduling faults.",
-        "Android VIBRATE/savePdf/Billing Fixes & iOS Plist Compliance — Fixed Android VIBRATE permission, savePdf guards, StoreBilling, and BetaApkUpdater, plus iOS LaunchScreen, BLE-MIDI, and camera plist compliance."
+        "Zoom AMS-24/22/44 Hi-Z Auto-Detection & VELLUM Polish — Added Zoom AMS-24/22/44 USB Hi-Z calibration & hardware setup checklist (LLIO1_), Quartet VELLUM contrast polish, and C++17 Neural Pedal header parity."
       ],
-      "sha256Full": "203144fd9bae8719891074ece1879438020b8fe363bb359610049327e8fd6439"
+      "sha256Full": "02563cc4f16a539f608a4ce578d080d6e393beb41c76243c2400acc70d114961"
     },
     "EARFORGE": {
       "version": "1.1.0",
@@ -2714,9 +2713,9 @@
       "retiredNote": "EarForge now lives inside FretForge as the Ear Gym.",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "79ff78189cb1",
-      "sha256Full": "79ff78189cb1f789ee03e78fbd6a48b793b4f43f92dc5a069d09fe5e15841ae4",
-      "sizeMb": "15.96",
+      "sha256": "d30668aeafac",
+      "sha256Full": "d30668aeafacf69a5a1d8d608febf18ee7f01800b0450e1c71bbe0332b9d3f4d",
+      "sizeMb": "15.98",
       "releaseHistory": [
         {
           "seq": 1,
@@ -3234,31 +3233,18 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "f308b7b98162",
-      "sizeMb": "18.16",
-      "releaseSeq": 68,
-      "androidVersionCode": 2079,
-      "swBuild": 71,
-      "updatedAt": "2026-12-28T08:07:02Z",
+      "sha256": "572031576c46",
+      "sizeMb": "18.29",
+      "releaseSeq": 69,
+      "androidVersionCode": 2080,
+      "swBuild": 72,
+      "updatedAt": "2026-12-28T10:27:10Z",
       "whatsNew": [
-        "Piano Roll, DAW Superpowers, SMPTE & Media Video Finite Guards — Added strict finite-math and timing guards across Piano Roll, DAW Superpowers, SMPTE timecode paths, and Media Video sync.",
-        "Stage Mode ModalStack Escape & VELLUM WCAG AA Contrast — Wired Stage Mode to ModalStack Escape and upgraded Render Matrix and Mix-Guard styling to meet VELLUM WCAG AA contrast.",
-        "Android Field Capture, StoreBilling/Updater & iOS Compliance — Hardened Android Field Capture LAN/onStop/JNI, StoreBilling, and BetaApkUpdater alongside iOS LaunchScreen and BLE-MIDI compliance."
+        "Dedicated Pedal Capture Studio (/pedalcapture) — Guided PEDAL_DIRECT walkthrough with adaptive 1–6 knob templates, 1–4 discrete Mode Variants (Si/Ge/LED), and MOD_LFO_DRIFT Field Doctor.",
+        "Series Pre-Amp Neural Pedal Slot (NEURAL_STOMP) — Runs in series ahead of Amp A/B across offline, WebAudio WASM SIMD128 & C++17 VST3/CLAP with 5 ms click-free bypass/variant xfade and Clean Blend.",
+        "Dual-Mode Photo-to-2.5D & Photo-Faceplate Designer — Instant 2.5D skeuomorphic generation or <=40 KB offline Photo-Faceplate hybrid cards from a photo, plus Zoom AMS-24/22/44 Hi-Z auto-detection."
       ],
       "releaseHistory": [
-        {
-          "seq": 19,
-          "androidVersionCode": 2023,
-          "swBuild": 21,
-          "sha256": "9c4e825ac435",
-          "sizeMb": "13.91",
-          "updatedAt": "2026-12-16T14:38:35Z",
-          "notes": [
-            "Multi-Track Clip Alignment Across BPM Changes — Changing BPM (e.g., 112 → 220 → 112) and moving clips back into alignment now stays tightly synchronized across all tracks and the real-time AudioWorklet engine.",
-            "Independent Amp A & Amp B Power + Tube Standby",
-            "RVB ’63 Spring Live Sync, Live Song-Sketcher Mixer & Audio Mutex"
-          ]
-        },
         {
           "seq": 20,
           "androidVersionCode": 2024,
@@ -3902,9 +3888,23 @@
             "Stage Mode ModalStack Escape & VELLUM WCAG AA Contrast — Wired Stage Mode to ModalStack Escape and upgraded Render Matrix and Mix-Guard styling to meet VELLUM WCAG AA contrast.",
             "Android Field Capture, StoreBilling/Updater & iOS Compliance — Hardened Android Field Capture LAN/onStop/JNI, StoreBilling, and BetaApkUpdater alongside iOS LaunchScreen and BLE-MIDI compliance."
           ]
+        },
+        {
+          "seq": 69,
+          "androidVersionCode": 2080,
+          "swBuild": 72,
+          "sha256": "572031576c46",
+          "sha256Full": "572031576c466b84cefd18a22098651847c7fd795524554583ea195904204271",
+          "sizeMb": "18.29",
+          "updatedAt": "2026-12-28T10:27:10Z",
+          "notes": [
+            "Dedicated Pedal Capture Studio (/pedalcapture) — Guided PEDAL_DIRECT walkthrough with adaptive 1–6 knob templates, 1–4 discrete Mode Variants (Si/Ge/LED), and MOD_LFO_DRIFT Field Doctor.",
+            "Series Pre-Amp Neural Pedal Slot (NEURAL_STOMP) — Runs in series ahead of Amp A/B across offline, WebAudio WASM SIMD128 & C++17 VST3/CLAP with 5 ms click-free bypass/variant xfade and Clean Blend.",
+            "Dual-Mode Photo-to-2.5D & Photo-Faceplate Designer — Instant 2.5D skeuomorphic generation or <=40 KB offline Photo-Faceplate hybrid cards from a photo, plus Zoom AMS-24/22/44 Hi-Z auto-detection."
+          ]
         }
       ],
-      "sha256Full": "f308b7b98162d5ac40d151dec362a2853f3c6aee169e3e9f4a05a7f1924af9a7"
+      "sha256Full": "572031576c466b84cefd18a22098651847c7fd795524554583ea195904204271"
     },
     "SOUNDFORGE_EQ": {
       "version": "1.0.0",
@@ -4108,31 +4108,20 @@
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 102,
+      "seq": 103,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "e3f0738ef2dc",
-      "sizeMb": "101.80",
-      "updatedAt": "2026-12-28T08:07:02Z",
+      "sha256": "b4dba5a9f9f2",
+      "sizeMb": "101.94",
+      "updatedAt": "2026-12-28T10:27:10Z",
       "notes": [
-        "Native ONNX FP16 carry & stereo STFT/ASan safety, CAD wrapAngle/PSD 16MP OOM/STL/VCarve finite guards, 19 ModalStack Escape modals, Desktop updater/sidecar/VST SR hardening & Android/iOS store compliance",
-        "VST3/CLAP NaN & denormal flush eliminating 1.62x idle CPU spikes + Zuul tail gating, AVX2 polarity-inverted GCC-PHAT fix, 75-slot Rig Bank protection, Stage Mode ModalStack & Android/iOS hardening",
-        "Piano Roll, DAW Superpowers, SMPTE & Media Video finite guards, Stage Mode ModalStack Escape, Render Matrix & Mix-Guard VELLUM AA contrast, plus Android Field Capture/Billing & iOS compliance fixes",
-        "Ear Gym & Score Composer closed-AudioContext recovery + WAV data-before-fmt/NaN fix, Boss Ladder SVG XSS escape, Academy VELLUM AA contrast, shared AudioContext pooling & Drum/Song/Jam/Vault hardening",
-        "Contact Vibro & Virtual Plek VELLUM AA contrast + Buzz/Setup Scan dark CTAs, playLockChime/midiToFreq finite guards, Android VIBRATE/savePdf/Billing/Updater fixes & iOS LaunchScreen/BLE-MIDI compliance"
+        "ToneForge: Dedicated Pedal Capture Studio (/pedalcapture), Series Pre-Amp Neural Pedal Slot (WASM SIMD128 & C++17 VST3/CLAP), Dual-Mode Photo-to-2.5D/Faceplate Designer & Zoom AMS-24/22/44",
+        "LLabsSTUDIO: Mirrored Pedal Capture Studio (/pedalcapture), Series Pre-Amp Neural Pedal Slot (NEURAL_STOMP), Adaptive 1–6 Knob & Si/Ge/LED Variants, MOD_LFO_DRIFT Field Doctor & Zoom AMS-24/22/44",
+        "GuitarForge: /pedalcapture Omnibox command, Zoom AMS-24/22/44 USB Hi-Z auto-detection & checklist, Desktop CUDA condSize=1..8 multi-variant pedal capture, MOD_LFO_DRIFT Field Doctor & ASAR closure",
+        "FretForge: Zoom AMS-24/22/44 USB Hi-Z auto-detection & setup checklist (LLIO1_), condSize=1..8 vault metadata, Quartet VELLUM contrast polish & C++17 Neural Pedal header parity",
+        "Precision Strobe: Zoom AMS-24/22/44 USB Hi-Z auto-detection & hardware setup checklist (LLIO1_), Quartet VELLUM contrast polish & C++17 Pre-Amp Neural Pedal DSP header parity"
       ],
       "releaseHistory": [
-        {
-          "seq": 53,
-          "version": "1.1.0",
-          "sha256": "79e09eb011ec",
-          "sizeMb": "92.56",
-          "updatedAt": "2026-12-15T23:51:45Z",
-          "notes": [
-            "Sync shared quartet-design-system brand-free carved-top preset labels",
-            "GuitarForge CAD & Photo Tracer: Undo/Auto-Align/F-Hole Mirror, Brand-Free Carved Tops, Multi-Point Marquee, Mouse/Pen Gestures, Box Round-Off + 4x Loupe & Auto-Center Photo Leveling"
-          ]
-        },
         {
           "seq": 54,
           "version": "1.1.0",
@@ -4847,13 +4836,28 @@
             "Ear Gym & Score Composer closed-AudioContext recovery + WAV data-before-fmt/NaN fix, Boss Ladder SVG XSS escape, Academy VELLUM AA contrast, shared AudioContext pooling & Drum/Song/Jam/Vault hardening",
             "Contact Vibro & Virtual Plek VELLUM AA contrast + Buzz/Setup Scan dark CTAs, playLockChime/midiToFreq finite guards, Android VIBRATE/savePdf/Billing/Updater fixes & iOS LaunchScreen/BLE-MIDI compliance"
           ]
+        },
+        {
+          "seq": 103,
+          "version": "1.1.0",
+          "sha256": "b4dba5a9f9f2",
+          "sha256Full": "b4dba5a9f9f2cc4948e9ee54360597325ce80b7aa69e5cc4e7ad9faf1a7cc2a3",
+          "sizeMb": "101.94",
+          "updatedAt": "2026-12-28T10:27:10Z",
+          "notes": [
+            "ToneForge: Dedicated Pedal Capture Studio (/pedalcapture), Series Pre-Amp Neural Pedal Slot (WASM SIMD128 & C++17 VST3/CLAP), Dual-Mode Photo-to-2.5D/Faceplate Designer & Zoom AMS-24/22/44",
+            "LLabsSTUDIO: Mirrored Pedal Capture Studio (/pedalcapture), Series Pre-Amp Neural Pedal Slot (NEURAL_STOMP), Adaptive 1–6 Knob & Si/Ge/LED Variants, MOD_LFO_DRIFT Field Doctor & Zoom AMS-24/22/44",
+            "GuitarForge: /pedalcapture Omnibox command, Zoom AMS-24/22/44 USB Hi-Z auto-detection & checklist, Desktop CUDA condSize=1..8 multi-variant pedal capture, MOD_LFO_DRIFT Field Doctor & ASAR closure",
+            "FretForge: Zoom AMS-24/22/44 USB Hi-Z auto-detection & setup checklist (LLIO1_), condSize=1..8 vault metadata, Quartet VELLUM contrast polish & C++17 Neural Pedal header parity",
+            "Precision Strobe: Zoom AMS-24/22/44 USB Hi-Z auto-detection & hardware setup checklist (LLIO1_), Quartet VELLUM contrast polish & C++17 Pre-Amp Neural Pedal DSP header parity"
+          ]
         }
       ],
-      "sha256Full": "e3f0738ef2dcf2a9a0f57780036ca68e574717c80eac1678c08155c8b1b60cad"
+      "sha256Full": "b4dba5a9f9f2cc4948e9ee54360597325ce80b7aa69e5cc4e7ad9faf1a7cc2a3"
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-28T08:07:04Z",
+    "updatedAt": "2026-12-28T10:27:12Z",
     "releaseWindow": "Up to Date — All Verified Changes Published",
     "highlightsTitle": "All verified updates are live in the current published Suite wave.",
     "summary": "No unbuilt staged updates pending.",
@@ -4866,10 +4870,10 @@
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "b8690620142b",
-      "sha256Full": "b8690620142bb266afc262ce4cc267e872502eb44fe8a313311e85068d57245a",
-      "sizeMb": "0.78",
-      "updatedAt": "2026-12-28T08:07:02Z"
+      "sha256": "d3f4c69f285c",
+      "sha256Full": "d3f4c69f285c04cdbb3f680d78f3a364f0e50a2d720f2fca960c143d20e0f8e3",
+      "sizeMb": "0.79",
+      "updatedAt": "2026-12-28T10:27:10Z"
     },
     "mac": {
       "version": "2.1.0",
