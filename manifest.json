@@ -1,6 +1,6 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-28T22:06:16Z",
+  "updatedAt": "2026-12-28T23:27:00Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
@@ -4896,13 +4896,116 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-28T22:06:18Z",
-    "releaseWindow": "Up to Date — All Verified Changes Published",
-    "highlightsTitle": "All verified updates are live in the current published Suite wave.",
-    "summary": "No unbuilt staged updates pending.",
-    "latestHighlights": [],
-    "totalItems": 0,
-    "apps": {}
+    "updatedAt": "2026-12-28T23:27:00Z",
+    "releaseWindow": "Queued for Next Build Wave",
+    "highlightsTitle": "🆕 LATEST STAGED WAVE — NEXT-LEVEL UX, LIVE AUDIO & SUITE HIGHLIGHTS",
+    "summary": "Completed and verified — awaiting next Suite build & Fly.io wave.",
+    "latestHighlights": [
+      "Live-Hardware Suite Hardening: Adaptive unity-gain Input 1/2 AUTO lock across all 5 apps (+6 dB cleaner mono interface signal, zero unused-jack bleed), Studio 2.5D + Classic Desktop ASIO bar with active-USB auto-ranking & In 1/2 selector, real predicted-audio Blind ABX & +24 smp linear-phase DSP cab alignment, FretForge real-level chord grading, and Precision Strobe->GuitarForge LLBRIDGE1_ state token fix."
+    ],
+    "totalItems": 5,
+    "apps": {
+      "TONEFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "2c10a16",
+            "dateIso": "2026-12-28T16:26:55-07:00",
+            "subject": "Live-hardware hardening: Studio/Classic ASIO bar + connected-USB auto-ranking, native ASIO/WASAPI fixes & Capture V2 ABX/Field Doctor guards (LH-01..LH-11)"
+          }
+        ],
+        "publishedSwBuild": 624,
+        "targetSwBuild": 625,
+        "updatedAt": "2026-12-28T16:26:55-07:00",
+        "items": [
+          {
+            "tag": "QUEUED UPDATE",
+            "title": "Live-hardware hardening: Studio/Classic ASIO bar + connected-USB auto-ranking, native ASIO/WASAPI fixes & Capture V2 ABX/Field Doctor guards (LH-01..LH-11)",
+            "detail": "Verified in repo (2c10a16) and queued for the next build & Fly.io wave."
+          }
+        ]
+      },
+      "FRETFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "2eded1f",
+            "dateIso": "2026-12-28T16:26:53-07:00",
+            "subject": "Live-hardware hardening: adaptive AUTO unity input lock & real-level polyphonic chord grading (LH-07, LH-08)"
+          }
+        ],
+        "publishedSwBuild": 230,
+        "targetSwBuild": 231,
+        "updatedAt": "2026-12-28T16:26:53-07:00",
+        "items": [
+          {
+            "tag": "QUEUED UPDATE",
+            "title": "Live-hardware hardening: adaptive AUTO unity input lock & real-level polyphonic chord grading (LH-07, LH-08)",
+            "detail": "Verified in repo (2eded1f) and queued for the next build & Fly.io wave."
+          }
+        ]
+      },
+      "GUITARFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "3741d45",
+            "dateIso": "2026-12-28T16:26:58-07:00",
+            "subject": "Live-hardware hardening: LL_GuitarInput AUTO unity lock, +24 smp linear-phase Capture pad, real predictedAudio ABX & ASIO sidecar forwarding (LH-03..LH-10)"
+          }
+        ],
+        "publishedSwBuild": 923,
+        "targetSwBuild": 924,
+        "updatedAt": "2026-12-28T16:26:58-07:00",
+        "items": [
+          {
+            "tag": "QUEUED UPDATE",
+            "title": "Live-hardware hardening: LL_GuitarInput AUTO unity lock, +24 smp linear-phase Capture pad, real predictedAudio ABX & ASIO sidecar forwarding (LH-03..LH-10)",
+            "detail": "Verified in repo (3741d45) and queued for the next build & Fly.io wave."
+          }
+        ]
+      },
+      "PRECISION_STROBE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "351f8f1",
+            "dateIso": "2026-12-28T16:26:50-07:00",
+            "subject": "Live-hardware hardening: adaptive AUTO unity input lock & LLBRIDGE1_ wizard state unwrapping (LH-08, LH-09)"
+          }
+        ],
+        "publishedSwBuild": 184,
+        "targetSwBuild": 185,
+        "updatedAt": "2026-12-28T16:26:50-07:00",
+        "items": [
+          {
+            "tag": "QUEUED UPDATE",
+            "title": "Live-hardware hardening: adaptive AUTO unity input lock & LLBRIDGE1_ wizard state unwrapping (LH-08, LH-09)",
+            "detail": "Verified in repo (351f8f1) and queued for the next build & Fly.io wave."
+          }
+        ]
+      },
+      "LLABS_STUDIO": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "b10291e",
+            "dateIso": "2026-12-28T16:26:47-07:00",
+            "subject": "Live-hardware hardening: adaptive AUTO unity input lock, Studio/Classic ASIO bar & native sidecar parity"
+          }
+        ],
+        "publishedSwBuild": 76,
+        "targetSwBuild": 77,
+        "updatedAt": "2026-12-28T16:26:47-07:00",
+        "items": [
+          {
+            "tag": "QUEUED UPDATE",
+            "title": "Live-hardware hardening: adaptive AUTO unity input lock, Studio/Classic ASIO bar & native sidecar parity",
+            "detail": "Verified in repo (b10291e) and queued for the next build & Fly.io wave."
+          }
+        ]
+      }
+    }
   },
   "plugins": {
     "win": {

@@ -1,5 +1,45 @@
 {
   "releaseWindow": "Queued for Next Build Wave",
-  "latestHighlights": [],
-  "apps": {}
+  "latestHighlights": [
+    "Live-Hardware Suite Hardening: Adaptive unity-gain Input 1/2 AUTO lock across all 5 apps (+6 dB cleaner mono interface signal, zero unused-jack bleed), Studio 2.5D + Classic Desktop ASIO bar with active-USB auto-ranking & In 1/2 selector, real predicted-audio Blind ABX & +24 smp linear-phase DSP cab alignment, FretForge real-level chord grading, and Precision Strobe->GuitarForge LLBRIDGE1_ state token fix."
+  ],
+  "apps": {
+    "GUITARFORGE": {
+      "summary": "Adaptive AUTO unity-gain USB input lock, real predicted-audio Capture sidecar + linear-phase cab alignment, and hardened Desktop ASIO/WASAPI sidecar.",
+      "items": [
+        "LL_GuitarInput adaptive AUTO unity lock: mono USB interfaces (Focusrite, Zoom, MOTU, Audient) automatically lock to active Ch 1/Ch 2 at 0 dB unity gain while keeping matched dual-mono mixers clip-free at 0 dB",
+        "Capture CUDA sidecar: preserves +24 smp linear-phase FIR causal pad during hardware recording (cutting real DSP-cab ESR by 26%), exports genuine trained predicted waveforms + honest nullDepthDb, and validates missing train audio with HTTP 400",
+        "Desktop ASIO sidecar: forwards outputDeviceId & monitorMuted safely to the recompiled native ASIO/WASAPI daemon"
+      ]
+    },
+    "TONEFORGE": {
+      "summary": "Always-accessible Studio 2.5D & Classic Desktop ASIO bar with smart connected-USB auto-selection, real native ASIO telemetry, and hardened Capture V2 Field Doctor & Blind ABX.",
+      "items": [
+        "Desktop ASIO bar (#tf-desktop-asio-bar) now renders immediately in both Studio 2.5D and Classic modes before Live Monitor starts, filters out output-only WASAPI endpoints, adds an In 1/In 2 channel selector, and auto-selects connected USB ASIO hardware ahead of LOOPBACK_BENCH and disconnected Thunderbolt stubs",
+        "Native ll-asio-bridge-x64.exe daemon: live ASIO blocksProcessed counter, separate hardware input/output latency reporting, strict output-only WASAPI rejection, mono inputChannelIndex extraction, and monitorMuted loopback safety",
+        "Hardware Capture Studio V2: auto-probes live sidecar during Field Doctor (never faking a passing offline synthetic loopback), aborts cleanly on NO_SIGNAL silent channels, preserves true hardware latency & nullDepthDb, and exports genuine predicted-vs-hardware Blind ABX packs (refusing self-comparison)"
+      ]
+    },
+    "LLABS_STUDIO": {
+      "summary": "Mirrored ToneForge Desktop ASIO bar + connected-USB auto-ranking, adaptive unity-gain LL_GuitarInput AUTO lock, and hardened Capture/ASIO sidecars.",
+      "items": [
+        "Adaptive AUTO unity-gain input lock eliminates -6 dB mono guitar attenuation and unused-jack noise bleed during armed DAW tracking",
+        "Desktop ASIO bar visible in Studio & Classic modes with In 1/In 2 channel selector, filtered WASAPI inputs, live native ASIO block/latency telemetry, and smart connected-USB ASIO auto-selection"
+      ]
+    },
+    "PRECISION_STROBE": {
+      "summary": "Adaptive unity-gain USB guitar input lock and resilient Guided Intonation Wizard LLBRIDGE1_ token export.",
+      "items": [
+        "LL_GuitarInput adaptive AUTO unity lock recovers +6 dB signal headroom on mono USB guitar interfaces while rejecting unused-jack noise",
+        "Guided Intonation-to-CAD Wizard encodeWizardBridgeCadToken now cleanly accepts both wizard.evaluateReport() and wizard.getState() for reliable cold #llbridge= handoff into GuitarForge CAD"
+      ]
+    },
+    "FRETFORGE": {
+      "summary": "Real-world USB interface polyphonic chord grading fix and adaptive unity-gain AUTO input lock.",
+      "items": [
+        "Polyphonic chord grader (gradePolyphonicChordVoicing) anchors per-string clarity thresholds to the adaptive noise floor so clean -32 to -44 dBFS USB interface & single-coil chords grade accurately (6/6) while amp hiss stays cleanly gated",
+        "LL_GuitarInput adaptive AUTO unity lock recovers +6 dB signal headroom on Focusrite/USB interfaces and rejects unused-jack bleed"
+      ]
+    }
+  }
 }
