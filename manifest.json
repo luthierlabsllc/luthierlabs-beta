@@ -1,6 +1,6 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-29T05:28:37Z",
+  "updatedAt": "2026-12-29T09:02:49Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
@@ -4955,13 +4955,178 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-29T05:28:39Z",
-    "releaseWindow": "Up to Date — All Verified Changes Published",
-    "highlightsTitle": "All verified updates are live in the current published Suite wave.",
-    "summary": "No unbuilt staged updates pending.",
-    "latestHighlights": [],
-    "totalItems": 0,
-    "apps": {}
+    "updatedAt": "2026-12-29T09:02:49Z",
+    "releaseWindow": "Tracks 18-25 Release Wave",
+    "highlightsTitle": "🆕 LATEST STAGED WAVE — NEXT-LEVEL UX, LIVE AUDIO & SUITE HIGHLIGHTS",
+    "summary": "Completed and verified — awaiting next Suite build & Fly.io wave.",
+    "latestHighlights": [
+      "LLabsSTUDIO Pro Studio Tier: Single-clock <3ms ASIO playback & dual-input tracking, FORGE_HW_INSERT hardware re-amp, 15 Forge ReaPlugs (FORGE_Q_PRO, FORGE_SPACE + standalone VST3/CLAP, CONSOLE, DEESS, TRANSIENT), zero-bounce Control Room + Vectorscope, Clip-Gain Ribbons, Elastic Warp, ForgeTune Poly, Open .DAWproject, 6-file Batch Mastering .ZIP, MCU/HUI/OSC & RTX 4080 Mix Assistant",
+      "ToneForgeStudio VST3/CLAP Full-Chain Parity (T23A) + 3D Cab Mic-Flashlight Halo & Dual-Language Musical Landmarks",
+      "Cross-Suite Novel Workflows (Track 24): 1-Drop Deconstruct & Play Inside Any Song, Physical-to-ASIO Guitar Digital Twin (LLPASSPORT2_), Live Tap-to-Strum Acoustic Luthier Bench (LLCHLADNI2_), and Live Reactive Human Rhythm Section",
+      "Cross-Suite Glass-Top Studio Bench (Track 25): Live Signal-Story Ribbon across all 6 apps + Spatial 2.5D Mix Stage Map in LLabsSTUDIO"
+    ],
+    "totalItems": 15,
+    "apps": {
+      "TONEFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "a36cf39",
+            "dateIso": "2026-12-29T02:00:53-07:00",
+            "subject": "Tracks 18-25: Single-clock ASIO/re-amp, ForgeSpace & ToneForge T23A VST3/CLAP, Control Room, Pro Timeline/Mastering/MCU/Mix AI, Deconstruct, Digital Twin, Reactive Band, 2.5D Mix Stage, Cab Flashlight & Signal-Story Ribbon"
+          }
+        ],
+        "publishedSwBuild": 628,
+        "targetSwBuild": 629,
+        "updatedAt": "2026-12-29T02:00:53-07:00",
+        "items": [
+          {
+            "tag": "PLUGINS",
+            "title": "ToneForgeStudio VST3/CLAP Full-Chain Parity + Standalone ForgeSpace (Tracks 19B, 23A)",
+            "detail": "Native Win32/macOS Studio Brass & VELLUM GUI adds Pre-Amp Neural Stomp (WM_DROPFILES), 8-Scene Gapless Morph + MIDI PC/CC1, and Post-Cab ForgeGrain strip alongside standalone LuthierLabs-ForgeSpace.{vst3,clap}."
+          },
+          {
+            "tag": "CAB & RIG UX",
+            "title": "3D Cab Mic-Flashlight Halo, Musical Landmarks & Live Signal-Story Ribbon (Track 25)",
+            "detail": "Interactive 3D speaker cone Mic-Flashlight visualizing brightness & 1/r proximity bass, dual-language musical tone landmarks, and 6-node Signal-Story Ribbon."
+          },
+          {
+            "tag": "GUITAR TWIN",
+            "title": "Physical-to-ASIO Guitar Digital Twin Receiver (Track 24B)",
+            "detail": "Zero-alloc <0.15ms RLC solderless deconvolver and 256-tap LLVC1 ASIO voicing FIR synced live from GuitarForge & Precision Strobe."
+          }
+        ]
+      },
+      "FRETFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "8c9c84c",
+            "dateIso": "2026-12-29T02:00:50-07:00",
+            "subject": "Tracks 18-25: Reactive Human Rhythm Section Jam Room, 3D Cab Mic-Flashlight parity & Live Signal-Story Ribbon"
+          }
+        ],
+        "publishedSwBuild": 232,
+        "targetSwBuild": 233,
+        "updatedAt": "2026-12-29T02:00:50-07:00",
+        "items": [
+          {
+            "tag": "JAM LAB",
+            "title": "Live Reactive Human Rhythm Section (Track 24D)",
+            "detail": "Zero-alloc live guitar articulation & pocket tracker morphing drums and bass bar-by-bar across Whisper, Palm-Mute Tight, Open Chord Drive, and Solo Climax."
+          },
+          {
+            "tag": "SIGNAL RIBBON",
+            "title": "Live 5-Node Signal-Story Ribbon & 3D Cab Flashlight Parity (Track 25)",
+            "detail": "Mic/ASIO -> Pitch/X-Ray -> Live Amp -> Reactive Band -> 3D Highway interactive telemetry ribbon plus 3D Cab Mic-Flashlight parity."
+          }
+        ]
+      },
+      "GUITARFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "8c7a51d",
+            "dateIso": "2026-12-29T02:00:56-07:00",
+            "subject": "Tracks 18-25: Single-clock ASIO sidecar, ForgeSpace NSIS/Apple CI, Guitar Digital Twin LLPASSPORT2, Tap-to-Strum Acoustic Bench LLCHLADNI2 & Cross-Suite Signal-Story Ribbon"
+          }
+        ],
+        "publishedSwBuild": 927,
+        "targetSwBuild": 928,
+        "updatedAt": "2026-12-29T02:00:56-07:00",
+        "items": [
+          {
+            "tag": "ACOUSTIC BENCH",
+            "title": "Live Tap-to-Strum Acoustic Luthier Bench (Track 24C)",
+            "detail": "Virtual Chisel X-brace shave & scallop carving with Kirchhoff-Love + Neural Chladni modal IR synthesis (0.2ms), Wolf Guard, Bridge-Pull Safety Factor, Karplus-Strong A/B strum, and IEEE float32 .WAV ASIO beam."
+          },
+          {
+            "tag": "DIGITAL TWIN",
+            "title": "LLPASSPORT2_ Guitar Digital Twin & Solderless Mod Audition (Track 24B)",
+            "detail": "Exact 2-node KCL RLC resonance solver letting luthiers flip 250k/500k/1M pots, tone caps, treble bleed, and HB/Split/Parallel live to ToneForge ASIO."
+          },
+          {
+            "tag": "SIGNAL RIBBON",
+            "title": "Live 5-Node Signal-Story Ribbon (Track 25A)",
+            "detail": "Unified glass-top CAD -> Pickup -> Wiring RLC -> Bench Doc -> Guitar Twin signal ribbon with inline drawers across Dark and VELLUM themes."
+          }
+        ]
+      },
+      "PRECISION_STROBE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "5f16b56",
+            "dateIso": "2026-12-29T02:00:48-07:00",
+            "subject": "Tracks 18-25: Guitar Digital Twin beam, LLCHLADNI2 Tap-to-Strum Acoustic Bench beam & Live Signal-Story Ribbon"
+          }
+        ],
+        "publishedSwBuild": 187,
+        "targetSwBuild": 188,
+        "updatedAt": "2026-12-29T02:00:48-07:00",
+        "items": [
+          {
+            "tag": "LUTHIER BEAM",
+            "title": "Guitar Digital Twin & LLCHLADNI2_ Tap-to-Strum Beaming (Tracks 24B, 24C)",
+            "detail": "1-click string inharmonicity/Fletcher-B beam to Guitar Digital Twin and CRC-16 LLCHLADNI2_ tap-tone beam directly to GuitarForge Tap-to-Strum Bench."
+          },
+          {
+            "tag": "SIGNAL RIBBON",
+            "title": "Live 5-Node Signal-Story Ribbon (Track 25A)",
+            "detail": "Real-time Input -> 10-Harmonic I/Q -> Intonation -> Tap/Buzz -> CAD Beam telemetry strip with 44px mobile touch targets and Dark/VELLUM contrast."
+          }
+        ]
+      },
+      "LLABS_STUDIO": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "6ab80a2",
+            "dateIso": "2026-12-29T02:00:44-07:00",
+            "subject": "Tracks 18-25: Single-clock ASIO/re-amp, 15 ReaPlugs, Control Room, Clip-Gain/Warp/ForgeTune Poly, DAWproject/Batch Mastering/MCU/Mix AI, Deconstruct, Reactive Band, 2.5D Mix Stage & Signal-Story Ribbon"
+          }
+        ],
+        "publishedSwBuild": 80,
+        "targetSwBuild": 81,
+        "updatedAt": "2026-12-29T02:00:44-07:00",
+        "items": [
+          {
+            "tag": "PRO DAW",
+            "title": "Single-Clock ASIO Playback, Dual-In Tracking & Hardware Re-Amp (Track 18)",
+            "detail": "Lock-free SHM single-clock playback, phase-locked dual-channel tracking, and FORGE_HW_INSERT with sub-sample GCC-PHAT hardware re-amp printing."
+          },
+          {
+            "tag": "MIX & MASTER",
+            "title": "15 Forge ReaPlugs, Control Room & Spatial 2.5D Mix Stage (Tracks 19, 20, 25)",
+            "detail": "Added FORGE_Q_PRO dynamic M-S/linear-phase EQ, FORGE_SPACE FDN/UPOLS reverb (+ standalone VST3/CLAP), CONSOLE/DEESS/TRANSIENT, zero-bounce Control Room + Vectorscope/Streaming Penalty, and interactive 2.5D Mix Stage Map."
+          },
+          {
+            "tag": "EDIT & INTEROP",
+            "title": "Clip-Gain Ribbons, Elastic Warp, ForgeTune Poly, .DAWproject & Batch Mastering (Tracks 21, 22, 24)",
+            "detail": "Direct-on-waveform Clip-Gain envelopes, Elastic Warp + Tempo-Follow, polyphonic ForgeTune Poly, Open .DAWproject v1.0, 6-file FLAC/BWF/TPDF/MP3 Mastering .ZIP, MCU/HUI/OSC + RTX 4080 Mix Assistant, 1-Drop Deconstruct & Play Inside Song, and Live Reactive Bandmate."
+          }
+        ]
+      },
+      "LUTHIER_EQ": {
+        "commitsAhead": 0,
+        "commits": [],
+        "publishedSwBuild": 15,
+        "targetSwBuild": 16,
+        "updatedAt": "2026-12-29T09:02:49Z",
+        "items": [
+          {
+            "tag": "CONTROL ROOM",
+            "title": "1-Click LLabsSTUDIO Control Room LLMON1_ Beam (Track 20A)",
+            "detail": "Beams any of 402 AutoEQ profiles, 15-band EQ curve, and 16,384-tap Mixed-Phase Room FIR directly into LLabsSTUDIO's zero-bounce Control Room."
+          },
+          {
+            "tag": "SIGNAL RIBBON",
+            "title": "Live 5-Node Signal-Story Ribbon & SW v16 (Track 25A)",
+            "detail": "Source -> Auto-Preamp -> 15-Band EQ -> 16k Room FIR -> True-Peak/LLMON1 live signal ribbon with Dark/VELLUM WCAG AA contrast and offline SW v16."
+          }
+        ]
+      }
+    }
   },
   "plugins": {
     "win": {
