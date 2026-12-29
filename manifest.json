@@ -1,29 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-29T15:34:13Z",
+  "updatedAt": "2026-12-29T19:28:37Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "0e56a9528768",
-      "sizeMb": "13.54",
+      "sha256": "cd1852247b59",
+      "sizeMb": "13.56",
       "releaseHistory": [
-        {
-          "seq": 94,
-          "androidVersionCode": 2207,
-          "swBuild": 880,
-          "sha256": "3082398133ed",
-          "sha256Full": "3082398133edcecc598994a40573ed1187bb303ccf50527919acd5044cd69318",
-          "sizeMb": "9.21",
-          "updatedAt": "2026-12-18T07:00:58Z",
-          "notes": [
-            "Desktop Electron origin/OAuth lockdown, Sidecar RCE/CORS hardening & PassportVault XSS fix",
-            "Full-scale 12th-fret intonation, RS-274 G20/G91/G53 parser & GRBL Pn: probe fix",
-            "Store Pro entitlement hardening, #LLHUM1_/#LLJAM1_ hydration & Input-2/Relay fixes"
-          ]
-        },
         {
           "seq": 95,
           "androidVersionCode": 2208,
@@ -686,38 +672,40 @@
             "Standalone Zero-CDN Wireless StudioMesh Touch Console (/studiomesh-console)",
             "Multi-Channel ASIO/Cue Desktop IPC, 64 KB LAN Relay & 31-Episode /ll-yt Script Kit"
           ]
+        },
+        {
+          "seq": 144,
+          "androidVersionCode": 2259,
+          "swBuild": 931,
+          "sha256": "cd1852247b59",
+          "sha256Full": "cd1852247b5984c46499ee17d99465aa3b53c3954d85645b73ca76646be01fb5",
+          "sizeMb": "13.56",
+          "updatedAt": "2026-12-29T19:28:37Z",
+          "notes": [
+            "What's On Your Bench Today? Studio Mat & Cross-App Journey Pill",
+            "2.5D Micro-PBR Hardware Kit 2.0 & 4-Tonewood Acoustic Tap-Tone Swatch Pads",
+            "Wireless StudioMesh Touch Console 5th Tab: 8x8 Live Pad Matrix"
+          ]
         }
       ],
-      "releaseSeq": 143,
-      "androidVersionCode": 2258,
-      "swBuild": 930,
-      "updatedAt": "2026-12-29T15:34:13Z",
+      "releaseSeq": 144,
+      "androidVersionCode": 2259,
+      "swBuild": 931,
+      "updatedAt": "2026-12-29T19:28:37Z",
       "whatsNew": [
-        "Standalone Zero-CDN Wireless StudioMesh Touch Console (/studiomesh-console)",
-        "Multi-Channel ASIO/Cue Desktop IPC, 64 KB LAN Relay & 31-Episode /ll-yt Script Kit"
+        "What's On Your Bench Today? Studio Mat & Cross-App Journey Pill",
+        "2.5D Micro-PBR Hardware Kit 2.0 & 4-Tonewood Acoustic Tap-Tone Swatch Pads",
+        "Wireless StudioMesh Touch Console 5th Tab: 8x8 Live Pad Matrix"
       ],
-      "sha256Full": "0e56a9528768d96e90b3b73d6617156e7fcc8e354836494b6648bb04c94841f8"
+      "sha256Full": "cd1852247b5984c46499ee17d99465aa3b53c3954d85645b73ca76646be01fb5"
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "86729c627451",
-      "sizeMb": "93.98",
+      "sha256": "a2d94d5571b9",
+      "sizeMb": "94.08",
       "releaseHistory": [
-        {
-          "seq": 78,
-          "androidVersionCode": 2127,
-          "swBuild": 581,
-          "sha256": "44b0fffa6d46",
-          "sha256Full": "44b0fffa6d46901391813b27bdbc9492d164c952d3bd1ccd6e06f70a9c2ca971",
-          "sizeMb": "13.24",
-          "updatedAt": "2026-12-18T12:02:44Z",
-          "notes": [
-            "O(1) MIDI CC Synthesis, macOS AUv2 Render Safety & Linux VST3 IRunLoop",
-            "Shared Rig Bank ffPatch Preservation, Phone/Calm Drawers & .llproj.zip Hardening"
-          ]
-        },
         {
           "seq": 79,
           "androidVersionCode": 2128,
@@ -1404,38 +1392,42 @@
             "True 1..16-Channel Native ASIO/WASAPI Tracking, Arbitrary Re-Amp & Artist Cue Mix Bus",
             "Hardware-Verified Pedal/Field Capture Safari & Wi-Fi PIN .llcap.zip Training"
           ]
+        },
+        {
+          "seq": 128,
+          "androidVersionCode": 2184,
+          "swBuild": 632,
+          "sha256": "a2d94d5571b9",
+          "sha256Full": "a2d94d5571b9c189c3586f4013201f48d8fd6ca8366d59a9eaf5b742f59a8e32",
+          "sizeMb": "94.08",
+          "updatedAt": "2026-12-29T19:28:37Z",
+          "notes": [
+            "Zero-MIDI-Pickup Polyphonic Guitar-to-Orchestral/Synth MPE Expression Layer",
+            "FORGE_ALIGN (#16) & FORGE_MATCH (#17) Mastering ReaPlugs — Zero-alloc Worklet multi-mic phase/polarity alignment and 4096-tap linear-phase reference EQ & crest-factor matching.",
+            "ASIO Farina Room Sweep, 16-Ch Multi-Out VSTi (LLVB) & ARA Plugin Overlays",
+            "2.5D Hardware Kit 2.0 & Launcher Footswitch Actions — Procedural woodgrain/tolex/cloth Micro-PBR primitives (0 SVG filters) plus 4 new LAUNCHER_* MIDI/Bluetooth footswitch actions."
+          ]
         }
       ],
-      "releaseSeq": 127,
-      "androidVersionCode": 2183,
-      "swBuild": 631,
-      "updatedAt": "2026-12-29T15:34:13Z",
+      "releaseSeq": 128,
+      "androidVersionCode": 2184,
+      "swBuild": 632,
+      "updatedAt": "2026-12-29T19:28:37Z",
       "whatsNew": [
-        "True 1..16-Channel Native ASIO/WASAPI Tracking, Arbitrary Re-Amp & Artist Cue Mix Bus",
-        "Hardware-Verified Pedal/Field Capture Safari & Wi-Fi PIN .llcap.zip Training"
+        "Zero-MIDI-Pickup Polyphonic Guitar-to-Orchestral/Synth MPE Expression Layer",
+        "FORGE_ALIGN (#16) & FORGE_MATCH (#17) Mastering ReaPlugs — Zero-alloc Worklet multi-mic phase/polarity alignment and 4096-tap linear-phase reference EQ & crest-factor matching.",
+        "ASIO Farina Room Sweep, 16-Ch Multi-Out VSTi (LLVB) & ARA Plugin Overlays",
+        "2.5D Hardware Kit 2.0 & Launcher Footswitch Actions — Procedural woodgrain/tolex/cloth Micro-PBR primitives (0 SVG filters) plus 4 new LAUNCHER_* MIDI/Bluetooth footswitch actions."
       ],
-      "sha256Full": "86729c627451a34ff3b34d19708c5e36cac6ebbd361fcaa7e8704ee352f01552"
+      "sha256Full": "a2d94d5571b9c189c3586f4013201f48d8fd6ca8366d59a9eaf5b742f59a8e32"
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "69ff30e6478b",
-      "sizeMb": "92.21",
+      "sha256": "fb447e30738f",
+      "sizeMb": "92.23",
       "releaseHistory": [
-        {
-          "seq": 77,
-          "androidVersionCode": 2148,
-          "swBuild": 185,
-          "sha256": "b138d46e8228",
-          "sha256Full": "b138d46e822834fa7ed96ffbdc7387931e5639f55cbcb49641afecb0482589ae",
-          "sizeMb": "12.77",
-          "updatedAt": "2026-12-18T00:33:54Z",
-          "notes": [
-            "Fixed DAW Backing Players, Academy Phrasing Etude Launch, 4096-Sample Live CAGED & Bass B0 Capture",
-            "FretboardSolver [1..4] Fingers, Smooth Limiters, StemForge Tunings/Gmaj7, Arrangement Stop & Song-Sketcher A7"
-          ]
-        },
         {
           "seq": 78,
           "androidVersionCode": 2149,
@@ -2088,37 +2080,38 @@
             "1-Click 10-Second Showcase Song Launcher (#gt-hero-showcase-btn)",
             "Synced Multi-Channel ASIO Bridge & StudioMesh Touch Console Protocol — Updated shared quartet-native-asio-bridge.js and quartet-os.js for full 5-App Suite multi-channel telemetry and StudioMesh protocol parity."
           ]
+        },
+        {
+          "seq": 127,
+          "androidVersionCode": 2206,
+          "swBuild": 236,
+          "sha256": "fb447e30738f",
+          "sha256Full": "fb447e30738f3103ca19ea08103e75811c3f626e09a5d1d064ca910d7879b289",
+          "sizeMb": "92.23",
+          "updatedAt": "2026-12-29T19:28:37Z",
+          "notes": [
+            "Live Flub-to-60s-Micro-Drill Practice & DAW Auto-Punch Loop",
+            "Cross-App Guided Journey Pill & 2.5D Hardware Kit 2.0 — Seamless multi-app practice journeys (#ll-journey-pill), procedural Micro-PBR Hardware Kit 2.0 primitives, and LAUNCHER_* Bluetooth footswitch parity."
+          ]
         }
       ],
-      "releaseSeq": 126,
-      "androidVersionCode": 2205,
-      "swBuild": 235,
-      "updatedAt": "2026-12-29T15:34:13Z",
+      "releaseSeq": 127,
+      "androidVersionCode": 2206,
+      "swBuild": 236,
+      "updatedAt": "2026-12-29T19:28:37Z",
       "whatsNew": [
-        "1-Click 10-Second Showcase Song Launcher (#gt-hero-showcase-btn)",
-        "Synced Multi-Channel ASIO Bridge & StudioMesh Touch Console Protocol — Updated shared quartet-native-asio-bridge.js and quartet-os.js for full 5-App Suite multi-channel telemetry and StudioMesh protocol parity."
+        "Live Flub-to-60s-Micro-Drill Practice & DAW Auto-Punch Loop",
+        "Cross-App Guided Journey Pill & 2.5D Hardware Kit 2.0 — Seamless multi-app practice journeys (#ll-journey-pill), procedural Micro-PBR Hardware Kit 2.0 primitives, and LAUNCHER_* Bluetooth footswitch parity."
       ],
-      "sha256Full": "69ff30e6478becf00c22dca95db9aaf525f4cb0c450b0efcb8546ef2b48e4929"
+      "sha256Full": "fb447e30738f3103ca19ea08103e75811c3f626e09a5d1d064ca910d7879b289"
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "bc59d4dca798",
-      "sizeMb": "13.52",
+      "sha256": "07fef095afe8",
+      "sizeMb": "13.54",
       "releaseHistory": [
-        {
-          "seq": 68,
-          "androidVersionCode": 2131,
-          "swBuild": 141,
-          "sha256": "3f2512a3d9ce",
-          "sha256Full": "3f2512a3d9ce97c486571a28070203c581c965b57860b32085a0c2b2c10ad8b9",
-          "sizeMb": "12.59",
-          "updatedAt": "2026-12-17T10:28:18Z",
-          "notes": [
-            "Authentic Mic-Validated 88-Key Piano Stretch, Extended YIN Keys & Virtual Plek Relief"
-          ]
-        },
         {
           "seq": 69,
           "androidVersionCode": 2132,
@@ -2744,16 +2737,28 @@
           "notes": [
             "StudioMesh Touch Console LAN Protocol Parity — Synced shared quartet-os.js with LL_TOUCH_CONSOLE_STATE / LL_TOUCH_CONSOLE_CMD validation and zero-CDN StudioMesh room message handling."
           ]
+        },
+        {
+          "seq": 118,
+          "androidVersionCode": 2189,
+          "swBuild": 191,
+          "sha256": "07fef095afe8",
+          "sha256Full": "07fef095afe8586bb967f92cf261f66f7e88a4655c23722f7e2a0b63f951e4e2",
+          "sizeMb": "13.54",
+          "updatedAt": "2026-12-29T19:28:37Z",
+          "notes": [
+            "Cross-App Guided Setup Journey Pill & 2.5D Hardware Kit 2.0"
+          ]
         }
       ],
-      "releaseSeq": 117,
-      "androidVersionCode": 2188,
-      "swBuild": 190,
-      "updatedAt": "2026-12-29T15:34:13Z",
+      "releaseSeq": 118,
+      "androidVersionCode": 2189,
+      "swBuild": 191,
+      "updatedAt": "2026-12-29T19:28:37Z",
       "whatsNew": [
-        "StudioMesh Touch Console LAN Protocol Parity — Synced shared quartet-os.js with LL_TOUCH_CONSOLE_STATE / LL_TOUCH_CONSOLE_CMD validation and zero-CDN StudioMesh room message handling."
+        "Cross-App Guided Setup Journey Pill & 2.5D Hardware Kit 2.0"
       ],
-      "sha256Full": "bc59d4dca7981bf68e18cd7ea9a64e78af250f002851b88f43f7075fbd7ca25d"
+      "sha256Full": "07fef095afe8586bb967f92cf261f66f7e88a4655c23722f7e2a0b63f951e4e2"
     },
     "EARFORGE": {
       "version": "1.1.0",
@@ -2762,9 +2767,9 @@
       "retiredNote": "EarForge now lives inside FretForge as the Ear Gym.",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "69ff30e6478b",
-      "sha256Full": "69ff30e6478becf00c22dca95db9aaf525f4cb0c450b0efcb8546ef2b48e4929",
-      "sizeMb": "92.21",
+      "sha256": "fb447e30738f",
+      "sha256Full": "fb447e30738f3103ca19ea08103e75811c3f626e09a5d1d064ca910d7879b289",
+      "sizeMb": "92.23",
       "releaseHistory": [
         {
           "seq": 1,
@@ -3282,31 +3287,19 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "a11235560cd1",
-      "sizeMb": "94.80",
-      "releaseSeq": 80,
-      "androidVersionCode": 2093,
-      "swBuild": 83,
-      "updatedAt": "2026-12-29T15:34:13Z",
+      "sha256": "91c2b592c65b",
+      "sizeMb": "94.90",
+      "releaseSeq": 81,
+      "androidVersionCode": 2094,
+      "swBuild": 84,
+      "updatedAt": "2026-12-29T19:28:37Z",
       "whatsNew": [
-        "True Real-Time & Offline Submix Bus Folders (SUBMIX_BUS) + Curved Tempo Ramps",
-        "1-Click 10-Second Interactive Showcase Sessions (Alt+Shift+W)",
-        "Wireless StudioMesh Touch Console Bridge (Alt+Shift+T) & 1..16-Ch ASIO/Cue UI"
+        "5-Mode Intent Ribbon, Time-Aligned Lower-Zone Dock & Brass Patch Cords",
+        "8x8 Quantized Live Riff & Scene Clip Launcher + Print-to-Timeline",
+        "FORGE_ALIGN (#16) & FORGE_MATCH (#17) Zero-Alloc Mastering ReaPlugs",
+        "Control Room ASIO Room Sweep, 16-Ch Multi-Out VSTi Explode & Flub Micro-Drills"
       ],
       "releaseHistory": [
-        {
-          "seq": 31,
-          "androidVersionCode": 2036,
-          "swBuild": 33,
-          "sha256": "00b18ddd9c38",
-          "sha256Full": "00b18ddd9c38dd21b49c16f73b7d42e10208c43d266df86a2d03638c3bc17ffb",
-          "sizeMb": "14.06",
-          "updatedAt": "2026-12-18T12:02:44Z",
-          "notes": [
-            "O(1) MIDI CC Render, Crash-Safe DraftVault Recovery & Bounded AudioPool GC",
-            "PRO_DAW Lens Visibility in Just-Jam, Responsive Resize & Unified Modal/Escape"
-          ]
-        },
         {
           "seq": 32,
           "androidVersionCode": 2037,
@@ -3970,9 +3963,24 @@
             "1-Click 10-Second Interactive Showcase Sessions (Alt+Shift+W)",
             "Wireless StudioMesh Touch Console Bridge (Alt+Shift+T) & 1..16-Ch ASIO/Cue UI"
           ]
+        },
+        {
+          "seq": 81,
+          "androidVersionCode": 2094,
+          "swBuild": 84,
+          "sha256": "91c2b592c65b",
+          "sha256Full": "91c2b592c65b9a0b4f8a6f1ed4d2ffb1c25fbb57571466d411dc4b55e5c7ab94",
+          "sizeMb": "94.90",
+          "updatedAt": "2026-12-29T19:28:37Z",
+          "notes": [
+            "5-Mode Intent Ribbon, Time-Aligned Lower-Zone Dock & Brass Patch Cords",
+            "8x8 Quantized Live Riff & Scene Clip Launcher + Print-to-Timeline",
+            "FORGE_ALIGN (#16) & FORGE_MATCH (#17) Zero-Alloc Mastering ReaPlugs",
+            "Control Room ASIO Room Sweep, 16-Ch Multi-Out VSTi Explode & Flub Micro-Drills"
+          ]
         }
       ],
-      "sha256Full": "a11235560cd14c55e6cb101bb269d125e7a67a98e02456d58a6e7ceb261acf8f"
+      "sha256Full": "91c2b592c65b9a0b4f8a6f1ed4d2ffb1c25fbb57571466d411dc4b55e5c7ab94"
     },
     "SOUNDFORGE_EQ": {
       "version": "1.0.0",
@@ -3981,8 +3989,8 @@
       "retiredNote": "SoundForge EQ has been rebranded to LuthierEQ (/luthiereq/).",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierEQ-v1.0.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#luthiereq",
-      "sha256": "f967aec3d524",
-      "sizeMb": "3.54",
+      "sha256": "3eff3bb54737",
+      "sizeMb": "3.55",
       "releaseSeq": 1,
       "androidVersionCode": 1,
       "swBuild": 2,
@@ -4008,21 +4016,20 @@
           ]
         }
       ],
-      "sha256Full": "f967aec3d524a7d5b45adc2fc171b432c9e9b2dcefa13d3ec5e801e4a8d31187"
+      "sha256Full": "3eff3bb54737e6708055cdeedec5dabd418bf6b8f6a53acf7d0f43fd829bd449"
     },
     "LUTHIER_EQ": {
       "version": "1.0.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierEQ-v1.0.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#luthiereq",
-      "sha256": "f967aec3d524",
-      "sizeMb": "3.54",
-      "releaseSeq": 15,
-      "androidVersionCode": 13,
-      "swBuild": 17,
-      "updatedAt": "2026-12-29T13:35:11Z",
+      "sha256": "3eff3bb54737",
+      "sizeMb": "3.55",
+      "releaseSeq": 16,
+      "androidVersionCode": 14,
+      "swBuild": 18,
+      "updatedAt": "2026-12-29T19:28:37Z",
       "whatsNew": [
-        "Signal-Story Drawer Escape Fix — Ignores hidden (.sf-hidden) settings dialogs when routing Escape so open Signal-Story stage drawers dismiss cleanly from anywhere on page.",
-        "Deterministic Document Listener Cleanup — Binds and cleanly detaches document-level Escape handlers across standalone LuthierEQ Signal-Story ribbon mounts and teardowns."
+        "Shared 6-Genre Tonal Corridors & Native VST3/CLAP ARA Clip Masking Overlay"
       ],
       "releaseHistory": [
         {
@@ -4218,43 +4225,40 @@
             "Signal-Story Drawer Escape Fix — Ignores hidden (.sf-hidden) settings dialogs when routing Escape so open Signal-Story stage drawers dismiss cleanly from anywhere on page.",
             "Deterministic Document Listener Cleanup — Binds and cleanly detaches document-level Escape handlers across standalone LuthierEQ Signal-Story ribbon mounts and teardowns."
           ]
+        },
+        {
+          "seq": 16,
+          "androidVersionCode": 14,
+          "swBuild": 18,
+          "sha256": "3eff3bb54737",
+          "sha256Full": "3eff3bb54737e6708055cdeedec5dabd418bf6b8f6a53acf7d0f43fd829bd449",
+          "sizeMb": "3.55",
+          "updatedAt": "2026-12-29T19:28:37Z",
+          "notes": [
+            "Shared 6-Genre Tonal Corridors & Native VST3/CLAP ARA Clip Masking Overlay"
+          ]
         }
       ],
-      "sha256Full": "f967aec3d524a7d5b45adc2fc171b432c9e9b2dcefa13d3ec5e801e4a8d31187"
+      "sha256Full": "3eff3bb54737e6708055cdeedec5dabd418bf6b8f6a53acf7d0f43fd829bd449"
     }
   },
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 114,
+      "seq": 115,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "b5ee7f0aba1e",
-      "sizeMb": "113.64",
-      "updatedAt": "2026-12-29T15:34:13Z",
+      "sha256": "105a1322508c",
+      "sizeMb": "113.96",
+      "updatedAt": "2026-12-29T19:28:37Z",
       "notes": [
-        "True Real-Time & Offline Submix Bus Folders (SUBMIX_BUS) + Curved Tempo Ramps",
-        "StudioMesh Touch Console LAN Protocol Parity — Synced shared quartet-os.js with LL_TOUCH_CONSOLE_STATE / LL_TOUCH_CONSOLE_CMD validation and zero-CDN StudioMesh room message handling.",
-        "1-Click 10-Second Showcase Song Launcher (#gt-hero-showcase-btn)",
-        "True 1..16-Channel Native ASIO/WASAPI Tracking, Arbitrary Re-Amp & Artist Cue Mix Bus",
-        "Standalone Zero-CDN Wireless StudioMesh Touch Console (/studiomesh-console)"
+        "5-Mode Intent Ribbon, Time-Aligned Lower-Zone Dock & Brass Patch Cords",
+        "Cross-App Guided Setup Journey Pill & 2.5D Hardware Kit 2.0",
+        "Live Flub-to-60s-Micro-Drill Practice & DAW Auto-Punch Loop",
+        "Zero-MIDI-Pickup Polyphonic Guitar-to-Orchestral/Synth MPE Expression Layer",
+        "What's On Your Bench Today? Studio Mat & Cross-App Journey Pill"
       ],
       "releaseHistory": [
-        {
-          "seq": 65,
-          "version": "1.1.0",
-          "sha256": "3f3d2cf8f8f5",
-          "sha256Full": "3f3d2cf8f8f5fc609689d71019a9d3885a9e867b6236a160620126ccc889fedd",
-          "sizeMb": "92.92",
-          "updatedAt": "2026-12-18T07:00:58Z",
-          "notes": [
-            "RT PDC shrink reset, BS.1770-4 stereo LUFS, PRO_DAW unmount cleanup & BSS open() fix",
-            "Escaped Stage Setlist IDs & refreshed Stretch Coach / Neck Sweep targets on tuning change",
-            "Android/Desktop background-release mic recovery & Ear Gym boot resilience",
-            "Closed zero-click PedalForge JS execution, VST/Stem sidecar RCE & PRO_DAW leaks",
-            "Desktop Electron origin/OAuth lockdown, Sidecar RCE/CORS hardening & PassportVault XSS fix"
-          ]
-        },
         {
           "seq": 66,
           "version": "1.1.0",
@@ -4969,13 +4973,28 @@
             "True 1..16-Channel Native ASIO/WASAPI Tracking, Arbitrary Re-Amp & Artist Cue Mix Bus",
             "Standalone Zero-CDN Wireless StudioMesh Touch Console (/studiomesh-console)"
           ]
+        },
+        {
+          "seq": 115,
+          "version": "1.1.0",
+          "sha256": "105a1322508c",
+          "sha256Full": "105a1322508cd3287c09de0bcf0114307a26c22a666ac07ddb4321f097258bdf",
+          "sizeMb": "113.96",
+          "updatedAt": "2026-12-29T19:28:37Z",
+          "notes": [
+            "5-Mode Intent Ribbon, Time-Aligned Lower-Zone Dock & Brass Patch Cords",
+            "Cross-App Guided Setup Journey Pill & 2.5D Hardware Kit 2.0",
+            "Live Flub-to-60s-Micro-Drill Practice & DAW Auto-Punch Loop",
+            "Zero-MIDI-Pickup Polyphonic Guitar-to-Orchestral/Synth MPE Expression Layer",
+            "What's On Your Bench Today? Studio Mat & Cross-App Journey Pill"
+          ]
         }
       ],
-      "sha256Full": "b5ee7f0aba1e7cb90fe2c7533878780ca90dd12d5b7ce124fda8987b6aac8dfb"
+      "sha256Full": "105a1322508cd3287c09de0bcf0114307a26c22a666ac07ddb4321f097258bdf"
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-29T15:34:15Z",
+    "updatedAt": "2026-12-29T19:28:39Z",
     "releaseWindow": "Up to Date — All Verified Changes Published",
     "highlightsTitle": "All verified updates are live in the current published Suite wave.",
     "summary": "No unbuilt staged updates pending.",
@@ -4988,10 +5007,10 @@
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "23dd9e3b9fae",
-      "sha256Full": "23dd9e3b9faee011aadcfc76195242e8bd721cd38173726b23df5b36d4c076cc",
-      "sizeMb": "1.28",
-      "updatedAt": "2026-12-29T15:34:13Z"
+      "sha256": "b79b9bf6c21a",
+      "sha256Full": "b79b9bf6c21ae17e1f14f1caf5d38c41ba99bdf664fb911e5fe8680176e147a2",
+      "sizeMb": "1.30",
+      "updatedAt": "2026-12-29T19:28:37Z"
     },
     "mac": {
       "version": "2.1.0",
