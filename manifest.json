@@ -1,28 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-28T23:57:31Z",
+  "updatedAt": "2026-12-29T01:32:12Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "6f16f89bc954",
+      "sha256": "5124b97e39f5",
       "sizeMb": "13.49",
       "releaseHistory": [
-        {
-          "seq": 88,
-          "androidVersionCode": 2201,
-          "swBuild": 874,
-          "sha256": "a145cbffec56",
-          "sha256Full": "a145cbffec56057a7f721a03353c3e4b6fd96e25f720652b22e157cfe071ec29",
-          "sizeMb": "9.15",
-          "updatedAt": "2026-12-17T10:28:18Z",
-          "notes": [
-            "Phase DPDT Short Fix, 2-Vol/3-Vol Harness & Coupled Mute, Pos 1 = Bridge 5-Way & Coach Mic",
-            "Neck-Through 0mm Core Protection, FLAT_DATUM Binding CNC, AmpForge Turret & CAD Scale"
-          ]
-        },
         {
           "seq": 89,
           "androidVersionCode": 2202,
@@ -682,42 +669,36 @@
             "Track 3 DirectML Meta HTDemucs FP16/INT8, 48kHz Kaiser, Studio HQ, Disk Cache & /separate/drums",
             "Real HTDemucs-6s/Spotify ONNX packs, DirectML /separate/jobs streaming & capture drift/ESR hardening"
           ]
+        },
+        {
+          "seq": 138,
+          "androidVersionCode": 2253,
+          "swBuild": 925,
+          "sha256": "5124b97e39f5",
+          "sha256Full": "5124b97e39f5ed5c6aeddb47637300f00a2bde1661410cf33ef41c3db8d56646",
+          "sizeMb": "13.49",
+          "updatedAt": "2026-12-29T01:32:12Z",
+          "notes": [
+            "Desktop Electron Capture V2 Audio IPC Bridge"
+          ]
         }
       ],
-      "releaseSeq": 137,
-      "androidVersionCode": 2252,
-      "swBuild": 924,
-      "updatedAt": "2026-12-28T23:57:31Z",
+      "releaseSeq": 138,
+      "androidVersionCode": 2253,
+      "swBuild": 925,
+      "updatedAt": "2026-12-29T01:32:12Z",
       "whatsNew": [
-        "Live-hardware hardening: LL_GuitarInput AUTO unity lock, +24 smp linear-phase Capture pad, real predictedAudio ABX & ASIO sidecar forwarding (LH-03..LH-10)",
-        "Pass 1 hardening across CAD bridge wizard, ASIO/VST/ONNX sidecars, Apple CI & Play publish",
-        "Desktop ASIO/VSTi sidecars, Bridge CAD intonation ingest, macOS CI & 6-app Play Store tooling",
-        "Tracks 5-8: 3D CNC toolpath playback & ER-collet clearance sim, LuthierEQ VST3/CLAP bundler & TODO completion",
-        "Track 3 DirectML Meta HTDemucs FP16/INT8, 48kHz Kaiser, Studio HQ, Disk Cache & /separate/drums",
-        "Real HTDemucs-6s/Spotify ONNX packs, DirectML /separate/jobs streaming & capture drift/ESR hardening"
+        "Desktop Electron Capture V2 Audio IPC Bridge"
       ],
-      "sha256Full": "6f16f89bc954c9be1e522c240ba1e61dc672a0f67163dadb9b7491c5decfa409"
+      "sha256Full": "5124b97e39f5ed5c6aeddb47637300f00a2bde1661410cf33ef41c3db8d56646"
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "57e0a4ec793d",
+      "sha256": "f18b5808fe27",
       "sizeMb": "93.71",
       "releaseHistory": [
-        {
-          "seq": 72,
-          "androidVersionCode": 2121,
-          "swBuild": 575,
-          "sha256": "fe65a7607d1b",
-          "sha256Full": "fe65a7607d1bae232b199af9e50aa58c89a87d558af3f0f652af81ff883ebcbf",
-          "sizeMb": "13.16",
-          "updatedAt": "2026-12-17T14:36:34Z",
-          "notes": [
-            "Official NAM/NAMB LSTM Parity, Android Stereo AAudio, C++ ampBypass/2xOS/96-192kHz, ASIO 24-Bit & VST3 Mono",
-            "Standalone LLPEDAL2 DK Runtime, .tfproj Multi-Clip/MIDI Dedupe, Async LAN /train-nam & Beat-Synth/Live FX"
-          ]
-        },
         {
           "seq": 73,
           "androidVersionCode": 2122,
@@ -1399,21 +1380,30 @@
             "Track 3 Fast/Studio HQ, Web Worker ORT, Cancel, Stem Cache & 1-click 4-Way Drum Kit Explode",
             "Studio neural stems/ORT, DAW comping/VST-MIDI automation & hardened gear capture/Cab-Stripper/ABX"
           ]
+        },
+        {
+          "seq": 122,
+          "androidVersionCode": 2176,
+          "swBuild": 626,
+          "sha256": "f18b5808fe27",
+          "sha256Full": "f18b5808fe27028578c316bbe850ae773bbdc56e28c6bbec6677af675c1940d2",
+          "sizeMb": "93.71",
+          "updatedAt": "2026-12-29T01:32:12Z",
+          "notes": [
+            "Bidirectional ASIO <-> WebAudio Mutual Exclusion & Capture Auto-Pause",
+            "Capture V2 IPC Audio Streaming, Safety Checkbox Unlock & Live Fail-Safe"
+          ]
         }
       ],
-      "releaseSeq": 121,
-      "androidVersionCode": 2175,
-      "swBuild": 625,
-      "updatedAt": "2026-12-28T23:57:31Z",
+      "releaseSeq": 122,
+      "androidVersionCode": 2176,
+      "swBuild": 626,
+      "updatedAt": "2026-12-29T01:32:12Z",
       "whatsNew": [
-        "Live-hardware hardening: Studio/Classic ASIO bar + connected-USB auto-ranking, native ASIO/WASAPI fixes & Capture V2 ABX/Field Doctor guards (LH-01..LH-11)",
-        "Pass 1 hardening across DAW UI, ForgeTune, sidecars, VST3/CLAP & iOS bridges",
-        "ForgeSampler, VCA/Groups, LUFS graph, <3ms ASIO/VSTi MIDI, hardware calibration & macOS AUv2/Cocoa GUI",
-        "Tracks 5-8: Native Win32 ForgeGrain/ToneForge/LuthierEQ VST3+CLAP GUIs, ForgeTune/Freeze/Ref-AB, iOS native plugins & Real-Gear Packs",
-        "Track 3 Fast/Studio HQ, Web Worker ORT, Cancel, Stem Cache & 1-click 4-Way Drum Kit Explode",
-        "Studio neural stems/ORT, DAW comping/VST-MIDI automation & hardened gear capture/Cab-Stripper/ABX"
+        "Bidirectional ASIO <-> WebAudio Mutual Exclusion & Capture Auto-Pause",
+        "Capture V2 IPC Audio Streaming, Safety Checkbox Unlock & Live Fail-Safe"
       ],
-      "sha256Full": "57e0a4ec793da4e1c98aaa6de6821ef0a757f152e7bec9f4bc2b25b250afa20b"
+      "sha256Full": "f18b5808fe27028578c316bbe850ae773bbdc56e28c6bbec6677af675c1940d2"
     },
     "FRETFORGE": {
       "version": "1.1.0",
@@ -2100,20 +2090,9 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "2aac5b251c61",
+      "sha256": "db6b79df37ff",
       "sizeMb": "13.50",
       "releaseHistory": [
-        {
-          "seq": 63,
-          "androidVersionCode": 2125,
-          "swBuild": 136,
-          "sha256": "9ccb331ab030",
-          "sizeMb": "12.49",
-          "updatedAt": "2026-12-15T23:51:45Z",
-          "notes": [
-            "Sync shared quartet-design-system brand-free carved-top preset labels"
-          ]
-        },
         {
           "seq": 64,
           "androidVersionCode": 2126,
@@ -2732,21 +2711,28 @@
             "Contact Vibro/Plek VELLUM AA, playLockChime/midiToFreq guards & Android/iOS hardening",
             "Harden Plek/Vibro/Tomography codecs, Piano Stretch VELLUM contrast, 38px mobile controls & bezel fit"
           ]
+        },
+        {
+          "seq": 113,
+          "androidVersionCode": 2182,
+          "swBuild": 186,
+          "sha256": "db6b79df37ff",
+          "sha256Full": "db6b79df37ff5a5ac2cc5c495c98408a31e34a6cd2ef0caa4b7e26061a191334",
+          "sizeMb": "13.50",
+          "updatedAt": "2026-12-29T01:32:12Z",
+          "notes": [
+            "Guided Intonation Wizard Pitch Validation & Fresh-Pluck Re-Arm Gate"
+          ]
         }
       ],
-      "releaseSeq": 112,
-      "androidVersionCode": 2181,
-      "swBuild": 185,
-      "updatedAt": "2026-12-28T23:57:31Z",
+      "releaseSeq": 113,
+      "androidVersionCode": 2182,
+      "swBuild": 186,
+      "updatedAt": "2026-12-29T01:32:12Z",
       "whatsNew": [
-        "Live-hardware hardening: adaptive AUTO unity input lock & LLBRIDGE1_ wizard state unwrapping (LH-08, LH-09)",
-        "Pass 1 hardening for Intonation CAD Wizard, Fastlane & iOS native bridge",
-        "Guided Intonation-to-CAD Bridge Wizard, iOS Xcode wiring & Fastlane lanes",
-        "Sync Zoom AMS-24/22/44 Hi-Z auto-detection, VELLUM contrast polish & C++17 Pre-Amp Neural Pedal DSP header parity",
-        "Contact Vibro/Plek VELLUM AA, playLockChime/midiToFreq guards & Android/iOS hardening",
-        "Harden Plek/Vibro/Tomography codecs, Piano Stretch VELLUM contrast, 38px mobile controls & bezel fit"
+        "Guided Intonation Wizard Pitch Validation & Fresh-Pluck Re-Arm Gate"
       ],
-      "sha256Full": "2aac5b251c61447bcf2a6cbbe78812fbd9bba1ac9beae71539cd773a2815f509"
+      "sha256Full": "db6b79df37ff5a5ac2cc5c495c98408a31e34a6cd2ef0caa4b7e26061a191334"
     },
     "EARFORGE": {
       "version": "1.1.0",
@@ -3275,34 +3261,16 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "fd56200e8b94",
+      "sha256": "cc1e18eb2465",
       "sizeMb": "94.53",
-      "releaseSeq": 74,
-      "androidVersionCode": 2085,
-      "swBuild": 77,
-      "updatedAt": "2026-12-28T23:57:31Z",
+      "releaseSeq": 75,
+      "androidVersionCode": 2086,
+      "swBuild": 78,
+      "updatedAt": "2026-12-29T01:32:12Z",
       "whatsNew": [
-        "Live-hardware hardening: adaptive AUTO unity input lock, Studio/Classic ASIO bar & native sidecar parity",
-        "Pass 1 hardening across DAW sidecars, iOS native bridges & VST3/ASIO",
-        "ForgeSampler, Audio->MIDI, Edit Groups/VCA, LUFS graph, ASIO/VSTi MIDI & iOS RT-safety",
-        "Tracks 6-8: ForgeTune pitch/timing, Transient Quantize, Track Freeze, Master Ref A/B, iOS native plugins & Real-Gear Packs",
-        "Track 3 Fast/Studio HQ, Web Worker ORT, Cancel, Stem Cache & 4-Way Drum Kit Explode",
-        "Multi-take swipe comping, pre-roll auto-punch, VST/MIDI Learn automation & 7-stem explode + ORT web/Android"
+        "DAW Overdub ASIO Handoff & Capture V2 Parity"
       ],
       "releaseHistory": [
-        {
-          "seq": 25,
-          "androidVersionCode": 2030,
-          "swBuild": 27,
-          "sha256": "20543cd6e17c",
-          "sha256Full": "20543cd6e17c4cada4e7fd34d96b18c32adec93210f3faa4def4921b7ac55efd",
-          "sizeMb": "13.98",
-          "updatedAt": "2026-12-17T14:36:34Z",
-          "notes": [
-            ".tfproj Multi-Clip/Master/Routing Parity, MIDI Dedupe, Official NAM/NAMB LSTM & .llbundle Backup",
-            "Standalone LLPEDAL2 DK Runtime, Beat-Synth /8 & Worklet Teardown, ScoreForge MusicXML & 7/8-Str TabForge"
-          ]
-        },
         {
           "seq": 26,
           "androidVersionCode": 2031,
@@ -3958,9 +3926,21 @@
             "Track 3 Fast/Studio HQ, Web Worker ORT, Cancel, Stem Cache & 4-Way Drum Kit Explode",
             "Multi-take swipe comping, pre-roll auto-punch, VST/MIDI Learn automation & 7-stem explode + ORT web/Android"
           ]
+        },
+        {
+          "seq": 75,
+          "androidVersionCode": 2086,
+          "swBuild": 78,
+          "sha256": "cc1e18eb2465",
+          "sha256Full": "cc1e18eb2465ec303f311572583b83d5b3465b084dda4a86c647b3ac7d495899",
+          "sizeMb": "94.53",
+          "updatedAt": "2026-12-29T01:32:12Z",
+          "notes": [
+            "DAW Overdub ASIO Handoff & Capture V2 Parity"
+          ]
         }
       ],
-      "sha256Full": "fd56200e8b94e707ffbb28402c8d4267e0c55ff4fefe3fed476e5516b9119b5f"
+      "sha256Full": "cc1e18eb2465ec303f311572583b83d5b3465b084dda4a86c647b3ac7d495899"
     },
     "SOUNDFORGE_EQ": {
       "version": "1.0.0",
@@ -4187,35 +4167,19 @@
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 108,
+      "seq": 109,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "ae30bf5d2caa",
-      "sizeMb": "112.43",
-      "updatedAt": "2026-12-28T23:57:31Z",
+      "sha256": "684cc5bb9f3a",
+      "sizeMb": "112.44",
+      "updatedAt": "2026-12-29T01:32:12Z",
       "notes": [
-        "Live-hardware hardening: adaptive AUTO unity input lock, Studio/Classic ASIO bar & native sidecar parity",
-        "Live-hardware hardening: adaptive AUTO unity input lock & LLBRIDGE1_ wizard state unwrapping (LH-08, LH-09)",
-        "Live-hardware hardening: adaptive AUTO unity input lock & real-level polyphonic chord grading (LH-07, LH-08)",
-        "Live-hardware hardening: Studio/Classic ASIO bar + connected-USB auto-ranking, native ASIO/WASAPI fixes & Capture V2 ABX/Field Doctor guards (LH-01..LH-11)",
-        "Live-hardware hardening: LL_GuitarInput AUTO unity lock, +24 smp linear-phase Capture pad, real predictedAudio ABX & ASIO sidecar forwarding (LH-03..LH-10)"
+        "DAW Overdub ASIO Handoff & Capture V2 Parity",
+        "Guided Intonation Wizard Pitch Validation & Fresh-Pluck Re-Arm Gate",
+        "Bidirectional ASIO <-> WebAudio Mutual Exclusion & Capture Auto-Pause",
+        "Desktop Electron Capture V2 Audio IPC Bridge"
       ],
       "releaseHistory": [
-        {
-          "seq": 59,
-          "version": "1.1.0",
-          "sha256": "9cb73697ace2",
-          "sha256Full": "9cb73697ace2075e3384826dad50099d398e91c759312b55c2d7fd2672a9904f",
-          "sizeMb": "92.76",
-          "updatedAt": "2026-12-17T10:28:18Z",
-          "notes": [
-            "Live Tempo-Map BPM Sync, Mid-Bar Meter Math, Warped Split Anchor & Sidechain PDC",
-            "Authentic Mic-Validated 88-Key Piano Stretch, Extended YIN Keys & Virtual Plek Relief",
-            "Net-Flat vs Sharp High-Fret Intonation Rx, Ear Gym Escape Precedence & Public Boss QR",
-            "VST Sidecar/SHM Sync, .NAM LP2 Anti-Alias SRC, 4×8 Quad DAG & Dual-Amp Native Cab IR",
-            "Phase DPDT Short Fix, 2-Vol/3-Vol Harness & Coupled Mute, Pos 1 = Bridge 5-Way & Coach Mic"
-          ]
-        },
         {
           "seq": 60,
           "version": "1.1.0",
@@ -4934,13 +4898,27 @@
             "Live-hardware hardening: Studio/Classic ASIO bar + connected-USB auto-ranking, native ASIO/WASAPI fixes & Capture V2 ABX/Field Doctor guards (LH-01..LH-11)",
             "Live-hardware hardening: LL_GuitarInput AUTO unity lock, +24 smp linear-phase Capture pad, real predictedAudio ABX & ASIO sidecar forwarding (LH-03..LH-10)"
           ]
+        },
+        {
+          "seq": 109,
+          "version": "1.1.0",
+          "sha256": "684cc5bb9f3a",
+          "sha256Full": "684cc5bb9f3a1028df85539290b55e8150ea5d0a5df8e7736c2bbbd96e355e88",
+          "sizeMb": "112.44",
+          "updatedAt": "2026-12-29T01:32:12Z",
+          "notes": [
+            "DAW Overdub ASIO Handoff & Capture V2 Parity",
+            "Guided Intonation Wizard Pitch Validation & Fresh-Pluck Re-Arm Gate",
+            "Bidirectional ASIO <-> WebAudio Mutual Exclusion & Capture Auto-Pause",
+            "Desktop Electron Capture V2 Audio IPC Bridge"
+          ]
         }
       ],
-      "sha256Full": "ae30bf5d2caa72d08d3aa62e10aa55d00d460d24aa6c471285083e3932c3ae43"
+      "sha256Full": "684cc5bb9f3a1028df85539290b55e8150ea5d0a5df8e7736c2bbbd96e355e88"
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-28T23:57:33Z",
+    "updatedAt": "2026-12-29T01:32:14Z",
     "releaseWindow": "Up to Date — All Verified Changes Published",
     "highlightsTitle": "All verified updates are live in the current published Suite wave.",
     "summary": "No unbuilt staged updates pending.",
@@ -4953,10 +4931,10 @@
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "12ce829c7047",
-      "sha256Full": "12ce829c704728834c1293644eb0074002b0311cf3344b6d3aa308db5ef57fdc",
+      "sha256": "08d2edb0133a",
+      "sha256Full": "08d2edb0133a2141e023c7cd9f1318375eb9fa24b4405630e87e4a8b52e0dc08",
       "sizeMb": "1.04",
-      "updatedAt": "2026-12-28T23:57:31Z"
+      "updatedAt": "2026-12-29T01:32:12Z"
     },
     "mac": {
       "version": "2.1.0",
