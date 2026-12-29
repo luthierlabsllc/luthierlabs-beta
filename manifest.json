@@ -1,28 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-29T10:23:54Z",
+  "updatedAt": "2026-12-29T13:35:11Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "157f3f3c1985",
+      "sha256": "c4b147d2ac2e",
       "sizeMb": "13.52",
       "releaseHistory": [
-        {
-          "seq": 92,
-          "androidVersionCode": 2205,
-          "swBuild": 878,
-          "sha256": "e9dd2c0921fe",
-          "sha256Full": "e9dd2c0921fec5d0f5b56c78b7469e43498b2d0b0f0301d0b57f52afadcbfd6c",
-          "sizeMb": "9.19",
-          "updatedAt": "2026-12-18T00:33:54Z",
-          "notes": [
-            "Zero-Click #rig XSS Escaping, ShopBot Helical Bores, 2-Sided OP-1 Tool-2/Through Bores & AC1009 DXF",
-            "Monotonic Tone-Pot Bode/SuperSwitch Physics, RWRP WindDir, Solder Ohm Parser, Print Dispatch & +24 dB Trim"
-          ]
-        },
         {
           "seq": 93,
           "androidVersionCode": 2206,
@@ -685,40 +672,42 @@
             "LLPASSPORT2_ Guitar Digital Twin & Solderless Mod Audition (Track 24B)",
             "Live 5-Node Signal-Story Ribbon (Track 25A) — Unified glass-top CAD -> Pickup -> Wiring RLC -> Bench Doc -> Guitar Twin signal ribbon with inline drawers across Dark and VELLUM themes."
           ]
+        },
+        {
+          "seq": 142,
+          "androidVersionCode": 2257,
+          "swBuild": 929,
+          "sha256": "c4b147d2ac2e",
+          "sha256Full": "c4b147d2ac2e24e423f7c8c3ec20eed446141a42a0047f96d0c0a1d6cbc61f0e",
+          "sizeMb": "13.52",
+          "updatedAt": "2026-12-29T13:35:11Z",
+          "notes": [
+            "8-Plugin Packaging & UAC Installer — Stages and installs ToneForgeStudio, ForgeGrain, ForgeSpace, and LuthierEQ (.vst3/.clap) plus mix_assistant_cuda.py with SHA-256 verification.",
+            "79/79 Trusted Electron IPC Guards — Enforces local sender-origin verification (isTrustedIpcEvent) across all 79 quartet:* IPC channels in the Electron desktop shell.",
+            "ModalStack & Signal-Story Lifecycle — Prevents Escape collisions across excluded/nested modal overlays and cleans up GuitarForge Signal-Story listeners on host recreation.",
+            "LLCHLADNI2_ CRC-16 & Modal Clamping — Enforces strict CRC-16 verification and physical modal frequency clamping when importing Tap-to-Strum Chladni tokens."
+          ]
         }
       ],
-      "releaseSeq": 141,
-      "androidVersionCode": 2256,
-      "swBuild": 928,
-      "updatedAt": "2026-12-29T10:23:54Z",
+      "releaseSeq": 142,
+      "androidVersionCode": 2257,
+      "swBuild": 929,
+      "updatedAt": "2026-12-29T13:35:11Z",
       "whatsNew": [
-        "Live Tap-to-Strum Acoustic Luthier Bench (Track 24C)",
-        "LLPASSPORT2_ Guitar Digital Twin & Solderless Mod Audition (Track 24B)",
-        "Live 5-Node Signal-Story Ribbon (Track 25A) — Unified glass-top CAD -> Pickup -> Wiring RLC -> Bench Doc -> Guitar Twin signal ribbon with inline drawers across Dark and VELLUM themes."
+        "8-Plugin Packaging & UAC Installer — Stages and installs ToneForgeStudio, ForgeGrain, ForgeSpace, and LuthierEQ (.vst3/.clap) plus mix_assistant_cuda.py with SHA-256 verification.",
+        "79/79 Trusted Electron IPC Guards — Enforces local sender-origin verification (isTrustedIpcEvent) across all 79 quartet:* IPC channels in the Electron desktop shell.",
+        "ModalStack & Signal-Story Lifecycle — Prevents Escape collisions across excluded/nested modal overlays and cleans up GuitarForge Signal-Story listeners on host recreation.",
+        "LLCHLADNI2_ CRC-16 & Modal Clamping — Enforces strict CRC-16 verification and physical modal frequency clamping when importing Tap-to-Strum Chladni tokens."
       ],
-      "sha256Full": "157f3f3c198571234b779e846a0258133731be6c3dd73b0123f6a28c27244bd6"
+      "sha256Full": "c4b147d2ac2e24e423f7c8c3ec20eed446141a42a0047f96d0c0a1d6cbc61f0e"
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "d887cb9fe89e",
-      "sizeMb": "93.95",
+      "sha256": "c25481b91883",
+      "sizeMb": "93.96",
       "releaseHistory": [
-        {
-          "seq": 76,
-          "androidVersionCode": 2125,
-          "swBuild": 579,
-          "sha256": "6ed082e166ba",
-          "sha256Full": "6ed082e166ba8f0dc9952815bdc9eed34b1b9fa4642e5ce7a6db3c5cbb8607d9",
-          "sizeMb": "13.21",
-          "updatedAt": "2026-12-18T07:00:58Z",
-          "notes": [
-            "Closed zero-click PedalForge JS execution, VST/Stem sidecar RCE & PRO_DAW leaks",
-            "Virtual Capo +24st shimmer, RT PDC shrink reset, BS.1770-4 LUFS & audio-thread VST3 fix",
-            "GP5 GM drums + >255-byte titles + zip-bomb cap & Suite XSS/entitlement parity"
-          ]
-        },
         {
           "seq": 77,
           "androidVersionCode": 2126,
@@ -1402,39 +1391,46 @@
             "3D Cab Mic-Flashlight Halo, Musical Landmarks & Live Signal-Story Ribbon (Track 25)",
             "Physical-to-ASIO Guitar Digital Twin Receiver (Track 24B) — Zero-alloc <0.15ms RLC solderless deconvolver and 256-tap LLVC1 ASIO voicing FIR synced live from GuitarForge & Precision Strobe."
           ]
+        },
+        {
+          "seq": 126,
+          "androidVersionCode": 2182,
+          "swBuild": 630,
+          "sha256": "c25481b91883",
+          "sha256Full": "c25481b91883095fc75f0b1b4c56693efc4ba73ab133e9064567ba6319b99daa",
+          "sizeMb": "93.96",
+          "updatedAt": "2026-12-29T13:35:11Z",
+          "notes": [
+            "ToneForgeStudio VST3/CLAP State Parity — Embeds in-memory .NAM/.NAMB Pre-Amp Neural Pedal weights, custom labels, and all 8 Morph Scenes across JSON and T23A TLV state streams.",
+            "ForgeSpace VST3 & CLAP Hardening — LuthierLabs-ForgeSpace implements SingleComponentEffect GUI/IR sync in VST3 hosts and validates CLAP parameter event header sizes.",
+            "Re-Amp Silence & Relay-Mute Guard — GCC-PHAT re-amp ping and print reject muted or weak (< -54 dBFS / < 15 dB SNR) return loops during interface relay mutes with 0 leaked WAVs.",
+            "Rec/Re-Amp Mutex & SR Playback Resample — Enforces mutual exclusion between WAV recording and hardware re-amp, and auto-resamples loaded playback mixes across sample-rate switches.",
+            "Strict 2-Channel Integer Validation — Rejects non-integer, boolean, null, and out-of-range channel indices across /asio/rec/start, /asio/reamp/ping, and /asio/reamp/print.",
+            "Signal-Story Drawer & Teardown Safety — Persists Signal-Story stage drawers across live UI re-renders and suppresses unhandled rejections on pagehide ASIO transport teardown."
+          ]
         }
       ],
-      "releaseSeq": 125,
-      "androidVersionCode": 2181,
-      "swBuild": 629,
-      "updatedAt": "2026-12-29T10:23:54Z",
+      "releaseSeq": 126,
+      "androidVersionCode": 2182,
+      "swBuild": 630,
+      "updatedAt": "2026-12-29T13:35:11Z",
       "whatsNew": [
-        "ToneForgeStudio VST3/CLAP Full-Chain Parity + Standalone ForgeSpace (Tracks 19B, 23A)",
-        "3D Cab Mic-Flashlight Halo, Musical Landmarks & Live Signal-Story Ribbon (Track 25)",
-        "Physical-to-ASIO Guitar Digital Twin Receiver (Track 24B) — Zero-alloc <0.15ms RLC solderless deconvolver and 256-tap LLVC1 ASIO voicing FIR synced live from GuitarForge & Precision Strobe."
+        "ToneForgeStudio VST3/CLAP State Parity — Embeds in-memory .NAM/.NAMB Pre-Amp Neural Pedal weights, custom labels, and all 8 Morph Scenes across JSON and T23A TLV state streams.",
+        "ForgeSpace VST3 & CLAP Hardening — LuthierLabs-ForgeSpace implements SingleComponentEffect GUI/IR sync in VST3 hosts and validates CLAP parameter event header sizes.",
+        "Re-Amp Silence & Relay-Mute Guard — GCC-PHAT re-amp ping and print reject muted or weak (< -54 dBFS / < 15 dB SNR) return loops during interface relay mutes with 0 leaked WAVs.",
+        "Rec/Re-Amp Mutex & SR Playback Resample — Enforces mutual exclusion between WAV recording and hardware re-amp, and auto-resamples loaded playback mixes across sample-rate switches.",
+        "Strict 2-Channel Integer Validation — Rejects non-integer, boolean, null, and out-of-range channel indices across /asio/rec/start, /asio/reamp/ping, and /asio/reamp/print.",
+        "Signal-Story Drawer & Teardown Safety — Persists Signal-Story stage drawers across live UI re-renders and suppresses unhandled rejections on pagehide ASIO transport teardown."
       ],
-      "sha256Full": "d887cb9fe89e74ed16281379eb1006d55a2db5f94f77fb18039d12c415625fae"
+      "sha256Full": "c25481b91883095fc75f0b1b4c56693efc4ba73ab133e9064567ba6319b99daa"
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "1bddb010c1c3",
+      "sha256": "85fbbd1addc9",
       "sizeMb": "92.20",
       "releaseHistory": [
-        {
-          "seq": 75,
-          "androidVersionCode": 2146,
-          "swBuild": 183,
-          "sha256": "3de8f3bfa648",
-          "sha256Full": "3de8f3bfa648e6b4201eb6e0b5fb830ca864aea0fe7e98884317bc43b643e827",
-          "sizeMb": "12.73",
-          "updatedAt": "2026-12-17T14:36:34Z",
-          "notes": [
-            "Official NAM/NAMB LSTM Parity, Authenticated LAN Rig Bank, Native ampBypass+11 Params & Sub-Beat Guide Audio",
-            "Low-Register Vocal/Guitar Hold, 4–8 String & Polyphonic CAGED Box Guard, WakeLock Race & Harmony/TMR Fixes"
-          ]
-        },
         {
           "seq": 76,
           "androidVersionCode": 2147,
@@ -2086,37 +2082,40 @@
             "Live Reactive Human Rhythm Section (Track 24D) — Zero-alloc live guitar articulation & pocket tracker morphing drums and bass bar-by-bar across Whisper, Palm-Mute Tight, Open Chord Drive, and Solo Climax.",
             "Live 5-Node Signal-Story Ribbon & 3D Cab Flashlight Parity (Track 25) — Mic/ASIO -> Pitch/X-Ray -> Live Amp -> Reactive Band -> 3D Highway interactive telemetry ribbon plus 3D Cab Mic-Flashlight parity."
           ]
+        },
+        {
+          "seq": 125,
+          "androidVersionCode": 2204,
+          "swBuild": 234,
+          "sha256": "85fbbd1addc9",
+          "sha256Full": "85fbbd1addc918842ddda876fa30c6e0b493041d7efec321b012716253b4988c",
+          "sizeMb": "92.20",
+          "updatedAt": "2026-12-29T13:35:11Z",
+          "notes": [
+            "Reactive Rhythm Section Resilience — Guards live guitar articulation tracking and bar scheduling against non-finite (±Infinity / NaN) onset deltas and bar indices.",
+            "Page-Teardown Transport Safety — Mirrors click-free pagehide ASIO transport teardown handling in quartet-native-asio-bridge with zero unhandled promise rejections.",
+            "ModalStack & Signal-Story Parity — Synchronizes Signal-Story drawer close callbacks and ModalStack Escape routing across Studio 2.5D and Classic Coaching workspaces."
+          ]
         }
       ],
-      "releaseSeq": 124,
-      "androidVersionCode": 2203,
-      "swBuild": 233,
-      "updatedAt": "2026-12-29T10:23:54Z",
+      "releaseSeq": 125,
+      "androidVersionCode": 2204,
+      "swBuild": 234,
+      "updatedAt": "2026-12-29T13:35:11Z",
       "whatsNew": [
-        "Live Reactive Human Rhythm Section (Track 24D) — Zero-alloc live guitar articulation & pocket tracker morphing drums and bass bar-by-bar across Whisper, Palm-Mute Tight, Open Chord Drive, and Solo Climax.",
-        "Live 5-Node Signal-Story Ribbon & 3D Cab Flashlight Parity (Track 25) — Mic/ASIO -> Pitch/X-Ray -> Live Amp -> Reactive Band -> 3D Highway interactive telemetry ribbon plus 3D Cab Mic-Flashlight parity."
+        "Reactive Rhythm Section Resilience — Guards live guitar articulation tracking and bar scheduling against non-finite (±Infinity / NaN) onset deltas and bar indices.",
+        "Page-Teardown Transport Safety — Mirrors click-free pagehide ASIO transport teardown handling in quartet-native-asio-bridge with zero unhandled promise rejections.",
+        "ModalStack & Signal-Story Parity — Synchronizes Signal-Story drawer close callbacks and ModalStack Escape routing across Studio 2.5D and Classic Coaching workspaces."
       ],
-      "sha256Full": "1bddb010c1c3c69d24c798a8d173f223baad045a9eac6e43574fc285728a6ad5"
+      "sha256Full": "85fbbd1addc918842ddda876fa30c6e0b493041d7efec321b012716253b4988c"
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "f8ba737dd457",
+      "sha256": "5f7204f5c9ce",
       "sizeMb": "13.52",
       "releaseHistory": [
-        {
-          "seq": 66,
-          "androidVersionCode": 2128,
-          "swBuild": 139,
-          "sha256": "9e0bbb6ae706",
-          "sizeMb": "12.59",
-          "updatedAt": "2026-12-17T03:35:09Z",
-          "notes": [
-            "Exact Full-Scale 2× Saddle Travel, Acoustic Setback Sign & Auto-Optimize Idle Fix",
-            "Cross-App LLSADDLE1_/LLBUZZ1_/LLFIX1_ Sync, iOS Cold-Boot & Exact-First Cache"
-          ]
-        },
         {
           "seq": 67,
           "androidVersionCode": 2130,
@@ -2741,17 +2740,30 @@
             "Guitar Digital Twin & LLCHLADNI2_ Tap-to-Strum Beaming (Tracks 24B, 24C)",
             "Live 5-Node Signal-Story Ribbon (Track 25A) — Real-time Input -> 10-Harmonic I/Q -> Intonation -> Tap/Buzz -> CAD Beam telemetry strip with 44px mobile touch targets and Dark/VELLUM contrast."
           ]
+        },
+        {
+          "seq": 116,
+          "androidVersionCode": 2187,
+          "swBuild": 189,
+          "sha256": "5f7204f5c9ce",
+          "sha256Full": "5f7204f5c9ce364c690b98c418cdcb87b14d3b36186af539a4314122f4bcb449",
+          "sizeMb": "13.52",
+          "updatedAt": "2026-12-29T13:35:11Z",
+          "notes": [
+            "ModalStack Escape & Overlay Isolation — Prevents Escape key interference across excluded and nested physics-bench modals while keeping Intonation Wizard shortcuts responsive.",
+            "Signal-Story Ribbon Lifecycle Parity — Synchronizes Signal-Story drawer close callbacks and deterministic listener cleanup across Studio 2.5D Strobe Wheel and Classic views."
+          ]
         }
       ],
-      "releaseSeq": 115,
-      "androidVersionCode": 2186,
-      "swBuild": 188,
-      "updatedAt": "2026-12-29T10:23:54Z",
+      "releaseSeq": 116,
+      "androidVersionCode": 2187,
+      "swBuild": 189,
+      "updatedAt": "2026-12-29T13:35:11Z",
       "whatsNew": [
-        "Guitar Digital Twin & LLCHLADNI2_ Tap-to-Strum Beaming (Tracks 24B, 24C)",
-        "Live 5-Node Signal-Story Ribbon (Track 25A) — Real-time Input -> 10-Harmonic I/Q -> Intonation -> Tap/Buzz -> CAD Beam telemetry strip with 44px mobile touch targets and Dark/VELLUM contrast."
+        "ModalStack Escape & Overlay Isolation — Prevents Escape key interference across excluded and nested physics-bench modals while keeping Intonation Wizard shortcuts responsive.",
+        "Signal-Story Ribbon Lifecycle Parity — Synchronizes Signal-Story drawer close callbacks and deterministic listener cleanup across Studio 2.5D Strobe Wheel and Classic views."
       ],
-      "sha256Full": "f8ba737dd4570479c33f9eec12ec45af43052f0842af157e31e81c5c9db2c4ae"
+      "sha256Full": "5f7204f5c9ce364c690b98c418cdcb87b14d3b36186af539a4314122f4bcb449"
     },
     "EARFORGE": {
       "version": "1.1.0",
@@ -2760,8 +2772,8 @@
       "retiredNote": "EarForge now lives inside FretForge as the Ear Gym.",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "1bddb010c1c3",
-      "sha256Full": "1bddb010c1c3c69d24c798a8d173f223baad045a9eac6e43574fc285728a6ad5",
+      "sha256": "85fbbd1addc9",
+      "sha256Full": "85fbbd1addc918842ddda876fa30c6e0b493041d7efec321b012716253b4988c",
       "sizeMb": "92.20",
       "releaseHistory": [
         {
@@ -3280,31 +3292,21 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "90f9e6dfccdf",
+      "sha256": "c6bb57d211c5",
       "sizeMb": "94.77",
-      "releaseSeq": 78,
-      "androidVersionCode": 2091,
-      "swBuild": 81,
-      "updatedAt": "2026-12-29T10:23:54Z",
+      "releaseSeq": 79,
+      "androidVersionCode": 2092,
+      "swBuild": 82,
+      "updatedAt": "2026-12-29T13:35:11Z",
       "whatsNew": [
-        "Single-Clock ASIO Playback, Dual-In Tracking & Hardware Re-Amp (Track 18)",
-        "15 Forge ReaPlugs, Control Room & Spatial 2.5D Mix Stage (Tracks 19, 20, 25)",
-        "Clip-Gain Ribbons, Elastic Warp, ForgeTune Poly, .DAWproject & Batch Mastering (Tracks 21, 22, 24)"
+        "Control Room & Sidechain Persistence — CAL A/B/C slots, validated 16,384-tap Room FIRs, and Ch 3/4 sidechain routing persist across Undo/Redo and .llproj.zip reloads.",
+        "Open .DAWproject v1.0 Aux & Plugin Parity — Preserves AUX_RETURN effect buses with full insert chains, active sends, and VST3/CLAP binary state across round-trip exports.",
+        "Cross-Rate IR Gain & High-SR FLAC — FORGE_SPACE and DAW custom IRs hold unity gain across 44.1–192 kHz, and Batch Mastering writes RFC 9639 88.2/192 kHz FLAC frames + UTF-16 ID3v2.3.",
+        "Signal-Story Ribbon & Modal Escape — Closing Signal-Story drawers via Escape or Close stays dismissed across refreshes without leaking listeners or colliding with modals.",
+        "MCU / HUI / OSC & CUDA Mix Assistant — Rejects 0-arg numeric OSC packets, caps Mix Assistant payloads to 128 sanitized tracks, and emits strict JSON errors on invalid inputs.",
+        "Atomic Deconstruct & LLTAB1_ Handoff — Clears busy locks and partial tracks on Stage 1–4 failures, while LLTAB1_ embeds verified CRC-16 tokens with UTF-8 hex decoding."
       ],
       "releaseHistory": [
-        {
-          "seq": 29,
-          "androidVersionCode": 2034,
-          "swBuild": 31,
-          "sha256": "8eb542319db5",
-          "sha256Full": "8eb542319db5deb57a2b85985f9fadc8925c6fbe597097006d5ac45f694c4069",
-          "sizeMb": "14.03",
-          "updatedAt": "2026-12-18T07:00:58Z",
-          "notes": [
-            "RT PDC shrink reset, BS.1770-4 stereo LUFS, PRO_DAW unmount cleanup & BSS open() fix",
-            "Mirrored ToneForge/Desktop security lockdown, GP5 drums & Virtual Capo +24st"
-          ]
-        },
         {
           "seq": 30,
           "androidVersionCode": 2035,
@@ -3963,9 +3965,26 @@
             "15 Forge ReaPlugs, Control Room & Spatial 2.5D Mix Stage (Tracks 19, 20, 25)",
             "Clip-Gain Ribbons, Elastic Warp, ForgeTune Poly, .DAWproject & Batch Mastering (Tracks 21, 22, 24)"
           ]
+        },
+        {
+          "seq": 79,
+          "androidVersionCode": 2092,
+          "swBuild": 82,
+          "sha256": "c6bb57d211c5",
+          "sha256Full": "c6bb57d211c5f6857f2fbfb110439eed5093c3e29e9e6c3b399080721f29715f",
+          "sizeMb": "94.77",
+          "updatedAt": "2026-12-29T13:35:11Z",
+          "notes": [
+            "Control Room & Sidechain Persistence — CAL A/B/C slots, validated 16,384-tap Room FIRs, and Ch 3/4 sidechain routing persist across Undo/Redo and .llproj.zip reloads.",
+            "Open .DAWproject v1.0 Aux & Plugin Parity — Preserves AUX_RETURN effect buses with full insert chains, active sends, and VST3/CLAP binary state across round-trip exports.",
+            "Cross-Rate IR Gain & High-SR FLAC — FORGE_SPACE and DAW custom IRs hold unity gain across 44.1–192 kHz, and Batch Mastering writes RFC 9639 88.2/192 kHz FLAC frames + UTF-16 ID3v2.3.",
+            "Signal-Story Ribbon & Modal Escape — Closing Signal-Story drawers via Escape or Close stays dismissed across refreshes without leaking listeners or colliding with modals.",
+            "MCU / HUI / OSC & CUDA Mix Assistant — Rejects 0-arg numeric OSC packets, caps Mix Assistant payloads to 128 sanitized tracks, and emits strict JSON errors on invalid inputs.",
+            "Atomic Deconstruct & LLTAB1_ Handoff — Clears busy locks and partial tracks on Stage 1–4 failures, while LLTAB1_ embeds verified CRC-16 tokens with UTF-8 hex decoding."
+          ]
         }
       ],
-      "sha256Full": "90f9e6dfccdf4ea52d02d279c083b9141b74986cc60a7712a59b4a1ea5c02f15"
+      "sha256Full": "c6bb57d211c5f6857f2fbfb110439eed5093c3e29e9e6c3b399080721f29715f"
     },
     "SOUNDFORGE_EQ": {
       "version": "1.0.0",
@@ -3974,7 +3993,7 @@
       "retiredNote": "SoundForge EQ has been rebranded to LuthierEQ (/luthiereq/).",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierEQ-v1.0.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#luthiereq",
-      "sha256": "82951bdf9aef",
+      "sha256": "f967aec3d524",
       "sizeMb": "3.54",
       "releaseSeq": 1,
       "androidVersionCode": 1,
@@ -4001,21 +4020,21 @@
           ]
         }
       ],
-      "sha256Full": "82951bdf9aefed11a8cfb3774c35f4314f060da885b551ebaa8b4df7233438c4"
+      "sha256Full": "f967aec3d524a7d5b45adc2fc171b432c9e9b2dcefa13d3ec5e801e4a8d31187"
     },
     "LUTHIER_EQ": {
       "version": "1.0.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierEQ-v1.0.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#luthiereq",
-      "sha256": "82951bdf9aef",
+      "sha256": "f967aec3d524",
       "sizeMb": "3.54",
-      "releaseSeq": 14,
-      "androidVersionCode": 12,
-      "swBuild": 16,
-      "updatedAt": "2026-12-29T10:23:54Z",
+      "releaseSeq": 15,
+      "androidVersionCode": 13,
+      "swBuild": 17,
+      "updatedAt": "2026-12-29T13:35:11Z",
       "whatsNew": [
-        "1-Click LLabsSTUDIO Control Room LLMON1_ Beam (Track 20A) — Beams any of 402 AutoEQ profiles, 15-band EQ curve, and 16,384-tap Mixed-Phase Room FIR directly into LLabsSTUDIO's zero-bounce Control Room.",
-        "Live 5-Node Signal-Story Ribbon & SW v16 (Track 25A) — Source -> Auto-Preamp -> 15-Band EQ -> 16k Room FIR -> True-Peak/LLMON1 live signal ribbon with Dark/VELLUM WCAG AA contrast and offline SW v16."
+        "Signal-Story Drawer Escape Fix — Ignores hidden (.sf-hidden) settings dialogs when routing Escape so open Signal-Story stage drawers dismiss cleanly from anywhere on page.",
+        "Deterministic Document Listener Cleanup — Binds and cleanly detaches document-level Escape handlers across standalone LuthierEQ Signal-Story ribbon mounts and teardowns."
       ],
       "releaseHistory": [
         {
@@ -4198,43 +4217,40 @@
             "1-Click LLabsSTUDIO Control Room LLMON1_ Beam (Track 20A) — Beams any of 402 AutoEQ profiles, 15-band EQ curve, and 16,384-tap Mixed-Phase Room FIR directly into LLabsSTUDIO's zero-bounce Control Room.",
             "Live 5-Node Signal-Story Ribbon & SW v16 (Track 25A) — Source -> Auto-Preamp -> 15-Band EQ -> 16k Room FIR -> True-Peak/LLMON1 live signal ribbon with Dark/VELLUM WCAG AA contrast and offline SW v16."
           ]
+        },
+        {
+          "seq": 15,
+          "androidVersionCode": 13,
+          "swBuild": 17,
+          "sha256": "f967aec3d524",
+          "sha256Full": "f967aec3d524a7d5b45adc2fc171b432c9e9b2dcefa13d3ec5e801e4a8d31187",
+          "sizeMb": "3.54",
+          "updatedAt": "2026-12-29T13:35:11Z",
+          "notes": [
+            "Signal-Story Drawer Escape Fix — Ignores hidden (.sf-hidden) settings dialogs when routing Escape so open Signal-Story stage drawers dismiss cleanly from anywhere on page.",
+            "Deterministic Document Listener Cleanup — Binds and cleanly detaches document-level Escape handlers across standalone LuthierEQ Signal-Story ribbon mounts and teardowns."
+          ]
         }
       ],
-      "sha256Full": "82951bdf9aefed11a8cfb3774c35f4314f060da885b551ebaa8b4df7233438c4"
+      "sha256Full": "f967aec3d524a7d5b45adc2fc171b432c9e9b2dcefa13d3ec5e801e4a8d31187"
     }
   },
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 112,
+      "seq": 113,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "0e8fc107e6a0",
-      "sizeMb": "113.52",
-      "updatedAt": "2026-12-29T10:23:54Z",
+      "sha256": "93b2768d3bf3",
+      "sizeMb": "113.55",
+      "updatedAt": "2026-12-29T13:35:11Z",
       "notes": [
-        "Single-Clock ASIO Playback, Dual-In Tracking & Hardware Re-Amp (Track 18)",
-        "Guitar Digital Twin & LLCHLADNI2_ Tap-to-Strum Beaming (Tracks 24B, 24C)",
-        "Live Reactive Human Rhythm Section (Track 24D) — Zero-alloc live guitar articulation & pocket tracker morphing drums and bass bar-by-bar across Whisper, Palm-Mute Tight, Open Chord Drive, and Solo Climax.",
-        "ToneForgeStudio VST3/CLAP Full-Chain Parity + Standalone ForgeSpace (Tracks 19B, 23A)",
-        "Live Tap-to-Strum Acoustic Luthier Bench (Track 24C)"
+        "LLabsSTUDIO — .DAWproject AUX_RETURN + VST3/CLAP round-trip, Control Room 16k FIR & sidechain persistence, 44.1–192 kHz IR gain unity, & RFC 9639 192 kHz FLAC framing",
+        "ToneForge — ToneForgeStudio VST3/CLAP 8-scene & embedded Pre-Amp Neural Pedal state parity, ForgeSpace SingleComponentEffect sync, & ASIO hardware re-amp relay-mute guard",
+        "GuitarForge & Desktop — 8-plugin VST3/CLAP installer parity, 79/79 trusted Electron IPC origin guards, Signal-Story drawer lifecycle fixes, & LLCHLADNI2_ CRC-16 hardening",
+        "LuthierEQ — Signal-Story drawer .sf-hidden modal Escape dismissal & deterministic document keydown listener cleanup"
       ],
       "releaseHistory": [
-        {
-          "seq": 63,
-          "version": "1.1.0",
-          "sha256": "e7c5d37266a6",
-          "sha256Full": "e7c5d37266a65acc26c05cede49e49fd08b1804d03f74ba4b127eeafd40a6545",
-          "sizeMb": "92.87",
-          "updatedAt": "2026-12-18T00:33:54Z",
-          "notes": [
-            "DI Warp Cache, Freeze PDC + External VST3 Preservation, FORGE_PITCH 672-Smp PDC & Horizontal Arrange Scroll",
-            "26 Hz Bass E1/B0 Nut & Trem Capture, 7/8-String Nut Bench SVG, Live 45s Timer & Shared +24 dB Trim/Print Fixes",
-            "Fixed DAW Backing Players, Academy Phrasing Etude Launch, 4096-Sample Live CAGED & Bass B0 Capture",
-            "Unity-Gain Cab IR Resampler (-3.52 dB Fix), VST3 Output Params, Atomic ASIO & Clean Electron Relaunch",
-            "Zero-Click #rig XSS Escaping, ShopBot Helical Bores, 2-Sided OP-1 Tool-2/Through Bores & AC1009 DXF"
-          ]
-        },
         {
           "seq": 64,
           "version": "1.1.0",
@@ -4950,13 +4966,27 @@
             "ToneForgeStudio VST3/CLAP Full-Chain Parity + Standalone ForgeSpace (Tracks 19B, 23A)",
             "Live Tap-to-Strum Acoustic Luthier Bench (Track 24C)"
           ]
+        },
+        {
+          "seq": 113,
+          "version": "1.1.0",
+          "sha256": "93b2768d3bf3",
+          "sha256Full": "93b2768d3bf3300849f4c5b5700e9e2531ac2d761d77febce8d5a3ca7833c769",
+          "sizeMb": "113.55",
+          "updatedAt": "2026-12-29T13:35:11Z",
+          "notes": [
+            "LLabsSTUDIO — .DAWproject AUX_RETURN + VST3/CLAP round-trip, Control Room 16k FIR & sidechain persistence, 44.1–192 kHz IR gain unity, & RFC 9639 192 kHz FLAC framing",
+            "ToneForge — ToneForgeStudio VST3/CLAP 8-scene & embedded Pre-Amp Neural Pedal state parity, ForgeSpace SingleComponentEffect sync, & ASIO hardware re-amp relay-mute guard",
+            "GuitarForge & Desktop — 8-plugin VST3/CLAP installer parity, 79/79 trusted Electron IPC origin guards, Signal-Story drawer lifecycle fixes, & LLCHLADNI2_ CRC-16 hardening",
+            "LuthierEQ — Signal-Story drawer .sf-hidden modal Escape dismissal & deterministic document keydown listener cleanup"
+          ]
         }
       ],
-      "sha256Full": "0e8fc107e6a0788d8b681943b3558cc06e52e28e87240988c3d2118d517b9139"
+      "sha256Full": "93b2768d3bf3300849f4c5b5700e9e2531ac2d761d77febce8d5a3ca7833c769"
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-29T10:23:56Z",
+    "updatedAt": "2026-12-29T13:35:12Z",
     "releaseWindow": "Up to Date — All Verified Changes Published",
     "highlightsTitle": "All verified updates are live in the current published Suite wave.",
     "summary": "No unbuilt staged updates pending.",
@@ -4969,10 +4999,10 @@
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "be265495487c",
-      "sha256Full": "be265495487c234bd8600fe198743293666fae7081a2dbd90dad3cb836b41da7",
-      "sizeMb": "1.27",
-      "updatedAt": "2026-12-29T10:23:54Z"
+      "sha256": "3527a3501410",
+      "sha256Full": "3527a3501410200d3222d0cd61f40c19b2441be0926ce053be727d9dcfd9f3c8",
+      "sizeMb": "1.28",
+      "updatedAt": "2026-12-29T13:35:11Z"
     },
     "mac": {
       "version": "2.1.0",
