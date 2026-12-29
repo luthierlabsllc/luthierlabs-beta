@@ -1,28 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-29T04:31:03Z",
+  "updatedAt": "2026-12-29T05:28:37Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "84153f4cc7ea",
+      "sha256": "5e202633b220",
       "sizeMb": "13.49",
       "releaseHistory": [
-        {
-          "seq": 90,
-          "androidVersionCode": 2203,
-          "swBuild": 876,
-          "sha256": "147b9abaaf35",
-          "sha256Full": "147b9abaaf356aa4f7cc88e98ec531dee18bdcc1a1c48e47d503c39cf3896522",
-          "sizeMb": "9.18",
-          "updatedAt": "2026-12-17T14:36:34Z",
-          "notes": [
-            "64-Hex HTTPS Desktop OTA Hardening, GRBL CNC Safety Lockouts/M5/FEED_HOLD & Multi-Pass Binding Rabbets",
-            "Zero-Sever PCB Rails + Bottom UI, Separate 1:1 Acoustic Ribs, Rosette Tool-Radius, Weight Relief & STEP Assemblies"
-          ]
-        },
         {
           "seq": 91,
           "androidVersionCode": 2204,
@@ -680,37 +667,46 @@
           "notes": [
             "Desktop Native WASAPI Exclusive Hardware Pairing & 0-XRUN Engine"
           ]
+        },
+        {
+          "seq": 140,
+          "androidVersionCode": 2255,
+          "swBuild": 927,
+          "sha256": "5e202633b220",
+          "sha256Full": "5e202633b220c0ea031d6b06acedf1be9f72aaff69fbf8d86d35c8248ac2db7e",
+          "sizeMb": "13.49",
+          "updatedAt": "2026-12-29T05:28:37Z",
+          "notes": [
+            "Native ASIO tap/output/mute sidecar, real Electron E2E, Play/Apple audit & Wiring Doctor live USB banner",
+            "Sync native ll_asio_bridge_daemon.cpp WASAPI Exclusive auto-pairing & 0-XRUN capture drain for Desktop",
+            "Expose sandboxed captureV2Audio Electron IPC & sidecar bridge for ephemeral-port ABX streaming (LH2-01)",
+            "Live-hardware hardening: LL_GuitarInput AUTO unity lock, +24 smp linear-phase Capture pad, real predictedAudio ABX & ASIO sidecar forwarding (LH-03..LH-10)",
+            "Pass 1 hardening across CAD bridge wizard, ASIO/VST/ONNX sidecars, Apple CI & Play publish",
+            "Desktop ASIO/VSTi sidecars, Bridge CAD intonation ingest, macOS CI & 6-app Play Store tooling"
+          ]
         }
       ],
-      "releaseSeq": 139,
-      "androidVersionCode": 2254,
-      "swBuild": 926,
-      "updatedAt": "2026-12-29T02:32:53Z",
+      "releaseSeq": 140,
+      "androidVersionCode": 2255,
+      "swBuild": 927,
+      "updatedAt": "2026-12-29T05:28:37Z",
       "whatsNew": [
-        "Desktop Native WASAPI Exclusive Hardware Pairing & 0-XRUN Engine"
+        "Native ASIO tap/output/mute sidecar, real Electron E2E, Play/Apple audit & Wiring Doctor live USB banner",
+        "Sync native ll_asio_bridge_daemon.cpp WASAPI Exclusive auto-pairing & 0-XRUN capture drain for Desktop",
+        "Expose sandboxed captureV2Audio Electron IPC & sidecar bridge for ephemeral-port ABX streaming (LH2-01)",
+        "Live-hardware hardening: LL_GuitarInput AUTO unity lock, +24 smp linear-phase Capture pad, real predictedAudio ABX & ASIO sidecar forwarding (LH-03..LH-10)",
+        "Pass 1 hardening across CAD bridge wizard, ASIO/VST/ONNX sidecars, Apple CI & Play publish",
+        "Desktop ASIO/VSTi sidecars, Bridge CAD intonation ingest, macOS CI & 6-app Play Store tooling"
       ],
-      "sha256Full": "84153f4cc7ea9f472e621c8a18ed53ce0dd57638d5b5041325e6cbd1adb21e9a"
+      "sha256Full": "5e202633b220c0ea031d6b06acedf1be9f72aaff69fbf8d86d35c8248ac2db7e"
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "839ee2061828",
-      "sizeMb": "93.71",
+      "sha256": "c192de71e2da",
+      "sizeMb": "93.73",
       "releaseHistory": [
-        {
-          "seq": 74,
-          "androidVersionCode": 2123,
-          "swBuild": 577,
-          "sha256": "a0dd167d5cdf",
-          "sha256Full": "a0dd167d5cdfe07e0d407ef640797aa9724c0f590f768d3fe58e7009067b05b6",
-          "sizeMb": "13.20",
-          "updatedAt": "2026-12-18T00:33:54Z",
-          "notes": [
-            "Unity-Gain Cab IR Resampler (-3.52 dB Fix), VST3 Output Params, Atomic ASIO & Clean Electron Relaunch",
-            "Built-In Cab IR Clear, 4×8 DAG Amp/Preset Sync, 6 Distinct TONE3000 IRs, DI Warp Cache & Freeze PDC"
-          ]
-        },
         {
           "seq": 75,
           "androidVersionCode": 2124,
@@ -1391,36 +1387,46 @@
           "notes": [
             "0-XRUN Full-Duplex WASAPI Exclusive Auto-Pairing & Capture Station URL Hydration"
           ]
+        },
+        {
+          "seq": 124,
+          "androidVersionCode": 2179,
+          "swBuild": 628,
+          "sha256": "c192de71e2da",
+          "sha256Full": "c192de71e2da549ba72e033cf3f57a4792365ae8440399fd773fae7a183ad1ea",
+          "sizeMb": "93.73",
+          "updatedAt": "2026-12-29T05:28:37Z",
+          "notes": [
+            "Lock-free ASIO/WASAPI WAV tap, dual-peak VU, output override, 5ms mute & Capture V2 auto-trim ESR leap",
+            "WASAPI Exclusive same-hardware output auto-pairing, SR match guard, 0-XRUN capture drain & capSidecarUrl hydration",
+            "Capture V2 IPC audio & manifest hydration, ASIO/WebAudio mutual exclusion, safety interlock & live-fail guard",
+            "Live-hardware hardening: Studio/Classic ASIO bar + connected-USB auto-ranking, native ASIO/WASAPI fixes & Capture V2 ABX/Field Doctor guards (LH-01..LH-11)",
+            "Pass 1 hardening across DAW UI, ForgeTune, sidecars, VST3/CLAP & iOS bridges",
+            "ForgeSampler, VCA/Groups, LUFS graph, <3ms ASIO/VSTi MIDI, hardware calibration & macOS AUv2/Cocoa GUI"
+          ]
         }
       ],
-      "releaseSeq": 123,
-      "androidVersionCode": 2177,
-      "swBuild": 627,
-      "updatedAt": "2026-12-29T02:32:53Z",
+      "releaseSeq": 124,
+      "androidVersionCode": 2179,
+      "swBuild": 628,
+      "updatedAt": "2026-12-29T05:28:37Z",
       "whatsNew": [
-        "0-XRUN Full-Duplex WASAPI Exclusive Auto-Pairing & Capture Station URL Hydration"
+        "Lock-free ASIO/WASAPI WAV tap, dual-peak VU, output override, 5ms mute & Capture V2 auto-trim ESR leap",
+        "WASAPI Exclusive same-hardware output auto-pairing, SR match guard, 0-XRUN capture drain & capSidecarUrl hydration",
+        "Capture V2 IPC audio & manifest hydration, ASIO/WebAudio mutual exclusion, safety interlock & live-fail guard",
+        "Live-hardware hardening: Studio/Classic ASIO bar + connected-USB auto-ranking, native ASIO/WASAPI fixes & Capture V2 ABX/Field Doctor guards (LH-01..LH-11)",
+        "Pass 1 hardening across DAW UI, ForgeTune, sidecars, VST3/CLAP & iOS bridges",
+        "ForgeSampler, VCA/Groups, LUFS graph, <3ms ASIO/VSTi MIDI, hardware calibration & macOS AUv2/Cocoa GUI"
       ],
-      "sha256Full": "839ee2061828d8b99b744d51dd6fea270c2e4e37914d10519dde97c74d2453f6"
+      "sha256Full": "c192de71e2da549ba72e033cf3f57a4792365ae8440399fd773fae7a183ad1ea"
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "f74328bac18d",
-      "sizeMb": "92.16",
+      "sha256": "7fd1e2d63009",
+      "sizeMb": "92.18",
       "releaseHistory": [
-        {
-          "seq": 73,
-          "androidVersionCode": 2144,
-          "swBuild": 181,
-          "sha256": "8583f3349429",
-          "sha256Full": "8583f33494291578dbf4492ecdd6b6e0c5d1e89a5051c45a2eadb25026a07503",
-          "sizeMb": "12.72",
-          "updatedAt": "2026-12-17T10:28:18Z",
-          "notes": [
-            "Net-Flat vs Sharp High-Fret Intonation Rx, Ear Gym Escape Precedence & Public Boss QR"
-          ]
-        },
         {
           "seq": 74,
           "androidVersionCode": 2145,
@@ -2067,41 +2073,46 @@
             "Track 3 48kHz Kaiser resampling, Web Worker ORT, Cancel, StemResultCache & 4-way drum splitter",
             "Self-hosted onnxruntime-web, streaming /separate/jobs & Android NativeOnnx JNI/NNAPI plugin"
           ]
+        },
+        {
+          "seq": 123,
+          "androidVersionCode": 2201,
+          "swBuild": 232,
+          "sha256": "7fd1e2d63009",
+          "sha256Full": "7fd1e2d63009d8903bfb4a51f77c79a9cad3af959ca31bafd8e238b372af0182",
+          "sizeMb": "92.18",
+          "updatedAt": "2026-12-29T05:28:37Z",
+          "notes": [
+            "Zero-bloat Desktop <3ms ASIO monitoring bar with lazy quartet-native-asio-bridge & token auth",
+            "Live-hardware hardening: adaptive AUTO unity input lock & real-level polyphonic chord grading (LH-07, LH-08)",
+            "Pass 1 hardening for iOS CoreAudio/ORT bridges & shared native DSP",
+            "Harden iOS CoreAudio bridge with os_unfair_lock and machTimebase RT-safety",
+            "Tracks 7-8: Learn a Song in 7 Days speed-ladder coach & iOS CoreAudio/CoreML/ORT native plugins",
+            "Track 3 48kHz Kaiser resampling, Web Worker ORT, Cancel, StemResultCache & 4-way drum splitter"
+          ]
         }
       ],
-      "releaseSeq": 122,
-      "androidVersionCode": 2199,
-      "swBuild": 231,
-      "updatedAt": "2026-12-28T23:57:31Z",
+      "releaseSeq": 123,
+      "androidVersionCode": 2201,
+      "swBuild": 232,
+      "updatedAt": "2026-12-29T05:28:37Z",
       "whatsNew": [
+        "Zero-bloat Desktop <3ms ASIO monitoring bar with lazy quartet-native-asio-bridge & token auth",
         "Live-hardware hardening: adaptive AUTO unity input lock & real-level polyphonic chord grading (LH-07, LH-08)",
         "Pass 1 hardening for iOS CoreAudio/ORT bridges & shared native DSP",
         "Harden iOS CoreAudio bridge with os_unfair_lock and machTimebase RT-safety",
         "Tracks 7-8: Learn a Song in 7 Days speed-ladder coach & iOS CoreAudio/CoreML/ORT native plugins",
-        "Track 3 48kHz Kaiser resampling, Web Worker ORT, Cancel, StemResultCache & 4-way drum splitter",
-        "Self-hosted onnxruntime-web, streaming /separate/jobs & Android NativeOnnx JNI/NNAPI plugin"
+        "Track 3 48kHz Kaiser resampling, Web Worker ORT, Cancel, StemResultCache & 4-way drum splitter"
       ],
-      "sha256Full": "f74328bac18d3aa1df10316b0643a0a42b8120c1ad4d1c982e1f88f02ec5a8b0"
+      "sha256Full": "7fd1e2d63009d8903bfb4a51f77c79a9cad3af959ca31bafd8e238b372af0182"
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "db6b79df37ff",
-      "sizeMb": "13.50",
+      "sha256": "d5a6a663302a",
+      "sizeMb": "13.51",
       "releaseHistory": [
-        {
-          "seq": 64,
-          "androidVersionCode": 2126,
-          "swBuild": 137,
-          "sha256": "4e48835d4fa8",
-          "sizeMb": "12.52",
-          "updatedAt": "2026-12-16T09:19:32Z",
-          "notes": [
-            "Polar 5-Device Pro Licensing ($6.99 Launch) & Universal Key",
-            "Pure Stage 5-App Tour & Encrypted Phone ↔ PC Handoff"
-          ]
-        },
         {
           "seq": 65,
           "androidVersionCode": 2127,
@@ -2720,16 +2731,38 @@
           "notes": [
             "Guided Intonation Wizard Pitch Validation & Fresh-Pluck Re-Arm Gate"
           ]
+        },
+        {
+          "seq": 114,
+          "androidVersionCode": 2184,
+          "swBuild": 187,
+          "sha256": "d5a6a663302a",
+          "sha256Full": "d5a6a663302a6c6e149ad01544a2153156668c0531d4d0355149d567873baedb",
+          "sizeMb": "13.51",
+          "updatedAt": "2026-12-29T05:28:37Z",
+          "notes": [
+            "Hands-free Intonation Wizard target-pitch badge, safe lock chime & 1-tap/footswitch Undo",
+            "Enforce target pitch validation & fresh-pluck re-arm gate in Guided Intonation Wizard (LH2-05)",
+            "Live-hardware hardening: adaptive AUTO unity input lock & LLBRIDGE1_ wizard state unwrapping (LH-08, LH-09)",
+            "Pass 1 hardening for Intonation CAD Wizard, Fastlane & iOS native bridge",
+            "Guided Intonation-to-CAD Bridge Wizard, iOS Xcode wiring & Fastlane lanes",
+            "Sync Zoom AMS-24/22/44 Hi-Z auto-detection, VELLUM contrast polish & C++17 Pre-Amp Neural Pedal DSP header parity"
+          ]
         }
       ],
-      "releaseSeq": 113,
-      "androidVersionCode": 2182,
-      "swBuild": 186,
-      "updatedAt": "2026-12-29T01:32:12Z",
+      "releaseSeq": 114,
+      "androidVersionCode": 2184,
+      "swBuild": 187,
+      "updatedAt": "2026-12-29T05:28:37Z",
       "whatsNew": [
-        "Guided Intonation Wizard Pitch Validation & Fresh-Pluck Re-Arm Gate"
+        "Hands-free Intonation Wizard target-pitch badge, safe lock chime & 1-tap/footswitch Undo",
+        "Enforce target pitch validation & fresh-pluck re-arm gate in Guided Intonation Wizard (LH2-05)",
+        "Live-hardware hardening: adaptive AUTO unity input lock & LLBRIDGE1_ wizard state unwrapping (LH-08, LH-09)",
+        "Pass 1 hardening for Intonation CAD Wizard, Fastlane & iOS native bridge",
+        "Guided Intonation-to-CAD Bridge Wizard, iOS Xcode wiring & Fastlane lanes",
+        "Sync Zoom AMS-24/22/44 Hi-Z auto-detection, VELLUM contrast polish & C++17 Pre-Amp Neural Pedal DSP header parity"
       ],
-      "sha256Full": "db6b79df37ff5a5ac2cc5c495c98408a31e34a6cd2ef0caa4b7e26061a191334"
+      "sha256Full": "d5a6a663302a6c6e149ad01544a2153156668c0531d4d0355149d567873baedb"
     },
     "EARFORGE": {
       "version": "1.1.0",
@@ -2738,9 +2771,9 @@
       "retiredNote": "EarForge now lives inside FretForge as the Ear Gym.",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "f74328bac18d",
-      "sha256Full": "f74328bac18d3aa1df10316b0643a0a42b8120c1ad4d1c982e1f88f02ec5a8b0",
-      "sizeMb": "92.16",
+      "sha256": "7fd1e2d63009",
+      "sha256Full": "7fd1e2d63009d8903bfb4a51f77c79a9cad3af959ca31bafd8e238b372af0182",
+      "sizeMb": "92.18",
       "releaseHistory": [
         {
           "seq": 1,
@@ -3258,29 +3291,21 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "e423d8921b0a",
-      "sizeMb": "94.53",
-      "releaseSeq": 76,
-      "androidVersionCode": 2087,
-      "swBuild": 79,
-      "updatedAt": "2026-12-29T02:32:53Z",
+      "sha256": "854aedd7bfca",
+      "sizeMb": "94.55",
+      "releaseSeq": 77,
+      "androidVersionCode": 2089,
+      "swBuild": 80,
+      "updatedAt": "2026-12-29T05:28:37Z",
       "whatsNew": [
-        "WASAPI Exclusive 0-XRUN Engine & Sidecar Manifest Parity"
+        "Native <3ms ASIO/WASAPI float32 DAW recording, dual-peak VU, output override, 5ms mute & Capture V2 ESR leap",
+        "Mirror WASAPI Exclusive hardware auto-pairing, 0-XRUN drain loop & Capture Station URL hydration",
+        "Mirror ToneForge ASIO/WebAudio exclusion, DAW overdub handoff & Capture V2 IPC fixes",
+        "Live-hardware hardening: adaptive AUTO unity input lock, Studio/Classic ASIO bar & native sidecar parity",
+        "Pass 1 hardening across DAW sidecars, iOS native bridges & VST3/ASIO",
+        "ForgeSampler, Audio->MIDI, Edit Groups/VCA, LUFS graph, ASIO/VSTi MIDI & iOS RT-safety"
       ],
       "releaseHistory": [
-        {
-          "seq": 27,
-          "androidVersionCode": 2032,
-          "swBuild": 29,
-          "sha256": "397d25ad8260",
-          "sha256Full": "397d25ad826066831665ef793865509311361959398f338cbaf9129b2ea39d40",
-          "sizeMb": "14.02",
-          "updatedAt": "2026-12-18T00:33:54Z",
-          "notes": [
-            "DI Warp Cache, Freeze PDC + External VST3 Preservation, FORGE_PITCH 672-Smp PDC & Horizontal Arrange Scroll",
-            "4×8 DAG Amp/Preset Sync, Float32Array IR Clones, 6 Distinct Cab IRs, Desktop Sidecar/COOP-COEP & Shared Engines"
-          ]
-        },
         {
           "seq": 28,
           "androidVersionCode": 2033,
@@ -3934,9 +3959,26 @@
           "notes": [
             "WASAPI Exclusive 0-XRUN Engine & Sidecar Manifest Parity"
           ]
+        },
+        {
+          "seq": 77,
+          "androidVersionCode": 2089,
+          "swBuild": 80,
+          "sha256": "854aedd7bfca",
+          "sha256Full": "854aedd7bfca454908947322f60661582152e453239a62c6b44d95e431699482",
+          "sizeMb": "94.55",
+          "updatedAt": "2026-12-29T05:28:37Z",
+          "notes": [
+            "Native <3ms ASIO/WASAPI float32 DAW recording, dual-peak VU, output override, 5ms mute & Capture V2 ESR leap",
+            "Mirror WASAPI Exclusive hardware auto-pairing, 0-XRUN drain loop & Capture Station URL hydration",
+            "Mirror ToneForge ASIO/WebAudio exclusion, DAW overdub handoff & Capture V2 IPC fixes",
+            "Live-hardware hardening: adaptive AUTO unity input lock, Studio/Classic ASIO bar & native sidecar parity",
+            "Pass 1 hardening across DAW sidecars, iOS native bridges & VST3/ASIO",
+            "ForgeSampler, Audio->MIDI, Edit Groups/VCA, LUFS graph, ASIO/VSTi MIDI & iOS RT-safety"
+          ]
         }
       ],
-      "sha256Full": "e423d8921b0acf1e9facbc43b1be774d8490dc5a701ac425f6ba6aa2b5b64004"
+      "sha256Full": "854aedd7bfca454908947322f60661582152e453239a62c6b44d95e431699482"
     },
     "SOUNDFORGE_EQ": {
       "version": "1.0.0",
@@ -4163,33 +4205,20 @@
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 110,
+      "seq": 111,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "68131746837d",
-      "sizeMb": "112.44",
-      "updatedAt": "2026-12-29T02:32:53Z",
+      "sha256": "9f0553204466",
+      "sizeMb": "112.84",
+      "updatedAt": "2026-12-29T05:28:37Z",
       "notes": [
-        "WASAPI Exclusive 0-XRUN Engine & Sidecar Manifest Parity",
-        "0-XRUN Full-Duplex WASAPI Exclusive Auto-Pairing & Capture Station URL Hydration",
-        "Desktop Native WASAPI Exclusive Hardware Pairing & 0-XRUN Engine"
+        "Native <3ms ASIO/WASAPI float32 DAW recording, dual-peak VU, output override, 5ms mute & Capture V2 ESR leap",
+        "Hands-free Intonation Wizard target-pitch badge, safe lock chime & 1-tap/footswitch Undo",
+        "Zero-bloat Desktop <3ms ASIO monitoring bar with lazy quartet-native-asio-bridge & token auth",
+        "Lock-free ASIO/WASAPI WAV tap, dual-peak VU, output override, 5ms mute & Capture V2 auto-trim ESR leap",
+        "Native ASIO tap/output/mute sidecar, real Electron E2E, Play/Apple audit & Wiring Doctor live USB banner"
       ],
       "releaseHistory": [
-        {
-          "seq": 61,
-          "version": "1.1.0",
-          "sha256": "79732fb0345f",
-          "sha256Full": "79732fb0345fce79b7343cfc02576570e4b7439532a66880fd3775292a496a17",
-          "sizeMb": "92.81",
-          "updatedAt": "2026-12-17T14:36:34Z",
-          "notes": [
-            ".tfproj Multi-Clip/Master/Routing Parity, MIDI Dedupe, Official NAM/NAMB LSTM & .llbundle Backup",
-            "Android Stereo AAudio USB-C Input-2, Persistent Sweeteners, Chromatic Offsets & Seamless Reference Tone",
-            "Official NAM/NAMB LSTM Parity, Authenticated LAN Rig Bank, Native ampBypass+11 Params & Sub-Beat Guide Audio",
-            "Official NAM/NAMB LSTM Parity, Android Stereo AAudio, C++ ampBypass/2xOS/96-192kHz, ASIO 24-Bit & VST3 Mono",
-            "64-Hex HTTPS Desktop OTA Hardening, GRBL CNC Safety Lockouts/M5/FEED_HOLD & Multi-Pass Binding Rabbets"
-          ]
-        },
         {
           "seq": 62,
           "version": "1.1.0",
@@ -4905,135 +4934,44 @@
             "0-XRUN Full-Duplex WASAPI Exclusive Auto-Pairing & Capture Station URL Hydration",
             "Desktop Native WASAPI Exclusive Hardware Pairing & 0-XRUN Engine"
           ]
+        },
+        {
+          "seq": 111,
+          "version": "1.1.0",
+          "sha256": "9f0553204466",
+          "sha256Full": "9f055320446609d82dd7a91999e22285d83e39a1029a99fa2725282de3fb875e",
+          "sizeMb": "112.84",
+          "updatedAt": "2026-12-29T05:28:37Z",
+          "notes": [
+            "Native <3ms ASIO/WASAPI float32 DAW recording, dual-peak VU, output override, 5ms mute & Capture V2 ESR leap",
+            "Hands-free Intonation Wizard target-pitch badge, safe lock chime & 1-tap/footswitch Undo",
+            "Zero-bloat Desktop <3ms ASIO monitoring bar with lazy quartet-native-asio-bridge & token auth",
+            "Lock-free ASIO/WASAPI WAV tap, dual-peak VU, output override, 5ms mute & Capture V2 auto-trim ESR leap",
+            "Native ASIO tap/output/mute sidecar, real Electron E2E, Play/Apple audit & Wiring Doctor live USB banner"
+          ]
         }
       ],
-      "sha256Full": "68131746837d1ff5365b33d5edc64b4ba3b235c564ed3a6e6e9508bf51a6450d"
+      "sha256Full": "9f055320446609d82dd7a91999e22285d83e39a1029a99fa2725282de3fb875e"
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-29T04:31:03Z",
-    "releaseWindow": "Queued for Next Build Wave",
-    "highlightsTitle": "🆕 LATEST STAGED WAVE — NEXT-LEVEL UX, LIVE AUDIO & SUITE HIGHLIGHTS",
-    "summary": "Completed and verified — awaiting next Suite build & Fly.io wave.",
-    "latestHighlights": [
-      "Lock-Free Native <3 ms ASIO/WASAPI Float32 DAW Overdub Recording & Live Dual-Peak VU",
-      "Optional WASAPI Render Output Override & Click-Free 5 ms Hardware Monitor Mute",
-      "Capture V2 Auto-Trim Servo & Broadband QUICK_12S CUDA Training (18.4x Real-Amp ESR Leap)",
-      "FretForge Desktop ASIO Monitoring Bar, Real Electron E2E, Strobe Hands-Free UX & Wiring Doctor Live Interface Banner"
-    ],
-    "totalItems": 5,
-    "apps": {
-      "TONEFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "97edccb",
-            "dateIso": "2026-12-28T21:30:44-07:00",
-            "subject": "feat(tracks13-14): lock-free ASIO/WASAPI WAV tap, dual-peak VU, output override, 5ms mute & Capture V2 auto-trim ESR leap"
-          }
-        ],
-        "publishedSwBuild": 627,
-        "targetSwBuild": 628,
-        "updatedAt": "2026-12-28T21:30:44-07:00",
-        "items": [
-          {
-            "tag": "QUEUED UPDATE",
-            "title": "lock-free ASIO/WASAPI WAV tap, dual-peak VU, output override, 5ms mute & Capture V2 auto-trim ESR leap",
-            "detail": "Verified in repo (97edccb) and queued for the next build & Fly.io wave."
-          }
-        ]
-      },
-      "FRETFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "b1ca80d",
-            "dateIso": "2026-12-28T21:30:41-07:00",
-            "subject": "feat(track13): zero-bloat Desktop <3ms ASIO monitoring bar with lazy quartet-native-asio-bridge & token auth"
-          }
-        ],
-        "publishedSwBuild": 231,
-        "targetSwBuild": 232,
-        "updatedAt": "2026-12-28T21:30:41-07:00",
-        "items": [
-          {
-            "tag": "QUEUED UPDATE",
-            "title": "zero-bloat Desktop <3ms ASIO monitoring bar with lazy quartet-native-asio-bridge & token auth",
-            "detail": "Verified in repo (b1ca80d) and queued for the next build & Fly.io wave."
-          }
-        ]
-      },
-      "GUITARFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "54f8906",
-            "dateIso": "2026-12-28T21:30:46-07:00",
-            "subject": "feat(tracks13-17): native ASIO tap/output/mute sidecar, real Electron E2E, Play/Apple audit & Wiring Doctor live USB banner"
-          }
-        ],
-        "publishedSwBuild": 926,
-        "targetSwBuild": 927,
-        "updatedAt": "2026-12-28T21:30:46-07:00",
-        "items": [
-          {
-            "tag": "QUEUED UPDATE",
-            "title": "native ASIO tap/output/mute sidecar, real Electron E2E, Play/Apple audit & Wiring Doctor live USB banner",
-            "detail": "Verified in repo (54f8906) and queued for the next build & Fly.io wave."
-          }
-        ]
-      },
-      "PRECISION_STROBE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "41783f7",
-            "dateIso": "2026-12-28T21:30:39-07:00",
-            "subject": "feat(track17): hands-free Intonation Wizard target-pitch badge, safe lock chime & 1-tap/footswitch Undo"
-          }
-        ],
-        "publishedSwBuild": 186,
-        "targetSwBuild": 187,
-        "updatedAt": "2026-12-28T21:30:39-07:00",
-        "items": [
-          {
-            "tag": "QUEUED UPDATE",
-            "title": "hands-free Intonation Wizard target-pitch badge, safe lock chime & 1-tap/footswitch Undo",
-            "detail": "Verified in repo (41783f7) and queued for the next build & Fly.io wave."
-          }
-        ]
-      },
-      "LLABS_STUDIO": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "09db510",
-            "dateIso": "2026-12-28T21:30:37-07:00",
-            "subject": "feat(tracks13-14): native <3ms ASIO/WASAPI float32 DAW recording, dual-peak VU, output override, 5ms mute & Capture V2 ESR leap"
-          }
-        ],
-        "publishedSwBuild": 79,
-        "targetSwBuild": 80,
-        "updatedAt": "2026-12-28T21:30:37-07:00",
-        "items": [
-          {
-            "tag": "QUEUED UPDATE",
-            "title": "native <3ms ASIO/WASAPI float32 DAW recording, dual-peak VU, output override, 5ms mute & Capture V2 ESR leap",
-            "detail": "Verified in repo (09db510) and queued for the next build & Fly.io wave."
-          }
-        ]
-      }
-    }
+    "updatedAt": "2026-12-29T05:28:39Z",
+    "releaseWindow": "Up to Date — All Verified Changes Published",
+    "highlightsTitle": "All verified updates are live in the current published Suite wave.",
+    "summary": "No unbuilt staged updates pending.",
+    "latestHighlights": [],
+    "totalItems": 0,
+    "apps": {}
   },
   "plugins": {
     "win": {
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "d4b89d711320",
-      "sha256Full": "d4b89d711320917f0cd8b46e5066d42b1c96ba9f70f447a226cf261511da899a",
+      "sha256": "406567c80353",
+      "sha256Full": "406567c803532d340e6926c0749836032d77f89e7e885fbdc3520818d32a6a17",
       "sizeMb": "1.04",
-      "updatedAt": "2026-12-29T02:32:53Z"
+      "updatedAt": "2026-12-29T05:28:37Z"
     },
     "mac": {
       "version": "2.1.0",
