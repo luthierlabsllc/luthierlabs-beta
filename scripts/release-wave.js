@@ -44,6 +44,7 @@ const { execFileSync } = require('child_process');
 const BETA_ROOT = path.resolve(__dirname, '..');
 const PROJECTS_DIR = path.resolve(BETA_ROOT, '..');
 const LOCAL_BUILDER_SCRIPT = path.join(PROJECTS_DIR, 'LuthierLab-Architect', 'scripts', 'build-suite-local.js');
+const ELECTRON_VERIFY_SCRIPT = path.join(PROJECTS_DIR, 'LuthierLab-Architect', 'scripts', 'verify-electron-live.js');
 const PLAY_PUBLISHER_SCRIPT = path.join(PROJECTS_DIR, 'LuthierLab-Architect', 'scripts', 'publish-google-play.js');
 const PlayPublisher = require(PLAY_PUBLISHER_SCRIPT);
 const MANIFEST_PATH = path.join(BETA_ROOT, 'manifest.json');
@@ -178,6 +179,7 @@ function parseArgs(argv) {
     skipTests: false,
     skipFly: false,
     skipGithubUpload: false,
+    verifyElectron: false,
     autoBumpSw: true,
     forceBuild: false,
     pollIntervalMs: 15000,
@@ -206,6 +208,7 @@ function parseArgs(argv) {
     else if (a === '--skip-tests') opts.skipTests = true;
     else if (a === '--skip-fly') opts.skipFly = true;
     else if (a === '--skip-github-upload') opts.skipGithubUpload = true;
+    else if (a === '--verify-electron') opts.verifyElectron = true;
     else if (a === '--skip-play') opts.skipPlay = true;
     else if (a === '--sync-play-metadata') opts.syncPlayMetadata = true;
     else if (a === '--play-track') {
@@ -327,6 +330,50 @@ function buildLocalSuiteBuilderArgs(stagingDir, opts, toBuild, playPlan) {
   if (opts && opts.skipPlugins) args.push('--skip-plugins');
   if (opts && opts.skipTests) args.push('--skip-tests');
   return args;
+}
+
+function buildElectronVerifyPlan(opts, toBuild, scriptPathOverride) {
+  const o = opts || {};
+  const scriptPath = path.resolve(scriptPathOverride || ELECTRON_VERIFY_SCRIPT);
+  const scriptExists = fs.existsSync(scriptPath);
+  if (!o.verifyElectron) {
+    return {
+      enabled: false,
+      scriptPath,
+      scriptExists,
+      args: [scriptPath],
+      reason: 'OPT-IN (pass --verify-electron to run live Electron boot & EADDRINUSE smoke)'
+    };
+  }
+  if (o.skipDesktop) {
+    return {
+      enabled: false,
+      scriptPath,
+      scriptExists,
+      args: [scriptPath],
+      reason: 'SKIPPED (--skip-desktop)'
+    };
+  }
+  const hasGfTarget = !Array.isArray(toBuild) || toBuild.length === 0 || toBuild.some((t) => (typeof t === 'string' ? t : (t && t.appId)) === 'GUITARFORGE');
+  if (!hasGfTarget && !o.dryRun) {
+    return {
+      enabled: false,
+      scriptPath,
+      scriptExists,
+      args: [scriptPath],
+      reason: 'SKIPPED (GUITARFORGE / Desktop not in wave)'
+    };
+  }
+  if (!scriptExists) {
+    throw new Error(`--verify-electron requested, but script not found: ${scriptPath}`);
+  }
+  return {
+    enabled: true,
+    scriptPath,
+    scriptExists,
+    args: [scriptPath],
+    reason: 'ENABLED'
+  };
 }
 
 function buildWavePlayPublishCalls(playPlan, opts, notesMap) {
@@ -823,6 +870,59 @@ function stageStandaloneLuthierEqApk(stagingDir, manifest, opts) {
   return Object.assign({ staged: true, destPath }, inspected);
 }
 
+function inspectStandaloneLuthierEqReadiness(manifest, opts) {
+  const o = opts || {};
+  const inspected = inspectStandaloneLuthierEqApk(manifest, o);
+  const projectsDir = path.resolve(o.projectsDir || PROJECTS_DIR);
+  const leqDir = inspected.leqDir || path.join(projectsDir, STANDALONE_LUTHIER_EQ.dir);
+  const aabStageDir = path.resolve(o.aabDir || path.join(projectsDir, 'LuthierLab-Architect', 'dist-store-aab'));
+  let stagedAab = null;
+  let nextPlayVersionCode = null;
+  let hasTests = false;
+  let gitBranch = 'standalone';
+  let gitShortSha = '';
+  let gitIsClean = true;
+
+  if (fs.existsSync(leqDir)) {
+    const pkgPath = path.join(leqDir, 'package.json');
+    if (fs.existsSync(pkgPath)) {
+      try {
+        const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'));
+        hasTests = Boolean(pkg && pkg.scripts && typeof pkg.scripts.test === 'string' && pkg.scripts.test.trim());
+      } catch (_ePkg) {}
+    }
+    try {
+      const leqSpec = PlayPublisher.resolveSuitePlayAppSpec(STANDALONE_LUTHIER_EQ.appId, projectsDir);
+      const extraDirs = leqSpec.defaultAabSubdir ? [path.join(leqDir, leqSpec.defaultAabSubdir)] : [];
+      stagedAab = PlayPublisher.findLatestStagedAab(aabStageDir, leqSpec.appSlug, null, extraDirs);
+      nextPlayVersionCode = PlayPublisher.resolveStandaloneNextVersionCode(leqSpec, leqDir, aabStageDir, process.env);
+    } catch (_eAab) {
+      try {
+        const leqSpec = PlayPublisher.resolveSuitePlayAppSpec(STANDALONE_LUTHIER_EQ.appId, projectsDir);
+        nextPlayVersionCode = PlayPublisher.resolveStandaloneNextVersionCode(leqSpec, leqDir, aabStageDir, process.env);
+      } catch (_eVc) {}
+    }
+    if (fs.existsSync(path.join(leqDir, '.git'))) {
+      const br = runCmd('git', ['symbolic-ref', '--short', 'HEAD'], leqDir, true);
+      const sha = runCmd('git', ['rev-parse', '--short', 'HEAD'], leqDir, true);
+      const dirty = runCmd('git', ['status', '--porcelain'], leqDir, true);
+      if (br) gitBranch = br;
+      if (sha) gitShortSha = sha;
+      if (dirty != null) gitIsClean = dirty.length === 0;
+    }
+  }
+
+  return Object.assign({}, inspected, {
+    stagedAab,
+    nextPlayVersionCode,
+    hasTests,
+    flyStaticPath: '/luthiereq/',
+    gitBranch,
+    gitShortSha,
+    gitIsClean
+  });
+}
+
 function buildReleaseNotesMap(details, targets) {
   const {
     resolveAutoNotesForApp,
@@ -967,7 +1067,7 @@ async function main() {
     .filter((s) => !opts.only || opts.only.has(s.appId))
     .map((s) => inspectRepoGitState(s, manifest));
 
-  const leqPreflight = inspectStandaloneLuthierEqApk(manifest, { only: opts.only });
+  const leqPreflight = inspectStandaloneLuthierEqReadiness(manifest, { only: opts.only });
   const leqShouldRebuild = Boolean(
     leqPreflight.needsRebuild ||
     (opts.forceBuild && leqPreflight.hasLocalSource && (!opts.only || opts.only.has(STANDALONE_LUTHIER_EQ.appId)))
@@ -981,6 +1081,7 @@ async function main() {
   console.log('=== LuthierLabs 6-App Suite Release Wave Preflight ===');
   console.log(`Build Mode: ${opts.local ? '100% LOCAL PC BUILD (0.0 GitHub Actions min)' : 'REMOTE GITHUB ACTIONS (--allow-github-actions)'}`);
   const preflightErrors = [];
+  const dirtyAppIds = [];
   for (const t of targets) {
     const unbuiltCount = Array.isArray(t.unbuiltCommits) ? t.unbuiltCommits.length : 0;
     console.log(
@@ -989,6 +1090,7 @@ async function main() {
       `${t.isClean ? 'CLEAN' : 'DIRTY'} | ${t.apkFileName}`
     );
     if (!t.isClean) {
+      dirtyAppIds.push(t.appId);
       preflightErrors.push(`${t.dir} has uncommitted changes:\n${t.dirtySummary}`);
     } else if (t.branch !== 'main') {
       preflightErrors.push(`${t.dir} is on branch "${t.branch}" (expected "main")`);
@@ -998,21 +1100,26 @@ async function main() {
       preflightErrors.push(`${t.dir} has no commits yet — commit before releasing.`);
     }
   }
-  if (preflightErrors.length) {
-    throw new Error(preflightErrors.join('\n\n'));
-  }
 
-  if (leqPreflight.exists || leqPreflight.needsRebuild) {
+  if (leqPreflight.exists || leqPreflight.needsRebuild || leqPreflight.hasLocalSource) {
     const apkVcLabel = leqPreflight.info ? `vc${leqPreflight.info.androidVersionCode}` : 'missing';
     const apkSwLabel = leqPreflight.info ? `v${leqPreflight.info.swBuild}` : 'none';
+    const aabLabel = leqPreflight.stagedAab ? `aab=vc${leqPreflight.stagedAab.versionCode}` : 'aab=none';
+    const nextPlayLabel = leqPreflight.nextPlayVersionCode ? `(nextPlay=vc${leqPreflight.nextPlayVersionCode})` : '';
+    const gitLabel = leqPreflight.gitShortSha ? `${leqPreflight.gitBranch}@${leqPreflight.gitShortSha}` : 'standalone';
+    const cleanLabel = leqPreflight.gitIsClean ? 'CLEAN' : 'DIRTY';
     const rebuildTag = leqShouldRebuild
       ? ` -> rebuild vc${leqPreflight.nextVersionCode}/sw v${leqPreflight.localSwBuild}`
       : '';
     console.log(
-      `• ${STANDALONE_LUTHIER_EQ.appId.padEnd(16)} | ${STANDALONE_LUTHIER_EQ.dir.padEnd(22)} | standalone | ` +
-      `status=${leqPreflight.reason} | apk=${apkVcLabel}/${apkSwLabel} | sw v${leqPreflight.pubSwBuild} -> v${leqPreflight.localSwBuild}${rebuildTag} | ` +
-      `${STANDALONE_LUTHIER_EQ.apkFileName}`
+      `• ${STANDALONE_LUTHIER_EQ.appId.padEnd(16)} | ${STANDALONE_LUTHIER_EQ.dir.padEnd(22)} | ${gitLabel} | ` +
+      `status=${leqPreflight.reason} | apk=${apkVcLabel}/${apkSwLabel} ${aabLabel}${nextPlayLabel} | sw v${leqPreflight.pubSwBuild} -> v${leqPreflight.localSwBuild}${rebuildTag} | ` +
+      `${cleanLabel} | ${STANDALONE_LUTHIER_EQ.apkFileName}`
     );
+  }
+
+  if (preflightErrors.length && !opts.dryRun) {
+    throw new Error(preflightErrors.join('\n\n'));
   }
 
   const toBuild = targets.filter((t) =>
@@ -1026,13 +1133,20 @@ async function main() {
 
   const standaloneQueuedIds = leqQueued ? [STANDALONE_LUTHIER_EQ.appId] : [];
   const playPlan = resolveWavePlayTargets(toBuild, opts, undefined, { standaloneQueuedIds });
+  const electronVerifyPlan = buildElectronVerifyPlan(opts, toBuild);
 
   if (opts.dryRun) {
     const leqDryLabel = leqShouldRebuild
       ? `LUTHIER_EQ (rebuild vc${leqPreflight.nextVersionCode}/sw v${leqPreflight.localSwBuild})`
       : (leqPreflight.isNewer ? 'LUTHIER_EQ (auto-staged)' : null);
     const queuedLabels = toBuild.map((t) => t.appId).concat(leqDryLabel ? [leqDryLabel] : []);
-    console.log(`\n[DRY RUN] Apps queued to build & publish: ${queuedLabels.length ? queuedLabels.join(', ') : 'NONE (all up to date)'}`);
+    if (preflightErrors.length) {
+      console.log(
+        `\n[DRY RUN] Live-release preflight blockers (${preflightErrors.length} repo(s) not ready — commit/clean before live wave): ` +
+        `${dirtyAppIds.length ? dirtyAppIds.join(', ') : 'see repo state above'}`
+      );
+    }
+    console.log(`\n[DRY RUN] Apps queued to build & publish: ${queuedLabels.length ? queuedLabels.join(', ') : 'NONE (all committed repos up to date)'}`);
     if (opts.autoBumpSw && toBuild.length > 0) {
       const plannedBumps = toBuild
         .filter((t) => t.localSwBuild != null && t.pubSwBuild != null && t.localSwBuild <= t.pubSwBuild)
@@ -1045,16 +1159,27 @@ async function main() {
       const previewArgs = buildLocalSuiteBuilderArgs('<tempStagingDir>', opts, toBuild, playPlan);
       console.log(`[DRY RUN] Local builder invocation: node ${previewArgs.map((a) => (a.includes(' ') ? '"' + a + '"' : a)).join(' ')}`);
     }
-    if (leqShouldRebuild) {
+    if (leqPreflight.hasLocalSource || leqPreflight.exists) {
       const leqPlan = buildStandaloneLuthierEqRebuildPlan(leqPreflight);
+      const leqTestTag = opts.skipTests ? 'SKIPPED (--skip-tests)' : (leqPreflight.hasTests ? 'ENABLED (npm --prefix LuthierEQ test)' : 'NONE');
       console.log(
-        `[DRY RUN] Standalone LuthierEQ rebuild: sync:www + node ${leqPlan.buildCmd.args.map((a) => (a.includes(' ') ? '"' + a + '"' : a)).join(' ')}`
+        `[DRY RUN] Standalone LuthierEQ pipeline: status=${leqPreflight.reason} | tests=${leqTestTag} | fly=${leqPreflight.flyStaticPath}` +
+        (leqShouldRebuild
+          ? ` | rebuild=sync:www + node ${leqPlan.buildCmd.args.map((a) => (a.includes(' ') ? '"' + a + '"' : a)).join(' ')}`
+          : '')
       );
     }
+    console.log(
+      `[DRY RUN] Electron live smoke gate: ${
+        electronVerifyPlan.enabled
+          ? `ENABLED (node ${electronVerifyPlan.scriptPath})`
+          : electronVerifyPlan.reason
+      }`
+    );
     if (playPlan.enabled && Array.isArray(playPlan.standaloneTargets) && playPlan.standaloneTargets.length > 0) {
       console.log(`[DRY RUN] Standalone Play AAB build: ${playPlan.standaloneTargets.join(', ')} (via PlayPublisher build: true)`);
     }
-    console.log(`[DRY RUN] Fly.io edge publish: ${opts.skipFly ? 'SKIPPED (--skip-fly)' : 'ENABLED (static 5-PWA deploy + release binaries + Fly-native manifest.json)'}`);
+    console.log(`[DRY RUN] Fly.io edge publish: ${opts.skipFly ? 'SKIPPED (--skip-fly)' : 'ENABLED (static 6-PWA deploy incl. /luthiereq/ + release binaries + Fly-native manifest.json)'}`);
     console.log(
       `[DRY RUN] Google Play Store publish: ${
         playPlan.enabled
@@ -1148,6 +1273,14 @@ async function main() {
         if (postBuildDirty.length > 0) {
           throw new Error(`${t.dir} became dirty during local build:\n${postBuildDirty}`);
         }
+      }
+
+      if (electronVerifyPlan.enabled) {
+        console.log('\n=== Step 1.5: Running Opt-In Live Electron Boot & EADDRINUSE Smoke Gate (--verify-electron) ===');
+        execFileSync(process.execPath, electronVerifyPlan.args, {
+          cwd: path.join(PROJECTS_DIR, 'LuthierLab-Architect'),
+          stdio: 'inherit'
+        });
       }
 
       if (!opts.skipPush) {
@@ -1307,6 +1440,14 @@ async function main() {
     // Rebuild standalone LuthierEQ APK whenever local sw.js is newer than published/on-disk APK (or --force-build)
     if (leqShouldRebuild) {
       const leqPlan = buildStandaloneLuthierEqRebuildPlan(leqPreflight);
+      if (!opts.skipTests && leqPreflight.hasTests) {
+        console.log('\n=== Standalone LuthierEQ Test Gate: npm test ===');
+        if (process.platform === 'win32') {
+          execFileSync('cmd.exe', ['/d', '/s', '/c', 'npm', 'test'], { cwd: leqPlan.leqDir, stdio: 'inherit' });
+        } else {
+          execFileSync('npm', ['test'], { cwd: leqPlan.leqDir, stdio: 'inherit' });
+        }
+      }
       console.log(
         `\n=== Standalone LuthierEQ Build: sync:www + build-apk.js --beta --version-code ${leqPlan.versionCode} ` +
         `(sw v${leqPreflight.pubSwBuild} -> v${leqPreflight.localSwBuild}) ===`
@@ -1412,12 +1553,15 @@ async function main() {
 module.exports = {
   SUITE_WAVE_ORDER,
   STANDALONE_LUTHIER_EQ,
+  ELECTRON_VERIFY_SCRIPT,
   ALIAS_MAP,
   parseArgs,
   resolveWavePlayTargets,
   buildLocalSuiteBuilderArgs,
+  buildElectronVerifyPlan,
   buildWavePlayPublishCalls,
   inspectStandaloneLuthierEqApk,
+  inspectStandaloneLuthierEqReadiness,
   buildStandaloneLuthierEqRebuildPlan,
   rebuildStandaloneLuthierEqApk,
   stageStandaloneLuthierEqApk,

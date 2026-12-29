@@ -1,6 +1,6 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-29T02:32:53Z",
+  "updatedAt": "2026-12-29T04:31:03Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
@@ -4911,13 +4911,119 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-29T02:32:54Z",
-    "releaseWindow": "Up to Date — All Verified Changes Published",
-    "highlightsTitle": "All verified updates are live in the current published Suite wave.",
-    "summary": "No unbuilt staged updates pending.",
-    "latestHighlights": [],
-    "totalItems": 0,
-    "apps": {}
+    "updatedAt": "2026-12-29T04:31:03Z",
+    "releaseWindow": "Queued for Next Build Wave",
+    "highlightsTitle": "🆕 LATEST STAGED WAVE — NEXT-LEVEL UX, LIVE AUDIO & SUITE HIGHLIGHTS",
+    "summary": "Completed and verified — awaiting next Suite build & Fly.io wave.",
+    "latestHighlights": [
+      "Lock-Free Native <3 ms ASIO/WASAPI Float32 DAW Overdub Recording & Live Dual-Peak VU",
+      "Optional WASAPI Render Output Override & Click-Free 5 ms Hardware Monitor Mute",
+      "Capture V2 Auto-Trim Servo & Broadband QUICK_12S CUDA Training (18.4x Real-Amp ESR Leap)",
+      "FretForge Desktop ASIO Monitoring Bar, Real Electron E2E, Strobe Hands-Free UX & Wiring Doctor Live Interface Banner"
+    ],
+    "totalItems": 5,
+    "apps": {
+      "TONEFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "97edccb",
+            "dateIso": "2026-12-28T21:30:44-07:00",
+            "subject": "feat(tracks13-14): lock-free ASIO/WASAPI WAV tap, dual-peak VU, output override, 5ms mute & Capture V2 auto-trim ESR leap"
+          }
+        ],
+        "publishedSwBuild": 627,
+        "targetSwBuild": 628,
+        "updatedAt": "2026-12-28T21:30:44-07:00",
+        "items": [
+          {
+            "tag": "QUEUED UPDATE",
+            "title": "lock-free ASIO/WASAPI WAV tap, dual-peak VU, output override, 5ms mute & Capture V2 auto-trim ESR leap",
+            "detail": "Verified in repo (97edccb) and queued for the next build & Fly.io wave."
+          }
+        ]
+      },
+      "FRETFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "b1ca80d",
+            "dateIso": "2026-12-28T21:30:41-07:00",
+            "subject": "feat(track13): zero-bloat Desktop <3ms ASIO monitoring bar with lazy quartet-native-asio-bridge & token auth"
+          }
+        ],
+        "publishedSwBuild": 231,
+        "targetSwBuild": 232,
+        "updatedAt": "2026-12-28T21:30:41-07:00",
+        "items": [
+          {
+            "tag": "QUEUED UPDATE",
+            "title": "zero-bloat Desktop <3ms ASIO monitoring bar with lazy quartet-native-asio-bridge & token auth",
+            "detail": "Verified in repo (b1ca80d) and queued for the next build & Fly.io wave."
+          }
+        ]
+      },
+      "GUITARFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "54f8906",
+            "dateIso": "2026-12-28T21:30:46-07:00",
+            "subject": "feat(tracks13-17): native ASIO tap/output/mute sidecar, real Electron E2E, Play/Apple audit & Wiring Doctor live USB banner"
+          }
+        ],
+        "publishedSwBuild": 926,
+        "targetSwBuild": 927,
+        "updatedAt": "2026-12-28T21:30:46-07:00",
+        "items": [
+          {
+            "tag": "QUEUED UPDATE",
+            "title": "native ASIO tap/output/mute sidecar, real Electron E2E, Play/Apple audit & Wiring Doctor live USB banner",
+            "detail": "Verified in repo (54f8906) and queued for the next build & Fly.io wave."
+          }
+        ]
+      },
+      "PRECISION_STROBE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "41783f7",
+            "dateIso": "2026-12-28T21:30:39-07:00",
+            "subject": "feat(track17): hands-free Intonation Wizard target-pitch badge, safe lock chime & 1-tap/footswitch Undo"
+          }
+        ],
+        "publishedSwBuild": 186,
+        "targetSwBuild": 187,
+        "updatedAt": "2026-12-28T21:30:39-07:00",
+        "items": [
+          {
+            "tag": "QUEUED UPDATE",
+            "title": "hands-free Intonation Wizard target-pitch badge, safe lock chime & 1-tap/footswitch Undo",
+            "detail": "Verified in repo (41783f7) and queued for the next build & Fly.io wave."
+          }
+        ]
+      },
+      "LLABS_STUDIO": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "09db510",
+            "dateIso": "2026-12-28T21:30:37-07:00",
+            "subject": "feat(tracks13-14): native <3ms ASIO/WASAPI float32 DAW recording, dual-peak VU, output override, 5ms mute & Capture V2 ESR leap"
+          }
+        ],
+        "publishedSwBuild": 79,
+        "targetSwBuild": 80,
+        "updatedAt": "2026-12-28T21:30:37-07:00",
+        "items": [
+          {
+            "tag": "QUEUED UPDATE",
+            "title": "native <3ms ASIO/WASAPI float32 DAW recording, dual-peak VU, output override, 5ms mute & Capture V2 ESR leap",
+            "detail": "Verified in repo (09db510) and queued for the next build & Fly.io wave."
+          }
+        ]
+      }
+    }
   },
   "plugins": {
     "win": {
