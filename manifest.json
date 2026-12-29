@@ -1,29 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-29T19:28:37Z",
+  "updatedAt": "2026-12-29T22:12:27Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "cd1852247b59",
-      "sizeMb": "13.56",
+      "sha256": "212ab5e39884",
+      "sizeMb": "13.57",
       "releaseHistory": [
-        {
-          "seq": 95,
-          "androidVersionCode": 2208,
-          "swBuild": 881,
-          "sha256": "ca2f191bd16a",
-          "sha256Full": "ca2f191bd16a71d7951f7e2e4a3b3a3c0fc7dbb4aa34c24c0126319076fc9251",
-          "sizeMb": "9.21",
-          "updatedAt": "2026-12-18T09:36:11Z",
-          "notes": [
-            "Neck Op 2C tuner bore safety, multi-scale truss-rod clearance & 1590BB zero-overlap print",
-            "DraftVault quota loop-prune/finite PDF, iOS silent StoreKit 2 & native C++ stereo DSP",
-            "BLE-MIDI SysEx/double-tap, Pocket Beltpack 88.2kHz/drift & GuitarInput mirror/tie-breaker"
-          ]
-        },
         {
           "seq": 96,
           "androidVersionCode": 2209,
@@ -686,39 +672,38 @@
             "2.5D Micro-PBR Hardware Kit 2.0 & 4-Tonewood Acoustic Tap-Tone Swatch Pads",
             "Wireless StudioMesh Touch Console 5th Tab: 8x8 Live Pad Matrix"
           ]
+        },
+        {
+          "seq": 145,
+          "androidVersionCode": 2260,
+          "swBuild": 932,
+          "sha256": "212ab5e39884",
+          "sha256Full": "212ab5e398842aeb5ce5012eea5993aab9e6c2dfe428a0ef4dbcd04b3294cab3",
+          "sizeMb": "13.57",
+          "updatedAt": "2026-12-29T22:12:27Z",
+          "notes": [
+            "Physical CAD-to-Sound Live Pickup Drag & Slant Audition (Track 40A)",
+            "2.5D Enclosure Skin Designer & 1-Click LLPEDAL2_ Stompbox Handoff (Track 40B)"
+          ]
         }
       ],
-      "releaseSeq": 144,
-      "androidVersionCode": 2259,
-      "swBuild": 931,
-      "updatedAt": "2026-12-29T19:28:37Z",
+      "releaseSeq": 145,
+      "androidVersionCode": 2260,
+      "swBuild": 932,
+      "updatedAt": "2026-12-29T22:12:27Z",
       "whatsNew": [
-        "What's On Your Bench Today? Studio Mat & Cross-App Journey Pill",
-        "2.5D Micro-PBR Hardware Kit 2.0 & 4-Tonewood Acoustic Tap-Tone Swatch Pads",
-        "Wireless StudioMesh Touch Console 5th Tab: 8x8 Live Pad Matrix"
+        "Physical CAD-to-Sound Live Pickup Drag & Slant Audition (Track 40A)",
+        "2.5D Enclosure Skin Designer & 1-Click LLPEDAL2_ Stompbox Handoff (Track 40B)"
       ],
-      "sha256Full": "cd1852247b5984c46499ee17d99465aa3b53c3954d85645b73ca76646be01fb5"
+      "sha256Full": "212ab5e398842aeb5ce5012eea5993aab9e6c2dfe428a0ef4dbcd04b3294cab3"
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "a2d94d5571b9",
-      "sizeMb": "94.08",
+      "sha256": "0c8fe997e9a8",
+      "sizeMb": "94.17",
       "releaseHistory": [
-        {
-          "seq": 79,
-          "androidVersionCode": 2128,
-          "swBuild": 582,
-          "sha256": "9cfe33150f19",
-          "sha256Full": "9cfe33150f198365de885560a7fcf2b43fb59faf59db8601fca4cc7cf2e0854e",
-          "sizeMb": "13.27",
-          "updatedAt": "2026-12-18T14:38:53Z",
-          "notes": [
-            "Focused / Pro / Advanced Modes, Studio Brass Default & New Slate/Cyan Obsidian",
-            "Per-Block Advanced DSP Drawers (13 Physics Controls), TONE3000 SVGs & 6 Fixes"
-          ]
-        },
         {
           "seq": 80,
           "androidVersionCode": 2130,
@@ -1407,41 +1392,40 @@
             "ASIO Farina Room Sweep, 16-Ch Multi-Out VSTi (LLVB) & ARA Plugin Overlays",
             "2.5D Hardware Kit 2.0 & Launcher Footswitch Actions — Procedural woodgrain/tolex/cloth Micro-PBR primitives (0 SVG filters) plus 4 new LAUNCHER_* MIDI/Bluetooth footswitch actions."
           ]
+        },
+        {
+          "seq": 129,
+          "androidVersionCode": 2186,
+          "swBuild": 633,
+          "sha256": "0c8fe997e9a8",
+          "sha256Full": "0c8fe997e9a8322a1e6d11f138c06b5518b74639ffe0610553f19ba8ebaa82c2",
+          "sizeMb": "94.17",
+          "updatedAt": "2026-12-29T22:12:27Z",
+          "notes": [
+            "4-Stage Intent Ribbon & Instant-Audition Visual Gear Vault (Track 36A)",
+            "Custom-Skinned 2.5D PedalForge SPICE Stompbox Live on Pedalboard (Track 40B)",
+            "FORGE_HARMONY (#18), FORGE_TRIGGER (#19), 7.1.4 Spatial Sphere & Pro Console Wrapper (Tracks 37-39)"
+          ]
         }
       ],
-      "releaseSeq": 128,
-      "androidVersionCode": 2184,
-      "swBuild": 632,
-      "updatedAt": "2026-12-29T19:28:37Z",
+      "releaseSeq": 129,
+      "androidVersionCode": 2186,
+      "swBuild": 633,
+      "updatedAt": "2026-12-29T22:12:27Z",
       "whatsNew": [
-        "Zero-MIDI-Pickup Polyphonic Guitar-to-Orchestral/Synth MPE Expression Layer",
-        "FORGE_ALIGN (#16) & FORGE_MATCH (#17) Mastering ReaPlugs — Zero-alloc Worklet multi-mic phase/polarity alignment and 4096-tap linear-phase reference EQ & crest-factor matching.",
-        "ASIO Farina Room Sweep, 16-Ch Multi-Out VSTi (LLVB) & ARA Plugin Overlays",
-        "2.5D Hardware Kit 2.0 & Launcher Footswitch Actions — Procedural woodgrain/tolex/cloth Micro-PBR primitives (0 SVG filters) plus 4 new LAUNCHER_* MIDI/Bluetooth footswitch actions."
+        "4-Stage Intent Ribbon & Instant-Audition Visual Gear Vault (Track 36A)",
+        "Custom-Skinned 2.5D PedalForge SPICE Stompbox Live on Pedalboard (Track 40B)",
+        "FORGE_HARMONY (#18), FORGE_TRIGGER (#19), 7.1.4 Spatial Sphere & Pro Console Wrapper (Tracks 37-39)"
       ],
-      "sha256Full": "a2d94d5571b9c189c3586f4013201f48d8fd6ca8366d59a9eaf5b742f59a8e32"
+      "sha256Full": "0c8fe997e9a8322a1e6d11f138c06b5518b74639ffe0610553f19ba8ebaa82c2"
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "fb447e30738f",
-      "sizeMb": "92.23",
+      "sha256": "8c6aab6a47ff",
+      "sizeMb": "92.24",
       "releaseHistory": [
-        {
-          "seq": 78,
-          "androidVersionCode": 2149,
-          "swBuild": 186,
-          "sha256": "ca795f21e3a4",
-          "sha256Full": "ca795f21e3a440b0f17a88d7c6a43edd0e9f693376fc81b4880d5870a6e9438a",
-          "sizeMb": "12.78",
-          "updatedAt": "2026-12-18T04:37:17Z",
-          "notes": [
-            "Live Trading 4s & Jam Heatmap capture, 48 kHz Mirror Take WAV & WSOLA/Capo DSP",
-            "Multi-instrument tunings, Spaced-Rep refresh, BT scenes & Ear Gym LLTF1_ scaling",
-            "Desktop-to-Phone LAN Rig Bank Sync & P-i-m-a print cleanup — Ported fetchLocalLanJson to FretForge Android MainActivity for Desktop LAN Rig Bank Sync and fixed Android print dispatch onClose/afterprint cleanup."
-          ]
-        },
         {
           "seq": 79,
           "androidVersionCode": 2150,
@@ -2093,37 +2077,36 @@
             "Live Flub-to-60s-Micro-Drill Practice & DAW Auto-Punch Loop",
             "Cross-App Guided Journey Pill & 2.5D Hardware Kit 2.0 — Seamless multi-app practice journeys (#ll-journey-pill), procedural Micro-PBR Hardware Kit 2.0 primitives, and LAUNCHER_* Bluetooth footswitch parity."
           ]
+        },
+        {
+          "seq": 128,
+          "androidVersionCode": 2208,
+          "swBuild": 237,
+          "sha256": "8c6aab6a47ff",
+          "sha256Full": "8c6aab6a47ff9f38e8ac5a9271c5377298f470f6f2379591647cf6b27c7b299c",
+          "sizeMb": "92.24",
+          "updatedAt": "2026-12-29T22:12:27Z",
+          "notes": [
+            "Live AI Trading-4s Motif Jam Partner & 1-Tap Steal-That-Lick 3D Highway Handoff (Track 41A)"
+          ]
         }
       ],
-      "releaseSeq": 127,
-      "androidVersionCode": 2206,
-      "swBuild": 236,
-      "updatedAt": "2026-12-29T19:28:37Z",
+      "releaseSeq": 128,
+      "androidVersionCode": 2208,
+      "swBuild": 237,
+      "updatedAt": "2026-12-29T22:12:27Z",
       "whatsNew": [
-        "Live Flub-to-60s-Micro-Drill Practice & DAW Auto-Punch Loop",
-        "Cross-App Guided Journey Pill & 2.5D Hardware Kit 2.0 — Seamless multi-app practice journeys (#ll-journey-pill), procedural Micro-PBR Hardware Kit 2.0 primitives, and LAUNCHER_* Bluetooth footswitch parity."
+        "Live AI Trading-4s Motif Jam Partner & 1-Tap Steal-That-Lick 3D Highway Handoff (Track 41A)"
       ],
-      "sha256Full": "fb447e30738f3103ca19ea08103e75811c3f626e09a5d1d064ca910d7879b289"
+      "sha256Full": "8c6aab6a47ff9f38e8ac5a9271c5377298f470f6f2379591647cf6b27c7b299c"
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "07fef095afe8",
+      "sha256": "87e7336f3c3a",
       "sizeMb": "13.54",
       "releaseHistory": [
-        {
-          "seq": 69,
-          "androidVersionCode": 2132,
-          "swBuild": 142,
-          "sha256": "b0a81ee32b5b",
-          "sha256Full": "b0a81ee32b5bc9c9bf3670904c29b4a3e39539aa402f98d8b6a5f5e10ed94efe",
-          "sizeMb": "12.59",
-          "updatedAt": "2026-12-17T12:03:48Z",
-          "notes": [
-            "Auto-Mode Per-String Sweeteners, Treble C7 SNR-Filtered Piano Stretch, USB Input-2 Capture & Preamp Parity"
-          ]
-        },
         {
           "seq": 70,
           "androidVersionCode": 2133,
@@ -2749,16 +2732,28 @@
           "notes": [
             "Cross-App Guided Setup Journey Pill & 2.5D Hardware Kit 2.0"
           ]
+        },
+        {
+          "seq": 119,
+          "androidVersionCode": 2191,
+          "swBuild": 192,
+          "sha256": "87e7336f3c3a",
+          "sha256Full": "87e7336f3c3a29b0541d49e979594dd02fb5d9cd9a9be129fc7ed0b3510466d9",
+          "sizeMb": "13.54",
+          "updatedAt": "2026-12-29T22:12:27Z",
+          "notes": [
+            "19-Tile 2.5D Micro-PBR Hardware Kit & LLVC1_ Physical Pickup Geometry Parity (Tracks 40A-B)"
+          ]
         }
       ],
-      "releaseSeq": 118,
-      "androidVersionCode": 2189,
-      "swBuild": 191,
-      "updatedAt": "2026-12-29T19:28:37Z",
+      "releaseSeq": 119,
+      "androidVersionCode": 2191,
+      "swBuild": 192,
+      "updatedAt": "2026-12-29T22:12:27Z",
       "whatsNew": [
-        "Cross-App Guided Setup Journey Pill & 2.5D Hardware Kit 2.0"
+        "19-Tile 2.5D Micro-PBR Hardware Kit & LLVC1_ Physical Pickup Geometry Parity (Tracks 40A-B)"
       ],
-      "sha256Full": "07fef095afe8586bb967f92cf261f66f7e88a4655c23722f7e2a0b63f951e4e2"
+      "sha256Full": "87e7336f3c3a29b0541d49e979594dd02fb5d9cd9a9be129fc7ed0b3510466d9"
     },
     "EARFORGE": {
       "version": "1.1.0",
@@ -2767,9 +2762,9 @@
       "retiredNote": "EarForge now lives inside FretForge as the Ear Gym.",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "fb447e30738f",
-      "sha256Full": "fb447e30738f3103ca19ea08103e75811c3f626e09a5d1d064ca910d7879b289",
-      "sizeMb": "92.23",
+      "sha256": "8c6aab6a47ff",
+      "sha256Full": "8c6aab6a47ff9f38e8ac5a9271c5377298f470f6f2379591647cf6b27c7b299c",
+      "sizeMb": "92.24",
       "releaseHistory": [
         {
           "seq": 1,
@@ -3287,31 +3282,18 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "91c2b592c65b",
-      "sizeMb": "94.90",
-      "releaseSeq": 81,
-      "androidVersionCode": 2094,
-      "swBuild": 84,
-      "updatedAt": "2026-12-29T19:28:37Z",
+      "sha256": "e5730f65fa26",
+      "sizeMb": "94.99",
+      "releaseSeq": 82,
+      "androidVersionCode": 2096,
+      "swBuild": 85,
+      "updatedAt": "2026-12-29T22:12:27Z",
       "whatsNew": [
-        "5-Mode Intent Ribbon, Time-Aligned Lower-Zone Dock & Brass Patch Cords",
-        "8x8 Quantized Live Riff & Scene Clip Launcher + Print-to-Timeline",
-        "FORGE_ALIGN (#16) & FORGE_MATCH (#17) Zero-Alloc Mastering ReaPlugs",
-        "Control Room ASIO Room Sweep, 16-Ch Multi-Out VSTi Explode & Flub Micro-Drills"
+        "Global Chord Track, Draggable Song Section Arranger & 1-Click Smart Auto-Comper (Tracks 36B, 37A)",
+        "True 7.1.4 HRTF Spatial Dome, ADM BWF Master Exporter & Control Room Translation Matrix (Track 38)",
+        "Universal 36px Pro Console Wrapper, FORGE_HARMONY (#18) & FORGE_TRIGGER (#19) (Tracks 37B-C, 39A)"
       ],
       "releaseHistory": [
-        {
-          "seq": 32,
-          "androidVersionCode": 2037,
-          "swBuild": 34,
-          "sha256": "06f6b7461e31",
-          "sha256Full": "06f6b7461e314b25839190c0a52078c600b094342ac281c8b8206ac1b38debaf",
-          "sizeMb": "14.09",
-          "updatedAt": "2026-12-18T14:38:53Z",
-          "notes": [
-            "Shared ToneForge Source Parity, Live Polarity Fix & Zero DAW Regression"
-          ]
-        },
         {
           "seq": 33,
           "androidVersionCode": 2039,
@@ -3978,9 +3960,23 @@
             "FORGE_ALIGN (#16) & FORGE_MATCH (#17) Zero-Alloc Mastering ReaPlugs",
             "Control Room ASIO Room Sweep, 16-Ch Multi-Out VSTi Explode & Flub Micro-Drills"
           ]
+        },
+        {
+          "seq": 82,
+          "androidVersionCode": 2096,
+          "swBuild": 85,
+          "sha256": "e5730f65fa26",
+          "sha256Full": "e5730f65fa2648bdb26c42ee050793e1f9d7a75a82804d2a0a906356bc4a4e6f",
+          "sizeMb": "94.99",
+          "updatedAt": "2026-12-29T22:12:27Z",
+          "notes": [
+            "Global Chord Track, Draggable Song Section Arranger & 1-Click Smart Auto-Comper (Tracks 36B, 37A)",
+            "True 7.1.4 HRTF Spatial Dome, ADM BWF Master Exporter & Control Room Translation Matrix (Track 38)",
+            "Universal 36px Pro Console Wrapper, FORGE_HARMONY (#18) & FORGE_TRIGGER (#19) (Tracks 37B-C, 39A)"
+          ]
         }
       ],
-      "sha256Full": "91c2b592c65b9a0b4f8a6f1ed4d2ffb1c25fbb57571466d411dc4b55e5c7ab94"
+      "sha256Full": "e5730f65fa2648bdb26c42ee050793e1f9d7a75a82804d2a0a906356bc4a4e6f"
     },
     "SOUNDFORGE_EQ": {
       "version": "1.0.0",
@@ -3989,7 +3985,7 @@
       "retiredNote": "SoundForge EQ has been rebranded to LuthierEQ (/luthiereq/).",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierEQ-v1.0.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#luthiereq",
-      "sha256": "3eff3bb54737",
+      "sha256": "b1454cc24e09",
       "sizeMb": "3.55",
       "releaseSeq": 1,
       "androidVersionCode": 1,
@@ -4016,20 +4012,20 @@
           ]
         }
       ],
-      "sha256Full": "3eff3bb54737e6708055cdeedec5dabd418bf6b8f6a53acf7d0f43fd829bd449"
+      "sha256Full": "b1454cc24e098d0f90f71259ee1fdfded57b08fe1e50343d3230c45ed5e7b7fa"
     },
     "LUTHIER_EQ": {
       "version": "1.0.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierEQ-v1.0.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#luthiereq",
-      "sha256": "3eff3bb54737",
+      "sha256": "b1454cc24e09",
       "sizeMb": "3.55",
-      "releaseSeq": 16,
-      "androidVersionCode": 14,
-      "swBuild": 18,
-      "updatedAt": "2026-12-29T19:28:37Z",
+      "releaseSeq": 17,
+      "androidVersionCode": 15,
+      "swBuild": 19,
+      "updatedAt": "2026-12-29T22:12:27Z",
       "whatsNew": [
-        "Shared 6-Genre Tonal Corridors & Native VST3/CLAP ARA Clip Masking Overlay"
+        "19-Material 2.5D Micro-PBR Hardware Kit Sync (Track 40B)"
       ],
       "releaseHistory": [
         {
@@ -4237,43 +4233,40 @@
           "notes": [
             "Shared 6-Genre Tonal Corridors & Native VST3/CLAP ARA Clip Masking Overlay"
           ]
+        },
+        {
+          "seq": 17,
+          "androidVersionCode": 15,
+          "swBuild": 19,
+          "sha256": "b1454cc24e09",
+          "sha256Full": "b1454cc24e098d0f90f71259ee1fdfded57b08fe1e50343d3230c45ed5e7b7fa",
+          "sizeMb": "3.55",
+          "updatedAt": "2026-12-29T22:12:27Z",
+          "notes": [
+            "19-Material 2.5D Micro-PBR Hardware Kit Sync (Track 40B)"
+          ]
         }
       ],
-      "sha256Full": "3eff3bb54737e6708055cdeedec5dabd418bf6b8f6a53acf7d0f43fd829bd449"
+      "sha256Full": "b1454cc24e098d0f90f71259ee1fdfded57b08fe1e50343d3230c45ed5e7b7fa"
     }
   },
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 115,
+      "seq": 116,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "105a1322508c",
-      "sizeMb": "113.96",
-      "updatedAt": "2026-12-29T19:28:37Z",
+      "sha256": "bb136d2750d3",
+      "sizeMb": "114.12",
+      "updatedAt": "2026-12-29T22:12:27Z",
       "notes": [
-        "5-Mode Intent Ribbon, Time-Aligned Lower-Zone Dock & Brass Patch Cords",
-        "Cross-App Guided Setup Journey Pill & 2.5D Hardware Kit 2.0",
-        "Live Flub-to-60s-Micro-Drill Practice & DAW Auto-Punch Loop",
-        "Zero-MIDI-Pickup Polyphonic Guitar-to-Orchestral/Synth MPE Expression Layer",
-        "What's On Your Bench Today? Studio Mat & Cross-App Journey Pill"
+        "Global Chord Track, Draggable Song Section Arranger & 1-Click Smart Auto-Comper (Tracks 36B, 37A)",
+        "19-Tile 2.5D Micro-PBR Hardware Kit & LLVC1_ Physical Pickup Geometry Parity (Tracks 40A-B)",
+        "Live AI Trading-4s Motif Jam Partner & 1-Tap Steal-That-Lick 3D Highway Handoff (Track 41A)",
+        "4-Stage Intent Ribbon & Instant-Audition Visual Gear Vault (Track 36A)",
+        "Physical CAD-to-Sound Live Pickup Drag & Slant Audition (Track 40A)"
       ],
       "releaseHistory": [
-        {
-          "seq": 66,
-          "version": "1.1.0",
-          "sha256": "f53b941343bd",
-          "sha256Full": "f53b941343bd9a374f9609b8045393b849a5418439d6fa23550c06bb086ddbba",
-          "sizeMb": "92.94",
-          "updatedAt": "2026-12-18T09:36:11Z",
-          "notes": [
-            "Preserved Track Playlists across Undo/.llproj.zip, synced SR closure & closed 5-panel XSS",
-            "0.06c low-frequency Quadrature I/Q lock across Bass E1/B0, 8-Str F#1 & Piano A0/A-1",
-            "Fixed DADGAD/Open-G/Drop-C alt-tuning TAB parsing, unison bends & PM power-chord grading",
-            "Stopped Input Trim DAW PDC restarts, fixed 4 stereo C++ DSP stages & rebuilt WASM SIMD128",
-            "Neck Op 2C tuner bore safety, multi-scale truss-rod clearance & 1590BB zero-overlap print"
-          ]
-        },
         {
           "seq": 67,
           "version": "1.1.0",
@@ -4988,13 +4981,28 @@
             "Zero-MIDI-Pickup Polyphonic Guitar-to-Orchestral/Synth MPE Expression Layer",
             "What's On Your Bench Today? Studio Mat & Cross-App Journey Pill"
           ]
+        },
+        {
+          "seq": 116,
+          "version": "1.1.0",
+          "sha256": "bb136d2750d3",
+          "sha256Full": "bb136d2750d3abbbc69ae5c354c9063f19a5257274db052e30dba3fbf0681a27",
+          "sizeMb": "114.12",
+          "updatedAt": "2026-12-29T22:12:27Z",
+          "notes": [
+            "Global Chord Track, Draggable Song Section Arranger & 1-Click Smart Auto-Comper (Tracks 36B, 37A)",
+            "19-Tile 2.5D Micro-PBR Hardware Kit & LLVC1_ Physical Pickup Geometry Parity (Tracks 40A-B)",
+            "Live AI Trading-4s Motif Jam Partner & 1-Tap Steal-That-Lick 3D Highway Handoff (Track 41A)",
+            "4-Stage Intent Ribbon & Instant-Audition Visual Gear Vault (Track 36A)",
+            "Physical CAD-to-Sound Live Pickup Drag & Slant Audition (Track 40A)"
+          ]
         }
       ],
-      "sha256Full": "105a1322508cd3287c09de0bcf0114307a26c22a666ac07ddb4321f097258bdf"
+      "sha256Full": "bb136d2750d3abbbc69ae5c354c9063f19a5257274db052e30dba3fbf0681a27"
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-29T19:28:39Z",
+    "updatedAt": "2026-12-29T22:12:28Z",
     "releaseWindow": "Up to Date — All Verified Changes Published",
     "highlightsTitle": "All verified updates are live in the current published Suite wave.",
     "summary": "No unbuilt staged updates pending.",
@@ -5007,10 +5015,10 @@
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "b79b9bf6c21a",
-      "sha256Full": "b79b9bf6c21ae17e1f14f1caf5d38c41ba99bdf664fb911e5fe8680176e147a2",
+      "sha256": "67251f9a0ce8",
+      "sha256Full": "67251f9a0ce8100d82063026a73b6a7e5c4d22dbe1cf981c1d517f32bffed3ec",
       "sizeMb": "1.30",
-      "updatedAt": "2026-12-29T19:28:37Z"
+      "updatedAt": "2026-12-29T22:12:27Z"
     },
     "mac": {
       "version": "2.1.0",
