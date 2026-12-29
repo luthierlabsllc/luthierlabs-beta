@@ -1,29 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-29T13:35:11Z",
+  "updatedAt": "2026-12-29T15:34:13Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "c4b147d2ac2e",
-      "sizeMb": "13.52",
+      "sha256": "0e56a9528768",
+      "sizeMb": "13.54",
       "releaseHistory": [
-        {
-          "seq": 93,
-          "androidVersionCode": 2206,
-          "swBuild": 879,
-          "sha256": "61014ee54f3b",
-          "sha256Full": "61014ee54f3bfc9e5409be80afee61511fa15b8c01ac387e8062b78a484e2164",
-          "sizeMb": "9.20",
-          "updatedAt": "2026-12-18T04:37:17Z",
-          "notes": [
-            "Quartet Hub URL/postMessage lockdown & widget-embed.html XSS/Fly.io fix",
-            "Monotonic Tone Audition, ShopBot plunge MS sync & Banjo 5th-string solver",
-            "DraftVault lazy Body CAD restore, 19 warm hashchange hydrators & Android USB hints"
-          ]
-        },
         {
           "seq": 94,
           "androidVersionCode": 2207,
@@ -687,41 +673,38 @@
             "ModalStack & Signal-Story Lifecycle — Prevents Escape collisions across excluded/nested modal overlays and cleans up GuitarForge Signal-Story listeners on host recreation.",
             "LLCHLADNI2_ CRC-16 & Modal Clamping — Enforces strict CRC-16 verification and physical modal frequency clamping when importing Tap-to-Strum Chladni tokens."
           ]
+        },
+        {
+          "seq": 143,
+          "androidVersionCode": 2258,
+          "swBuild": 930,
+          "sha256": "0e56a9528768",
+          "sha256Full": "0e56a9528768d96e90b3b73d6617156e7fcc8e354836494b6648bb04c94841f8",
+          "sizeMb": "13.54",
+          "updatedAt": "2026-12-29T15:34:13Z",
+          "notes": [
+            "Standalone Zero-CDN Wireless StudioMesh Touch Console (/studiomesh-console)",
+            "Multi-Channel ASIO/Cue Desktop IPC, 64 KB LAN Relay & 31-Episode /ll-yt Script Kit"
+          ]
         }
       ],
-      "releaseSeq": 142,
-      "androidVersionCode": 2257,
-      "swBuild": 929,
-      "updatedAt": "2026-12-29T13:35:11Z",
+      "releaseSeq": 143,
+      "androidVersionCode": 2258,
+      "swBuild": 930,
+      "updatedAt": "2026-12-29T15:34:13Z",
       "whatsNew": [
-        "8-Plugin Packaging & UAC Installer — Stages and installs ToneForgeStudio, ForgeGrain, ForgeSpace, and LuthierEQ (.vst3/.clap) plus mix_assistant_cuda.py with SHA-256 verification.",
-        "79/79 Trusted Electron IPC Guards — Enforces local sender-origin verification (isTrustedIpcEvent) across all 79 quartet:* IPC channels in the Electron desktop shell.",
-        "ModalStack & Signal-Story Lifecycle — Prevents Escape collisions across excluded/nested modal overlays and cleans up GuitarForge Signal-Story listeners on host recreation.",
-        "LLCHLADNI2_ CRC-16 & Modal Clamping — Enforces strict CRC-16 verification and physical modal frequency clamping when importing Tap-to-Strum Chladni tokens."
+        "Standalone Zero-CDN Wireless StudioMesh Touch Console (/studiomesh-console)",
+        "Multi-Channel ASIO/Cue Desktop IPC, 64 KB LAN Relay & 31-Episode /ll-yt Script Kit"
       ],
-      "sha256Full": "c4b147d2ac2e24e423f7c8c3ec20eed446141a42a0047f96d0c0a1d6cbc61f0e"
+      "sha256Full": "0e56a9528768d96e90b3b73d6617156e7fcc8e354836494b6648bb04c94841f8"
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "c25481b91883",
-      "sizeMb": "93.96",
+      "sha256": "86729c627451",
+      "sizeMb": "93.98",
       "releaseHistory": [
-        {
-          "seq": 77,
-          "androidVersionCode": 2126,
-          "swBuild": 580,
-          "sha256": "42aec965d2aa",
-          "sha256Full": "42aec965d2aa09e7986d6a7e89717332ea022eb3c990380f3923033ffd75becb",
-          "sizeMb": "13.23",
-          "updatedAt": "2026-12-18T09:36:11Z",
-          "notes": [
-            "Stopped Input Trim DAW PDC restarts, fixed 4 stereo C++ DSP stages & rebuilt WASM SIMD128",
-            "Sanitized .llproj.zip XSS across 5 panels, preserved Track Playlists & hardened TONE3000 OAuth",
-            "SMF 1.0 MIDI real-time/OOB fixes, Drum SVF SR parity & modal AudioContext cleanup"
-          ]
-        },
         {
           "seq": 78,
           "androidVersionCode": 2127,
@@ -1408,42 +1391,38 @@
             "Strict 2-Channel Integer Validation — Rejects non-integer, boolean, null, and out-of-range channel indices across /asio/rec/start, /asio/reamp/ping, and /asio/reamp/print.",
             "Signal-Story Drawer & Teardown Safety — Persists Signal-Story stage drawers across live UI re-renders and suppresses unhandled rejections on pagehide ASIO transport teardown."
           ]
+        },
+        {
+          "seq": 127,
+          "androidVersionCode": 2183,
+          "swBuild": 631,
+          "sha256": "86729c627451",
+          "sha256Full": "86729c627451a34ff3b34d19708c5e36cac6ebbd361fcaa7e8704ee352f01552",
+          "sizeMb": "93.98",
+          "updatedAt": "2026-12-29T15:34:13Z",
+          "notes": [
+            "True 1..16-Channel Native ASIO/WASAPI Tracking, Arbitrary Re-Amp & Artist Cue Mix Bus",
+            "Hardware-Verified Pedal/Field Capture Safari & Wi-Fi PIN .llcap.zip Training"
+          ]
         }
       ],
-      "releaseSeq": 126,
-      "androidVersionCode": 2182,
-      "swBuild": 630,
-      "updatedAt": "2026-12-29T13:35:11Z",
+      "releaseSeq": 127,
+      "androidVersionCode": 2183,
+      "swBuild": 631,
+      "updatedAt": "2026-12-29T15:34:13Z",
       "whatsNew": [
-        "ToneForgeStudio VST3/CLAP State Parity — Embeds in-memory .NAM/.NAMB Pre-Amp Neural Pedal weights, custom labels, and all 8 Morph Scenes across JSON and T23A TLV state streams.",
-        "ForgeSpace VST3 & CLAP Hardening — LuthierLabs-ForgeSpace implements SingleComponentEffect GUI/IR sync in VST3 hosts and validates CLAP parameter event header sizes.",
-        "Re-Amp Silence & Relay-Mute Guard — GCC-PHAT re-amp ping and print reject muted or weak (< -54 dBFS / < 15 dB SNR) return loops during interface relay mutes with 0 leaked WAVs.",
-        "Rec/Re-Amp Mutex & SR Playback Resample — Enforces mutual exclusion between WAV recording and hardware re-amp, and auto-resamples loaded playback mixes across sample-rate switches.",
-        "Strict 2-Channel Integer Validation — Rejects non-integer, boolean, null, and out-of-range channel indices across /asio/rec/start, /asio/reamp/ping, and /asio/reamp/print.",
-        "Signal-Story Drawer & Teardown Safety — Persists Signal-Story stage drawers across live UI re-renders and suppresses unhandled rejections on pagehide ASIO transport teardown."
+        "True 1..16-Channel Native ASIO/WASAPI Tracking, Arbitrary Re-Amp & Artist Cue Mix Bus",
+        "Hardware-Verified Pedal/Field Capture Safari & Wi-Fi PIN .llcap.zip Training"
       ],
-      "sha256Full": "c25481b91883095fc75f0b1b4c56693efc4ba73ab133e9064567ba6319b99daa"
+      "sha256Full": "86729c627451a34ff3b34d19708c5e36cac6ebbd361fcaa7e8704ee352f01552"
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "85fbbd1addc9",
-      "sizeMb": "92.20",
+      "sha256": "69ff30e6478b",
+      "sizeMb": "92.21",
       "releaseHistory": [
-        {
-          "seq": 76,
-          "androidVersionCode": 2147,
-          "swBuild": 184,
-          "sha256": "11af47095cdb",
-          "sha256Full": "11af47095cdb71fcbabc7b1ad9d4b1ce590424d4c70627ce88a78a53f7dd4dd7",
-          "sizeMb": "12.77",
-          "updatedAt": "2026-12-17T19:00:57Z",
-          "notes": [
-            "Highway Slide/Bend/Poly-X-Ray Grading, Stave-Safe TAB Cleaner, 4–8 Str Tunings & Jam Room Theory",
-            "6/6 Chord Fret-Buzz X-Ray, Ergonomic 1–4 Open/Chord Solver, Swing Pocket & Slimmable/.namb Parity"
-          ]
-        },
         {
           "seq": 77,
           "androidVersionCode": 2148,
@@ -2096,38 +2075,38 @@
             "Page-Teardown Transport Safety — Mirrors click-free pagehide ASIO transport teardown handling in quartet-native-asio-bridge with zero unhandled promise rejections.",
             "ModalStack & Signal-Story Parity — Synchronizes Signal-Story drawer close callbacks and ModalStack Escape routing across Studio 2.5D and Classic Coaching workspaces."
           ]
+        },
+        {
+          "seq": 126,
+          "androidVersionCode": 2205,
+          "swBuild": 235,
+          "sha256": "69ff30e6478b",
+          "sha256Full": "69ff30e6478becf00c22dca95db9aaf525f4cb0c450b0efcb8546ef2b48e4929",
+          "sizeMb": "92.21",
+          "updatedAt": "2026-12-29T15:34:13Z",
+          "notes": [
+            "1-Click 10-Second Showcase Song Launcher (#gt-hero-showcase-btn)",
+            "Synced Multi-Channel ASIO Bridge & StudioMesh Touch Console Protocol — Updated shared quartet-native-asio-bridge.js and quartet-os.js for full 5-App Suite multi-channel telemetry and StudioMesh protocol parity."
+          ]
         }
       ],
-      "releaseSeq": 125,
-      "androidVersionCode": 2204,
-      "swBuild": 234,
-      "updatedAt": "2026-12-29T13:35:11Z",
+      "releaseSeq": 126,
+      "androidVersionCode": 2205,
+      "swBuild": 235,
+      "updatedAt": "2026-12-29T15:34:13Z",
       "whatsNew": [
-        "Reactive Rhythm Section Resilience — Guards live guitar articulation tracking and bar scheduling against non-finite (±Infinity / NaN) onset deltas and bar indices.",
-        "Page-Teardown Transport Safety — Mirrors click-free pagehide ASIO transport teardown handling in quartet-native-asio-bridge with zero unhandled promise rejections.",
-        "ModalStack & Signal-Story Parity — Synchronizes Signal-Story drawer close callbacks and ModalStack Escape routing across Studio 2.5D and Classic Coaching workspaces."
+        "1-Click 10-Second Showcase Song Launcher (#gt-hero-showcase-btn)",
+        "Synced Multi-Channel ASIO Bridge & StudioMesh Touch Console Protocol — Updated shared quartet-native-asio-bridge.js and quartet-os.js for full 5-App Suite multi-channel telemetry and StudioMesh protocol parity."
       ],
-      "sha256Full": "85fbbd1addc918842ddda876fa30c6e0b493041d7efec321b012716253b4988c"
+      "sha256Full": "69ff30e6478becf00c22dca95db9aaf525f4cb0c450b0efcb8546ef2b48e4929"
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "5f7204f5c9ce",
+      "sha256": "bc59d4dca798",
       "sizeMb": "13.52",
       "releaseHistory": [
-        {
-          "seq": 67,
-          "androidVersionCode": 2130,
-          "swBuild": 140,
-          "sha256": "b50055db66c3",
-          "sizeMb": "12.59",
-          "updatedAt": "2026-12-17T07:19:28Z",
-          "notes": [
-            "Continuous Monotonic Saddle Setback, V14-L Scannable 354B Certificate QR & Smart Custom Tuning Fixes",
-            "Android -899 AAudio Hotplug, Native Pitch Prefs Merge, Modal Mic Cleanup, BLE-MIDI & Scannable Suite QRs"
-          ]
-        },
         {
           "seq": 68,
           "androidVersionCode": 2131,
@@ -2753,17 +2732,28 @@
             "ModalStack Escape & Overlay Isolation — Prevents Escape key interference across excluded and nested physics-bench modals while keeping Intonation Wizard shortcuts responsive.",
             "Signal-Story Ribbon Lifecycle Parity — Synchronizes Signal-Story drawer close callbacks and deterministic listener cleanup across Studio 2.5D Strobe Wheel and Classic views."
           ]
+        },
+        {
+          "seq": 117,
+          "androidVersionCode": 2188,
+          "swBuild": 190,
+          "sha256": "bc59d4dca798",
+          "sha256Full": "bc59d4dca7981bf68e18cd7ea9a64e78af250f002851b88f43f7075fbd7ca25d",
+          "sizeMb": "13.52",
+          "updatedAt": "2026-12-29T15:34:13Z",
+          "notes": [
+            "StudioMesh Touch Console LAN Protocol Parity — Synced shared quartet-os.js with LL_TOUCH_CONSOLE_STATE / LL_TOUCH_CONSOLE_CMD validation and zero-CDN StudioMesh room message handling."
+          ]
         }
       ],
-      "releaseSeq": 116,
-      "androidVersionCode": 2187,
-      "swBuild": 189,
-      "updatedAt": "2026-12-29T13:35:11Z",
+      "releaseSeq": 117,
+      "androidVersionCode": 2188,
+      "swBuild": 190,
+      "updatedAt": "2026-12-29T15:34:13Z",
       "whatsNew": [
-        "ModalStack Escape & Overlay Isolation — Prevents Escape key interference across excluded and nested physics-bench modals while keeping Intonation Wizard shortcuts responsive.",
-        "Signal-Story Ribbon Lifecycle Parity — Synchronizes Signal-Story drawer close callbacks and deterministic listener cleanup across Studio 2.5D Strobe Wheel and Classic views."
+        "StudioMesh Touch Console LAN Protocol Parity — Synced shared quartet-os.js with LL_TOUCH_CONSOLE_STATE / LL_TOUCH_CONSOLE_CMD validation and zero-CDN StudioMesh room message handling."
       ],
-      "sha256Full": "5f7204f5c9ce364c690b98c418cdcb87b14d3b36186af539a4314122f4bcb449"
+      "sha256Full": "bc59d4dca7981bf68e18cd7ea9a64e78af250f002851b88f43f7075fbd7ca25d"
     },
     "EARFORGE": {
       "version": "1.1.0",
@@ -2772,9 +2762,9 @@
       "retiredNote": "EarForge now lives inside FretForge as the Ear Gym.",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "85fbbd1addc9",
-      "sha256Full": "85fbbd1addc918842ddda876fa30c6e0b493041d7efec321b012716253b4988c",
-      "sizeMb": "92.20",
+      "sha256": "69ff30e6478b",
+      "sha256Full": "69ff30e6478becf00c22dca95db9aaf525f4cb0c450b0efcb8546ef2b48e4929",
+      "sizeMb": "92.21",
       "releaseHistory": [
         {
           "seq": 1,
@@ -3292,34 +3282,18 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "c6bb57d211c5",
-      "sizeMb": "94.77",
-      "releaseSeq": 79,
-      "androidVersionCode": 2092,
-      "swBuild": 82,
-      "updatedAt": "2026-12-29T13:35:11Z",
+      "sha256": "a11235560cd1",
+      "sizeMb": "94.80",
+      "releaseSeq": 80,
+      "androidVersionCode": 2093,
+      "swBuild": 83,
+      "updatedAt": "2026-12-29T15:34:13Z",
       "whatsNew": [
-        "Control Room & Sidechain Persistence — CAL A/B/C slots, validated 16,384-tap Room FIRs, and Ch 3/4 sidechain routing persist across Undo/Redo and .llproj.zip reloads.",
-        "Open .DAWproject v1.0 Aux & Plugin Parity — Preserves AUX_RETURN effect buses with full insert chains, active sends, and VST3/CLAP binary state across round-trip exports.",
-        "Cross-Rate IR Gain & High-SR FLAC — FORGE_SPACE and DAW custom IRs hold unity gain across 44.1–192 kHz, and Batch Mastering writes RFC 9639 88.2/192 kHz FLAC frames + UTF-16 ID3v2.3.",
-        "Signal-Story Ribbon & Modal Escape — Closing Signal-Story drawers via Escape or Close stays dismissed across refreshes without leaking listeners or colliding with modals.",
-        "MCU / HUI / OSC & CUDA Mix Assistant — Rejects 0-arg numeric OSC packets, caps Mix Assistant payloads to 128 sanitized tracks, and emits strict JSON errors on invalid inputs.",
-        "Atomic Deconstruct & LLTAB1_ Handoff — Clears busy locks and partial tracks on Stage 1–4 failures, while LLTAB1_ embeds verified CRC-16 tokens with UTF-8 hex decoding."
+        "True Real-Time & Offline Submix Bus Folders (SUBMIX_BUS) + Curved Tempo Ramps",
+        "1-Click 10-Second Interactive Showcase Sessions (Alt+Shift+W)",
+        "Wireless StudioMesh Touch Console Bridge (Alt+Shift+T) & 1..16-Ch ASIO/Cue UI"
       ],
       "releaseHistory": [
-        {
-          "seq": 30,
-          "androidVersionCode": 2035,
-          "swBuild": 32,
-          "sha256": "3219d573979e",
-          "sha256Full": "3219d573979e9361d5d1c327cfd95890833ebf2d1fc57f8dde3a777fe946e9af",
-          "sizeMb": "14.05",
-          "updatedAt": "2026-12-18T09:36:11Z",
-          "notes": [
-            "Preserved Track Playlists across Undo/.llproj.zip, synced SR closure & closed 5-panel XSS",
-            "Mirrored ToneForge stereo C++/WASM SIMD128, TONE3000 OAuth, SMF MIDI & iOS StoreKit 2"
-          ]
-        },
         {
           "seq": 31,
           "androidVersionCode": 2036,
@@ -3982,9 +3956,23 @@
             "MCU / HUI / OSC & CUDA Mix Assistant — Rejects 0-arg numeric OSC packets, caps Mix Assistant payloads to 128 sanitized tracks, and emits strict JSON errors on invalid inputs.",
             "Atomic Deconstruct & LLTAB1_ Handoff — Clears busy locks and partial tracks on Stage 1–4 failures, while LLTAB1_ embeds verified CRC-16 tokens with UTF-8 hex decoding."
           ]
+        },
+        {
+          "seq": 80,
+          "androidVersionCode": 2093,
+          "swBuild": 83,
+          "sha256": "a11235560cd1",
+          "sha256Full": "a11235560cd14c55e6cb101bb269d125e7a67a98e02456d58a6e7ceb261acf8f",
+          "sizeMb": "94.80",
+          "updatedAt": "2026-12-29T15:34:13Z",
+          "notes": [
+            "True Real-Time & Offline Submix Bus Folders (SUBMIX_BUS) + Curved Tempo Ramps",
+            "1-Click 10-Second Interactive Showcase Sessions (Alt+Shift+W)",
+            "Wireless StudioMesh Touch Console Bridge (Alt+Shift+T) & 1..16-Ch ASIO/Cue UI"
+          ]
         }
       ],
-      "sha256Full": "c6bb57d211c5f6857f2fbfb110439eed5093c3e29e9e6c3b399080721f29715f"
+      "sha256Full": "a11235560cd14c55e6cb101bb269d125e7a67a98e02456d58a6e7ceb261acf8f"
     },
     "SOUNDFORGE_EQ": {
       "version": "1.0.0",
@@ -4238,34 +4226,20 @@
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 113,
+      "seq": 114,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "93b2768d3bf3",
-      "sizeMb": "113.55",
-      "updatedAt": "2026-12-29T13:35:11Z",
+      "sha256": "b5ee7f0aba1e",
+      "sizeMb": "113.64",
+      "updatedAt": "2026-12-29T15:34:13Z",
       "notes": [
-        "LLabsSTUDIO — .DAWproject AUX_RETURN + VST3/CLAP round-trip, Control Room 16k FIR & sidechain persistence, 44.1–192 kHz IR gain unity, & RFC 9639 192 kHz FLAC framing",
-        "ToneForge — ToneForgeStudio VST3/CLAP 8-scene & embedded Pre-Amp Neural Pedal state parity, ForgeSpace SingleComponentEffect sync, & ASIO hardware re-amp relay-mute guard",
-        "GuitarForge & Desktop — 8-plugin VST3/CLAP installer parity, 79/79 trusted Electron IPC origin guards, Signal-Story drawer lifecycle fixes, & LLCHLADNI2_ CRC-16 hardening",
-        "LuthierEQ — Signal-Story drawer .sf-hidden modal Escape dismissal & deterministic document keydown listener cleanup"
+        "True Real-Time & Offline Submix Bus Folders (SUBMIX_BUS) + Curved Tempo Ramps",
+        "StudioMesh Touch Console LAN Protocol Parity — Synced shared quartet-os.js with LL_TOUCH_CONSOLE_STATE / LL_TOUCH_CONSOLE_CMD validation and zero-CDN StudioMesh room message handling.",
+        "1-Click 10-Second Showcase Song Launcher (#gt-hero-showcase-btn)",
+        "True 1..16-Channel Native ASIO/WASAPI Tracking, Arbitrary Re-Amp & Artist Cue Mix Bus",
+        "Standalone Zero-CDN Wireless StudioMesh Touch Console (/studiomesh-console)"
       ],
       "releaseHistory": [
-        {
-          "seq": 64,
-          "version": "1.1.0",
-          "sha256": "aa5958e5d0c1",
-          "sha256Full": "aa5958e5d0c136b6d3821e61a77a0694a78cfcb3f80fcc97bf665bd5010cee89",
-          "sizeMb": "92.90",
-          "updatedAt": "2026-12-18T04:37:17Z",
-          "notes": [
-            "PRO_DAW Stage overlays, Suite Launcher host ID & lazy PlayConsole undo",
-            "Restored all 24 Luthier Lab drawer cards on Phone & Desktop CALM",
-            "Live Trading 4s & Jam Heatmap capture, 48 kHz Mirror Take WAV & WSOLA/Capo DSP",
-            "Fixed 7-Band Graphic EQ drag crash, Wireless Remote PLAY_STOP & .tfproj XSS",
-            "Quartet Hub URL/postMessage lockdown & widget-embed.html XSS/Fly.io fix"
-          ]
-        },
         {
           "seq": 65,
           "version": "1.1.0",
@@ -4980,13 +4954,28 @@
             "GuitarForge & Desktop — 8-plugin VST3/CLAP installer parity, 79/79 trusted Electron IPC origin guards, Signal-Story drawer lifecycle fixes, & LLCHLADNI2_ CRC-16 hardening",
             "LuthierEQ — Signal-Story drawer .sf-hidden modal Escape dismissal & deterministic document keydown listener cleanup"
           ]
+        },
+        {
+          "seq": 114,
+          "version": "1.1.0",
+          "sha256": "b5ee7f0aba1e",
+          "sha256Full": "b5ee7f0aba1e7cb90fe2c7533878780ca90dd12d5b7ce124fda8987b6aac8dfb",
+          "sizeMb": "113.64",
+          "updatedAt": "2026-12-29T15:34:13Z",
+          "notes": [
+            "True Real-Time & Offline Submix Bus Folders (SUBMIX_BUS) + Curved Tempo Ramps",
+            "StudioMesh Touch Console LAN Protocol Parity — Synced shared quartet-os.js with LL_TOUCH_CONSOLE_STATE / LL_TOUCH_CONSOLE_CMD validation and zero-CDN StudioMesh room message handling.",
+            "1-Click 10-Second Showcase Song Launcher (#gt-hero-showcase-btn)",
+            "True 1..16-Channel Native ASIO/WASAPI Tracking, Arbitrary Re-Amp & Artist Cue Mix Bus",
+            "Standalone Zero-CDN Wireless StudioMesh Touch Console (/studiomesh-console)"
+          ]
         }
       ],
-      "sha256Full": "93b2768d3bf3300849f4c5b5700e9e2531ac2d761d77febce8d5a3ca7833c769"
+      "sha256Full": "b5ee7f0aba1e7cb90fe2c7533878780ca90dd12d5b7ce124fda8987b6aac8dfb"
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-29T13:35:12Z",
+    "updatedAt": "2026-12-29T15:34:15Z",
     "releaseWindow": "Up to Date — All Verified Changes Published",
     "highlightsTitle": "All verified updates are live in the current published Suite wave.",
     "summary": "No unbuilt staged updates pending.",
@@ -4999,10 +4988,10 @@
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "3527a3501410",
-      "sha256Full": "3527a3501410200d3222d0cd61f40c19b2441be0926ce053be727d9dcfd9f3c8",
+      "sha256": "23dd9e3b9fae",
+      "sha256Full": "23dd9e3b9faee011aadcfc76195242e8bd721cd38173726b23df5b36d4c076cc",
       "sizeMb": "1.28",
-      "updatedAt": "2026-12-29T13:35:11Z"
+      "updatedAt": "2026-12-29T15:34:13Z"
     },
     "mac": {
       "version": "2.1.0",
