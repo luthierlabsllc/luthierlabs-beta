@@ -1,28 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-29T01:32:12Z",
+  "updatedAt": "2026-12-29T02:32:53Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "5124b97e39f5",
+      "sha256": "84153f4cc7ea",
       "sizeMb": "13.49",
       "releaseHistory": [
-        {
-          "seq": 89,
-          "androidVersionCode": 2202,
-          "swBuild": 875,
-          "sha256": "bd1bc221c60c",
-          "sha256Full": "bd1bc221c60c38c16045647759c6f0bd5a939551fc26b74f335e216428e637a0",
-          "sizeMb": "9.16",
-          "updatedAt": "2026-12-17T12:03:48Z",
-          "notes": [
-            "Sheet-4 Phase DPDT & 2V+PTB Pre-Switch Parity, Arc-Segmented PCB Milling & LuthierBug 3.3V LDO / 4-Port STL",
-            "True 1:1 Jazzmaster/Multiscale Bridge CAD, Cubic Bezier Templates, Live 2-Sided Z-Carve & Multiscale Neck Master"
-          ]
-        },
         {
           "seq": 90,
           "androidVersionCode": 2203,
@@ -681,37 +668,36 @@
           "notes": [
             "Desktop Electron Capture V2 Audio IPC Bridge"
           ]
+        },
+        {
+          "seq": 139,
+          "androidVersionCode": 2254,
+          "swBuild": 926,
+          "sha256": "84153f4cc7ea",
+          "sha256Full": "84153f4cc7ea9f472e621c8a18ed53ce0dd57638d5b5041325e6cbd1adb21e9a",
+          "sizeMb": "13.49",
+          "updatedAt": "2026-12-29T02:32:53Z",
+          "notes": [
+            "Desktop Native WASAPI Exclusive Hardware Pairing & 0-XRUN Engine"
+          ]
         }
       ],
-      "releaseSeq": 138,
-      "androidVersionCode": 2253,
-      "swBuild": 925,
-      "updatedAt": "2026-12-29T01:32:12Z",
+      "releaseSeq": 139,
+      "androidVersionCode": 2254,
+      "swBuild": 926,
+      "updatedAt": "2026-12-29T02:32:53Z",
       "whatsNew": [
-        "Desktop Electron Capture V2 Audio IPC Bridge"
+        "Desktop Native WASAPI Exclusive Hardware Pairing & 0-XRUN Engine"
       ],
-      "sha256Full": "5124b97e39f5ed5c6aeddb47637300f00a2bde1661410cf33ef41c3db8d56646"
+      "sha256Full": "84153f4cc7ea9f472e621c8a18ed53ce0dd57638d5b5041325e6cbd1adb21e9a"
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "f18b5808fe27",
+      "sha256": "839ee2061828",
       "sizeMb": "93.71",
       "releaseHistory": [
-        {
-          "seq": 73,
-          "androidVersionCode": 2122,
-          "swBuild": 576,
-          "sha256": "92d98a2be99a",
-          "sha256Full": "92d98a2be99a156a2612e6ad59b0c8f970f779ee51dce353bffdd2726666484c",
-          "sizeMb": "13.19",
-          "updatedAt": "2026-12-17T19:00:57Z",
-          "notes": [
-            "WASAPI Disconnect/Multi-Ch, Clean 44.1/48 SRC, Lock-Free Fir256/Neural & AUv2/CLAP Upgrades",
-            "RT Aux Reverb/Delay, Handoff ZIP PDC, Folder-Solo Aux, Sidecar UNC/Pipe Hardening & WebMIDI"
-          ]
-        },
         {
           "seq": 74,
           "androidVersionCode": 2123,
@@ -1393,17 +1379,28 @@
             "Bidirectional ASIO <-> WebAudio Mutual Exclusion & Capture Auto-Pause",
             "Capture V2 IPC Audio Streaming, Safety Checkbox Unlock & Live Fail-Safe"
           ]
+        },
+        {
+          "seq": 123,
+          "androidVersionCode": 2177,
+          "swBuild": 627,
+          "sha256": "839ee2061828",
+          "sha256Full": "839ee2061828d8b99b744d51dd6fea270c2e4e37914d10519dde97c74d2453f6",
+          "sizeMb": "93.71",
+          "updatedAt": "2026-12-29T02:32:53Z",
+          "notes": [
+            "0-XRUN Full-Duplex WASAPI Exclusive Auto-Pairing & Capture Station URL Hydration"
+          ]
         }
       ],
-      "releaseSeq": 122,
-      "androidVersionCode": 2176,
-      "swBuild": 626,
-      "updatedAt": "2026-12-29T01:32:12Z",
+      "releaseSeq": 123,
+      "androidVersionCode": 2177,
+      "swBuild": 627,
+      "updatedAt": "2026-12-29T02:32:53Z",
       "whatsNew": [
-        "Bidirectional ASIO <-> WebAudio Mutual Exclusion & Capture Auto-Pause",
-        "Capture V2 IPC Audio Streaming, Safety Checkbox Unlock & Live Fail-Safe"
+        "0-XRUN Full-Duplex WASAPI Exclusive Auto-Pairing & Capture Station URL Hydration"
       ],
-      "sha256Full": "f18b5808fe27028578c316bbe850ae773bbdc56e28c6bbec6677af675c1940d2"
+      "sha256Full": "839ee2061828d8b99b744d51dd6fea270c2e4e37914d10519dde97c74d2453f6"
     },
     "FRETFORGE": {
       "version": "1.1.0",
@@ -3261,29 +3258,16 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "cc1e18eb2465",
+      "sha256": "e423d8921b0a",
       "sizeMb": "94.53",
-      "releaseSeq": 75,
-      "androidVersionCode": 2086,
-      "swBuild": 78,
-      "updatedAt": "2026-12-29T01:32:12Z",
+      "releaseSeq": 76,
+      "androidVersionCode": 2087,
+      "swBuild": 79,
+      "updatedAt": "2026-12-29T02:32:53Z",
       "whatsNew": [
-        "DAW Overdub ASIO Handoff & Capture V2 Parity"
+        "WASAPI Exclusive 0-XRUN Engine & Sidecar Manifest Parity"
       ],
       "releaseHistory": [
-        {
-          "seq": 26,
-          "androidVersionCode": 2031,
-          "swBuild": 28,
-          "sha256": "b14729414ec3",
-          "sha256Full": "b14729414ec38844ced6c33014914d7e9dfaf681f5d4237b4401737e33f946e0",
-          "sizeMb": "14.01",
-          "updatedAt": "2026-12-17T19:00:57Z",
-          "notes": [
-            "RT Aux Reverb/Delay Buses, Handoff ZIP PDC Alignment, Folder-Solo Aux Parity & Lazy BeatSynth Import",
-            "SlimmableWavenet & .namb ConvNet Parity, C++ SRC/WASAPI/Lock-Free DSP & Sidecar Hardening"
-          ]
-        },
         {
           "seq": 27,
           "androidVersionCode": 2032,
@@ -3938,9 +3922,21 @@
           "notes": [
             "DAW Overdub ASIO Handoff & Capture V2 Parity"
           ]
+        },
+        {
+          "seq": 76,
+          "androidVersionCode": 2087,
+          "swBuild": 79,
+          "sha256": "e423d8921b0a",
+          "sha256Full": "e423d8921b0acf1e9facbc43b1be774d8490dc5a701ac425f6ba6aa2b5b64004",
+          "sizeMb": "94.53",
+          "updatedAt": "2026-12-29T02:32:53Z",
+          "notes": [
+            "WASAPI Exclusive 0-XRUN Engine & Sidecar Manifest Parity"
+          ]
         }
       ],
-      "sha256Full": "cc1e18eb2465ec303f311572583b83d5b3465b084dda4a86c647b3ac7d495899"
+      "sha256Full": "e423d8921b0acf1e9facbc43b1be774d8490dc5a701ac425f6ba6aa2b5b64004"
     },
     "SOUNDFORGE_EQ": {
       "version": "1.0.0",
@@ -4167,34 +4163,18 @@
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 109,
+      "seq": 110,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "684cc5bb9f3a",
+      "sha256": "68131746837d",
       "sizeMb": "112.44",
-      "updatedAt": "2026-12-29T01:32:12Z",
+      "updatedAt": "2026-12-29T02:32:53Z",
       "notes": [
-        "DAW Overdub ASIO Handoff & Capture V2 Parity",
-        "Guided Intonation Wizard Pitch Validation & Fresh-Pluck Re-Arm Gate",
-        "Bidirectional ASIO <-> WebAudio Mutual Exclusion & Capture Auto-Pause",
-        "Desktop Electron Capture V2 Audio IPC Bridge"
+        "WASAPI Exclusive 0-XRUN Engine & Sidecar Manifest Parity",
+        "0-XRUN Full-Duplex WASAPI Exclusive Auto-Pairing & Capture Station URL Hydration",
+        "Desktop Native WASAPI Exclusive Hardware Pairing & 0-XRUN Engine"
       ],
       "releaseHistory": [
-        {
-          "seq": 60,
-          "version": "1.1.0",
-          "sha256": "0f9a365f95af",
-          "sha256Full": "0f9a365f95af540f81f866d913dc2e59895204476aed1bfdb4639a611fce0143",
-          "sizeMb": "92.78",
-          "updatedAt": "2026-12-17T12:03:48Z",
-          "notes": [
-            "Master Bus Fader Audio Scaling, Docked FX_UI Bounce/Undo Sync, 1:1 RT Slot Indexing & Vocal Harmony parseChord",
-            "Auto-Mode Per-String Sweeteners, Treble C7 SNR-Filtered Piano Stretch, USB Input-2 Capture & Preamp Parity",
-            "Zero-Leak AmpWorklet DISPOSE, Rolling ×/PM Dead-Note Grading, Beat-Timeline Guide Guitar & ScoreForge/P–i–m–a Export",
-            "Vocal Harmony parseChord, True Scene Spillover, 96–192 kHz Worklet & Native C++ VST3/CLAP YIN/Mute/Comb Fixes",
-            "Sheet-4 Phase DPDT & 2V+PTB Pre-Switch Parity, Arc-Segmented PCB Milling & LuthierBug 3.3V LDO / 4-Port STL"
-          ]
-        },
         {
           "seq": 61,
           "version": "1.1.0",
@@ -4912,13 +4892,26 @@
             "Bidirectional ASIO <-> WebAudio Mutual Exclusion & Capture Auto-Pause",
             "Desktop Electron Capture V2 Audio IPC Bridge"
           ]
+        },
+        {
+          "seq": 110,
+          "version": "1.1.0",
+          "sha256": "68131746837d",
+          "sha256Full": "68131746837d1ff5365b33d5edc64b4ba3b235c564ed3a6e6e9508bf51a6450d",
+          "sizeMb": "112.44",
+          "updatedAt": "2026-12-29T02:32:53Z",
+          "notes": [
+            "WASAPI Exclusive 0-XRUN Engine & Sidecar Manifest Parity",
+            "0-XRUN Full-Duplex WASAPI Exclusive Auto-Pairing & Capture Station URL Hydration",
+            "Desktop Native WASAPI Exclusive Hardware Pairing & 0-XRUN Engine"
+          ]
         }
       ],
-      "sha256Full": "684cc5bb9f3a1028df85539290b55e8150ea5d0a5df8e7736c2bbbd96e355e88"
+      "sha256Full": "68131746837d1ff5365b33d5edc64b4ba3b235c564ed3a6e6e9508bf51a6450d"
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-29T01:32:14Z",
+    "updatedAt": "2026-12-29T02:32:54Z",
     "releaseWindow": "Up to Date — All Verified Changes Published",
     "highlightsTitle": "All verified updates are live in the current published Suite wave.",
     "summary": "No unbuilt staged updates pending.",
@@ -4931,10 +4924,10 @@
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "08d2edb0133a",
-      "sha256Full": "08d2edb0133a2141e023c7cd9f1318375eb9fa24b4405630e87e4a8b52e0dc08",
+      "sha256": "d4b89d711320",
+      "sha256Full": "d4b89d711320917f0cd8b46e5066d42b1c96ba9f70f447a226cf261511da899a",
       "sizeMb": "1.04",
-      "updatedAt": "2026-12-29T01:32:12Z"
+      "updatedAt": "2026-12-29T02:32:53Z"
     },
     "mac": {
       "version": "2.1.0",
