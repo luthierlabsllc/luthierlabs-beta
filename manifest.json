@@ -1,28 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-29T09:02:49Z",
+  "updatedAt": "2026-12-29T10:23:54Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "5e202633b220",
-      "sizeMb": "13.49",
+      "sha256": "157f3f3c1985",
+      "sizeMb": "13.52",
       "releaseHistory": [
-        {
-          "seq": 91,
-          "androidVersionCode": 2204,
-          "swBuild": 877,
-          "sha256": "ca88c71bef27",
-          "sha256Full": "ca88c71bef27c2fa9581344ad912301e528f266c1fa82f1204724f1ce42dc6cf",
-          "sizeMb": "9.19",
-          "updatedAt": "2026-12-17T19:00:57Z",
-          "notes": [
-            "Inlay 90° Orientation & Bay Clamp, Bridge Helical Bores, 2-Sided Neck/Body & Headstock Arc Tabs",
-            "Boolean-Clipped FDM Infill, 117/117 Watertight STLs, Imported CAD, AmpForge & Wiring Doctor"
-          ]
-        },
         {
           "seq": 92,
           "androidVersionCode": 2205,
@@ -684,43 +671,40 @@
             "Pass 1 hardening across CAD bridge wizard, ASIO/VST/ONNX sidecars, Apple CI & Play publish",
             "Desktop ASIO/VSTi sidecars, Bridge CAD intonation ingest, macOS CI & 6-app Play Store tooling"
           ]
+        },
+        {
+          "seq": 141,
+          "androidVersionCode": 2256,
+          "swBuild": 928,
+          "sha256": "157f3f3c1985",
+          "sha256Full": "157f3f3c198571234b779e846a0258133731be6c3dd73b0123f6a28c27244bd6",
+          "sizeMb": "13.52",
+          "updatedAt": "2026-12-29T10:23:54Z",
+          "notes": [
+            "Live Tap-to-Strum Acoustic Luthier Bench (Track 24C)",
+            "LLPASSPORT2_ Guitar Digital Twin & Solderless Mod Audition (Track 24B)",
+            "Live 5-Node Signal-Story Ribbon (Track 25A) — Unified glass-top CAD -> Pickup -> Wiring RLC -> Bench Doc -> Guitar Twin signal ribbon with inline drawers across Dark and VELLUM themes."
+          ]
         }
       ],
-      "releaseSeq": 140,
-      "androidVersionCode": 2255,
-      "swBuild": 927,
-      "updatedAt": "2026-12-29T05:28:37Z",
+      "releaseSeq": 141,
+      "androidVersionCode": 2256,
+      "swBuild": 928,
+      "updatedAt": "2026-12-29T10:23:54Z",
       "whatsNew": [
-        "Native ASIO tap/output/mute sidecar, real Electron E2E, Play/Apple audit & Wiring Doctor live USB banner",
-        "Sync native ll_asio_bridge_daemon.cpp WASAPI Exclusive auto-pairing & 0-XRUN capture drain for Desktop",
-        "Expose sandboxed captureV2Audio Electron IPC & sidecar bridge for ephemeral-port ABX streaming (LH2-01)",
-        "Live-hardware hardening: LL_GuitarInput AUTO unity lock, +24 smp linear-phase Capture pad, real predictedAudio ABX & ASIO sidecar forwarding (LH-03..LH-10)",
-        "Pass 1 hardening across CAD bridge wizard, ASIO/VST/ONNX sidecars, Apple CI & Play publish",
-        "Desktop ASIO/VSTi sidecars, Bridge CAD intonation ingest, macOS CI & 6-app Play Store tooling"
+        "Live Tap-to-Strum Acoustic Luthier Bench (Track 24C)",
+        "LLPASSPORT2_ Guitar Digital Twin & Solderless Mod Audition (Track 24B)",
+        "Live 5-Node Signal-Story Ribbon (Track 25A) — Unified glass-top CAD -> Pickup -> Wiring RLC -> Bench Doc -> Guitar Twin signal ribbon with inline drawers across Dark and VELLUM themes."
       ],
-      "sha256Full": "5e202633b220c0ea031d6b06acedf1be9f72aaff69fbf8d86d35c8248ac2db7e"
+      "sha256Full": "157f3f3c198571234b779e846a0258133731be6c3dd73b0123f6a28c27244bd6"
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "c192de71e2da",
-      "sizeMb": "93.73",
+      "sha256": "d887cb9fe89e",
+      "sizeMb": "93.95",
       "releaseHistory": [
-        {
-          "seq": 75,
-          "androidVersionCode": 2124,
-          "swBuild": 578,
-          "sha256": "dd727c572a70",
-          "sha256Full": "dd727c572a7004c8d2012ca2e64db3689bb98954766a04375971d673f06888a5",
-          "sizeMb": "13.20",
-          "updatedAt": "2026-12-18T04:37:17Z",
-          "notes": [
-            "Fixed 7-Band Graphic EQ drag crash, Wireless Remote PLAY_STOP & .tfproj XSS",
-            "Strum Check Live Monitor resume, Reference A/B race & null-safe track guards",
-            "LLVC1_ v2 cadAcoustic expansion, LLFIX1_SETUP_SYNC & warm deep-link hydration"
-          ]
-        },
         {
           "seq": 76,
           "androidVersionCode": 2125,
@@ -1404,41 +1388,40 @@
             "Pass 1 hardening across DAW UI, ForgeTune, sidecars, VST3/CLAP & iOS bridges",
             "ForgeSampler, VCA/Groups, LUFS graph, <3ms ASIO/VSTi MIDI, hardware calibration & macOS AUv2/Cocoa GUI"
           ]
+        },
+        {
+          "seq": 125,
+          "androidVersionCode": 2181,
+          "swBuild": 629,
+          "sha256": "d887cb9fe89e",
+          "sha256Full": "d887cb9fe89e74ed16281379eb1006d55a2db5f94f77fb18039d12c415625fae",
+          "sizeMb": "93.95",
+          "updatedAt": "2026-12-29T10:23:54Z",
+          "notes": [
+            "ToneForgeStudio VST3/CLAP Full-Chain Parity + Standalone ForgeSpace (Tracks 19B, 23A)",
+            "3D Cab Mic-Flashlight Halo, Musical Landmarks & Live Signal-Story Ribbon (Track 25)",
+            "Physical-to-ASIO Guitar Digital Twin Receiver (Track 24B) — Zero-alloc <0.15ms RLC solderless deconvolver and 256-tap LLVC1 ASIO voicing FIR synced live from GuitarForge & Precision Strobe."
+          ]
         }
       ],
-      "releaseSeq": 124,
-      "androidVersionCode": 2179,
-      "swBuild": 628,
-      "updatedAt": "2026-12-29T05:28:37Z",
+      "releaseSeq": 125,
+      "androidVersionCode": 2181,
+      "swBuild": 629,
+      "updatedAt": "2026-12-29T10:23:54Z",
       "whatsNew": [
-        "Lock-free ASIO/WASAPI WAV tap, dual-peak VU, output override, 5ms mute & Capture V2 auto-trim ESR leap",
-        "WASAPI Exclusive same-hardware output auto-pairing, SR match guard, 0-XRUN capture drain & capSidecarUrl hydration",
-        "Capture V2 IPC audio & manifest hydration, ASIO/WebAudio mutual exclusion, safety interlock & live-fail guard",
-        "Live-hardware hardening: Studio/Classic ASIO bar + connected-USB auto-ranking, native ASIO/WASAPI fixes & Capture V2 ABX/Field Doctor guards (LH-01..LH-11)",
-        "Pass 1 hardening across DAW UI, ForgeTune, sidecars, VST3/CLAP & iOS bridges",
-        "ForgeSampler, VCA/Groups, LUFS graph, <3ms ASIO/VSTi MIDI, hardware calibration & macOS AUv2/Cocoa GUI"
+        "ToneForgeStudio VST3/CLAP Full-Chain Parity + Standalone ForgeSpace (Tracks 19B, 23A)",
+        "3D Cab Mic-Flashlight Halo, Musical Landmarks & Live Signal-Story Ribbon (Track 25)",
+        "Physical-to-ASIO Guitar Digital Twin Receiver (Track 24B) — Zero-alloc <0.15ms RLC solderless deconvolver and 256-tap LLVC1 ASIO voicing FIR synced live from GuitarForge & Precision Strobe."
       ],
-      "sha256Full": "c192de71e2da549ba72e033cf3f57a4792365ae8440399fd773fae7a183ad1ea"
+      "sha256Full": "d887cb9fe89e74ed16281379eb1006d55a2db5f94f77fb18039d12c415625fae"
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "7fd1e2d63009",
-      "sizeMb": "92.18",
+      "sha256": "1bddb010c1c3",
+      "sizeMb": "92.20",
       "releaseHistory": [
-        {
-          "seq": 74,
-          "androidVersionCode": 2145,
-          "swBuild": 182,
-          "sha256": "67965464d83d",
-          "sha256Full": "67965464d83d67932071974edc401e130c1f9de3caea6857934cb8948d1ff1d0",
-          "sizeMb": "12.72",
-          "updatedAt": "2026-12-17T12:03:48Z",
-          "notes": [
-            "Zero-Leak AmpWorklet DISPOSE, Rolling ×/PM Dead-Note Grading, Beat-Timeline Guide Guitar & ScoreForge/P–i–m–a Export"
-          ]
-        },
         {
           "seq": 75,
           "androidVersionCode": 2146,
@@ -2090,41 +2073,38 @@
             "Tracks 7-8: Learn a Song in 7 Days speed-ladder coach & iOS CoreAudio/CoreML/ORT native plugins",
             "Track 3 48kHz Kaiser resampling, Web Worker ORT, Cancel, StemResultCache & 4-way drum splitter"
           ]
+        },
+        {
+          "seq": 124,
+          "androidVersionCode": 2203,
+          "swBuild": 233,
+          "sha256": "1bddb010c1c3",
+          "sha256Full": "1bddb010c1c3c69d24c798a8d173f223baad045a9eac6e43574fc285728a6ad5",
+          "sizeMb": "92.20",
+          "updatedAt": "2026-12-29T10:23:54Z",
+          "notes": [
+            "Live Reactive Human Rhythm Section (Track 24D) — Zero-alloc live guitar articulation & pocket tracker morphing drums and bass bar-by-bar across Whisper, Palm-Mute Tight, Open Chord Drive, and Solo Climax.",
+            "Live 5-Node Signal-Story Ribbon & 3D Cab Flashlight Parity (Track 25) — Mic/ASIO -> Pitch/X-Ray -> Live Amp -> Reactive Band -> 3D Highway interactive telemetry ribbon plus 3D Cab Mic-Flashlight parity."
+          ]
         }
       ],
-      "releaseSeq": 123,
-      "androidVersionCode": 2201,
-      "swBuild": 232,
-      "updatedAt": "2026-12-29T05:28:37Z",
+      "releaseSeq": 124,
+      "androidVersionCode": 2203,
+      "swBuild": 233,
+      "updatedAt": "2026-12-29T10:23:54Z",
       "whatsNew": [
-        "Zero-bloat Desktop <3ms ASIO monitoring bar with lazy quartet-native-asio-bridge & token auth",
-        "Live-hardware hardening: adaptive AUTO unity input lock & real-level polyphonic chord grading (LH-07, LH-08)",
-        "Pass 1 hardening for iOS CoreAudio/ORT bridges & shared native DSP",
-        "Harden iOS CoreAudio bridge with os_unfair_lock and machTimebase RT-safety",
-        "Tracks 7-8: Learn a Song in 7 Days speed-ladder coach & iOS CoreAudio/CoreML/ORT native plugins",
-        "Track 3 48kHz Kaiser resampling, Web Worker ORT, Cancel, StemResultCache & 4-way drum splitter"
+        "Live Reactive Human Rhythm Section (Track 24D) — Zero-alloc live guitar articulation & pocket tracker morphing drums and bass bar-by-bar across Whisper, Palm-Mute Tight, Open Chord Drive, and Solo Climax.",
+        "Live 5-Node Signal-Story Ribbon & 3D Cab Flashlight Parity (Track 25) — Mic/ASIO -> Pitch/X-Ray -> Live Amp -> Reactive Band -> 3D Highway interactive telemetry ribbon plus 3D Cab Mic-Flashlight parity."
       ],
-      "sha256Full": "7fd1e2d63009d8903bfb4a51f77c79a9cad3af959ca31bafd8e238b372af0182"
+      "sha256Full": "1bddb010c1c3c69d24c798a8d173f223baad045a9eac6e43574fc285728a6ad5"
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "d5a6a663302a",
-      "sizeMb": "13.51",
+      "sha256": "f8ba737dd457",
+      "sizeMb": "13.52",
       "releaseHistory": [
-        {
-          "seq": 65,
-          "androidVersionCode": 2127,
-          "swBuild": 138,
-          "sha256": "25c5b7b5aaf9",
-          "sizeMb": "12.59",
-          "updatedAt": "2026-12-17T01:19:47Z",
-          "notes": [
-            "Accurate Bass/8-String/Piano Echo Pitch Ratios, HiDPI Poly-6 Portrait Scaling & OLED Sync",
-            "Background Reference Tone Release, Worklet/Mic Race Guards & Native Billing/AAudio Fixes"
-          ]
-        },
         {
           "seq": 66,
           "androidVersionCode": 2128,
@@ -2748,21 +2728,30 @@
             "Guided Intonation-to-CAD Bridge Wizard, iOS Xcode wiring & Fastlane lanes",
             "Sync Zoom AMS-24/22/44 Hi-Z auto-detection, VELLUM contrast polish & C++17 Pre-Amp Neural Pedal DSP header parity"
           ]
+        },
+        {
+          "seq": 115,
+          "androidVersionCode": 2186,
+          "swBuild": 188,
+          "sha256": "f8ba737dd457",
+          "sha256Full": "f8ba737dd4570479c33f9eec12ec45af43052f0842af157e31e81c5c9db2c4ae",
+          "sizeMb": "13.52",
+          "updatedAt": "2026-12-29T10:23:54Z",
+          "notes": [
+            "Guitar Digital Twin & LLCHLADNI2_ Tap-to-Strum Beaming (Tracks 24B, 24C)",
+            "Live 5-Node Signal-Story Ribbon (Track 25A) — Real-time Input -> 10-Harmonic I/Q -> Intonation -> Tap/Buzz -> CAD Beam telemetry strip with 44px mobile touch targets and Dark/VELLUM contrast."
+          ]
         }
       ],
-      "releaseSeq": 114,
-      "androidVersionCode": 2184,
-      "swBuild": 187,
-      "updatedAt": "2026-12-29T05:28:37Z",
+      "releaseSeq": 115,
+      "androidVersionCode": 2186,
+      "swBuild": 188,
+      "updatedAt": "2026-12-29T10:23:54Z",
       "whatsNew": [
-        "Hands-free Intonation Wizard target-pitch badge, safe lock chime & 1-tap/footswitch Undo",
-        "Enforce target pitch validation & fresh-pluck re-arm gate in Guided Intonation Wizard (LH2-05)",
-        "Live-hardware hardening: adaptive AUTO unity input lock & LLBRIDGE1_ wizard state unwrapping (LH-08, LH-09)",
-        "Pass 1 hardening for Intonation CAD Wizard, Fastlane & iOS native bridge",
-        "Guided Intonation-to-CAD Bridge Wizard, iOS Xcode wiring & Fastlane lanes",
-        "Sync Zoom AMS-24/22/44 Hi-Z auto-detection, VELLUM contrast polish & C++17 Pre-Amp Neural Pedal DSP header parity"
+        "Guitar Digital Twin & LLCHLADNI2_ Tap-to-Strum Beaming (Tracks 24B, 24C)",
+        "Live 5-Node Signal-Story Ribbon (Track 25A) — Real-time Input -> 10-Harmonic I/Q -> Intonation -> Tap/Buzz -> CAD Beam telemetry strip with 44px mobile touch targets and Dark/VELLUM contrast."
       ],
-      "sha256Full": "d5a6a663302a6c6e149ad01544a2153156668c0531d4d0355149d567873baedb"
+      "sha256Full": "f8ba737dd4570479c33f9eec12ec45af43052f0842af157e31e81c5c9db2c4ae"
     },
     "EARFORGE": {
       "version": "1.1.0",
@@ -2771,9 +2760,9 @@
       "retiredNote": "EarForge now lives inside FretForge as the Ear Gym.",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "7fd1e2d63009",
-      "sha256Full": "7fd1e2d63009d8903bfb4a51f77c79a9cad3af959ca31bafd8e238b372af0182",
-      "sizeMb": "92.18",
+      "sha256": "1bddb010c1c3",
+      "sha256Full": "1bddb010c1c3c69d24c798a8d173f223baad045a9eac6e43574fc285728a6ad5",
+      "sizeMb": "92.20",
       "releaseHistory": [
         {
           "seq": 1,
@@ -3291,34 +3280,18 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "854aedd7bfca",
-      "sizeMb": "94.55",
-      "releaseSeq": 77,
-      "androidVersionCode": 2089,
-      "swBuild": 80,
-      "updatedAt": "2026-12-29T05:28:37Z",
+      "sha256": "90f9e6dfccdf",
+      "sizeMb": "94.77",
+      "releaseSeq": 78,
+      "androidVersionCode": 2091,
+      "swBuild": 81,
+      "updatedAt": "2026-12-29T10:23:54Z",
       "whatsNew": [
-        "Native <3ms ASIO/WASAPI float32 DAW recording, dual-peak VU, output override, 5ms mute & Capture V2 ESR leap",
-        "Mirror WASAPI Exclusive hardware auto-pairing, 0-XRUN drain loop & Capture Station URL hydration",
-        "Mirror ToneForge ASIO/WebAudio exclusion, DAW overdub handoff & Capture V2 IPC fixes",
-        "Live-hardware hardening: adaptive AUTO unity input lock, Studio/Classic ASIO bar & native sidecar parity",
-        "Pass 1 hardening across DAW sidecars, iOS native bridges & VST3/ASIO",
-        "ForgeSampler, Audio->MIDI, Edit Groups/VCA, LUFS graph, ASIO/VSTi MIDI & iOS RT-safety"
+        "Single-Clock ASIO Playback, Dual-In Tracking & Hardware Re-Amp (Track 18)",
+        "15 Forge ReaPlugs, Control Room & Spatial 2.5D Mix Stage (Tracks 19, 20, 25)",
+        "Clip-Gain Ribbons, Elastic Warp, ForgeTune Poly, .DAWproject & Batch Mastering (Tracks 21, 22, 24)"
       ],
       "releaseHistory": [
-        {
-          "seq": 28,
-          "androidVersionCode": 2033,
-          "swBuild": 30,
-          "sha256": "f394fd6eb788",
-          "sha256Full": "f394fd6eb7887975c92d0479b101e95310ed910164a0b5cc1ff751fe722446ec",
-          "sizeMb": "14.02",
-          "updatedAt": "2026-12-18T04:37:17Z",
-          "notes": [
-            "PRO_DAW Stage overlays, Suite Launcher host ID & lazy PlayConsole undo",
-            "Mirrored ToneForge .tfproj XSS, Graphic EQ/Remote crash & Strum Check fixes"
-          ]
-        },
         {
           "seq": 29,
           "androidVersionCode": 2034,
@@ -3976,9 +3949,23 @@
             "Pass 1 hardening across DAW sidecars, iOS native bridges & VST3/ASIO",
             "ForgeSampler, Audio->MIDI, Edit Groups/VCA, LUFS graph, ASIO/VSTi MIDI & iOS RT-safety"
           ]
+        },
+        {
+          "seq": 78,
+          "androidVersionCode": 2091,
+          "swBuild": 81,
+          "sha256": "90f9e6dfccdf",
+          "sha256Full": "90f9e6dfccdf4ea52d02d279c083b9141b74986cc60a7712a59b4a1ea5c02f15",
+          "sizeMb": "94.77",
+          "updatedAt": "2026-12-29T10:23:54Z",
+          "notes": [
+            "Single-Clock ASIO Playback, Dual-In Tracking & Hardware Re-Amp (Track 18)",
+            "15 Forge ReaPlugs, Control Room & Spatial 2.5D Mix Stage (Tracks 19, 20, 25)",
+            "Clip-Gain Ribbons, Elastic Warp, ForgeTune Poly, .DAWproject & Batch Mastering (Tracks 21, 22, 24)"
+          ]
         }
       ],
-      "sha256Full": "854aedd7bfca454908947322f60661582152e453239a62c6b44d95e431699482"
+      "sha256Full": "90f9e6dfccdf4ea52d02d279c083b9141b74986cc60a7712a59b4a1ea5c02f15"
     },
     "SOUNDFORGE_EQ": {
       "version": "1.0.0",
@@ -3987,7 +3974,7 @@
       "retiredNote": "SoundForge EQ has been rebranded to LuthierEQ (/luthiereq/).",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierEQ-v1.0.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#luthiereq",
-      "sha256": "869b0b916fd4",
+      "sha256": "82951bdf9aef",
       "sizeMb": "3.54",
       "releaseSeq": 1,
       "androidVersionCode": 1,
@@ -4014,20 +4001,21 @@
           ]
         }
       ],
-      "sha256Full": "869b0b916fd4561512677fa4bec14fbccb956b68d282037c6cc5b4f23535d52f"
+      "sha256Full": "82951bdf9aefed11a8cfb3774c35f4314f060da885b551ebaa8b4df7233438c4"
     },
     "LUTHIER_EQ": {
       "version": "1.0.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierEQ-v1.0.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#luthiereq",
-      "sha256": "869b0b916fd4",
+      "sha256": "82951bdf9aef",
       "sizeMb": "3.54",
-      "releaseSeq": 13,
-      "androidVersionCode": 11,
-      "swBuild": 15,
-      "updatedAt": "2026-12-28T22:06:16Z",
+      "releaseSeq": 14,
+      "androidVersionCode": 12,
+      "swBuild": 16,
+      "updatedAt": "2026-12-29T10:23:54Z",
       "whatsNew": [
-        "iOS Capacitor LuthierEq Bridge Adapter, Opaque App Icons & Fastlane Parity"
+        "1-Click LLabsSTUDIO Control Room LLMON1_ Beam (Track 20A) — Beams any of 402 AutoEQ profiles, 15-band EQ curve, and 16,384-tap Mixed-Phase Room FIR directly into LLabsSTUDIO's zero-bounce Control Room.",
+        "Live 5-Node Signal-Story Ribbon & SW v16 (Track 25A) — Source -> Auto-Preamp -> 15-Band EQ -> 16k Room FIR -> True-Peak/LLMON1 live signal ribbon with Dark/VELLUM WCAG AA contrast and offline SW v16."
       ],
       "releaseHistory": [
         {
@@ -4197,43 +4185,41 @@
           "notes": [
             "iOS Capacitor LuthierEq Bridge Adapter, Opaque App Icons & Fastlane Parity"
           ]
+        },
+        {
+          "seq": 14,
+          "androidVersionCode": 12,
+          "swBuild": 16,
+          "sha256": "82951bdf9aef",
+          "sha256Full": "82951bdf9aefed11a8cfb3774c35f4314f060da885b551ebaa8b4df7233438c4",
+          "sizeMb": "3.54",
+          "updatedAt": "2026-12-29T10:23:54Z",
+          "notes": [
+            "1-Click LLabsSTUDIO Control Room LLMON1_ Beam (Track 20A) — Beams any of 402 AutoEQ profiles, 15-band EQ curve, and 16,384-tap Mixed-Phase Room FIR directly into LLabsSTUDIO's zero-bounce Control Room.",
+            "Live 5-Node Signal-Story Ribbon & SW v16 (Track 25A) — Source -> Auto-Preamp -> 15-Band EQ -> 16k Room FIR -> True-Peak/LLMON1 live signal ribbon with Dark/VELLUM WCAG AA contrast and offline SW v16."
+          ]
         }
       ],
-      "sha256Full": "869b0b916fd4561512677fa4bec14fbccb956b68d282037c6cc5b4f23535d52f"
+      "sha256Full": "82951bdf9aefed11a8cfb3774c35f4314f060da885b551ebaa8b4df7233438c4"
     }
   },
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 111,
+      "seq": 112,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "9f0553204466",
-      "sizeMb": "112.84",
-      "updatedAt": "2026-12-29T05:28:37Z",
+      "sha256": "0e8fc107e6a0",
+      "sizeMb": "113.52",
+      "updatedAt": "2026-12-29T10:23:54Z",
       "notes": [
-        "Native <3ms ASIO/WASAPI float32 DAW recording, dual-peak VU, output override, 5ms mute & Capture V2 ESR leap",
-        "Hands-free Intonation Wizard target-pitch badge, safe lock chime & 1-tap/footswitch Undo",
-        "Zero-bloat Desktop <3ms ASIO monitoring bar with lazy quartet-native-asio-bridge & token auth",
-        "Lock-free ASIO/WASAPI WAV tap, dual-peak VU, output override, 5ms mute & Capture V2 auto-trim ESR leap",
-        "Native ASIO tap/output/mute sidecar, real Electron E2E, Play/Apple audit & Wiring Doctor live USB banner"
+        "Single-Clock ASIO Playback, Dual-In Tracking & Hardware Re-Amp (Track 18)",
+        "Guitar Digital Twin & LLCHLADNI2_ Tap-to-Strum Beaming (Tracks 24B, 24C)",
+        "Live Reactive Human Rhythm Section (Track 24D) — Zero-alloc live guitar articulation & pocket tracker morphing drums and bass bar-by-bar across Whisper, Palm-Mute Tight, Open Chord Drive, and Solo Climax.",
+        "ToneForgeStudio VST3/CLAP Full-Chain Parity + Standalone ForgeSpace (Tracks 19B, 23A)",
+        "Live Tap-to-Strum Acoustic Luthier Bench (Track 24C)"
       ],
       "releaseHistory": [
-        {
-          "seq": 62,
-          "version": "1.1.0",
-          "sha256": "d42cab9d75e1",
-          "sha256Full": "d42cab9d75e1bb0cf5debfe0a0ccdaac5fbccb0c6090bbc5a7a04f3964aa40e4",
-          "sizeMb": "92.85",
-          "updatedAt": "2026-12-17T19:00:57Z",
-          "notes": [
-            "RT Aux Reverb/Delay Buses, Handoff ZIP PDC Alignment, Folder-Solo Aux Parity & Lazy BeatSynth Import",
-            "8192-Sample Piano Stretch A1 Lock, 192 kHz Native Pitch Drain & C++ Lock-Free DSP",
-            "Highway Slide/Bend/Poly-X-Ray Grading, Stave-Safe TAB Cleaner, 4–8 Str Tunings & Jam Room Theory",
-            "WASAPI Disconnect/Multi-Ch, Clean 44.1/48 SRC, Lock-Free Fir256/Neural & AUv2/CLAP Upgrades",
-            "Inlay 90° Orientation & Bay Clamp, Bridge Helical Bores, 2-Sided Neck/Body & Headstock Arc Tabs"
-          ]
-        },
         {
           "seq": 63,
           "version": "1.1.0",
@@ -4949,194 +4935,44 @@
             "Lock-free ASIO/WASAPI WAV tap, dual-peak VU, output override, 5ms mute & Capture V2 auto-trim ESR leap",
             "Native ASIO tap/output/mute sidecar, real Electron E2E, Play/Apple audit & Wiring Doctor live USB banner"
           ]
+        },
+        {
+          "seq": 112,
+          "version": "1.1.0",
+          "sha256": "0e8fc107e6a0",
+          "sha256Full": "0e8fc107e6a0788d8b681943b3558cc06e52e28e87240988c3d2118d517b9139",
+          "sizeMb": "113.52",
+          "updatedAt": "2026-12-29T10:23:54Z",
+          "notes": [
+            "Single-Clock ASIO Playback, Dual-In Tracking & Hardware Re-Amp (Track 18)",
+            "Guitar Digital Twin & LLCHLADNI2_ Tap-to-Strum Beaming (Tracks 24B, 24C)",
+            "Live Reactive Human Rhythm Section (Track 24D) — Zero-alloc live guitar articulation & pocket tracker morphing drums and bass bar-by-bar across Whisper, Palm-Mute Tight, Open Chord Drive, and Solo Climax.",
+            "ToneForgeStudio VST3/CLAP Full-Chain Parity + Standalone ForgeSpace (Tracks 19B, 23A)",
+            "Live Tap-to-Strum Acoustic Luthier Bench (Track 24C)"
+          ]
         }
       ],
-      "sha256Full": "9f055320446609d82dd7a91999e22285d83e39a1029a99fa2725282de3fb875e"
+      "sha256Full": "0e8fc107e6a0788d8b681943b3558cc06e52e28e87240988c3d2118d517b9139"
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-29T09:02:49Z",
-    "releaseWindow": "Tracks 18-25 Release Wave",
-    "highlightsTitle": "🆕 LATEST STAGED WAVE — NEXT-LEVEL UX, LIVE AUDIO & SUITE HIGHLIGHTS",
-    "summary": "Completed and verified — awaiting next Suite build & Fly.io wave.",
-    "latestHighlights": [
-      "LLabsSTUDIO Pro Studio Tier: Single-clock <3ms ASIO playback & dual-input tracking, FORGE_HW_INSERT hardware re-amp, 15 Forge ReaPlugs (FORGE_Q_PRO, FORGE_SPACE + standalone VST3/CLAP, CONSOLE, DEESS, TRANSIENT), zero-bounce Control Room + Vectorscope, Clip-Gain Ribbons, Elastic Warp, ForgeTune Poly, Open .DAWproject, 6-file Batch Mastering .ZIP, MCU/HUI/OSC & RTX 4080 Mix Assistant",
-      "ToneForgeStudio VST3/CLAP Full-Chain Parity (T23A) + 3D Cab Mic-Flashlight Halo & Dual-Language Musical Landmarks",
-      "Cross-Suite Novel Workflows (Track 24): 1-Drop Deconstruct & Play Inside Any Song, Physical-to-ASIO Guitar Digital Twin (LLPASSPORT2_), Live Tap-to-Strum Acoustic Luthier Bench (LLCHLADNI2_), and Live Reactive Human Rhythm Section",
-      "Cross-Suite Glass-Top Studio Bench (Track 25): Live Signal-Story Ribbon across all 6 apps + Spatial 2.5D Mix Stage Map in LLabsSTUDIO"
-    ],
-    "totalItems": 15,
-    "apps": {
-      "TONEFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "a36cf39",
-            "dateIso": "2026-12-29T02:00:53-07:00",
-            "subject": "Tracks 18-25: Single-clock ASIO/re-amp, ForgeSpace & ToneForge T23A VST3/CLAP, Control Room, Pro Timeline/Mastering/MCU/Mix AI, Deconstruct, Digital Twin, Reactive Band, 2.5D Mix Stage, Cab Flashlight & Signal-Story Ribbon"
-          }
-        ],
-        "publishedSwBuild": 628,
-        "targetSwBuild": 629,
-        "updatedAt": "2026-12-29T02:00:53-07:00",
-        "items": [
-          {
-            "tag": "PLUGINS",
-            "title": "ToneForgeStudio VST3/CLAP Full-Chain Parity + Standalone ForgeSpace (Tracks 19B, 23A)",
-            "detail": "Native Win32/macOS Studio Brass & VELLUM GUI adds Pre-Amp Neural Stomp (WM_DROPFILES), 8-Scene Gapless Morph + MIDI PC/CC1, and Post-Cab ForgeGrain strip alongside standalone LuthierLabs-ForgeSpace.{vst3,clap}."
-          },
-          {
-            "tag": "CAB & RIG UX",
-            "title": "3D Cab Mic-Flashlight Halo, Musical Landmarks & Live Signal-Story Ribbon (Track 25)",
-            "detail": "Interactive 3D speaker cone Mic-Flashlight visualizing brightness & 1/r proximity bass, dual-language musical tone landmarks, and 6-node Signal-Story Ribbon."
-          },
-          {
-            "tag": "GUITAR TWIN",
-            "title": "Physical-to-ASIO Guitar Digital Twin Receiver (Track 24B)",
-            "detail": "Zero-alloc <0.15ms RLC solderless deconvolver and 256-tap LLVC1 ASIO voicing FIR synced live from GuitarForge & Precision Strobe."
-          }
-        ]
-      },
-      "FRETFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "8c9c84c",
-            "dateIso": "2026-12-29T02:00:50-07:00",
-            "subject": "Tracks 18-25: Reactive Human Rhythm Section Jam Room, 3D Cab Mic-Flashlight parity & Live Signal-Story Ribbon"
-          }
-        ],
-        "publishedSwBuild": 232,
-        "targetSwBuild": 233,
-        "updatedAt": "2026-12-29T02:00:50-07:00",
-        "items": [
-          {
-            "tag": "JAM LAB",
-            "title": "Live Reactive Human Rhythm Section (Track 24D)",
-            "detail": "Zero-alloc live guitar articulation & pocket tracker morphing drums and bass bar-by-bar across Whisper, Palm-Mute Tight, Open Chord Drive, and Solo Climax."
-          },
-          {
-            "tag": "SIGNAL RIBBON",
-            "title": "Live 5-Node Signal-Story Ribbon & 3D Cab Flashlight Parity (Track 25)",
-            "detail": "Mic/ASIO -> Pitch/X-Ray -> Live Amp -> Reactive Band -> 3D Highway interactive telemetry ribbon plus 3D Cab Mic-Flashlight parity."
-          }
-        ]
-      },
-      "GUITARFORGE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "8c7a51d",
-            "dateIso": "2026-12-29T02:00:56-07:00",
-            "subject": "Tracks 18-25: Single-clock ASIO sidecar, ForgeSpace NSIS/Apple CI, Guitar Digital Twin LLPASSPORT2, Tap-to-Strum Acoustic Bench LLCHLADNI2 & Cross-Suite Signal-Story Ribbon"
-          }
-        ],
-        "publishedSwBuild": 927,
-        "targetSwBuild": 928,
-        "updatedAt": "2026-12-29T02:00:56-07:00",
-        "items": [
-          {
-            "tag": "ACOUSTIC BENCH",
-            "title": "Live Tap-to-Strum Acoustic Luthier Bench (Track 24C)",
-            "detail": "Virtual Chisel X-brace shave & scallop carving with Kirchhoff-Love + Neural Chladni modal IR synthesis (0.2ms), Wolf Guard, Bridge-Pull Safety Factor, Karplus-Strong A/B strum, and IEEE float32 .WAV ASIO beam."
-          },
-          {
-            "tag": "DIGITAL TWIN",
-            "title": "LLPASSPORT2_ Guitar Digital Twin & Solderless Mod Audition (Track 24B)",
-            "detail": "Exact 2-node KCL RLC resonance solver letting luthiers flip 250k/500k/1M pots, tone caps, treble bleed, and HB/Split/Parallel live to ToneForge ASIO."
-          },
-          {
-            "tag": "SIGNAL RIBBON",
-            "title": "Live 5-Node Signal-Story Ribbon (Track 25A)",
-            "detail": "Unified glass-top CAD -> Pickup -> Wiring RLC -> Bench Doc -> Guitar Twin signal ribbon with inline drawers across Dark and VELLUM themes."
-          }
-        ]
-      },
-      "PRECISION_STROBE": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "5f16b56",
-            "dateIso": "2026-12-29T02:00:48-07:00",
-            "subject": "Tracks 18-25: Guitar Digital Twin beam, LLCHLADNI2 Tap-to-Strum Acoustic Bench beam & Live Signal-Story Ribbon"
-          }
-        ],
-        "publishedSwBuild": 187,
-        "targetSwBuild": 188,
-        "updatedAt": "2026-12-29T02:00:48-07:00",
-        "items": [
-          {
-            "tag": "LUTHIER BEAM",
-            "title": "Guitar Digital Twin & LLCHLADNI2_ Tap-to-Strum Beaming (Tracks 24B, 24C)",
-            "detail": "1-click string inharmonicity/Fletcher-B beam to Guitar Digital Twin and CRC-16 LLCHLADNI2_ tap-tone beam directly to GuitarForge Tap-to-Strum Bench."
-          },
-          {
-            "tag": "SIGNAL RIBBON",
-            "title": "Live 5-Node Signal-Story Ribbon (Track 25A)",
-            "detail": "Real-time Input -> 10-Harmonic I/Q -> Intonation -> Tap/Buzz -> CAD Beam telemetry strip with 44px mobile touch targets and Dark/VELLUM contrast."
-          }
-        ]
-      },
-      "LLABS_STUDIO": {
-        "commitsAhead": 1,
-        "commits": [
-          {
-            "hash": "6ab80a2",
-            "dateIso": "2026-12-29T02:00:44-07:00",
-            "subject": "Tracks 18-25: Single-clock ASIO/re-amp, 15 ReaPlugs, Control Room, Clip-Gain/Warp/ForgeTune Poly, DAWproject/Batch Mastering/MCU/Mix AI, Deconstruct, Reactive Band, 2.5D Mix Stage & Signal-Story Ribbon"
-          }
-        ],
-        "publishedSwBuild": 80,
-        "targetSwBuild": 81,
-        "updatedAt": "2026-12-29T02:00:44-07:00",
-        "items": [
-          {
-            "tag": "PRO DAW",
-            "title": "Single-Clock ASIO Playback, Dual-In Tracking & Hardware Re-Amp (Track 18)",
-            "detail": "Lock-free SHM single-clock playback, phase-locked dual-channel tracking, and FORGE_HW_INSERT with sub-sample GCC-PHAT hardware re-amp printing."
-          },
-          {
-            "tag": "MIX & MASTER",
-            "title": "15 Forge ReaPlugs, Control Room & Spatial 2.5D Mix Stage (Tracks 19, 20, 25)",
-            "detail": "Added FORGE_Q_PRO dynamic M-S/linear-phase EQ, FORGE_SPACE FDN/UPOLS reverb (+ standalone VST3/CLAP), CONSOLE/DEESS/TRANSIENT, zero-bounce Control Room + Vectorscope/Streaming Penalty, and interactive 2.5D Mix Stage Map."
-          },
-          {
-            "tag": "EDIT & INTEROP",
-            "title": "Clip-Gain Ribbons, Elastic Warp, ForgeTune Poly, .DAWproject & Batch Mastering (Tracks 21, 22, 24)",
-            "detail": "Direct-on-waveform Clip-Gain envelopes, Elastic Warp + Tempo-Follow, polyphonic ForgeTune Poly, Open .DAWproject v1.0, 6-file FLAC/BWF/TPDF/MP3 Mastering .ZIP, MCU/HUI/OSC + RTX 4080 Mix Assistant, 1-Drop Deconstruct & Play Inside Song, and Live Reactive Bandmate."
-          }
-        ]
-      },
-      "LUTHIER_EQ": {
-        "commitsAhead": 0,
-        "commits": [],
-        "publishedSwBuild": 15,
-        "targetSwBuild": 16,
-        "updatedAt": "2026-12-29T09:02:49Z",
-        "items": [
-          {
-            "tag": "CONTROL ROOM",
-            "title": "1-Click LLabsSTUDIO Control Room LLMON1_ Beam (Track 20A)",
-            "detail": "Beams any of 402 AutoEQ profiles, 15-band EQ curve, and 16,384-tap Mixed-Phase Room FIR directly into LLabsSTUDIO's zero-bounce Control Room."
-          },
-          {
-            "tag": "SIGNAL RIBBON",
-            "title": "Live 5-Node Signal-Story Ribbon & SW v16 (Track 25A)",
-            "detail": "Source -> Auto-Preamp -> 15-Band EQ -> 16k Room FIR -> True-Peak/LLMON1 live signal ribbon with Dark/VELLUM WCAG AA contrast and offline SW v16."
-          }
-        ]
-      }
-    }
+    "updatedAt": "2026-12-29T10:23:56Z",
+    "releaseWindow": "Up to Date — All Verified Changes Published",
+    "highlightsTitle": "All verified updates are live in the current published Suite wave.",
+    "summary": "No unbuilt staged updates pending.",
+    "latestHighlights": [],
+    "totalItems": 0,
+    "apps": {}
   },
   "plugins": {
     "win": {
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "406567c80353",
-      "sha256Full": "406567c803532d340e6926c0749836032d77f89e7e885fbdc3520818d32a6a17",
-      "sizeMb": "1.04",
-      "updatedAt": "2026-12-29T05:28:37Z"
+      "sha256": "be265495487c",
+      "sha256Full": "be265495487c234bd8600fe198743293666fae7081a2dbd90dad3cb836b41da7",
+      "sizeMb": "1.27",
+      "updatedAt": "2026-12-29T10:23:54Z"
     },
     "mac": {
       "version": "2.1.0",
