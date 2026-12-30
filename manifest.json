@@ -1,28 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-30T06:57:24Z",
+  "updatedAt": "2026-12-30T09:21:29Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "b61a2cab6fd2",
-      "sizeMb": "13.60",
+      "sha256": "fe33ee389ff5",
+      "sizeMb": "13.61",
       "releaseHistory": [
-        {
-          "seq": 99,
-          "androidVersionCode": 2213,
-          "swBuild": 885,
-          "sha256": "99d20d953708",
-          "sha256Full": "99d20d9537085afa3d8fc383210712b67be0406380741b1d04e685da0171636e",
-          "sizeMb": "9.23",
-          "updatedAt": "2026-12-19T01:05:51Z",
-          "notes": [
-            "Exact Router Tabs, Neck/PCB M5+M0 Toolchanges, Flat-Disk Clearance & GRBL Hold Safety",
-            "Unbypassed Tube Gain, 2/3-Vol Loading, Lossless Tokens, Pro Sheet & Shared BLE/WebGPU Cleanup"
-          ]
-        },
         {
           "seq": 100,
           "androidVersionCode": 2214,
@@ -689,40 +676,38 @@
             "Top-Bezel JACK | DEMO DI Audition Pill with Automatic Live-Jack Handoff",
             "One-Strum Plug-In Autopilot, Brass Plug-In Halo & Continuous Desktop Audio"
           ]
+        },
+        {
+          "seq": 149,
+          "androidVersionCode": 2265,
+          "swBuild": 936,
+          "sha256": "fe33ee389ff5",
+          "sha256Full": "fe33ee389ff5ede97f95f37747d17d98ee9df29a43d410603231bf00ad5bc417",
+          "sizeMb": "13.61",
+          "updatedAt": "2026-12-30T09:21:29Z",
+          "notes": [
+            "Live LLTUBE1_ AmpForge -> X-Ray Chassis Stream — Stream custom Koren tube schematics & 16 Custom Shop mod kits live into ToneForge's X-Ray Chassis (#ll-af-stream-live-tube-btn) + 1-click Freeze-to-.NAMB-HD v2.",
+            "7 New Wave 2 Omnibox Slash Commands — Instant cross-suite navigation for /xray, /liveglass, /ampdna, /constellation, /forgesilk, /handplane, and /cvpatch plus #lltube= / #lldna= deep-link hydration."
+          ]
         }
       ],
-      "releaseSeq": 148,
-      "androidVersionCode": 2264,
-      "swBuild": 935,
-      "updatedAt": "2026-12-30T06:57:24Z",
+      "releaseSeq": 149,
+      "androidVersionCode": 2265,
+      "swBuild": 936,
+      "updatedAt": "2026-12-30T09:21:29Z",
       "whatsNew": [
-        "Zero-Interrupt Studio Arrival, Silent Sentinel & Decluttered Quartet Hub",
-        "Top-Bezel JACK | DEMO DI Audition Pill with Automatic Live-Jack Handoff",
-        "One-Strum Plug-In Autopilot, Brass Plug-In Halo & Continuous Desktop Audio"
+        "Live LLTUBE1_ AmpForge -> X-Ray Chassis Stream — Stream custom Koren tube schematics & 16 Custom Shop mod kits live into ToneForge's X-Ray Chassis (#ll-af-stream-live-tube-btn) + 1-click Freeze-to-.NAMB-HD v2.",
+        "7 New Wave 2 Omnibox Slash Commands — Instant cross-suite navigation for /xray, /liveglass, /ampdna, /constellation, /forgesilk, /handplane, and /cvpatch plus #lltube= / #lldna= deep-link hydration."
       ],
-      "sha256Full": "b61a2cab6fd2be9c3518856768e0772666e70e7b0919e4fc47c62602ccc2ec2d"
+      "sha256Full": "fe33ee389ff5ede97f95f37747d17d98ee9df29a43d410603231bf00ad5bc417"
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "a51f79c67665",
-      "sizeMb": "94.27",
+      "sha256": "e3ec453b29db",
+      "sizeMb": "94.36",
       "releaseHistory": [
-        {
-          "seq": 83,
-          "androidVersionCode": 2133,
-          "swBuild": 586,
-          "sha256": "cbc46ba588a3",
-          "sha256Full": "cbc46ba588a3cbf91cc7ca2d2d63c91bd94fd86508f81a3aa81c016076b5aa33",
-          "sizeMb": "13.31",
-          "updatedAt": "2026-12-19T07:56:44Z",
-          "notes": [
-            "Sample-Rate Reload State Preservation & Negotiated Multi-Bus Channel Masks (R16-03, R16-04)",
-            "Float32Array Cab IR Preservation & Offline↔Live L2 Parity + Built-In Blend (T16-03, T16-04)",
-            "RMS-Gated 96 kHz Vocal Harmony & Guitar Wall Pick-Attack / 8-String Intonation (T16-05, T16-06)"
-          ]
-        },
         {
           "seq": 84,
           "androidVersionCode": 2134,
@@ -1412,38 +1397,40 @@
             "Glass-Top 2.5D Modular Rig Canvas, LR4 Crossover Prisms & Wire Signal Probes",
             "V8 Fast-Property 11.80% CPU Worklet, Offline-Stub Filter & Relay-Settle Jewel"
           ]
+        },
+        {
+          "seq": 133,
+          "androidVersionCode": 2192,
+          "swBuild": 637,
+          "sha256": "e3ec453b29db",
+          "sha256Full": "e3ec453b29dbbd79b6a86b96ac4845a8be8344548b18be8c4570b23542dd7aa9",
+          "sizeMb": "94.36",
+          "updatedAt": "2026-12-30T09:21:29Z",
+          "notes": [
+            "Live Glass & Iron White-Box Tube WDF — 0.095 ms/128f @ 4x OS zero-import WASM SIMD128 Koren tube engine with X-Ray Chassis, 4 glowing tubes, magnetic Ck/Rp/cold-clip/NFB/OT swaps & Lissajous scope.",
+            "Amp-DNA Hyper-Atlas & Tone Constellation — Unified C=24 FiLM neural amp breeder (kMaxCondSize=16) with Brass-Puck Constellation across 24 stars, 3 Breed Pins, <2s Real-Gear DNA Encoder & continuous DDSP.",
+            "FORGE_SILK Post-Cab Spectral Hand-Plane — 1,025-bin Bark dynamic resonance sculptor with 5-band Brass Tension Wire, causal WPE Room Unbake (+3.83 dB DRR) & unity-exact Delta Hear Shavings."
+          ]
         }
       ],
-      "releaseSeq": 132,
-      "androidVersionCode": 2191,
-      "swBuild": 636,
-      "updatedAt": "2026-12-30T06:57:24Z",
+      "releaseSeq": 133,
+      "androidVersionCode": 2192,
+      "swBuild": 637,
+      "updatedAt": "2026-12-30T09:21:29Z",
       "whatsNew": [
-        "Full-Width 86 px STUDIO Stage Header with Clickable JACK <-> DEMO DI & Plug-In Halo",
-        "Glass-Top 2.5D Modular Rig Canvas, LR4 Crossover Prisms & Wire Signal Probes",
-        "V8 Fast-Property 11.80% CPU Worklet, Offline-Stub Filter & Relay-Settle Jewel"
+        "Live Glass & Iron White-Box Tube WDF — 0.095 ms/128f @ 4x OS zero-import WASM SIMD128 Koren tube engine with X-Ray Chassis, 4 glowing tubes, magnetic Ck/Rp/cold-clip/NFB/OT swaps & Lissajous scope.",
+        "Amp-DNA Hyper-Atlas & Tone Constellation — Unified C=24 FiLM neural amp breeder (kMaxCondSize=16) with Brass-Puck Constellation across 24 stars, 3 Breed Pins, <2s Real-Gear DNA Encoder & continuous DDSP.",
+        "FORGE_SILK Post-Cab Spectral Hand-Plane — 1,025-bin Bark dynamic resonance sculptor with 5-band Brass Tension Wire, causal WPE Room Unbake (+3.83 dB DRR) & unity-exact Delta Hear Shavings."
       ],
-      "sha256Full": "a51f79c6766546dc3812ea8a720dbd8a13ad63fa2856901b91ac26ba4533b558"
+      "sha256Full": "e3ec453b29dbbd79b6a86b96ac4845a8be8344548b18be8c4570b23542dd7aa9"
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "6a6128ca0c47",
-      "sizeMb": "92.25",
+      "sha256": "a768e56ec604",
+      "sizeMb": "92.24",
       "releaseHistory": [
-        {
-          "seq": 82,
-          "androidVersionCode": 2153,
-          "swBuild": 190,
-          "sha256": "d214a00f1f9f",
-          "sha256Full": "d214a00f1f9fd908972fee044045f910f65e10dd6cc69ae653587ddbf2c239af",
-          "sizeMb": "12.81",
-          "updatedAt": "2026-12-18T14:38:53Z",
-          "notes": [
-            "Shared Quartet Design System Sync & CALM Open-Drawer Exemption"
-          ]
-        },
         {
           "seq": 83,
           "androidVersionCode": 2155,
@@ -2091,39 +2078,36 @@
             "Zero-Interrupt Arrival, Silent Studio Sentinel & Top-Bezel JACK | DEMO DI",
             "One-Strum Plug-In Autopilot, Brass Plug-In Halo & ASIO Relay/Offline Polish"
           ]
+        },
+        {
+          "seq": 132,
+          "androidVersionCode": 2214,
+          "swBuild": 241,
+          "sha256": "a768e56ec604",
+          "sha256Full": "a768e56ec6041a6f7f71802969beacc8eb30b77a3c63356ca40d61c9b289fb54",
+          "sizeMb": "92.24",
+          "updatedAt": "2026-12-30T09:21:29Z",
+          "notes": [
+            "kMaxCondSize=16 WASM SIMD128 Amp Kernel — Upgraded zero-import WebAssembly SIMD128 WaveNet kernel supporting up to 16 conditioning dimensions (8.74x speedup) and shared Wave 2 Omnibox navigation."
+          ]
         }
       ],
-      "releaseSeq": 131,
-      "androidVersionCode": 2213,
-      "swBuild": 240,
-      "updatedAt": "2026-12-30T06:57:24Z",
+      "releaseSeq": 132,
+      "androidVersionCode": 2214,
+      "swBuild": 241,
+      "updatedAt": "2026-12-30T09:21:29Z",
       "whatsNew": [
-        "Zero-Interrupt Arrival, Silent Studio Sentinel & Top-Bezel JACK | DEMO DI",
-        "One-Strum Plug-In Autopilot, Brass Plug-In Halo & ASIO Relay/Offline Polish"
+        "kMaxCondSize=16 WASM SIMD128 Amp Kernel — Upgraded zero-import WebAssembly SIMD128 WaveNet kernel supporting up to 16 conditioning dimensions (8.74x speedup) and shared Wave 2 Omnibox navigation."
       ],
-      "sha256Full": "6a6128ca0c473481ad6335f41738352303d38948b55ce70d27adddc4b2f60003"
+      "sha256Full": "a768e56ec6041a6f7f71802969beacc8eb30b77a3c63356ca40d61c9b289fb54"
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "118f6ebd1d5f",
+      "sha256": "cdfb6f54dd73",
       "sizeMb": "13.55",
       "releaseHistory": [
-        {
-          "seq": 73,
-          "androidVersionCode": 2136,
-          "swBuild": 146,
-          "sha256": "2ac6e389be03",
-          "sha256Full": "2ac6e389be03fce999dfdba8b74ca608489e74650a6c941f091539f5450feb18",
-          "sizeMb": "12.63",
-          "updatedAt": "2026-12-18T04:37:17Z",
-          "notes": [
-            "Restored all 24 Luthier Lab drawer cards on Phone & Desktop CALM",
-            "dBFS-aligned Noise Gate thumb, 12th-Fret capture isolation & Note Hold decoupling",
-            "Cold/warm Android #chladni=1/#buzzmap=1 intents, origin checks & teardown cleanup"
-          ]
-        },
         {
           "seq": 74,
           "androidVersionCode": 2137,
@@ -2748,17 +2732,28 @@
             "Zero-Interrupt Strobe Bench Arrival & Silent Studio Sentinel — Immediate distraction-free strobe arrival with coarse-pointer-only install prompts and fault-gated Silent Studio Sentinel diagnostics.",
             "Top-Bezel JACK | DEMO DI Switcher & One-Strum Plug-In Autopilot — Instant dry-DI reference tone audition with > -38 dBFS live-jack auto-handoff and +12.2 dBu input gain-stage calibration via the Brass Plug-In Halo."
           ]
+        },
+        {
+          "seq": 123,
+          "androidVersionCode": 2197,
+          "swBuild": 196,
+          "sha256": "cdfb6f54dd73",
+          "sha256Full": "cdfb6f54dd73381d39bbe136dd4563ca30393463ef1c02c4037dfed1967d4a6a",
+          "sizeMb": "13.55",
+          "updatedAt": "2026-12-30T09:21:29Z",
+          "notes": [
+            "Shared Wave 2 Omnibox & Suite Bus Sync — Synced shared DesignSystem Omnibox routes (/xray, /ampdna, /forgesilk, /cvpatch) and #lltube= / #lldna= cross-app deep-link handoff."
+          ]
         }
       ],
-      "releaseSeq": 122,
-      "androidVersionCode": 2196,
-      "swBuild": 195,
-      "updatedAt": "2026-12-30T06:57:24Z",
+      "releaseSeq": 123,
+      "androidVersionCode": 2197,
+      "swBuild": 196,
+      "updatedAt": "2026-12-30T09:21:29Z",
       "whatsNew": [
-        "Zero-Interrupt Strobe Bench Arrival & Silent Studio Sentinel — Immediate distraction-free strobe arrival with coarse-pointer-only install prompts and fault-gated Silent Studio Sentinel diagnostics.",
-        "Top-Bezel JACK | DEMO DI Switcher & One-Strum Plug-In Autopilot — Instant dry-DI reference tone audition with > -38 dBFS live-jack auto-handoff and +12.2 dBu input gain-stage calibration via the Brass Plug-In Halo."
+        "Shared Wave 2 Omnibox & Suite Bus Sync — Synced shared DesignSystem Omnibox routes (/xray, /ampdna, /forgesilk, /cvpatch) and #lltube= / #lldna= cross-app deep-link handoff."
       ],
-      "sha256Full": "118f6ebd1d5fa20a9d08ac09a04253fb4adde58b0d0bb2c922c778d833f66ee0"
+      "sha256Full": "cdfb6f54dd73381d39bbe136dd4563ca30393463ef1c02c4037dfed1967d4a6a"
     },
     "EARFORGE": {
       "version": "1.1.0",
@@ -2767,9 +2762,9 @@
       "retiredNote": "EarForge now lives inside FretForge as the Ear Gym.",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "6a6128ca0c47",
-      "sha256Full": "6a6128ca0c473481ad6335f41738352303d38948b55ce70d27adddc4b2f60003",
-      "sizeMb": "92.25",
+      "sha256": "a768e56ec604",
+      "sha256Full": "a768e56ec6041a6f7f71802969beacc8eb30b77a3c63356ca40d61c9b289fb54",
+      "sizeMb": "92.24",
       "releaseHistory": [
         {
           "seq": 1,
@@ -3287,32 +3282,18 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "2fdc29a302ea",
-      "sizeMb": "95.09",
-      "releaseSeq": 85,
-      "androidVersionCode": 2101,
-      "swBuild": 88,
-      "updatedAt": "2026-12-30T06:57:24Z",
+      "sha256": "03ebfe925e03",
+      "sizeMb": "95.18",
+      "releaseSeq": 86,
+      "androidVersionCode": 2102,
+      "swBuild": 89,
+      "updatedAt": "2026-12-30T09:21:29Z",
       "whatsNew": [
-        "Live 2.5D Console Recall Desk with M1-M8 Snapshots & Brass A-B Mix-Morph",
-        "3-Band Thermal-Spectrum Arrange Clips & Frequency-Collision Unmasking",
-        "Zero-Blocker Console Arrival & Continuous <50 ms Native ASIO Desktop Shell"
+        "FORGE_SILK ReaPlug #20 & Inline Hand-Plane — 5.33 ms PDC 2048-pt COLA STFT (-136.1 dB null) dynamic resonance sculptor with Ch 3/4 spectral sidechain unmasking, causal WPE Room Unbake & inline FX_UI dock.",
+        "Living Brass CV Patchbay — 6 zero-alloc audio-reactive CV modulator sources (Pick-Attack, Pitch-Follow, Poly LFO, Transient Gate, Chord-Tension, XY) with braided copper cords & sweep halos.",
+        "Bezier Tension Automation & 4 Curve Stamps — Alt+Drag midpoint Bezier tension diamonds plus 1-click 1-Bar Riser, Half-Bar Duck, Sidechain Pump, and Gate Chop stamps with 1-step Undo."
       ],
       "releaseHistory": [
-        {
-          "seq": 36,
-          "androidVersionCode": 2042,
-          "swBuild": 38,
-          "sha256": "9d8a301d0dbd",
-          "sha256Full": "9d8a301d0dbdaf85b7ef0bbd50f22462d01dbf1e0b185e163a7373abfc5bc7c2",
-          "sizeMb": "14.12",
-          "updatedAt": "2026-12-19T07:56:44Z",
-          "notes": [
-            "RT Synth Live MIDI After Faded Clips & Soloed AUX_RETURN Folder Routing (R16-05, R16-07, T16-09)",
-            "Multi-Tempo Beat Alignment, 96 kHz Song Constructor, Looper SR Bounce & DI Hum Rescue (R16-11, T16-01, T16-02, T16-07, T16-08, T16-10, T16-11)",
-            "Native Plugin SR State Preservation, 7/8 MIDI Tempo-Map Bounce & Banjo/Uke Voicings (R16-03, R16-04, Q16-02, Q16-03)"
-          ]
-        },
         {
           "seq": 37,
           "androidVersionCode": 2043,
@@ -3982,9 +3963,23 @@
             "3-Band Thermal-Spectrum Arrange Clips & Frequency-Collision Unmasking",
             "Zero-Blocker Console Arrival & Continuous <50 ms Native ASIO Desktop Shell"
           ]
+        },
+        {
+          "seq": 86,
+          "androidVersionCode": 2102,
+          "swBuild": 89,
+          "sha256": "03ebfe925e03",
+          "sha256Full": "03ebfe925e03ebaf26973593286dbc44ea28b26f0c02e71e84a73d19d2eb0727",
+          "sizeMb": "95.18",
+          "updatedAt": "2026-12-30T09:21:29Z",
+          "notes": [
+            "FORGE_SILK ReaPlug #20 & Inline Hand-Plane — 5.33 ms PDC 2048-pt COLA STFT (-136.1 dB null) dynamic resonance sculptor with Ch 3/4 spectral sidechain unmasking, causal WPE Room Unbake & inline FX_UI dock.",
+            "Living Brass CV Patchbay — 6 zero-alloc audio-reactive CV modulator sources (Pick-Attack, Pitch-Follow, Poly LFO, Transient Gate, Chord-Tension, XY) with braided copper cords & sweep halos.",
+            "Bezier Tension Automation & 4 Curve Stamps — Alt+Drag midpoint Bezier tension diamonds plus 1-click 1-Bar Riser, Half-Bar Duck, Sidechain Pump, and Gate Chop stamps with 1-step Undo."
+          ]
         }
       ],
-      "sha256Full": "2fdc29a302eaf834f8a30c2067e52d272de2d6f7fbec960000d2284744b36f69"
+      "sha256Full": "03ebfe925e03ebaf26973593286dbc44ea28b26f0c02e71e84a73d19d2eb0727"
     },
     "SOUNDFORGE_EQ": {
       "version": "1.0.0",
@@ -4285,34 +4280,18 @@
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 119,
+      "seq": 120,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "8f998183144c",
-      "sizeMb": "114.36",
-      "updatedAt": "2026-12-30T06:57:24Z",
+      "sha256": "060e08a6a487",
+      "sizeMb": "114.53",
+      "updatedAt": "2026-12-30T09:21:29Z",
       "notes": [
-        "Zero-Interrupt Studio Arrival, Silent Sentinel & Global JACK | DEMO DI",
-        "One-Strum Plug-In Autopilot, ASIO Relay-Settle & <50 ms Continuous Audio Shell",
-        "Glass-Top 2.5D Modular Rig Canvas & Zero-Alloc Inline Wire Signal Probes",
-        "Live 2.5D Console Recall Desk (M1-M8 Morph) & Thermal-Spectrum Arrange Clips"
+        "Live Glass & Iron White-Box Tube WDF",
+        "Amp-DNA Hyper-Atlas & Brass-Puck Constellation",
+        "FORGE_SILK (#20) & Living Brass CV Patchbay"
       ],
       "releaseHistory": [
-        {
-          "seq": 70,
-          "version": "1.1.0",
-          "sha256": "0a3252235bcd",
-          "sha256Full": "0a3252235bcd1bb81b018e87a6ba3265614d1dc235ca213a2e5c6e6f27bbb5c0",
-          "sizeMb": "93.05",
-          "updatedAt": "2026-12-19T01:05:51Z",
-          "notes": [
-            "CNC Physical Safety Overhaul, GRBL Hold Lockout, Tube Gain & Strict LLNUT1_ CRC",
-            "DAW Left-Trim/Multi-Tempo/RT Parity, Live VST Undo Preservation & Full LLTF1_ Sync",
-            "Cold-Boot OAuth/TONE3000 Wiring, Deep DSP & VELLUM CSS Parity + Store-Free Tour Fixes",
-            "MusicXML 4-String & .GP5 Capo/Drum Fixes, Single-String PM Grading & VELLUM T3K Polish",
-            "AudioContext Sample-Rate Teardown, I/Q NaN/SR Recovery & Strict LLNUT1_.CRC16"
-          ]
-        },
         {
           "seq": 71,
           "version": "1.1.0",
@@ -5028,13 +5007,26 @@
             "Glass-Top 2.5D Modular Rig Canvas & Zero-Alloc Inline Wire Signal Probes",
             "Live 2.5D Console Recall Desk (M1-M8 Morph) & Thermal-Spectrum Arrange Clips"
           ]
+        },
+        {
+          "seq": 120,
+          "version": "1.1.0",
+          "sha256": "060e08a6a487",
+          "sha256Full": "060e08a6a487d50af2d4d1dcc2b022820336363dd9a889f9cbc077d5b352e9d0",
+          "sizeMb": "114.53",
+          "updatedAt": "2026-12-30T09:21:29Z",
+          "notes": [
+            "Live Glass & Iron White-Box Tube WDF",
+            "Amp-DNA Hyper-Atlas & Brass-Puck Constellation",
+            "FORGE_SILK (#20) & Living Brass CV Patchbay"
+          ]
         }
       ],
-      "sha256Full": "8f998183144c39cd5576e6b69d9dd3816d77c6722197bf2e4fff49e1036416a1"
+      "sha256Full": "060e08a6a487d50af2d4d1dcc2b022820336363dd9a889f9cbc077d5b352e9d0"
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-30T06:57:26Z",
+    "updatedAt": "2026-12-30T09:21:31Z",
     "releaseWindow": "Up to Date — All Verified Changes Published",
     "highlightsTitle": "All verified updates are live in the current published Suite wave.",
     "summary": "No unbuilt staged updates pending.",
@@ -5047,10 +5039,10 @@
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "14c5a7581e30",
-      "sha256Full": "14c5a7581e30a630c2ec16ea6787a05f9e0bee3f98e3dd5b83591cc0eee7eb1f",
+      "sha256": "edc36f264459",
+      "sha256Full": "edc36f2644592e543f804106a17cea5aec15eea33898b116884ecdab3d7cfd2f",
       "sizeMb": "1.30",
-      "updatedAt": "2026-12-30T06:57:24Z"
+      "updatedAt": "2026-12-30T09:21:29Z"
     },
     "mac": {
       "version": "2.1.0",
