@@ -1,30 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-30T09:21:29Z",
+  "updatedAt": "2026-12-30T12:10:08Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "fe33ee389ff5",
-      "sizeMb": "13.61",
+      "sha256": "8d16cfaeb2f4",
+      "sizeMb": "13.63",
       "releaseHistory": [
-        {
-          "seq": 100,
-          "androidVersionCode": 2214,
-          "swBuild": 886,
-          "sha256": "1e426f8cdc9f",
-          "sha256Full": "1e426f8cdc9f0bbd1294be02dffc60a929ef4a91f77e52d054a05b5cd8cdf293",
-          "sizeMb": "9.23",
-          "updatedAt": "2026-12-19T05:56:31Z",
-          "notes": [
-            "LAN HTTPS StudioMesh PIN Gate & Sensitive Directory Lockdown",
-            "OP 4B Neck Heel Pilot Alignment, GRBL Idle Recovery & Clamped Rod Slots",
-            "Strat Pictorial Wiring, Superswitch Series Pots, Blueprint Tiler & Live Bench Fixes",
-            "Pro Prompt Titles, BLE GATT Race Guard, WebGPU Retry & Minor-Key Nashville Capo"
-          ]
-        },
         {
           "seq": 101,
           "androidVersionCode": 2215,
@@ -689,39 +674,40 @@
             "Live LLTUBE1_ AmpForge -> X-Ray Chassis Stream — Stream custom Koren tube schematics & 16 Custom Shop mod kits live into ToneForge's X-Ray Chassis (#ll-af-stream-live-tube-btn) + 1-click Freeze-to-.NAMB-HD v2.",
             "7 New Wave 2 Omnibox Slash Commands — Instant cross-suite navigation for /xray, /liveglass, /ampdna, /constellation, /forgesilk, /handplane, and /cvpatch plus #lltube= / #lldna= deep-link hydration."
           ]
+        },
+        {
+          "seq": 150,
+          "androidVersionCode": 2269,
+          "swBuild": 937,
+          "sha256": "8d16cfaeb2f4",
+          "sha256Full": "8d16cfaeb2f4a43c85c7c94c0b8e33bcef24f8461d7a75e915ad20f28b2f617c",
+          "sizeMb": "13.63",
+          "updatedAt": "2026-12-30T12:10:08Z",
+          "notes": [
+            "Shipped The Living Luthier's Inspection Table (#ll-inspection-table-modal, LLTWIN2_ delta-compressed telemetry unifying Plek, Buzz, Bridge, Vibro, String Twin & Wiring Doctor across 6 brass Caliper Pins)",
+            "Added Longitudinal Drift Forensics Time Dial (Today <- 30d <- 90d) separating dying strings, seasonal neck relief shift, progressive fret wear & electrical DCR drift",
+            "Added LL_QuartetOS.getActiveInstrumentReadiness() cross-suite guard, Quartet Hub live readiness pill, and /inspect, /benchtable, /improvgps, /harmonyhighway, /studioears & /earcal Omnibox commands"
+          ]
         }
       ],
-      "releaseSeq": 149,
-      "androidVersionCode": 2265,
-      "swBuild": 936,
-      "updatedAt": "2026-12-30T09:21:29Z",
+      "releaseSeq": 150,
+      "androidVersionCode": 2269,
+      "swBuild": 937,
+      "updatedAt": "2026-12-30T12:10:08Z",
       "whatsNew": [
-        "Live LLTUBE1_ AmpForge -> X-Ray Chassis Stream — Stream custom Koren tube schematics & 16 Custom Shop mod kits live into ToneForge's X-Ray Chassis (#ll-af-stream-live-tube-btn) + 1-click Freeze-to-.NAMB-HD v2.",
-        "7 New Wave 2 Omnibox Slash Commands — Instant cross-suite navigation for /xray, /liveglass, /ampdna, /constellation, /forgesilk, /handplane, and /cvpatch plus #lltube= / #lldna= deep-link hydration."
+        "Shipped The Living Luthier's Inspection Table (#ll-inspection-table-modal, LLTWIN2_ delta-compressed telemetry unifying Plek, Buzz, Bridge, Vibro, String Twin & Wiring Doctor across 6 brass Caliper Pins)",
+        "Added Longitudinal Drift Forensics Time Dial (Today <- 30d <- 90d) separating dying strings, seasonal neck relief shift, progressive fret wear & electrical DCR drift",
+        "Added LL_QuartetOS.getActiveInstrumentReadiness() cross-suite guard, Quartet Hub live readiness pill, and /inspect, /benchtable, /improvgps, /harmonyhighway, /studioears & /earcal Omnibox commands"
       ],
-      "sha256Full": "fe33ee389ff5ede97f95f37747d17d98ee9df29a43d410603231bf00ad5bc417"
+      "sha256Full": "8d16cfaeb2f4a43c85c7c94c0b8e33bcef24f8461d7a75e915ad20f28b2f617c"
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "e3ec453b29db",
-      "sizeMb": "94.36",
+      "sha256": "4f82873dce7e",
+      "sizeMb": "94.38",
       "releaseHistory": [
-        {
-          "seq": 84,
-          "androidVersionCode": 2134,
-          "swBuild": 587,
-          "sha256": "3f13290aab24",
-          "sha256Full": "3f13290aab24d0ccabc5547e1aff80a98f03c1913835b92ee1d15952465005c3",
-          "sizeMb": "13.31",
-          "updatedAt": "2026-12-19T12:57:28Z",
-          "notes": [
-            "Mute-Tuner, JamLink & Low-End YIN Lock — Restored live mute-tuner overlay & JamLink pitch telemetry (det.freqHz/hz) plus Bass E1 & 8-string F#1 YIN lock across 44.1–192 kHz (P17-13).",
-            "Sample-Rate Invariant C++ & TONE3000 Cab IRs — Resampled native VST3/CLAP/ASIO-WASAPI built-in & custom/TONE3000 .WAV Cab IRs cleanly across non-48 kHz Native OS boot & mid-stream SR switches (P17-02/03).",
-            "96/192 kHz HexaForge, Stems, TAB & Metering — Scaled HexaForge Poly-MIDI/Twin Harmony, Stem Isolator, TAB Forge, Engineer Mix Guard, & Master Spectrum windows for 96/192 kHz (P17-04/08/09/14/17b)."
-          ]
-        },
         {
           "seq": 85,
           "androidVersionCode": 2136,
@@ -1411,39 +1397,38 @@
             "Amp-DNA Hyper-Atlas & Tone Constellation — Unified C=24 FiLM neural amp breeder (kMaxCondSize=16) with Brass-Puck Constellation across 24 stars, 3 Breed Pins, <2s Real-Gear DNA Encoder & continuous DDSP.",
             "FORGE_SILK Post-Cab Spectral Hand-Plane — 1,025-bin Bark dynamic resonance sculptor with 5-band Brass Tension Wire, causal WPE Room Unbake (+3.83 dB DRR) & unity-exact Delta Hear Shavings."
           ]
+        },
+        {
+          "seq": 134,
+          "androidVersionCode": 2196,
+          "swBuild": 638,
+          "sha256": "4f82873dce7e",
+          "sha256Full": "4f82873dce7ea1014c13e0e44ae31cb26ff412774b64839b9caac41cdb21d2bf",
+          "sizeMb": "94.38",
+          "updatedAt": "2026-12-30T12:10:08Z",
+          "notes": [
+            "Upgraded Monitor Reference Bridge (LLMON2_) with zero-alloc independent L/R 8-band ear-canal trim, Pad-Seal sub-bass shelf, exact ISO 226:2023 Night Mix/Dim loudness morph, and NIOSH 85 dBA / 3 dB dose tracking",
+            "Added Hardware Capture V2 Field Doctor dead-string pre-flight readiness banner (#tf-capv2-readiness-banner) powered by LL_QuartetOS.getActiveInstrumentReadiness()"
+          ]
         }
       ],
-      "releaseSeq": 133,
-      "androidVersionCode": 2192,
-      "swBuild": 637,
-      "updatedAt": "2026-12-30T09:21:29Z",
+      "releaseSeq": 134,
+      "androidVersionCode": 2196,
+      "swBuild": 638,
+      "updatedAt": "2026-12-30T12:10:08Z",
       "whatsNew": [
-        "Live Glass & Iron White-Box Tube WDF — 0.095 ms/128f @ 4x OS zero-import WASM SIMD128 Koren tube engine with X-Ray Chassis, 4 glowing tubes, magnetic Ck/Rp/cold-clip/NFB/OT swaps & Lissajous scope.",
-        "Amp-DNA Hyper-Atlas & Tone Constellation — Unified C=24 FiLM neural amp breeder (kMaxCondSize=16) with Brass-Puck Constellation across 24 stars, 3 Breed Pins, <2s Real-Gear DNA Encoder & continuous DDSP.",
-        "FORGE_SILK Post-Cab Spectral Hand-Plane — 1,025-bin Bark dynamic resonance sculptor with 5-band Brass Tension Wire, causal WPE Room Unbake (+3.83 dB DRR) & unity-exact Delta Hear Shavings."
+        "Upgraded Monitor Reference Bridge (LLMON2_) with zero-alloc independent L/R 8-band ear-canal trim, Pad-Seal sub-bass shelf, exact ISO 226:2023 Night Mix/Dim loudness morph, and NIOSH 85 dBA / 3 dB dose tracking",
+        "Added Hardware Capture V2 Field Doctor dead-string pre-flight readiness banner (#tf-capv2-readiness-banner) powered by LL_QuartetOS.getActiveInstrumentReadiness()"
       ],
-      "sha256Full": "e3ec453b29dbbd79b6a86b96ac4845a8be8344548b18be8c4570b23542dd7aa9"
+      "sha256Full": "4f82873dce7ea1014c13e0e44ae31cb26ff412774b64839b9caac41cdb21d2bf"
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "a768e56ec604",
-      "sizeMb": "92.24",
+      "sha256": "fa0fcbba982d",
+      "sizeMb": "92.26",
       "releaseHistory": [
-        {
-          "seq": 83,
-          "androidVersionCode": 2155,
-          "swBuild": 191,
-          "sha256": "6bd4924f9662",
-          "sha256Full": "6bd4924f9662a84b82bab626b3de509ee36a2062214922762642ef4c03943221",
-          "sizeMb": "12.83",
-          "updatedAt": "2026-12-18T19:01:29Z",
-          "notes": [
-            "Ear Gym Tour Protection, Clean Selectors & Hotkey Guards",
-            "FretForge TONE3000 Compliance, PIMA Crosstalk Guard & Omnibox Host Hooks"
-          ]
-        },
         {
           "seq": 84,
           "androidVersionCode": 2156,
@@ -2090,37 +2075,40 @@
           "notes": [
             "kMaxCondSize=16 WASM SIMD128 Amp Kernel — Upgraded zero-import WebAssembly SIMD128 WaveNet kernel supporting up to 16 conditioning dimensions (8.74x speedup) and shared Wave 2 Omnibox navigation."
           ]
+        },
+        {
+          "seq": 133,
+          "androidVersionCode": 2218,
+          "swBuild": 242,
+          "sha256": "fa0fcbba982d",
+          "sha256Full": "fa0fcbba982dc0faf81f896d2f462abba9690c2b85b463fb3944fc481ba40ccf",
+          "sizeMb": "92.26",
+          "updatedAt": "2026-12-30T12:10:08Z",
+          "notes": [
+            "Shipped Living Harmony Highway (TAB <-> IMPROV GPS) on both Studio 2.5D Hub & Speed Lab with Molten Brass 7th->3rd voice-leading rails, Sapphire Color Gems, and Zwicker 24-Bark vocal-collision dimming",
+            "Added lock-free 16-bar Retroactive Riff Pinning (Pin That Riff -> DAW, LLRIFFPIN1_) committing live PCM16 DI + Viterbi 6-string .TAB straight onto armed LLabsSTUDIO tracks",
+            "Added automatic proud-fret buzz shielding in Bimanual Motor via LL_QuartetOS readiness and LLMON2_ anatomical ear-canal decoupling in Golden Ear Gym"
+          ]
         }
       ],
-      "releaseSeq": 132,
-      "androidVersionCode": 2214,
-      "swBuild": 241,
-      "updatedAt": "2026-12-30T09:21:29Z",
+      "releaseSeq": 133,
+      "androidVersionCode": 2218,
+      "swBuild": 242,
+      "updatedAt": "2026-12-30T12:10:08Z",
       "whatsNew": [
-        "kMaxCondSize=16 WASM SIMD128 Amp Kernel — Upgraded zero-import WebAssembly SIMD128 WaveNet kernel supporting up to 16 conditioning dimensions (8.74x speedup) and shared Wave 2 Omnibox navigation."
+        "Shipped Living Harmony Highway (TAB <-> IMPROV GPS) on both Studio 2.5D Hub & Speed Lab with Molten Brass 7th->3rd voice-leading rails, Sapphire Color Gems, and Zwicker 24-Bark vocal-collision dimming",
+        "Added lock-free 16-bar Retroactive Riff Pinning (Pin That Riff -> DAW, LLRIFFPIN1_) committing live PCM16 DI + Viterbi 6-string .TAB straight onto armed LLabsSTUDIO tracks",
+        "Added automatic proud-fret buzz shielding in Bimanual Motor via LL_QuartetOS readiness and LLMON2_ anatomical ear-canal decoupling in Golden Ear Gym"
       ],
-      "sha256Full": "a768e56ec6041a6f7f71802969beacc8eb30b77a3c63356ca40d61c9b289fb54"
+      "sha256Full": "fa0fcbba982dc0faf81f896d2f462abba9690c2b85b463fb3944fc481ba40ccf"
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "cdfb6f54dd73",
+      "sha256": "78048fad8eab",
       "sizeMb": "13.55",
       "releaseHistory": [
-        {
-          "seq": 74,
-          "androidVersionCode": 2137,
-          "swBuild": 147,
-          "sha256": "af6b3504c2b4",
-          "sha256Full": "af6b3504c2b468db9ed5ea4ed38a271a90f670977381a6182febc0b0287f9a75",
-          "sizeMb": "12.63",
-          "updatedAt": "2026-12-18T07:00:58Z",
-          "notes": [
-            "Escaped Stage Setlist IDs & refreshed Stretch Coach / Neck Sweep targets on tuning change",
-            "Synced Suite Pro entitlement hardening, P2P XSS fixes & compact G-code/protocol parity"
-          ]
-        },
         {
           "seq": 75,
           "androidVersionCode": 2138,
@@ -2744,16 +2732,28 @@
           "notes": [
             "Shared Wave 2 Omnibox & Suite Bus Sync — Synced shared DesignSystem Omnibox routes (/xray, /ampdna, /forgesilk, /cvpatch) and #lltube= / #lldna= cross-app deep-link handoff."
           ]
+        },
+        {
+          "seq": 124,
+          "androidVersionCode": 2201,
+          "swBuild": 197,
+          "sha256": "78048fad8eab",
+          "sha256Full": "78048fad8eab3d4b07800f55a208afa5bfd5e2517a371f0d77a7edfef670414b",
+          "sizeMb": "13.55",
+          "updatedAt": "2026-12-30T12:10:08Z",
+          "notes": [
+            "Upgraded shared LL_QuartetOS diagnostic telemetry collector for LLTWIN2_ Living Inspection Table longitudinal tracking and Wave 3 cross-app Omnibox / ?ll_action= deep-link routing"
+          ]
         }
       ],
-      "releaseSeq": 123,
-      "androidVersionCode": 2197,
-      "swBuild": 196,
-      "updatedAt": "2026-12-30T09:21:29Z",
+      "releaseSeq": 124,
+      "androidVersionCode": 2201,
+      "swBuild": 197,
+      "updatedAt": "2026-12-30T12:10:08Z",
       "whatsNew": [
-        "Shared Wave 2 Omnibox & Suite Bus Sync — Synced shared DesignSystem Omnibox routes (/xray, /ampdna, /forgesilk, /cvpatch) and #lltube= / #lldna= cross-app deep-link handoff."
+        "Upgraded shared LL_QuartetOS diagnostic telemetry collector for LLTWIN2_ Living Inspection Table longitudinal tracking and Wave 3 cross-app Omnibox / ?ll_action= deep-link routing"
       ],
-      "sha256Full": "cdfb6f54dd73381d39bbe136dd4563ca30393463ef1c02c4037dfed1967d4a6a"
+      "sha256Full": "78048fad8eab3d4b07800f55a208afa5bfd5e2517a371f0d77a7edfef670414b"
     },
     "EARFORGE": {
       "version": "1.1.0",
@@ -2762,9 +2762,9 @@
       "retiredNote": "EarForge now lives inside FretForge as the Ear Gym.",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "a768e56ec604",
-      "sha256Full": "a768e56ec6041a6f7f71802969beacc8eb30b77a3c63356ca40d61c9b289fb54",
-      "sizeMb": "92.24",
+      "sha256": "fa0fcbba982d",
+      "sha256Full": "fa0fcbba982dc0faf81f896d2f462abba9690c2b85b463fb3944fc481ba40ccf",
+      "sizeMb": "92.26",
       "releaseHistory": [
         {
           "seq": 1,
@@ -3282,31 +3282,17 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "03ebfe925e03",
-      "sizeMb": "95.18",
-      "releaseSeq": 86,
-      "androidVersionCode": 2102,
-      "swBuild": 89,
-      "updatedAt": "2026-12-30T09:21:29Z",
+      "sha256": "e44ffc942bd9",
+      "sizeMb": "95.20",
+      "releaseSeq": 87,
+      "androidVersionCode": 2106,
+      "swBuild": 90,
+      "updatedAt": "2026-12-30T12:10:08Z",
       "whatsNew": [
-        "FORGE_SILK ReaPlug #20 & Inline Hand-Plane — 5.33 ms PDC 2048-pt COLA STFT (-136.1 dB null) dynamic resonance sculptor with Ch 3/4 spectral sidechain unmasking, causal WPE Room Unbake & inline FX_UI dock.",
-        "Living Brass CV Patchbay — 6 zero-alloc audio-reactive CV modulator sources (Pick-Attack, Pitch-Follow, Poly LFO, Transient Gate, Chord-Tension, XY) with braided copper cords & sweep halos.",
-        "Bezier Tension Automation & 4 Curve Stamps — Alt+Drag midpoint Bezier tension diamonds plus 1-click 1-Bar Riser, Half-Bar Duck, Sidechain Pump, and Gate Chop stamps with 1-step Undo."
+        "Upgraded zero-bounce (0.0 bit-exact offline bounce bypass) Control Room with LLMON2_ Studio Ears L/R trim, Night Mix 65 dB <-> Studio Ref 83 dB ISO 226 slider, -20 dB Dim EQ, and NIOSH Ear-Fatigue Dose pill",
+        "Added 1-click Chord Track -> FretForge Improv GPS streamer (#ll-ws-stream-chordgps-btn, LLCHORDGPS1_) and incoming LLRIFFPIN1_ retroactive DI + 6-string .TAB track commit under 1-step Undo"
       ],
       "releaseHistory": [
-        {
-          "seq": 37,
-          "androidVersionCode": 2043,
-          "swBuild": 39,
-          "sha256": "44ebfbff0710",
-          "sha256Full": "44ebfbff0710d6c20727c522ade654ef494e5074aa812ea8124e53df557f5cd1",
-          "sizeMb": "14.12",
-          "updatedAt": "2026-12-19T12:57:28Z",
-          "notes": [
-            "ToneForge Pass-17 Tuner & C++/TONE3000 Cab IRs — Synced live mute-tuner/JamLink telemetry, Bass E1/8-str F#1 YIN lock, & sample-rate invariant C++/custom/TONE3000 Cab IRs incl. non-48 kHz OS boot.",
-            "96/192 kHz HexaForge, Stems, TAB & Mix Guard — Synced 44.1–192 kHz DSP window scaling across HexaForge Poly-MIDI/Twin Harmony, Stem Isolator, TAB Forge, Engineer Mix Guard, & Master Spectrum."
-          ]
-        },
         {
           "seq": 38,
           "androidVersionCode": 2045,
@@ -3977,9 +3963,22 @@
             "Living Brass CV Patchbay — 6 zero-alloc audio-reactive CV modulator sources (Pick-Attack, Pitch-Follow, Poly LFO, Transient Gate, Chord-Tension, XY) with braided copper cords & sweep halos.",
             "Bezier Tension Automation & 4 Curve Stamps — Alt+Drag midpoint Bezier tension diamonds plus 1-click 1-Bar Riser, Half-Bar Duck, Sidechain Pump, and Gate Chop stamps with 1-step Undo."
           ]
+        },
+        {
+          "seq": 87,
+          "androidVersionCode": 2106,
+          "swBuild": 90,
+          "sha256": "e44ffc942bd9",
+          "sha256Full": "e44ffc942bd93f7ff5e985a56588aadf79ddcfd25f3a9f69b78abc762987b013",
+          "sizeMb": "95.20",
+          "updatedAt": "2026-12-30T12:10:08Z",
+          "notes": [
+            "Upgraded zero-bounce (0.0 bit-exact offline bounce bypass) Control Room with LLMON2_ Studio Ears L/R trim, Night Mix 65 dB <-> Studio Ref 83 dB ISO 226 slider, -20 dB Dim EQ, and NIOSH Ear-Fatigue Dose pill",
+            "Added 1-click Chord Track -> FretForge Improv GPS streamer (#ll-ws-stream-chordgps-btn, LLCHORDGPS1_) and incoming LLRIFFPIN1_ retroactive DI + 6-string .TAB track commit under 1-step Undo"
+          ]
         }
       ],
-      "sha256Full": "03ebfe925e03ebaf26973593286dbc44ea28b26f0c02e71e84a73d19d2eb0727"
+      "sha256Full": "e44ffc942bd93f7ff5e985a56588aadf79ddcfd25f3a9f69b78abc762987b013"
     },
     "SOUNDFORGE_EQ": {
       "version": "1.0.0",
@@ -3988,8 +3987,8 @@
       "retiredNote": "SoundForge EQ has been rebranded to LuthierEQ (/luthiereq/).",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierEQ-v1.0.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#luthiereq",
-      "sha256": "8aaee338b31a",
-      "sizeMb": "3.55",
+      "sha256": "5781bff7cc93",
+      "sizeMb": "3.58",
       "releaseSeq": 1,
       "androidVersionCode": 1,
       "swBuild": 2,
@@ -4015,20 +4014,22 @@
           ]
         }
       ],
-      "sha256Full": "8aaee338b31a45b53ec49687649808805b265fa9f2c5960c2a0909d8b1a2a0c9"
+      "sha256Full": "5781bff7cc932ff92991bc7b6a76b8657b3881b140b708f1aec18d5839404c5e"
     },
     "LUTHIER_EQ": {
       "version": "1.0.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierEQ-v1.0.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#luthiereq",
-      "sha256": "8aaee338b31a",
-      "sizeMb": "3.55",
-      "releaseSeq": 19,
-      "androidVersionCode": 17,
-      "swBuild": 21,
-      "updatedAt": "2026-12-30T06:57:24Z",
+      "sha256": "5781bff7cc93",
+      "sizeMb": "3.58",
+      "releaseSeq": 20,
+      "androidVersionCode": 18,
+      "swBuild": 22,
+      "updatedAt": "2026-12-30T12:10:08Z",
       "whatsNew": [
-        "Silent Studio Sentinel & SW v21 Offline Mastering Cache"
+        "Shipped Studio Ears (sf-studio-ears.js): 90-second Levitt 2-Down/1-Up L/R ear-canal warble matcher (63 Hz-8 kHz, +-6 dB) and Pad/Glasses Seal-Leak sub-bass probe & restoration shelf",
+        "Added exact ISO 226:2023 Equal-Loudness Morph (0.000 dB unity at 83 dB Studio Ref, smooth Night Mix 65 dB & -20 dB Dim compensation across 44.1-192 kHz with 0 RT allocations) and NIOSH 85 dBA / 3 dB dose meter",
+        "Mounted Grace-Class Brass Twin-Ear Radar (#sf-studio-ears-card), native calibration dialog, and live LLMON2_ Control Room & Ear Gym beam"
       ],
       "releaseHistory": [
         {
@@ -4272,39 +4273,41 @@
           "notes": [
             "Silent Studio Sentinel & SW v21 Offline Mastering Cache"
           ]
+        },
+        {
+          "seq": 20,
+          "androidVersionCode": 18,
+          "swBuild": 22,
+          "sha256": "5781bff7cc93",
+          "sha256Full": "5781bff7cc932ff92991bc7b6a76b8657b3881b140b708f1aec18d5839404c5e",
+          "sizeMb": "3.58",
+          "updatedAt": "2026-12-30T12:10:08Z",
+          "notes": [
+            "Shipped Studio Ears (sf-studio-ears.js): 90-second Levitt 2-Down/1-Up L/R ear-canal warble matcher (63 Hz-8 kHz, +-6 dB) and Pad/Glasses Seal-Leak sub-bass probe & restoration shelf",
+            "Added exact ISO 226:2023 Equal-Loudness Morph (0.000 dB unity at 83 dB Studio Ref, smooth Night Mix 65 dB & -20 dB Dim compensation across 44.1-192 kHz with 0 RT allocations) and NIOSH 85 dBA / 3 dB dose meter",
+            "Mounted Grace-Class Brass Twin-Ear Radar (#sf-studio-ears-card), native calibration dialog, and live LLMON2_ Control Room & Ear Gym beam"
+          ]
         }
       ],
-      "sha256Full": "8aaee338b31a45b53ec49687649808805b265fa9f2c5960c2a0909d8b1a2a0c9"
+      "sha256Full": "5781bff7cc932ff92991bc7b6a76b8657b3881b140b708f1aec18d5839404c5e"
     }
   },
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 120,
+      "seq": 121,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "060e08a6a487",
-      "sizeMb": "114.53",
-      "updatedAt": "2026-12-30T09:21:29Z",
+      "sha256": "c91094bd0c32",
+      "sizeMb": "114.59",
+      "updatedAt": "2026-12-30T12:10:08Z",
       "notes": [
-        "Live Glass & Iron White-Box Tube WDF",
-        "Amp-DNA Hyper-Atlas & Brass-Puck Constellation",
-        "FORGE_SILK (#20) & Living Brass CV Patchbay"
+        "The Living Luthier's Inspection Table (LLTWIN2_) & Longitudinal Drift Forensics",
+        "Living Harmony Highway (LLCHORDGPS1_) & 16-Bar Retroactive Riff Pinning",
+        "Studio Ears — 90s Personal Ear-Canal, Pad-Seal & ISO 226:2023 Reference (LLMON2_)",
+        "Zero-Bounce LLMON2_ ISO 226 Control Room, Chord GPS Stream & Riff-Pin Commit"
       ],
       "releaseHistory": [
-        {
-          "seq": 71,
-          "version": "1.1.0",
-          "sha256": "246390798a0d",
-          "sha256Full": "246390798a0d5bfc591cc8b15722cad9ea287832b23dda5c13596d8b96c005cc",
-          "sizeMb": "93.07",
-          "updatedAt": "2026-12-19T05:56:31Z",
-          "notes": [
-            "LAN HTTPS PIN & Secret Path Lockdown + Neck OP 4B Heel-Wood Alignment",
-            "Multi-Bus Sidechain ABI, Unified Bus DAG, Non-Destructive Trim & Multi-Tempo RT Parity",
-            "96 kHz Chroma/Stem/Poly-Rake Accuracy, .NAM NaN Guards & Klon Cab IR Fix"
-          ]
-        },
         {
           "seq": 72,
           "version": "1.1.0",
@@ -5020,13 +5023,27 @@
             "Amp-DNA Hyper-Atlas & Brass-Puck Constellation",
             "FORGE_SILK (#20) & Living Brass CV Patchbay"
           ]
+        },
+        {
+          "seq": 121,
+          "version": "1.1.0",
+          "sha256": "c91094bd0c32",
+          "sha256Full": "c91094bd0c32dcb57b5f027f93796f0513782747fb88f5ebf15823923d12d072",
+          "sizeMb": "114.59",
+          "updatedAt": "2026-12-30T12:10:08Z",
+          "notes": [
+            "The Living Luthier's Inspection Table (LLTWIN2_) & Longitudinal Drift Forensics",
+            "Living Harmony Highway (LLCHORDGPS1_) & 16-Bar Retroactive Riff Pinning",
+            "Studio Ears — 90s Personal Ear-Canal, Pad-Seal & ISO 226:2023 Reference (LLMON2_)",
+            "Zero-Bounce LLMON2_ ISO 226 Control Room, Chord GPS Stream & Riff-Pin Commit"
+          ]
         }
       ],
-      "sha256Full": "060e08a6a487d50af2d4d1dcc2b022820336363dd9a889f9cbc077d5b352e9d0"
+      "sha256Full": "c91094bd0c32dcb57b5f027f93796f0513782747fb88f5ebf15823923d12d072"
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-30T09:21:31Z",
+    "updatedAt": "2026-12-30T12:10:10Z",
     "releaseWindow": "Up to Date — All Verified Changes Published",
     "highlightsTitle": "All verified updates are live in the current published Suite wave.",
     "summary": "No unbuilt staged updates pending.",
@@ -5039,10 +5056,10 @@
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "edc36f264459",
-      "sha256Full": "edc36f2644592e543f804106a17cea5aec15eea33898b116884ecdab3d7cfd2f",
+      "sha256": "bd3f6a6d8578",
+      "sha256Full": "bd3f6a6d85783114c36a482827366b678a4e5ec0b1edc28914d26a5a9a28a763",
       "sizeMb": "1.30",
-      "updatedAt": "2026-12-30T09:21:29Z"
+      "updatedAt": "2026-12-30T12:10:08Z"
     },
     "mac": {
       "version": "2.1.0",
