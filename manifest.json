@@ -1,29 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-30T14:18:57Z",
+  "updatedAt": "2026-12-30T19:51:03Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "b38854572581",
-      "sizeMb": "13.64",
+      "sha256": "8797adc36f75",
+      "sizeMb": "13.74",
       "releaseHistory": [
-        {
-          "seq": 102,
-          "androidVersionCode": 2216,
-          "swBuild": 888,
-          "sha256": "df90f220480c",
-          "sha256Full": "df90f220480c96fb4cb1bb68aabc65fa1ac63e483d9cbd8e0e1faa650cebb026",
-          "sizeMb": "9.24",
-          "updatedAt": "2026-12-19T12:57:28Z",
-          "notes": [
-            "Clean Offline SW Precache — Unblocked store-release.config.json on Desktop & LAN HTTPS so offline Service Worker precache installs cleanly across all 5 apps (P17-01).",
-            "REAR_ONLY_MIRRORED Tile Centering — Fixed REAR_ONLY_MIRRORED 1:1 tiled body poster and tile preview centering across wide-format blueprint sheets (P17-05).",
-            "44.1–192 kHz IR & Wood Tap Q Parity — Made AmpForge Cab IR, Live Tone Audition Cab IR, Trilogy CAD/Pickup Voicing IR (44.1–192 kHz), and Wood Tap Q sample-rate invariant (P17-06/11b/12/17a)."
-          ]
-        },
         {
           "seq": 103,
           "androidVersionCode": 2217,
@@ -685,37 +671,46 @@
           "notes": [
             "Ship Track 49 <3ms LLAV direct-link, <8ms Pocket IEM beltpack & satellite room-mic"
           ]
+        },
+        {
+          "seq": 152,
+          "androidVersionCode": 2271,
+          "swBuild": 939,
+          "sha256": "8797adc36f75",
+          "sha256Full": "8797adc36f7593380b4bc4e1a654840f4b657be3e0123633a9b742634726a5bc",
+          "sizeMb": "13.74",
+          "updatedAt": "2026-12-30T19:51:03Z",
+          "notes": [
+            "24-Station Anisotropic Neck FEA & 5-Station G2 STEP Lofter — CFRP/humidity neck-bow solver, +/-1/4-turn truss wrench, 3D strap-hang equilibrium, 5-profile G2 AP214 .STEP/.GCODE lofter & 1:1 950x700 feeler sheet",
+            "4..9-String Multi-Scale Kinematics & 3-Osc Acoustic Chamber — Fan-fret pivot laser + LLBRIDGE2_ ingest, and coupled T1/A0/B1 + side-port acoustic solver synthesizing Audience & Player 4096-tap Float32 .WAV IRs",
+            "Curved Cavity Control Motherboard .ZIP & 3D Faraday Hum ERC — Drop-in curved FR4 control-cavity JLCPCB Gerber/BOM/CPL .ZIP, 3D Z-depth clearance gate, 3D wire-harness cut schedule & -35.2 dB Faraday Hum ERC",
+            "WebGL2 Aniline Burst Shader & <0.02 mm Anti-Tearout CAM — Demand-driven 3D flame/quilt chatoyancy & burst shader, 5-material kerf-compensated marquetry CAM, horn climb/conv switches & 0.00 mm dowel-flip",
+            "Magnetic-Flux Pickup Foundry & Watertight Bobbin/Chuck .STL — +/-0.3 dB radius pole-stagger solver (0.020 dB span), $INSUNITS=4 flatwork .DXF, 0-non-manifold watertight 3D bobbin/chuck .STL & 950x700 recipe sheet",
+            "33-Model AI Smart-Glasses Bridge, /glasses-hud & Bench Vision — 4-class eyewear auto-detect + A2DP studio guard, pure-#000000 /glasses-hud waveguide HUD, hands-free Solder Wizard & POV cavity/resistor verifier"
+          ]
         }
       ],
-      "releaseSeq": 151,
-      "androidVersionCode": 2270,
-      "swBuild": 938,
-      "updatedAt": "2026-12-30T14:18:57Z",
+      "releaseSeq": 152,
+      "androidVersionCode": 2271,
+      "swBuild": 939,
+      "updatedAt": "2026-12-30T19:51:03Z",
       "whatsNew": [
-        "Ship Track 49 <3ms LLAV direct-link, <8ms Pocket IEM beltpack & satellite room-mic"
+        "24-Station Anisotropic Neck FEA & 5-Station G2 STEP Lofter — CFRP/humidity neck-bow solver, +/-1/4-turn truss wrench, 3D strap-hang equilibrium, 5-profile G2 AP214 .STEP/.GCODE lofter & 1:1 950x700 feeler sheet",
+        "4..9-String Multi-Scale Kinematics & 3-Osc Acoustic Chamber — Fan-fret pivot laser + LLBRIDGE2_ ingest, and coupled T1/A0/B1 + side-port acoustic solver synthesizing Audience & Player 4096-tap Float32 .WAV IRs",
+        "Curved Cavity Control Motherboard .ZIP & 3D Faraday Hum ERC — Drop-in curved FR4 control-cavity JLCPCB Gerber/BOM/CPL .ZIP, 3D Z-depth clearance gate, 3D wire-harness cut schedule & -35.2 dB Faraday Hum ERC",
+        "WebGL2 Aniline Burst Shader & <0.02 mm Anti-Tearout CAM — Demand-driven 3D flame/quilt chatoyancy & burst shader, 5-material kerf-compensated marquetry CAM, horn climb/conv switches & 0.00 mm dowel-flip",
+        "Magnetic-Flux Pickup Foundry & Watertight Bobbin/Chuck .STL — +/-0.3 dB radius pole-stagger solver (0.020 dB span), $INSUNITS=4 flatwork .DXF, 0-non-manifold watertight 3D bobbin/chuck .STL & 950x700 recipe sheet",
+        "33-Model AI Smart-Glasses Bridge, /glasses-hud & Bench Vision — 4-class eyewear auto-detect + A2DP studio guard, pure-#000000 /glasses-hud waveguide HUD, hands-free Solder Wizard & POV cavity/resistor verifier"
       ],
-      "sha256Full": "b38854572581815af5ce4ad37d8d604f659439a4fc74ec48f9513034a09130bb"
+      "sha256Full": "8797adc36f7593380b4bc4e1a654840f4b657be3e0123633a9b742634726a5bc"
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "6bdc9c112cb4",
-      "sizeMb": "94.40",
+      "sha256": "ed6460ae5f0d",
+      "sizeMb": "94.54",
       "releaseHistory": [
-        {
-          "seq": 86,
-          "androidVersionCode": 2137,
-          "swBuild": 589,
-          "sha256": "ec90b26e61c5",
-          "sha256Full": "ec90b26e61c598368aace6697ccff2edd841d99825f508a710cf5e43e6ee365e",
-          "sizeMb": "13.34",
-          "updatedAt": "2026-12-19T23:09:26Z",
-          "notes": [
-            "192 kHz Live/Offline Amp Scaling & Sample-Rate-Aware DAW PDC",
-            "Zero-Sync-XHR Lazy Wiring, TONE3000 Hardening & 44px Touch Floors"
-          ]
-        },
         {
           "seq": 87,
           "androidVersionCode": 2138,
@@ -1405,38 +1400,46 @@
           "notes": [
             "Ship Track 49 Steinberg ARA 2.0, 32-slot LLCL Console Link, LLAV <3ms & 2-out beltpack"
           ]
+        },
+        {
+          "seq": 136,
+          "androidVersionCode": 2198,
+          "swBuild": 640,
+          "sha256": "ed6460ae5f0d",
+          "sha256Full": "ed6460ae5f0d1f58b49f0c9a98f65654a16984fdf3d49efb5f56172b875f762f",
+          "sizeMb": "94.54",
+          "updatedAt": "2026-12-30T19:51:03Z",
+          "notes": [
+            "Pick-Touch Loading Physics & 3D Open-Back Cab Forge — Guitar Vol/Tone impedance cleanup (10->7 Ge Fuzz), coiled cable pF, 5 pick materials, 4-bay mixed-speaker quad cab IR compiler & open-back dipole blend",
+            "6-String Poly Re-Voicer & Boutique Stomp Vault — 7 instant poly tunings + 12-string shimmer & HEX_SPLIT_RIG bi-amping, plus Chrono Looper, Prism Shimmer, Rotary 147 & Ring/Bit Synth at 13.49% CPU",
+            "W/D/W 3-Bus Touring Matrix & 4CM Real-Amp ASIO Loop — Bone-dry center cab + +/-5..15c MicroPitch stereo wet wings and authenticated ASIO 4-Cable Method hardware amp loop w/ safe 2-channel fallback",
+            "1-Drop Tone Thief AI & Stage Captain 4-Track Looper — Full-song condSize=13 Amp-DNA + DynaCab + FORGE_SILK rig solver, 3 mix-context Tone Director intents, bar choreographer & 4-track A/B/C/D stage looper",
+            "Capture V3 condSize=16 Volume-Cleanup & Personal DynaCab — Guitar-volume cleanup hyper-conditioned profiling, Blind ABX Platinum/Gold/Silver accuracy seals in Gear Vault & 3-sweep personal 2D DynaCab builder",
+            "Smart-Glasses POV Knob Logger & Augmented-Room Wet Split — First-person amp/pedal knob readout (0-10 -> condSize=5..13) in /capturev2 plus wet-only FORGE_SPACE 115 Hz temple halo alongside your real room amp"
+          ]
         }
       ],
-      "releaseSeq": 135,
-      "androidVersionCode": 2197,
-      "swBuild": 639,
-      "updatedAt": "2026-12-30T14:18:57Z",
+      "releaseSeq": 136,
+      "androidVersionCode": 2198,
+      "swBuild": 640,
+      "updatedAt": "2026-12-30T19:51:03Z",
       "whatsNew": [
-        "Ship Track 49 Steinberg ARA 2.0, 32-slot LLCL Console Link, LLAV <3ms & 2-out beltpack"
+        "Pick-Touch Loading Physics & 3D Open-Back Cab Forge — Guitar Vol/Tone impedance cleanup (10->7 Ge Fuzz), coiled cable pF, 5 pick materials, 4-bay mixed-speaker quad cab IR compiler & open-back dipole blend",
+        "6-String Poly Re-Voicer & Boutique Stomp Vault — 7 instant poly tunings + 12-string shimmer & HEX_SPLIT_RIG bi-amping, plus Chrono Looper, Prism Shimmer, Rotary 147 & Ring/Bit Synth at 13.49% CPU",
+        "W/D/W 3-Bus Touring Matrix & 4CM Real-Amp ASIO Loop — Bone-dry center cab + +/-5..15c MicroPitch stereo wet wings and authenticated ASIO 4-Cable Method hardware amp loop w/ safe 2-channel fallback",
+        "1-Drop Tone Thief AI & Stage Captain 4-Track Looper — Full-song condSize=13 Amp-DNA + DynaCab + FORGE_SILK rig solver, 3 mix-context Tone Director intents, bar choreographer & 4-track A/B/C/D stage looper",
+        "Capture V3 condSize=16 Volume-Cleanup & Personal DynaCab — Guitar-volume cleanup hyper-conditioned profiling, Blind ABX Platinum/Gold/Silver accuracy seals in Gear Vault & 3-sweep personal 2D DynaCab builder",
+        "Smart-Glasses POV Knob Logger & Augmented-Room Wet Split — First-person amp/pedal knob readout (0-10 -> condSize=5..13) in /capturev2 plus wet-only FORGE_SPACE 115 Hz temple halo alongside your real room amp"
       ],
-      "sha256Full": "6bdc9c112cb4a0d915131a456445fe1a8c51ab261eb3aa62582f7b3a1cc9544e"
+      "sha256Full": "ed6460ae5f0d1f58b49f0c9a98f65654a16984fdf3d49efb5f56172b875f762f"
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "29160cc4a207",
-      "sizeMb": "92.27",
+      "sha256": "c6086270bcbd",
+      "sizeMb": "92.35",
       "releaseHistory": [
-        {
-          "seq": 85,
-          "androidVersionCode": 2157,
-          "swBuild": 193,
-          "sha256": "3ba8323e2882",
-          "sha256Full": "3ba8323e2882f6f4a7242117d485bc5f9289e41e98564be2c4c9518d381c8083",
-          "sizeMb": "12.84",
-          "updatedAt": "2026-12-19T05:56:31Z",
-          "notes": [
-            "96 kHz Chroma Auto-Chart, Ear Gym Slicer/Voice-Leading & Stem Isolator Precision",
-            "NaN/Inf Auto-Recovery Across .NAM/Worklet, Klon Cab IR Fix & Atomic TONE3000 Vault",
-            "Dual-Staff 4-Line Bass MusicXML, Vibrato Stop Guard & Shared Suite Hardening"
-          ]
-        },
         {
           "seq": 86,
           "androidVersionCode": 2158,
@@ -2082,37 +2085,46 @@
           "notes": [
             "Sync Track 49 LLAV/LLCL/LLMA SHM, StudioMeshAudio & Omnibox deep-links"
           ]
+        },
+        {
+          "seq": 135,
+          "androidVersionCode": 2220,
+          "swBuild": 244,
+          "sha256": "c6086270bcbd",
+          "sha256Full": "c6086270bcbd3c44f83f90abc3b6f15fbcd2b3b94cbd49dfd38b48ef5f582f17",
+          "sizeMb": "92.35",
+          "updatedAt": "2026-12-30T19:51:03Z",
+          "notes": [
+            "Living Rosewood 3D String Physics & Player-POV Ghost Hand — RMS standing-wave vibration, live YIN bend deflection, Digital Twin wood/inlays, AUDIENCE<->PLAYER_POV camera & Brass-Wireframe Master-Hand Ghost",
+            "Warm Conservatory 15-Min Desk & 17.45:1 AAA Vellum Score — 3m+7m+5m daily session builder, 5-Axis Skill Chronometer, 17.45:1 AAA engraved Vellum notation (0 SVG filters) & offline Day-1-vs-Today .WAV export",
+            "6-D Expressive Grader & Dual-Voice Percussive Fingerstyle — Live vibrato rate/depth, bend-release arc, ring/squeak, palm-mute T20, pinch nodes, melody-over-bass >=4 dB PIMA grader & body-percussion classifier",
+            "Flow-State 4-Tier Song Morpher & 30s Remedy Etudes — Seamless 85-92% accuracy tier adaptation across 4 song arrangements plus root-cause flub diagnosis compiling instant 100% IP-safe 30s remedy etudes",
+            "21-Keypoint RAM-Only Hand Vision & Sing-and-Play Memory — Zero-upload 21-keypoint skeleton w/ >35 deg wrist safety alert, dual-channel Sing-and-Play lyric/strum sync & progressive Vanishing Ink stage memory",
+            "120fps Eyewear POV Pick-Slant Coach & Open-Ear Chord GPS — RAM-only 720p@120fps top-down glasses POV grading DWPS/UWPS escapes & fret proximity, plus private open-ear LLCHORDGPS1_ chord/guide-tone whispers"
+          ]
         }
       ],
-      "releaseSeq": 134,
-      "androidVersionCode": 2219,
-      "swBuild": 243,
-      "updatedAt": "2026-12-30T14:18:57Z",
+      "releaseSeq": 135,
+      "androidVersionCode": 2220,
+      "swBuild": 244,
+      "updatedAt": "2026-12-30T19:51:03Z",
       "whatsNew": [
-        "Sync Track 49 LLAV/LLCL/LLMA SHM, StudioMeshAudio & Omnibox deep-links"
+        "Living Rosewood 3D String Physics & Player-POV Ghost Hand — RMS standing-wave vibration, live YIN bend deflection, Digital Twin wood/inlays, AUDIENCE<->PLAYER_POV camera & Brass-Wireframe Master-Hand Ghost",
+        "Warm Conservatory 15-Min Desk & 17.45:1 AAA Vellum Score — 3m+7m+5m daily session builder, 5-Axis Skill Chronometer, 17.45:1 AAA engraved Vellum notation (0 SVG filters) & offline Day-1-vs-Today .WAV export",
+        "6-D Expressive Grader & Dual-Voice Percussive Fingerstyle — Live vibrato rate/depth, bend-release arc, ring/squeak, palm-mute T20, pinch nodes, melody-over-bass >=4 dB PIMA grader & body-percussion classifier",
+        "Flow-State 4-Tier Song Morpher & 30s Remedy Etudes — Seamless 85-92% accuracy tier adaptation across 4 song arrangements plus root-cause flub diagnosis compiling instant 100% IP-safe 30s remedy etudes",
+        "21-Keypoint RAM-Only Hand Vision & Sing-and-Play Memory — Zero-upload 21-keypoint skeleton w/ >35 deg wrist safety alert, dual-channel Sing-and-Play lyric/strum sync & progressive Vanishing Ink stage memory",
+        "120fps Eyewear POV Pick-Slant Coach & Open-Ear Chord GPS — RAM-only 720p@120fps top-down glasses POV grading DWPS/UWPS escapes & fret proximity, plus private open-ear LLCHORDGPS1_ chord/guide-tone whispers"
       ],
-      "sha256Full": "29160cc4a207956131e7423194313df5d3254b1bb8c6d272216676d4ecac499c"
+      "sha256Full": "c6086270bcbd3c44f83f90abc3b6f15fbcd2b3b94cbd49dfd38b48ef5f582f17"
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "72ecf016b1fb",
-      "sizeMb": "13.56",
+      "sha256": "7a18bda4b26f",
+      "sizeMb": "13.63",
       "releaseHistory": [
-        {
-          "seq": 76,
-          "androidVersionCode": 2139,
-          "swBuild": 149,
-          "sha256": "5aff259ccd04",
-          "sha256Full": "5aff259ccd043a1a5ffe6a53fdaf31db56425a45ca79dfbcb796f5cd83d6dce2",
-          "sizeMb": "12.66",
-          "updatedAt": "2026-12-18T12:02:44Z",
-          "notes": [
-            "Reliable Setup Certificate afterprint Cleanup, Blob/AudioContext Teardown & Health Caps",
-            "Safe .llbundle Setlist Merging, Cold-Boot Vault Guards & SW 5xx Offline Fallback"
-          ]
-        },
         {
           "seq": 77,
           "androidVersionCode": 2140,
@@ -2734,16 +2746,36 @@
           "notes": [
             "Sync Track 49 LLAV/LLCL/LLMA SHM, StudioMeshAudio & Omnibox deep-links"
           ]
+        },
+        {
+          "seq": 126,
+          "androidVersionCode": 2203,
+          "swBuild": 199,
+          "sha256": "7a18bda4b26f",
+          "sha256Full": "7a18bda4b26f5e901b5bbc4c11c4250287e0f2ec9f5163b9bed5afb079f8ef3a",
+          "sizeMb": "13.63",
+          "updatedAt": "2026-12-30T19:51:03Z",
+          "notes": [
+            "2.5D Headstock Peg Mirror & Pluck-Attack Chirp Decomposer — 8 headstock silhouettes w/ CW/CCW torque arcs & nut stick-slip/backlash alerts, plus +0.086c live-HW pluck-chirp split driving OPTICAL_DISC & SPIRIT_BUBBLE",
+            "Whole-Neck 8-Pt Intonation Isobar & 1–10H Harmonic Orrery — 4-cause F0..F19 least-squares intonation fit + F3<->F15 sweetener & LLBRIDGE2_ token, plus 1-10H Orrery classifying fret-dent splits & magnetic pull",
+            "1-Strum Mystery Tuning + Capo Finder & Hysteresis Bench — 70-tuning + Capo 0..12 clamp-pull identifier, Chord Harmonium beat-Hz scope, 3-step Return-to-Zero nut/saddle/trem caliper bench & drift forecaster",
+            "Vibrato-Center, 153 dB Comb-Notch Drone & 0.022 Hz A4 Match — Zero-error +/-35c vibrato center, pp->ff blow compass, 5/7-limit Just beacons, self-cancelling drone, Silent-Tune relay, A4 matcher & STAGE_CHEVRON",
+            "Eyes-Free Spatial Binaural Tuning & Spoken Intonation Coach — <=-12 dBFS Left/Right temple spirit-level pulse converging to a +/-0.1c emerald lock chime, paired w/ spoken saddle-screw & truss-rod directions"
+          ]
         }
       ],
-      "releaseSeq": 125,
-      "androidVersionCode": 2202,
-      "swBuild": 198,
-      "updatedAt": "2026-12-30T14:18:57Z",
+      "releaseSeq": 126,
+      "androidVersionCode": 2203,
+      "swBuild": 199,
+      "updatedAt": "2026-12-30T19:51:03Z",
       "whatsNew": [
-        "Sync Track 49 LLAV/LLCL/LLMA SHM, StudioMeshAudio & Omnibox deep-links"
+        "2.5D Headstock Peg Mirror & Pluck-Attack Chirp Decomposer — 8 headstock silhouettes w/ CW/CCW torque arcs & nut stick-slip/backlash alerts, plus +0.086c live-HW pluck-chirp split driving OPTICAL_DISC & SPIRIT_BUBBLE",
+        "Whole-Neck 8-Pt Intonation Isobar & 1–10H Harmonic Orrery — 4-cause F0..F19 least-squares intonation fit + F3<->F15 sweetener & LLBRIDGE2_ token, plus 1-10H Orrery classifying fret-dent splits & magnetic pull",
+        "1-Strum Mystery Tuning + Capo Finder & Hysteresis Bench — 70-tuning + Capo 0..12 clamp-pull identifier, Chord Harmonium beat-Hz scope, 3-step Return-to-Zero nut/saddle/trem caliper bench & drift forecaster",
+        "Vibrato-Center, 153 dB Comb-Notch Drone & 0.022 Hz A4 Match — Zero-error +/-35c vibrato center, pp->ff blow compass, 5/7-limit Just beacons, self-cancelling drone, Silent-Tune relay, A4 matcher & STAGE_CHEVRON",
+        "Eyes-Free Spatial Binaural Tuning & Spoken Intonation Coach — <=-12 dBFS Left/Right temple spirit-level pulse converging to a +/-0.1c emerald lock chime, paired w/ spoken saddle-screw & truss-rod directions"
       ],
-      "sha256Full": "72ecf016b1fb318ac60bd68c0c54772af07bd1f672cf8f2edf5cf3dceb376b55"
+      "sha256Full": "7a18bda4b26f5e901b5bbc4c11c4250287e0f2ec9f5163b9bed5afb079f8ef3a"
     },
     "EARFORGE": {
       "version": "1.1.0",
@@ -2752,9 +2784,9 @@
       "retiredNote": "EarForge now lives inside FretForge as the Ear Gym.",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "29160cc4a207",
-      "sha256Full": "29160cc4a207956131e7423194313df5d3254b1bb8c6d272216676d4ecac499c",
-      "sizeMb": "92.27",
+      "sha256": "c6086270bcbd",
+      "sha256Full": "c6086270bcbd3c44f83f90abc3b6f15fbcd2b3b94cbd49dfd38b48ef5f582f17",
+      "sizeMb": "92.35",
       "releaseHistory": [
         {
           "seq": 1,
@@ -3272,28 +3304,21 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "aa3d504d6552",
-      "sizeMb": "95.21",
-      "releaseSeq": 88,
-      "androidVersionCode": 2107,
-      "swBuild": 91,
-      "updatedAt": "2026-12-30T14:18:57Z",
+      "sha256": "ed99a2757c6a",
+      "sizeMb": "95.36",
+      "releaseSeq": 89,
+      "androidVersionCode": 2108,
+      "swBuild": 92,
+      "updatedAt": "2026-12-30T19:51:03Z",
       "whatsNew": [
-        "Mirror Track 49 LLAV <3ms direct-link, LLCL scrying strip & StudioMesh room-mic puck"
+        "Spectral Glass & Scalpel STFT Surgery — Direct-on-Arrange per-clip spectral patch editing, harmonic comb selection, inpainting & -150.5 dB 2D Wiener HPSS Transient/Tonal split w/ 1-step Undo",
+        "2.5D Acoustic Stage Floorplan & Pocket DNA Groove — Zero-alloc Thiran ToF multi-mic room bleed across 4 rooms & 3 polar patterns, auto-phase lock & Groove DNA extraction/transfer across audio & MIDI",
+        "SHA-256 Git-Style Mix Branches & Offline Client Review — Sub-2 ms zero-copy content-addressed mix branching, visual track diff/cherry-pick & 0-CDN self-contained HTML review w/ timestamped marker import",
+        "ForgeTune Studio Pro & Composer Counterpoint — YIN Step-4 vocal/guitar phrase sculptor, physiological L/R doubler, 6 expression maps, Euclidean/ratchet operators & 4-part chord-track voice-leading",
+        "Film/Game Scoring & FORGE_MASTER_AI Album Deck — Scene-cut hitpoints, <=0.5f tempo solver, 3-beep ADR, -27 LKFS dialog meter, game vertical remix, DDP/ISRC sequence, vinyl guard & CUDA mastering",
+        "Hands-Free Smart-Glasses DAW Take Producer — Temple-tap & spoken KEEP_TAKE / RETRY_PUNCH / DROP_MARKER comping synced w/ pure-#000000 /glasses-hud punch bars & A2DP anti-HFP studio audio lock"
       ],
       "releaseHistory": [
-        {
-          "seq": 39,
-          "androidVersionCode": 2046,
-          "swBuild": 41,
-          "sha256": "23d4a434cfc4",
-          "sha256Full": "23d4a434cfc406480a17baf749c956bc337dbf0d855c147d580fff25287f226a",
-          "sizeMb": "14.15",
-          "updatedAt": "2026-12-19T23:09:26Z",
-          "notes": [
-            "192 kHz Engine/PDC Invariance, External VST3/CLAP Round-Trip & Lazy Boot"
-          ]
-        },
         {
           "seq": 40,
           "androidVersionCode": 2047,
@@ -3965,9 +3990,26 @@
           "notes": [
             "Mirror Track 49 LLAV <3ms direct-link, LLCL scrying strip & StudioMesh room-mic puck"
           ]
+        },
+        {
+          "seq": 89,
+          "androidVersionCode": 2108,
+          "swBuild": 92,
+          "sha256": "ed99a2757c6a",
+          "sha256Full": "ed99a2757c6a92fe07c76890fffa704643a5b3ccb91cd32b409e97529bd40b91",
+          "sizeMb": "95.36",
+          "updatedAt": "2026-12-30T19:51:03Z",
+          "notes": [
+            "Spectral Glass & Scalpel STFT Surgery — Direct-on-Arrange per-clip spectral patch editing, harmonic comb selection, inpainting & -150.5 dB 2D Wiener HPSS Transient/Tonal split w/ 1-step Undo",
+            "2.5D Acoustic Stage Floorplan & Pocket DNA Groove — Zero-alloc Thiran ToF multi-mic room bleed across 4 rooms & 3 polar patterns, auto-phase lock & Groove DNA extraction/transfer across audio & MIDI",
+            "SHA-256 Git-Style Mix Branches & Offline Client Review — Sub-2 ms zero-copy content-addressed mix branching, visual track diff/cherry-pick & 0-CDN self-contained HTML review w/ timestamped marker import",
+            "ForgeTune Studio Pro & Composer Counterpoint — YIN Step-4 vocal/guitar phrase sculptor, physiological L/R doubler, 6 expression maps, Euclidean/ratchet operators & 4-part chord-track voice-leading",
+            "Film/Game Scoring & FORGE_MASTER_AI Album Deck — Scene-cut hitpoints, <=0.5f tempo solver, 3-beep ADR, -27 LKFS dialog meter, game vertical remix, DDP/ISRC sequence, vinyl guard & CUDA mastering",
+            "Hands-Free Smart-Glasses DAW Take Producer — Temple-tap & spoken KEEP_TAKE / RETRY_PUNCH / DROP_MARKER comping synced w/ pure-#000000 /glasses-hud punch bars & A2DP anti-HFP studio audio lock"
+          ]
         }
       ],
-      "sha256Full": "aa3d504d65522dc57ef85d077181edcbffd1921451adbc516830e7eda7ddb732"
+      "sha256Full": "ed99a2757c6a92fe07c76890fffa704643a5b3ccb91cd32b409e97529bd40b91"
     },
     "SOUNDFORGE_EQ": {
       "version": "1.0.0",
@@ -3976,8 +4018,8 @@
       "retiredNote": "SoundForge EQ has been rebranded to LuthierEQ (/luthiereq/).",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierEQ-v1.0.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#luthiereq",
-      "sha256": "5781bff7cc93",
-      "sizeMb": "3.58",
+      "sha256": "cd97eb76fbc9",
+      "sizeMb": "3.67",
       "releaseSeq": 1,
       "androidVersionCode": 1,
       "swBuild": 2,
@@ -4003,22 +4045,24 @@
           ]
         }
       ],
-      "sha256Full": "5781bff7cc932ff92991bc7b6a76b8657b3881b140b708f1aec18d5839404c5e"
+      "sha256Full": "cd97eb76fbc9b57ae9c2e77a32901ebf754811dbef78132058ff2a9220c4d5b7"
     },
     "LUTHIER_EQ": {
       "version": "1.0.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierEQ-v1.0.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#luthiereq",
-      "sha256": "5781bff7cc93",
-      "sizeMb": "3.58",
-      "releaseSeq": 20,
-      "androidVersionCode": 18,
-      "swBuild": 22,
-      "updatedAt": "2026-12-30T12:10:08Z",
+      "sha256": "cd97eb76fbc9",
+      "sizeMb": "3.67",
+      "releaseSeq": 21,
+      "androidVersionCode": 19,
+      "swBuild": 23,
+      "updatedAt": "2026-12-30T19:51:03Z",
       "whatsNew": [
-        "Shipped Studio Ears (sf-studio-ears.js): 90-second Levitt 2-Down/1-Up L/R ear-canal warble matcher (63 Hz-8 kHz, +-6 dB) and Pad/Glasses Seal-Leak sub-bass probe & restoration shelf",
-        "Added exact ISO 226:2023 Equal-Loudness Morph (0.000 dB unity at 83 dB Studio Ref, smooth Night Mix 65 dB & -20 dB Dim compensation across 44.1-192 kHz with 0 RT allocations) and NIOSH 85 dBA / 3 dB dose meter",
-        "Mounted Grace-Class Brass Twin-Ear Radar (#sf-studio-ears-card), native calibration dialog, and live LLMON2_ Control Room & Ear Gym beam"
+        "Zero-Alloc 15-Band Dynamic EQ, LINEAR_PHASE_4096 & LUFS Lock — Per-band +/-12 dB Dynamic EQ, STEREO/MID/SIDE/L/R routing, MIN/NATURAL/LINEAR_PHASE_4096 (-240 dB flat null), -55 LUFS Auto-Gain Lock & Solo Loupe",
+        "3D Binaural Control Room, Sub-Bass Synth & 24-Bark Tamer — 30 deg ITD/ILD + 4 room stages & <120 Hz Bass Mono, 40-65 Hz 2H/3H sub-bass synth, -157 dB unity-null Harshness Tamer, ridge pins & 15-band matcher",
+        "RAM-Only <=85 dBA Ambient Shield & 0–8 ms Cabin Calibrator — Zero-storage 8-octave ERB ambient masking compensator w/ -18 dB voice auto-dim, plus 12 car presets, Thiran time-alignment & 15s headrest chirp test",
+        "True-Peak De-Clipper, Bakelite Color & Float32 .WAV / LLEQ2_ — 128-smp Hermite de-clipper, Codec Air, 2x OS Tape/Nickel/Triode color, 44.1-96 kHz Float32 .WAV IR compiler, APO/PipeWire/Qudelix & Reed-Solomon QR",
+        "Night Cinema Governor, Tinnitus Notch & 410 AutoEQ (+8 Eyewear) — 120 Hz LR2 late-night dialog protector, 1 Hz TMNMT tinnitus notch & 8 open-ear smart-glasses AutoEQ profiles w/ 115 Hz temple HPF & spill contour"
       ],
       "releaseHistory": [
         {
@@ -4276,42 +4320,44 @@
             "Added exact ISO 226:2023 Equal-Loudness Morph (0.000 dB unity at 83 dB Studio Ref, smooth Night Mix 65 dB & -20 dB Dim compensation across 44.1-192 kHz with 0 RT allocations) and NIOSH 85 dBA / 3 dB dose meter",
             "Mounted Grace-Class Brass Twin-Ear Radar (#sf-studio-ears-card), native calibration dialog, and live LLMON2_ Control Room & Ear Gym beam"
           ]
+        },
+        {
+          "seq": 21,
+          "androidVersionCode": 19,
+          "swBuild": 23,
+          "sha256": "cd97eb76fbc9",
+          "sha256Full": "cd97eb76fbc9b57ae9c2e77a32901ebf754811dbef78132058ff2a9220c4d5b7",
+          "sizeMb": "3.67",
+          "updatedAt": "2026-12-30T19:51:03Z",
+          "notes": [
+            "Zero-Alloc 15-Band Dynamic EQ, LINEAR_PHASE_4096 & LUFS Lock — Per-band +/-12 dB Dynamic EQ, STEREO/MID/SIDE/L/R routing, MIN/NATURAL/LINEAR_PHASE_4096 (-240 dB flat null), -55 LUFS Auto-Gain Lock & Solo Loupe",
+            "3D Binaural Control Room, Sub-Bass Synth & 24-Bark Tamer — 30 deg ITD/ILD + 4 room stages & <120 Hz Bass Mono, 40-65 Hz 2H/3H sub-bass synth, -157 dB unity-null Harshness Tamer, ridge pins & 15-band matcher",
+            "RAM-Only <=85 dBA Ambient Shield & 0–8 ms Cabin Calibrator — Zero-storage 8-octave ERB ambient masking compensator w/ -18 dB voice auto-dim, plus 12 car presets, Thiran time-alignment & 15s headrest chirp test",
+            "True-Peak De-Clipper, Bakelite Color & Float32 .WAV / LLEQ2_ — 128-smp Hermite de-clipper, Codec Air, 2x OS Tape/Nickel/Triode color, 44.1-96 kHz Float32 .WAV IR compiler, APO/PipeWire/Qudelix & Reed-Solomon QR",
+            "Night Cinema Governor, Tinnitus Notch & 410 AutoEQ (+8 Eyewear) — 120 Hz LR2 late-night dialog protector, 1 Hz TMNMT tinnitus notch & 8 open-ear smart-glasses AutoEQ profiles w/ 115 Hz temple HPF & spill contour"
+          ]
         }
       ],
-      "sha256Full": "5781bff7cc932ff92991bc7b6a76b8657b3881b140b708f1aec18d5839404c5e"
+      "sha256Full": "cd97eb76fbc9b57ae9c2e77a32901ebf754811dbef78132058ff2a9220c4d5b7"
     }
   },
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 122,
+      "seq": 123,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "7918d5427a5a",
-      "sizeMb": "114.80",
-      "updatedAt": "2026-12-30T14:18:57Z",
+      "sha256": "e2ff9e6fcf4f",
+      "sizeMb": "115.30",
+      "updatedAt": "2026-12-30T19:51:03Z",
       "notes": [
-        "Mirror Track 49 LLAV <3ms direct-link, LLCL scrying strip & StudioMesh room-mic puck",
-        "Sync Track 49 LLAV/LLCL/LLMA SHM, StudioMeshAudio & Omnibox deep-links",
-        "Ship Track 49 Steinberg ARA 2.0, 32-slot LLCL Console Link, LLAV <3ms & 2-out beltpack",
-        "Ship Track 49 <3ms LLAV direct-link, <8ms Pocket IEM beltpack & satellite room-mic"
+        "Universal 33-model 4-class AI Smart-Glasses Bridge (/glasses-hud pure-#000000 optical HUD, Electron secondary USB-C spatial window, StudioMesh :8443 PIN relay & A2DP anti-HFP studio audio guard)",
+        "Flagship DAW Frontier (Tracks 50–57 & 104A): Spectral Glass STFT/HPSS surgery, 0-alloc Stage Floorplan mic-bleed, Pocket DNA groove, SHA-256 Mix Branches, FORGE_MASTER_AI CUDA & hands-free take comping",
+        "ToneForge & ASIO Sidecar Frontier (Tracks 58–65 & 103A): Pick/Vol loading, 3D Open-Back Quad Cab, Poly String Morph, Boutique Stomps, W/D/W & 4CM ASIO loop, Capture V3 condSize=16 & POV knob logger",
+        "GuitarForge & FretForge Frontier (Tracks 66–81 & 101–102): 24-station Neck FEA, 5-station G2 STEP lofter, Cavity PCB/Faraday ERC, 3D standing-wave Rosewood highway & 120fps RAM-only POV pick-slant",
+        "Precision Strobe & LuthierEQ Frontier (Tracks 82–100): Pluck-chirp decomposer (+0.086c HW), 8-pt Neck Isobar, 1-10H Orrery, Eyes-Free binaural tuning, LINEAR_PHASE_4096 EQ & 410 AutoEQ profiles (+8 eyewear)"
       ],
       "releaseHistory": [
-        {
-          "seq": 73,
-          "version": "1.1.0",
-          "sha256": "787e49cbccfc",
-          "sha256Full": "787e49cbccfc6adeb86e6e77a99abadfd4e4cae52573386040780c3f4252e960",
-          "sizeMb": "93.08",
-          "updatedAt": "2026-12-19T12:57:28Z",
-          "notes": [
-            "GuitarForge: Unblocked Desktop/LAN store-release.config.json for clean offline SW precache across all 5 apps, centered REAR_ONLY_MIRRORED 1:1 tiles, & made Cab/Voicing IRs + Wood Tap Q sample-rate invariant.",
-            "ToneForge: Restored live mute-tuner & JamLink pitch telemetry + Bass E1/8-str F#1 YIN lock (44.1–192 kHz), sample-rate invariant C++/TONE3000 Cab IRs, & 96/192 kHz HexaForge/Stem/TAB/Mix/Spectrum DSP.",
-            "FretForge: Fixed NAM Cab IR highpass & 96 kHz tilt, scaled Live Amp Worklet & non-48 kHz Native OS/TONE3000 Cab IRs, and fixed Ear Gym mic buffer/onset/fingerprint/Cab IR & 96/192 kHz Stem Isolator.",
-            "Precision Strobe: Scaled Poly Strum ring buffer, Hann sideband guard, & SR-switch reset for Low E2/A2 lock at 96/192 kHz, plus sample-rate invariant Chladni Tap Q & C++/Trilogy IR headers.",
-            "LLabsSTUDIO: Synced all ToneForge Pass-17 live mute-tuner, C++/TONE3000 Cab IR (incl. non-48 kHz Native OS boot), HexaForge Poly-MIDI, Stem Isolator, TAB Forge, Mix Guard, & Master Spectrum DSP fixes."
-          ]
-        },
         {
           "seq": 74,
           "version": "1.1.0",
@@ -5025,13 +5071,28 @@
             "Ship Track 49 Steinberg ARA 2.0, 32-slot LLCL Console Link, LLAV <3ms & 2-out beltpack",
             "Ship Track 49 <3ms LLAV direct-link, <8ms Pocket IEM beltpack & satellite room-mic"
           ]
+        },
+        {
+          "seq": 123,
+          "version": "1.1.0",
+          "sha256": "e2ff9e6fcf4f",
+          "sha256Full": "e2ff9e6fcf4f1f865e3dfc0ec190cdb62d0931ee7ba50a3df91d65febb4acc02",
+          "sizeMb": "115.30",
+          "updatedAt": "2026-12-30T19:51:03Z",
+          "notes": [
+            "Universal 33-model 4-class AI Smart-Glasses Bridge (/glasses-hud pure-#000000 optical HUD, Electron secondary USB-C spatial window, StudioMesh :8443 PIN relay & A2DP anti-HFP studio audio guard)",
+            "Flagship DAW Frontier (Tracks 50–57 & 104A): Spectral Glass STFT/HPSS surgery, 0-alloc Stage Floorplan mic-bleed, Pocket DNA groove, SHA-256 Mix Branches, FORGE_MASTER_AI CUDA & hands-free take comping",
+            "ToneForge & ASIO Sidecar Frontier (Tracks 58–65 & 103A): Pick/Vol loading, 3D Open-Back Quad Cab, Poly String Morph, Boutique Stomps, W/D/W & 4CM ASIO loop, Capture V3 condSize=16 & POV knob logger",
+            "GuitarForge & FretForge Frontier (Tracks 66–81 & 101–102): 24-station Neck FEA, 5-station G2 STEP lofter, Cavity PCB/Faraday ERC, 3D standing-wave Rosewood highway & 120fps RAM-only POV pick-slant",
+            "Precision Strobe & LuthierEQ Frontier (Tracks 82–100): Pluck-chirp decomposer (+0.086c HW), 8-pt Neck Isobar, 1-10H Orrery, Eyes-Free binaural tuning, LINEAR_PHASE_4096 EQ & 410 AutoEQ profiles (+8 eyewear)"
+          ]
         }
       ],
-      "sha256Full": "7918d5427a5a29186f69494249716309a4d5bc33f7e675eb0474cfa4b8e49caa"
+      "sha256Full": "e2ff9e6fcf4f1f865e3dfc0ec190cdb62d0931ee7ba50a3df91d65febb4acc02"
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-30T14:18:58Z",
+    "updatedAt": "2026-12-30T19:51:05Z",
     "releaseWindow": "Up to Date — All Verified Changes Published",
     "highlightsTitle": "All verified updates are live in the current published Suite wave.",
     "summary": "No unbuilt staged updates pending.",
@@ -5044,10 +5105,10 @@
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "b9d3096eff61",
-      "sha256Full": "b9d3096eff61906d6d667813a202e7ffe13c39ce0fd3ba24300fd02af0c5b44c",
+      "sha256": "048f850e38ac",
+      "sha256Full": "048f850e38ac4c97037e09306484015df8a2c01aa395bc884d20d63ce9a2d43f",
       "sizeMb": "1.41",
-      "updatedAt": "2026-12-30T14:18:57Z"
+      "updatedAt": "2026-12-30T19:51:03Z"
     },
     "mac": {
       "version": "2.1.0",
