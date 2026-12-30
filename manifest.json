@@ -1,28 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-29T22:12:27Z",
+  "updatedAt": "2026-12-30T00:08:21Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "212ab5e39884",
-      "sizeMb": "13.57",
+      "sha256": "e9e20ee7d1d3",
+      "sizeMb": "13.59",
       "releaseHistory": [
-        {
-          "seq": 96,
-          "androidVersionCode": 2209,
-          "swBuild": 882,
-          "sha256": "109bdcd72811",
-          "sha256Full": "109bdcd72811274d319edc38ed4019ed90297af68aa6abdf2155e7a430900220",
-          "sizeMb": "9.22",
-          "updatedAt": "2026-12-18T12:02:44Z",
-          "notes": [
-            "Widebody Lean Undo Snapshots, Single-rAF AR BenchLab & Spatial-Grid Tiler",
-            "Desktop/Phone Mode Drawer Unlock, .llbundle MERGE_SAFE & Offline SW 5xx Fallback"
-          ]
-        },
         {
           "seq": 97,
           "androidVersionCode": 2210,
@@ -685,39 +672,38 @@
             "Physical CAD-to-Sound Live Pickup Drag & Slant Audition (Track 40A)",
             "2.5D Enclosure Skin Designer & 1-Click LLPEDAL2_ Stompbox Handoff (Track 40B)"
           ]
+        },
+        {
+          "seq": 146,
+          "androidVersionCode": 2262,
+          "swBuild": 933,
+          "sha256": "e9e20ee7d1d3",
+          "sha256Full": "e9e20ee7d1d3f7061738f0badda7879efcb42631cd9428a25460f1aee042476a",
+          "sizeMb": "13.59",
+          "updatedAt": "2026-12-30T00:08:21Z",
+          "notes": [
+            "AmpForge Custom Shop Topologies, 16 Mod Kits, LLAMP2_ Codec & Solderable Mod Delta BOM (Track 42C)",
+            "Obsidian MOSFET HP/LP Schematic, 16 Pedal Mod Kits & /modshop Omnibox (Track 42C)"
+          ]
         }
       ],
-      "releaseSeq": 145,
-      "androidVersionCode": 2260,
-      "swBuild": 932,
-      "updatedAt": "2026-12-29T22:12:27Z",
+      "releaseSeq": 146,
+      "androidVersionCode": 2262,
+      "swBuild": 933,
+      "updatedAt": "2026-12-30T00:08:21Z",
       "whatsNew": [
-        "Physical CAD-to-Sound Live Pickup Drag & Slant Audition (Track 40A)",
-        "2.5D Enclosure Skin Designer & 1-Click LLPEDAL2_ Stompbox Handoff (Track 40B)"
+        "AmpForge Custom Shop Topologies, 16 Mod Kits, LLAMP2_ Codec & Solderable Mod Delta BOM (Track 42C)",
+        "Obsidian MOSFET HP/LP Schematic, 16 Pedal Mod Kits & /modshop Omnibox (Track 42C)"
       ],
-      "sha256Full": "212ab5e398842aeb5ce5012eea5993aab9e6c2dfe428a0ef4dbcd04b3294cab3"
+      "sha256Full": "e9e20ee7d1d3f7061738f0badda7879efcb42631cd9428a25460f1aee042476a"
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "0c8fe997e9a8",
-      "sizeMb": "94.17",
+      "sha256": "0df0d60a1a8a",
+      "sizeMb": "94.22",
       "releaseHistory": [
-        {
-          "seq": 80,
-          "androidVersionCode": 2130,
-          "swBuild": 583,
-          "sha256": "5d2e48ac36a1",
-          "sha256Full": "5d2e48ac36a1234ca424a7988ed5e573ccd8d1369fa988d9dc511dcd76b75ec3",
-          "sizeMb": "13.28",
-          "updatedAt": "2026-12-18T19:01:29Z",
-          "notes": [
-            "Tactile Pro Console, Deep DSP Drawer & Real Power-Amp/Bright-Cap Physics",
-            "Daylight Vellum Contrast, Narrow Popover Clamp & Focused/Pro/Advanced Guided Tours",
-            "RFC 8628 AbortController & Mobile Full-Page OAuth Redirect Recovery"
-          ]
-        },
         {
           "seq": 81,
           "androidVersionCode": 2131,
@@ -1406,40 +1392,38 @@
             "Custom-Skinned 2.5D PedalForge SPICE Stompbox Live on Pedalboard (Track 40B)",
             "FORGE_HARMONY (#18), FORGE_TRIGGER (#19), 7.1.4 Spatial Sphere & Pro Console Wrapper (Tracks 37-39)"
           ]
+        },
+        {
+          "seq": 130,
+          "androidVersionCode": 2189,
+          "swBuild": 634,
+          "sha256": "0df0d60a1a8a",
+          "sha256Full": "0df0d60a1a8a4362704a0dfbb05a341303319b7f2ac68e8163e6df1a82fba674",
+          "sizeMb": "94.22",
+          "updatedAt": "2026-12-30T00:08:21Z",
+          "notes": [
+            "Modder's Custom Shop: 16 Amp & 16 DK-SPICE Pedal Circuit Mod Kits (/modshop, Tracks 42A-B)",
+            "Euro-101 Blue/Red/Plex, Regent-35 6L6 Class-A & Obsidian MOSFET HP/LP Drive (Tracks 42A-B)"
+          ]
         }
       ],
-      "releaseSeq": 129,
-      "androidVersionCode": 2186,
-      "swBuild": 633,
-      "updatedAt": "2026-12-29T22:12:27Z",
+      "releaseSeq": 130,
+      "androidVersionCode": 2189,
+      "swBuild": 634,
+      "updatedAt": "2026-12-30T00:08:21Z",
       "whatsNew": [
-        "4-Stage Intent Ribbon & Instant-Audition Visual Gear Vault (Track 36A)",
-        "Custom-Skinned 2.5D PedalForge SPICE Stompbox Live on Pedalboard (Track 40B)",
-        "FORGE_HARMONY (#18), FORGE_TRIGGER (#19), 7.1.4 Spatial Sphere & Pro Console Wrapper (Tracks 37-39)"
+        "Modder's Custom Shop: 16 Amp & 16 DK-SPICE Pedal Circuit Mod Kits (/modshop, Tracks 42A-B)",
+        "Euro-101 Blue/Red/Plex, Regent-35 6L6 Class-A & Obsidian MOSFET HP/LP Drive (Tracks 42A-B)"
       ],
-      "sha256Full": "0c8fe997e9a8322a1e6d11f138c06b5518b74639ffe0610553f19ba8ebaa82c2"
+      "sha256Full": "0df0d60a1a8a4362704a0dfbb05a341303319b7f2ac68e8163e6df1a82fba674"
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "8c6aab6a47ff",
+      "sha256": "58c4b88cd2e5",
       "sizeMb": "92.24",
       "releaseHistory": [
-        {
-          "seq": 79,
-          "androidVersionCode": 2150,
-          "swBuild": 187,
-          "sha256": "7d0aea614a42",
-          "sha256Full": "7d0aea614a42570dfd9b9aab3d9cbf48b79ab4e4ce2eead049d69999508b7f30",
-          "sizeMb": "12.78",
-          "updatedAt": "2026-12-18T07:00:58Z",
-          "notes": [
-            "Android/Desktop background-release mic recovery & Ear Gym boot resilience",
-            "MusicXML <grace/> timing, Phase 6D chord regex, P-i-m-a tokens, CAGED & 8-str heatmap",
-            "GP5 drum/zip-bomb fixes, #LLHUM1_/#LLJAM1_ hydration & Suite XSS/Pro hardening — Synced all shared Pass-10 security, Store Pro entitlement, GP5/MIDI/Drum parser, and P2P/vault XSS fixes across FretForge."
-          ]
-        },
         {
           "seq": 80,
           "androidVersionCode": 2151,
@@ -2089,36 +2073,36 @@
           "notes": [
             "Live AI Trading-4s Motif Jam Partner & 1-Tap Steal-That-Lick 3D Highway Handoff (Track 41A)"
           ]
+        },
+        {
+          "seq": 129,
+          "androidVersionCode": 2211,
+          "swBuild": 238,
+          "sha256": "58c4b88cd2e5",
+          "sha256Full": "58c4b88cd2e5c34b9e61925f5ffa8b28c1aa9732fa058372daab00e3094ae77c",
+          "sizeMb": "92.24",
+          "updatedAt": "2026-12-30T00:08:21Z",
+          "notes": [
+            "Cross-Suite /modshop & /ampmods Omnibox Commands & LLAMP2_/LLMOD1_ Hydration Parity (Track 42C)"
+          ]
         }
       ],
-      "releaseSeq": 128,
-      "androidVersionCode": 2208,
-      "swBuild": 237,
-      "updatedAt": "2026-12-29T22:12:27Z",
+      "releaseSeq": 129,
+      "androidVersionCode": 2211,
+      "swBuild": 238,
+      "updatedAt": "2026-12-30T00:08:21Z",
       "whatsNew": [
-        "Live AI Trading-4s Motif Jam Partner & 1-Tap Steal-That-Lick 3D Highway Handoff (Track 41A)"
+        "Cross-Suite /modshop & /ampmods Omnibox Commands & LLAMP2_/LLMOD1_ Hydration Parity (Track 42C)"
       ],
-      "sha256Full": "8c6aab6a47ff9f38e8ac5a9271c5377298f470f6f2379591647cf6b27c7b299c"
+      "sha256Full": "58c4b88cd2e5c34b9e61925f5ffa8b28c1aa9732fa058372daab00e3094ae77c"
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "87e7336f3c3a",
+      "sha256": "14f5b419efe6",
       "sizeMb": "13.54",
       "releaseHistory": [
-        {
-          "seq": 70,
-          "androidVersionCode": 2133,
-          "swBuild": 143,
-          "sha256": "b4b6f8d6fb11",
-          "sha256Full": "b4b6f8d6fb11c97b7bbf3ef2d8841292622693ca8eca63bce1c5bcd64fc43550",
-          "sizeMb": "12.60",
-          "updatedAt": "2026-12-17T14:36:34Z",
-          "notes": [
-            "Android Stereo AAudio USB-C Input-2, Persistent Sweeteners, Chromatic Offsets & Seamless Reference Tone"
-          ]
-        },
         {
           "seq": 71,
           "androidVersionCode": 2134,
@@ -2744,16 +2728,28 @@
           "notes": [
             "19-Tile 2.5D Micro-PBR Hardware Kit & LLVC1_ Physical Pickup Geometry Parity (Tracks 40A-B)"
           ]
+        },
+        {
+          "seq": 120,
+          "androidVersionCode": 2194,
+          "swBuild": 193,
+          "sha256": "14f5b419efe6",
+          "sha256Full": "14f5b419efe662fd34f475dcab5f2f4754648e01e2952085cb08b576fb21da07",
+          "sizeMb": "13.54",
+          "updatedAt": "2026-12-30T00:08:21Z",
+          "notes": [
+            "Cross-Suite /modshop & /ampmods Omnibox Commands & LLAMP2_/LLMOD1_ Hydration Parity (Track 42C)"
+          ]
         }
       ],
-      "releaseSeq": 119,
-      "androidVersionCode": 2191,
-      "swBuild": 192,
-      "updatedAt": "2026-12-29T22:12:27Z",
+      "releaseSeq": 120,
+      "androidVersionCode": 2194,
+      "swBuild": 193,
+      "updatedAt": "2026-12-30T00:08:21Z",
       "whatsNew": [
-        "19-Tile 2.5D Micro-PBR Hardware Kit & LLVC1_ Physical Pickup Geometry Parity (Tracks 40A-B)"
+        "Cross-Suite /modshop & /ampmods Omnibox Commands & LLAMP2_/LLMOD1_ Hydration Parity (Track 42C)"
       ],
-      "sha256Full": "87e7336f3c3a29b0541d49e979594dd02fb5d9cd9a9be129fc7ed0b3510466d9"
+      "sha256Full": "14f5b419efe662fd34f475dcab5f2f4754648e01e2952085cb08b576fb21da07"
     },
     "EARFORGE": {
       "version": "1.1.0",
@@ -2762,8 +2758,8 @@
       "retiredNote": "EarForge now lives inside FretForge as the Ear Gym.",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "8c6aab6a47ff",
-      "sha256Full": "8c6aab6a47ff9f38e8ac5a9271c5377298f470f6f2379591647cf6b27c7b299c",
+      "sha256": "58c4b88cd2e5",
+      "sha256Full": "58c4b88cd2e5c34b9e61925f5ffa8b28c1aa9732fa058372daab00e3094ae77c",
       "sizeMb": "92.24",
       "releaseHistory": [
         {
@@ -3282,30 +3278,16 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "e5730f65fa26",
-      "sizeMb": "94.99",
-      "releaseSeq": 82,
-      "androidVersionCode": 2096,
-      "swBuild": 85,
-      "updatedAt": "2026-12-29T22:12:27Z",
+      "sha256": "fe731fdd90c1",
+      "sizeMb": "95.04",
+      "releaseSeq": 83,
+      "androidVersionCode": 2099,
+      "swBuild": 86,
+      "updatedAt": "2026-12-30T00:08:21Z",
       "whatsNew": [
-        "Global Chord Track, Draggable Song Section Arranger & 1-Click Smart Auto-Comper (Tracks 36B, 37A)",
-        "True 7.1.4 HRTF Spatial Dome, ADM BWF Master Exporter & Control Room Translation Matrix (Track 38)",
-        "Universal 36px Pro Console Wrapper, FORGE_HARMONY (#18) & FORGE_TRIGGER (#19) (Tracks 37B-C, 39A)"
+        "Lazy Modder's Custom Shop, Boutique Amp/Pedal Topologies & LLMOD1_/LLAMP2_ Sync (Track 42)"
       ],
       "releaseHistory": [
-        {
-          "seq": 33,
-          "androidVersionCode": 2039,
-          "swBuild": 35,
-          "sha256": "d36642fcedf1",
-          "sha256Full": "d36642fcedf1859bb19530b67c1e78fa34606f7125fd035ff7a3d9ec01ba04fc",
-          "sizeMb": "14.10",
-          "updatedAt": "2026-12-18T19:01:29Z",
-          "notes": [
-            "Piano Roll WebMIDI/+Clip Fix, Video Blob Cleanup, Calibration Sync & T3K CSS"
-          ]
-        },
         {
           "seq": 34,
           "androidVersionCode": 2040,
@@ -3974,9 +3956,21 @@
             "True 7.1.4 HRTF Spatial Dome, ADM BWF Master Exporter & Control Room Translation Matrix (Track 38)",
             "Universal 36px Pro Console Wrapper, FORGE_HARMONY (#18) & FORGE_TRIGGER (#19) (Tracks 37B-C, 39A)"
           ]
+        },
+        {
+          "seq": 83,
+          "androidVersionCode": 2099,
+          "swBuild": 86,
+          "sha256": "fe731fdd90c1",
+          "sha256Full": "fe731fdd90c1c14c45dc0187342ea2573ab8108a5a2541aed0080e3bd8bf9e59",
+          "sizeMb": "95.04",
+          "updatedAt": "2026-12-30T00:08:21Z",
+          "notes": [
+            "Lazy Modder's Custom Shop, Boutique Amp/Pedal Topologies & LLMOD1_/LLAMP2_ Sync (Track 42)"
+          ]
         }
       ],
-      "sha256Full": "e5730f65fa2648bdb26c42ee050793e1f9d7a75a82804d2a0a906356bc4a4e6f"
+      "sha256Full": "fe731fdd90c1c14c45dc0187342ea2573ab8108a5a2541aed0080e3bd8bf9e59"
     },
     "SOUNDFORGE_EQ": {
       "version": "1.0.0",
@@ -4253,33 +4247,19 @@
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 116,
+      "seq": 117,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "bb136d2750d3",
-      "sizeMb": "114.12",
-      "updatedAt": "2026-12-29T22:12:27Z",
+      "sha256": "b2b44e295c4a",
+      "sizeMb": "114.23",
+      "updatedAt": "2026-12-30T00:08:21Z",
       "notes": [
-        "Global Chord Track, Draggable Song Section Arranger & 1-Click Smart Auto-Comper (Tracks 36B, 37A)",
-        "19-Tile 2.5D Micro-PBR Hardware Kit & LLVC1_ Physical Pickup Geometry Parity (Tracks 40A-B)",
-        "Live AI Trading-4s Motif Jam Partner & 1-Tap Steal-That-Lick 3D Highway Handoff (Track 41A)",
-        "4-Stage Intent Ribbon & Instant-Audition Visual Gear Vault (Track 36A)",
-        "Physical CAD-to-Sound Live Pickup Drag & Slant Audition (Track 40A)"
+        "Lazy Modder's Custom Shop, Boutique Amp/Pedal Topologies & LLMOD1_/LLAMP2_ Sync (Track 42)",
+        "Cross-Suite /modshop & /ampmods Omnibox Commands & LLAMP2_/LLMOD1_ Hydration Parity (Track 42C)",
+        "Modder's Custom Shop: 16 Amp & 16 DK-SPICE Pedal Circuit Mod Kits (/modshop, Tracks 42A-B)",
+        "AmpForge Custom Shop Topologies, 16 Mod Kits, LLAMP2_ Codec & Solderable Mod Delta BOM (Track 42C)"
       ],
       "releaseHistory": [
-        {
-          "seq": 67,
-          "version": "1.1.0",
-          "sha256": "4d0c1c97cc88",
-          "sha256Full": "4d0c1c97cc884745fad49bb63a2f3ebf69a0c9bdc2ea69468c524a182802d49e",
-          "sizeMb": "92.97",
-          "updatedAt": "2026-12-18T12:02:44Z",
-          "notes": [
-            "macOS AUv2, Linux VST3, iOS StoreKit 2 & Android Beta Updater Hardening",
-            "O(1) MIDI CC Synthesis, Bounded AudioPool/Undo & Zero IDLE Broadcast Storms",
-            "Unified ModalStack/Focus/Escape, Safe .llbundle Merge & SW 5xx Offline Fallback"
-          ]
-        },
         {
           "seq": 68,
           "version": "1.1.0",
@@ -4996,13 +4976,27 @@
             "4-Stage Intent Ribbon & Instant-Audition Visual Gear Vault (Track 36A)",
             "Physical CAD-to-Sound Live Pickup Drag & Slant Audition (Track 40A)"
           ]
+        },
+        {
+          "seq": 117,
+          "version": "1.1.0",
+          "sha256": "b2b44e295c4a",
+          "sha256Full": "b2b44e295c4a12b2ee6a7496844d2eb76c3b0e52ae040e6afa572bdfae9aa2a1",
+          "sizeMb": "114.23",
+          "updatedAt": "2026-12-30T00:08:21Z",
+          "notes": [
+            "Lazy Modder's Custom Shop, Boutique Amp/Pedal Topologies & LLMOD1_/LLAMP2_ Sync (Track 42)",
+            "Cross-Suite /modshop & /ampmods Omnibox Commands & LLAMP2_/LLMOD1_ Hydration Parity (Track 42C)",
+            "Modder's Custom Shop: 16 Amp & 16 DK-SPICE Pedal Circuit Mod Kits (/modshop, Tracks 42A-B)",
+            "AmpForge Custom Shop Topologies, 16 Mod Kits, LLAMP2_ Codec & Solderable Mod Delta BOM (Track 42C)"
+          ]
         }
       ],
-      "sha256Full": "bb136d2750d3abbbc69ae5c354c9063f19a5257274db052e30dba3fbf0681a27"
+      "sha256Full": "b2b44e295c4a12b2ee6a7496844d2eb76c3b0e52ae040e6afa572bdfae9aa2a1"
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-29T22:12:28Z",
+    "updatedAt": "2026-12-30T00:08:23Z",
     "releaseWindow": "Up to Date — All Verified Changes Published",
     "highlightsTitle": "All verified updates are live in the current published Suite wave.",
     "summary": "No unbuilt staged updates pending.",
@@ -5015,10 +5009,10 @@
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "67251f9a0ce8",
-      "sha256Full": "67251f9a0ce8100d82063026a73b6a7e5c4d22dbe1cf981c1d517f32bffed3ec",
+      "sha256": "a74c4dae3aca",
+      "sha256Full": "a74c4dae3acaae9770ca7f36030c51b96e5eff24bc3fb30173eb36e2bfd10497",
       "sizeMb": "1.30",
-      "updatedAt": "2026-12-29T22:12:27Z"
+      "updatedAt": "2026-12-30T00:08:21Z"
     },
     "mac": {
       "version": "2.1.0",
