@@ -303,6 +303,10 @@ async function runTests() {
     fs.writeFileSync(path.join(dir, 'sw.js'), `const CACHE_NAME = '${slug}-v10';\n`);
   }
   fs.writeFileSync(path.join(publicDir, 'guitarforge', 'quartet-hub.html'), '<!doctype html><title>Quartet Split Hub</title>');
+  fs.writeFileSync(
+    path.join(publicDir, 'guitarforge', 'glasses-hud.html'),
+    '<!doctype html><html><head><title>LuthierLabs Glasses HUD</title><style>html,body{background:#000000;color:#00FF66;}</style></head><body><script>window.LL_GlassesHud={};</script></body></html>'
+  );
 
   const TEST_TOKEN = 'test_fly_pub_' + crypto.randomBytes(16).toString('hex');
   const server = createFlyEdgeServer({
@@ -2823,6 +2827,41 @@ async function runTests() {
       fs.rmSync(p32Tmp, { recursive: true, force: true });
     }
     ok('Pass-32 P32-06: Standalone LuthierEQ swBuild > pubSwBuild detection, monotonic --version-code rebuild, --dry-run safety & upcomingUpdates graduation');
+  }
+
+  // -------------------------------------------------------------------------
+  // P1-HW-FLY-104A-GLASSES-HUD-404-01: GET/HEAD /glasses-hud & /glasses-hud.html
+  // -------------------------------------------------------------------------
+  {
+    const hudTmp = fs.mkdtempSync(path.join(os.tmpdir(), 'll-fly-glasses-hud-'));
+    const hudPub = path.join(hudTmp, 'public');
+    const hudRel = path.join(hudTmp, 'releases');
+    fs.mkdirSync(path.join(hudPub, 'guitarforge'), { recursive: true });
+    fs.mkdirSync(hudRel, { recursive: true });
+    const realHudSrc = fs.readFileSync(path.resolve(__dirname, '..', '..', 'LuthierLab-Architect', 'glasses-hud.html'), 'utf8');
+    fs.writeFileSync(path.join(hudPub, 'guitarforge', 'glasses-hud.html'), realHudSrc, 'utf8');
+    const hudSrv = createFlyEdgeServer({ publicDir: hudPub, releasesDir: hudRel, publishToken: 'tok_hud_test_123456' });
+    await new Promise((r) => hudSrv.listen(0, '127.0.0.1', r));
+    const hudPort = hudSrv.address().port;
+    try {
+      for (const reqPath of ['/glasses-hud', '/glasses-hud?mode=DAW_PUNCH', '/glasses-hud.html']) {
+        const rGet = await httpRequestRaw(hudPort, { reqPath });
+        assert.strictEqual(rGet.statusCode, 200, `Expected HTTP 200 for ${reqPath}, got ${rGet.statusCode}`);
+        assert(String(rGet.headers['cache-control'] || '').includes('no-cache'), `Expected no-cache header on ${reqPath}`);
+        const bodyTxt = rGet.text();
+        assert(bodyTxt.includes('LL_GlassesHud') && bodyTxt.includes('#000000') && !/https?:\/\//i.test(bodyTxt),
+          `Expected pure-#000000 0-CDN LL_GlassesHud HTML on ${reqPath}`);
+      }
+      const rHead = await httpRequestRaw(hudPort, { method: 'HEAD', reqPath: '/glasses-hud?mode=STROBE_CHEVRON' });
+      assert.strictEqual(rHead.statusCode, 200, `Expected HEAD /glasses-hud HTTP 200, got ${rHead.statusCode}`);
+
+      const wsClient = await connectTestWsClient(hudPort, '/studiomesh-glasses-ws?room=HUDROOM1');
+      wsClient.close();
+    } finally {
+      await new Promise((r) => hudSrv.close(r));
+      fs.rmSync(hudTmp, { recursive: true, force: true });
+    }
+    ok('P1-HW-FLY-104A-GLASSES-HUD-404-01: GET/HEAD /glasses-hud & /glasses-hud.html return HTTP 200 (#000000 0-CDN LL_GlassesHud) + /studiomesh-glasses-ws relay');
   }
 
   console.log(`\n[fly-edge-server.test] ALL ${passed} TEST GROUPS PASSED!`);

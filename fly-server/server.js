@@ -90,6 +90,7 @@ function resolveRetiredEarForgeLocation(pathname, rawSearch) {
 
 const WS_RELAY_PATHS = new Set([
   '/studiomesh-ws',
+  '/studiomesh-glasses-ws',
   '/jamlink-ws'
 ]);
 
@@ -97,6 +98,7 @@ const NO_CACHE_BASENAMES = new Set([
   'sw.js',
   'index.html',
   'quartet-hub.html',
+  'glasses-hud.html',
   'manifest.webmanifest',
   'store-release.config.json'
 ]);
@@ -2195,6 +2197,32 @@ function createFlyEdgeServer(opts) {
       res.setHeader('Cache-Control', 'no-cache');
       res.writeHead(302);
       res.end();
+      return;
+    }
+
+    if (pathname === '/glasses-hud' || pathname === '/glasses-hud.html') {
+      const hudCandidates = [
+        path.join(publicDir, 'guitarforge', 'glasses-hud.html'),
+        path.join(publicDir, 'glasses-hud.html')
+      ];
+      const hudFile = hudCandidates.find((p) => {
+        try { return fs.statSync(p).isFile(); } catch (_) { return false; }
+      });
+      if (!hudFile) {
+        return sendJson(res, 404, { ok: false, error: 'Smart-Glasses HUD page not found' });
+      }
+      let hudBody;
+      try {
+        hudBody = fs.readFileSync(hudFile);
+      } catch (_) {
+        return sendJson(res, 500, { ok: false, error: 'Failed to read Smart-Glasses HUD page' });
+      }
+      applySecurityHeaders(res);
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      res.setHeader('Cache-Control', 'no-cache');
+      res.setHeader('Content-Length', String(hudBody.length));
+      res.writeHead(200);
+      res.end(method === 'HEAD' ? undefined : hudBody);
       return;
     }
 
