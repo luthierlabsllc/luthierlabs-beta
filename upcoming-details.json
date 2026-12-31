@@ -1,5 +1,163 @@
 {
-  "releaseWindow": "Queued for Next Build Wave",
-  "latestHighlights": [],
-  "apps": {}
+  "releaseWindow": "Tracks 105-128 Release Wave",
+  "highlightsTitle": "NEW WAVE: STUDIO CONSOLE PHYSICS, LUTHIER CAD 2.0, HEAD-TRACKED MONITORING & SMART-GLASSES BAND HUD",
+  "summary": "24 new tracks across all 6 apps: Tight-Stack phase alignment, console and tape summing, and gain-staging tools in LLabsSTUDIO; an acoustic hybrid rig, reactive load-box lab, and dual-player split rig in ToneForge; slide, chord-melody, and transcription training in FretForge; archtop, fretwork, and timber CAD in GuitarForge; tactile strobe controls; headphone morphing, sub-bass, ear wellness, and a 3.1 desk router in LuthierEQ. Optional smart-glasses support adds head tracking and a 4-player band HUD.",
+  "latestHighlights": [
+    "LLabsSTUDIO: Tight-Stack phase-locked rhythm/vocal conformer, console and 2-inch tape summing physics, gain-staging architect with an inter-slot clip X-ray and stem matrix, Smart Track Inspector with Zen Mix mode, plus head-tracked spatial mixing and Look-to-Solo gaze control",
+    "ToneForge: acoustic piezo de-quack with an LLBODYIR2_ body imager and auto-notch feedback killer, a reactive load-box impedance lab with a standalone tube power amp, the Live Double-Track Wall, and an In 1 / In 2 dual-player split rig",
+    "FretForge: Slide Intonation Studio, Chord-Melody and Walking-Bass Conservatory, Play-by-Ear Transcription Dojo, and A2DP-compensated open-ear Gap-Click and whisper cues",
+    "GuitarForge: archtop carved-top graduation, fret-slot kerf and refret jig compiler, timber board-foot optimizer with a shop traveler, the shared Studio Brass 3.0 tactile kit, and the smart-glasses Optical HUD 2.0 with bench metrology, QR passport scanning, and a 4-player band HUD",
+    "LuthierEQ: headphone-to-headphone reference morphing, multi-sub bass management, Ear Wellness Guardian, the 3.1 desk gaming router with studio-monitor auto-yield, and head-tracked binaural studio monitors"
+  ],
+  "apps": {
+    "LLABS_STUDIO": [
+      {
+        "tag": "EDIT & ALIGN",
+        "title": "Tight-Stack Rhythm/Vocal Conformer & Drum-Group Pocket Lock (Track 108)",
+        "detail": "Sakoe-Chiba DTW lines up doubled guitars and vocals to a reference take with phase-locked edit groups, 0.000-sample drift, and 1-step Undo."
+      },
+      {
+        "tag": "CONSOLE PHYSICS",
+        "title": "Analog Console Summing, Shared-PSU Rail Sag & 2-Inch Tape (Track 109)",
+        "detail": "Console desk topographies with crosstalk, power-supply sag, and 2x-oversampled 2-inch tape on the mix bus. A Hear Analog Glue delta button compares against PURE_DIGITAL at a 0.000 dB null."
+      },
+      {
+        "tag": "MIX ARCHITECTURE",
+        "title": "Gain-Staging Architect, Inter-Slot Clip X-Ray & Stem Matrix (Track 110)",
+        "detail": "One-click session gain staging, inter-slot headroom audit with auto-trim, and master-imprinted stem packs exported as a .ZIP."
+      },
+      {
+        "tag": "WORKFLOW",
+        "title": "Smart Track Inspector, Zen Mix Mode & Tablet Fader Ergonomics (Track 124)",
+        "detail": "Context-aware inspector rail, a one-key Z Zen Focus mode, and 48 px multi-touch fader caps with 0.1x fine-lock."
+      },
+      {
+        "tag": "SMART-GLASSES",
+        "title": "Head-Tracked Spatial Mix, Look-to-Solo Gaze & A2DP Punch Pre-Fire (Tracks 125-127)",
+        "detail": "The 7.1.4 Dome and Stage Floorplan follow 3DoF head yaw. Looking at a track orb solos, mutes, or nudges it with 1-step Undo. Punch-in count-ins fire early to cancel Bluetooth A2DP delay."
+      }
+    ],
+    "TONEFORGE": [
+      {
+        "tag": "ACOUSTIC RIG",
+        "title": "Piezo De-Quack, LLBODYIR2_ Body Imager & Auto-Notch Feedback Destroyer (Track 111)",
+        "detail": "Causal piezo-to-mic body modeling with dual-perspective LLBODYIR2_ body IRs and automatic feedback notching for acoustic-electric stage rigs."
+      },
+      {
+        "tag": "POWER AMP LAB",
+        "title": "Reactive Load-Box |Z(w)| Impedance Lab & Standalone Tube Power Amp (Track 112)",
+        "detail": "Speaker impedance curves that interact with a white-box tube power-amp stage, available as its own standalone power-amp platform."
+      },
+      {
+        "tag": "LIVE RIG",
+        "title": "Live Double-Track Wall & In 1 / In 2 Dual-Player Split Rig (Track 113)",
+        "detail": "Zero-latency double-tracking enhancer, plus a dual-player jam desk that splits ASIO inputs 1 and 2 into independent rigs."
+      },
+      {
+        "tag": "SMART-GLASSES",
+        "title": "Head-Tracked 7.1.4 / Floorplan, Stage Prompter Pre-Fire & QR Passport Loader (Tracks 125-127)",
+        "detail": "Stage Captain sends bar-accurate scene changes to the STAGE_PROMPTER HUD, fired early to cancel A2DP delay. One tap loads LLTF1_/LLEQ2_/LLTWIN2_/LLBRIDGE2_/LLSET1_ QR passports in RAM only."
+      }
+    ],
+    "GUITARFORGE": [
+      {
+        "tag": "CARVED TOP CAD",
+        "title": "Compound-Arch Carved-Top & Acoustic Archtop Graduation Studio (Track 114)",
+        "detail": "Recurved-plate graduation maps for carved-top electrics and acoustic archtops, with spline-Z surfaces and CNC simulation output."
+      },
+      {
+        "tag": "FRETWORK",
+        "title": "Fret-Slot Kerf, Tang-Compression Backbow & Stainless Refret Jig Compiler (Track 115)",
+        "detail": "Predicts neck backbow from fret-tang compression and kerf width, then compiles stainless-steel refret jigs."
+      },
+      {
+        "tag": "SHOP LEDGER",
+        "title": "Board-Foot Timber Optimizer, Scarf-Joint Yield & Shop Traveler (Track 116)",
+        "detail": "Hardwood board-foot nesting, scarf-joint yield solving, and client work-order and shop-traveler documents."
+      },
+      {
+        "tag": "TACTILE UX",
+        "title": "Studio Brass 3.0 Shared Tactile Interaction Kit (Track 123)",
+        "detail": "A shared tactile control kit used by the quartet hub and all suite apps."
+      },
+      {
+        "tag": "SMART-GLASSES",
+        "title": "Optical HUD 2.0, 3DoF Head Tracker, A2DP Calibrator, Bench Metrology & 4-Pair Band HUD (Tracks 122, 125-127)",
+        "detail": "Four optical safe-zone layouts with a 20-100% dimmer and glance auto-fade. Also adds a temple-gesture remapper, head-tracker tare, A2DP calibration at -14 dBFS or below with HFP blocked, POV fret-action measurement, Suite QR scanning, and a /glasses command center. Up to 4 bandmates can each get their own feed."
+      }
+    ],
+    "FRETFORGE": [
+      {
+        "tag": "SLIDE LAB",
+        "title": "Bottleneck & Lap-Steel Microtonal Slide Intonation Studio (Track 105)",
+        "detail": "Grades slide intonation and damping against 12-TET and Just ticks at 44.1-192 kHz. Includes a brass bottleneck sight-glass on the 3D Highway and open-tuning sync."
+      },
+      {
+        "tag": "CHORD-MELODY",
+        "title": "Chord-Melody, Shell-Voicing & Walking-Bass Sight-Comping Conservatory (Track 106)",
+        "detail": "Checks that the melody sits on top of the chord (at least +3 dB), shows voice-leading constellations, and renders a vellum lead-sheet engraving."
+      },
+      {
+        "tag": "EAR TRAINING",
+        "title": "Play-by-Ear Song Transcription Dojo & Socratic Riff-to-TAB Decoder (Track 107)",
+        "detail": "Reveals a song in 4 progressive stages using a fog curtain, a WSOLA slicer, and a hot/cold compass. Blind spots go to the Ear Gym and to spaced repetition."
+      },
+      {
+        "tag": "SMART-GLASSES",
+        "title": "A2DP Lookahead Pre-Fire for Open-Ear Gap-Click & Chord-GPS Whispers (Track 126)",
+        "detail": "Whispered chord cues and Gap-Click pocket clicks fire early by the measured Bluetooth delay, stay at -14 dBFS or below, and keep HFP blocked."
+      }
+    ],
+    "PRECISION_STROBE": [
+      {
+        "tag": "TACTILE UX",
+        "title": "Horological Swipe Carousel, Pinch-Zoom Cent Microscope & Split-Bench Cockpit (Track 120)",
+        "detail": "Swipe between display modes, pinch-zoom the cent scale (+-50c to +-10c to +-2c), use a persistent 3-button My Stage deck, and split the tablet into side-by-side panes. A haptic detent marks +-0.1c lock."
+      },
+      {
+        "tag": "ATELIER UX",
+        "title": "One-Thumb Radial Quick-Wheel, Daylight/Club Contrast Flip & Engraved Bezel (Track 121)",
+        "detail": "An Escape/Q radial quick-wheel with six 48 px slices, a VELLUM/OLED contrast flip with ambient-light auto mode, and a bezel engraved from your LLTWIN2_ guitar twin."
+      },
+      {
+        "tag": "SMART-GLASSES",
+        "title": "Stage 7 Glasses Bridge & /glasses Command Center Sync (Tracks 122, 125-127)",
+        "detail": "Adds the shared optical safe-zone layouts, head-tracker, A2DP calibrator, and the /glasses command center from the Omnibox."
+      }
+    ],
+    "LUTHIER_EQ": [
+      {
+        "tag": "HEADPHONE MORPH",
+        "title": "Headphone-to-Headphone Reference Morphing & Virtual Monitor Emulation (Track 117)",
+        "detail": "Morph any of 410 devices toward 6 studio reference targets with a 1.2 s cosine glide, loudness-locked A/B/C slots, and a dual-trace Bode overlay."
+      },
+      {
+        "tag": "SUB-BASS",
+        "title": "Multi-Subwoofer Bass Management, Allpass Phase Aligner & Group-Delay Tightener (Track 118)",
+        "detail": "LR4 40-160 Hz main/sub crossover with allpass phase alignment. Exported cascade .WAV and EqualizerAPO files match the live sound."
+      },
+      {
+        "tag": "EAR WELLNESS",
+        "title": "Spectral Ear-Fatigue Predictor, Micro-Break Coach & Sleep Wind-Down (Track 119)",
+        "detail": "NIOSH-based ear-fatigue index from 2.5-6 kHz Bark energy, an automatic warmth tilt capped at 85 dBA, and a 15-60 min sleep-fade low-pass glide."
+      },
+      {
+        "tag": "DESK ROUTER",
+        "title": "3.1 Desktop Gaming Spatial Router, Studio-Monitor Auto-Yield & Chirp Aligner (Track 128)",
+        "detail": "Routes headphones, desk speakers, and a sub as one 3.1 system with clock-drift correction. A chirp aligns the devices, and it hands over to a 5 ms STUDIO_REFERENCE lock when the DAW starts."
+      },
+      {
+        "tag": "SMART-GLASSES",
+        "title": "3DoF Head-Tracked Binaural Studio Monitors (Track 125)",
+        "detail": "The virtual L/R monitors stay fixed as your head turns, with 8 ms smoothing and 0 real-time allocations from 44.1 to 192 kHz. Includes Head-Track and Re-Center buttons, and Factory Reset now fully turns head tracking off."
+      }
+    ],
+    "DESKTOP_WIN": [
+      {
+        "tag": "DESKTOP",
+        "title": "Desk 3.1 ASIO Router, Dual-Input Split & 4-Pair Band HUD Relay (Tracks 113, 127, 128)",
+        "detail": "The ASIO bridge daemon adds /asio/desk-router and /asio/dual-input-split. The LAN StudioMesh server relays up to 4 bandmate smart-glasses with role-filtered HUD feeds, PIN/HMAC and Host checks, and nothing written to disk."
+      }
+    ]
+  }
 }
