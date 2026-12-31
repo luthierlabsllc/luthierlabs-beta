@@ -1,14 +1,56 @@
 {
-  "releaseWindow": "Mobile Studio Strobe Dial & Live Smart-Glasses Detection Wave",
-  "highlightsTitle": "EDGE-TO-EDGE MOBILE STROBE DIAL & LIVE GLASSES DETECTION",
-  "summary": "Maximizes Precision Strobe's mobile Studio dial edge-to-edge (386x386 on 390px, 408x408 on 412px), removes the bottom headstock peek in Studio mode, exposes Search /, Glasses, and Eyes-Free tiles in the mobile More sheet, adds live OS/Bluetooth connected smart-glasses detection across the Suite Command Center, and broadens Ray-Ban Meta matcher patterns.",
+  "releaseWindow": "On-Device Suite AI Copilot (Phases 1–3) & StudioMesh Deep AI Wave",
+  "highlightsTitle": "ON-DEVICE SUITE AI COPILOT, RTX 4080 DEEP AI & LIVE SESSION AWARENESS",
+  "summary": "Ships the 100% offline On-Device Suite AI Copilot across all 6 LuthierLabs apps: a zero-cloud 184 KB INT8 neural skill router (48 Suite workflows + out-of-domain guard, Omnibox ✨ AI Copilot tab, voice input & Ray-Ban Meta spoken/voice fallback), live cross-app LLTWIN2_/glasses/host session awareness with 3-turn follow-up memory, and an Apache-2.0 Qwen2.5-1.5B-Instruct LoRA Deep AI sidecar (127.0.0.1:9478 + PIN-guarded StudioMesh :8443 LAN proxy).",
   "latestHighlights": [],
   "apps": {
+    "LLABS_STUDIO": [
+      {
+        "tag": "SUITE AI COPILOT",
+        "title": "Omnibox ✨ AI Copilot, 🧠 Deep AI Sidecar & Session-Aware DAW Routing",
+        "detail": "Added offline 184 KB INT8 neural action routing across 48 Suite workflows (/copilot, ✨ AI Copilot tab & 🎤 voice query) with 3-turn follow-up memory, DAW unmasking/mastering/deconstruct/tight-stack contextual prompt chips, and local :9478 / StudioMesh :8443 Qwen2.5-1.5B LoRA Deep AI escalation."
+      }
+    ],
+    "PRECISION_STROBE": [
+      {
+        "tag": "SUITE AI COPILOT",
+        "title": "Setup Fault Session Routing, Live Eyes-Free Apply & ✨ AI Copilot",
+        "detail": "Integrated the offline 184 KB INT8 Suite AI Copilot with live LLTWIN2_ DYING_STRINGS / proud-fret fault awareness, connected smart-glasses contextual chips, 1-tap live Eyes-Free Binaural Glasses activation via applyCopilotActionToHost, 3-turn follow-up memory, and StudioMesh :8443 Deep AI."
+      }
+    ],
+    "FRETFORGE": [
+      {
+        "tag": "SUITE AI COPILOT",
+        "title": "Offline Coaching ✨ AI Copilot, Voice Query & 3-Turn Practice Memory",
+        "detail": "Added the 184 KB INT8 Suite AI Copilot (/copilot) routing natural-language practice requests to 7-Day Song Coach, Transcription Dojo, Flub Micro-Drills, Trading 4s, Living Harmony GPS, Optical Biomech Coach, and Ear Gym with 3-turn follow-up memory and StudioMesh :8443 Deep AI."
+      }
+    ],
+    "TONEFORGE": [
+      {
+        "tag": "SUITE AI COPILOT",
+        "title": "Offline Tone & Capture ✨ AI Copilot + Local RTX 4080 Deep AI Sidecar",
+        "detail": "Ships the 184 KB INT8 Suite AI Copilot (/copilot) for instant natural-language routing to 2.5s AI Tone Clone, Capture V2/Pedal Capture, Amp-DNA Constellation, X-Ray Tube Chassis, Mod Custom Shop, and 3D DynaCab Soundfield, backed by the loopback :9478 / StudioMesh :8443 Qwen2.5-1.5B LoRA Deep AI."
+      }
+    ],
+    "GUITARFORGE": [
+      {
+        "tag": "SUITE AI COPILOT",
+        "title": "Canonical On-Device Suite AI Copilot, RTX 4080 LoRA Sidecar & StudioMesh LAN Proxy",
+        "detail": "Ships canonical ll-suite-copilot.js (184 KB INT8 48-skill router + OOD guard, live LLTWIN2_ Digital Twin fault priority & 3-turn memory), RTX 4080 CUDA INT8 & Qwen2.5-1.5B LoRA training pipelines, RFC 9110 Host/Origin-guarded 127.0.0.1:9478 copilot-llm-sidecar.py, and PIN-authenticated StudioMesh :8443 /api/copilot-slm/* LAN proxy."
+      }
+    ],
+    "LUTHIER_EQ": [
+      {
+        "tag": "SUITE AI COPILOT",
+        "title": "Offline Acoustic & Headphone ✨ AI Copilot + Open-Ear Glasses Routing",
+        "detail": "Synced quartet-suite-copilot.js (v28 SW precache) with offline INT8 routing for Studio Ears 90s calibration, Open-Ear Smart-Glasses Bass/Spill EQ, 16k Mixed-Phase Room FIR, Harshness Tamer, Headphone Morph, and Desk 3.1 Subwoofer alignment plus Ray-Ban Meta voice command fallback."
+      }
+    ],
     "DESKTOP_WIN": [
       {
-        "tag": "ASIO & VST",
-        "title": "Lock-Free ASIO SHM Crash Fix, 4-Cable Method Multi-Channel & VST Health Gate",
-        "detail": "Eliminated RT Use-After-Unmap (0xC0000005) crashes during live ASIO Beltpack/LLAV/Playback SHM swaps via lock-free Dekker/RCU reader guards, fixed ASIO 4-Cable Method detection on 4/8-channel interfaces (e.g. Boss Katana), added aborted WAV ReadStream close teardown, rebuilt VST host/plugins with unified LLCL ABI, and verified 200 /health on all 3 sidecars."
+        "tag": "DEEP AI & ASIO",
+        "title": "Loopback Qwen2.5-1.5B LoRA Deep AI Sidecar (:9478), StudioMesh LAN Proxy & Lock-Free ASIO",
+        "detail": "Added loopback-only desktop/copilot-llm-sidecar.py (127.0.0.1:9478, RFC 9110 Host/Origin 403 guard, 300s idle GPU VRAM unload) + PIN-authenticated StudioMesh :8443 /api/copilot-slm/* mobile LAN proxy alongside lock-free ASIO SHM reader guards and unified LLCL VST3/CLAP plugins."
       }
     ]
   }
