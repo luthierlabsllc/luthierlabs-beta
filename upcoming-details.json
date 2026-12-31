@@ -1,7 +1,7 @@
 {
-  "releaseWindow": "Suite Hardening & Cross-Boundary ABI Wave (42 ext-debug Fixes)",
+  "releaseWindow": "Suite Hardening & Cross-Boundary ABI Wave (43 ext-debug Fixes)",
   "highlightsTitle": "SECURITY, NATIVE ABI, LIVE ASIO & ACCESSIBILITY HARDENING WAVE",
-  "summary": "Suite-wide root-cause hardening across all 6 apps, Electron Desktop, native VST3/CLAP plugins, and Android/iOS bridges: unified 32-slot LLCL Console Link SHM ABI, RFC 9110 localhost DNS-rebinding & IPC guards, SmartGlassesPlugin & 16-axis NAMB-HD v2 mobile parity, ASIO 4-Cable Method multi-channel detection, smart-glasses /glasses-hud live relay fixes, CAD & Inverse-Circuit speedups, and WCAG AA / 44px mobile touch upgrades.",
+  "summary": "Suite-wide root-cause hardening across all 6 apps, Electron Desktop, native VST3/CLAP plugins, and Android/iOS bridges: lock-free Dekker/RCU ASIO SHM Use-After-Unmap crash fix, unified 32-slot LLCL Console Link SHM ABI, RFC 9110 localhost DNS-rebinding & IPC guards, SmartGlassesPlugin & 16-axis NAMB-HD v2 mobile parity, ASIO 4-Cable Method multi-channel detection, smart-glasses /glasses-hud live relay fixes, CAD & Inverse-Circuit speedups, and WCAG AA / 44px mobile touch upgrades.",
   "latestHighlights": [
     {
       "appId": "TONEFORGE",
@@ -38,8 +38,8 @@
       },
       {
         "tag": "ABI",
-        "title": "Unified LLCL SHM ABI, 16-Axis Mobile NAMB-HD v2 & SmartGlassesPlugin Parity",
-        "detail": "Aligned LLCL Console Link SHM offsets with native VST3/CLAP plugins, registered SmartGlassesPlugin on Android/iOS, expanded mobile conditioning to 16 axes, and upgraded MCP contrast & 44px mobile controls."
+        "title": "Unified LLCL SHM ABI, Lock-Free ASIO SHM Guards & SmartGlassesPlugin Parity",
+        "detail": "Aligned LLCL Console Link SHM offsets with native VST3/CLAP plugins, added lock-free Dekker/RCU SHM reader guards preventing RT Use-After-Unmap crashes in the ASIO bridge, registered SmartGlassesPlugin on Android/iOS, expanded mobile conditioning to 16 axes, and upgraded MCP contrast & 44px mobile controls."
       }
     ],
     "PRECISION_STROBE": [
@@ -74,8 +74,8 @@
       },
       {
         "tag": "ENGINE",
-        "title": "Zero-Drift Worklet Properties, QR Passport Routing & Electron Security",
-        "detail": "Kept ToneForgeLiveRigWorklet at exact 1,015 fast properties, hardened standalone Electron Host/IPC/quit teardown, sanitized 3DoF head-pose bounds, routed LLTWIN2_/LLSET1_ QR tokens, and met 44px mobile touch floors."
+        "title": "Lock-Free ASIO SHM Guards, Worklet Stability, QR Routing & Electron Security",
+        "detail": "Added lock-free Dekker/RCU SHM reader guards eliminating RT Use-After-Unmap (0xC0000005) crashes during live ASIO Beltpack/LLAV stream swaps, kept ToneForgeLiveRigWorklet at exact 1,015 fast properties, hardened standalone Electron Host/IPC/quit teardown, sanitized 3DoF head-pose bounds, routed LLTWIN2_/LLSET1_ QR tokens, and met 44px mobile touch floors."
       }
     ],
     "LUTHIER_EQ": [
@@ -105,8 +105,8 @@
     "DESKTOP_WIN": [
       {
         "tag": "ASIO & VST",
-        "title": "4-Cable Method Multi-Channel Fix, WAV Stream Cleanup & VST Health Gate",
-        "detail": "Fixed ASIO 4-Cable Method telemetry detection on 4/8-channel interfaces (e.g. Boss Katana), added aborted recording ReadStream close teardown, rebuilt VST host/plugins with unified LLCL ABI, and verified 200 /health on all 3 sidecars."
+        "title": "Lock-Free ASIO SHM Crash Fix, 4-Cable Method Multi-Channel & VST Health Gate",
+        "detail": "Eliminated RT Use-After-Unmap (0xC0000005) crashes during live ASIO Beltpack/LLAV/Playback SHM swaps via lock-free Dekker/RCU reader guards, fixed ASIO 4-Cable Method detection on 4/8-channel interfaces (e.g. Boss Katana), added aborted WAV ReadStream close teardown, rebuilt VST host/plugins with unified LLCL ABI, and verified 200 /health on all 3 sidecars."
       }
     ]
   }
