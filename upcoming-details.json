@@ -4,48 +4,6 @@
   "summary": "Ships all 24 Wave 3 Frontier tracks (Tracks 129–152) across all 6 LuthierLabs apps, rebrands the On-Device Suite AI to Wingman with opt-in \"Wingman\" wake-word activation, multi-step preview-and-apply recipes, and 90-day mentor memory, adds LuthierEQ as the 6th Desktop/Hub pillar, and packages standalone LuthierLabs-ForgeSilk.{vst3,clap}.",
   "latestHighlights": [],
   "apps": {
-    "LLABS_STUDIO": [
-      {
-        "tag": "DAW FRONTIER",
-        "title": "Multitrack Neural De-Bleed, .SFZ Pad Chopper & ForgeSilk VST3/CLAP + HW Insert",
-        "detail": "Added 0-alloc adaptive cross-mic De-Bleed + CUDA TF-mask (/ai/debleed-multitrack), .SFZ round-robin Pad Chopper + ASIO Auto-Sampler (#ll-ws-sampler-chop-deck), standalone LuthierLabs-ForgeSilk.{vst3,clap}, .vstpreset/MIDI-FX host, ASIO 0xF8 MIDI Clock + live HW Insert, Piano Roll MPE curves, 7.1.4 SBS glasses orbs, and Wingman wake-word AI."
-      }
-    ],
-    "PRECISION_STROBE": [
-      {
-        "tag": "STROBE FRONTIER",
-        "title": "ASIO :9474 Dual-Input Phase Strobe, Piecewise Piano Railsback & RTX 4080 Acoustic X-Ray",
-        "detail": "Added authenticated ASIO :9474 direct-tap + ±0.01c In 1/In 2 differential strobe comparator, 6-landmark piecewise Piano B(k) Railsback + 0.02 Hz Unison Beat Vernier + 12-String Paired-Course Dual-Ring Strobe w/ WCAG colorblind palettes, Double-Stop pure-ratio I/Q, Wolf-Tone suppressor solver, RTX 4080 loose-brace forensics (LLACOUSTIC1_), and Wingman AI."
-      }
-    ],
-    "FRETFORGE": [
-      {
-        "tag": "COACH FRONTIER",
-        "title": "RTX 4080 10-Articulation Provenance AI, Fan-Fret Bass/ERG & Conservatory Sight-Reading",
-        "detail": "Trained an inlined RTX 4080 10-articulation + string-fret provenance AI (44.1-192 kHz), added BASS_5/BASS_6 + 12 ERG drills + sub-80 Hz harmonic-comb tracker + Slap/Double-Thumb scope + live LLTWIN2_ canted fan-frets, Position I-XII Sight-Reading Desk (17.45:1 AAA Vellum) + Classical tremolo/timbre microscope, 3DoF Spatial Ear Gym radar, and Wingman AI."
-      }
-    ],
-    "TONEFORGE": [
-      {
-        "tag": "TONEFORGE FRONTIER",
-        "title": "Capture V4 Stereo Comp/Time-FX, Real-Cab |Z(w)| Sweeper, VST3 Parity & Katana Companion",
-        "detail": "Shipped Capture V4 dual-input stereo compressor & hybrid modulation/time-FX profiling (this._cs.t132, 0 RT allocs), <= -12 dBFS Real-Cab |Z(w)| sweeper (LLZCURVE1_), native ToneForgeStudio.{vst3,clap} WhiteBox/Amp-DNA/ReactiveLoad TLV parity, bi-directional Morningstar/Helix floorboard SysEx + Katana live sync, Glass-Top gain lamps, POV rig recall, and Wingman AI."
-      }
-    ],
-    "GUITARFORGE": [
-      {
-        "tag": "CAD & WINGMAN",
-        "title": "3D Curved-Surface CAM, Acoustic Chatter GRBL Guard, PCB Panelizer, Glasses BLE/SBS & Wingman",
-        "detail": "Shipped conformal Z-projection 3D curved CAM, RAM-only acoustic spindle-chatter GRBL guard + brass/Al HSM micro-CAM + vacuum-pod soft-jaw STLs, 100x100 mm JLCPCB PCB panelizer + 3D clash + 1:1 UV faceplate + tube thermal lab + Fox side-bender, BLE/WebHID/0x5D BMP & 3D SBS glasses drivers, LuthierEQ 6th Hub pillar, and Wingman wake-word AI + Recipes + 90-day Mentor."
-      }
-    ],
-    "LUTHIER_EQ": [
-      {
-        "tag": "EQ FRONTIER",
-        "title": "Live 16k UPOLS Convolver, .cal/REW 15-Band Auto-Fitter, CUDA MIMO & 6th Desktop Pillar",
-        "detail": "Shipped 0-alloc 16,384-tap UPOLS Room FIR/BRIR convolver, Android independent L/R Studio Ears DynamicsProcessing, VST3/CLAP Dynamic/M-S/Morph parity, .cal/REW/Squiglink importer + constrained 15-band PEQ fitter + Farina THD/driver-match repair, 3D Room/SBIR blueprint + RTX 4080 MIMO mode canceller (LLMON2_), Z_out/codec audition, Stage-SPL glasses governor, and Wingman AI."
-      }
-    ],
     "DESKTOP_WIN": [
       {
         "tag": "6-APP SUITE & VST",

@@ -1,29 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-31T13:00:53Z",
+  "updatedAt": "2026-12-31T16:13:40Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "18ce1219cd10",
-      "sizeMb": "13.93",
+      "sha256": "393f12818944",
+      "sizeMb": "14.03",
       "releaseHistory": [
-        {
-          "seq": 108,
-          "androidVersionCode": 2222,
-          "swBuild": 894,
-          "sha256": "0d2d6f200b36",
-          "sha256Full": "0d2d6f200b36ece9ff4a2bbe8dae19f99ee13aaa85b956d8bcb9182cc56ae295",
-          "sizeMb": "9.45",
-          "updatedAt": "2026-12-20T20:10:51Z",
-          "notes": [
-            "Shadow-CMM Clamping Caul Roughing Safety, Valid .SVG Export & 0px Phone CAD",
-            "WASM OOB/LSTM NaN Hardening, Lazy Passport Sync & Clap Mic Leak Fix",
-            "Clean Z-Index Hierarchy Below Omnibox, Escape Parity & Top Bezel Clearance"
-          ]
-        },
         {
           "seq": 109,
           "androidVersionCode": 2223,
@@ -691,41 +677,36 @@
           "notes": [
             "Canonical On-Device Suite AI Copilot, RTX 4080 LoRA Sidecar & StudioMesh LAN Proxy"
           ]
+        },
+        {
+          "seq": 158,
+          "androidVersionCode": 2279,
+          "swBuild": 945,
+          "sha256": "393f12818944",
+          "sha256Full": "393f1281894472d9325dfe17659e2e310fcc3ee765fe6f650c40000e022a5739",
+          "sizeMb": "14.03",
+          "updatedAt": "2026-12-31T16:13:40Z",
+          "notes": [
+            "3D Curved-Surface CAM, Acoustic Chatter GRBL Guard, PCB Panelizer, Glasses BLE/SBS & Wingman"
+          ]
         }
       ],
-      "releaseSeq": 157,
-      "androidVersionCode": 2277,
-      "swBuild": 944,
-      "updatedAt": "2026-12-31T13:00:53Z",
+      "releaseSeq": 158,
+      "androidVersionCode": 2279,
+      "swBuild": 945,
+      "updatedAt": "2026-12-31T16:13:40Z",
       "whatsNew": [
-        "Canonical On-Device Suite AI Copilot, RTX 4080 LoRA Sidecar & StudioMesh LAN Proxy"
+        "3D Curved-Surface CAM, Acoustic Chatter GRBL Guard, PCB Panelizer, Glasses BLE/SBS & Wingman"
       ],
-      "sha256Full": "18ce1219cd1052057284ae1cfc443a381ecd5542eca3a5c44a3749abaa51d00e"
+      "sha256Full": "393f1281894472d9325dfe17659e2e310fcc3ee765fe6f650c40000e022a5739"
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "043dc1ee2a82",
-      "sizeMb": "94.85",
+      "sha256": "8f8bbdf10c62",
+      "sizeMb": "94.92",
       "releaseHistory": [
-        {
-          "seq": 92,
-          "androidVersionCode": 2143,
-          "swBuild": 595,
-          "sha256": "c378b3680eed",
-          "sha256Full": "c378b3680eedf5c03f302b24c1df6bbe5e830f2e5d929b8750c33ef478690d5a",
-          "sizeMb": "13.65",
-          "updatedAt": "2026-12-21T02:40:10Z",
-          "notes": [
-            "Procedural photorealistic amp heads, precision knobs, Play Mode, persisted A/B+Reset, DnD chain, I/O meter, Master Bypass & 8-tag favorites",
-            "P0 4-lane .NAMB DC blocker, 3-slot atomic/wait-free CLAP+VST3, loop/STOP resets, os=4 WASM arena & 100% offline SW",
-            "4-lane 44.1-192kHz SRC, OS/Dual-Amp FiLM, pop-free Slimmable, atomic VST3 state, NSDF MeshMix & LIFO Escape",
-            "WASM SIMD128 FiLM/4-lane worklet wiring, C++17 VST3/CLAP NaN/aliasing/CLAP SHM, MeshMix F0 & modal/bezel UX",
-            "Accept bumped sw.js CACHE_NAME >= baseline in frontier tests",
-            "Gen-1/Gen-2 Neural/Physics DSP (Poly-Clarity, FiLM, Cone, Field-3D, MeshMix, Talkbox) & Pass-21 192kHz/C++17 fixes"
-          ]
-        },
         {
           "seq": 93,
           "androidVersionCode": 2144,
@@ -1412,38 +1393,36 @@
           "notes": [
             "Offline Tone & Capture ✨ AI Copilot + Local RTX 4080 Deep AI Sidecar"
           ]
+        },
+        {
+          "seq": 142,
+          "androidVersionCode": 2207,
+          "swBuild": 646,
+          "sha256": "8f8bbdf10c62",
+          "sha256Full": "8f8bbdf10c62c4bf5f40a13a80ca6f5a8c8f0b72084485fbdff554c66e409ee8",
+          "sizeMb": "94.92",
+          "updatedAt": "2026-12-31T16:13:40Z",
+          "notes": [
+            "Capture V4 Stereo Comp/Time-FX, Real-Cab |Z(w)| Sweeper, VST3 Parity & Katana Companion"
+          ]
         }
       ],
-      "releaseSeq": 141,
-      "androidVersionCode": 2205,
-      "swBuild": 645,
-      "updatedAt": "2026-12-31T13:00:53Z",
+      "releaseSeq": 142,
+      "androidVersionCode": 2207,
+      "swBuild": 646,
+      "updatedAt": "2026-12-31T16:13:40Z",
       "whatsNew": [
-        "Offline Tone & Capture ✨ AI Copilot + Local RTX 4080 Deep AI Sidecar"
+        "Capture V4 Stereo Comp/Time-FX, Real-Cab |Z(w)| Sweeper, VST3 Parity & Katana Companion"
       ],
-      "sha256Full": "043dc1ee2a82e365c03faeca787dc9b2d02def01a092aed4460d0edb11470692"
+      "sha256Full": "8f8bbdf10c62c4bf5f40a13a80ca6f5a8c8f0b72084485fbdff554c66e409ee8"
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "f2a0dddc1009",
-      "sizeMb": "92.62",
+      "sha256": "87ded78872fc",
+      "sizeMb": "92.69",
       "releaseHistory": [
-        {
-          "seq": 91,
-          "androidVersionCode": 2164,
-          "swBuild": 199,
-          "sha256": "e6fa6acef349",
-          "sha256Full": "e6fa6acef349c0510caf6d94ecc44e05becdb8c485d77ee97f3562c09351a2a0",
-          "sizeMb": "13.08",
-          "updatedAt": "2026-12-20T18:26:25Z",
-          "notes": [
-            "Co-Lead Contrapuntal AI Duet, Golden Ear Blindspot Link & Optical Biomechanics",
-            "Oblique-Bend Coach, Bi-Manual Motor Tomographer, Zwicker 24-Bark & Bandleader",
-            "ERG 24 Hz Bends, Camera/Bus Leak Fixes, Modal Stacking & Bidirectional Tokens"
-          ]
-        },
         {
           "seq": 92,
           "androidVersionCode": 2165,
@@ -2093,37 +2072,36 @@
           "notes": [
             "Offline Coaching ✨ AI Copilot, Voice Query & 3-Turn Practice Memory"
           ]
+        },
+        {
+          "seq": 141,
+          "androidVersionCode": 2233,
+          "swBuild": 250,
+          "sha256": "87ded78872fc",
+          "sha256Full": "87ded78872fc9eed8af15cb9d10c549a7a6c0c235dc2ea3c7e54b65371672c6e",
+          "sizeMb": "92.69",
+          "updatedAt": "2026-12-31T16:13:40Z",
+          "notes": [
+            "RTX 4080 10-Articulation Provenance AI, Fan-Fret Bass/ERG & Conservatory Sight-Reading"
+          ]
         }
       ],
-      "releaseSeq": 140,
-      "androidVersionCode": 2230,
-      "swBuild": 249,
-      "updatedAt": "2026-12-31T13:00:53Z",
+      "releaseSeq": 141,
+      "androidVersionCode": 2233,
+      "swBuild": 250,
+      "updatedAt": "2026-12-31T16:13:40Z",
       "whatsNew": [
-        "Offline Coaching ✨ AI Copilot, Voice Query & 3-Turn Practice Memory"
+        "RTX 4080 10-Articulation Provenance AI, Fan-Fret Bass/ERG & Conservatory Sight-Reading"
       ],
-      "sha256Full": "f2a0dddc1009447a6840beb078f442df78b84ceae4f43a361f8b27f447888e7f"
+      "sha256Full": "87ded78872fc9eed8af15cb9d10c549a7a6c0c235dc2ea3c7e54b65371672c6e"
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "49b020e5fd7c",
-      "sizeMb": "13.86",
+      "sha256": "0b3ed2cb5b13",
+      "sizeMb": "13.94",
       "releaseHistory": [
-        {
-          "seq": 82,
-          "androidVersionCode": 2146,
-          "swBuild": 155,
-          "sha256": "00861e212e96",
-          "sha256Full": "00861e212e96254421b517dc3f5f3df66e97dff5057dc03ccba73d49e827fdf7",
-          "sizeMb": "12.67",
-          "updatedAt": "2026-12-19T12:57:28Z",
-          "notes": [
-            "96/192 kHz Poly Strum Low E2/A2 Lock — Scaled Poly Strum ring buffer, Hann sideband guard, & partial-ring SR-switch handling so Low E2/A2 lock accurately at 96/192 kHz (P17-10).",
-            "Multi-Rate Chladni Q & IR Headers — Scaled Chladni Tap Q analysis and native C++/Trilogy IR headers cleanly across 44.1–192 kHz sample rates (P17-02/11a/12)."
-          ]
-        },
         {
           "seq": 83,
           "androidVersionCode": 2148,
@@ -2751,16 +2729,28 @@
           "notes": [
             "Setup Fault Session Routing, Live Eyes-Free Apply & ✨ AI Copilot"
           ]
+        },
+        {
+          "seq": 132,
+          "androidVersionCode": 2216,
+          "swBuild": 205,
+          "sha256": "0b3ed2cb5b13",
+          "sha256Full": "0b3ed2cb5b13c12bb1a8657afeb1254b8eb321c58bae10ebd4d8c4f97231338f",
+          "sizeMb": "13.94",
+          "updatedAt": "2026-12-31T16:13:40Z",
+          "notes": [
+            "ASIO :9474 Dual-Input Phase Strobe, Piecewise Piano Railsback & RTX 4080 Acoustic X-Ray"
+          ]
         }
       ],
-      "releaseSeq": 131,
-      "androidVersionCode": 2213,
-      "swBuild": 204,
-      "updatedAt": "2026-12-31T13:00:53Z",
+      "releaseSeq": 132,
+      "androidVersionCode": 2216,
+      "swBuild": 205,
+      "updatedAt": "2026-12-31T16:13:40Z",
       "whatsNew": [
-        "Setup Fault Session Routing, Live Eyes-Free Apply & ✨ AI Copilot"
+        "ASIO :9474 Dual-Input Phase Strobe, Piecewise Piano Railsback & RTX 4080 Acoustic X-Ray"
       ],
-      "sha256Full": "49b020e5fd7cdee3dbedee2b119d67d0ec8544600a2c8316c63d2ed0fc892ea4"
+      "sha256Full": "0b3ed2cb5b13c12bb1a8657afeb1254b8eb321c58bae10ebd4d8c4f97231338f"
     },
     "EARFORGE": {
       "version": "1.1.0",
@@ -2769,9 +2759,9 @@
       "retiredNote": "EarForge now lives inside FretForge as the Ear Gym.",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "f2a0dddc1009",
-      "sha256Full": "f2a0dddc1009447a6840beb078f442df78b84ceae4f43a361f8b27f447888e7f",
-      "sizeMb": "92.62",
+      "sha256": "87ded78872fc",
+      "sha256Full": "87ded78872fc9eed8af15cb9d10c549a7a6c0c235dc2ea3c7e54b65371672c6e",
+      "sizeMb": "92.69",
       "releaseHistory": [
         {
           "seq": 1,
@@ -3289,33 +3279,16 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "e70e1213201b",
-      "sizeMb": "95.67",
-      "releaseSeq": 94,
-      "androidVersionCode": 2118,
-      "swBuild": 97,
-      "updatedAt": "2026-12-31T13:00:53Z",
+      "sha256": "77bcb84bce82",
+      "sizeMb": "95.73",
+      "releaseSeq": 95,
+      "androidVersionCode": 2121,
+      "swBuild": 98,
+      "updatedAt": "2026-12-31T16:13:40Z",
       "whatsNew": [
-        "Omnibox ✨ AI Copilot, 🧠 Deep AI Sidecar & Session-Aware DAW Routing"
+        "Multitrack Neural De-Bleed, .SFZ Pad Chopper & ForgeSilk VST3/CLAP + HW Insert"
       ],
       "releaseHistory": [
-        {
-          "seq": 45,
-          "androidVersionCode": 2052,
-          "swBuild": 47,
-          "sha256": "3cfee4ea81b2",
-          "sha256Full": "3cfee4ea81b275574014c62b33c9d1fdbfe0e0efac3ac75d1e35b983758a73af",
-          "sizeMb": "14.46",
-          "updatedAt": "2026-12-21T02:40:10Z",
-          "notes": [
-            "Procedural photorealistic amp heads, precision knobs, Play Mode, A/B+Reset, Master Bypass & 8-tag favorites (lazy PRO_DAW)",
-            "Poly-Clarity 4-lane DC blocker, loop/STOP insert resets, offline MeshMix, os=4 WASM arena, 100% offline SW & template z-index",
-            "4-lane 44.1-192kHz SRC, NSDF MeshMix & Kahn sidechain, .llproj/.llbundle persistence, WASM/SHM & LIFO Escape",
-            "MeshMix Vocal F0/sidechain ordering, WASM FiLM/4-lane runners, SHM & modal UX parity",
-            "Accept bumped sw.js CACHE_NAME >= baseline in frontier tests",
-            "Gen-1/Gen-2 DAW engines, MeshMix SHM fabric & Pass-21 192kHz/DSP/test-parity fixes"
-          ]
-        },
         {
           "seq": 46,
           "androidVersionCode": 2053,
@@ -3988,9 +3961,21 @@
           "notes": [
             "Omnibox ✨ AI Copilot, 🧠 Deep AI Sidecar & Session-Aware DAW Routing"
           ]
+        },
+        {
+          "seq": 95,
+          "androidVersionCode": 2121,
+          "swBuild": 98,
+          "sha256": "77bcb84bce82",
+          "sha256Full": "77bcb84bce82c034475d65df946b0d77c731d481c6e777830826274ceaf7ab1b",
+          "sizeMb": "95.73",
+          "updatedAt": "2026-12-31T16:13:40Z",
+          "notes": [
+            "Multitrack Neural De-Bleed, .SFZ Pad Chopper & ForgeSilk VST3/CLAP + HW Insert"
+          ]
         }
       ],
-      "sha256Full": "e70e1213201be4a6ac02cd1545c3615c365e3fdcf941e9d24472f974dbb6d833"
+      "sha256Full": "77bcb84bce82c034475d65df946b0d77c731d481c6e777830826274ceaf7ab1b"
     },
     "SOUNDFORGE_EQ": {
       "version": "1.0.0",
@@ -3999,8 +3984,8 @@
       "retiredNote": "SoundForge EQ has been rebranded to LuthierEQ (/luthiereq/).",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierEQ-v1.0.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#luthiereq",
-      "sha256": "691f619fa744",
-      "sizeMb": "3.87",
+      "sha256": "b969f1b2e897",
+      "sizeMb": "3.94",
       "releaseSeq": 1,
       "androidVersionCode": 1,
       "swBuild": 2,
@@ -4026,20 +4011,20 @@
           ]
         }
       ],
-      "sha256Full": "691f619fa7442e34f5b0e23485d65267b4a6c4273bbbe49830d16471be3df051"
+      "sha256Full": "b969f1b2e897dd441c8ec8e7a191840611c4fd1e8d77019f517939d19ae6c830"
     },
     "LUTHIER_EQ": {
       "version": "1.0.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierEQ-v1.0.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#luthiereq",
-      "sha256": "691f619fa744",
-      "sizeMb": "3.87",
-      "releaseSeq": 26,
-      "androidVersionCode": 24,
-      "swBuild": 28,
-      "updatedAt": "2026-12-31T13:00:53Z",
+      "sha256": "b969f1b2e897",
+      "sizeMb": "3.94",
+      "releaseSeq": 27,
+      "androidVersionCode": 25,
+      "swBuild": 35,
+      "updatedAt": "2026-12-31T16:13:40Z",
       "whatsNew": [
-        "Offline Acoustic & Headphone ✨ AI Copilot + Open-Ear Glasses Routing"
+        "Live 16k UPOLS Convolver, .cal/REW 15-Band Auto-Fitter, CUDA MIMO & 6th Desktop Pillar"
       ],
       "releaseHistory": [
         {
@@ -4379,43 +4364,40 @@
           "notes": [
             "Offline Acoustic & Headphone ✨ AI Copilot + Open-Ear Glasses Routing"
           ]
+        },
+        {
+          "seq": 27,
+          "androidVersionCode": 25,
+          "swBuild": 35,
+          "sha256": "b969f1b2e897",
+          "sha256Full": "b969f1b2e897dd441c8ec8e7a191840611c4fd1e8d77019f517939d19ae6c830",
+          "sizeMb": "3.94",
+          "updatedAt": "2026-12-31T16:13:40Z",
+          "notes": [
+            "Live 16k UPOLS Convolver, .cal/REW 15-Band Auto-Fitter, CUDA MIMO & 6th Desktop Pillar"
+          ]
         }
       ],
-      "sha256Full": "691f619fa7442e34f5b0e23485d65267b4a6c4273bbbe49830d16471be3df051"
+      "sha256Full": "b969f1b2e897dd441c8ec8e7a191840611c4fd1e8d77019f517939d19ae6c830"
     }
   },
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 127,
+      "seq": 128,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "e0ee882abd4d",
-      "sizeMb": "116.33",
-      "updatedAt": "2026-12-31T13:00:53Z",
+      "sha256": "af2ab78638df",
+      "sizeMb": "117.35",
+      "updatedAt": "2026-12-31T16:13:40Z",
       "notes": [
-        "Omnibox ✨ AI Copilot, 🧠 Deep AI Sidecar & Session-Aware DAW Routing",
-        "Setup Fault Session Routing, Live Eyes-Free Apply & ✨ AI Copilot",
-        "Offline Coaching ✨ AI Copilot, Voice Query & 3-Turn Practice Memory",
-        "Offline Tone & Capture ✨ AI Copilot + Local RTX 4080 Deep AI Sidecar",
-        "Canonical On-Device Suite AI Copilot, RTX 4080 LoRA Sidecar & StudioMesh LAN Proxy"
+        "Multitrack Neural De-Bleed, .SFZ Pad Chopper & ForgeSilk VST3/CLAP + HW Insert",
+        "ASIO :9474 Dual-Input Phase Strobe, Piecewise Piano Railsback & RTX 4080 Acoustic X-Ray",
+        "RTX 4080 10-Articulation Provenance AI, Fan-Fret Bass/ERG & Conservatory Sight-Reading",
+        "Capture V4 Stereo Comp/Time-FX, Real-Cab |Z(w)| Sweeper, VST3 Parity & Katana Companion",
+        "3D Curved-Surface CAM, Acoustic Chatter GRBL Guard, PCB Panelizer, Glasses BLE/SBS & Wingman"
       ],
       "releaseHistory": [
-        {
-          "seq": 78,
-          "version": "1.1.0",
-          "sha256": "9fb2acb929d6",
-          "sha256Full": "9fb2acb929d659dfdbfddfbbd85995a3b9de70bd470e619c01af6c11bd28fc96",
-          "sizeMb": "93.89",
-          "updatedAt": "2026-12-20T18:26:25Z",
-          "notes": [
-            "MeshMix Sub-ms Lock-Free Fabric & Two-Pass Audible Role Mastering",
-            "Backstage IMU-Gated Zero-Bleed Contact Strobe & Native Neck-Pocket Seismograph",
-            "Co-Lead Contrapuntal AI Duet, Golden Ear Blindspot Link & Optical Biomechanics",
-            "0 ms Poly-Clarity 4-Lane SIMD, Feedback Bloom, Guitar Decloner & LPC Talkbox",
-            "Inverse Circuit DK-Inverter, Voxel Modal Body IR, Inverse Luthier & ChronoForge"
-          ]
-        },
         {
           "seq": 79,
           "version": "1.1.0",
@@ -5128,13 +5110,28 @@
             "Offline Tone & Capture ✨ AI Copilot + Local RTX 4080 Deep AI Sidecar",
             "Canonical On-Device Suite AI Copilot, RTX 4080 LoRA Sidecar & StudioMesh LAN Proxy"
           ]
+        },
+        {
+          "seq": 128,
+          "version": "1.1.0",
+          "sha256": "af2ab78638df",
+          "sha256Full": "af2ab78638df90509e346c28d2f3bec6b0f4238223b3f3d57a958a49d6581457",
+          "sizeMb": "117.35",
+          "updatedAt": "2026-12-31T16:13:40Z",
+          "notes": [
+            "Multitrack Neural De-Bleed, .SFZ Pad Chopper & ForgeSilk VST3/CLAP + HW Insert",
+            "ASIO :9474 Dual-Input Phase Strobe, Piecewise Piano Railsback & RTX 4080 Acoustic X-Ray",
+            "RTX 4080 10-Articulation Provenance AI, Fan-Fret Bass/ERG & Conservatory Sight-Reading",
+            "Capture V4 Stereo Comp/Time-FX, Real-Cab |Z(w)| Sweeper, VST3 Parity & Katana Companion",
+            "3D Curved-Surface CAM, Acoustic Chatter GRBL Guard, PCB Panelizer, Glasses BLE/SBS & Wingman"
+          ]
         }
       ],
-      "sha256Full": "e0ee882abd4db8ce72423b0cb04d184ca34f273cd003f82c6eeaf5358af32645"
+      "sha256Full": "af2ab78638df90509e346c28d2f3bec6b0f4238223b3f3d57a958a49d6581457"
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-31T13:00:55Z",
+    "updatedAt": "2026-12-31T16:13:42Z",
     "releaseWindow": "Up to Date — All Verified Changes Published",
     "highlightsTitle": "All verified updates are live in the current published Suite wave.",
     "summary": "No unbuilt staged updates pending.",
@@ -5147,10 +5144,10 @@
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "a3462619aefa",
-      "sha256Full": "a3462619aefac244b738b0429cf5ac3fdd9a176f4c8f0299f85f9bb70b61d583",
-      "sizeMb": "1.41",
-      "updatedAt": "2026-12-31T13:00:53Z"
+      "sha256": "cba71376400c",
+      "sha256Full": "cba71376400c89cf816125504b6d3ff7083e5a2f73480bc27a862fc28e690c3f",
+      "sizeMb": "1.45",
+      "updatedAt": "2026-12-31T16:13:40Z"
     },
     "mac": {
       "version": "2.1.0",
