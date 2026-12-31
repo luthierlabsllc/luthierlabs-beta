@@ -1,29 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-31T10:02:51Z",
+  "updatedAt": "2026-12-31T13:00:53Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "ed90df0eef24",
-      "sizeMb": "13.82",
+      "sha256": "18ce1219cd10",
+      "sizeMb": "13.93",
       "releaseHistory": [
-        {
-          "seq": 107,
-          "androidVersionCode": 2221,
-          "swBuild": 893,
-          "sha256": "0cec0275e4eb",
-          "sha256Full": "0cec0275e4eb8b597d077f246242ae056366962366b1b6d7bab43d6643c73c6b",
-          "sizeMb": "9.45",
-          "updatedAt": "2026-12-20T18:26:25Z",
-          "notes": [
-            "Inverse Circuit DK-Inverter, Voxel Modal Body IR, Inverse Luthier & ChronoForge",
-            "3D PEEC EMC/Hum, FluxWind 2D Tomography, Pre-Camber Grain CAM & Shadow 3D CMM",
-            "CNC Spindle/Plunge Safety, 1:1 Split-Page Jigs, WASM SIMD Bounds & Security Fixes"
-          ]
-        },
         {
           "seq": 108,
           "androidVersionCode": 2222,
@@ -693,38 +679,36 @@
           "notes": [
             "Live OS/Bluetooth Connected Glasses Scan & Ray-Ban Meta Matcher"
           ]
+        },
+        {
+          "seq": 157,
+          "androidVersionCode": 2277,
+          "swBuild": 944,
+          "sha256": "18ce1219cd10",
+          "sha256Full": "18ce1219cd1052057284ae1cfc443a381ecd5542eca3a5c44a3749abaa51d00e",
+          "sizeMb": "13.93",
+          "updatedAt": "2026-12-31T13:00:53Z",
+          "notes": [
+            "Canonical On-Device Suite AI Copilot, RTX 4080 LoRA Sidecar & StudioMesh LAN Proxy"
+          ]
         }
       ],
-      "releaseSeq": 156,
-      "androidVersionCode": 2275,
-      "swBuild": 943,
-      "updatedAt": "2026-12-31T10:02:51Z",
+      "releaseSeq": 157,
+      "androidVersionCode": 2277,
+      "swBuild": 944,
+      "updatedAt": "2026-12-31T13:00:53Z",
       "whatsNew": [
-        "Live OS/Bluetooth Connected Glasses Scan & Ray-Ban Meta Matcher"
+        "Canonical On-Device Suite AI Copilot, RTX 4080 LoRA Sidecar & StudioMesh LAN Proxy"
       ],
-      "sha256Full": "ed90df0eef247a4c9b2983ca0ded0f7330e947b352bfd8a251987589e76e9b33"
+      "sha256Full": "18ce1219cd1052057284ae1cfc443a381ecd5542eca3a5c44a3749abaa51d00e"
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "f8d2b1f63580",
-      "sizeMb": "94.74",
+      "sha256": "043dc1ee2a82",
+      "sizeMb": "94.85",
       "releaseHistory": [
-        {
-          "seq": 91,
-          "androidVersionCode": 2142,
-          "swBuild": 594,
-          "sha256": "d6565555e29c",
-          "sha256Full": "d6565555e29c0b838ce034ecb386085957a202ed5f4dcab7931826b762904f32",
-          "sizeMb": "13.60",
-          "updatedAt": "2026-12-21T00:14:29Z",
-          "notes": [
-            "Per-Lane Poly-Clarity DC Blocker & 23-Layer os=4 WASM Ring Expansion",
-            "3-Slot Wait-Free Params, NaN-Proof DSP, Wait-Free CLAP Reset & Param Rescan",
-            "100% Offline SW Lazy Hydration, 0px Phone Bundle & Modal Escape"
-          ]
-        },
         {
           "seq": 92,
           "androidVersionCode": 2143,
@@ -1416,37 +1400,36 @@
           "notes": [
             "Live Connected Smart-Glasses Detection & Ray-Ban Meta Matcher"
           ]
+        },
+        {
+          "seq": 141,
+          "androidVersionCode": 2205,
+          "swBuild": 645,
+          "sha256": "043dc1ee2a82",
+          "sha256Full": "043dc1ee2a82e365c03faeca787dc9b2d02def01a092aed4460d0edb11470692",
+          "sizeMb": "94.85",
+          "updatedAt": "2026-12-31T13:00:53Z",
+          "notes": [
+            "Offline Tone & Capture ✨ AI Copilot + Local RTX 4080 Deep AI Sidecar"
+          ]
         }
       ],
-      "releaseSeq": 140,
-      "androidVersionCode": 2203,
-      "swBuild": 644,
-      "updatedAt": "2026-12-31T10:02:51Z",
+      "releaseSeq": 141,
+      "androidVersionCode": 2205,
+      "swBuild": 645,
+      "updatedAt": "2026-12-31T13:00:53Z",
       "whatsNew": [
-        "Live Connected Smart-Glasses Detection & Ray-Ban Meta Matcher"
+        "Offline Tone & Capture ✨ AI Copilot + Local RTX 4080 Deep AI Sidecar"
       ],
-      "sha256Full": "f8d2b1f63580adac4dea2c2d0743cd2a3729042758c5e38607884f6f314bd5d1"
+      "sha256Full": "043dc1ee2a82e365c03faeca787dc9b2d02def01a092aed4460d0edb11470692"
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "a33b0ac5459a",
-      "sizeMb": "92.51",
+      "sha256": "f2a0dddc1009",
+      "sizeMb": "92.62",
       "releaseHistory": [
-        {
-          "seq": 90,
-          "androidVersionCode": 2163,
-          "swBuild": 198,
-          "sha256": "73ea09e4e8ba",
-          "sha256Full": "73ea09e4e8ba8d800abe98d8df915c9625a6213891cd434a7bf6a306771da078",
-          "sizeMb": "12.90",
-          "updatedAt": "2026-12-20T03:47:44Z",
-          "notes": [
-            "FFT Overlap-Add Convolution & Decimated 192 kHz Pitch Tracking",
-            "PASS_1X Phase-Sync, 1024-Tap Voicing & Ear Gym Modal Stacking"
-          ]
-        },
         {
           "seq": 91,
           "androidVersionCode": 2164,
@@ -2098,37 +2081,36 @@
           "notes": [
             "Live Connected Smart-Glasses Detection & Ray-Ban Meta Matcher"
           ]
+        },
+        {
+          "seq": 140,
+          "androidVersionCode": 2230,
+          "swBuild": 249,
+          "sha256": "f2a0dddc1009",
+          "sha256Full": "f2a0dddc1009447a6840beb078f442df78b84ceae4f43a361f8b27f447888e7f",
+          "sizeMb": "92.62",
+          "updatedAt": "2026-12-31T13:00:53Z",
+          "notes": [
+            "Offline Coaching ✨ AI Copilot, Voice Query & 3-Turn Practice Memory"
+          ]
         }
       ],
-      "releaseSeq": 139,
-      "androidVersionCode": 2227,
-      "swBuild": 248,
-      "updatedAt": "2026-12-31T10:02:51Z",
+      "releaseSeq": 140,
+      "androidVersionCode": 2230,
+      "swBuild": 249,
+      "updatedAt": "2026-12-31T13:00:53Z",
       "whatsNew": [
-        "Live Connected Smart-Glasses Detection & Ray-Ban Meta Matcher"
+        "Offline Coaching ✨ AI Copilot, Voice Query & 3-Turn Practice Memory"
       ],
-      "sha256Full": "a33b0ac5459a9b418f5b664525dc93676ad36eca935d26fcd13c8a87931e7ef0"
+      "sha256Full": "f2a0dddc1009447a6840beb078f442df78b84ceae4f43a361f8b27f447888e7f"
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "a45d0594bf80",
-      "sizeMb": "13.75",
+      "sha256": "49b020e5fd7c",
+      "sizeMb": "13.86",
       "releaseHistory": [
-        {
-          "seq": 81,
-          "androidVersionCode": 2145,
-          "swBuild": 154,
-          "sha256": "ce9e6b2289fd",
-          "sha256Full": "ce9e6b2289fde4b327a8d157ce84016e5793e54fb832b3992a4a228ae48cd15f",
-          "sizeMb": "12.67",
-          "updatedAt": "2026-12-19T07:56:44Z",
-          "notes": [
-            "96 kHz 16384-Sample YIN/Goertzel Lock & 88-Key Piano Stretch A1 Capture (S16-01)",
-            "Hop-Invariant Sustain & Wolf Dead-Spot Detector + Flat-Minor Capo & Pocket Strobe (S16-02, Q16-01, R16-12)"
-          ]
-        },
         {
           "seq": 82,
           "androidVersionCode": 2146,
@@ -2757,17 +2739,28 @@
             "Edge-to-Edge Studio Strobe Dial & Zero Headstock Peek",
             "More-Sheet Search / Glasses / Eyes-Free & Live Connected Badge"
           ]
+        },
+        {
+          "seq": 131,
+          "androidVersionCode": 2213,
+          "swBuild": 204,
+          "sha256": "49b020e5fd7c",
+          "sha256Full": "49b020e5fd7cdee3dbedee2b119d67d0ec8544600a2c8316c63d2ed0fc892ea4",
+          "sizeMb": "13.86",
+          "updatedAt": "2026-12-31T13:00:53Z",
+          "notes": [
+            "Setup Fault Session Routing, Live Eyes-Free Apply & ✨ AI Copilot"
+          ]
         }
       ],
-      "releaseSeq": 130,
-      "androidVersionCode": 2210,
-      "swBuild": 203,
-      "updatedAt": "2026-12-31T10:02:51Z",
+      "releaseSeq": 131,
+      "androidVersionCode": 2213,
+      "swBuild": 204,
+      "updatedAt": "2026-12-31T13:00:53Z",
       "whatsNew": [
-        "Edge-to-Edge Studio Strobe Dial & Zero Headstock Peek",
-        "More-Sheet Search / Glasses / Eyes-Free & Live Connected Badge"
+        "Setup Fault Session Routing, Live Eyes-Free Apply & ✨ AI Copilot"
       ],
-      "sha256Full": "a45d0594bf80be815505b76c00e8f0a09196c3cd33a7be058678484519137815"
+      "sha256Full": "49b020e5fd7cdee3dbedee2b119d67d0ec8544600a2c8316c63d2ed0fc892ea4"
     },
     "EARFORGE": {
       "version": "1.1.0",
@@ -2776,9 +2769,9 @@
       "retiredNote": "EarForge now lives inside FretForge as the Ear Gym.",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "a33b0ac5459a",
-      "sha256Full": "a33b0ac5459a9b418f5b664525dc93676ad36eca935d26fcd13c8a87931e7ef0",
-      "sizeMb": "92.51",
+      "sha256": "f2a0dddc1009",
+      "sha256Full": "f2a0dddc1009447a6840beb078f442df78b84ceae4f43a361f8b27f447888e7f",
+      "sizeMb": "92.62",
       "releaseHistory": [
         {
           "seq": 1,
@@ -3296,29 +3289,16 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "b8679ff673e5",
-      "sizeMb": "95.55",
-      "releaseSeq": 93,
-      "androidVersionCode": 2115,
-      "swBuild": 96,
-      "updatedAt": "2026-12-31T10:02:51Z",
+      "sha256": "e70e1213201b",
+      "sizeMb": "95.67",
+      "releaseSeq": 94,
+      "androidVersionCode": 2118,
+      "swBuild": 97,
+      "updatedAt": "2026-12-31T13:00:53Z",
       "whatsNew": [
-        "Live Connected Smart-Glasses Detection & Ray-Ban Meta Matcher"
+        "Omnibox ✨ AI Copilot, 🧠 Deep AI Sidecar & Session-Aware DAW Routing"
       ],
       "releaseHistory": [
-        {
-          "seq": 44,
-          "androidVersionCode": 2051,
-          "swBuild": 46,
-          "sha256": "f34a959857fe",
-          "sha256Full": "f34a959857fe5fb79f8b31f41cdfb99578b3c6a9b9b1d473ba27311a784ab3d7",
-          "sizeMb": "14.41",
-          "updatedAt": "2026-12-21T00:14:29Z",
-          "notes": [
-            "Clean Loop-Wrap / STOP-PLAY Resets, Explicit Offline MeshMix & Template Z-Order",
-            "Poly-Clarity 4-Lane DC Blocker, os=4 WASM Arena & 100% Offline SW Hydration"
-          ]
-        },
         {
           "seq": 45,
           "androidVersionCode": 2052,
@@ -3996,9 +3976,21 @@
           "notes": [
             "Live Connected Smart-Glasses Detection & Ray-Ban Meta Matcher"
           ]
+        },
+        {
+          "seq": 94,
+          "androidVersionCode": 2118,
+          "swBuild": 97,
+          "sha256": "e70e1213201b",
+          "sha256Full": "e70e1213201be4a6ac02cd1545c3615c365e3fdcf941e9d24472f974dbb6d833",
+          "sizeMb": "95.67",
+          "updatedAt": "2026-12-31T13:00:53Z",
+          "notes": [
+            "Omnibox ✨ AI Copilot, 🧠 Deep AI Sidecar & Session-Aware DAW Routing"
+          ]
         }
       ],
-      "sha256Full": "b8679ff673e5e80b06f595668eb7cd58054fe78a6daeed397e416a2fb43980e5"
+      "sha256Full": "e70e1213201be4a6ac02cd1545c3615c365e3fdcf941e9d24472f974dbb6d833"
     },
     "SOUNDFORGE_EQ": {
       "version": "1.0.0",
@@ -4007,8 +3999,8 @@
       "retiredNote": "SoundForge EQ has been rebranded to LuthierEQ (/luthiereq/).",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierEQ-v1.0.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#luthiereq",
-      "sha256": "3a696d5ea377",
-      "sizeMb": "3.76",
+      "sha256": "691f619fa744",
+      "sizeMb": "3.87",
       "releaseSeq": 1,
       "androidVersionCode": 1,
       "swBuild": 2,
@@ -4034,20 +4026,20 @@
           ]
         }
       ],
-      "sha256Full": "3a696d5ea377c6b709262aaac7abd708a75f4691a09eb4de92dd30ab28ba004e"
+      "sha256Full": "691f619fa7442e34f5b0e23485d65267b4a6c4273bbbe49830d16471be3df051"
     },
     "LUTHIER_EQ": {
       "version": "1.0.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierEQ-v1.0.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#luthiereq",
-      "sha256": "3a696d5ea377",
-      "sizeMb": "3.76",
-      "releaseSeq": 25,
-      "androidVersionCode": 23,
-      "swBuild": 27,
-      "updatedAt": "2026-12-31T10:02:51Z",
+      "sha256": "691f619fa744",
+      "sizeMb": "3.87",
+      "releaseSeq": 26,
+      "androidVersionCode": 24,
+      "swBuild": 28,
+      "updatedAt": "2026-12-31T13:00:53Z",
       "whatsNew": [
-        "Broadened Ray-Ban Meta Matcher & SW v27 — Synced broadened Ray-Ban Meta smart-glasses label matcher into quartet-glasses-bridge.js and bumped service worker cache to luthiereq-v27."
+        "Offline Acoustic & Headphone ✨ AI Copilot + Open-Ear Glasses Routing"
       ],
       "releaseHistory": [
         {
@@ -4375,43 +4367,40 @@
           "notes": [
             "Broadened Ray-Ban Meta Matcher & SW v27 — Synced broadened Ray-Ban Meta smart-glasses label matcher into quartet-glasses-bridge.js and bumped service worker cache to luthiereq-v27."
           ]
+        },
+        {
+          "seq": 26,
+          "androidVersionCode": 24,
+          "swBuild": 28,
+          "sha256": "691f619fa744",
+          "sha256Full": "691f619fa7442e34f5b0e23485d65267b4a6c4273bbbe49830d16471be3df051",
+          "sizeMb": "3.87",
+          "updatedAt": "2026-12-31T13:00:53Z",
+          "notes": [
+            "Offline Acoustic & Headphone ✨ AI Copilot + Open-Ear Glasses Routing"
+          ]
         }
       ],
-      "sha256Full": "3a696d5ea377c6b709262aaac7abd708a75f4691a09eb4de92dd30ab28ba004e"
+      "sha256Full": "691f619fa7442e34f5b0e23485d65267b4a6c4273bbbe49830d16471be3df051"
     }
   },
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 126,
+      "seq": 127,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "9acdb710dfed",
-      "sizeMb": "115.77",
-      "updatedAt": "2026-12-31T08:28:10Z",
+      "sha256": "e0ee882abd4d",
+      "sizeMb": "116.33",
+      "updatedAt": "2026-12-31T13:00:53Z",
       "notes": [
-        "Unified 32-slot LLCL Console Link SHM binary ABI between native VST3/CLAP plugins and Desktop VST Host, plus 16-axis NAMB-HD v2 & neural pedal mobile bridge parity.",
-        "Fixed ASIO 4-Cable Method 4/8-channel telemetry detection, WAV stream-abort cleanup, Electron VST /health probe, /ll-glasses-bridge.js routing, and 8x faster CNC Z-slope toolpath generation.",
-        "Hardened Voice Lab sidecar with RFC 9110 Host/Origin 403 guards, unlocked mobile LLMON2_ Studio Ears & 16k FIR beams, and enforced NIOSH attenuation when ambient SPL exceeds 85 dBA.",
-        "Wired Glasses Whisper A2DP pre-fire latency compensation, fixed 21-keypoint camera wrist-flexion safety alerts, and aligned negative seal-leak anatomical ear-gym decoupling.",
-        "Hardened Eyes-Free Binaural Strobe & Haptic Detent against invalid pitch inputs, added native SmartGlassesPlugin on Android/iOS, and upgraded Dark/OLED WCAG AA contrast & 44px touch targets."
+        "Omnibox ✨ AI Copilot, 🧠 Deep AI Sidecar & Session-Aware DAW Routing",
+        "Setup Fault Session Routing, Live Eyes-Free Apply & ✨ AI Copilot",
+        "Offline Coaching ✨ AI Copilot, Voice Query & 3-Turn Practice Memory",
+        "Offline Tone & Capture ✨ AI Copilot + Local RTX 4080 Deep AI Sidecar",
+        "Canonical On-Device Suite AI Copilot, RTX 4080 LoRA Sidecar & StudioMesh LAN Proxy"
       ],
       "releaseHistory": [
-        {
-          "seq": 77,
-          "version": "1.1.0",
-          "sha256": "a0bdef0feded",
-          "sha256Full": "a0bdef0fededec0b0033fe73524e74c5546dc4a92e568819f336b5b033e17a4c",
-          "sizeMb": "93.21",
-          "updatedAt": "2026-12-20T03:47:44Z",
-          "notes": [
-            "192 kHz UPOLS, Virtual Capo, Shimmer & Sample-Aligned Handoff",
-            "Decimated 192 kHz YIN/Worker & 35% CPU Poly-6 Matrix",
-            "FFT Overlap-Add Convolution & Decimated 192 kHz Pitch Tracking",
-            "Dynamic 8192-Tap UPOLS, Virtual Capo Rings & Shimmer Invariance",
-            "Photo Tracer & CadViewDock Pinch Hardening"
-          ]
-        },
         {
           "seq": 78,
           "version": "1.1.0",
@@ -5124,13 +5113,28 @@
             "Wired Glasses Whisper A2DP pre-fire latency compensation, fixed 21-keypoint camera wrist-flexion safety alerts, and aligned negative seal-leak anatomical ear-gym decoupling.",
             "Hardened Eyes-Free Binaural Strobe & Haptic Detent against invalid pitch inputs, added native SmartGlassesPlugin on Android/iOS, and upgraded Dark/OLED WCAG AA contrast & 44px touch targets."
           ]
+        },
+        {
+          "seq": 127,
+          "version": "1.1.0",
+          "sha256": "e0ee882abd4d",
+          "sha256Full": "e0ee882abd4db8ce72423b0cb04d184ca34f273cd003f82c6eeaf5358af32645",
+          "sizeMb": "116.33",
+          "updatedAt": "2026-12-31T13:00:53Z",
+          "notes": [
+            "Omnibox ✨ AI Copilot, 🧠 Deep AI Sidecar & Session-Aware DAW Routing",
+            "Setup Fault Session Routing, Live Eyes-Free Apply & ✨ AI Copilot",
+            "Offline Coaching ✨ AI Copilot, Voice Query & 3-Turn Practice Memory",
+            "Offline Tone & Capture ✨ AI Copilot + Local RTX 4080 Deep AI Sidecar",
+            "Canonical On-Device Suite AI Copilot, RTX 4080 LoRA Sidecar & StudioMesh LAN Proxy"
+          ]
         }
       ],
-      "sha256Full": "9acdb710dfeddb1a629779f146401e56a7c39acc547295cfb960ca4cbcb9d4b7"
+      "sha256Full": "e0ee882abd4db8ce72423b0cb04d184ca34f273cd003f82c6eeaf5358af32645"
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-31T10:02:53Z",
+    "updatedAt": "2026-12-31T13:00:55Z",
     "releaseWindow": "Up to Date — All Verified Changes Published",
     "highlightsTitle": "All verified updates are live in the current published Suite wave.",
     "summary": "No unbuilt staged updates pending.",
@@ -5143,10 +5147,10 @@
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "6617841c714b",
-      "sha256Full": "6617841c714b3bb32acbd69ab955fb1be6b83811cf80d9da0c13671b27643afb",
+      "sha256": "a3462619aefa",
+      "sha256Full": "a3462619aefac244b738b0429cf5ac3fdd9a176f4c8f0299f85f9bb70b61d583",
       "sizeMb": "1.41",
-      "updatedAt": "2026-12-31T10:02:51Z"
+      "updatedAt": "2026-12-31T13:00:53Z"
     },
     "mac": {
       "version": "2.1.0",
