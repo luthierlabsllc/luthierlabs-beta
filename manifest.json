@@ -1,6 +1,6 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-31T16:13:40Z",
+  "updatedAt": "2026-12-31T22:03:08Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
@@ -5131,13 +5131,133 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-31T16:13:42Z",
-    "releaseWindow": "Up to Date — All Verified Changes Published",
-    "highlightsTitle": "All verified updates are live in the current published Suite wave.",
-    "summary": "No unbuilt staged updates pending.",
-    "latestHighlights": [],
-    "totalItems": 0,
-    "apps": {}
+    "updatedAt": "2026-12-31T22:03:08Z",
+    "releaseWindow": "Smoked-Obsidian Brass Restyle, <8ms Native ASIO .NAMB/Cab Engine & Local Wingman Voice",
+    "highlightsTitle": "SMOKED-OBSIDIAN BRASS RESTYLE, <8MS NATIVE ASIO .NAMB ENGINE & LOCAL WINGMAN VOICE",
+    "summary": "Restyles Quartet Hub, ToneForge 2.5D Half-Stack Stage, and LuthierEQ 19\" Mastering Rack in clean Smoked-Obsidian & Satin Brushed-Brass, loads full GPU-trained .NAMB WaveNet amps + 4,096-tap Cab IRs + 21 stompboxes directly into <8ms Hardware ASIO, adds 100% local RAM-only Windows Speech recognition for Wingman Mic / Hold-to-Talk, adds 5.0ms Exclusive Monitors 2.0 Live EQ & auto-following RTA visualizer in LuthierEQ, and locks scroll position across Legends & Scenes.",
+    "latestHighlights": [
+      "ToneForge <8ms Hardware ASIO now runs full .NAMB WaveNet amps, 4,096-tap Cab IRs, and all 21 stompboxes natively with 5.0ms WASAPI Exclusive DMA floor",
+      "Wingman Mic & Hold-to-Talk buttons now transcribe 100% locally in RAM via Windows System.Speech (zero cloud APIs, auto-prefers voice mics)",
+      "LuthierEQ adds 5.0ms Exclusive Monitors 2.0 Live EQ mode plus auto-following Windows Default + USB Input 32-band RTA visualizer",
+      "Smoked-Obsidian & Satin Brushed-Brass restyle across Quartet Hub, ToneForge 2.5D Stage & LuthierEQ, plus scroll-locked Legends & Scenes drawer"
+    ],
+    "totalItems": 6,
+    "apps": {
+      "TONEFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "f8aea67",
+            "dateIso": "2026-12-31T15:02:53-07:00",
+            "subject": "feat(asio,ui): native ASIO full .NAMB/Cab loader, Smoked-Obsidian stage & scroll-locked Legends"
+          }
+        ],
+        "publishedSwBuild": 646,
+        "targetSwBuild": 650,
+        "updatedAt": "2026-12-31T15:02:53-07:00",
+        "items": [
+          {
+            "tag": "<8MS ASIO .NAMB & UX",
+            "title": "Native ASIO Full .NAMB + 4k Cab IR Engine, Smoked-Obsidian Stage & Scroll-Locked Legends",
+            "detail": "Loaded full .NAMB WaveNet weights, 4,096-tap Cab IRs, and 21 pedals directly into ll-asio-bridge-x64.exe (<8ms RTL), kept ARM/LIVE & Tuner Mute on Hardware ASIO by default, restyled the 2.5D Half-Stack Stage, and locked scroll/dropdown state across Legends & Scenes."
+          }
+        ]
+      },
+      "FRETFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "f63876c",
+            "dateIso": "2026-12-31T15:02:59-07:00",
+            "subject": "feat(suite): sync local Wingman voice capture, native ASIO bridge & Smoked-Obsidian chrome"
+          }
+        ],
+        "publishedSwBuild": 250,
+        "targetSwBuild": 251,
+        "updatedAt": "2026-12-31T15:02:59-07:00",
+        "items": [
+          {
+            "tag": "VOICE & ASIO PARITY",
+            "title": "Local Wingman Voice Capture, 5.0ms WASAPI Exclusive Floor & Smoked-Obsidian Chrome",
+            "detail": "Mirrored resilient local RAM-only Wingman voice recognition, Native ASIO .NAMB/Cab bridge parity, 5.0ms WASAPI Exclusive DMA floor, and Smoked-Obsidian top-bezel styling."
+          }
+        ]
+      },
+      "GUITARFORGE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "42bf0af",
+            "dateIso": "2026-12-31T15:03:05-07:00",
+            "subject": "feat(desktop,ui): local RAM System.Speech Wingman voice, Smoked-Obsidian Hub & 5ms WASAPI floor"
+          }
+        ],
+        "publishedSwBuild": 945,
+        "targetSwBuild": 954,
+        "updatedAt": "2026-12-31T15:03:05-07:00",
+        "items": [
+          {
+            "tag": "OBSIDIAN & VOICE",
+            "title": "Smoked-Obsidian Quartet Hub Restyle & Local RAM-Only Wingman Voice Transcription",
+            "detail": "Restyled Quartet Hub & unified top bezel in Smoked-Obsidian (#08080a) with satin brushed-brass hairlines, and wired 100% local RAM-only Windows System.Speech transcription for Wingman Mic & Hold-to-Talk."
+          }
+        ]
+      },
+      "PRECISION_STROBE": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "2b8781c",
+            "dateIso": "2026-12-31T15:03:01-07:00",
+            "subject": "feat(suite): sync local Wingman voice capture, native ASIO bridge & Smoked-Obsidian chrome"
+          }
+        ],
+        "publishedSwBuild": 205,
+        "targetSwBuild": 206,
+        "updatedAt": "2026-12-31T15:03:01-07:00",
+        "items": [
+          {
+            "tag": "VOICE & CHROME PARITY",
+            "title": "Local Wingman Voice Capture, Native ASIO Bridge Mirror & Smoked-Obsidian Chrome",
+            "detail": "Mirrored resilient local Wingman voice recognition, Native ASIO bridge updates, and Smoked-Obsidian & Satin Brushed-Brass top-bezel chrome."
+          }
+        ]
+      },
+      "LLABS_STUDIO": {
+        "commitsAhead": 1,
+        "commits": [
+          {
+            "hash": "ffa9be7",
+            "dateIso": "2026-12-31T15:02:56-07:00",
+            "subject": "feat(asio,ui): sync native ASIO .NAMB/Cab loader, Smoked-Obsidian chrome & scroll persistence"
+          }
+        ],
+        "publishedSwBuild": 98,
+        "targetSwBuild": 102,
+        "updatedAt": "2026-12-31T15:02:56-07:00",
+        "items": [
+          {
+            "tag": "ASIO & MIRROR PARITY",
+            "title": "Mirrored <8ms Native ASIO .NAMB/Cab Loader, 5.0ms Exclusive DMA Floor & Scroll Persistence",
+            "detail": "Synced full .NAMB + 4,096-tap Cab IR ASIO loader, 5.0ms WASAPI Exclusive period floor, local Wingman voice capture, and universal scroll-box restoration across LLabsSTUDIO."
+          }
+        ]
+      },
+      "LUTHIER_EQ": {
+        "commitsAhead": 0,
+        "commits": [],
+        "publishedSwBuild": 35,
+        "targetSwBuild": 48,
+        "updatedAt": "2026-12-31T22:03:08Z",
+        "items": [
+          {
+            "tag": "MONITORS 2.0 LIVE EQ",
+            "title": "5.0ms Exclusive Monitors 2.0 Live EQ, Auto-Following RTA Visualizer & Smoked-Obsidian Rack",
+            "detail": "Added Monitors 2.0 EQ (5.0ms WASAPI Exclusive 15-band Live EQ on Studio Monitors with soundbar muted), auto-following Default Playback + USB Input RTA capture, Wingman voice button, and Smoked-Obsidian 19\" Mastering Rack finish."
+          }
+        ]
+      }
+    }
   },
   "plugins": {
     "win": {

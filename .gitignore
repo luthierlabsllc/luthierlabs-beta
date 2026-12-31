@@ -1,3 +1,4 @@
 .tigris-local/
 .fly-stage/
 *.env.local
+*.exe

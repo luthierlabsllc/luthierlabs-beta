@@ -1,14 +1,61 @@
 {
-  "releaseWindow": "Wave 3 Frontier (Tracks 129–152), Wingman Wake-Word AI & 6-App Desktop Hub",
-  "highlightsTitle": "WAVE 3 FRONTIER (24 TRACKS), WINGMAN WAKE-WORD AI & 6-APP DESKTOP SUITE",
-  "summary": "Ships all 24 Wave 3 Frontier tracks (Tracks 129–152) across all 6 LuthierLabs apps, rebrands the On-Device Suite AI to Wingman with opt-in \"Wingman\" wake-word activation, multi-step preview-and-apply recipes, and 90-day mentor memory, adds LuthierEQ as the 6th Desktop/Hub pillar, and packages standalone LuthierLabs-ForgeSilk.{vst3,clap}.",
-  "latestHighlights": [],
+  "releaseWindow": "Smoked-Obsidian Brass Restyle, <8ms Native ASIO .NAMB/Cab Engine & Local Wingman Voice",
+  "highlightsTitle": "SMOKED-OBSIDIAN BRASS RESTYLE, <8MS NATIVE ASIO .NAMB ENGINE & LOCAL WINGMAN VOICE",
+  "summary": "Restyles Quartet Hub, ToneForge 2.5D Half-Stack Stage, and LuthierEQ 19\" Mastering Rack in clean Smoked-Obsidian & Satin Brushed-Brass, loads full GPU-trained .NAMB WaveNet amps + 4,096-tap Cab IRs + 21 stompboxes directly into <8ms Hardware ASIO, adds 100% local RAM-only Windows Speech recognition for Wingman Mic / Hold-to-Talk, adds 5.0ms Exclusive Monitors 2.0 Live EQ & auto-following RTA visualizer in LuthierEQ, and locks scroll position across Legends & Scenes.",
+  "latestHighlights": [
+    "ToneForge <8ms Hardware ASIO now runs full .NAMB WaveNet amps, 4,096-tap Cab IRs, and all 21 stompboxes natively with 5.0ms WASAPI Exclusive DMA floor",
+    "Wingman Mic & Hold-to-Talk buttons now transcribe 100% locally in RAM via Windows System.Speech (zero cloud APIs, auto-prefers voice mics)",
+    "LuthierEQ adds 5.0ms Exclusive Monitors 2.0 Live EQ mode plus auto-following Windows Default + USB Input 32-band RTA visualizer",
+    "Smoked-Obsidian & Satin Brushed-Brass restyle across Quartet Hub, ToneForge 2.5D Stage & LuthierEQ, plus scroll-locked Legends & Scenes drawer"
+  ],
   "apps": {
+    "GUITARFORGE": [
+      {
+        "tag": "OBSIDIAN & VOICE",
+        "title": "Smoked-Obsidian Quartet Hub Restyle & Local RAM-Only Wingman Voice Transcription",
+        "detail": "Restyled Quartet Hub & unified top bezel in Smoked-Obsidian (#08080a) with satin brushed-brass hairlines, and wired 100% local RAM-only Windows System.Speech transcription for Wingman Mic & Hold-to-Talk."
+      }
+    ],
+    "TONEFORGE": [
+      {
+        "tag": "<8MS ASIO .NAMB & UX",
+        "title": "Native ASIO Full .NAMB + 4k Cab IR Engine, Smoked-Obsidian Stage & Scroll-Locked Legends",
+        "detail": "Loaded full .NAMB WaveNet weights, 4,096-tap Cab IRs, and 21 pedals directly into ll-asio-bridge-x64.exe (<8ms RTL), kept ARM/LIVE & Tuner Mute on Hardware ASIO by default, restyled the 2.5D Half-Stack Stage, and locked scroll/dropdown state across Legends & Scenes."
+      }
+    ],
+    "LLABS_STUDIO": [
+      {
+        "tag": "ASIO & MIRROR PARITY",
+        "title": "Mirrored <8ms Native ASIO .NAMB/Cab Loader, 5.0ms Exclusive DMA Floor & Scroll Persistence",
+        "detail": "Synced full .NAMB + 4,096-tap Cab IR ASIO loader, 5.0ms WASAPI Exclusive period floor, local Wingman voice capture, and universal scroll-box restoration across LLabsSTUDIO."
+      }
+    ],
+    "LUTHIER_EQ": [
+      {
+        "tag": "MONITORS 2.0 LIVE EQ",
+        "title": "5.0ms Exclusive Monitors 2.0 Live EQ, Auto-Following RTA Visualizer & Smoked-Obsidian Rack",
+        "detail": "Added Monitors 2.0 EQ (5.0ms WASAPI Exclusive 15-band Live EQ on Studio Monitors with soundbar muted), auto-following Default Playback + USB Input RTA capture, Wingman voice button, and Smoked-Obsidian 19\" Mastering Rack finish."
+      }
+    ],
+    "FRETFORGE": [
+      {
+        "tag": "VOICE & ASIO PARITY",
+        "title": "Local Wingman Voice Capture, 5.0ms WASAPI Exclusive Floor & Smoked-Obsidian Chrome",
+        "detail": "Mirrored resilient local RAM-only Wingman voice recognition, Native ASIO .NAMB/Cab bridge parity, 5.0ms WASAPI Exclusive DMA floor, and Smoked-Obsidian top-bezel styling."
+      }
+    ],
+    "PRECISION_STROBE": [
+      {
+        "tag": "VOICE & CHROME PARITY",
+        "title": "Local Wingman Voice Capture, Native ASIO Bridge Mirror & Smoked-Obsidian Chrome",
+        "detail": "Mirrored resilient local Wingman voice recognition, Native ASIO bridge updates, and Smoked-Obsidian & Satin Brushed-Brass top-bezel chrome."
+      }
+    ],
     "DESKTOP_WIN": [
       {
-        "tag": "6-APP SUITE & VST",
-        "title": "6-App Desktop Hub (incl. LuthierEQ), ForgeSilk VST3/CLAP, Spatial USB-C HUD & Wingman",
-        "detail": "Added LuthierEQ as the 6th Desktop pillar & Start Menu shortcut, standalone LuthierLabs-ForgeSilk.{vst3,clap}, ASIO 0xF8 MIDI Clock + live HW Insert + Auto-Sampler + Farina Room Sweep routes, CUDA Multitrack De-Bleed & Capture V4 stereo-FX sidecars, external USB-C spatial glasses display launcher, and Wingman multi-step recipe Deep AI sidecar."
+        "tag": "DESKTOP AUDIO & SPEECH",
+        "title": "Local System.Speech Worker, ASIO Auto-Yield & Full .NAMB/Cab Native ASIO Daemon",
+        "detail": "Added zero-cloud PowerShell System.Speech RAM worker in Electron, automatic Desk 3.1 yield on native-amp-start, full .NAMB/Cab IR loading in ll-asio-bridge-x64.exe, and Monitors 2.0 Live EQ routing."
       }
     ]
   }
