@@ -1,14 +1,112 @@
 {
-  "releaseWindow": "Tracks 105-128 Release Wave",
-  "highlightsTitle": "NEW WAVE: STUDIO CONSOLE PHYSICS, LUTHIER CAD 2.0, HEAD-TRACKED MONITORING & SMART-GLASSES BAND HUD",
-  "summary": "24 new tracks across all 6 apps: Tight-Stack phase alignment, console and tape summing, and gain-staging tools in LLabsSTUDIO; an acoustic hybrid rig, reactive load-box lab, and dual-player split rig in ToneForge; slide, chord-melody, and transcription training in FretForge; archtop, fretwork, and timber CAD in GuitarForge; tactile strobe controls; headphone morphing, sub-bass, ear wellness, and a 3.1 desk router in LuthierEQ. Optional smart-glasses support adds head tracking and a 4-player band HUD.",
-  "latestHighlights": [],
+  "releaseWindow": "Suite Hardening & Cross-Boundary ABI Wave (42 ext-debug Fixes)",
+  "highlightsTitle": "SECURITY, NATIVE ABI, LIVE ASIO & ACCESSIBILITY HARDENING WAVE",
+  "summary": "Suite-wide root-cause hardening across all 6 apps, Electron Desktop, native VST3/CLAP plugins, and Android/iOS bridges: unified 32-slot LLCL Console Link SHM ABI, RFC 9110 localhost DNS-rebinding & IPC guards, SmartGlassesPlugin & 16-axis NAMB-HD v2 mobile parity, ASIO 4-Cable Method multi-channel detection, smart-glasses /glasses-hud live relay fixes, CAD & Inverse-Circuit speedups, and WCAG AA / 44px mobile touch upgrades.",
+  "latestHighlights": [
+    {
+      "appId": "TONEFORGE",
+      "tag": "ABI",
+      "text": "Unified 32-slot LLCL Console Link SHM binary ABI between native VST3/CLAP plugins and Desktop VST Host, plus 16-axis NAMB-HD v2 & neural pedal mobile bridge parity."
+    },
+    {
+      "appId": "GUITARFORGE",
+      "tag": "DESKTOP",
+      "text": "Fixed ASIO 4-Cable Method 4/8-channel telemetry detection, WAV stream-abort cleanup, Electron VST /health probe, /ll-glasses-bridge.js routing, and 8x faster CNC Z-slope toolpath generation."
+    },
+    {
+      "appId": "LUTHIER_EQ",
+      "tag": "SECURITY",
+      "text": "Hardened Voice Lab sidecar with RFC 9110 Host/Origin 403 guards, unlocked mobile LLMON2_ Studio Ears & 16k FIR beams, and enforced NIOSH attenuation when ambient SPL exceeds 85 dBA."
+    },
+    {
+      "appId": "FRETFORGE",
+      "tag": "COACH",
+      "text": "Wired Glasses Whisper A2DP pre-fire latency compensation, fixed 21-keypoint camera wrist-flexion safety alerts, and aligned negative seal-leak anatomical ear-gym decoupling."
+    },
+    {
+      "appId": "PRECISION_STROBE",
+      "tag": "TUNER",
+      "text": "Hardened Eyes-Free Binaural Strobe & Haptic Detent against invalid pitch inputs, added native SmartGlassesPlugin on Android/iOS, and upgraded Dark/OLED WCAG AA contrast & 44px touch targets."
+    }
+  ],
   "apps": {
+    "LLABS_STUDIO": [
+      {
+        "tag": "SECURITY",
+        "title": "Standalone Electron Localhost DNS-Rebinding, Symlink & IPC Hardening",
+        "detail": "Added RFC 9110 Host 403 validation, fs.realpathSync dev-folder containment, isTrustedIpcEvent origin guards on all 18 IPC handlers, and awaited will-quit sidecar teardown."
+      },
+      {
+        "tag": "ABI",
+        "title": "Unified LLCL SHM ABI, 16-Axis Mobile NAMB-HD v2 & SmartGlassesPlugin Parity",
+        "detail": "Aligned LLCL Console Link SHM offsets with native VST3/CLAP plugins, registered SmartGlassesPlugin on Android/iOS, expanded mobile conditioning to 16 axes, and upgraded MCP contrast & 44px mobile controls."
+      }
+    ],
+    "PRECISION_STROBE": [
+      {
+        "tag": "DSP",
+        "title": "Eyes-Free Binaural Strobe & Haptic Detent Strict Finite Pitch Guards",
+        "detail": "Eliminated false emerald lock chimes on missing/NaN pitch frames, preserved manual haptic defaults on null inputs, and added native SmartGlassesPlugin & 16-axis JNI bridge parity on Android/iOS."
+      },
+      {
+        "tag": "UX",
+        "title": "Dark/OLED WCAG AA Contrast & 44px Mobile Touch Targets",
+        "detail": "Upgraded attack-status and contact-vibro labels to >= 4.5:1 contrast across Studio Brass, OLED, and Vellum themes and raised mobile tuning/mode controls to >= 44x44 px."
+      }
+    ],
+    "FRETFORGE": [
+      {
+        "tag": "GLASSES",
+        "title": "A2DP Whisper Pre-Fire Routing, Optical Wrist Alerts & SmartGlassesPlugin",
+        "detail": "Forwarded A2DP latency offsets into the open-ear whisper gap-click router, fixed camera wrist-flexion safety alert detection (>35 deg), and registered SmartGlassesPlugin + 16-axis NativeAmp on Android/iOS."
+      },
+      {
+        "tag": "EAR GYM",
+        "title": "LLMON2_ Negative Seal-Leak Decoupling & Original Terminology Sweep",
+        "detail": "Preserved negative seal-leak magnitudes from LuthierEQ LLMON2_ Studio Ears tokens, removed remaining third-party artist references across coaching strings, and raised mobile header button width to 44px."
+      }
+    ],
+    "TONEFORGE": [
+      {
+        "tag": "ABI",
+        "title": "Unified 32-Slot LLCL Console Link SHM ABI & 16-Axis Mobile Neural Pedal",
+        "detail": "Locked identical 64-byte header / 384-byte slot offsets between native VST3/CLAP plugins and Desktop VST Host, expanded iOS/Android setCond5 to 16 axes, exposed loadNeuralPedal, and registered SmartGlassesPlugin."
+      },
+      {
+        "tag": "ENGINE",
+        "title": "Zero-Drift Worklet Properties, QR Passport Routing & Electron Security",
+        "detail": "Kept ToneForgeLiveRigWorklet at exact 1,015 fast properties, hardened standalone Electron Host/IPC/quit teardown, sanitized 3DoF head-pose bounds, routed LLTWIN2_/LLSET1_ QR tokens, and met 44px mobile touch floors."
+      }
+    ],
+    "LUTHIER_EQ": [
+      {
+        "tag": "SECURITY",
+        "title": "Voice Lab RFC 9110 Host/Origin 403 Guards & NIOSH Ambient Protection",
+        "detail": "Blocked DNS-rebinding Host and untrusted Origin requests on Voice Lab sidecar routes, applied true subtractive attenuation when ambient SPL exceeds 85 dBA, and registered SmartGlassesPlugin on Android/iOS."
+      },
+      {
+        "tag": "STUDIO EARS",
+        "title": "Mobile LLMON2_ & 16k FIR Beams, Factory Reset & WCAG AA Polish",
+        "detail": "Accepted LLMON2_ tokens on mobile with 256 KB shared-prefs FIR cap, preserved manual binaural yaw when 3DoF disables, completed Factory Reset & QR passport intake, and upgraded OLED/Obsidian contrast + 44px theme dots."
+      }
+    ],
+    "GUITARFORGE": [
+      {
+        "tag": "CAD",
+        "title": "Deterministic Klon Inverse-Circuit Convergence & Fast CNC Z-Slope Lattice",
+        "detail": "Balanced topology screening so Klon/TS inverse-circuit discovery converges deterministically and precomputed 2D Z-slope lattices to accelerate CNC body-contour toolpaths under 300 ms."
+      },
+      {
+        "tag": "GLASSES",
+        "title": "Root /ll-glasses-bridge.js Serving, Live DAW HUD Relay & Backpressure Guard",
+        "detail": "Served /ll-glasses-bridge.js on LAN/Electron/Fly edge, fixed /glasses-hud PUNCH_TAKE WebSocket command relay & XSS sanitization, added StudioMesh WS backpressure eviction, and raised mobile Studio pills to 44px."
+      }
+    ],
     "DESKTOP_WIN": [
       {
-        "tag": "DESKTOP",
-        "title": "Desk 3.1 ASIO Router, Dual-Input Split & 4-Pair Band HUD Relay (Tracks 113, 127, 128)",
-        "detail": "The ASIO bridge daemon adds /asio/desk-router and /asio/dual-input-split. The LAN StudioMesh server relays up to 4 bandmate smart-glasses with role-filtered HUD feeds, PIN/HMAC and Host checks, and nothing written to disk."
+        "tag": "ASIO & VST",
+        "title": "4-Cable Method Multi-Channel Fix, WAV Stream Cleanup & VST Health Gate",
+        "detail": "Fixed ASIO 4-Cable Method telemetry detection on 4/8-channel interfaces (e.g. Boss Katana), added aborted recording ReadStream close teardown, rebuilt VST host/plugins with unified LLCL ABI, and verified 200 /health on all 3 sidecars."
       }
     ]
   }

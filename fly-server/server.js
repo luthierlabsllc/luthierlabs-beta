@@ -2559,6 +2559,32 @@ function createFlyEdgeServer(opts) {
       return;
     }
 
+    if (pathname === '/ll-glasses-bridge.js') {
+      const bridgeCandidates = [
+        path.join(publicDir, 'guitarforge', 'll-glasses-bridge.js'),
+        path.join(publicDir, 'll-glasses-bridge.js')
+      ];
+      const bridgeFile = bridgeCandidates.find((p) => {
+        try { return fs.statSync(p).isFile(); } catch (_) { return false; }
+      });
+      if (!bridgeFile) {
+        return sendJson(res, 404, { ok: false, error: 'Smart-Glasses bridge script not found' });
+      }
+      let bridgeBody;
+      try {
+        bridgeBody = fs.readFileSync(bridgeFile);
+      } catch (_) {
+        return sendJson(res, 500, { ok: false, error: 'Failed to read Smart-Glasses bridge script' });
+      }
+      applySecurityHeaders(res);
+      res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+      res.setHeader('Cache-Control', 'no-cache');
+      res.setHeader('Content-Length', String(bridgeBody.length));
+      res.writeHead(200);
+      res.end(method === 'HEAD' ? undefined : bridgeBody);
+      return;
+    }
+
     if (pathname === '/privacy' || pathname === '/privacy/' || pathname === '/privacy-policy') {
       const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       let mdText = '';

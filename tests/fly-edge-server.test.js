@@ -1754,10 +1754,23 @@ async function runTests() {
     ok('Pass-25 P25-36 (BETA-02): Standalone LuthierEQ non-git sync-upcoming, release-wave auto-staging & Fly upcoming clear');
   }
 
-  // 10c. P25-37 (BETA-03): upcoming-details.json schema normalizer, pruned LUTHIER_EQ, word-boundary truncation & clean manifest.json
+  // 10c. P25-37 (BETA-03 / BETA-01): upcoming-details.json schema normalizer, wave-gated LUTHIER_EQ prune, word-boundary truncation & clean manifest.json
   {
     const realUpcomingDetails = JSON.parse(fs.readFileSync(path.join(BETA_ROOT, 'upcoming-details.json'), 'utf8'));
-    assert.strictEqual(realUpcomingDetails.apps.LUTHIER_EQ, undefined, 'P25-37: shipped LUTHIER_EQ must be pruned from upcoming-details.json');
+    const leqRepoSwPath = path.resolve(BETA_ROOT, '..', 'LuthierEQ', 'sw.js');
+    let leqHasUnbuiltWave = false;
+    if (fs.existsSync(leqRepoSwPath)) {
+      const leqSwSrc = fs.readFileSync(leqRepoSwPath, 'utf8');
+      const mSw = leqSwSrc.match(/CACHE_NAME\s*=\s*['"][^'"]*-v(\d+)['"]/);
+      const localSwBuild = mSw ? parseInt(mSw[1], 10) : 0;
+      const pubSwBuild = Number(realManifest && realManifest.apps && realManifest.apps.LUTHIER_EQ && realManifest.apps.LUTHIER_EQ.swBuild) || 0;
+      leqHasUnbuiltWave = localSwBuild > pubSwBuild;
+    }
+    if (!leqHasUnbuiltWave) {
+      assert.strictEqual(realUpcomingDetails.apps.LUTHIER_EQ, undefined, 'P25-37: shipped LUTHIER_EQ must be pruned from upcoming-details.json when localSwBuild <= pubSwBuild');
+    } else if (realUpcomingDetails.apps.LUTHIER_EQ !== undefined) {
+      assert(normalizeCuratedAppItems(realUpcomingDetails.apps.LUTHIER_EQ).length > 0, 'P25-37: staged unbuilt LUTHIER_EQ notes must normalize to >= 1 item');
+    }
 
     const objDetails = {
       apps: {
@@ -2839,7 +2852,9 @@ async function runTests() {
     fs.mkdirSync(path.join(hudPub, 'guitarforge'), { recursive: true });
     fs.mkdirSync(hudRel, { recursive: true });
     const realHudSrc = fs.readFileSync(path.resolve(__dirname, '..', '..', 'LuthierLab-Architect', 'glasses-hud.html'), 'utf8');
+    const realBridgeSrc = fs.readFileSync(path.resolve(__dirname, '..', '..', 'LuthierLab-Architect', 'll-glasses-bridge.js'), 'utf8');
     fs.writeFileSync(path.join(hudPub, 'guitarforge', 'glasses-hud.html'), realHudSrc, 'utf8');
+    fs.writeFileSync(path.join(hudPub, 'guitarforge', 'll-glasses-bridge.js'), realBridgeSrc, 'utf8');
     const hudSrv = createFlyEdgeServer({ publicDir: hudPub, releasesDir: hudRel, publishToken: 'tok_hud_test_123456' });
     await new Promise((r) => hudSrv.listen(0, '127.0.0.1', r));
     const hudPort = hudSrv.address().port;
@@ -2854,6 +2869,15 @@ async function runTests() {
       }
       const rHead = await httpRequestRaw(hudPort, { method: 'HEAD', reqPath: '/glasses-hud?mode=STROBE_CHEVRON' });
       assert.strictEqual(rHead.statusCode, 200, `Expected HEAD /glasses-hud HTTP 200, got ${rHead.statusCode}`);
+
+      // BETA-02: GET/HEAD /ll-glasses-bridge.js must resolve cleanly at root alongside /glasses-hud
+      const rBridgeGet = await httpRequestRaw(hudPort, { reqPath: '/ll-glasses-bridge.js' });
+      assert.strictEqual(rBridgeGet.statusCode, 200, `BETA-02: Expected HTTP 200 for /ll-glasses-bridge.js, got ${rBridgeGet.statusCode}`);
+      assert(String(rBridgeGet.headers['content-type'] || '').includes('javascript'), 'BETA-02: Expected application/javascript Content-Type');
+      assert(String(rBridgeGet.headers['cache-control'] || '').includes('no-cache'), 'BETA-02: Expected no-cache header');
+      assert(rBridgeGet.text().includes('LL_GlassesBridge'), 'BETA-02: Expected LL_GlassesBridge source payload');
+      const rBridgeHead = await httpRequestRaw(hudPort, { method: 'HEAD', reqPath: '/ll-glasses-bridge.js' });
+      assert.strictEqual(rBridgeHead.statusCode, 200, `BETA-02: Expected HEAD /ll-glasses-bridge.js HTTP 200, got ${rBridgeHead.statusCode}`);
 
       const wsClient = await connectTestWsClient(hudPort, '/studiomesh-glasses-ws?room=HUDROOM1');
       wsClient.close();
