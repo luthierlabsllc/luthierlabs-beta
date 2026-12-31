@@ -2858,10 +2858,395 @@ async function runTests() {
       const wsClient = await connectTestWsClient(hudPort, '/studiomesh-glasses-ws?room=HUDROOM1');
       wsClient.close();
     } finally {
-      await new Promise((r) => hudSrv.close(r));
+      await new Promise((r) => {
+        hudSrv.close(r);
+        if (typeof hudSrv.closeAllConnections === 'function') hudSrv.closeAllConnections();
+      });
       fs.rmSync(hudTmp, { recursive: true, force: true });
     }
     ok('P1-HW-FLY-104A-GLASSES-HUD-404-01: GET/HEAD /glasses-hud & /glasses-hud.html return HTTP 200 (#000000 0-CDN LL_GlassesHud) + /studiomesh-glasses-ws relay');
+  }
+
+  // -------------------------------------------------------------------------
+  // Track 127A: 4-Pair Band Smart-Glasses HUD WebSocket Role Fan-Out, Roster,
+  //             403 BAND_ROSTER_FULL 5th-Client Guard, RFC 9110 Host & PIN/HMAC,
+  //             and Zero Frame / Cloud Persistence (Fly Edge + LAN StudioMesh)
+  // -------------------------------------------------------------------------
+  {
+    function rawWsUpgradeProbe(port, reqPath, extraHeaders = {}, hostOverride = null) {
+      return new Promise((resolve, reject) => {
+        const key = crypto.randomBytes(16).toString('base64');
+        let settled = false;
+        let raw = Buffer.alloc(0);
+        function finishProbe() {
+          if (settled) return;
+          settled = true;
+          const txt = raw.toString('utf8');
+          const sep = txt.indexOf('\r\n\r\n');
+          const headTxt = sep >= 0 ? txt.slice(0, sep) : txt;
+          const bodyTxt = sep >= 0 ? txt.slice(sep + 4) : '';
+          const statusMatch = headTxt.split('\r\n')[0].match(/^HTTP\/1\.1\s+(\d{3})/);
+          resolve({
+            statusCode: statusMatch ? Number(statusMatch[1]) : 0,
+            headerBlock: headTxt,
+            bodyText: bodyTxt
+          });
+        }
+        const sock = net.createConnection({ host: '127.0.0.1', port }, () => {
+          const hdrLines = [
+            `GET ${reqPath} HTTP/1.1`,
+            `Host: ${hostOverride !== null ? hostOverride : `127.0.0.1:${port}`}`,
+            'Upgrade: websocket',
+            'Connection: Upgrade',
+            `Sec-WebSocket-Key: ${key}`,
+            'Sec-WebSocket-Version: 13'
+          ];
+          for (const [hk, hv] of Object.entries(extraHeaders)) {
+            hdrLines.push(`${hk}: ${hv}`);
+          }
+          sock.write(hdrLines.join('\r\n') + '\r\n\r\n');
+        });
+        sock.on('data', (chunk) => {
+          raw = Buffer.concat([raw, chunk]);
+        });
+        sock.on('end', finishProbe);
+        sock.on('close', finishProbe);
+        sock.on('error', (err) => {
+          if (raw.length > 0) finishProbe();
+          else if (!settled) {
+            settled = true;
+            reject(err);
+          }
+        });
+      });
+    }
+
+    async function nextJsonMatching(wsClient, predicate, timeoutMs = 2500) {
+      const deadline = Date.now() + timeoutMs;
+      while (Date.now() < deadline) {
+        const rem = Math.max(50, deadline - Date.now());
+        const f = await wsClient.nextFrame(rem);
+        if (f && f.opcode === 0x1) {
+          const obj = JSON.parse(f.payload.toString('utf8'));
+          if (predicate(obj)) return obj;
+        }
+      }
+      throw new Error('Timed out waiting for matching WS JSON frame');
+    }
+
+    // --- Part A: Fly Edge Server (/studiomesh-glasses-ws + /studiomesh-ws bridge) ---
+    const bandTmp = fs.mkdtempSync(path.join(os.tmpdir(), 'll-fly-127a-band-'));
+    const bandPub = path.join(bandTmp, 'public');
+    const bandRel = path.join(bandTmp, 'releases');
+    fs.mkdirSync(bandPub, { recursive: true });
+    fs.mkdirSync(bandRel, { recursive: true });
+
+    const bandSrv = createFlyEdgeServer({ publicDir: bandPub, releasesDir: bandRel });
+    await new Promise((r) => bandSrv.listen(0, '127.0.0.1', r));
+    const bandPort = bandSrv.address().port;
+
+    try {
+      // A1. Strict RFC 9110 Host, Origin, and PIN/HMAC guards
+      const badHostRes = await rawWsUpgradeProbe(bandPort, '/studiomesh-glasses-ws?pin=7788', {}, 'evil.attacker.example');
+      assert.strictEqual(badHostRes.statusCode, 403, `127A: Spoofed RFC 9110 Host must return 403, got ${badHostRes.statusCode}`);
+      assert(badHostRes.bodyText.includes('UNTRUSTED_HOST'), '127A: Spoofed Host response must include UNTRUSTED_HOST');
+
+      const commaHostRes = await rawWsUpgradeProbe(bandPort, '/studiomesh-glasses-ws?pin=7788', {}, `127.0.0.1:${bandPort}, evil.com`);
+      assert.strictEqual(commaHostRes.statusCode, 403, '127A: Multi-valued RFC 9110 Host header must return 403');
+
+      const badPortHostRes = await rawWsUpgradeProbe(bandPort, '/studiomesh-glasses-ws?pin=7788', {}, '127.0.0.1:99999');
+      assert.strictEqual(badPortHostRes.statusCode, 403, '127A: Out-of-range Host port must return 403');
+
+      const badOriginRes = await rawWsUpgradeProbe(bandPort, '/studiomesh-glasses-ws?pin=7788', { Origin: 'https://evil.attacker.example' });
+      assert.strictEqual(badOriginRes.statusCode, 403, '127A: Untrusted Origin on /studiomesh-glasses-ws must return 403');
+
+      const badHmacRes = await rawWsUpgradeProbe(
+        bandPort,
+        '/studiomesh-glasses-ws?room=7788&hmac=hmac:nonce1234:' + '0'.repeat(64)
+      );
+      assert.strictEqual(badHmacRes.statusCode, 401, `127A: Tampered HMAC token must return 401, got ${badHmacRes.statusCode}`);
+
+      // A2. Connect DAW Host on /studiomesh-ws + 4 simultaneous bandmate smart-glasses clients
+      const hostDaw = await connectTestWsClient(bandPort, '/studiomesh-ws?pin=7788&appId=LLABS_STUDIO&role=HOST');
+      const gGuitar = await connectTestWsClient(bandPort, '/studiomesh-glasses-ws?pin=7788&clientId=g_gtr&bandRole=GUITARIST&name=LeadGtr&glassesProfile=EVEN_G1_G2');
+      const gBass = await connectTestWsClient(bandPort, '/studiomesh-glasses-ws?pin=7788&clientId=g_bass&bandRole=BASSIST&name=PocketBass');
+
+      // 3rd bandmate authenticates with cryptographic HMAC-SHA256 against room token 7788
+      const vNonce = 'vocalNonce99';
+      const vMac = crypto.createHmac('sha256', Buffer.from('7788', 'utf8')).update(vNonce).digest('hex');
+      const gVocal = await connectTestWsClient(
+        bandPort,
+        `/studiomesh-glasses-ws?room=7788&hmac=${encodeURIComponent(`hmac:${vNonce}:${vMac}`)}&clientId=g_voc&bandRole=VOCALIST&name=LeadVox`
+      );
+
+      // 4th bandmate omits bandRole -> auto-assigned remaining unoccupied role ('DRUMMER')
+      const gDrums = await connectTestWsClient(bandPort, '/studiomesh-glasses-ws?pin=7788&clientId=g_drm&name=PocketDrums');
+
+      const fullRosterOnDaw = await nextJsonMatching(
+        hostDaw,
+        (m) => m.type === 'LL_GLASSES_BAND_ROSTER' && m.activeCount === 4
+      );
+      const fullRosterOnDrums = await nextJsonMatching(
+        gDrums,
+        (m) => m.type === 'LL_GLASSES_BAND_ROSTER' && m.activeCount === 4
+      );
+      for (const rMsg of [fullRosterOnDaw, fullRosterOnDrums]) {
+        assert.strictEqual(rMsg.maxClients, 4);
+        assert.strictEqual(rMsg.activeCount, 4);
+        assert.strictEqual(rMsg.availableSlots, 0);
+        assert.strictEqual(rMsg.isFull, true);
+        assert.strictEqual(rMsg.privacy.ramOnly, true);
+        assert.strictEqual(rMsg.privacy.zeroCloudUploads, true);
+        assert.strictEqual(rMsg.privacy.zeroFrameStorage, true);
+        assert.deepStrictEqual(rMsg.roleDefinitions, {
+          GUITARIST: ['TAB', 'SCENE'],
+          BASSIST: ['CHORD', 'POCKET'],
+          VOCALIST: ['LYRIC', 'PITCH'],
+          DRUMMER: ['TEMPO', 'PUNCH']
+        });
+        const byRole = Object.fromEntries(rMsg.roster.map((s) => [s.bandRole, s]));
+        assert.strictEqual(byRole.GUITARIST.feedSummary, 'TAB/SCENE');
+        assert.strictEqual(byRole.BASSIST.feedSummary, 'CHORD/POCKET');
+        assert.strictEqual(byRole.VOCALIST.feedSummary, 'LYRIC/PITCH');
+        assert.strictEqual(byRole.DRUMMER.feedSummary, 'TEMPO/PUNCH');
+      }
+
+      // A3. 5th smart-glasses client MUST be cleanly rejected with HTTP 403 / BAND_ROSTER_FULL
+      const fifthGlassesRes = await rawWsUpgradeProbe(bandPort, '/studiomesh-glasses-ws?pin=7788&clientId=g_fifth&bandRole=GUITARIST');
+      assert.strictEqual(fifthGlassesRes.statusCode, 403, `127A: 5th glasses client must receive HTTP 403, got ${fifthGlassesRes.statusCode}`);
+      assert(fifthGlassesRes.headerBlock.includes('BAND_ROSTER_FULL'), '127A: 5th glasses rejection header must include BAND_ROSTER_FULL');
+      const fifthBody = JSON.parse(fifthGlassesRes.bodyText);
+      assert.strictEqual(fifthBody.ok, false);
+      assert.strictEqual(fifthBody.code, 'BAND_ROSTER_FULL');
+
+      // 5th glasses client via /studiomesh-ws?glasses=1 must ALSO be rejected with 403 BAND_ROSTER_FULL
+      const fifthMeshRelayRes = await rawWsUpgradeProbe(bandPort, '/studiomesh-ws?pin=7788&glasses=1&bandRole=BASSIST');
+      assert.strictEqual(fifthMeshRelayRes.statusCode, 403);
+      assert.strictEqual(JSON.parse(fifthMeshRelayRes.bodyText).code, 'BAND_ROSTER_FULL');
+
+      // Reconnecting an existing clientId ('g_gtr') must replace its slot cleanly (NOT hit BAND_ROSTER_FULL)
+      const gGuitarReconn = await connectTestWsClient(
+        bandPort,
+        '/studiomesh-glasses-ws?pin=7788&clientId=g_gtr&bandRole=GUITARIST&name=LeadGtrReconnected'
+      );
+      gGuitar.close();
+      await nextJsonMatching(gGuitarReconn, (m) => m.type === 'LL_GLASSES_BAND_ROSTER' && m.activeCount === 4);
+
+      // Drain any pending roster frames on the 4 glasses sockets via Ping/Pong barrier
+      for (const gc of [gGuitarReconn, gBass, gVocal, gDrums]) {
+        gc.sendFrame(0x9, 'sync');
+        while (true) {
+          const f = await gc.nextFrame(2000);
+          if (f.opcode === 0xA && f.payload.toString('utf8') === 'sync') break;
+        }
+      }
+
+      // A4. Per-role HUD feed fan-out + forbidden raw frame/cloud field stripping
+      hostDaw.sendFrame(0x1, JSON.stringify({
+        type: 'LL_GLASSES_HUD_UPDATE',
+        songTitle: 'Brass Midnight Take 4',
+        bar: 33,
+        bpm: 122,
+        key: 'Em',
+        rgba: [255, 128, 0, 255],
+        imageBase64: 'FORBIDDEN_CAMERA_JPEG',
+        frameBytes: [1, 2, 3, 4],
+        cloudUrl: 'https://forbidden.cloud.upload/frame.jpg',
+        roleFeeds: {
+          GUITARIST: { tab: 'e|--12b14r12--|', scene: 'SOLO_BRASS_LEAD' },
+          BASSIST: { chord: 'Em9 -> A13', pocket: '-1.2 ms (IN POCKET)' },
+          VOCALIST: { lyric: 'Step into the studio light', pitch: 'B4 (+1.4c)' },
+          DRUMMER: { tempo: '122.0 BPM (4/4)', punch: 'AUTO-PUNCH BAR 33-41' }
+        }
+      }));
+
+      const gtrHud = await nextJsonMatching(gGuitarReconn, (m) => m.type === 'LL_GLASSES_HUD_UPDATE');
+      const bassHud = await nextJsonMatching(gBass, (m) => m.type === 'LL_GLASSES_HUD_UPDATE');
+      const vocHud = await nextJsonMatching(gVocal, (m) => m.type === 'LL_GLASSES_HUD_UPDATE');
+      const drmHud = await nextJsonMatching(gDrums, (m) => m.type === 'LL_GLASSES_HUD_UPDATE');
+
+      assert.strictEqual(gtrHud.bandRole, 'GUITARIST');
+      assert.strictEqual(gtrHud.feedSummary, 'TAB/SCENE');
+      assert.strictEqual(gtrHud.tab, 'e|--12b14r12--|');
+      assert.strictEqual(gtrHud.scene, 'SOLO_BRASS_LEAD');
+      assert.strictEqual(gtrHud.lyric, undefined, '127A: GUITARIST HUD must not receive VOCALIST lyric feed');
+      assert.strictEqual(gtrHud.pocket, undefined, '127A: GUITARIST HUD must not receive BASSIST pocket feed');
+      assert.strictEqual(gtrHud.punch, undefined, '127A: GUITARIST HUD must not receive DRUMMER punch feed');
+      assert.strictEqual(gtrHud.roleFeeds, undefined, '127A: Outgoing per-glasses frame must omit full 4-role map');
+
+      assert.strictEqual(bassHud.bandRole, 'BASSIST');
+      assert.strictEqual(bassHud.feedSummary, 'CHORD/POCKET');
+      assert.strictEqual(bassHud.chord, 'Em9 -> A13');
+      assert.strictEqual(bassHud.pocket, '-1.2 ms (IN POCKET)');
+      assert.strictEqual(bassHud.tab, undefined);
+      assert.strictEqual(bassHud.lyric, undefined);
+      assert.strictEqual(bassHud.punch, undefined);
+
+      assert.strictEqual(vocHud.bandRole, 'VOCALIST');
+      assert.strictEqual(vocHud.feedSummary, 'LYRIC/PITCH');
+      assert.strictEqual(vocHud.lyric, 'Step into the studio light');
+      assert.strictEqual(vocHud.pitch, 'B4 (+1.4c)');
+      assert.strictEqual(vocHud.tab, undefined);
+      assert.strictEqual(vocHud.pocket, undefined);
+      assert.strictEqual(vocHud.punch, undefined);
+
+      assert.strictEqual(drmHud.bandRole, 'DRUMMER');
+      assert.strictEqual(drmHud.feedSummary, 'TEMPO/PUNCH');
+      assert.strictEqual(drmHud.tempo, '122.0 BPM (4/4)');
+      assert.strictEqual(drmHud.punch, 'AUTO-PUNCH BAR 33-41');
+      assert.strictEqual(drmHud.tab, undefined);
+      assert.strictEqual(drmHud.lyric, undefined);
+      assert.strictEqual(drmHud.pocket, undefined);
+
+      for (const hudFrame of [gtrHud, bassHud, vocHud, drmHud]) {
+        assert.strictEqual(hudFrame.rgba, undefined, '127A: Raw rgba bytes must be stripped in RAM');
+        assert.strictEqual(hudFrame.imageBase64, undefined, '127A: Raw imageBase64 must be stripped in RAM');
+        assert.strictEqual(hudFrame.frameBytes, undefined, '127A: Raw frameBytes must be stripped in RAM');
+        assert.strictEqual(hudFrame.cloudUrl, undefined, '127A: cloudUrl must be stripped in RAM');
+        assert.strictEqual(hudFrame.privacy && hudFrame.privacy.zeroFrameStorage, true);
+      }
+
+      // A5. Single-role targeted cue (targetRole: 'BASSIST') delivers ONLY to BASSIST
+      hostDaw.sendFrame(0x1, JSON.stringify({
+        type: 'GLASSES_HUD_STATE',
+        targetRole: 'BASSIST',
+        chord: 'C#m7b5 -> F#7alt',
+        pocket: '+0.3 ms'
+      }));
+      const targetedBass = await nextJsonMatching(gBass, (m) => m.type === 'GLASSES_HUD_STATE');
+      assert.strictEqual(targetedBass.chord, 'C#m7b5 -> F#7alt');
+
+      // Ping non-targeted bandmates; their very next frame must be Pong (0xA), proving zero cross-role leakage
+      for (const otherClient of [gGuitarReconn, gVocal, gDrums]) {
+        otherClient.sendFrame(0x9, 'no-leak');
+        const nextF = await otherClient.nextFrame(1500);
+        assert.strictEqual(nextF.opcode, 0xA, '127A: Non-targeted bandmate must receive 0 leaked targetRole frames');
+      }
+
+      // A6. Reverse bandmate command (DRUMMER -> DAW KEEP_TAKE) + dynamic GLASSES_ROLE_CLAIM
+      gDrums.sendFrame(0x1, JSON.stringify({ type: 'LL_GLASSES_DAW_PUNCH', cmd: 'KEEP_TAKE', bar: 41 }));
+      const dawCmd = await nextJsonMatching(hostDaw, (m) => m.type === 'LL_GLASSES_DAW_PUNCH');
+      assert.strictEqual(dawCmd.cmd, 'KEEP_TAKE');
+      assert.strictEqual(dawCmd.fromBandRole, 'DRUMMER');
+
+      gDrums.sendFrame(0x1, JSON.stringify({ type: 'GLASSES_ROLE_CLAIM', bandRole: 'GUITARIST' }));
+      const claimedRoster = await nextJsonMatching(
+        hostDaw,
+        (m) => m.type === 'LL_GLASSES_BAND_ROSTER' && m.roster.filter((s) => s.bandRole === 'GUITARIST').length === 2
+      );
+      await nextJsonMatching(
+        gDrums,
+        (m) => m.type === 'LL_GLASSES_BAND_ROSTER' && m.roster.filter((s) => s.bandRole === 'GUITARIST').length === 2
+      );
+      assert.strictEqual(claimedRoster.activeCount, 4);
+
+      // A7. Reject raw binary frame (opcode 0x2) on /studiomesh-glasses-ws with RFC 6455 1003 & verify slot frees for new 4th client
+      gDrums.sendFrame(0x2, Buffer.from([0xde, 0xad, 0xbe, 0xef]));
+      let close1003 = null;
+      for (let tries = 0; tries < 5; tries++) {
+        const f = await gDrums.nextFrame(2000);
+        if (f && f.opcode === 0x8) {
+          close1003 = f;
+          break;
+        }
+      }
+      assert(close1003 && close1003.opcode === 0x8, '127A: Binary frame on /studiomesh-glasses-ws must trigger WS Close');
+      assert.strictEqual(close1003.payload.readUInt16BE(0), 1003, '127A: Binary frame close code must be 1003');
+
+      const rosterAfterDrop = await nextJsonMatching(
+        hostDaw,
+        (m) => m.type === 'LL_GLASSES_BAND_ROSTER' && m.activeCount === 3
+      );
+      assert.strictEqual(rosterAfterDrop.availableSlots, 1);
+      assert.strictEqual(rosterAfterDrop.isFull, false);
+
+      // New 4th smart-glasses client can join immediately after slot frees
+      const gNewFourth = await connectTestWsClient(bandPort, '/studiomesh-glasses-ws?pin=7788&bandRole=DRUMMER');
+      const rosterReFilled = await nextJsonMatching(
+        hostDaw,
+        (m) => m.type === 'LL_GLASSES_BAND_ROSTER' && m.activeCount === 4
+      );
+      assert.strictEqual(rosterReFilled.isFull, true);
+
+      // A8. Zero disk / frame / cloud persistence check
+      assert.deepStrictEqual(fs.readdirSync(bandPub), [], '127A: publicDir must have 0 persisted glasses files');
+      assert.deepStrictEqual(fs.readdirSync(bandRel), [], '127A: releasesDir must have 0 persisted glasses files');
+
+      gNewFourth.close();
+      gGuitarReconn.close();
+      gBass.close();
+      gVocal.close();
+      hostDaw.close();
+    } finally {
+      await new Promise((r) => {
+        bandSrv.close(r);
+        if (typeof bandSrv.closeAllConnections === 'function') bandSrv.closeAllConnections();
+      });
+      fs.rmSync(bandTmp, { recursive: true, force: true });
+    }
+
+    // --- Part B: LAN StudioMesh Server (LuthierLab-Architect/scripts/serve-lan-https.js) Parity ---
+    const LanHttps = require(path.resolve(__dirname, '..', '..', 'LuthierLab-Architect', 'scripts', 'serve-lan-https.js'));
+    const lanSrv = http.createServer((_req, res) => { res.writeHead(404); res.end(); });
+    const lanMesh = LanHttps.attachStudioMeshServer(lanSrv, { pin: '6420' });
+    await new Promise((r) => lanSrv.listen(0, '127.0.0.1', r));
+    const lanPort = lanSrv.address().port;
+    try {
+      const lanBadHost = await rawWsUpgradeProbe(lanPort, '/studiomesh-glasses-ws?pin=6420', {}, 'attacker.invalid');
+      assert.strictEqual(lanBadHost.statusCode, 403, '127A LAN: Spoofed Host must return 403');
+
+      const lanHmac = LanHttps.signStudioMeshPinHmac('6420', 'lanBandNonce1');
+      const lanHost = await connectTestWsClient(lanPort, '/studiomesh-ws?pin=6420&clientId=lan_daw&role=HOST');
+      const lanG1 = await connectTestWsClient(lanPort, `/studiomesh-glasses-ws?pin=${encodeURIComponent(lanHmac)}&clientId=lg1&bandRole=GUITARIST`);
+      const lanG2 = await connectTestWsClient(lanPort, '/studiomesh-glasses-ws?pin=6420&clientId=lg2&bandRole=BASSIST');
+      const lanG3 = await connectTestWsClient(lanPort, '/studiomesh-glasses-ws?pin=6420&clientId=lg3&bandRole=VOCALIST');
+      const lanG4 = await connectTestWsClient(lanPort, '/studiomesh-ws?pin=6420&glasses=1&clientId=lg4&bandRole=DRUMMER');
+
+      assert.strictEqual(lanMesh.getBandRoster().activeCount, 4);
+      assert.strictEqual(lanMesh.getBandRoster().isFull, true);
+
+      const lanFifth = await rawWsUpgradeProbe(lanPort, '/studiomesh-glasses-ws?pin=6420&clientId=lg5');
+      assert.strictEqual(lanFifth.statusCode, 403, '127A LAN: 5th glasses client must return HTTP 403');
+      assert.strictEqual(JSON.parse(lanFifth.bodyText).code, 'BAND_ROSTER_FULL');
+
+      lanHost.sendFrame(0x1, JSON.stringify({
+        type: 'GLASSES_HUD_STATE',
+        songTitle: 'LAN Studio Session',
+        rgba: [1, 2, 3],
+        roleFeeds: {
+          GUITARIST: { tab: 'B|--8b10--|', scene: 'CLEAN_CHORUS' },
+          BASSIST: { chord: 'Fmaj7', pocket: '+0.0 ms' },
+          VOCALIST: { lyric: 'Golden brass glow', pitch: 'C5 (0c)' },
+          DRUMMER: { tempo: '96 BPM', punch: 'BAR 9 PUNCH' }
+        }
+      }));
+      const lanVoxMsg = await nextJsonMatching(lanG3, (m) => m.type === 'GLASSES_HUD_STATE');
+      const lanDrmMsg = await nextJsonMatching(lanG4, (m) => m.type === 'GLASSES_HUD_STATE');
+      assert.strictEqual(lanVoxMsg.bandRole, 'VOCALIST');
+      assert.strictEqual(lanVoxMsg.lyric, 'Golden brass glow');
+      assert.strictEqual(lanVoxMsg.tab, undefined);
+      assert.strictEqual(lanVoxMsg.rgba, undefined);
+      assert.strictEqual(lanDrmMsg.bandRole, 'DRUMMER');
+      assert.strictEqual(lanDrmMsg.punch, 'BAR 9 PUNCH');
+      assert.strictEqual(lanDrmMsg.lyric, undefined);
+
+      // Zero POV frame retention in LAN mesh state
+      lanG1.sendFrame(0x1, JSON.stringify({ type: 'GLASSES_POV_EVENT', gesture: 'NOD', imageBase64: 'DROP_ME' }));
+      await nextJsonMatching(lanHost, (m) => m.type === 'GLASSES_POV_EVENT');
+      assert.strictEqual(lanMesh.getState().lastByType.GLASSES_POV_EVENT, undefined,
+        '127A LAN: GLASSES_POV_EVENT must never be retained in lastByType');
+
+      lanG1.close();
+      lanG2.close();
+      lanG3.close();
+      lanG4.close();
+      lanHost.close();
+    } finally {
+      lanMesh.close();
+      await new Promise((r) => lanSrv.close(r));
+    }
+
+    ok('Track 127A: 4-Pair Band Smart-Glasses HUD WS role fan-out (GUITARIST/BASSIST/VOCALIST/DRUMMER), LL_GLASSES_BAND_ROSTER, 403 BAND_ROSTER_FULL, RFC 9110 Host + PIN/HMAC & 0-persistence');
   }
 
   console.log(`\n[fly-edge-server.test] ALL ${passed} TEST GROUPS PASSED!`);

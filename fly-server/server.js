@@ -94,6 +94,339 @@ const WS_RELAY_PATHS = new Set([
   '/jamlink-ws'
 ]);
 
+// Track 127A: 4-Pair Band Smart-Glasses HUD Role Fan-Out, Roster & Zero-Persistence Privacy Contract
+const MAX_BAND_GLASSES_CLIENTS = 4;
+const BAND_GLASSES_ROLES = Object.freeze(['GUITARIST', 'BASSIST', 'VOCALIST', 'DRUMMER']);
+const BAND_GLASSES_ROLE_FEEDS = Object.freeze({
+  GUITARIST: Object.freeze(['TAB', 'SCENE']),
+  BASSIST: Object.freeze(['CHORD', 'POCKET']),
+  VOCALIST: Object.freeze(['LYRIC', 'PITCH']),
+  DRUMMER: Object.freeze(['TEMPO', 'PUNCH'])
+});
+const FORBIDDEN_GLASSES_FRAME_KEYS = new Set([
+  'rgba', 'rgbaBuffer', 'frameBytes', 'rawFrame', 'imageBase64', 'jpegBase64',
+  'pngBase64', 'videoFrame', 'videoChunk', 'cameraFrame', 'pcmSamples',
+  'audioBuffer', 'cloudUrl', 'uploadUrl'
+]);
+const BAND_HUD_SHARED_KEYS = Object.freeze([
+  'type', 'seq', 'ts', 'mode', 'sourceApp', 'fromClientId', 'fromAppId', 'fromRole',
+  'fromBandRole', 'songTitle', 'title', 'section', 'bar', 'beat', 'bpm', 'key',
+  'meter', 'timeSig', 'cueText', 'markerLabel', 'transportState'
+]);
+const BAND_HUD_ROLE_KEYS = Object.freeze({
+  GUITARIST: Object.freeze([
+    'tab', 'tabLines', 'asciiTab', 'fret', 'string', 'guideTone',
+    'scene', 'rigScene', 'sceneIndex', 'sceneName', 'presetName', 'stompState',
+    'capoFret', 'whisperCue'
+  ]),
+  BASSIST: Object.freeze([
+    'chord', 'nextChord', 'rootNote', 'scaleDegree', 'bassNote',
+    'pocket', 'pocketMs', 'pocketOffsetMs', 'grooveLockPct', 'kickLock', 'timingTendency'
+  ]),
+  VOCALIST: Object.freeze([
+    'lyric', 'lyricLine', 'nextLyric', 'syllable',
+    'pitch', 'note', 'targetNote', 'cents', 'vocalHarmony', 'startingPitch'
+  ]),
+  DRUMMER: Object.freeze([
+    'tempo', 'bpm', 'meter', 'timeSig', 'beat', 'bar', 'countIn', 'clickSubdivision',
+    'punch', 'punchState', 'preRollBars', 'punchInBar', 'punchOutBar', 'takeNum',
+    'sectionCue', 'nextSection', 'armedTrack', 'loopRegion'
+  ])
+});
+const BAND_HUD_FANOUT_TYPES = new Set([
+  'GLASSES_HUD_STATE',
+  'LL_GLASSES_HUD_UPDATE',
+  'LL_GLASSES_DAW_PUNCH',
+  'SETLIST_CUE',
+  'RIG_SCENE',
+  'TRANSPORT_CMD',
+  'LIVE_PITCH',
+  'SOLDER_STEP'
+]);
+
+function normalizeBandGlassesRole(rawRole) {
+  const s = String(rawRole == null ? '' : rawRole).trim().toUpperCase().replace(/[\s-]+/g, '_');
+  if (!s) return '';
+  if (s === 'GUITARIST' || s === 'GUITAR' || s === 'LEAD_GUITAR' || s === 'RHYTHM_GUITAR' || s === 'GTR') return 'GUITARIST';
+  if (s === 'BASSIST' || s === 'BASS') return 'BASSIST';
+  if (s === 'VOCALIST' || s === 'VOCAL' || s === 'VOCALS' || s === 'SINGER' || s === 'LEAD_VOCAL') return 'VOCALIST';
+  if (s === 'DRUMMER' || s === 'DRUMS' || s === 'DRUM' || s === 'PERCUSSION') return 'DRUMMER';
+  return '';
+}
+
+function resolveInitialBandGlassesRole(requestedBandRole, fallbackRole, activeGlassesIterable) {
+  const explicit = normalizeBandGlassesRole(requestedBandRole) || normalizeBandGlassesRole(fallbackRole);
+  if (explicit) return explicit;
+  const occupied = new Set();
+  if (activeGlassesIterable) {
+    for (const c of activeGlassesIterable) {
+      if (c && c.bandRole) occupied.add(c.bandRole);
+    }
+  }
+  for (const role of BAND_GLASSES_ROLES) {
+    if (!occupied.has(role)) return role;
+  }
+  return 'GUITARIST';
+}
+
+function hasForbiddenGlassesFrameKeys(val, depth) {
+  const d = Number(depth) || 0;
+  if (d > 6 || val === null || val === undefined || typeof val !== 'object') return false;
+  if (Array.isArray(val)) {
+    return val.some((item) => hasForbiddenGlassesFrameKeys(item, d + 1));
+  }
+  for (const k of Object.keys(val)) {
+    if (FORBIDDEN_GLASSES_FRAME_KEYS.has(k)) return true;
+    if (hasForbiddenGlassesFrameKeys(val[k], d + 1)) return true;
+  }
+  return false;
+}
+
+function stripGlassesForbiddenPrivacyFields(val, depth) {
+  const d = Number(depth) || 0;
+  if (d > 6 || val === null || val === undefined) return val;
+  if (Buffer.isBuffer(val) || ArrayBuffer.isView(val)) return undefined;
+  if (Array.isArray(val)) {
+    return val.map((item) => stripGlassesForbiddenPrivacyFields(item, d + 1)).filter((item) => item !== undefined);
+  }
+  if (typeof val === 'object') {
+    const out = {};
+    for (const k of Object.keys(val)) {
+      if (FORBIDDEN_GLASSES_FRAME_KEYS.has(k)) continue;
+      const cleaned = stripGlassesForbiddenPrivacyFields(val[k], d + 1);
+      if (cleaned !== undefined) out[k] = cleaned;
+    }
+    return out;
+  }
+  return val;
+}
+
+function buildBandGlassesRosterPayload(glassesClientsIterable) {
+  const list = [];
+  if (glassesClientsIterable) {
+    for (const c of glassesClientsIterable) {
+      if (c && !c.closed && c.isGlassesClient) list.push(c);
+    }
+  }
+  list.sort((a, b) => (Number(a.connectedAt) || 0) - (Number(b.connectedAt) || 0));
+  const slots = list.slice(0, MAX_BAND_GLASSES_CLIENTS).map((c, idx) => {
+    const role = normalizeBandGlassesRole(c.bandRole) || 'GUITARIST';
+    const feeds = BAND_GLASSES_ROLE_FEEDS[role].slice();
+    return {
+      slot: idx + 1,
+      clientId: String(c.clientId || ''),
+      bandRole: role,
+      feeds,
+      feedSummary: feeds.join('/'),
+      name: String(c.name || ('Band ' + role)),
+      glassesProfile: String(c.glassesProfile || ''),
+      deviceModel: String(c.deviceModel || ''),
+      connectedAt: Number(c.connectedAt) || 0
+    };
+  });
+  return {
+    type: 'LL_GLASSES_BAND_ROSTER',
+    maxClients: MAX_BAND_GLASSES_CLIENTS,
+    activeCount: slots.length,
+    availableSlots: Math.max(0, MAX_BAND_GLASSES_CLIENTS - slots.length),
+    isFull: slots.length >= MAX_BAND_GLASSES_CLIENTS,
+    roleDefinitions: {
+      GUITARIST: BAND_GLASSES_ROLE_FEEDS.GUITARIST.slice(),
+      BASSIST: BAND_GLASSES_ROLE_FEEDS.BASSIST.slice(),
+      VOCALIST: BAND_GLASSES_ROLE_FEEDS.VOCALIST.slice(),
+      DRUMMER: BAND_GLASSES_ROLE_FEEDS.DRUMMER.slice()
+    },
+    privacy: {
+      ramOnly: true,
+      zeroCloudUploads: true,
+      zeroFrameStorage: true
+    },
+    roster: slots,
+    slots,
+    ts: Date.now()
+  };
+}
+
+function shapeGlassesHudPayloadForRole(rawMsg, recipientBandRole) {
+  if (!rawMsg || typeof rawMsg !== 'object' || Array.isArray(rawMsg)) return null;
+  const role = normalizeBandGlassesRole(recipientBandRole) || 'GUITARIST';
+  const feeds = BAND_GLASSES_ROLE_FEEDS[role].slice();
+  const feedSummary = feeds.join('/');
+  const cleanMsg = stripGlassesForbiddenPrivacyFields(rawMsg, 0);
+  if (!cleanMsg || typeof cleanMsg !== 'object') return null;
+
+  const hasPayloadObj = Boolean(cleanMsg.payload && typeof cleanMsg.payload === 'object' && !Array.isArray(cleanMsg.payload));
+  const body = hasPayloadObj ? cleanMsg.payload : cleanMsg;
+
+  const rawTarget = String(body.targetRole || cleanMsg.targetRole || '').trim();
+  if (rawTarget && rawTarget.toUpperCase() !== 'ALL' && rawTarget !== '*') {
+    const normTarget = normalizeBandGlassesRole(rawTarget);
+    if (!normTarget || normTarget !== role) return null;
+  }
+  const rawTargets = Array.isArray(body.targetRoles)
+    ? body.targetRoles
+    : (Array.isArray(cleanMsg.targetRoles) ? cleanMsg.targetRoles : null);
+  if (rawTargets && rawTargets.length > 0) {
+    const hasWildcard = rawTargets.some((t) => {
+      const u = String(t || '').trim().toUpperCase();
+      return u === 'ALL' || u === '*';
+    });
+    if (!hasWildcard) {
+      const targetSet = new Set(rawTargets.map(normalizeBandGlassesRole).filter(Boolean));
+      if (!targetSet.has(role)) return null;
+    }
+  }
+
+  const srcRoleFeeds = (body.roleFeeds && typeof body.roleFeeds === 'object' && !Array.isArray(body.roleFeeds))
+    ? body.roleFeeds
+    : ((body.feedsByRole && typeof body.feedsByRole === 'object' && !Array.isArray(body.feedsByRole))
+      ? body.feedsByRole
+      : ((cleanMsg.roleFeeds && typeof cleanMsg.roleFeeds === 'object' && !Array.isArray(cleanMsg.roleFeeds))
+        ? cleanMsg.roleFeeds
+        : ((cleanMsg.feedsByRole && typeof cleanMsg.feedsByRole === 'object' && !Array.isArray(cleanMsg.feedsByRole))
+          ? cleanMsg.feedsByRole
+          : null)));
+
+  const modeUpper = String(body.mode || cleanMsg.mode || '').trim().toUpperCase();
+  const hasMultiRoleFlatFields = (
+    (body.tab !== undefined || body.tabLines !== undefined || body.scene !== undefined || body.rigScene !== undefined ? 1 : 0) +
+    (body.pocket !== undefined || body.pocketMs !== undefined || body.bassNote !== undefined ? 1 : 0) +
+    (body.lyric !== undefined || body.lyricLine !== undefined || body.nextLyric !== undefined ? 1 : 0) +
+    (body.punch !== undefined || body.punchState !== undefined || body.tempo !== undefined ? 1 : 0)
+  ) > 1;
+
+  const isSoloModePassThrough = !srcRoleFeeds && !hasMultiRoleFlatFields && modeUpper !== 'BAND_HUD' && (
+    modeUpper === 'STROBE_CHEVRON' ||
+    modeUpper === 'SOLDER_STEP' ||
+    modeUpper === 'TAB_CHORD_GPS' ||
+    modeUpper === 'DAW_PUNCH'
+  );
+
+  const roleFeed = {};
+  const allowedRoleKeys = BAND_HUD_ROLE_KEYS[role] || BAND_HUD_ROLE_KEYS.GUITARIST;
+  for (const k of allowedRoleKeys) {
+    if (body[k] !== undefined) roleFeed[k] = body[k];
+    else if (cleanMsg[k] !== undefined) roleFeed[k] = cleanMsg[k];
+  }
+
+  if (srcRoleFeeds) {
+    const explicitSlice = srcRoleFeeds[role] || srcRoleFeeds[role.toLowerCase()] || null;
+    if (explicitSlice && typeof explicitSlice === 'object' && !Array.isArray(explicitSlice)) {
+      for (const k of Object.keys(explicitSlice)) {
+        if (!FORBIDDEN_GLASSES_FRAME_KEYS.has(k)) {
+          roleFeed[k] = explicitSlice[k];
+        }
+      }
+    }
+  }
+
+  const shapedCore = {};
+  if (isSoloModePassThrough) {
+    for (const k of Object.keys(body)) {
+      if (k === 'roleFeeds' || k === 'feedsByRole' || k === 'targetRole' || k === 'targetRoles') continue;
+      if (!FORBIDDEN_GLASSES_FRAME_KEYS.has(k)) shapedCore[k] = body[k];
+    }
+  } else {
+    for (const k of BAND_HUD_SHARED_KEYS) {
+      if (body[k] !== undefined) shapedCore[k] = body[k];
+      else if (cleanMsg[k] !== undefined) shapedCore[k] = cleanMsg[k];
+    }
+    Object.assign(shapedCore, roleFeed);
+  }
+
+  shapedCore.type = String(cleanMsg.type || body.type || 'LL_GLASSES_HUD_UPDATE');
+  if (cleanMsg.seq !== undefined) shapedCore.seq = cleanMsg.seq;
+  shapedCore.ts = Number(cleanMsg.ts || body.ts) || Date.now();
+  shapedCore.bandRole = role;
+  shapedCore.allowedFeeds = feeds;
+  shapedCore.feedSummary = feedSummary;
+  shapedCore.roleFeed = roleFeed;
+  shapedCore.privacy = { ramOnly: true, zeroCloudUploads: true, zeroFrameStorage: true };
+
+  if (hasPayloadObj) {
+    const innerCopy = Object.assign({}, shapedCore);
+    return Object.assign({}, shapedCore, {
+      fromClientId: cleanMsg.fromClientId || '',
+      fromAppId: cleanMsg.fromAppId || '',
+      fromRole: cleanMsg.fromRole || '',
+      payload: innerCopy
+    });
+  }
+  return shapedCore;
+}
+
+function isAllowedFlyWsHostHeader(rawHostHeader, extraAllowedHosts) {
+  if (!rawHostHeader || Array.isArray(rawHostHeader) || typeof rawHostHeader !== 'string') return false;
+  const raw = rawHostHeader.trim();
+  if (!raw || raw.length > 255 || /[\s,@/\\?#]/.test(raw)) return false;
+
+  // IPv6 authority: [::1]:port
+  const ipv6Match = raw.match(/^\[([0-9a-fA-F:.]+)\](?::([1-9]\d{0,4}))?$/);
+  if (ipv6Match) {
+    if (ipv6Match[2] !== undefined) {
+      const p6 = Number(ipv6Match[2]);
+      if (p6 < 1 || p6 > 65535) return false;
+    }
+    const v6 = ipv6Match[1].toLowerCase();
+    return v6 === '::1' || v6.startsWith('fe80:') || v6.startsWith('fc') || v6.startsWith('fd');
+  }
+
+  const hostPortMatch = raw.match(/^([A-Za-z0-9.-]+)(?::([1-9]\d{0,4}))?$/);
+  if (!hostPortMatch) return false;
+  if (hostPortMatch[2] !== undefined) {
+    const p = Number(hostPortMatch[2]);
+    if (p < 1 || p > 65535) return false;
+  }
+  const host = hostPortMatch[1].toLowerCase();
+  if (host === 'localhost') return true;
+  if (Array.isArray(extraAllowedHosts) && extraAllowedHosts.some((h) => String(h || '').toLowerCase() === host)) {
+    return true;
+  }
+
+  // IPv4 loopback / RFC1918 / link-local / CGNAT
+  const ipv4Match = host.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
+  if (ipv4Match) {
+    const a = Number(ipv4Match[1]);
+    const b = Number(ipv4Match[2]);
+    const c = Number(ipv4Match[3]);
+    const d = Number(ipv4Match[4]);
+    if (a > 255 || b > 255 || c > 255 || d > 255) return false;
+    if (a === 127 || a === 10) return true;
+    if (a === 192 && b === 168) return true;
+    if (a === 172 && b >= 16 && b <= 31) return true;
+    if (a === 169 && b === 254) return true;
+    if (a === 100 && b >= 64 && b <= 127) return true;
+    return false;
+  }
+
+  // Official LuthierLabs production & Fly edge domains
+  if (
+    host === 'luthierlabs-suite.fly.dev' ||
+    /^[a-z0-9-]+\.fly\.dev$/.test(host) ||
+    host === 'luthierlabs.app' ||
+    /^[a-z0-9-]+\.luthierlabs\.app$/.test(host) ||
+    host === 'luthierlabsllc.github.io'
+  ) {
+    return true;
+  }
+  return false;
+}
+
+function verifyWsPinHmacToken(secretStr, hmacCandidate) {
+  const secret = String(secretStr == null ? '' : secretStr).trim();
+  const raw = String(hmacCandidate == null ? '' : hmacCandidate).trim();
+  if (!secret || !raw.startsWith('hmac:')) return false;
+  const parts = raw.split(':');
+  if (parts.length !== 3) return false;
+  const nonce = parts[1];
+  const hexSig = parts[2].toLowerCase();
+  if (!/^[A-Za-z0-9_-]{4,48}$/.test(nonce) || !/^[0-9a-f]{64}$/.test(hexSig)) return false;
+  const expectedHex = crypto.createHmac('sha256', Buffer.from(secret, 'utf8')).update(nonce).digest('hex');
+  const a = Buffer.from(hexSig, 'hex');
+  const b = Buffer.from(expectedHex, 'hex');
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+
 const NO_CACHE_BASENAMES = new Set([
   'sw.js',
   'index.html',
@@ -2450,9 +2783,52 @@ function createFlyEdgeServer(opts) {
     }
   }
 
+  function getActiveBandGlassesClients(roomToken, excludeClientId) {
+    if (!roomToken) return [];
+    const out = [];
+    const glassesSet = wsRooms.get(`/studiomesh-glasses-ws:${roomToken}`);
+    if (glassesSet) {
+      for (const p of glassesSet) {
+        if (!p || p.closed || !p.isGlassesClient) continue;
+        if (excludeClientId && p.clientId === excludeClientId) continue;
+        out.push(p);
+      }
+    }
+    const meshSet = wsRooms.get(`/studiomesh-ws:${roomToken}`);
+    if (meshSet) {
+      for (const p of meshSet) {
+        if (!p || p.closed || !p.isGlassesClient) continue;
+        if (excludeClientId && p.clientId === excludeClientId) continue;
+        out.push(p);
+      }
+    }
+    return out;
+  }
+
+  function broadcastBandGlassesRoster(roomToken) {
+    if (!roomToken) return null;
+    const rosterPayload = buildBandGlassesRosterPayload(getActiveBandGlassesClients(roomToken, null));
+    const frame = encodeWsFrame(0x1, Buffer.from(JSON.stringify(rosterPayload), 'utf8'));
+    const glassesSet = wsRooms.get(`/studiomesh-glasses-ws:${roomToken}`);
+    if (glassesSet) {
+      for (const p of Array.from(glassesSet)) {
+        safeWriteWsFrame(p, frame);
+      }
+    }
+    const meshSet = wsRooms.get(`/studiomesh-ws:${roomToken}`);
+    if (meshSet) {
+      for (const p of Array.from(meshSet)) {
+        safeWriteWsFrame(p, frame);
+      }
+    }
+    return rosterPayload;
+  }
+
   function removeWsClient(client) {
     if (!client) return;
     const hadPeerInfo = Boolean(client.peerInfo);
+    const wasGlasses = Boolean(client.isGlassesClient);
+    const roomToken = client.roomToken || '';
     if (client.clientIp) {
       const ipBucket = wsSocketsByIp.get(client.clientIp);
       if (ipBucket) {
@@ -2469,6 +2845,9 @@ function createFlyEdgeServer(opts) {
         broadcastStudioMeshPeers(client.roomKey);
       }
     }
+    if (wasGlasses && roomToken) {
+      broadcastBandGlassesRoster(roomToken);
+    }
   }
 
   function broadcastToRoom(sender, opcode, payloadBuf) {
@@ -2478,6 +2857,22 @@ function createFlyEdgeServer(opts) {
     for (const peer of Array.from(peers)) {
       if (peer === sender) continue;
       safeWriteWsFrame(peer, frame);
+    }
+  }
+
+  function rejectWsUpgradeHttp(socket, rawHttpResponse) {
+    if (!socket || socket.destroyed) return;
+    try {
+      const t = setTimeout(() => {
+        if (!socket.destroyed) {
+          try { socket.destroy(); } catch (_) {}
+        }
+      }, 250);
+      if (typeof t.unref === 'function') t.unref();
+      socket.once('close', () => clearTimeout(t));
+      socket.end(rawHttpResponse);
+    } catch (_) {
+      try { socket.destroy(); } catch (_e) {}
     }
   }
 
@@ -2497,32 +2892,123 @@ function createFlyEdgeServer(opts) {
       return;
     }
 
+    // Strict RFC 9110 §7.2 Host header guard on all WebSocket upgrade endpoints
+    if (!isAllowedFlyWsHostHeader(req.headers.host, o.allowedWsHosts)) {
+      const hostErrBody = JSON.stringify({
+        ok: false,
+        code: 'UNTRUSTED_HOST',
+        error: 'Forbidden: untrusted or malformed RFC 9110 Host header'
+      });
+      rejectWsUpgradeHttp(
+        socket,
+        'HTTP/1.1 403 Forbidden\r\n' +
+        'Content-Type: application/json; charset=utf-8\r\n' +
+        `Content-Length: ${Buffer.byteLength(hostErrBody, 'utf8')}\r\n` +
+        'Connection: close\r\n\r\n' +
+        hostErrBody
+      );
+      return;
+    }
+
     const originHdr = String(req.headers.origin || '').trim();
     if (originHdr && !isTrustedWsOrigin(originHdr)) {
-      socket.write('HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n');
-      socket.destroy();
+      rejectWsUpgradeHttp(socket, 'HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n');
       return;
     }
 
     const upgradeHdr = String(req.headers.upgrade || '').toLowerCase();
     const wsKey = String(req.headers['sec-websocket-key'] || '').trim();
     if (upgradeHdr !== 'websocket' || !wsKey) {
-      socket.write('HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n');
-      socket.destroy();
+      rejectWsUpgradeHttp(socket, 'HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n');
       return;
     }
 
-    const rawRoomToken = String(
-      parsedUrl.searchParams.get('pin') ||
-      parsedUrl.searchParams.get('room') ||
-      ''
-    ).trim();
+    const qPinParam = String(parsedUrl.searchParams.get('pin') || '').trim();
+    const qRoomParam = String(parsedUrl.searchParams.get('room') || '').trim();
+    const hdrPinParam = String(req.headers['x-studiomesh-pin'] || '').trim();
+    const qHmacParam = String(parsedUrl.searchParams.get('hmac') || req.headers['x-studiomesh-hmac'] || '').trim();
+    const configuredMeshPin = o.studioMeshPin ? String(o.studioMeshPin).trim() : '';
+
+    let rawRoomToken = qPinParam || qRoomParam || hdrPinParam;
+    // Support ?room=7712&pin=hmac:<nonce>:<sig> or ?pin=hmac:<nonce>:<sig> against configured studioMeshPin
+    if (qPinParam.startsWith('hmac:') && (qRoomParam || configuredMeshPin)) {
+      const secretForHmac = configuredMeshPin || qRoomParam;
+      if (!verifyWsPinHmacToken(secretForHmac, qPinParam)) {
+        rejectWsUpgradeHttp(socket, 'HTTP/1.1 401 Unauthorized\r\nConnection: close\r\n\r\n');
+        return;
+      }
+      rawRoomToken = qRoomParam || configuredMeshPin;
+    } else if (rawRoomToken.startsWith('hmac:')) {
+      if (!/^hmac:[A-Za-z0-9_-]{4,48}:[0-9a-fA-F]{64}$/.test(rawRoomToken)) {
+        rejectWsUpgradeHttp(socket, 'HTTP/1.1 401 Unauthorized\r\nConnection: close\r\n\r\n');
+        return;
+      }
+      if (configuredMeshPin && !verifyWsPinHmacToken(configuredMeshPin, rawRoomToken)) {
+        rejectWsUpgradeHttp(socket, 'HTTP/1.1 401 Unauthorized\r\nConnection: close\r\n\r\n');
+        return;
+      }
+    } else if (qHmacParam) {
+      const secretForHmac = configuredMeshPin || rawRoomToken;
+      if (!verifyWsPinHmacToken(secretForHmac, qHmacParam)) {
+        rejectWsUpgradeHttp(socket, 'HTTP/1.1 401 Unauthorized\r\nConnection: close\r\n\r\n');
+        return;
+      }
+    } else if (configuredMeshPin && (parsedUrl.pathname === '/studiomesh-ws' || parsedUrl.pathname === '/studiomesh-glasses-ws')) {
+      const a = Buffer.from(rawRoomToken, 'utf8');
+      const b = Buffer.from(configuredMeshPin, 'utf8');
+      if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
+        rejectWsUpgradeHttp(socket, 'HTTP/1.1 401 Unauthorized\r\nConnection: close\r\n\r\n');
+        return;
+      }
+    }
+
     if (!rawRoomToken || rawRoomToken.toLowerCase() === 'default' || rawRoomToken.length < 4 || rawRoomToken.length > 128 || !/^[A-Za-z0-9._:-]+$/.test(rawRoomToken)) {
-      socket.write('HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n');
-      socket.destroy();
+      rejectWsUpgradeHttp(socket, 'HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n');
       return;
     }
     const roomKey = `${parsedUrl.pathname}:${rawRoomToken}`;
+
+    const isGlassesEndpoint = parsedUrl.pathname === '/studiomesh-glasses-ws';
+    const wantsGlassesRelayOnMeshWs = parsedUrl.pathname === '/studiomesh-ws' && (
+      parsedUrl.searchParams.get('glasses') === '1' ||
+      parsedUrl.searchParams.get('glasses') === 'true' ||
+      String(parsedUrl.searchParams.get('appId') || '').trim().toUpperCase() === 'GLASSES_HUD' ||
+      String(parsedUrl.searchParams.get('role') || '').trim().toUpperCase() === 'GLASSES_HUD' ||
+      Boolean(normalizeBandGlassesRole(parsedUrl.searchParams.get('bandRole')))
+    );
+    const isGlassesClientConn = isGlassesEndpoint || wantsGlassesRelayOnMeshWs;
+    const requestedClientId = String(parsedUrl.searchParams.get('clientId') || '').trim().slice(0, 64);
+
+    if (isGlassesClientConn) {
+      if (requestedClientId) {
+        for (const existingPeer of getActiveBandGlassesClients(rawRoomToken, null)) {
+          if (existingPeer.clientId === requestedClientId) {
+            existingPeer.closed = true;
+            removeWsClient(existingPeer);
+            try { existingPeer.socket.destroy(); } catch (_) {}
+          }
+        }
+      }
+      const activeGlasses = getActiveBandGlassesClients(rawRoomToken, null);
+      if (activeGlasses.length >= MAX_BAND_GLASSES_CLIENTS) {
+        const fullBody = JSON.stringify({
+          ok: false,
+          code: 'BAND_ROSTER_FULL',
+          error: 'BAND_ROSTER_FULL: Maximum 4 simultaneous bandmate smart-glasses clients reached',
+          maxClients: MAX_BAND_GLASSES_CLIENTS
+        });
+        rejectWsUpgradeHttp(
+          socket,
+          'HTTP/1.1 403 Forbidden\r\n' +
+          'Content-Type: application/json; charset=utf-8\r\n' +
+          'X-LL-Reject-Code: BAND_ROSTER_FULL\r\n' +
+          `Content-Length: ${Buffer.byteLength(fullBody, 'utf8')}\r\n` +
+          'Connection: close\r\n\r\n' +
+          fullBody
+        );
+        return;
+      }
+    }
 
     const clientIp = resolveClientIp(req);
     let totalSockets = 0;
@@ -2558,25 +3044,50 @@ function createFlyEdgeServer(opts) {
       return;
     }
 
+    const nowTs = Date.now();
+    const assignedClientId = requestedClientId || ((isGlassesClientConn ? 'glasses_' : 'peer_') + crypto.randomBytes(5).toString('hex'));
+    const assignedBandRole = isGlassesClientConn
+      ? resolveInitialBandGlassesRole(
+          parsedUrl.searchParams.get('bandRole'),
+          isGlassesEndpoint ? parsedUrl.searchParams.get('role') : '',
+          getActiveBandGlassesClients(rawRoomToken, assignedClientId)
+        )
+      : '';
+
     const client = {
       socket,
       roomKey,
+      roomToken: rawRoomToken,
+      clientId: assignedClientId,
+      isGlassesClient: isGlassesClientConn,
+      bandRole: assignedBandRole,
+      allowedFeeds: isGlassesClientConn ? BAND_GLASSES_ROLE_FEEDS[assignedBandRole].slice() : [],
+      name: String(parsedUrl.searchParams.get('name') || (isGlassesClientConn ? ('Smart-Glasses ' + assignedBandRole) : '')).slice(0, 64),
+      glassesProfile: String(parsedUrl.searchParams.get('glassesProfile') || parsedUrl.searchParams.get('profile') || '').slice(0, 32),
+      deviceModel: String(parsedUrl.searchParams.get('model') || '').slice(0, 48),
       clientIp,
       pathname: parsedUrl.pathname,
       closed: false,
       peerInfo: null,
-      connectedAt: Date.now(),
+      connectedAt: nowTs,
       recvBuf: Buffer.alloc(0),
       fragOpcode: 0,
       fragChunks: [],
       fragBytes: 0,
-      lastSeenAt: Date.now()
+      lastSeenAt: nowTs
     };
 
     if (!wsRooms.has(roomKey)) wsRooms.set(roomKey, new Set());
     wsRooms.get(roomKey).add(client);
     if (!wsSocketsByIp.has(clientIp)) wsSocketsByIp.set(clientIp, new Set());
     wsSocketsByIp.get(clientIp).add(client);
+
+    if (client.isGlassesClient) {
+      broadcastBandGlassesRoster(rawRoomToken);
+    } else if (parsedUrl.searchParams.get('wantRoster') === '1') {
+      const rosterSnap = buildBandGlassesRosterPayload(getActiveBandGlassesClients(rawRoomToken, null));
+      safeWriteWsFrame(client, encodeWsFrame(0x1, Buffer.from(JSON.stringify(rosterSnap), 'utf8')));
+    }
 
     function closeAndRemove(closeCode) {
       if (client.closed) return;
@@ -2613,22 +3124,131 @@ function createFlyEdgeServer(opts) {
 
     function dispatchRoomPayload(opcode, payloadBuf) {
       if (client.closed) return;
-      if (opcode === 0x1 && client.pathname === '/studiomesh-ws') {
+      // Strict PRIVACY_CONTRACT: reject binary frames (raw camera/audio byte streams) on /studiomesh-glasses-ws
+      if (opcode === 0x2 && client.pathname === '/studiomesh-glasses-ws') {
+        closeAndRemove(1003);
+        return;
+      }
+      if (opcode === 0x1 && (client.pathname === '/studiomesh-ws' || client.pathname === '/studiomesh-glasses-ws')) {
+        let parsed = null;
         try {
-          const parsed = JSON.parse(payloadBuf.toString('utf8'));
-          if (parsed && String(parsed.type || '').toUpperCase() === 'MESH_HELLO') {
+          parsed = JSON.parse(payloadBuf.toString('utf8'));
+        } catch (_) {
+          if (client.pathname === '/studiomesh-glasses-ws') {
+            safeWriteWsFrame(client, encodeWsFrame(0x1, Buffer.from(JSON.stringify({
+              type: 'LL_GLASSES_ERROR',
+              ok: false,
+              code: 'INVALID_JSON',
+              error: 'Expected UTF-8 JSON telemetry payload'
+            }), 'utf8')));
+            return;
+          }
+        }
+        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+          const msgType = String(parsed.type || '').trim().toUpperCase();
+          if (msgType === 'MESH_HELLO' && client.pathname === '/studiomesh-ws') {
             const hp = (parsed.payload && typeof parsed.payload === 'object') ? parsed.payload : parsed;
             client.peerInfo = {
-              clientId: String(hp.clientId || parsedUrl.searchParams.get('clientId') || ('peer_' + client.connectedAt)).slice(0, 64),
+              clientId: String(hp.clientId || client.clientId || ('peer_' + client.connectedAt)).slice(0, 64),
               appId: String(hp.appId || parsedUrl.searchParams.get('appId') || 'QUARTET').slice(0, 32),
               role: String(hp.role || parsedUrl.searchParams.get('role') || 'PEER').slice(0, 32),
               name: String(hp.name || parsedUrl.searchParams.get('name') || 'Device').slice(0, 64),
               connectedAt: client.connectedAt
             };
+            if (client.isGlassesClient && (hp.bandRole || hp.role)) {
+              const nextRole = normalizeBandGlassesRole(hp.bandRole || hp.role);
+              if (nextRole && nextRole !== client.bandRole) {
+                client.bandRole = nextRole;
+                client.allowedFeeds = BAND_GLASSES_ROLE_FEEDS[nextRole].slice();
+                broadcastBandGlassesRoster(client.roomToken);
+              }
+            }
             broadcastStudioMeshPeers(client.roomKey);
             return;
           }
-        } catch (_) {}
+
+          const cmdUpper = String((parsed.payload && parsed.payload.cmd) || parsed.cmd || '').trim().toUpperCase();
+          if (msgType === 'GLASSES_ROSTER_QUERY' || (msgType === 'GLASSES_HUD_CMD' && cmdUpper === 'GET_ROSTER')) {
+            const rosterSnap = buildBandGlassesRosterPayload(getActiveBandGlassesClients(client.roomToken, null));
+            safeWriteWsFrame(client, encodeWsFrame(0x1, Buffer.from(JSON.stringify(rosterSnap), 'utf8')));
+            return;
+          }
+
+          if (msgType === 'GLASSES_ROLE_CLAIM' || msgType === 'LL_GLASSES_ROLE_CLAIM' ||
+              (msgType === 'GLASSES_HUD_CMD' && cmdUpper === 'SET_ROLE')) {
+            const rp = (parsed.payload && typeof parsed.payload === 'object') ? parsed.payload : parsed;
+            const nextRole = normalizeBandGlassesRole(rp.bandRole || rp.role);
+            if (!nextRole) {
+              safeWriteWsFrame(client, encodeWsFrame(0x1, Buffer.from(JSON.stringify({
+                type: 'LL_GLASSES_ERROR',
+                ok: false,
+                code: 'INVALID_BAND_ROLE',
+                error: 'Invalid bandRole (expected GUITARIST, BASSIST, VOCALIST, or DRUMMER)'
+              }), 'utf8')));
+              return;
+            }
+            if (!client.isGlassesClient) {
+              if (getActiveBandGlassesClients(client.roomToken, client.clientId).length >= MAX_BAND_GLASSES_CLIENTS) {
+                safeWriteWsFrame(client, encodeWsFrame(0x1, Buffer.from(JSON.stringify({
+                  type: 'LL_GLASSES_ERROR',
+                  ok: false,
+                  code: 'BAND_ROSTER_FULL',
+                  error: 'BAND_ROSTER_FULL: Maximum 4 simultaneous bandmate smart-glasses clients reached',
+                  maxClients: MAX_BAND_GLASSES_CLIENTS
+                }), 'utf8')));
+                return;
+              }
+              client.isGlassesClient = true;
+            }
+            client.bandRole = nextRole;
+            client.allowedFeeds = BAND_GLASSES_ROLE_FEEDS[nextRole].slice();
+            if (rp.name) client.name = String(rp.name).slice(0, 64);
+            if (rp.glassesProfile) client.glassesProfile = String(rp.glassesProfile).slice(0, 32);
+            broadcastBandGlassesRoster(client.roomToken);
+            return;
+          }
+
+          // Check active bandmate smart-glasses clients across paired /studiomesh-glasses-ws:<tok> and /studiomesh-ws:<tok>
+          const activeGlasses = getActiveBandGlassesClients(client.roomToken, null);
+          const hasForbidden = hasForbiddenGlassesFrameKeys(parsed, 0);
+
+          if (activeGlasses.length > 0 || client.pathname === '/studiomesh-glasses-ws' || hasForbidden) {
+            const sanitizedObj = hasForbidden ? stripGlassesForbiddenPrivacyFields(parsed, 0) : parsed;
+            const outgoingNonGlassesObj = (client.isGlassesClient && sanitizedObj && typeof sanitizedObj === 'object')
+              ? Object.assign({}, sanitizedObj, {
+                  fromClientId: sanitizedObj.fromClientId || client.clientId,
+                  fromBandRole: sanitizedObj.fromBandRole || client.bandRole
+                })
+              : sanitizedObj;
+            const nonGlassesFrame = (client.pathname === '/studiomesh-ws' && !client.isGlassesClient && !hasForbidden)
+              ? encodeWsFrame(0x1, payloadBuf)
+              : encodeWsFrame(0x1, Buffer.from(JSON.stringify(outgoingNonGlassesObj), 'utf8'));
+
+            // 1. Forward to non-glasses StudioMesh peers (in sender's room + paired /studiomesh-ws:<tok> if sent from glasses)
+            const meshPeers = wsRooms.get(`/studiomesh-ws:${client.roomToken}`);
+            if (meshPeers) {
+              for (const peer of Array.from(meshPeers)) {
+                if (peer === client || peer.isGlassesClient) continue;
+                safeWriteWsFrame(peer, nonGlassesFrame);
+              }
+            }
+
+            // 2. Per-role fan-out to all connected bandmate smart-glasses clients (up to 4)
+            const isHudFanout = BAND_HUD_FANOUT_TYPES.has(msgType) ||
+              Boolean(sanitizedObj.roleFeeds || sanitizedObj.feedsByRole || sanitizedObj.mode);
+            for (const gPeer of activeGlasses) {
+              if (gPeer === client) continue;
+              if (isHudFanout) {
+                const shaped = shapeGlassesHudPayloadForRole(sanitizedObj, gPeer.bandRole);
+                if (!shaped) continue;
+                safeWriteWsFrame(gPeer, encodeWsFrame(0x1, Buffer.from(JSON.stringify(shaped), 'utf8')));
+              } else {
+                safeWriteWsFrame(gPeer, nonGlassesFrame);
+              }
+            }
+            return;
+          }
+        }
       }
       broadcastToRoom(client, opcode, payloadBuf);
     }
@@ -2753,11 +3373,12 @@ function createFlyEdgeServer(opts) {
   }, handoffCleanupIntervalMs);
   if (typeof handoffSweepTimer.unref === 'function') handoffSweepTimer.unref();
 
-  server.on('close', () => {
+  function teardownAllWsAndTimers() {
     clearInterval(wsSweepTimer);
     clearInterval(handoffSweepTimer);
     for (const peers of wsRooms.values()) {
       for (const peer of Array.from(peers)) {
+        peer.closed = true;
         try { peer.socket.destroy(); } catch (_) {}
       }
     }
@@ -2767,7 +3388,18 @@ function createFlyEdgeServer(opts) {
       try { sock.destroy(); } catch (_) {}
     }
     halfClosingSockets.clear();
-  });
+  }
+
+  const origServerClose = server.close.bind(server);
+  server.close = function closeFlyEdgeServer(cb) {
+    teardownAllWsAndTimers();
+    if (typeof server.closeIdleConnections === 'function') {
+      try { server.closeIdleConnections(); } catch (_) {}
+    }
+    return origServerClose(cb);
+  };
+
+  server.on('close', teardownAllWsAndTimers);
 
   server.flyConfig = {
     publicDir,
@@ -2820,5 +3452,13 @@ module.exports = Object.assign(createFlyEdgeServer, {
   tryConsumeWsFrames,
   APP_SUBDIRS,
   resolveRetiredEarForgeLocation,
-  WS_RELAY_PATHS
+  WS_RELAY_PATHS,
+  MAX_BAND_GLASSES_CLIENTS,
+  BAND_GLASSES_ROLES,
+  BAND_GLASSES_ROLE_FEEDS,
+  normalizeBandGlassesRole,
+  shapeGlassesHudPayloadForRole,
+  buildBandGlassesRosterPayload,
+  isAllowedFlyWsHostHeader,
+  verifyWsPinHmacToken
 });
