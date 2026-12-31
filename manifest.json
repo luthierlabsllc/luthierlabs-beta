@@ -1,27 +1,15 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-30T21:43:44Z",
+  "updatedAt": "2026-12-31T05:24:13Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/GuitarForge-ToneStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#guitarforge",
-      "sha256": "bc533670ccdf",
-      "sizeMb": "13.74",
+      "sha256": "6adb5e869585",
+      "sizeMb": "13.82",
       "releaseHistory": [
-        {
-          "seq": 104,
-          "androidVersionCode": 2218,
-          "swBuild": 890,
-          "sha256": "5f630ac0ffdb",
-          "sha256Full": "5f630ac0ffdbeff9277757dea67c31528307ba1ec9de02cbeacf2cbbe1b24f69",
-          "sizeMb": "9.26",
-          "updatedAt": "2026-12-19T21:23:46Z",
-          "notes": [
-            "Enable phone touch CAD tools, scope palm rejection to active pen mode, fix 4x loupe & mobile zoom dock layout"
-          ]
-        },
         {
           "seq": 105,
           "androidVersionCode": 2219,
@@ -690,40 +678,44 @@
             "LLBRIDGE2_ Vault Ingest & Cold-Boot CAD Deep Links — CRC-16 verified LLBRIDGE2_ whole-neck saddle/truss ingestion into LLTWIN2_ Inspection Table plus #LLBODYIR2_, #LLBRIDGE2_ & #LLCHLADNI2_ lazy boot",
             "WCAG AA Vellum CTAs, .ll-touch-44 & iOS Eyewear — High-contrast Vellum CTA buttons (>=5.48:1), 44px mobile .ll-touch-44 targets & iOS AppDelegate SmartGlassesPlugin registration"
           ]
+        },
+        {
+          "seq": 154,
+          "androidVersionCode": 2273,
+          "swBuild": 941,
+          "sha256": "6adb5e869585",
+          "sha256Full": "6adb5e86958563faa0a17ff02c3a2a403923812bd5d55a71b3d899add6a6e219",
+          "sizeMb": "13.82",
+          "updatedAt": "2026-12-31T05:24:13Z",
+          "notes": [
+            "Compound-Arch Carved-Top & Acoustic Archtop Graduation Studio (Track 114) — Recurved-plate graduation maps for carved-top electrics and acoustic archtops, with spline-Z surfaces and CNC simulation output.",
+            "Fret-Slot Kerf, Tang-Compression Backbow & Stainless Refret Jig Compiler (Track 115) — Predicts neck backbow from fret-tang compression and kerf width, then compiles stainless-steel refret jigs.",
+            "Board-Foot Timber Optimizer, Scarf-Joint Yield & Shop Traveler (Track 116) — Hardwood board-foot nesting, scarf-joint yield solving, and client work-order and shop-traveler documents.",
+            "Studio Brass 3.0 Shared Tactile Interaction Kit (Track 123) — A shared tactile control kit used by the quartet hub and all suite apps.",
+            "Optical HUD 2.0, 3DoF Head Tracker, A2DP Calibrator, Bench Metrology & 4-Pair Band HUD (Tracks 122, 125-127)"
+          ]
         }
       ],
-      "releaseSeq": 153,
-      "androidVersionCode": 2272,
-      "swBuild": 940,
-      "updatedAt": "2026-12-30T21:43:44Z",
+      "releaseSeq": 154,
+      "androidVersionCode": 2273,
+      "swBuild": 941,
+      "updatedAt": "2026-12-31T05:24:13Z",
       "whatsNew": [
-        "Cross-Platform /glasses-hud Resolver & Lazy Eyewear — Environment-aware resolveGlassesHudUrl across Electron, Fly.io, LAN :8443 & Capacitor w/ on-demand LL_GlassesBridge materialization",
-        "LLBRIDGE2_ Vault Ingest & Cold-Boot CAD Deep Links — CRC-16 verified LLBRIDGE2_ whole-neck saddle/truss ingestion into LLTWIN2_ Inspection Table plus #LLBODYIR2_, #LLBRIDGE2_ & #LLCHLADNI2_ lazy boot",
-        "WCAG AA Vellum CTAs, .ll-touch-44 & iOS Eyewear — High-contrast Vellum CTA buttons (>=5.48:1), 44px mobile .ll-touch-44 targets & iOS AppDelegate SmartGlassesPlugin registration"
+        "Compound-Arch Carved-Top & Acoustic Archtop Graduation Studio (Track 114) — Recurved-plate graduation maps for carved-top electrics and acoustic archtops, with spline-Z surfaces and CNC simulation output.",
+        "Fret-Slot Kerf, Tang-Compression Backbow & Stainless Refret Jig Compiler (Track 115) — Predicts neck backbow from fret-tang compression and kerf width, then compiles stainless-steel refret jigs.",
+        "Board-Foot Timber Optimizer, Scarf-Joint Yield & Shop Traveler (Track 116) — Hardwood board-foot nesting, scarf-joint yield solving, and client work-order and shop-traveler documents.",
+        "Studio Brass 3.0 Shared Tactile Interaction Kit (Track 123) — A shared tactile control kit used by the quartet hub and all suite apps.",
+        "Optical HUD 2.0, 3DoF Head Tracker, A2DP Calibrator, Bench Metrology & 4-Pair Band HUD (Tracks 122, 125-127)"
       ],
-      "sha256Full": "bc533670ccdfeb19308c01253b4a7f51cf06e57a7d5b7ac0c12d90c037d9d771"
+      "sha256Full": "6adb5e86958563faa0a17ff02c3a2a403923812bd5d55a71b3d899add6a6e219"
     },
     "TONEFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForge-NeuralStudio-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#toneforge",
-      "sha256": "835d453de0bd",
-      "sizeMb": "94.54",
+      "sha256": "13c4dbd1e4e3",
+      "sizeMb": "94.67",
       "releaseHistory": [
-        {
-          "seq": 88,
-          "androidVersionCode": 2139,
-          "swBuild": 591,
-          "sha256": "3d66762c4ee0",
-          "sha256Full": "3d66762c4ee0f57dec668a8497d8da4594eee36563474f0f30e77fade4617e87",
-          "sizeMb": "13.57",
-          "updatedAt": "2026-12-20T18:26:25Z",
-          "notes": [
-            "0 ms Poly-Clarity 4-Lane SIMD, Feedback Bloom, Guitar Decloner & LPC Talkbox",
-            "Continuous .NAMB-FiLM Hypernetwork, Speaker Cone Doppler & Near-Field 3D",
-            "192 kHz Worklet Speedup (27.7% CPU), Live FiLM Wiring & C++17 Mono/Stereo Parity"
-          ]
-        },
         {
           "seq": 89,
           "androidVersionCode": 2140,
@@ -1417,39 +1409,42 @@
             "Cross-Suite Silent-Tune Mute & Concert A4 Sync — Live BroadcastChannel mute/unmute & 412-448 Hz Concert A4 reference sync across StudioMesh, Stage Relay & Trilogy buses",
             "44px Mobile Amp Selector, AAA Vellum & 0-Alloc RT — 44px mobile #tf-prc-model-sel height, 8.15:1 AAA Vellum pinned-preset star contrast & zero-allocation DAW worklet goniometer telemetry"
           ]
+        },
+        {
+          "seq": 138,
+          "androidVersionCode": 2200,
+          "swBuild": 642,
+          "sha256": "13c4dbd1e4e3",
+          "sha256Full": "13c4dbd1e4e364e4da5160a1ccfb484fae6de188069ff5530e846ccab24448d1",
+          "sizeMb": "94.67",
+          "updatedAt": "2026-12-31T05:24:13Z",
+          "notes": [
+            "Piezo De-Quack, LLBODYIR2_ Body Imager & Auto-Notch Feedback Destroyer (Track 111)",
+            "Reactive Load-Box |Z(w)| Impedance Lab & Standalone Tube Power Amp (Track 112) — Speaker impedance curves that interact with a white-box tube power-amp stage, available as its own standalone power-amp platform.",
+            "Live Double-Track Wall & In 1 / In 2 Dual-Player Split Rig (Track 113) — Zero-latency double-tracking enhancer, plus a dual-player jam desk that splits ASIO inputs 1 and 2 into independent rigs.",
+            "Head-Tracked 7.1.4 / Floorplan, Stage Prompter Pre-Fire & QR Passport Loader (Tracks 125-127)"
+          ]
         }
       ],
-      "releaseSeq": 137,
-      "androidVersionCode": 2199,
-      "swBuild": 641,
-      "updatedAt": "2026-12-30T21:43:44Z",
+      "releaseSeq": 138,
+      "androidVersionCode": 2200,
+      "swBuild": 642,
+      "updatedAt": "2026-12-31T05:24:13Z",
       "whatsNew": [
-        "LLBODYIR2_ Dual-Perspective Body IR Consumer — CRC-16 verified LLBODYIR2_ decoding & 12-eigenmode passive Near-Field 3D wood-body hydration from GuitarForge 3-oscillator acoustic chamber",
-        "Cross-Suite Silent-Tune Mute & Concert A4 Sync — Live BroadcastChannel mute/unmute & 412-448 Hz Concert A4 reference sync across StudioMesh, Stage Relay & Trilogy buses",
-        "44px Mobile Amp Selector, AAA Vellum & 0-Alloc RT — 44px mobile #tf-prc-model-sel height, 8.15:1 AAA Vellum pinned-preset star contrast & zero-allocation DAW worklet goniometer telemetry"
+        "Piezo De-Quack, LLBODYIR2_ Body Imager & Auto-Notch Feedback Destroyer (Track 111)",
+        "Reactive Load-Box |Z(w)| Impedance Lab & Standalone Tube Power Amp (Track 112) — Speaker impedance curves that interact with a white-box tube power-amp stage, available as its own standalone power-amp platform.",
+        "Live Double-Track Wall & In 1 / In 2 Dual-Player Split Rig (Track 113) — Zero-latency double-tracking enhancer, plus a dual-player jam desk that splits ASIO inputs 1 and 2 into independent rigs.",
+        "Head-Tracked 7.1.4 / Floorplan, Stage Prompter Pre-Fire & QR Passport Loader (Tracks 125-127)"
       ],
-      "sha256Full": "835d453de0bd795c0cfd2851cb5a4861abf3fc095ac978e53c5f3952a51825e3"
+      "sha256Full": "13c4dbd1e4e364e4da5160a1ccfb484fae6de188069ff5530e846ccab24448d1"
     },
     "FRETFORGE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "a6e45f589822",
-      "sizeMb": "92.35",
+      "sha256": "bcdd14e5b635",
+      "sizeMb": "92.42",
       "releaseHistory": [
-        {
-          "seq": 87,
-          "androidVersionCode": 2159,
-          "swBuild": 195,
-          "sha256": "367768f6d1b0",
-          "sha256Full": "367768f6d1b044a230c1daadcfe7e424f7fd89228b749b44519fc7b21e6c82d2",
-          "sizeMb": "12.84",
-          "updatedAt": "2026-12-19T12:57:28Z",
-          "notes": [
-            "NAM Cab IR Highpass & Live Amp Worklet Scaling — Fixed NAM built-in Cab IR highpass & 96 kHz spectral tilt; scaled Live Amp pedals/Eco-Tube/gate/delay/reverb + non-48 kHz Native OS & TONE3000 IRs (P17-03/07/15).",
-            "Ear Gym Live Mic & 96/192 kHz Stem Isolator — Fixed Ear Gym mic buffer/onset EMA, spectral fingerprint, & Cab IR gain plus Stem Isolator accuracy across 44.1–192 kHz (P17-04/12/16)."
-          ]
-        },
         {
           "seq": 88,
           "androidVersionCode": 2161,
@@ -2099,37 +2094,42 @@
             "44px Open-Ear Glasses Whisper HUD Toggle — Mounted tactile #gt-glasses-whisper-btn (Dark, OLED & 9.70:1 AAA Vellum) on Improv-GPS bar for 1-tap private chord whispers & Gap-Click",
             "Live Concert A4 & Stage Silent-Tune Relay Sync — Real-time 412-448 Hz Concert A4 pitch-reference sync & automatic audio-engine mute on incoming Precision Strobe Silent-Tune broadcasts"
           ]
+        },
+        {
+          "seq": 137,
+          "androidVersionCode": 2222,
+          "swBuild": 246,
+          "sha256": "bcdd14e5b635",
+          "sha256Full": "bcdd14e5b63564212bfd8552b9b61692c20ce169461c1cf24f6ab51d94898332",
+          "sizeMb": "92.42",
+          "updatedAt": "2026-12-31T05:24:13Z",
+          "notes": [
+            "Bottleneck & Lap-Steel Microtonal Slide Intonation Studio (Track 105)",
+            "Chord-Melody, Shell-Voicing & Walking-Bass Sight-Comping Conservatory (Track 106)",
+            "Play-by-Ear Song Transcription Dojo & Socratic Riff-to-TAB Decoder (Track 107)",
+            "A2DP Lookahead Pre-Fire for Open-Ear Gap-Click & Chord-GPS Whispers (Track 126)"
+          ]
         }
       ],
-      "releaseSeq": 136,
-      "androidVersionCode": 2221,
-      "swBuild": 245,
-      "updatedAt": "2026-12-30T21:43:44Z",
+      "releaseSeq": 137,
+      "androidVersionCode": 2222,
+      "swBuild": 246,
+      "updatedAt": "2026-12-31T05:24:13Z",
       "whatsNew": [
-        "44px Open-Ear Glasses Whisper HUD Toggle — Mounted tactile #gt-glasses-whisper-btn (Dark, OLED & 9.70:1 AAA Vellum) on Improv-GPS bar for 1-tap private chord whispers & Gap-Click",
-        "Live Concert A4 & Stage Silent-Tune Relay Sync — Real-time 412-448 Hz Concert A4 pitch-reference sync & automatic audio-engine mute on incoming Precision Strobe Silent-Tune broadcasts"
+        "Bottleneck & Lap-Steel Microtonal Slide Intonation Studio (Track 105)",
+        "Chord-Melody, Shell-Voicing & Walking-Bass Sight-Comping Conservatory (Track 106)",
+        "Play-by-Ear Song Transcription Dojo & Socratic Riff-to-TAB Decoder (Track 107)",
+        "A2DP Lookahead Pre-Fire for Open-Ear Gap-Click & Chord-GPS Whispers (Track 126)"
       ],
-      "sha256Full": "a6e45f589822eb370a2478e0b628030445c16069cf965a03cdf040c939fbe0de"
+      "sha256Full": "bcdd14e5b63564212bfd8552b9b61692c20ce169461c1cf24f6ab51d94898332"
     },
     "PRECISION_STROBE": {
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/PrecisionStrobe-Tuner-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#strobe",
-      "sha256": "eb852170f8c7",
-      "sizeMb": "13.63",
+      "sha256": "8e1c5b59e482",
+      "sizeMb": "13.66",
       "releaseHistory": [
-        {
-          "seq": 78,
-          "androidVersionCode": 2142,
-          "swBuild": 151,
-          "sha256": "14fee9d50c3a",
-          "sha256Full": "14fee9d50c3a1aee370cdc70cdf3a732365242360c26a3cf360744a65af1730f",
-          "sizeMb": "12.66",
-          "updatedAt": "2026-12-18T19:01:29Z",
-          "notes": [
-            "Instant Chladni Cold Boot, Pure Stage Tour Polish & Sustain11 Modal Stack"
-          ]
-        },
         {
           "seq": 79,
           "androidVersionCode": 2143,
@@ -2756,17 +2756,32 @@
             "44px Eyes-Free Binaural Smart-Glasses Toggle — Mounted accessible #ps-eyes-free-glasses-btn (Dark, OLED & 13.62:1 AAA Vellum) in frontier toolbar for 1-tap spatial temple spirit-level tuning",
             "3-Bus Silent-Tune / Concert A4 & Full LLBRIDGE2_ — Added trilogy bus coverage for Silent-Tune & Concert A4 broadcasts plus guaranteed per-string saddle/nut offsets in LLBRIDGE2_ CAD tokens"
           ]
+        },
+        {
+          "seq": 128,
+          "androidVersionCode": 2205,
+          "swBuild": 201,
+          "sha256": "8e1c5b59e482",
+          "sha256Full": "8e1c5b59e482c27c0bed248707b932a91690c9fbc245f2b077b96e814fea40ba",
+          "sizeMb": "13.66",
+          "updatedAt": "2026-12-31T05:24:13Z",
+          "notes": [
+            "Horological Swipe Carousel, Pinch-Zoom Cent Microscope & Split-Bench Cockpit (Track 120)",
+            "One-Thumb Radial Quick-Wheel, Daylight/Club Contrast Flip & Engraved Bezel (Track 121)",
+            "Stage 7 Glasses Bridge & /glasses Command Center Sync (Tracks 122, 125-127) — Adds the shared optical safe-zone layouts, head-tracker, A2DP calibrator, and the /glasses command center from the Omnibox."
+          ]
         }
       ],
-      "releaseSeq": 127,
-      "androidVersionCode": 2204,
-      "swBuild": 200,
-      "updatedAt": "2026-12-30T21:43:44Z",
+      "releaseSeq": 128,
+      "androidVersionCode": 2205,
+      "swBuild": 201,
+      "updatedAt": "2026-12-31T05:24:13Z",
       "whatsNew": [
-        "44px Eyes-Free Binaural Smart-Glasses Toggle — Mounted accessible #ps-eyes-free-glasses-btn (Dark, OLED & 13.62:1 AAA Vellum) in frontier toolbar for 1-tap spatial temple spirit-level tuning",
-        "3-Bus Silent-Tune / Concert A4 & Full LLBRIDGE2_ — Added trilogy bus coverage for Silent-Tune & Concert A4 broadcasts plus guaranteed per-string saddle/nut offsets in LLBRIDGE2_ CAD tokens"
+        "Horological Swipe Carousel, Pinch-Zoom Cent Microscope & Split-Bench Cockpit (Track 120)",
+        "One-Thumb Radial Quick-Wheel, Daylight/Club Contrast Flip & Engraved Bezel (Track 121)",
+        "Stage 7 Glasses Bridge & /glasses Command Center Sync (Tracks 122, 125-127) — Adds the shared optical safe-zone layouts, head-tracker, A2DP calibrator, and the /glasses command center from the Omnibox."
       ],
-      "sha256Full": "eb852170f8c7c36b454e6c461da835db397fe881b20786eeadf7d6afcf267334"
+      "sha256Full": "8e1c5b59e482c27c0bed248707b932a91690c9fbc245f2b077b96e814fea40ba"
     },
     "EARFORGE": {
       "version": "1.1.0",
@@ -2775,9 +2790,9 @@
       "retiredNote": "EarForge now lives inside FretForge as the Ear Gym.",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/FretForge-GuitarCoach-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#fretforge",
-      "sha256": "a6e45f589822",
-      "sha256Full": "a6e45f589822eb370a2478e0b628030445c16069cf965a03cdf040c939fbe0de",
-      "sizeMb": "92.35",
+      "sha256": "bcdd14e5b635",
+      "sha256Full": "bcdd14e5b63564212bfd8552b9b61692c20ce169461c1cf24f6ab51d94898332",
+      "sizeMb": "92.42",
       "releaseHistory": [
         {
           "seq": 1,
@@ -3295,32 +3310,20 @@
       "version": "1.1.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LLabsSTUDIO-v1.1.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#studio",
-      "sha256": "d138ade7be4b",
-      "sizeMb": "95.36",
-      "releaseSeq": 90,
-      "androidVersionCode": 2109,
-      "swBuild": 93,
-      "updatedAt": "2026-12-30T21:43:44Z",
+      "sha256": "7b74257ed513",
+      "sizeMb": "95.49",
+      "releaseSeq": 91,
+      "androidVersionCode": 2110,
+      "swBuild": 94,
+      "updatedAt": "2026-12-31T05:24:13Z",
       "whatsNew": [
-        "Zero-Alloc DAW Worklet Goniometer — Pre-allocated 128-point stereo vectorscope snapshot buffer on TF_RtEngine AudioWorklet mix thread (0 RT heap allocations across 44.1-192 kHz)",
-        "Album Mastering Escape & Cross-Host /glasses-hud — Keyboard Escape dismiss + ModalStack wiring on FORGE_MASTER_AI modal and environment-aware /glasses-hud URL resolver across Electron, LAN & Fly.io",
-        "44px Mobile Transport & Cross-Suite Stage Sync — Full 44px Fitts touch targets across Classic transport & 2.5D Mix-Morph selectors, plus live LLBODYIR2_, Silent-Tune Mute & Concert A4 sync"
+        "Tight-Stack Rhythm/Vocal Conformer & Drum-Group Pocket Lock (Track 108) — Sakoe-Chiba DTW lines up doubled guitars and vocals to a reference take with phase-locked edit groups, 0.000-sample drift, and 1-step Undo.",
+        "Analog Console Summing, Shared-PSU Rail Sag & 2-Inch Tape (Track 109)",
+        "Gain-Staging Architect, Inter-Slot Clip X-Ray & Stem Matrix (Track 110) — One-click session gain staging, inter-slot headroom audit with auto-trim, and master-imprinted stem packs exported as a .ZIP.",
+        "Smart Track Inspector, Zen Mix Mode & Tablet Fader Ergonomics (Track 124) — Context-aware inspector rail, a one-key Z Zen Focus mode, and 48 px multi-touch fader caps with 0.1x fine-lock.",
+        "Head-Tracked Spatial Mix, Look-to-Solo Gaze & A2DP Punch Pre-Fire (Tracks 125-127)"
       ],
       "releaseHistory": [
-        {
-          "seq": 41,
-          "androidVersionCode": 2048,
-          "swBuild": 43,
-          "sha256": "2a5e46a44ec5",
-          "sha256Full": "2a5e46a44ec58c06b09da9ed11e65091c78fe2bced378fea23b57fdddd619ae5",
-          "sizeMb": "14.38",
-          "updatedAt": "2026-12-20T18:26:25Z",
-          "notes": [
-            "MeshMix Sub-ms Lock-Free Fabric & Two-Pass Audible Role Mastering",
-            "All 9 Gen-1 & Gen-2 ToneForge Frontier Engines + 21-Suite DAW Test Parity",
-            "192 kHz Real-Time Stability, Seqlock Fence & Bidirectional Mix-Guard Link"
-          ]
-        },
         {
           "seq": 42,
           "androidVersionCode": 2049,
@@ -3996,9 +3999,25 @@
             "Album Mastering Escape & Cross-Host /glasses-hud — Keyboard Escape dismiss + ModalStack wiring on FORGE_MASTER_AI modal and environment-aware /glasses-hud URL resolver across Electron, LAN & Fly.io",
             "44px Mobile Transport & Cross-Suite Stage Sync — Full 44px Fitts touch targets across Classic transport & 2.5D Mix-Morph selectors, plus live LLBODYIR2_, Silent-Tune Mute & Concert A4 sync"
           ]
+        },
+        {
+          "seq": 91,
+          "androidVersionCode": 2110,
+          "swBuild": 94,
+          "sha256": "7b74257ed513",
+          "sha256Full": "7b74257ed513d3784dc7a3fd37bae7518d719e68b9a4aad5ea2199a198d5b1a6",
+          "sizeMb": "95.49",
+          "updatedAt": "2026-12-31T05:24:13Z",
+          "notes": [
+            "Tight-Stack Rhythm/Vocal Conformer & Drum-Group Pocket Lock (Track 108) — Sakoe-Chiba DTW lines up doubled guitars and vocals to a reference take with phase-locked edit groups, 0.000-sample drift, and 1-step Undo.",
+            "Analog Console Summing, Shared-PSU Rail Sag & 2-Inch Tape (Track 109)",
+            "Gain-Staging Architect, Inter-Slot Clip X-Ray & Stem Matrix (Track 110) — One-click session gain staging, inter-slot headroom audit with auto-trim, and master-imprinted stem packs exported as a .ZIP.",
+            "Smart Track Inspector, Zen Mix Mode & Tablet Fader Ergonomics (Track 124) — Context-aware inspector rail, a one-key Z Zen Focus mode, and 48 px multi-touch fader caps with 0.1x fine-lock.",
+            "Head-Tracked Spatial Mix, Look-to-Solo Gaze & A2DP Punch Pre-Fire (Tracks 125-127)"
+          ]
         }
       ],
-      "sha256Full": "d138ade7be4bdec68bfe4ddcc9524f5b7d3ebb87318d19ef18747bbb3a7f57c3"
+      "sha256Full": "7b74257ed513d3784dc7a3fd37bae7518d719e68b9a4aad5ea2199a198d5b1a6"
     },
     "SOUNDFORGE_EQ": {
       "version": "1.0.0",
@@ -4007,8 +4026,8 @@
       "retiredNote": "SoundForge EQ has been rebranded to LuthierEQ (/luthiereq/).",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierEQ-v1.0.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#luthiereq",
-      "sha256": "1b42a2a096fd",
-      "sizeMb": "3.67",
+      "sha256": "3a77b842e57e",
+      "sizeMb": "3.75",
       "releaseSeq": 1,
       "androidVersionCode": 1,
       "swBuild": 2,
@@ -4034,21 +4053,24 @@
           ]
         }
       ],
-      "sha256Full": "1b42a2a096fd0fcaef86e7f13f0a25bb6f9288a70ce3872b5e2593008efcca1a"
+      "sha256Full": "3a77b842e57eabc19720baf49f606d02a3a4800fb156eeec9a6a6845d282e142"
     },
     "LUTHIER_EQ": {
       "version": "1.0.0",
       "apkUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierEQ-v1.0.0.apk",
       "hubAnchorUrl": "https://luthierlabs-suite.fly.dev/#luthiereq",
-      "sha256": "1b42a2a096fd",
-      "sizeMb": "3.67",
-      "releaseSeq": 22,
-      "androidVersionCode": 20,
-      "swBuild": 24,
-      "updatedAt": "2026-12-30T21:43:44Z",
+      "sha256": "3a77b842e57e",
+      "sizeMb": "3.75",
+      "releaseSeq": 23,
+      "androidVersionCode": 21,
+      "swBuild": 25,
+      "updatedAt": "2026-12-31T05:24:13Z",
       "whatsNew": [
-        "Native Sample-Rate Room FIR & Signal-Story Readout — Exposed createAudioEngine.getSampleRate() so 16,384-tap Mixed-Phase Room FIR & Signal-Story Ribbon track exact 44.1 / 48 / 96 / 192 kHz rate",
-        "44px Open-Ear Glasses Toggle & AutoEQ Auto-Engage — Mounted #sf-open-ear-glasses-toggle in Monitor tab w/ automatic 115 Hz HPF + 2H/3H/4H bass + spill-cut engagement on eyewear AutoEQ selection"
+        "Headphone-to-Headphone Reference Morphing & Virtual Monitor Emulation (Track 117)",
+        "Multi-Subwoofer Bass Management, Allpass Phase Aligner & Group-Delay Tightener (Track 118)",
+        "Spectral Ear-Fatigue Predictor, Micro-Break Coach & Sleep Wind-Down (Track 119)",
+        "3.1 Desktop Gaming Spatial Router, Studio-Monitor Auto-Yield & Chirp Aligner (Track 128)",
+        "3DoF Head-Tracked Binaural Studio Monitors (Track 125)"
       ],
       "releaseHistory": [
         {
@@ -4335,42 +4357,44 @@
             "Native Sample-Rate Room FIR & Signal-Story Readout — Exposed createAudioEngine.getSampleRate() so 16,384-tap Mixed-Phase Room FIR & Signal-Story Ribbon track exact 44.1 / 48 / 96 / 192 kHz rate",
             "44px Open-Ear Glasses Toggle & AutoEQ Auto-Engage — Mounted #sf-open-ear-glasses-toggle in Monitor tab w/ automatic 115 Hz HPF + 2H/3H/4H bass + spill-cut engagement on eyewear AutoEQ selection"
           ]
+        },
+        {
+          "seq": 23,
+          "androidVersionCode": 21,
+          "swBuild": 25,
+          "sha256": "3a77b842e57e",
+          "sha256Full": "3a77b842e57eabc19720baf49f606d02a3a4800fb156eeec9a6a6845d282e142",
+          "sizeMb": "3.75",
+          "updatedAt": "2026-12-31T05:24:13Z",
+          "notes": [
+            "Headphone-to-Headphone Reference Morphing & Virtual Monitor Emulation (Track 117)",
+            "Multi-Subwoofer Bass Management, Allpass Phase Aligner & Group-Delay Tightener (Track 118)",
+            "Spectral Ear-Fatigue Predictor, Micro-Break Coach & Sleep Wind-Down (Track 119)",
+            "3.1 Desktop Gaming Spatial Router, Studio-Monitor Auto-Yield & Chirp Aligner (Track 128)",
+            "3DoF Head-Tracked Binaural Studio Monitors (Track 125)"
+          ]
         }
       ],
-      "sha256Full": "1b42a2a096fd0fcaef86e7f13f0a25bb6f9288a70ce3872b5e2593008efcca1a"
+      "sha256Full": "3a77b842e57eabc19720baf49f606d02a3a4800fb156eeec9a6a6845d282e142"
     }
   },
   "historyCap": 50,
   "desktop": {
     "win": {
-      "seq": 124,
+      "seq": 125,
       "version": "1.1.0",
       "exeUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/LuthierLabs-Studio-Setup-v1.1.0-x64.exe",
-      "sha256": "0aa919e90c06",
-      "sizeMb": "115.31",
-      "updatedAt": "2026-12-30T21:43:44Z",
+      "sha256": "4274a506a34f",
+      "sizeMb": "115.75",
+      "updatedAt": "2026-12-31T05:24:13Z",
       "notes": [
-        "Live Fly.io & Electron /glasses-hud Route Parity: Direct HTTP 200 no-cache /glasses-hud(.html), /studiomesh-glasses-ws relay & cross-host resolveGlassesHudUrl",
-        "Zero-Allocation DAW Mix Worklet & Native SR EQ: 0-alloc 44.1-192 kHz goniometer snapshots in TF_RtEngine & exact 44.1-192 kHz Room FIR rate in LuthierEQ",
-        "Complete Cross-App Stage & CAD Bridges: 3-bus Silent-Tune & Concert A4 sync, LLBODYIR2_ passive Near-Field hydration & LLBRIDGE2_ Digital Twin ledger ingest",
-        "Tactile 44px Smart-Glasses Toggles & Mobile WCAG Polish: 1-tap eyewear DSP toggles in Strobe/EQ/FretForge, Album Escape & >=44px Vellum AA/AAA mobile controls"
+        "Tight-Stack Rhythm/Vocal Conformer & Drum-Group Pocket Lock (Track 108) — Sakoe-Chiba DTW lines up doubled guitars and vocals to a reference take with phase-locked edit groups, 0.000-sample drift, and 1-step Undo.",
+        "Horological Swipe Carousel, Pinch-Zoom Cent Microscope & Split-Bench Cockpit (Track 120)",
+        "Bottleneck & Lap-Steel Microtonal Slide Intonation Studio (Track 105)",
+        "Piezo De-Quack, LLBODYIR2_ Body Imager & Auto-Notch Feedback Destroyer (Track 111)",
+        "Compound-Arch Carved-Top & Acoustic Archtop Graduation Studio (Track 114) — Recurved-plate graduation maps for carved-top electrics and acoustic archtops, with spline-Z surfaces and CNC simulation output."
       ],
       "releaseHistory": [
-        {
-          "seq": 75,
-          "version": "1.1.0",
-          "sha256": "211589b5a359",
-          "sha256Full": "211589b5a359fff83e9c97f1a7811c910124fae201ccb486c29c96505704c5fd",
-          "sizeMb": "93.19",
-          "updatedAt": "2026-12-19T21:23:46Z",
-          "notes": [
-            "Streamlined Focused|Pro|Advanced UI, split USB audio routing & Pass-18 fixes",
-            "Streamlined UI, pulsing radial beam, log1p rotor, Ring Liveliness slider & Pass-18 fixes",
-            "Streamlined UI, Horizontal Fretboard toggle, 5s count-in, Ghost Note/Goal/Chord Grips & Pass-18 fixes",
-            "Split USB Focusrite-to-SoloCaster routing, gear assistants, WASAPI ASIO bypass & Pass-18 fixes",
-            "Enable phone touch CAD tools, scope palm rejection to active pen mode, fix 4x loupe & mobile zoom dock layout"
-          ]
-        },
         {
           "seq": 76,
           "version": "1.1.0",
@@ -5083,13 +5107,28 @@
             "Complete Cross-App Stage & CAD Bridges: 3-bus Silent-Tune & Concert A4 sync, LLBODYIR2_ passive Near-Field hydration & LLBRIDGE2_ Digital Twin ledger ingest",
             "Tactile 44px Smart-Glasses Toggles & Mobile WCAG Polish: 1-tap eyewear DSP toggles in Strobe/EQ/FretForge, Album Escape & >=44px Vellum AA/AAA mobile controls"
           ]
+        },
+        {
+          "seq": 125,
+          "version": "1.1.0",
+          "sha256": "4274a506a34f",
+          "sha256Full": "4274a506a34f3bfa6b77c61fbaf5f5598eb7950fcfcb5c9f32fb904d1180dfa7",
+          "sizeMb": "115.75",
+          "updatedAt": "2026-12-31T05:24:13Z",
+          "notes": [
+            "Tight-Stack Rhythm/Vocal Conformer & Drum-Group Pocket Lock (Track 108) — Sakoe-Chiba DTW lines up doubled guitars and vocals to a reference take with phase-locked edit groups, 0.000-sample drift, and 1-step Undo.",
+            "Horological Swipe Carousel, Pinch-Zoom Cent Microscope & Split-Bench Cockpit (Track 120)",
+            "Bottleneck & Lap-Steel Microtonal Slide Intonation Studio (Track 105)",
+            "Piezo De-Quack, LLBODYIR2_ Body Imager & Auto-Notch Feedback Destroyer (Track 111)",
+            "Compound-Arch Carved-Top & Acoustic Archtop Graduation Studio (Track 114) — Recurved-plate graduation maps for carved-top electrics and acoustic archtops, with spline-Z surfaces and CNC simulation output."
+          ]
         }
       ],
-      "sha256Full": "0aa919e90c0683b52dcc2f22c3421ab9757abc20148c28dbb20f96eb3e6f6faa"
+      "sha256Full": "4274a506a34f3bfa6b77c61fbaf5f5598eb7950fcfcb5c9f32fb904d1180dfa7"
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-30T21:43:46Z",
+    "updatedAt": "2026-12-31T05:24:15Z",
     "releaseWindow": "Up to Date — All Verified Changes Published",
     "highlightsTitle": "All verified updates are live in the current published Suite wave.",
     "summary": "No unbuilt staged updates pending.",
@@ -5102,10 +5141,10 @@
       "version": "3.8.0",
       "label": "Windows (.VST3 + .CLAP)",
       "zipUrl": "https://luthierlabs-suite.fly.dev/releases/v1.1.0/ToneForgeStudio-Plugins-Windows.zip",
-      "sha256": "edc5980a8984",
-      "sha256Full": "edc5980a8984c1fc9725836fd3be2653d2d862b8e4f0b1e3acdb9dd542cb30a9",
+      "sha256": "ad7f37a40542",
+      "sha256Full": "ad7f37a40542c397c8107a2675eb44fdb143984a5089320d9a143ced6cd9f656",
       "sizeMb": "1.41",
-      "updatedAt": "2026-12-30T21:43:44Z"
+      "updatedAt": "2026-12-31T05:24:13Z"
     },
     "mac": {
       "version": "2.1.0",
