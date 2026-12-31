@@ -111,7 +111,8 @@ const FORBIDDEN_GLASSES_FRAME_KEYS = new Set([
 const BAND_HUD_SHARED_KEYS = Object.freeze([
   'type', 'seq', 'ts', 'mode', 'sourceApp', 'fromClientId', 'fromAppId', 'fromRole',
   'fromBandRole', 'songTitle', 'title', 'section', 'bar', 'beat', 'bpm', 'key',
-  'meter', 'timeSig', 'cueText', 'markerLabel', 'transportState'
+  'meter', 'timeSig', 'cueText', 'markerLabel', 'transportState',
+  'whisperText', 'quickCue', 'countOffBeat', 'targetRole', 'a2dpOffsetMs'
 ]);
 const BAND_HUD_ROLE_KEYS = Object.freeze({
   GUITARIST: Object.freeze([
@@ -141,7 +142,10 @@ const BAND_HUD_FANOUT_TYPES = new Set([
   'RIG_SCENE',
   'TRANSPORT_CMD',
   'LIVE_PITCH',
-  'SOLDER_STEP'
+  'SOLDER_STEP',
+  'BAND_WHISPER_INTERCOM',
+  'BAND_QUICK_CUE',
+  'BAND_COUNT_OFF'
 ]);
 
 function normalizeBandGlassesRole(rawRole) {
