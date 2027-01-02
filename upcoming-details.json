@@ -1,20 +1,20 @@
 {
-  "releaseWindow": "ToneForge Track 150 Stage Looper & Pedalboard, FretForge 'Next Up' UX & <8ms Native ASIO .NAMB Engine",
-  "highlightsTitle": "TONEFORGE TRACK 150 STAGE LOOPER & TOUR-RAIL PEDALBOARD, FRETFORGE 'NEXT UP' UX & <8MS NATIVE ASIO",
-  "summary": "Upgrades ToneForge & LLabsSTUDIO Studio Stage (Track 150) with a full-width audio-reactive electrical-current Signal Chain, collapsible drag-and-drop Tour-Rail Pedalboard, unified Signature Tones Preset Browser, and <5.6ms Native ASIO bottom Hardware Looper deck; introduces FretForge's calm 'Next Up' 5-tab progressive-disclosure UX (Track 154) with Side-Scrolling default highway, Click-to-Full-Screen Play Stage, 1-4 finger-colored notes, 1-tap Simplify, and 'Filter by chords I know'; syncs Native ASIO live YIN tuner pitch + One-Strum CH1/CH2 jack autopilot across the Suite; and includes <8ms Native ASIO .NAMB/Cab loading, Smoked-Obsidian Brass restyle, local Wingman System.Speech voice, and LuthierEQ 5.0ms Exclusive Monitors 2.0 Live EQ.",
+  "releaseWindow": "ToneForge Board View <-> Circuit Lab & Progressive Side Rail, Live Audio Tone Thief/.TAB & 32-Sample (1.3ms) Default ASIO",
+  "highlightsTitle": "TONEFORGE BOARD VIEW <-> CIRCUIT LAB, PROGRESSIVE SIDE RAIL, LIVE AUDIO TONE THIEF/.TAB & 32-SAMPLE (1.3MS) DEFAULT ASIO",
+  "summary": "Introduces ToneForge's Board View <-> Circuit Lab builder redesign (Track 153) and Progressive-Disclosure Stage Side Rail (Track 154) with Audio I/O #1 (Jack Live), Amp Creator, Stomps Pedal Creator, Presets (Fav/A-B/Undo), Unified Top Bar (Plug-In Halo, Wingman, Play Mode | Studio | Advanced), Contextual Smart Inspector, Mic XY Pad, and 20 Hz-20 kHz EQ canvas; adds Live Audio 'Tone Thief & .TAB' capture in ToneForge and Live Audio '.TAB' capture in FretForge; lowers the default Desktop/ASIO buffer quantum across the entire Suite to 32 samples (1.33 ms RTL @ 48 kHz) with automatic migration; and includes Track 150 Native ASIO Hardware Looper, FretForge 'Next Up' 5-tab UX, <8ms Native ASIO .NAMB/Cab engine, local Wingman System.Speech voice, and LuthierEQ 5.0ms Exclusive Monitors 2.0 Live EQ.",
   "latestHighlights": [
-    "ToneForge Track 150 Stage redesign: full-width audio-reactive Signal Chain current, collapsible Tour-Rail Pedalboard, unified Signature Tones browser & <5.6ms Native ASIO bottom Hardware Looper deck",
-    "FretForge Track 154 'Next Up' UX: calm 5-tab shell, Side-Scroll default highway, Click-to-Full-Screen Play Stage, 1-4 finger-color note capsules, 1-tap Simplify & 'Filter by chords I know'",
-    "Shared Native ASIO & Guitar Input upgrade: real-time C++ parabolic YIN tuner pitch (/asio/status tunerFreqHz) plus multi-sample One-Strum Autopilot physical-jack CH1/CH2 auto-lock",
-    "ToneForge <8ms Hardware ASIO runs full .NAMB WaveNet amps, 4,096-tap Cab IRs & 21 stompboxes natively alongside 100% local RAM-only Windows System.Speech Wingman voice",
-    "LuthierEQ 5.0ms Exclusive Monitors 2.0 Live EQ mode, auto-following 32-band RTA visualizer & Smoked-Obsidian Satin Brushed-Brass finish across the Suite"
+    "Default 32-sample (1.33 ms RTL @ 48 kHz) low-latency ASIO & Desktop buffer quantum across ToneForge, LLabsSTUDIO, FretForge, Precision Strobe & Quartet Hub (auto-migrates existing installs)",
+    "ToneForge Track 153 Board View <-> Circuit Lab: clickable + cable inserts, real-DI Test Riff, Contextual Smart Inspector (Voicing Chips, Bias/Sag/Transformer, Speaker-Cone Mic XY Pad, 20 Hz-20 kHz EQ) & 32 smp Status Footer",
+    "ToneForge Track 154 Progressive-Disclosure Stage: Unified Top Bar (Plug-In Halo, Wingman, Play Mode | Studio | Advanced), Side Rail (Audio I/O #1 w/ Jack Live, Amp Creator, Stomps, Presets A-B/Undo) & Live Audio 'Tone Thief & .TAB'",
+    "FretForge 'Next Up' 5-tab UX + Live Audio .TAB Capture (listen to any playing tab/system audio into stems + playable .TAB highway) & #gt-asio-buf-sel 32-sample ASIO selector",
+    "ToneForge Track 150 full-width audio-reactive Signal Chain, Tour-Rail Pedalboard & <5.6ms Native ASIO Hardware Looper deck + LuthierEQ 5.0ms Exclusive Monitors 2.0 Live EQ"
   ],
   "apps": {
     "GUITARFORGE": [
       {
-        "tag": "ASIO TUNER & AUTOPILOT",
-        "title": "Native ASIO Parabolic YIN Tuner Pitch & One-Strum Physical-Jack CH1/CH2 Auto-Lock",
-        "detail": "Added real-time C++ parabolic YIN tuner pitch estimation (30-1450 Hz, /asio/status tunerFreqHz) in ll_realtime_amp_dsp.hpp, upgraded One-Strum Plug-In Autopilot to multi-sample physical-jack peak polling with automatic CH1/CH2 ASIO channel lock, and refreshed Quartet Hub & offline mirrors."
+        "tag": "32-SMP LOW LATENCY & HUB",
+        "title": "32-Sample (1.33ms RTL) Default Desktop/ASIO Quantum, Push-to-Talk Voice Capture & Wave 4 Sync",
+        "detail": "Lowered default ASIO sidecar, Electron desktop audio, Quartet Hub strip, and Guitar Input native buffer quantum to 32 samples (1.33 ms @ 48 kHz), synced Suite Copilot push-to-talk WAV capture, and added Native ASIO parabolic YIN tunerFreqHz + One-Strum CH1/CH2 auto-lock."
       },
       {
         "tag": "OBSIDIAN & VOICE",
@@ -24,24 +24,24 @@
     ],
     "TONEFORGE": [
       {
-        "tag": "TRACK 150 STAGE & LOOPER",
-        "title": "Full-Width Signal-Chain Current, Tour-Rail Pedalboard & <5.6ms Native ASIO Hardware Looper Deck",
-        "detail": "Redesigned Studio Stage with a full-width demand-driven electrical-current Signal Chain, collapsible drag-and-drop Tour-Rail Pedalboard, unified Signature Tones Preset Browser, bottom Hardware Looper deck wired directly to Native ASIO (REC/PLAY/DUB/UNDO/CLEAR), and live ASIO tuner pitch + One-Strum CH1/CH2 lock."
+        "tag": "BOARD <-> CIRCUIT & SIDE RAIL",
+        "title": "Board View <-> Circuit Lab, Progressive Side Rail, Live Audio Tone Thief/.TAB & 32-Sample ASIO",
+        "detail": "Shipped Unified Top Bar (Plug-In Halo, Wingman, Play Mode | Studio | Advanced, Board View | Circuit Lab), Side Rail (Audio I/O #1 w/ Jack Live, Amp Creator, Stomps Pedal Creator, Presets A-B/Undo), + cable inserts, Smart Inspector (Voicing Chips, Mic XY Pad, 20 Hz-20 kHz EQ), Live Audio Tone Thief & .TAB capture, and 32 smp (1.3 ms RTL) default ASIO."
       },
       {
-        "tag": "<8MS ASIO .NAMB & UX",
-        "title": "Native ASIO Full .NAMB + 4k Cab IR Engine, Smoked-Obsidian Stage & Scroll-Locked Legends",
-        "detail": "Loaded full .NAMB WaveNet weights, 4,096-tap Cab IRs, and 21 pedals directly into ll-asio-bridge-x64.exe (<8ms RTL), kept ARM/LIVE & Tuner Mute on Hardware ASIO by default, restyled the 2.5D Half-Stack Stage, and locked scroll/dropdown state across Legends & Scenes."
+        "tag": "STAGE LOOPER & <8MS .NAMB",
+        "title": "Full-Width Signal-Chain Current, Tour-Rail Pedalboard, Native ASIO Looper & Full .NAMB/4k Cab Engine",
+        "detail": "Redesigned Studio Stage with audio-reactive Signal Chain current, collapsible Tour-Rail Pedalboard, bottom Native ASIO Hardware Looper deck (REC/PLAY/DUB/UNDO/CLEAR), and full .NAMB WaveNet + 4,096-tap Cab IR + 21-pedal processing inside ll-asio-bridge-x64.exe."
       }
     ],
     "LLABS_STUDIO": [
       {
-        "tag": "TRACK 150 & ASIO SYNC",
-        "title": "Mirrored Stage Signal-Chain Current, Tour-Rail Pedalboard, Native ASIO Looper & Tuner Pitch",
-        "detail": "Synced Track 150 full-width audio-reactive Signal Chain, Tour-Rail Pedalboard, <5.6ms Native ASIO Hardware Looper dispatcher, Signature Tones Preset Browser, C++ Native ASIO parabolic YIN tuner pitch telemetry, and One-Strum CH1/CH2 physical-jack autopilot lock."
+        "tag": "32-SMP ASIO & STAGE PARITY",
+        "title": "32-Sample (1.33ms RTL) Default ASIO Quantum, Board <-> Circuit Lab Mirror & Native ASIO Looper",
+        "detail": "Mirrored default 32-sample ASIO/Electron low-latency buffer quantum with automatic upgrade migration, Track 153/154 Board View <-> Circuit Lab & Progressive-Disclosure Side Rail, Track 150 Native ASIO Hardware Looper, and C++ parabolic YIN tunerFreqHz telemetry."
       },
       {
-        "tag": "ASIO & MIRROR PARITY",
+        "tag": "ASIO .NAMB & CHROME",
         "title": "Mirrored <8ms Native ASIO .NAMB/Cab Loader, 5.0ms Exclusive DMA Floor & Scroll Persistence",
         "detail": "Synced full .NAMB + 4,096-tap Cab IR ASIO loader, 5.0ms WASAPI Exclusive period floor, local Wingman voice capture, and universal scroll-box restoration across LLabsSTUDIO."
       }
@@ -49,15 +49,15 @@
     "LUTHIER_EQ": [
       {
         "tag": "MONITORS 2.0 LIVE EQ",
-        "title": "5.0ms Exclusive Monitors 2.0 Live EQ, Auto-Following RTA Visualizer & Smoked-Obsidian Rack",
-        "detail": "Added Monitors 2.0 EQ (5.0ms WASAPI Exclusive 15-band Live EQ on Studio Monitors with soundbar muted), auto-following Default Playback + USB Input RTA capture, Wingman voice button, and Smoked-Obsidian 19\" Mastering Rack finish."
+        "title": "5.0ms Exclusive Monitors 2.0 Live EQ, Auto-Following RTA Visualizer & Suite Design-System Sync",
+        "detail": "Added Monitors 2.0 EQ (5.0ms WASAPI Exclusive 15-band Live EQ on Studio Monitors with soundbar muted), auto-following Default Playback + USB Input RTA capture, synced Suite Copilot push-to-talk & 32-sample input calibration metadata, and Smoked-Obsidian 19\" Mastering Rack finish."
       }
     ],
     "FRETFORGE": [
       {
-        "tag": "TRACK 154 NEXT UP UX",
-        "title": "'Next Up' 5-Tab Shell, Side-Scroll Default Highway, Full-Screen Stage & Finger-Colored Notes",
-        "detail": "Shipped calm 5-tab progressive-disclosure shell (Home, Lessons, Songs, Tools, Settings) with Next Up resume card, Side-Scroll default <-> 3D Highway switcher, Click-to-Full-Screen Play-Along Stage, 1-4 finger-color note capsules, 1-tap Chord Simplify, 'Filter by chords I know' & flat tags, collapsible Pro / Studio drawer, and slim bottom transport."
+        "tag": "LIVE AUDIO .TAB & 32-SMP ASIO",
+        "title": "Live Audio .TAB Capture Bar, 32-Sample #gt-asio-buf-sel Default & 'Next Up' 5-Tab Lesson UX",
+        "detail": "Added Live Audio .TAB capture (listen to playing tab/system audio directly into stem isolation + playable .TAB highway), #gt-asio-buf-sel 32-sample default ASIO selector (plus 32 smp iOS CoreAudio floor), and calm 5-tab 'Next Up' shell with Side-Scroll default highway, Full-Screen Stage, 1-4 finger colors, Simplify & 'Filter by chords I know'."
       },
       {
         "tag": "VOICE & ASIO PARITY",
@@ -67,9 +67,9 @@
     ],
     "PRECISION_STROBE": [
       {
-        "tag": "ASIO TUNER & INPUT SYNC",
-        "title": "Mirrored Native ASIO Tuner Pitch Telemetry & One-Strum Physical-Jack CH1/CH2 Lock",
-        "detail": "Synced shared C++ Native ASIO parabolic YIN pitch estimator header, multi-sample One-Strum Plug-In Autopilot physical-jack peak extraction, and automatic CH1/CH2 ASIO input channel lock."
+        "tag": "32-SMP ASIO & TUNER SYNC",
+        "title": "32-Sample Default Native ASIO Tap, Parabolic YIN Tuner Telemetry & One-Strum CH1/CH2 Auto-Lock",
+        "detail": "Lowered Precision Strobe Native ASIO tap default to 32 samples, synced Suite Copilot push-to-talk WAV capture, C++ parabolic YIN tuner pitch header, and multi-sample One-Strum Plug-In Autopilot CH1/CH2 input lock."
       },
       {
         "tag": "VOICE & CHROME PARITY",
@@ -79,9 +79,9 @@
     ],
     "DESKTOP_WIN": [
       {
-        "tag": "ASIO LOOPER, TUNER & SPEECH",
-        "title": "<5.6ms Native ASIO Looper & Live YIN Tuner Pitch, Local System.Speech Worker & ASIO Auto-Yield",
-        "detail": "Wired ToneForge Hardware Looper directly to Native ASIO recording/looped mix playback, exposed real-time parabolic YIN tunerFreqHz on /asio/status, and included zero-cloud Windows System.Speech RAM transcription + Desk 3.1 auto-yield."
+        "tag": "32-SMP ASIO, LOOPER & SPEECH",
+        "title": "32-Sample (1.33ms RTL) Default ASIO/Electron Quantum, Hardware Looper & Local System.Speech Worker",
+        "detail": "Defaulted Electron desktop audio and ASIO sidecar daemon to 32 samples (1.33 ms @ 48 kHz) with automatic hardware fallback to 64, wired ToneForge Hardware Looper directly to Native ASIO, exposed /asio/status tunerFreqHz, and included zero-cloud Windows System.Speech Wingman voice + Desk 3.1 auto-yield."
       }
     ]
   }
