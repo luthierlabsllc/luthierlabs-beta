@@ -1,6 +1,6 @@
 {
   "schema": "luthierlabs-beta-manifest/v1",
-  "updatedAt": "2026-12-31T22:03:08Z",
+  "updatedAt": "2027-01-02T00:06:44Z",
   "hubUrl": "https://luthierlabs-suite.fly.dev/",
   "apps": {
     "GUITARFORGE": {
@@ -5131,21 +5131,27 @@
     }
   },
   "upcomingUpdates": {
-    "updatedAt": "2026-12-31T22:03:08Z",
-    "releaseWindow": "Smoked-Obsidian Brass Restyle, <8ms Native ASIO .NAMB/Cab Engine & Local Wingman Voice",
-    "highlightsTitle": "SMOKED-OBSIDIAN BRASS RESTYLE, <8MS NATIVE ASIO .NAMB ENGINE & LOCAL WINGMAN VOICE",
-    "summary": "Restyles Quartet Hub, ToneForge 2.5D Half-Stack Stage, and LuthierEQ 19\" Mastering Rack in clean Smoked-Obsidian & Satin Brushed-Brass, loads full GPU-trained .NAMB WaveNet amps + 4,096-tap Cab IRs + 21 stompboxes directly into <8ms Hardware ASIO, adds 100% local RAM-only Windows Speech recognition for Wingman Mic / Hold-to-Talk, adds 5.0ms Exclusive Monitors 2.0 Live EQ & auto-following RTA visualizer in LuthierEQ, and locks scroll position across Legends & Scenes.",
+    "updatedAt": "2027-01-02T00:06:44Z",
+    "releaseWindow": "ToneForge Track 150 Stage Looper & Pedalboard, FretForge 'Next Up' UX & <8ms Native ASIO .NAMB Engine",
+    "highlightsTitle": "TONEFORGE TRACK 150 STAGE LOOPER & TOUR-RAIL PEDALBOARD, FRETFORGE 'NEXT UP' UX & <8MS NATIVE ASIO",
+    "summary": "Upgrades ToneForge & LLabsSTUDIO Studio Stage (Track 150) with a full-width audio-reactive electrical-current Signal Chain, collapsible drag-and-drop Tour-Rail Pedalboard, unified Signature Tones Preset Browser, and <5.6ms Native ASIO bottom Hardware Looper deck; introduces FretForge's calm 'Next Up' 5-tab progressive-disclosure UX (Track 154) with Side-Scrolling default highway, Click-to-Full-Screen Play Stage, 1-4 finger-colored notes, 1-tap Simplify, and 'Filter by chords I know'; syncs Native ASIO live YIN tuner pitch + One-Strum CH1/CH2 jack autopilot across the Suite; and includes <8ms Native ASIO .NAMB/Cab loading, Smoked-Obsidian Brass restyle, local Wingman System.Speech voice, and LuthierEQ 5.0ms Exclusive Monitors 2.0 Live EQ.",
     "latestHighlights": [
-      "ToneForge <8ms Hardware ASIO now runs full .NAMB WaveNet amps, 4,096-tap Cab IRs, and all 21 stompboxes natively with 5.0ms WASAPI Exclusive DMA floor",
-      "Wingman Mic & Hold-to-Talk buttons now transcribe 100% locally in RAM via Windows System.Speech (zero cloud APIs, auto-prefers voice mics)",
-      "LuthierEQ adds 5.0ms Exclusive Monitors 2.0 Live EQ mode plus auto-following Windows Default + USB Input 32-band RTA visualizer",
-      "Smoked-Obsidian & Satin Brushed-Brass restyle across Quartet Hub, ToneForge 2.5D Stage & LuthierEQ, plus scroll-locked Legends & Scenes drawer"
+      "ToneForge Track 150 Stage redesign: full-width audio-reactive Signal Chain current, collapsible Tour-Rail Pedalboard, unified Signature Tones browser & <5.6ms Native ASIO bottom Hardware Looper deck",
+      "FretForge Track 154 'Next Up' UX: calm 5-tab shell, Side-Scroll default highway, Click-to-Full-Screen Play Stage, 1-4 finger-color note capsules, 1-tap Simplify & 'Filter by chords I know'",
+      "Shared Native ASIO & Guitar Input upgrade: real-time C++ parabolic YIN tuner pitch (/asio/status tunerFreqHz) plus multi-sample One-Strum Autopilot physical-jack CH1/CH2 auto-lock",
+      "ToneForge <8ms Hardware ASIO runs full .NAMB WaveNet amps, 4,096-tap Cab IRs & 21 stompboxes natively alongside 100% local RAM-only Windows System.Speech Wingman voice",
+      "LuthierEQ 5.0ms Exclusive Monitors 2.0 Live EQ mode, auto-following 32-band RTA visualizer & Smoked-Obsidian Satin Brushed-Brass finish across the Suite"
     ],
-    "totalItems": 6,
+    "totalItems": 11,
     "apps": {
       "TONEFORGE": {
-        "commitsAhead": 1,
+        "commitsAhead": 2,
         "commits": [
+          {
+            "hash": "262d7b8",
+            "dateIso": "2027-01-01T17:06:15-07:00",
+            "subject": "feat(stage,looper): Track 150 full-width signal-chain current, tour-rail pedalboard & Native ASIO hardware looper deck"
+          },
           {
             "hash": "f8aea67",
             "dateIso": "2026-12-31T15:02:53-07:00",
@@ -5153,9 +5159,14 @@
           }
         ],
         "publishedSwBuild": 646,
-        "targetSwBuild": 650,
-        "updatedAt": "2026-12-31T15:02:53-07:00",
+        "targetSwBuild": 652,
+        "updatedAt": "2027-01-01T17:06:15-07:00",
         "items": [
+          {
+            "tag": "TRACK 150 STAGE & LOOPER",
+            "title": "Full-Width Signal-Chain Current, Tour-Rail Pedalboard & <5.6ms Native ASIO Hardware Looper Deck",
+            "detail": "Redesigned Studio Stage with a full-width demand-driven electrical-current Signal Chain, collapsible drag-and-drop Tour-Rail Pedalboard, unified Signature Tones Preset Browser, bottom Hardware Looper deck wired directly to Native ASIO (REC/PLAY/DUB/UNDO/CLEAR), and live ASIO tuner pitch + One-Strum CH1/CH2 lock."
+          },
           {
             "tag": "<8MS ASIO .NAMB & UX",
             "title": "Native ASIO Full .NAMB + 4k Cab IR Engine, Smoked-Obsidian Stage & Scroll-Locked Legends",
@@ -5164,8 +5175,13 @@
         ]
       },
       "FRETFORGE": {
-        "commitsAhead": 1,
+        "commitsAhead": 2,
         "commits": [
+          {
+            "hash": "377e696",
+            "dateIso": "2027-01-01T17:06:21-07:00",
+            "subject": "feat(ux,highway): Track 154 Next Up 5-tab shell, side-scroll default, full-screen stage & finger-colored notes"
+          },
           {
             "hash": "f63876c",
             "dateIso": "2026-12-31T15:02:59-07:00",
@@ -5174,8 +5190,13 @@
         ],
         "publishedSwBuild": 250,
         "targetSwBuild": 251,
-        "updatedAt": "2026-12-31T15:02:59-07:00",
+        "updatedAt": "2027-01-01T17:06:21-07:00",
         "items": [
+          {
+            "tag": "TRACK 154 NEXT UP UX",
+            "title": "'Next Up' 5-Tab Shell, Side-Scroll Default Highway, Full-Screen Stage & Finger-Colored Notes",
+            "detail": "Shipped calm 5-tab progressive-disclosure shell (Home, Lessons, Songs, Tools, Settings) with Next Up resume card, Side-Scroll default <-> 3D Highway switcher, Click-to-Full-Screen Play-Along Stage, 1-4 finger-color note capsules, 1-tap Chord Simplify, 'Filter by chords I know' & flat tags, collapsible Pro / Studio drawer, and slim bottom transport."
+          },
           {
             "tag": "VOICE & ASIO PARITY",
             "title": "Local Wingman Voice Capture, 5.0ms WASAPI Exclusive Floor & Smoked-Obsidian Chrome",
@@ -5184,8 +5205,13 @@
         ]
       },
       "GUITARFORGE": {
-        "commitsAhead": 1,
+        "commitsAhead": 2,
         "commits": [
+          {
+            "hash": "201951b",
+            "dateIso": "2027-01-01T17:06:26-07:00",
+            "subject": "feat(asio,input): Native ASIO parabolic YIN tunerFreqHz, One-Strum CH1/CH2 autopilot lock & Tracks 153-154 sync"
+          },
           {
             "hash": "42bf0af",
             "dateIso": "2026-12-31T15:03:05-07:00",
@@ -5193,9 +5219,14 @@
           }
         ],
         "publishedSwBuild": 945,
-        "targetSwBuild": 954,
-        "updatedAt": "2026-12-31T15:03:05-07:00",
+        "targetSwBuild": 955,
+        "updatedAt": "2027-01-01T17:06:26-07:00",
         "items": [
+          {
+            "tag": "ASIO TUNER & AUTOPILOT",
+            "title": "Native ASIO Parabolic YIN Tuner Pitch & One-Strum Physical-Jack CH1/CH2 Auto-Lock",
+            "detail": "Added real-time C++ parabolic YIN tuner pitch estimation (30-1450 Hz, /asio/status tunerFreqHz) in ll_realtime_amp_dsp.hpp, upgraded One-Strum Plug-In Autopilot to multi-sample physical-jack peak polling with automatic CH1/CH2 ASIO channel lock, and refreshed Quartet Hub & offline mirrors."
+          },
           {
             "tag": "OBSIDIAN & VOICE",
             "title": "Smoked-Obsidian Quartet Hub Restyle & Local RAM-Only Wingman Voice Transcription",
@@ -5204,8 +5235,13 @@
         ]
       },
       "PRECISION_STROBE": {
-        "commitsAhead": 1,
+        "commitsAhead": 2,
         "commits": [
+          {
+            "hash": "1b01eb4",
+            "dateIso": "2027-01-01T17:06:24-07:00",
+            "subject": "feat(asio,input): sync Native ASIO parabolic YIN tuner pitch header & One-Strum CH1/CH2 jack autopilot"
+          },
           {
             "hash": "2b8781c",
             "dateIso": "2026-12-31T15:03:01-07:00",
@@ -5214,8 +5250,13 @@
         ],
         "publishedSwBuild": 205,
         "targetSwBuild": 206,
-        "updatedAt": "2026-12-31T15:03:01-07:00",
+        "updatedAt": "2027-01-01T17:06:24-07:00",
         "items": [
+          {
+            "tag": "ASIO TUNER & INPUT SYNC",
+            "title": "Mirrored Native ASIO Tuner Pitch Telemetry & One-Strum Physical-Jack CH1/CH2 Lock",
+            "detail": "Synced shared C++ Native ASIO parabolic YIN pitch estimator header, multi-sample One-Strum Plug-In Autopilot physical-jack peak extraction, and automatic CH1/CH2 ASIO input channel lock."
+          },
           {
             "tag": "VOICE & CHROME PARITY",
             "title": "Local Wingman Voice Capture, Native ASIO Bridge Mirror & Smoked-Obsidian Chrome",
@@ -5224,8 +5265,13 @@
         ]
       },
       "LLABS_STUDIO": {
-        "commitsAhead": 1,
+        "commitsAhead": 2,
         "commits": [
+          {
+            "hash": "40f27f1",
+            "dateIso": "2027-01-01T17:06:18-07:00",
+            "subject": "feat(mirror): sync Track 150 Stage signal-chain current, tour-rail pedalboard & Native ASIO hardware looper"
+          },
           {
             "hash": "ffa9be7",
             "dateIso": "2026-12-31T15:02:56-07:00",
@@ -5233,9 +5279,14 @@
           }
         ],
         "publishedSwBuild": 98,
-        "targetSwBuild": 102,
-        "updatedAt": "2026-12-31T15:02:56-07:00",
+        "targetSwBuild": 104,
+        "updatedAt": "2027-01-01T17:06:18-07:00",
         "items": [
+          {
+            "tag": "TRACK 150 & ASIO SYNC",
+            "title": "Mirrored Stage Signal-Chain Current, Tour-Rail Pedalboard, Native ASIO Looper & Tuner Pitch",
+            "detail": "Synced Track 150 full-width audio-reactive Signal Chain, Tour-Rail Pedalboard, <5.6ms Native ASIO Hardware Looper dispatcher, Signature Tones Preset Browser, C++ Native ASIO parabolic YIN tuner pitch telemetry, and One-Strum CH1/CH2 physical-jack autopilot lock."
+          },
           {
             "tag": "ASIO & MIRROR PARITY",
             "title": "Mirrored <8ms Native ASIO .NAMB/Cab Loader, 5.0ms Exclusive DMA Floor & Scroll Persistence",
@@ -5248,7 +5299,7 @@
         "commits": [],
         "publishedSwBuild": 35,
         "targetSwBuild": 48,
-        "updatedAt": "2026-12-31T22:03:08Z",
+        "updatedAt": "2027-01-02T00:06:44Z",
         "items": [
           {
             "tag": "MONITORS 2.0 LIVE EQ",
